@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   MUSHROOM_LOG_BATCH_NUMBERING_BOUNDS as BOUNDS,
   mushroomLogBatchLabels,
-} from './MushroomLogBatchLabels';
+} from './mushroomLogBatchLabels';
 
 describe('mushroomLogBatchLabels', () => {
   it('makes the spec’s example: B-001 to B-040', () => {

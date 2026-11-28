@@ -102,7 +102,7 @@ import { useForm } from 'vee-validate';
 import { computed, useId } from 'vue';
 
 import type { MushroomLogBatchInput } from '@lychen/typescript-front-model-business/mushroom/MushroomLogBatchInput';
-import { mushroomLogBatchLabels } from '@lychen/typescript-front-model-business/mushroom/MushroomLogBatchLabels';
+import { mushroomLogBatchLabels } from '@lychen/typescript-myko/labels/mushroomLogBatchLabels';
 import type { Strain } from '@lychen/typescript-front-model-business/mushroom/Strain';
 import type { WoodSpecies } from '@lychen/typescript-front-model-business/mushroom/WoodSpecies';
 import type { Zone } from '@lychen/typescript-front-model-business/mushroom/Zone';

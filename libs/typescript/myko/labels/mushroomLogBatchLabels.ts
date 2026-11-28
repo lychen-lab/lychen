@@ -1,5 +1,3 @@
-import type { MushroomLogBatchInput } from './MushroomLogBatchInput';
-
 /**
  * The bounds of a batch's numbering, written here only: the labels below and the batch form both
  * read them. The most logs one batch creates is a product choice (the spec's example is 40): it
@@ -12,11 +10,13 @@ export const MUSHROOM_LOG_BATCH_NUMBERING_BOUNDS = {
   digits: { min: 1, max: 6 },
 } as const;
 
-/** The part of a batch that makes its labels. */
-export type MushroomLogBatchNumbering = Pick<
-  MushroomLogBatchInput,
-  'prefix' | 'startNumber' | 'count' | 'digits'
->;
+/** The part of a batch that makes its labels (the batch form's input has these fields). */
+export interface MushroomLogBatchNumbering {
+  prefix: string;
+  startNumber: number;
+  count: number;
+  digits: number;
+}
 
 function isWithin(value: number, { min, max }: { min: number; max: number }): boolean {
   return Number.isSafeInteger(value) && value >= min && value <= max;
