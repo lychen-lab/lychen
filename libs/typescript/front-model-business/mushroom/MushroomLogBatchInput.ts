@@ -18,5 +18,5 @@ export interface MushroomLogBatchInput {
   /** Only its `id` is sent. */
   woodSpecies?: WithRequired<NonNullable<MushroomLog['woodSpecies']>, 'id'>;
   /** The inoculation every log of the batch gets, when they were all inoculated together. */
-  inoculation?: Omit<InoculationInput, 'mushroomLog'>;
+  inoculation?: InoculationInput;
 }
