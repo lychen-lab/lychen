@@ -1,3 +1,5 @@
+import type frFr from './fr-FR';
+
 export default {
   navigation: 'Main navigation',
   home: 'Home',
@@ -5,4 +7,4 @@ export default {
   scan: 'Scan',
   stats: 'Stats',
   more: 'More',
-};
+} satisfies typeof frFr;

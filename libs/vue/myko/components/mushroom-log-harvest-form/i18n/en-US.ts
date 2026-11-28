@@ -1,3 +1,5 @@
+import type frFr from './fr-FR';
+
 export default {
   weight_label: 'Weight (g)',
   weight_required: 'Enter the weight in grams.',
@@ -7,4 +9,4 @@ export default {
   day_in_future: 'The day cannot be in the future.',
   notes_label: 'Notes (optional)',
   submit: 'Save harvest',
-};
+} satisfies typeof frFr;

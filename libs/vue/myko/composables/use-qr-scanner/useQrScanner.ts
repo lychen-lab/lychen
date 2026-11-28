@@ -28,10 +28,10 @@ export const QR_SCANNER_STATE = {
 export type QrScannerState = (typeof QR_SCANNER_STATE)[keyof typeof QR_SCANNER_STATE];
 
 /** How often a frame is read: a QR code held still in front of the camera is found in a blink. */
-export const QR_SCANNER_DEFAULT_INTERVAL_MS = 250;
+const INTERVAL_MS = 250;
 
 /** How long the same content is not reported again: the code is still in front of the camera. */
-export const QR_SCANNER_DEFAULT_REPEAT_DELAY_MS = 3000;
+const REPEAT_DELAY_MS = 3000;
 
 /** `HTMLVideoElement.HAVE_CURRENT_DATA`: there is a frame to read. */
 const HAVE_CURRENT_DATA = 2;
@@ -41,24 +41,14 @@ export interface UseQrScannerOptions {
   video: MaybeRefOrGetter<HTMLVideoElement | null | undefined>;
   /** Called with the content of a QR code the camera read (`resolveScannedContent` says what it is). */
   onScan: (content: string) => void;
-  /**
-   * What reads the frames. Left out, `createQrDetector`: the browser's own `BarcodeDetector`, or
-   * jsQR where there is none (Safari on iOS, Firefox).
-   */
-  createDetector?: () => Promise<QrDetector | undefined>;
-  intervalMs?: number;
-  repeatDelayMs?: number;
-  /** For tests: where the camera and the page's security come from, the page's own by default. */
-  environment?: {
-    mediaDevices?: Pick<MediaDevices, 'getUserMedia'>;
-    isSecureContext?: boolean;
-  };
 }
 
 /**
  * The camera of the scanner: asks for the rear camera, shows it in the `<video>`, reads a frame
- * every `intervalMs` and reports each QR code to `onScan`, once per `repeatDelayMs` for the same
- * content. A camera that cannot be used is a `problem` (`CameraProblem`), never an exception.
+ * every 250 ms and reports each QR code to `onScan`, once per 3 s for the same content. Frames are
+ * read by `createQrDetector`: the browser's own `BarcodeDetector`, or jsQR where there is none
+ * (Safari on iOS, Firefox). A camera that cannot be used is a `problem` (`CameraProblem`), never an
+ * exception.
  *
  * `start()` must follow a tap or the screen's opening, and `stop()` releases the camera (its light
  * goes off); both are safe to call twice and in any order, and the scope's end stops it. The
@@ -68,10 +58,6 @@ export interface UseQrScannerOptions {
 export function useQrScanner(options: UseQrScannerOptions) {
   const state = ref<QrScannerState>(QR_SCANNER_STATE.Idle);
   const problem = ref<CameraProblem>();
-
-  const intervalMs = options.intervalMs ?? QR_SCANNER_DEFAULT_INTERVAL_MS;
-  const repeatDelayMs = options.repeatDelayMs ?? QR_SCANNER_DEFAULT_REPEAT_DELAY_MS;
-  const createDetector = options.createDetector ?? (() => createQrDetector());
 
   /** Changes at each start and stop: what an older, slower start finds changed gives up. */
   let session = 0;
@@ -103,16 +89,12 @@ export function useQrScanner(options: UseQrScannerOptions) {
 
     const mine = ++session;
     const element = toValue(options.video);
-    const mediaDevices =
-      options.environment && 'mediaDevices' in options.environment
-        ? options.environment.mediaDevices
-        : globalThis.navigator?.mediaDevices;
-    const isSecureContext = options.environment?.isSecureContext ?? globalThis.isSecureContext;
+    const mediaDevices = globalThis.navigator?.mediaDevices;
 
     problem.value = undefined;
 
     const knownProblem = cameraProblemBeforeAsking({
-      isSecureContext,
+      isSecureContext: globalThis.isSecureContext,
       hasGetUserMedia: typeof mediaDevices?.getUserMedia === 'function',
     });
     if (knownProblem !== undefined || !element || !mediaDevices) {
@@ -122,7 +104,7 @@ export function useQrScanner(options: UseQrScannerOptions) {
 
     state.value = QR_SCANNER_STATE.Starting;
 
-    const detector = await createDetector();
+    const detector = await createQrDetector();
     if (mine !== session) {
       return;
     }
@@ -189,7 +171,7 @@ export function useQrScanner(options: UseQrScannerOptions) {
           if (
             mine === session &&
             content !== undefined &&
-            (content !== lastContent || now - lastReportedAt >= repeatDelayMs)
+            (content !== lastContent || now - lastReportedAt >= REPEAT_DELAY_MS)
           ) {
             lastContent = content;
             lastReportedAt = now;
@@ -203,7 +185,7 @@ export function useQrScanner(options: UseQrScannerOptions) {
       if (mine === session) {
         scheduleNextRead(mine, element, detector);
       }
-    }, intervalMs);
+    }, INTERVAL_MS);
   }
 
   function stop(): void {

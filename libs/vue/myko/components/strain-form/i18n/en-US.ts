@@ -1,3 +1,5 @@
+import type frFr from './fr-FR';
+
 export default {
   species_label: 'Species',
   species_placeholder: 'Choose a species',
@@ -9,4 +11,4 @@ export default {
   notes_label: 'Notes (optional)',
   submit_create: 'Create strain',
   submit_edit: 'Save',
-};
+} satisfies typeof frFr;

@@ -32,10 +32,12 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
 
+import { useTitle } from '@vueuse/core';
+
+import { TITLE_TEMPLATE } from '@lychen/typescript-myko/constants/App';
 import { Button } from '@lychen/vue-components-core/button';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import IconChevronRight from '@lychen/vue-icons/IconChevronRight.vue';
-import { useDocumentTitle } from '@lychen/vue-myko/composables/use-document-title/useDocumentTitle';
 
 import { useAuth } from '@/auth';
 import { ROUTE_NAME } from '@/router/routeNames';
@@ -46,7 +48,7 @@ const { t } = useI18nExtended({ messages: MESSAGES, rootKey: TRANSLATION_KEY, pr
 
 const auth = useAuth();
 
-useDocumentTitle(() => t('title'));
+useTitle(() => t('title'), { titleTemplate: TITLE_TEMPLATE });
 
 const links = computed(() => [
   { name: ROUTE_NAME.Zones, label: t('zones') },

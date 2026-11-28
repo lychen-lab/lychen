@@ -28,9 +28,11 @@
 import { watchEffect } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
+import { useTitle } from '@vueuse/core';
+
+import { TITLE_TEMPLATE } from '@lychen/typescript-myko/constants/App';
 import { Button } from '@lychen/vue-components-core/button';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import { useDocumentTitle } from '@lychen/vue-myko/composables/use-document-title/useDocumentTitle';
 
 import { getRedirectTarget, useAuth } from '@/auth';
 
@@ -42,7 +44,7 @@ const auth = useAuth();
 const route = useRoute();
 const router = useRouter();
 
-useDocumentTitle(() => t('page_title'));
+useTitle(() => t('page_title'), { titleTemplate: TITLE_TEMPLATE });
 
 // Signed in, now or already: back to where the visitor was going.
 watchEffect(() => {

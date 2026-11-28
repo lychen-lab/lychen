@@ -1,3 +1,5 @@
+import type frFr from './fr-FR';
+
 export default {
   strain_label: 'Strain',
   strain_placeholder: 'Choose a strain',
@@ -11,4 +13,4 @@ export default {
   quantity_invalid: 'Enter a whole number, at least 1.',
   notes_label: 'Notes (optional)',
   submit: 'Save inoculation',
-};
+} satisfies typeof frFr;

@@ -72,8 +72,10 @@ Zitadel for a fake login: "Se connecter" on the sign-in screen (every other scre
 visitor there) signs in a fake "Dev Myko" user, kept in the browser's
 local storage, and sends no token to the API. The switch is read behind `import.meta.env.DEV`
 (`src/auth/createAuth.ts`) and excluded from the runtime configuration (`vite.config.ts`), so a
-production build contains neither the fake login nor the variable: after `moon myko-app:build`,
-`grep -rniE 'fake|MYKO_FAKE_AUTH' projects/myko/app/dist` finds nothing.
+production bundle contains neither the fake login nor the variable: after `moon myko-app:build`,
+`grep -rniE --include='*.js' 'fake|MYKO_FAKE_AUTH' projects/myko/app/dist` finds nothing. The source
+maps carry the source of `src/auth/createAuth.ts` (the condition and the variable's name), never
+that of `src/auth/fake/`.
 
 ### Zitadel application (to create)
 
