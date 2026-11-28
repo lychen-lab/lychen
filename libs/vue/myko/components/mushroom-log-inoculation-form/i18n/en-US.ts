@@ -9,7 +9,7 @@ export default {
   day_label: 'Inoculation day',
   day_required: 'Pick a day.',
   day_in_future: 'The day cannot be in the future.',
-  quantity_label: 'Quantity (optional)',
+  quantity_label: 'Quantity per log (optional)',
   quantity_invalid: 'Enter a whole number, at least 1.',
   notes_label: 'Notes (optional)',
   submit: 'Save inoculation',

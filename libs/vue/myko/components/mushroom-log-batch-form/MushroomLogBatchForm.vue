@@ -131,11 +131,11 @@ import { mushroomLogBatchFormSchema } from './mushroomLogBatchFormSchema';
 
 /**
  * The form to create logs in a series ("créer B-001 à B-040 dans la zone Sous-bois"): the numbering
- * of the labels, with the labels it will make shown once a number is entered (on leaving its field); the zone, required; the wood
- * species and an inoculation for the whole series, optional. It emits the `MushroomLogBatchInput`:
- * the screen owns the requests (`submitting`, `errorMessage`) and calls `reset()` once the series
- * is created. `initialValues` carry the prefix and the first number the screen suggests, and the
- * zone last used.
+ * of the labels, with the labels it will make shown once a number is entered (on leaving its
+ * field); the zone, required; the wood species and an inoculation for the whole series, optional.
+ * It emits the `MushroomLogBatchInput`: the screen owns the requests (`submitting`,
+ * `errorMessage`) and calls `reset()` once the series is created. `initialValues` carry the prefix
+ * and the first number the screen suggests, and the zone last used.
  */
 const props = defineProps<{
   zones: WithRequired<Zone, 'id' | 'name'>[];

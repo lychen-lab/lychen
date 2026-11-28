@@ -8,7 +8,8 @@
       <NumberField
         :model-value="value"
         :locale="locale"
-        :format-options="{ maximumFractionDigits: 0, useGrouping: false }"
+        :format-options="{ useGrouping: false }"
+        disable-wheel-change
         @update:model-value="handleChange"
       >
         <NumberFieldContent>
@@ -38,8 +39,8 @@ import {
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 
 /**
- * A field for a whole number, empty for none. It only reads the number (in the person's language,
- * so `250,0` is 250): its bounds and its messages are the form's schema's.
+ * A field for a number, empty for none. It only reads it, in the person's language (`250,0` is 250,
+ * `12,5` is 12.5): whether it is whole, and its bounds, are the form's schema's, with its messages.
  */
 defineProps<{ name: string; label: string }>();
 
