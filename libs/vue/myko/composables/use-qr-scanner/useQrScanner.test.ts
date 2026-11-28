@@ -186,6 +186,24 @@ describe('useQrScanner', () => {
       expect(getUserMedia).not.toHaveBeenCalled();
     });
 
+    it('says the camera is not supported when the detector cannot be made', async () => {
+      // No `BarcodeDetector`, and a page whose canvas throws: jsQR's detector fails to be made.
+      vi.stubGlobal('BarcodeDetector', undefined);
+      vi.stubGlobal('document', {
+        createElement: () => {
+          throw new Error('no canvas');
+        },
+      });
+      const { getUserMedia } = stubCamera();
+      const { scanner } = setup();
+
+      await scanner.start();
+
+      expect(scanner.state.value).toBe(QR_SCANNER_STATE.Problem);
+      expect(scanner.problem.value).toBe(CAMERA_PROBLEM.Unsupported);
+      expect(getUserMedia).not.toHaveBeenCalled();
+    });
+
     it('lets the camera go when the video cannot play', async () => {
       stubDetector('B');
       const { track } = stubCamera();
@@ -216,6 +234,21 @@ describe('useQrScanner', () => {
   });
 
   describe('stop', () => {
+    it('reads no more once stopped by the screen it reports to', async () => {
+      const detect = stubDetector('B');
+      const { track } = stubCamera();
+      const { scanner, onScan } = setup();
+      onScan.mockImplementation(() => scanner.stop());
+
+      await scanner.start();
+      await vi.advanceTimersByTimeAsync(FRAME_MS * 4);
+
+      expect(onScan).toHaveBeenCalledExactlyOnceWith('B');
+      expect(detect).toHaveBeenCalledOnce();
+      expect(track.stop).toHaveBeenCalledOnce();
+      expect(scanner.state.value).toBe(QR_SCANNER_STATE.Idle);
+    });
+
     it('lets the camera go and reads no more', async () => {
       const detect = stubDetector('B');
       const { track } = stubCamera();
