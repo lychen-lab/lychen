@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { BULK_ITEM_STATUS, bulkProgress, runBulk, type BulkProgress } from './runBulk';
+import { BULK_ITEM_STATUS, runBulk, type BulkProgress } from './runBulk';
 
 describe('runBulk', () => {
   it('marks a rejected or throwing task as failed, with its error, and carries on with the others', async () => {
@@ -49,17 +49,5 @@ describe('runBulk', () => {
 
   it('gives an empty result for no items', async () => {
     expect(await runBulk([], () => undefined)).toEqual([]);
-  });
-});
-
-describe('bulkProgress', () => {
-  it('counts what is over, and what succeeded or failed', () => {
-    expect(
-      bulkProgress(5, [
-        { status: BULK_ITEM_STATUS.Succeeded },
-        { status: BULK_ITEM_STATUS.Failed },
-        { status: BULK_ITEM_STATUS.Succeeded },
-      ]),
-    ).toEqual({ total: 5, done: 3, succeeded: 2, failed: 1 });
   });
 });

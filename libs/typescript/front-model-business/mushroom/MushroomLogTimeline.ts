@@ -14,12 +14,16 @@ export const MUSHROOM_LOG_TIMELINE_ITEM_TYPE = {
 
 export type MushroomLogTimelineItemType = ObjectValues<typeof MUSHROOM_LOG_TIMELINE_ITEM_TYPE>;
 
+type TimelineInoculation = WithRequired<Inoculation, 'id' | 'inoculatedAt'>;
+type TimelineJournalEntry = WithRequired<JournalEntry, 'id' | 'occurredAt'>;
+type TimelineHarvest = WithRequired<Harvest, 'id' | 'harvestedAt'>;
+
 /** What a log's timeline is made of: items with their `id` and their date. */
 export interface MushroomLogTimelineSources {
   /** One per log in v0. */
-  inoculation?: WithRequired<Inoculation, 'id' | 'inoculatedAt'>;
-  journalEntries?: readonly WithRequired<JournalEntry, 'id' | 'occurredAt'>[];
-  harvests?: readonly WithRequired<Harvest, 'id' | 'harvestedAt'>[];
+  inoculation?: TimelineInoculation;
+  journalEntries?: readonly TimelineJournalEntry[];
+  harvests?: readonly TimelineHarvest[];
 }
 
 interface TimelineItemBase {
@@ -36,21 +40,21 @@ interface TimelineItemBase {
 export type MushroomLogTimelineItem =
   | (TimelineItemBase & {
       type: typeof MUSHROOM_LOG_TIMELINE_ITEM_TYPE.Inoculation;
-      inoculation: NonNullable<MushroomLogTimelineSources['inoculation']>;
+      inoculation: TimelineInoculation;
     })
   | (TimelineItemBase & {
       type: typeof MUSHROOM_LOG_TIMELINE_ITEM_TYPE.JournalEntry;
-      journalEntry: NonNullable<MushroomLogTimelineSources['journalEntries']>[number];
+      journalEntry: TimelineJournalEntry;
     })
   | (TimelineItemBase & {
       type: typeof MUSHROOM_LOG_TIMELINE_ITEM_TYPE.Harvest;
-      harvest: NonNullable<MushroomLogTimelineSources['harvests']>[number];
+      harvest: TimelineHarvest;
     });
 
 /**
  * Merges a log's inoculation, journal entries and harvests into one list, from the most recent
- * to the oldest. Items of the same date keep the order they came in. The sources are not
- * modified.
+ * to the oldest. Items of the same date come inoculation first, then journal entries, then
+ * harvests, each in the order given. The sources are not modified.
  */
 export function buildMushroomLogTimeline(
   sources: MushroomLogTimelineSources,

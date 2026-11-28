@@ -3,8 +3,6 @@ export const BULK_ITEM_STATUS = {
   Failed: 'failed',
 } as const;
 
-export type BulkItemStatus = (typeof BULK_ITEM_STATUS)[keyof typeof BULK_ITEM_STATUS];
-
 /** What happened to one item: `error` is whatever its task threw, for the screen to translate. */
 export type BulkItemResult<Item> =
   | { item: Item; status: typeof BULK_ITEM_STATUS.Succeeded }
@@ -19,15 +17,10 @@ export interface BulkProgress {
   failed: number;
 }
 
-/** The progress of a bulk entry of `total` items, given the results so far. */
-export function bulkProgress(
-  total: number,
-  results: readonly { status: BulkItemStatus }[],
-): BulkProgress {
+function progressOf(total: number, results: readonly BulkItemResult<unknown>[]): BulkProgress {
   const succeeded = results.filter((result) => result.status === BULK_ITEM_STATUS.Succeeded).length;
-  const failed = results.length - succeeded;
 
-  return { total, done: results.length, succeeded, failed };
+  return { total, done: results.length, succeeded, failed: results.length - succeeded };
 }
 
 /**
@@ -43,7 +36,7 @@ export async function runBulk<Item>(
   onProgress?: (progress: BulkProgress) => void,
 ): Promise<BulkItemResult<Item>[]> {
   const results: BulkItemResult<Item>[] = [];
-  onProgress?.(bulkProgress(items.length, results));
+  onProgress?.(progressOf(items.length, results));
 
   for (const item of items) {
     try {
@@ -52,7 +45,7 @@ export async function runBulk<Item>(
     } catch (error) {
       results.push({ item, status: BULK_ITEM_STATUS.Failed, error });
     }
-    onProgress?.(bulkProgress(items.length, results));
+    onProgress?.(progressOf(items.length, results));
   }
 
   return results;
