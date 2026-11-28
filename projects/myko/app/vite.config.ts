@@ -71,13 +71,6 @@ const config: UserConfig = {
   },
   build: {
     sourcemap: true,
-    rolldownOptions: {
-      output: {
-        // The maps give files and lines, not the sources: a source holds the development-only
-        // switch of the fake login (src/auth/createAuth.ts), which dist/ must never contain.
-        sourcemapExcludeSources: true,
-      },
-    },
   },
 };
 

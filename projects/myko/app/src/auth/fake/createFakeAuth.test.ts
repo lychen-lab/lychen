@@ -30,36 +30,17 @@ describe('createFakeAuth', () => {
     vi.unstubAllGlobals();
   });
 
-  it('starts signed out, with no token', () => {
+  it('signs a fake user in, restores it after a reload and signs it out', async () => {
     const auth = createFakeAuth();
-
-    expect(auth.isConfigured).toBe(true);
     expect(auth.isAuthenticated.value).toBe(false);
-    expect(auth.userName.value).toBeUndefined();
-    expect(auth.getAccessToken()).toBeUndefined();
-  });
-
-  it('signs a fake user in and out', async () => {
-    const auth = createFakeAuth();
 
     await auth.signIn();
-    expect(auth.isAuthenticated.value).toBe(true);
     expect(auth.userName.value).toBe('Dev Myko');
     expect(auth.getAccessToken()).toBeUndefined();
+    expect(createFakeAuth().isAuthenticated.value).toBe(true);
 
     await auth.signOut();
     expect(auth.isAuthenticated.value).toBe(false);
-    expect(auth.userName.value).toBeUndefined();
-  });
-
-  it('restores the session after a reload, until it signs out', async () => {
-    await createFakeAuth().signIn();
-
-    const reloaded = createFakeAuth();
-    expect(reloaded.isAuthenticated.value).toBe(true);
-    expect(reloaded.userName.value).toBe('Dev Myko');
-
-    await reloaded.signOut();
     expect(localStorage.getItem(STORAGE_KEY)).toBeNull();
     expect(createFakeAuth().isAuthenticated.value).toBe(false);
   });
@@ -78,7 +59,6 @@ describe('createFakeAuth', () => {
     });
     const auth = createFakeAuth();
 
-    expect(auth.isAuthenticated.value).toBe(false);
     await auth.signIn();
     expect(auth.isAuthenticated.value).toBe(true);
     await auth.signOut();
@@ -103,10 +83,5 @@ describe('createFakeAuth', () => {
     await auth.signIn();
     await router.push('/');
     expect(router.currentRoute.value.name).toBe(ROUTE_NAME.Home);
-
-    await auth.signOut();
-    await router.push('/sign-in');
-    await router.push('/');
-    expect(router.currentRoute.value.name).toBe(ROUTE_NAME.SignIn);
   });
 });

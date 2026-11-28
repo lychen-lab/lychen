@@ -9,9 +9,6 @@
       "path": "../../../libs/vue/color-scheme"
     },
     {
-      "path": "../../../libs/vue/components-app"
-    },
-    {
       "path": "../../../libs/vue/components-core"
     },
     {
@@ -19,9 +16,6 @@
     },
     {
       "path": "../../../libs/vue/icons"
-    },
-    {
-      "path": "../../../libs/vue/layouts"
     },
     {
       "path": "../../../libs/vue/myko"

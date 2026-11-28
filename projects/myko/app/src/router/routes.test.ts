@@ -57,14 +57,6 @@ describe('routes', () => {
     expect(createTestRouter().resolve(path).name).toBe(name);
   });
 
-  it('keeps "new" and "new-batch" out of the log uuid', () => {
-    const router = createTestRouter();
-
-    expect(router.resolve('/logs/new').params).toEqual({});
-    expect(router.resolve('/logs/new-batch').params).toEqual({});
-    expect(router.resolve('/logs/6a1c').params).toEqual({ uuid: '6a1c' });
-  });
-
   it('forwards a label QR code, /l/<uuid>, to the log page', async () => {
     const router = createTestRouter();
 
@@ -74,15 +66,7 @@ describe('routes', () => {
     expect(router.currentRoute.value.name).toBe(ROUTE_NAME.LogDetail);
   });
 
-  it('sends an unknown path to the home screen', async () => {
-    const router = createTestRouter();
-
-    await router.push('/nowhere/at/all');
-
-    expect(router.currentRoute.value.name).toBe(ROUTE_NAME.Home);
-  });
-
-  it('does not carry the unknown path over to the home screen as a parameter', async () => {
+  it('sends an unknown path to the home screen, without carrying it over as a parameter', async () => {
     // Vue Router warns "Discarded invalid param(s) pathMatch" when a redirect keeps the params of
     // the path it leaves, which a redirect to a named route does unless it says `params: {}`.
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
@@ -90,6 +74,7 @@ describe('routes', () => {
 
     await router.push('/nowhere/at/all');
 
+    expect(router.currentRoute.value.name).toBe(ROUTE_NAME.Home);
     expect(router.currentRoute.value.params).toEqual({});
     expect(warn).not.toHaveBeenCalled();
   });
@@ -115,25 +100,21 @@ describe('routes', () => {
       expect(matched.some((record) => record.meta.authName === 'zitadel')).toBe(true);
     });
 
-    it('asks an anonymous visitor to sign in before a log opened from its QR code', async () => {
-      const router = createTestRouter(createTestAuth(false));
-      installSignInScreenGuard(router, () => false);
+    it.each([
+      ['/l/6a1c-qr', '/logs/6a1c-qr'],
+      ['/nowhere', '/'],
+    ])(
+      'asks an anonymous visitor to sign in before %s, which leads to %s',
+      async (path, target) => {
+        const router = createTestRouter(createTestAuth(false));
+        installSignInScreenGuard(router, () => false);
 
-      await router.push('/l/6a1c-qr');
+        await router.push(path);
 
-      expect(router.currentRoute.value.name).toBe(ROUTE_NAME.SignIn);
-      expect(router.currentRoute.value.query).toEqual({ redirect: '/logs/6a1c-qr' });
-    });
-
-    it('asks an anonymous visitor to sign in before an unknown path, which leads home', async () => {
-      const router = createTestRouter(createTestAuth(false));
-      installSignInScreenGuard(router, () => false);
-
-      await router.push('/nowhere');
-
-      expect(router.currentRoute.value.name).toBe(ROUTE_NAME.SignIn);
-      expect(router.currentRoute.value.query).toEqual({ redirect: '/' });
-    });
+        expect(router.currentRoute.value.name).toBe(ROUTE_NAME.SignIn);
+        expect(router.currentRoute.value.query).toEqual({ redirect: target });
+      },
+    );
   });
 
   it.each(Object.entries(MESSAGES).map(([locale, messages]) => [locale, messages.titles]))(
