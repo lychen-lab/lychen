@@ -10,8 +10,8 @@ export const MUSHROOM_LOG_BATCH_NUMBERING_BOUNDS = {
   digits: { min: 1, max: 6 },
 } as const;
 
-/** The part of a batch that makes its labels (the batch form's input has these fields). */
-export interface MushroomLogBatchNumbering {
+/** The part of a batch that makes its labels. */
+interface MushroomLogBatchNumbering {
   prefix: string;
   startNumber: number;
   count: number;
