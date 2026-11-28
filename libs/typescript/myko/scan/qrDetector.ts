@@ -22,14 +22,10 @@ const QR_FORMAT = 'qr_code';
 /**
  * A `QrDetector` on the browser's own `BarcodeDetector`, or `undefined` when this browser has none
  * that reads QR codes (the scanner then needs another detector, or the manual search by label).
- * `scope` is where to look for it: the page's globals unless a test says otherwise.
  */
-export async function createBarcodeQrDetector(
-  scope: { BarcodeDetector?: BarcodeDetectorConstructorLike } = globalThis as typeof globalThis & {
-    BarcodeDetector?: BarcodeDetectorConstructorLike;
-  },
-): Promise<QrDetector | undefined> {
-  const Detector = scope.BarcodeDetector;
+export async function createBarcodeQrDetector(): Promise<QrDetector | undefined> {
+  const Detector = (globalThis as { BarcodeDetector?: BarcodeDetectorConstructorLike })
+    .BarcodeDetector;
 
   if (!Detector) {
     return undefined;

@@ -4,25 +4,41 @@
       v-for="page in pages"
       :key="page.pageNumber"
       class="label-sheet"
-      :style="labelSheetStyle()"
+      :style="{ width: `${LABEL_SHEET_PAGE.widthMm}mm`, height: `${LABEL_SHEET_PAGE.heightMm}mm` }"
       :aria-label="sheetTitle(page.pageNumber, pages.length)"
     >
       <div
         v-for="{ item, cell } in page.labels"
         :key="item.uuid"
         class="label"
-        :style="labelCellStyle(layout, cell)"
+        :style="{
+          left: `${cell.xMm}mm`,
+          top: `${cell.yMm}mm`,
+          width: `${layout.label.widthMm}mm`,
+          height: `${layout.label.heightMm}mm`,
+        }"
       >
         <MushroomLogQrCode
           class="label-qr"
-          :style="labelQrStyle(layout)"
+          :style="{
+            left: `${layout.qr.xMm}mm`,
+            top: `${layout.qr.yMm}mm`,
+            width: `${layout.qr.sideMm}mm`,
+            height: `${layout.qr.sideMm}mm`,
+          }"
           :app-origin="appOrigin"
           :log-uuid="item.uuid"
           :title="qrTitle(item.label)"
         />
         <span
           class="label-text"
-          :style="labelTextStyle(layout, item.label)"
+          :style="{
+            left: `${layout.text.xMm}mm`,
+            top: `${layout.text.yMm}mm`,
+            width: `${layout.text.widthMm}mm`,
+            height: `${layout.text.heightMm}mm`,
+            fontSize: `${labelTextFontSizeMm(item.label, layout.text)}mm`,
+          }"
         >
           {{ item.label }}
         </span>
@@ -35,16 +51,12 @@
 import { computed } from 'vue';
 
 import {
+  LABEL_SHEET_PAGE,
   type LabelSheetSize,
   labelSheetLayout,
+  labelTextFontSizeMm,
   paginateLabels,
 } from '@lychen/typescript-myko/labels/labelSheetLayout';
-import {
-  labelCellStyle,
-  labelQrStyle,
-  labelSheetStyle,
-  labelTextStyle,
-} from '@lychen/typescript-myko/labels/labelSheetStyle';
 
 import MushroomLogQrCode from '../mushroom-log-qr-code/MushroomLogQrCode.vue';
 

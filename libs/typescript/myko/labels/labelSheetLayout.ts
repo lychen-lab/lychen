@@ -153,3 +153,18 @@ export function paginateLabels<T>(
 
   return pages;
 }
+
+/**
+ * The font size of the readable label (`B-012`), in millimetres: as large as lets it stay on one
+ * line in `box` (a character of the monospace font is at most 0.62 em wide), never taller than half
+ * of the box, and never below 1.5 mm (about 4 pt, the least that is legible): a longer text wraps
+ * instead of shrinking.
+ */
+export function labelTextFontSizeMm(
+  text: string,
+  box: { widthMm: number; heightMm: number },
+): number {
+  const characters = Math.max(1, [...text].length);
+
+  return Math.max(1.5, Math.min(box.widthMm / (characters * 0.62), box.heightMm / 2));
+}

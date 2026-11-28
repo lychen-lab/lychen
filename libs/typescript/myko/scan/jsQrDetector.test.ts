@@ -1,106 +1,20 @@
 import { encode } from 'uqr';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { mushroomLogQrContent } from '../qr/mushroomLogQr';
-import {
-  createJsQrDetector,
-  type FrameCanvas,
-  type JsQrDecode,
-  JSQR_MAX_SIDE_PX,
-} from './jsQrDetector';
+import { createJsQrDetector } from './jsQrDetector';
 
-const FRAME = {} as HTMLVideoElement;
-const PIXELS = { pixels: new Uint8ClampedArray(4), width: 1, height: 1 };
-
-function fakeCanvas(picture: ReturnType<FrameCanvas['read']> = PIXELS) {
-  const read = vi.fn(() => picture);
-
-  return { canvas: { read } satisfies FrameCanvas, read };
-}
-
-describe('createJsQrDetector (with a fake decoder)', () => {
-  it('has no detector when the library does not load', async () => {
-    const detector = await createJsQrDetector({
-      loadDecoder: async () => {
-        throw new Error('Failed to fetch dynamically imported module');
-      },
-      createFrameCanvas: () => fakeCanvas().canvas,
-    });
-
-    expect(detector).toBeUndefined();
-  });
-
-  it('has no detector when the page has no canvas', async () => {
-    const detector = await createJsQrDetector({
-      loadDecoder: async () => () => null,
-      createFrameCanvas: () => undefined,
-    });
-
-    expect(detector).toBeUndefined();
-  });
-
-  it('reads the content of the code on the frame, in either polarity', async () => {
-    const decode = vi.fn<JsQrDecode>(() => ({ data: 'https://myko.example/l/abc' }));
-    const { canvas, read } = fakeCanvas();
-    const detector = await createJsQrDetector({
-      loadDecoder: async () => decode,
-      createFrameCanvas: () => canvas,
-    });
-
-    expect(await detector?.detect(FRAME)).toBe('https://myko.example/l/abc');
-    expect(read).toHaveBeenCalledWith(FRAME);
-    expect(decode).toHaveBeenCalledWith(PIXELS.pixels, 1, 1, { inversionAttempts: 'attemptBoth' });
-  });
-
-  it('says there is nothing when no code is on the frame, or the code is empty', async () => {
-    const none = await createJsQrDetector({
-      loadDecoder: async () => () => null,
-      createFrameCanvas: () => fakeCanvas().canvas,
-    });
-    const empty = await createJsQrDetector({
-      loadDecoder: async () => () => ({ data: '' }),
-      createFrameCanvas: () => fakeCanvas().canvas,
-    });
-
-    expect(await none?.detect(FRAME)).toBeUndefined();
-    expect(await empty?.detect(FRAME)).toBeUndefined();
-  });
-
-  it('does not decode a frame that could not be drawn (the camera has not started yet)', async () => {
-    const decode = vi.fn<JsQrDecode>(() => ({ data: 'never' }));
-    const detector = await createJsQrDetector({
-      loadDecoder: async () => decode,
-      createFrameCanvas: () => ({ read: () => undefined }),
-    });
-
-    expect(await detector?.detect(FRAME)).toBeUndefined();
-    expect(decode).not.toHaveBeenCalled();
-  });
-
-  it('makes the library and the canvas once, not at every frame', async () => {
-    const loadDecoder = vi.fn(async () => (() => null) as JsQrDecode);
-    const createFrameCanvas = vi.fn(() => fakeCanvas().canvas);
-    const detector = await createJsQrDetector({ loadDecoder, createFrameCanvas });
-
-    await detector?.detect(FRAME);
-    await detector?.detect(FRAME);
-
-    expect(loadDecoder).toHaveBeenCalledTimes(1);
-    expect(createFrameCanvas).toHaveBeenCalledTimes(1);
-  });
-
-  it('keeps the picture jsQR reads small enough to decode between two frames', () => {
-    expect(JSQR_MAX_SIDE_PX).toBeLessThanOrEqual(800);
-    expect(JSQR_MAX_SIDE_PX).toBeGreaterThanOrEqual(480);
-  });
-});
+const content = mushroomLogQrContent(
+  'https://myko.example',
+  '0198a2b4-7c1e-7d3a-9f10-5b6c7d8e9f01',
+);
 
 /**
  * The pixels of a QR code as a camera would give them: `scale` pixels a module, four modules of
  * quiet zone, light ground and dark modules (or the reverse for `inverted`), as RGBA.
  */
-function renderQrPixels(content: string, options: { scale: number; inverted?: boolean }) {
-  const { data, size } = encode(content, { ecc: 'M', border: 4 });
+function renderQrPixels(text: string, options: { scale: number; inverted?: boolean }) {
+  const { data, size } = encode(text, { ecc: 'M', border: 4 });
   const width = size * options.scale;
   const pixels = new Uint8ClampedArray(width * width * 4);
 
@@ -112,52 +26,99 @@ function renderQrPixels(content: string, options: { scale: number; inverted?: bo
     }
   }
 
-  return { pixels, width, height: width };
+  return { pixels, width };
 }
 
-// The real jsQR, on the codes the app prints: the one test that proves the library reads what
-// `mushroomLogQrCode` draws, and not only that the wiring around it is right.
-describe('createJsQrDetector (with jsQR)', () => {
-  const content = mushroomLogQrContent(
-    'https://myko.example',
-    '0198a2b4-7c1e-7d3a-9f10-5b6c7d8e9f01',
-  );
+/**
+ * A page whose canvas gives back these pixels, whatever is drawn on it, and the video frame of the
+ * same size as the camera would show it.
+ */
+function stubPage({ pixels, width }: { pixels: Uint8ClampedArray; width: number }) {
+  const canvas = {
+    width: 0,
+    height: 0,
+    getContext: () => ({ drawImage: vi.fn(), getImageData: () => ({ data: pixels }) }),
+  };
+  const createElement = vi.fn(() => canvas);
+  vi.stubGlobal('document', { createElement });
 
-  it('reads a printed label', async () => {
-    const detector = await createJsQrDetector({
-      createFrameCanvas: () => fakeCanvas(renderQrPixels(content, { scale: 6 })).canvas,
-    });
+  return {
+    canvas,
+    createElement,
+    frame: { videoWidth: width, videoHeight: width } as HTMLVideoElement,
+  };
+}
 
-    expect(await detector?.detect(FRAME)).toBe(content);
+describe('createJsQrDetector', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.doUnmock('jsqr');
+    vi.resetModules();
   });
 
-  it('reads a light code on a dark ground', async () => {
-    const detector = await createJsQrDetector({
-      createFrameCanvas: () =>
-        fakeCanvas(renderQrPixels(content, { scale: 6, inverted: true })).canvas,
-    });
+  it.each([
+    ['a printed label', { scale: 6 }],
+    ['a light code on a dark ground', { scale: 6, inverted: true }],
+    ['a code shown small, as at arm length', { scale: 3 }],
+  ])('reads %s', async (_name, options) => {
+    const { frame } = stubPage(renderQrPixels(content, options));
+    const detector = await createJsQrDetector();
 
-    expect(await detector?.detect(FRAME)).toBe(content);
-  });
-
-  it('reads a code shown small, as at arm length', async () => {
-    const detector = await createJsQrDetector({
-      createFrameCanvas: () => fakeCanvas(renderQrPixels(content, { scale: 3 })).canvas,
-    });
-
-    expect(await detector?.detect(FRAME)).toBe(content);
+    expect(await detector?.detect(frame)).toBe(content);
   });
 
   it('finds nothing on a blank frame', async () => {
-    const blank = {
+    const { frame } = stubPage({
       pixels: new Uint8ClampedArray(200 * 200 * 4).fill(255),
       width: 200,
-      height: 200,
-    };
-    const detector = await createJsQrDetector({
-      createFrameCanvas: () => fakeCanvas(blank).canvas,
     });
+    const detector = await createJsQrDetector();
 
-    expect(await detector?.detect(FRAME)).toBeUndefined();
+    expect(await detector?.detect(frame)).toBeUndefined();
+  });
+
+  it('does not decode a frame before the camera has started', async () => {
+    stubPage(renderQrPixels(content, { scale: 6 }));
+    const detector = await createJsQrDetector();
+
+    expect(await detector?.detect({ videoWidth: 0, videoHeight: 0 } as HTMLVideoElement)).toBe(
+      undefined,
+    );
+  });
+
+  it('draws a large frame small enough to decode between two frames', async () => {
+    const { canvas } = stubPage({ pixels: new Uint8ClampedArray(640 * 360 * 4), width: 640 });
+    const detector = await createJsQrDetector();
+
+    await detector?.detect({ videoWidth: 1920, videoHeight: 1080 } as HTMLVideoElement);
+
+    expect([canvas.width, canvas.height]).toEqual([640, 360]);
+  });
+
+  it('makes the canvas once, not at every frame', async () => {
+    const { createElement, frame } = stubPage(renderQrPixels(content, { scale: 6 }));
+    const detector = await createJsQrDetector();
+
+    await detector?.detect(frame);
+    await detector?.detect(frame);
+
+    expect(createElement).toHaveBeenCalledOnce();
+  });
+
+  it('has no detector when the page has no canvas', async () => {
+    vi.stubGlobal('document', undefined);
+
+    expect(await createJsQrDetector()).toBeUndefined();
+  });
+
+  it('has no detector when the library does not load', async () => {
+    stubPage(renderQrPixels(content, { scale: 6 }));
+    vi.resetModules();
+    vi.doMock('jsqr', () => {
+      throw new Error('Failed to fetch dynamically imported module');
+    });
+    const { createJsQrDetector: createWithoutLibrary } = await import('./jsQrDetector');
+
+    expect(await createWithoutLibrary()).toBeUndefined();
   });
 });

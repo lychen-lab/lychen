@@ -5,6 +5,7 @@ import {
   LABEL_SHEET_SIZE,
   type LabelSheetSize,
   labelSheetLayout,
+  labelTextFontSizeMm,
   paginateLabels,
 } from './labelSheetLayout';
 
@@ -137,5 +138,34 @@ describe('paginateLabels', () => {
     const [page] = paginateLabels(logs, labelSheetLayout(LABEL_SHEET_SIZE.Compact));
 
     expect(page!.labels[1]!.item).toBe(logs[1]);
+  });
+});
+
+describe('labelTextFontSizeMm', () => {
+  const box = { widthMm: 18.3, heightMm: 21.4 };
+
+  it('fills the width of the box with a short label, and shrinks for a longer one', () => {
+    expect(labelTextFontSizeMm('B-012', box)).toBeCloseTo(18.3 / (5 * 0.62), 5);
+    expect(labelTextFontSizeMm('B-0123456', box)).toBeLessThan(labelTextFontSizeMm('B-012', box));
+  });
+
+  it('is never taller than half of the box, however short the label', () => {
+    expect(labelTextFontSizeMm('A', box)).toBe(21.4 / 2);
+    expect(labelTextFontSizeMm('', box)).toBe(21.4 / 2);
+  });
+
+  it('never goes below the legible minimum, so that a very long label wraps instead', () => {
+    expect(labelTextFontSizeMm('Zone-Nord-Chene-012345678', box)).toBe(1.5);
+  });
+
+  it('counts a character with an accent or an emoji once', () => {
+    expect(labelTextFontSizeMm('Chêne', box)).toBe(labelTextFontSizeMm('Chene', box));
+    expect(labelTextFontSizeMm('🍄🍄', box)).toBe(labelTextFontSizeMm('ab', box));
+  });
+
+  it.each(SIZES)('keeps an ordinary label legible on a %s label', (size) => {
+    const { text } = labelSheetLayout(size);
+
+    expect(labelTextFontSizeMm('B-0123', text)).toBeGreaterThan(1.5);
   });
 });

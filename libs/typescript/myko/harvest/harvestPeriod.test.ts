@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { HARVEST_PERIOD, getHarvestPeriodRange } from './HarvestPeriod';
+import { HARVEST_PERIOD, getHarvestPeriodRange } from './harvestPeriod';
 
 // Months are 0-based in Date: new Date(2026, 10, 27) is 27 November 2026, in local time.
 describe('getHarvestPeriodRange', () => {
