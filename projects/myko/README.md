@@ -29,8 +29,6 @@ deployment. None of them is needed by the tests (`.env.test`, `actingAs()`).
 | `ZITADEL_DOMAIN`                             | Zitadel instance that issues the users' tokens.                                                                                                                                      |
 | `ZITADEL_CLIENT_ID`, `ZITADEL_CLIENT_SECRET` | The API's Zitadel application (token introspection).                                                                                                                                 |
 | `ZITADEL_MTOM_PAT`                           | Personal access token of the machine user that reads Zitadel users.                                                                                                                  |
-| `ZITADEL_PROJECT_ID`                         | Zitadel project of Myko (declared, not read yet).                                                                                                                                    |
-| `JWT_SECRET`, `JWT_ALGORITHM`                | Declared as in Flora, not read yet (Mercure, later).                                                                                                                                 |
 
 ## App (`projects/myko/app`, moon id `myko-app`)
 

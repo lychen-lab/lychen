@@ -12,8 +12,6 @@ use Lychen\UtilZitadelBundle\Abstract\AbstractZitadelUser;
  */
 #[ORM\Entity(repositoryClass: PersonRepository::class)]
 #[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_AUTH_ID', fields: ['authId'])]
-#[ORM\HasLifecycleCallbacks]
 class Person extends AbstractZitadelUser
 {
-    // Its relations (zones, strains) are added with their entities.
 }

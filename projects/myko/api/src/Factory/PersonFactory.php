@@ -25,9 +25,4 @@ final class PersonFactory extends PersistentObjectFactory
             'email' => faker()->email(),
         ];
     }
-
-    protected function initialize(): static
-    {
-        return $this;
-    }
 }

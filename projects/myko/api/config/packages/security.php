@@ -10,7 +10,7 @@ return static function (ContainerConfigurator $containerConfigurator): void {
     $containerConfigurator->extension('security', [
         'access_control' => [
             [
-                'path' => '^/api/docs',
+                'path' => '^/api/docs(\\.|/|$)',
                 'roles' => 'PUBLIC_ACCESS',
             ],
             // Everything else under /api needs a user, whatever the resource declares:
