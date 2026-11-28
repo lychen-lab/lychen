@@ -34,8 +34,9 @@ export function useItemSelection(visibleIds: MaybeRefOrGetter<readonly string[]>
   /** Selects the whole list, or unselects it when it is all selected. */
   function toggleAll(): void {
     const next = new Set(selected.value);
+    const unselect = allSelected.value;
     for (const id of toValue(visibleIds)) {
-      if (allSelected.value) {
+      if (unselect) {
         next.delete(id);
       } else {
         next.add(id);

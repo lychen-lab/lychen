@@ -108,8 +108,20 @@ describe('useQrScanner', () => {
     expect(onScan).toHaveBeenCalledTimes(3);
   });
 
-  it('keeps scanning after a frame that cannot be read, and waits for the video to have one', async () => {
-    const detect = stubDetector(new Error('bad frame'), 'B');
+  it('keeps scanning after a frame that cannot be read', async () => {
+    stubDetector(new Error('bad frame'), 'B');
+    stubCamera();
+    const { scanner, onScan } = setup();
+
+    await scanner.start();
+    await vi.advanceTimersByTimeAsync(FRAME_MS * 2);
+
+    expect(onScan).toHaveBeenCalledExactlyOnceWith('B');
+    expect(scanner.state.value).toBe(QR_SCANNER_STATE.Scanning);
+  });
+
+  it('waits for the video to have a frame before reading', async () => {
+    const detect = stubDetector('B');
     stubCamera();
     const { scanner, video, onScan } = setup(fakeVideo(0));
 
@@ -118,9 +130,8 @@ describe('useQrScanner', () => {
     expect(detect).not.toHaveBeenCalled();
 
     video.readyState = 4;
-    await vi.advanceTimersByTimeAsync(FRAME_MS * 2);
+    await vi.advanceTimersByTimeAsync(FRAME_MS);
     expect(onScan).toHaveBeenCalledExactlyOnceWith('B');
-    expect(scanner.state.value).toBe(QR_SCANNER_STATE.Scanning);
   });
 
   describe('when the camera cannot be used', () => {
@@ -151,9 +162,21 @@ describe('useQrScanner', () => {
       expect(getUserMedia).not.toHaveBeenCalled();
     });
 
+    it('says a browser without the camera API does not support it', async () => {
+      stubDetector('B');
+      vi.stubGlobal('navigator', {});
+      vi.stubGlobal('isSecureContext', true);
+      const { scanner } = setup();
+
+      await scanner.start();
+
+      expect(scanner.problem.value).toBe(CAMERA_PROBLEM.Unsupported);
+    });
+
     it('does not light the camera when nothing can read the QR codes', async () => {
       // No `BarcodeDetector`, and no page to draw the frames for jsQR: nothing reads them.
       vi.stubGlobal('BarcodeDetector', undefined);
+      vi.stubGlobal('document', undefined);
       const { getUserMedia } = stubCamera();
       const { scanner } = setup();
 
@@ -163,29 +186,40 @@ describe('useQrScanner', () => {
       expect(getUserMedia).not.toHaveBeenCalled();
     });
 
-    it('lets the camera go when the video cannot play, and tries again when started again', async () => {
+    it('lets the camera go when the video cannot play', async () => {
       stubDetector('B');
       const { track } = stubCamera();
       const video = fakeVideo();
-      video.play.mockRejectedValueOnce(new Error('interrupted'));
+      video.play.mockRejectedValue(new Error('interrupted'));
       const { scanner } = setup(video);
 
       await scanner.start();
+
       expect(scanner.problem.value).toBe(CAMERA_PROBLEM.Unknown);
       expect(track.stop).toHaveBeenCalledOnce();
       expect(video.srcObject).toBeNull();
+    });
 
+    it('forgets the problem when started again', async () => {
+      stubDetector('B');
+      stubCamera({ error: 'NotAllowedError' });
+      const { scanner } = setup();
       await scanner.start();
+      expect(scanner.problem.value).toBe(CAMERA_PROBLEM.Denied);
+
+      stubCamera();
+      await scanner.start();
+
       expect(scanner.problem.value).toBeUndefined();
       expect(scanner.state.value).toBe(QR_SCANNER_STATE.Scanning);
     });
   });
 
   describe('stop', () => {
-    it('lets the camera go and reads no more, and the scanner can start again', async () => {
+    it('lets the camera go and reads no more', async () => {
       const detect = stubDetector('B');
-      const { track, getUserMedia } = stubCamera();
-      const { scanner, video, onScan } = setup();
+      const { track } = stubCamera();
+      const { scanner, video } = setup();
 
       await scanner.start();
       scanner.stop();
@@ -196,18 +230,29 @@ describe('useQrScanner', () => {
       expect(video.srcObject).toBeNull();
       expect(scanner.state.value).toBe(QR_SCANNER_STATE.Idle);
       expect(detect).not.toHaveBeenCalled();
+    });
+
+    it('can start again after a stop, and reports a code again', async () => {
+      stubDetector('B');
+      const { getUserMedia } = stubCamera();
+      const { scanner, onScan } = setup();
 
       await scanner.start();
       await vi.advanceTimersByTimeAsync(FRAME_MS);
+      scanner.stop();
+      await scanner.start();
+      await vi.advanceTimersByTimeAsync(FRAME_MS);
+
       expect(getUserMedia).toHaveBeenCalledTimes(2);
-      expect(onScan).toHaveBeenCalledExactlyOnceWith('B');
+      expect(onScan).toHaveBeenCalledTimes(2);
     });
 
     it('lets the camera go when it answers after the stop', async () => {
       stubDetector('B');
-      const { track } = stubCamera();
+      const track = { stop: vi.fn() };
       const camera = Promise.withResolvers<MediaStream>();
       vi.stubGlobal('navigator', { mediaDevices: { getUserMedia: () => camera.promise } });
+      vi.stubGlobal('isSecureContext', true);
       const { scanner, video } = setup();
 
       const starting = scanner.start();

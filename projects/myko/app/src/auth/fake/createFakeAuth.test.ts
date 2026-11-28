@@ -30,17 +30,23 @@ describe('createFakeAuth', () => {
     vi.unstubAllGlobals();
   });
 
-  it('signs a fake user in, restores it after a reload and signs it out', async () => {
+  it('signs a fake user in and out', async () => {
     const auth = createFakeAuth();
     expect(auth.isAuthenticated.value).toBe(false);
 
     await auth.signIn();
     expect(auth.userName.value).toBe('Dev Myko');
     expect(auth.getAccessToken()).toBeUndefined();
-    expect(createFakeAuth().isAuthenticated.value).toBe(true);
 
     await auth.signOut();
     expect(auth.isAuthenticated.value).toBe(false);
+  });
+
+  it('restores the session after a reload, until it signs out', async () => {
+    await createFakeAuth().signIn();
+    expect(createFakeAuth().isAuthenticated.value).toBe(true);
+
+    await createFakeAuth().signOut();
     expect(localStorage.getItem(STORAGE_KEY)).toBeNull();
     expect(createFakeAuth().isAuthenticated.value).toBe(false);
   });

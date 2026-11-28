@@ -15,7 +15,7 @@ const config: UserConfig = {
   plugins: [
     tailwindcss(),
     // The fake login's switch is resolved at build time, never at runtime: a production build
-    // replaces it with undefined, so neither the variable nor the fake login reach dist/.
+    // replaces it with undefined, so neither the variable nor the fake login reach the bundle.
     EnvRuntime({ exclude: ['VITE_MYKO_FAKE_AUTH'] }),
     // mkcert downloads and executes a shared binary; concurrent vitest/CI workers race on it (ETXTBSY) and dev certs are pointless there
     !process.env.VITEST &&

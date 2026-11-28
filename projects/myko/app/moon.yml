@@ -5,7 +5,6 @@ dependsOn:
   - vue-components-core
   - vue-i18n
   - vue-icons
-  - vue-myko
   - vue-zitadel
 id: myko-app
 language: typescript

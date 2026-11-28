@@ -1,5 +1,7 @@
 import type { RouteName } from '@/router/routeNames';
 
+import type frFr from './fr-FR';
+
 const titles: Partial<Record<RouteName, string>> = {
   logs: 'Logs',
   log_new: 'New log',
@@ -20,4 +22,4 @@ const titles: Partial<Record<RouteName, string>> = {
 export default {
   titles,
   coming_soon: 'This screen is coming soon.',
-};
+} satisfies typeof frFr;
