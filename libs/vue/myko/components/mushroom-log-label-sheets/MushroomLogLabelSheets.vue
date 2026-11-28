@@ -75,10 +75,7 @@ import MushroomLogQrCode from '../mushroom-log-qr-code/MushroomLogQrCode.vue';
 const props = defineProps<{
   logs: readonly { uuid: string; label: string }[];
   size: LabelSheetSize;
-  /**
-   * The origin the printed labels must open: `getMushroomLogQrOrigin()` in the app. Without one
-   * (a production build without `VITE_MYKO_APP_URL`), the screen shows no sheet and prints none.
-   */
+  /** The origin the printed labels must open: `getMushroomLogQrOrigin()` in the app. */
   appOrigin: string;
   qrTitle: (label: string) => string;
   sheetTitle: (pageNumber: number, pageCount: number) => string;

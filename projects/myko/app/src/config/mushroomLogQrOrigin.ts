@@ -7,8 +7,8 @@ import { resolveMushroomLogQrOrigin } from '@lychen/typescript-myko/qr/mushroomL
  * (projects/myko/CLAUDE.md, "App conventions").
  *
  * In development, an unset value falls back to the origin the app runs on. A production build has
- * no fallback, as a printed label is for good: unset, this is undefined, and the labels screen
- * refuses to print.
+ * no fallback, as a printed label is for good: unset, this is undefined, and there is no origin to
+ * print on a label.
  */
 export function getMushroomLogQrOrigin(): string | undefined {
   return resolveMushroomLogQrOrigin(

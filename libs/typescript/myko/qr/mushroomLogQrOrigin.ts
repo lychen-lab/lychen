@@ -7,16 +7,13 @@
  * address; anything else (unset, empty, blanks, the `${MYKO_APP_URL}` an image's entrypoint leaves
  * when the variable is not in the container's environment, a path-only value, `javascript:…`) falls
  * back to `fallbackOrigin`, the origin the app runs on in local runs. Without a fallback (a
- * production build: a printed label is for good), there is no origin, and no label to print.
+ * production build: a printed label is for good), there is no origin to print on a label.
  */
 export function resolveMushroomLogQrOrigin(
   configured: string | undefined,
   fallbackOrigin: string | undefined,
 ): string | undefined {
-  if (fallbackOrigin === undefined) {
-    return httpOrigin(configured);
-  }
-  return httpOrigin(configured) ?? new URL(fallbackOrigin).origin;
+  return httpOrigin(configured) ?? httpOrigin(fallbackOrigin);
 }
 
 function httpOrigin(value: string | undefined): string | undefined {

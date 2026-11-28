@@ -80,8 +80,12 @@ const config: UserConfig = {
  * shell), so that no build mode, however it is set, can turn it into a bundle.
  */
 function refuseFakeAuthInBuild({ command, mode }: ConfigEnv): void {
+  if (command !== 'build') {
+    return;
+  }
+
   const env = loadEnv(mode, import.meta.dirname, 'VITE_');
-  if (command === 'build' && env.VITE_MYKO_FAKE_AUTH === 'true') {
+  if (env.VITE_MYKO_FAKE_AUTH === 'true') {
     throw new Error(
       'VITE_MYKO_FAKE_AUTH=true is for `vite dev` only: unset it to build (projects/myko/README.md).',
     );

@@ -111,7 +111,6 @@ export function labelSheetLayout(size: LabelSheetSize): LabelSheetLayout {
 
   // The QR code's quiet zone keeps the text away from its modules: the text starts right after it.
   const qrSideMm = heightMm;
-  const textXMm = qrSideMm;
 
   return {
     size,
@@ -122,9 +121,9 @@ export function labelSheetLayout(size: LabelSheetSize): LabelSheetLayout {
     labelsPerSheet: cells.length,
     qr: { sideMm: qrSideMm, xMm: 0, yMm: 0 },
     text: {
-      xMm: textXMm,
+      xMm: qrSideMm,
       yMm: paddingMm,
-      widthMm: roundToHundredth(widthMm - textXMm - paddingMm),
+      widthMm: roundToHundredth(widthMm - qrSideMm - paddingMm),
       heightMm: roundToHundredth(heightMm - 2 * paddingMm),
     },
     cells,

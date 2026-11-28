@@ -53,7 +53,7 @@ sign-in is not configured.
 | ----------------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------- |
 | `APP_ID`                      | `VITE_APP_ID`                      | The application's id in the Lychen ecosystem.                                                  |
 | `MYKO_API_HOST`               | `VITE_MYKO_API_HOST`               | Base URL of the Myko API (`projects/myko/api`), e.g. `https://localhost:8082`. Not called yet. |
-| `MYKO_APP_URL`                | `VITE_MYKO_APP_URL`                | Origin of the QR codes' address. Unset in production: no label prints. See below.              |
+| `MYKO_APP_URL`                | `VITE_MYKO_APP_URL`                | Origin of the QR codes' address. Required in production. See below.                            |
 | `ZITADEL_ISSUER`              | `VITE_ZITADEL_ISSUER`              | URL of the Zitadel instance (OIDC issuer).                                                     |
 | `ZITADEL_CLIENT_ID`           | `VITE_ZITADEL_CLIENT_ID`           | Client id of Myko's Zitadel application (PKCE, user agent).                                    |
 | `ZITADEL_PROJECT_RESOURCE_ID` | `VITE_ZITADEL_PROJECT_RESOURCE_ID` | Resource id of the Zitadel project holding that application (audience and roles).              |
@@ -63,14 +63,13 @@ sign-in is not configured.
 
 A label's QR code holds `<origin>/l/<log uuid>`, and that address never changes once printed. Set
 `MYKO_APP_URL` to the address the labels must open for good (the production origin, say
-`https://myko.lychen.org`): a label printed from a laptop or a staging build then still opens the real
-app. The app is served at the root of its domain (`<origin>/`, never `<origin>/myko/`): the QR code
+`https://myko.lychen.org`). The app is served at the root of its domain (`<origin>/`, never `<origin>/myko/`): the QR code
 holds the origin alone, and `/l/<log uuid>` must be one of the app's routes there.
 
-Unset (or not an http(s) address), a production build has no origin for the QR codes, and the labels
-screen refuses to print: a label printed with the wrong address would be lost for good. Only
-`moon myko-app:dev` falls back to the origin the app runs on, for local runs. The screens read it
-through `getMushroomLogQrOrigin()` (`src/config/mushroomLogQrOrigin.ts`).
+Unset (or not an http(s) address), a production build has no origin for the QR codes:
+`getMushroomLogQrOrigin()` (`src/config/mushroomLogQrOrigin.ts`) is `undefined`, and a screen that
+prints labels must print none, as a label printed with the wrong address would be lost for good.
+Only `moon myko-app:dev` falls back to the origin the app runs on, for local runs.
 
 ### Signing in without Zitadel
 
@@ -117,14 +116,14 @@ values below exist). Everything else is in place, so that Nathan's answer only f
    the domain pointed at the container's port 80 (a suggestion, any host works:
    `staging.myko.lychen.org`). Its environment gets the variables of the table above:
 
-   | Variable                      | Staging value                                                                        |
-   | ----------------------------- | ------------------------------------------------------------------------------------ |
-   | `APP_ID`                      | `myko-app` (only hides the app from the ecosystem menu, which Myko has none of yet)  |
-   | `MYKO_API_HOST`               | the staging API's URL (a suggestion: `https://staging.api.myko.lychen.org`)          |
-   | `MYKO_APP_URL`                | unset on staging (no label prints there); production only ("Origin of the QR codes") |
-   | `ZITADEL_ISSUER`              | the Zitadel instance's URL                                                           |
-   | `ZITADEL_CLIENT_ID`           | step 1                                                                               |
-   | `ZITADEL_PROJECT_RESOURCE_ID` | step 1                                                                               |
+   | Variable                      | Staging value                                                                                   |
+   | ----------------------------- | ----------------------------------------------------------------------------------------------- |
+   | `APP_ID`                      | `myko-app` (only hides the app from the ecosystem menu, which Myko has none of yet)             |
+   | `MYKO_API_HOST`               | the staging API's URL (a suggestion: `https://staging.api.myko.lychen.org`)                     |
+   | `MYKO_APP_URL`                | unset on staging (no origin for the QR codes there); production only ("Origin of the QR codes") |
+   | `ZITADEL_ISSUER`              | the Zitadel instance's URL                                                                      |
+   | `ZITADEL_CLIENT_ID`           | step 1                                                                                          |
+   | `ZITADEL_PROJECT_RESOURCE_ID` | step 1                                                                                          |
 
 3. **GitHub**, in the `staging` environment: the compose's id as the secret `MYKO_APP_DOKPLOY_ID`,
    and the app's address as the variable `MYKO_APP_URL` (the pipeline's version check reads it; it is

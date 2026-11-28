@@ -104,13 +104,8 @@ export function useQrScanner(options: UseQrScannerOptions) {
 
     state.value = QR_SCANNER_STATE.Starting;
 
-    let detector: QrDetector | undefined;
-    try {
-      detector = await createQrDetector();
-    } catch {
-      // A detector that cannot even be made is no better than none.
-      detector = undefined;
-    }
+    // A detector that cannot even be made is no better than none.
+    const detector = await createQrDetector().catch(() => undefined);
     if (mine !== session) {
       return;
     }

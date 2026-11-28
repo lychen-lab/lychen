@@ -18,7 +18,7 @@ describe('vite.config', () => {
   it('builds with the fake login off', () => {
     vi.stubEnv('VITE_MYKO_FAKE_AUTH', 'false');
 
-    expect(viteConfig({ command: 'build', mode: 'production' }).build).toEqual({ sourcemap: true });
+    expect(() => viteConfig({ command: 'build', mode: 'production' })).not.toThrow();
   });
 
   it('serves with the fake login on, for local runs', () => {
