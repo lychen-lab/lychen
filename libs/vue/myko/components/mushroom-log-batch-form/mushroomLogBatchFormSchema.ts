@@ -1,6 +1,6 @@
 import * as z from 'zod';
 
-import { MUSHROOM_LOG_BATCH_NUMBERING_BOUNDS as BOUNDS } from '@lychen/typescript-front-model-business/mushroom/MushroomLogBatchLabels';
+import { MUSHROOM_LOG_BATCH_NUMBERING_BOUNDS as BOUNDS } from '@lychen/typescript-myko/labels/mushroomLogBatchLabels';
 
 import { optionalChoice, requiredChoice, type Translate } from '../form-field/fieldSchemas';
 import type { inoculationFormSchema } from '../mushroom-log-inoculation-form/inoculationFormSchema';

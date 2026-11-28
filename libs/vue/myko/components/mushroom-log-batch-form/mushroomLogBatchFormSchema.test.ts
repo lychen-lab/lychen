@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { MUSHROOM_LOG_BATCH_NUMBERING_BOUNDS as BOUNDS } from '@lychen/typescript-front-model-business/mushroom/MushroomLogBatchLabels';
+import { MUSHROOM_LOG_BATCH_NUMBERING_BOUNDS as BOUNDS } from '@lychen/typescript-myko/labels/mushroomLogBatchLabels';
 
 import {
   inoculationFormInitialValues,
