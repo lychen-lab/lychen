@@ -1,3 +1,5 @@
+import type frFr from './fr-FR';
+
 export default {
   mycologist: {
     title: 'Mycologist',
@@ -33,4 +35,4 @@ export default {
       },
     },
   },
-};
+} satisfies typeof frFr;

@@ -1,3 +1,5 @@
+import type frFr from './fr-FR';
+
 export default {
   label_label: 'Label',
   label_placeholder: 'For example B-012',
@@ -15,4 +17,4 @@ export default {
   notes_label: 'Notes (optional)',
   submit_create: 'Create log',
   submit_edit: 'Save',
-};
+} satisfies typeof frFr;

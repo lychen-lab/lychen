@@ -9,8 +9,10 @@
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 
+import { useTitle } from '@vueuse/core';
+
+import { TITLE_TEMPLATE } from '@lychen/typescript-myko/constants/App';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import { useDocumentTitle } from '@lychen/vue-myko/composables/use-document-title/useDocumentTitle';
 
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
 
@@ -20,5 +22,5 @@ const route = useRoute();
 
 const title = computed(() => t(`titles.${String(route.name)}`));
 
-useDocumentTitle(title);
+useTitle(title, { titleTemplate: TITLE_TEMPLATE });
 </script>

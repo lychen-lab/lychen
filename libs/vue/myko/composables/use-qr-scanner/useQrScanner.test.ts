@@ -206,18 +206,14 @@ describe('useQrScanner', () => {
     it('lets the camera go when it answers after the stop', async () => {
       stubDetector('B');
       const { track } = stubCamera();
-      let answer: (stream: MediaStream) => void = () => {};
-      vi.stubGlobal('navigator', {
-        mediaDevices: {
-          getUserMedia: () => new Promise<MediaStream>((resolve) => (answer = resolve)),
-        },
-      });
+      const camera = Promise.withResolvers<MediaStream>();
+      vi.stubGlobal('navigator', { mediaDevices: { getUserMedia: () => camera.promise } });
       const { scanner, video } = setup();
 
       const starting = scanner.start();
       await vi.advanceTimersByTimeAsync(0);
       scanner.stop();
-      answer({ getTracks: () => [track] } as unknown as MediaStream);
+      camera.resolve({ getTracks: () => [track] } as unknown as MediaStream);
       await starting;
 
       expect(track.stop).toHaveBeenCalledOnce();

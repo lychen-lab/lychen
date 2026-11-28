@@ -1,5 +1,6 @@
 import type { FungusSpeciesCode } from '@lychen/typescript-myko/constants/FungusSpecies';
 import type { WoodSpeciesCode } from '@lychen/typescript-myko/constants/WoodSpecies';
+import type frFr from './fr-FR';
 
 // Typed on the codes: a species without its translation is a type error.
 const fungusSpecies: Record<FungusSpeciesCode, string> = {
@@ -35,4 +36,4 @@ const woodSpecies: Record<WoodSpeciesCode, string> = {
 export default {
   fungus_species: fungusSpecies,
   wood_species: woodSpecies,
-};
+} satisfies typeof frFr;

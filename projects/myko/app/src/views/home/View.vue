@@ -24,9 +24,11 @@
 </template>
 
 <script lang="ts" setup>
+import { useTitle } from '@vueuse/core';
+
+import { TITLE_TEMPLATE } from '@lychen/typescript-myko/constants/App';
 import { Button } from '@lychen/vue-components-core/button';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import { useDocumentTitle } from '@lychen/vue-myko/composables/use-document-title/useDocumentTitle';
 
 import { useAuth } from '@/auth';
 
@@ -36,5 +38,5 @@ const { t } = useI18nExtended({ messages: MESSAGES, rootKey: TRANSLATION_KEY, pr
 
 const auth = useAuth();
 
-useDocumentTitle(() => t('page_title'));
+useTitle(() => t('page_title'), { titleTemplate: TITLE_TEMPLATE });
 </script>

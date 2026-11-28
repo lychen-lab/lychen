@@ -1,3 +1,5 @@
+import type frFr from './fr-FR';
+
 export default {
   prefix_label: 'Start of the label',
   prefix_placeholder: 'For example B-',
@@ -30,4 +32,4 @@ export default {
   quantity_invalid: 'Enter a whole number, at least 1.',
   submit: 'Create the series',
   submit_count: 'Create {count} log | Create {count} logs',
-};
+} satisfies typeof frFr;
