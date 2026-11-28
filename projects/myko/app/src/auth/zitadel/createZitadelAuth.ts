@@ -9,8 +9,9 @@ import { SIGN_IN_SCREEN_ROUTE_META, installSignInScreenGuard } from '../signInGu
 export function createZitadelAuth(): Auth {
   const { oidcAuth } = zitadelAuth;
 
-  const isConfigured = Boolean(
-    import.meta.env.VITE_ZITADEL_ISSUER && import.meta.env.VITE_ZITADEL_CLIENT_ID,
+  const isConfigured = isZitadelConfigured(
+    import.meta.env.VITE_ZITADEL_ISSUER,
+    import.meta.env.VITE_ZITADEL_CLIENT_ID,
   );
 
   return {
@@ -41,4 +42,24 @@ export function createZitadelAuth(): Auth {
       }
     },
   };
+}
+
+/**
+ * Zitadel is configured when its issuer is an http(s) address and its client id is set. The
+ * `${ZITADEL_ISSUER}` and `${ZITADEL_CLIENT_ID}` that `config.js` keeps when the container has no
+ * such variables are not values: without them, the sign-in screen says that sign-in is not
+ * configured, instead of a blank page.
+ */
+function isZitadelConfigured(issuer: string | undefined, clientId: string | undefined): boolean {
+  const client = clientId?.trim();
+  if (!client || client.includes('${')) {
+    return false;
+  }
+
+  try {
+    const { protocol } = new URL(issuer?.trim() ?? '');
+    return protocol === 'http:' || protocol === 'https:';
+  } catch {
+    return false;
+  }
 }

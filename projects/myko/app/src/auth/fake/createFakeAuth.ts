@@ -1,4 +1,7 @@
 import { computed, ref } from 'vue';
+import type { Router } from 'vue-router';
+
+import { ROUTE_NAME } from '@/router/routeNames';
 
 import type { Auth } from '../Auth';
 import { SIGN_IN_SCREEN_ROUTE_META, installSignInScreenGuard } from '../signInGuard';
@@ -14,6 +17,7 @@ const FAKE_USER_NAME = 'Dev Myko';
 export function createFakeAuth(): Auth {
   const user = ref<string | undefined>(readUser());
   const isAuthenticated = computed(() => user.value !== undefined);
+  let appRouter: Router | undefined;
 
   return {
     isConfigured: true,
@@ -25,11 +29,15 @@ export function createFakeAuth(): Auth {
       user.value = FAKE_USER_NAME;
       writeUser(user.value);
     },
+    // Zitadel leaves the app to sign out; the fake login stays in it, so it goes to the sign-in
+    // screen itself instead of leaving a signed-out visitor on the screen they were on.
     async signOut() {
       user.value = undefined;
       writeUser(undefined);
+      await appRouter?.push({ name: ROUTE_NAME.SignIn });
     },
     async startup(router) {
+      appRouter = router;
       installSignInScreenGuard(router, () => isAuthenticated.value);
     },
   };
