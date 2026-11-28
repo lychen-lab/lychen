@@ -31,10 +31,8 @@ export interface Inoculation {
   updatedAt?: Date;
 }
 
-/** What the inoculation form gives. */
+/** What the inoculation fields give: the screen adds the log they apply to. */
 export interface InoculationInput {
-  /** Only its `id` is sent. */
-  mushroomLog: WithRequired<NonNullable<Inoculation['mushroomLog']>, 'id'>;
   /** Only its `id` is sent. */
   strain: WithRequired<NonNullable<Inoculation['strain']>, 'id'>;
   inoculatedAt: NonNullable<Inoculation['inoculatedAt']>;

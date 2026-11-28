@@ -1,9 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  MUSHROOM_LOG_BATCH_MAX_COUNT,
-  MUSHROOM_LOG_BATCH_MAX_DIGITS,
-  isValidMushroomLogBatchNumbering,
+  MUSHROOM_LOG_BATCH_NUMBERING_BOUNDS as BOUNDS,
   mushroomLogBatchLabels,
 } from './MushroomLogBatchLabels';
 
@@ -56,40 +54,32 @@ describe('mushroomLogBatchLabels', () => {
     expect(new Set(labels).size).toBe(200);
   });
 
+  it('accepts the bounds themselves', () => {
+    expect(
+      mushroomLogBatchLabels({
+        prefix: '',
+        startNumber: 0,
+        count: BOUNDS.count.max,
+        digits: BOUNDS.digits.max,
+      }),
+    ).toHaveLength(BOUNDS.count.max);
+    expect(mushroomLogBatchLabels({ prefix: 'B', startNumber: 1, count: 1, digits: 1 })).toEqual([
+      'B1',
+    ]);
+  });
+
   it.each([
     ['no log', { startNumber: 1, count: 0, digits: 3 }],
     ['a negative count', { startNumber: 1, count: -2, digits: 3 }],
     ['a fractional count', { startNumber: 1, count: 2.5, digits: 3 }],
-    ['too many logs', { startNumber: 1, count: MUSHROOM_LOG_BATCH_MAX_COUNT + 1, digits: 3 }],
+    ['too many logs', { startNumber: 1, count: BOUNDS.count.max + 1, digits: 3 }],
     ['a negative start', { startNumber: -1, count: 3, digits: 3 }],
     ['a fractional start', { startNumber: 1.5, count: 3, digits: 3 }],
     ['no digit', { startNumber: 1, count: 3, digits: 0 }],
-    ['too many digits', { startNumber: 1, count: 3, digits: MUSHROOM_LOG_BATCH_MAX_DIGITS + 1 }],
+    ['too many digits', { startNumber: 1, count: 3, digits: BOUNDS.digits.max + 1 }],
     ['a number that is not one', { startNumber: Number.NaN, count: 3, digits: 3 }],
     ['an infinite count', { startNumber: 1, count: Number.POSITIVE_INFINITY, digits: 3 }],
   ])('makes no label for %s, so that a form shows no preview yet', (_, numbering) => {
     expect(mushroomLogBatchLabels({ prefix: 'B-', ...numbering })).toEqual([]);
-  });
-});
-
-describe('isValidMushroomLogBatchNumbering', () => {
-  it('accepts the limits themselves', () => {
-    expect(
-      isValidMushroomLogBatchNumbering({
-        prefix: '',
-        startNumber: 0,
-        count: MUSHROOM_LOG_BATCH_MAX_COUNT,
-        digits: MUSHROOM_LOG_BATCH_MAX_DIGITS,
-      }),
-    ).toBe(true);
-    expect(
-      isValidMushroomLogBatchNumbering({ prefix: 'B-', startNumber: 1, count: 1, digits: 1 }),
-    ).toBe(true);
-  });
-
-  it('rejects what makes no label', () => {
-    expect(
-      isValidMushroomLogBatchNumbering({ prefix: 'B-', startNumber: 1, count: 0, digits: 3 }),
-    ).toBe(false);
   });
 });

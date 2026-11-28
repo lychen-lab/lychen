@@ -1,5 +1,4 @@
 import { type ObjectValues } from '@lychen/typescript-utils/transformers/ObjectValues';
-import type { WithRequired } from '../WithRequired';
 import type { MushroomLog } from './MushroomLog';
 
 /** What a journal entry is about. */
@@ -32,10 +31,11 @@ export interface JournalEntry {
   createdAt?: Date;
 }
 
-/** What the journal form gives: any kind but the state change, which only the API writes. */
+/**
+ * What the journal form gives: any kind but the state change, which only the API writes. The screen
+ * adds the log it is written on.
+ */
 export interface JournalEntryInput {
-  /** Only its `id` is sent. */
-  mushroomLog: WithRequired<NonNullable<JournalEntry['mushroomLog']>, 'id'>;
   /** The API uses the current time when left out. */
   occurredAt?: JournalEntry['occurredAt'];
   kind: Exclude<NonNullable<JournalEntry['kind']>, typeof JOURNAL_ENTRY_KIND.StateChange>;

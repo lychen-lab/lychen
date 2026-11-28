@@ -42,6 +42,9 @@ export interface MushroomLog {
 /**
  * What the log form gives. The state is not part of it: a log is created `prepared` and the
  * lifecycle moves it.
+ *
+ * An optional field the person left blank is a key set to `undefined`, never a missing key: on an
+ * edit, the request clears it (`null`), and a mapper must not drop the key (`withoutUndefined`).
  */
 export interface MushroomLogInput {
   /** Only its `id` is sent. */

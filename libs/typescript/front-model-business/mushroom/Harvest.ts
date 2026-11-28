@@ -1,4 +1,3 @@
-import type { WithRequired } from '../WithRequired';
 import type { MushroomLog } from './MushroomLog';
 
 /**
@@ -16,10 +15,8 @@ export interface Harvest {
   createdAt?: Date;
 }
 
-/** What the harvest form gives. */
+/** What the harvest form gives: the screen adds the log it is weighed on. */
 export interface HarvestInput {
-  /** Only its `id` is sent. */
-  mushroomLog: WithRequired<NonNullable<Harvest['mushroomLog']>, 'id'>;
   harvestedAt: NonNullable<Harvest['harvestedAt']>;
   weightGrams: NonNullable<Harvest['weightGrams']>;
   notes?: Harvest['notes'];

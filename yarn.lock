@@ -3025,8 +3025,11 @@ __metadata:
     "@lychen/vue-components-core": "workspace:*"
     "@lychen/vue-composables": "workspace:*"
     "@lychen/vue-i18n": "workspace:*"
+    "@vee-validate/zod": "npm:^4.15.1"
+    vee-validate: "npm:^4.15.1"
     vue: "npm:^3.5.44"
     vue-i18n: "npm:^11.4.16"
+    zod: "npm:^4.6.7"
   languageName: unknown
   linkType: soft
 
