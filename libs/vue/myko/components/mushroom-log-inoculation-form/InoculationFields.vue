@@ -43,7 +43,6 @@
   <FormFieldNumber
     :name="`${namePrefix}quantity`"
     :label="t('quantity_label')"
-    :min="1"
   />
   <FormFieldText
     :name="`${namePrefix}notes`"

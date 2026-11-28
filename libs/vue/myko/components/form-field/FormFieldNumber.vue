@@ -7,16 +7,14 @@
       <FormLabel>{{ label }}</FormLabel>
       <NumberField
         :model-value="value"
-        :min="min"
-        :max="max"
+        :locale="locale"
+        :format-options="{ maximumFractionDigits: 0, useGrouping: false }"
         @update:model-value="handleChange"
       >
         <NumberFieldContent>
-          <NumberFieldDecrement />
           <FormControl>
             <NumberFieldInput />
           </FormControl>
-          <NumberFieldIncrement />
         </NumberFieldContent>
       </NumberField>
       <FormMessage />
@@ -35,11 +33,15 @@ import {
 import {
   NumberField,
   NumberFieldContent,
-  NumberFieldDecrement,
-  NumberFieldIncrement,
   NumberFieldInput,
 } from '@lychen/vue-components-core/number-field';
+import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 
-/** A number field of a form, empty for none. Its rules are the form's schema's. */
-defineProps<{ name: string; label: string; min?: number; max?: number }>();
+/**
+ * A field for a whole number, empty for none. It only reads the number (in the person's language,
+ * so `250,0` is 250): its bounds and its messages are the form's schema's.
+ */
+defineProps<{ name: string; label: string }>();
+
+const { locale } = useI18nExtended();
 </script>

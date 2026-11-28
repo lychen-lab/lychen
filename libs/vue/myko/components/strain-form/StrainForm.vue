@@ -19,7 +19,7 @@
       name="supplier"
       :label="t('supplier_label')"
     />
-    <FormFieldText
+    <FormFieldTextarea
       name="notes"
       :label="t('notes_label')"
     />
@@ -55,6 +55,7 @@ import { toFormSchema } from '../form-field/fieldSchemas';
 import { useSpeciesLabels } from '../../composables/use-species-labels/useSpeciesLabels';
 import FormFieldSelect from '../form-field/FormFieldSelect.vue';
 import FormFieldText from '../form-field/FormFieldText.vue';
+import FormFieldTextarea from '../form-field/FormFieldTextarea.vue';
 import { TRANSLATION_KEY, messages } from './i18n';
 import { strainFormSchema } from './strainFormSchema';
 

@@ -6,7 +6,7 @@ const schema = zoneFormSchema((key) => key);
 
 describe('zoneFormSchema', () => {
   it('gives the trimmed name, and no description when it is left blank', () => {
-    expect(schema.parse({ name: ' Sous-bois ', description: '  ' })).toEqual({
+    expect(schema.parse({ name: ' Sous-bois ', description: '  ' })).toStrictEqual({
       name: 'Sous-bois',
       description: undefined,
     });

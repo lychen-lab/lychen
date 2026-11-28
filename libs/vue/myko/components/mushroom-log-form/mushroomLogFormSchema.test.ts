@@ -14,7 +14,7 @@ const BLANK = {
 
 describe('mushroomLogFormSchema', () => {
   it('gives every field, as none when left blank, so that an edit can clear it', () => {
-    expect(schema.parse({ label: ' B-012 ', zone: 'z1', ...BLANK })).toEqual({
+    expect(schema.parse({ label: ' B-012 ', zone: 'z1', ...BLANK })).toStrictEqual({
       label: 'B-012',
       zone: { id: 'z1' },
       woodSpecies: undefined,

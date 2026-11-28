@@ -37,18 +37,17 @@ describe('mushroomLogBatchFormSchema', () => {
   });
 
   it('gives the numbering and the zone, without wood species nor inoculation', () => {
-    expect(schema.parse(VALUES)).toEqual({
+    expect(schema.parse(VALUES)).toStrictEqual({
       ...VALUES,
       zone: { id: 'z1' },
       woodSpecies: undefined,
-      inoculation: undefined,
     });
   });
 
   it('gives the inoculation every log gets, without any log', () => {
     const input = schema.parse({ ...VALUES, inoculation: inoculationFormInitialValues('s1') });
 
-    expect(input.inoculation).toEqual({
+    expect(input.inoculation).toStrictEqual({
       strain: { id: 's1' },
       method: 'dowels',
       inoculatedAt: new Date(2026, 2, 12),

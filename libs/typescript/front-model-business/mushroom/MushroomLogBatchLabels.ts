@@ -18,13 +18,19 @@ export type MushroomLogBatchNumbering = Pick<
   'prefix' | 'startNumber' | 'count' | 'digits'
 >;
 
-/** Whole numbers within `MUSHROOM_LOG_BATCH_NUMBERING_BOUNDS`. The prefix is free (may be empty). */
-function isValidNumbering(numbering: MushroomLogBatchNumbering): boolean {
-  return Object.entries(MUSHROOM_LOG_BATCH_NUMBERING_BOUNDS).every(([field, { min, max }]) => {
-    const value = numbering[field as keyof typeof MUSHROOM_LOG_BATCH_NUMBERING_BOUNDS];
+function isWithin(value: number, { min, max }: { min: number; max: number }): boolean {
+  return Number.isSafeInteger(value) && value >= min && value <= max;
+}
 
-    return Number.isSafeInteger(value) && value >= min && value <= max;
-  });
+/** Whole numbers within `MUSHROOM_LOG_BATCH_NUMBERING_BOUNDS`. The prefix is free (may be empty). */
+function isValidNumbering({ startNumber, count, digits }: MushroomLogBatchNumbering): boolean {
+  const bounds = MUSHROOM_LOG_BATCH_NUMBERING_BOUNDS;
+
+  return (
+    isWithin(startNumber, bounds.startNumber) &&
+    isWithin(count, bounds.count) &&
+    isWithin(digits, bounds.digits)
+  );
 }
 
 /**

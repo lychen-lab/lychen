@@ -19,11 +19,13 @@ describe('harvestFormSchema', () => {
   });
 
   it('gives the weight and the local day, and no notes when they are blank', () => {
-    expect(schema.parse({ weightGrams: 850, harvestedAt: '2026-03-12', notes: ' ' })).toEqual({
-      weightGrams: 850,
-      harvestedAt: new Date(2026, 2, 12),
-      notes: undefined,
-    });
+    expect(schema.parse({ weightGrams: 850, harvestedAt: '2026-03-12', notes: ' ' })).toStrictEqual(
+      {
+        weightGrams: 850,
+        harvestedAt: new Date(2026, 2, 12),
+        notes: undefined,
+      },
+    );
   });
 
   it('asks for a weight in whole grams, of 1 or more', () => {

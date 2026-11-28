@@ -14,19 +14,14 @@
       <FormFieldNumber
         name="startNumber"
         :label="t('start_label')"
-        :min="BOUNDS.startNumber.min"
       />
       <FormFieldNumber
         name="count"
         :label="t('count_label')"
-        :min="BOUNDS.count.min"
-        :max="BOUNDS.count.max"
       />
       <FormFieldNumber
         name="digits"
         :label="t('digits_label')"
-        :min="BOUNDS.digits.min"
-        :max="BOUNDS.digits.max"
       />
     </div>
 
@@ -107,10 +102,7 @@ import { useForm } from 'vee-validate';
 import { computed, useId } from 'vue';
 
 import type { MushroomLogBatchInput } from '@lychen/typescript-front-model-business/mushroom/MushroomLogBatchInput';
-import {
-  MUSHROOM_LOG_BATCH_NUMBERING_BOUNDS as BOUNDS,
-  mushroomLogBatchLabels,
-} from '@lychen/typescript-front-model-business/mushroom/MushroomLogBatchLabels';
+import { mushroomLogBatchLabels } from '@lychen/typescript-front-model-business/mushroom/MushroomLogBatchLabels';
 import type { Strain } from '@lychen/typescript-front-model-business/mushroom/Strain';
 import type { WoodSpecies } from '@lychen/typescript-front-model-business/mushroom/WoodSpecies';
 import type { Zone } from '@lychen/typescript-front-model-business/mushroom/Zone';
@@ -139,7 +131,7 @@ import { mushroomLogBatchFormSchema } from './mushroomLogBatchFormSchema';
 
 /**
  * The form to create logs in a series ("créer B-001 à B-040 dans la zone Sous-bois"): the numbering
- * of the labels, with the labels it will make shown as it is typed; the zone, required; the wood
+ * of the labels, with the labels it will make shown once a number is entered (on leaving its field); the zone, required; the wood
  * species and an inoculation for the whole series, optional. It emits the `MushroomLogBatchInput`:
  * the screen owns the requests (`submitting`, `errorMessage`) and calls `reset()` once the series
  * is created. `initialValues` carry the prefix and the first number the screen suggests, and the

@@ -8,7 +8,12 @@ describe('strainFormSchema', () => {
   it('gives the species by its id and the trimmed texts, none for a blank one', () => {
     expect(
       schema.parse({ fungusSpecies: 'f1', name: ' M3782 ', supplier: '', notes: ' ok ' }),
-    ).toEqual({ fungusSpecies: { id: 'f1' }, name: 'M3782', supplier: undefined, notes: 'ok' });
+    ).toStrictEqual({
+      fungusSpecies: { id: 'f1' },
+      name: 'M3782',
+      supplier: undefined,
+      notes: 'ok',
+    });
   });
 
   it('asks for a species and a name', () => {

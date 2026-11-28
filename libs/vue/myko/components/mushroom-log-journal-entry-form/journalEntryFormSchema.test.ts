@@ -17,7 +17,7 @@ describe('journalEntryFormSchema', () => {
   });
 
   it('gives a soaking without text, and no moment when it is left blank', () => {
-    expect(schema.parse({ kind: 'soaking', text: ' ', occurredAt: '' })).toEqual({
+    expect(schema.parse({ kind: 'soaking', text: ' ', occurredAt: '' })).toStrictEqual({
       kind: 'soaking',
       text: undefined,
       occurredAt: undefined,

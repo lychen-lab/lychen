@@ -32,15 +32,13 @@
       <FormFieldNumber
         name="diameterCm"
         :label="t('diameter_label')"
-        :min="1"
       />
       <FormFieldNumber
         name="lengthCm"
         :label="t('length_label')"
-        :min="1"
       />
     </div>
-    <FormFieldText
+    <FormFieldTextarea
       name="notes"
       :label="t('notes_label')"
     />
@@ -82,6 +80,7 @@ import { useSpeciesLabels } from '../../composables/use-species-labels/useSpecie
 import FormFieldNumber from '../form-field/FormFieldNumber.vue';
 import FormFieldSelect from '../form-field/FormFieldSelect.vue';
 import FormFieldText from '../form-field/FormFieldText.vue';
+import FormFieldTextarea from '../form-field/FormFieldTextarea.vue';
 import { TRANSLATION_KEY, messages } from './i18n';
 import { mushroomLogFormSchema } from './mushroomLogFormSchema';
 

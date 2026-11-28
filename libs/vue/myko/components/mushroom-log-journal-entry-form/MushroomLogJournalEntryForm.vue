@@ -33,7 +33,7 @@
       </FormItem>
     </FormField>
 
-    <FormFieldText
+    <FormFieldTextarea
       name="text"
       :label="isJournalEntryTextRequired(values.kind) ? t('text_label') : t('text_label_optional')"
     />
@@ -79,6 +79,7 @@ import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { toFormSchema } from '../form-field/fieldSchemas';
 import { useMushroomLabels } from '../../composables/use-mushroom-labels/useMushroomLabels';
 import FormFieldText from '../form-field/FormFieldText.vue';
+import FormFieldTextarea from '../form-field/FormFieldTextarea.vue';
 import JournalEntryKindIcon from '../journal-entry-kind-icon/JournalEntryKindIcon.vue';
 import { TRANSLATION_KEY, messages } from './i18n';
 import {

@@ -8,7 +8,7 @@
       name="name"
       :label="t('name_label')"
     />
-    <FormFieldText
+    <FormFieldTextarea
       name="description"
       :label="t('description_label')"
     />
@@ -39,6 +39,7 @@ import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 
 import { toFormSchema } from '../form-field/fieldSchemas';
 import FormFieldText from '../form-field/FormFieldText.vue';
+import FormFieldTextarea from '../form-field/FormFieldTextarea.vue';
 import { TRANSLATION_KEY, messages } from './i18n';
 import { zoneFormSchema } from './zoneFormSchema';
 

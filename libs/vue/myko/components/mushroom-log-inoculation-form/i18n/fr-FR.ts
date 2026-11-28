@@ -7,7 +7,7 @@ export default {
   day_label: 'Jour de l’inoculation',
   day_required: 'Choisissez un jour.',
   day_in_future: 'Le jour ne peut pas être dans le futur.',
-  quantity_label: 'Quantité par bûche (facultatif)',
+  quantity_label: 'Quantité (facultatif)',
   quantity_invalid: 'Entrez un nombre entier, d’au moins 1.',
   notes_label: 'Notes (facultatif)',
   submit: 'Enregistrer l’inoculation',

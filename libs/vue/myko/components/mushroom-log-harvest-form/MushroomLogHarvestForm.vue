@@ -7,7 +7,6 @@
     <FormFieldNumber
       name="weightGrams"
       :label="t('weight_label')"
-      :min="1"
     />
     <FormFieldText
       name="harvestedAt"

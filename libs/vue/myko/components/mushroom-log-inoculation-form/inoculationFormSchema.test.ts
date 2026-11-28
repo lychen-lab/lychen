@@ -24,7 +24,7 @@ describe('inoculationFormSchema', () => {
   });
 
   it('gives the strain by its id, the local day, and none for a blank quantity or notes', () => {
-    expect(schema.parse(inoculationFormInitialValues('s1'))).toEqual({
+    expect(schema.parse(inoculationFormInitialValues('s1'))).toStrictEqual({
       strain: { id: 's1' },
       method: 'dowels',
       inoculatedAt: new Date(2026, 2, 12),
