@@ -63,9 +63,10 @@ import MushroomLogQrCode from '../mushroom-log-qr-code/MushroomLogQrCode.vue';
 /**
  * The sheets of QR code labels to print, A4 one after the other: the logs, in order, laid out by
  * `labelSheetLayout` and cut into sheets by `paginateLabels`. Everything is placed in millimetres
- * from what those functions say; this component computes no geometry. On screen the sheets are a
- * preview, with the cut lines of each label; printed, only the labels remain, on pages without
- * a margin of their own (`@page`), so that a sheet of stickers lines up with the print.
+ * from what those functions say; this component computes no geometry. In v0 the labels are printed
+ * on plain white A4 paper and cut out by hand: on screen as on paper, each label has its cut lines.
+ * The sheets print on pages of their own (the named `@page` `mushroom-log-labels`) without a margin
+ * of the browser's, as the sheet's margin is part of its layout.
  *
  * The page around it (title, size choice, print button, the app's navigation) is the labels
  * screen's: it hides what must not print. `qrTitle` and `sheetTitle` are what a screen reader says,
@@ -74,7 +75,10 @@ import MushroomLogQrCode from '../mushroom-log-qr-code/MushroomLogQrCode.vue';
 const props = defineProps<{
   logs: readonly { uuid: string; label: string }[];
   size: LabelSheetSize;
-  /** The origin the printed labels must open: `getMushroomLogQrOrigin()` in the app. */
+  /**
+   * The origin the printed labels must open: `getMushroomLogQrOrigin()` in the app. Without one
+   * (a production build without `VITE_MYKO_APP_URL`), the screen shows no sheet and prints none.
+   */
   appOrigin: string;
   qrTitle: (label: string) => string;
   sheetTitle: (pageNumber: number, pageCount: number) => string;
@@ -106,7 +110,7 @@ const pages = computed(() => paginateLabels(props.logs, layout.value));
 .label {
   position: absolute;
   box-sizing: border-box;
-  /* The cut lines of the preview: not printed. */
+  /* The cut lines, printed too: the labels are cut out of plain paper along them. */
   outline: 0.15mm dashed #a1a1aa;
 }
 
@@ -135,6 +139,7 @@ const pages = computed(() => paginateLabels(props.logs, layout.value));
   }
 
   .label-sheet {
+    page: mushroom-log-labels;
     box-shadow: none;
     break-after: page;
     page-break-after: always;
@@ -144,17 +149,16 @@ const pages = computed(() => paginateLabels(props.logs, layout.value));
     break-after: auto;
     page-break-after: auto;
   }
-
-  .label {
-    outline: none;
-  }
 }
 </style>
 
 <style>
-/* A4 with no margin of the browser's own: the margin of the sheet is part of its layout. */
+/*
+ * The pages of the label sheets only: A4 with no margin of the browser's own, as the margin of the
+ * sheet is part of its layout. The rest of the app prints with the browser's usual margins.
+ */
 @media print {
-  @page {
+  @page mushroom-log-labels {
     size: A4 portrait;
     margin: 0;
   }

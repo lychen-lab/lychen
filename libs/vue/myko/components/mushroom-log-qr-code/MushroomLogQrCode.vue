@@ -22,9 +22,9 @@ import { mushroomLogQrCode } from '@lychen/typescript-myko/qr/mushroomLogQrCode'
 
 /**
  * The QR code of a log: the address `<app origin>/l/<log uuid>` of its fiche, drawn as an SVG that
- * scales to the box it is given (set a size with a class). The dark modules take the text colour
- * and the background is transparent, so put it on white, with room around it: that room is the
- * quiet zone a scanner needs. `title` is what a screen reader says ("QR code of the log B-012").
+ * scales to the box it is given (set a size with a class), its quiet zone of 4 modules included.
+ * The dark modules take the text colour and the background is transparent, so put it on white.
+ * `title` is what a screen reader says ("QR code of the log B-012").
  *
  * `appOrigin` is the origin the printed labels must open, not necessarily where the app runs
  * (a label printed from a local or staging app would open a dead address). It must be a valid

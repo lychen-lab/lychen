@@ -20,13 +20,14 @@ interface LabelSizeSpec {
   heightMm: number;
   /** The space between two labels, cut lines included. */
   gapMm: number;
-  /** The space between a label's edge and its content, and between its QR code and its text. */
+  /** The space between the text and the label's edges. */
   paddingMm: number;
 }
 
 /**
- * `standard` is the 45.7 × 25.4 mm label that sticker sheets sell 40 to an A4 sheet; `compact` is
- * 35 × 20 mm, 60 to a sheet.
+ * `standard` is a 45.7 × 25.4 mm label, 40 to an A4 sheet; `compact` is 35 × 20 mm, 60 to a sheet.
+ * In v0 they are printed on plain white paper and cut out along their cut lines: no pre-cut sheet
+ * is assumed.
  */
 const LABEL_SIZE_SPECS: Record<LabelSheetSize, LabelSizeSpec> = {
   [LABEL_SHEET_SIZE.Standard]: { widthMm: 45.7, heightMm: 25.4, gapMm: 2.5, paddingMm: 2 },
@@ -50,7 +51,10 @@ export interface LabelSheetLayout {
   columns: number;
   rows: number;
   labelsPerSheet: number;
-  /** The QR code is a square at the label's left, as large as the label's height allows. */
+  /**
+   * The QR code is a square at the label's left, as high as the label: its quiet zone is part of it
+   * (`mushroomLogQrCode`), up to the cut line.
+   */
   qr: { sideMm: number; xMm: number; yMm: number };
   /** The readable label (`B-012`) takes what the QR code leaves, to its right. */
   text: { xMm: number; yMm: number; widthMm: number; heightMm: number };
@@ -105,8 +109,9 @@ export function labelSheetLayout(size: LabelSheetSize): LabelSheetLayout {
     });
   }
 
-  const qrSideMm = roundToHundredth(Math.min(heightMm - 2 * paddingMm, widthMm / 2));
-  const textXMm = roundToHundredth(paddingMm + qrSideMm + paddingMm);
+  // The QR code's quiet zone keeps the text away from its modules: the text starts right after it.
+  const qrSideMm = heightMm;
+  const textXMm = qrSideMm;
 
   return {
     size,
@@ -115,7 +120,7 @@ export function labelSheetLayout(size: LabelSheetSize): LabelSheetLayout {
     columns,
     rows,
     labelsPerSheet: cells.length,
-    qr: { sideMm: qrSideMm, xMm: paddingMm, yMm: roundToHundredth((heightMm - qrSideMm) / 2) },
+    qr: { sideMm: qrSideMm, xMm: 0, yMm: 0 },
     text: {
       xMm: textXMm,
       yMm: paddingMm,
