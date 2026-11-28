@@ -1,10 +1,10 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { createBarcodeQrDetector } from './qrDetector';
 
 const FRAME = {} as HTMLVideoElement;
 
-function fakeBarcodeDetector(options: {
+function stubBarcodeDetector(options: {
   formats?: string[] | 'unknown';
   codes?: { rawValue: string }[];
   throwOnConstruct?: boolean;
@@ -27,53 +27,57 @@ function fakeBarcodeDetector(options: {
     static getSupportedFormats = formats === undefined ? undefined : async () => formats;
   }
 
-  return { BarcodeDetector: FakeBarcodeDetector, detect, constructed };
+  vi.stubGlobal('BarcodeDetector', FakeBarcodeDetector);
+
+  return { detect, constructed };
 }
 
 describe('createBarcodeQrDetector', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
   it('has no detector where the browser has no BarcodeDetector', async () => {
-    expect(await createBarcodeQrDetector({})).toBeUndefined();
+    vi.stubGlobal('BarcodeDetector', undefined);
+
+    expect(await createBarcodeQrDetector()).toBeUndefined();
   });
 
   it('has no detector where BarcodeDetector does not read QR codes', async () => {
-    const fake = fakeBarcodeDetector({ formats: ['ean_13', 'code_128'] });
+    const { constructed } = stubBarcodeDetector({ formats: ['ean_13', 'code_128'] });
 
-    expect(await createBarcodeQrDetector(fake)).toBeUndefined();
-    expect(fake.constructed).not.toHaveBeenCalled();
-  });
-
-  it('asks only for QR codes', async () => {
-    const fake = fakeBarcodeDetector({});
-
-    await createBarcodeQrDetector(fake);
-
-    expect(fake.constructed).toHaveBeenCalledWith({ formats: ['qr_code'] });
+    expect(await createBarcodeQrDetector()).toBeUndefined();
+    expect(constructed).not.toHaveBeenCalled();
   });
 
   it('lets the constructor judge when the browser does not list its formats', async () => {
-    const fake = fakeBarcodeDetector({ formats: 'unknown' });
+    stubBarcodeDetector({ formats: 'unknown' });
 
-    expect(await createBarcodeQrDetector(fake)).toBeDefined();
-    expect(fake.constructed).toHaveBeenCalledWith({ formats: ['qr_code'] });
+    expect(await createBarcodeQrDetector()).toBeDefined();
   });
 
   it('has no detector when the constructor refuses', async () => {
-    expect(
-      await createBarcodeQrDetector(fakeBarcodeDetector({ throwOnConstruct: true })),
-    ).toBeUndefined();
+    stubBarcodeDetector({ throwOnConstruct: true });
+
+    expect(await createBarcodeQrDetector()).toBeUndefined();
   });
 
-  it('reads the content of the first code on the frame', async () => {
-    const fake = fakeBarcodeDetector({ codes: [{ rawValue: 'first' }, { rawValue: 'second' }] });
-    const detector = await createBarcodeQrDetector(fake);
+  it('asks only for QR codes, and reads the content of the first one on the frame', async () => {
+    const { detect, constructed } = stubBarcodeDetector({
+      codes: [{ rawValue: 'first' }, { rawValue: 'second' }],
+    });
+    const detector = await createBarcodeQrDetector();
 
+    expect(constructed).toHaveBeenCalledWith({ formats: ['qr_code'] });
     expect(await detector?.detect(FRAME)).toBe('first');
-    expect(fake.detect).toHaveBeenCalledWith(FRAME);
+    expect(detect).toHaveBeenCalledWith(FRAME);
   });
 
   it('says there is nothing when no code is on the frame, or the code is empty', async () => {
-    const none = await createBarcodeQrDetector(fakeBarcodeDetector({ codes: [] }));
-    const empty = await createBarcodeQrDetector(fakeBarcodeDetector({ codes: [{ rawValue: '' }] }));
+    stubBarcodeDetector({ codes: [] });
+    const none = await createBarcodeQrDetector();
+    stubBarcodeDetector({ codes: [{ rawValue: '' }] });
+    const empty = await createBarcodeQrDetector();
 
     expect(await none?.detect(FRAME)).toBeUndefined();
     expect(await empty?.detect(FRAME)).toBeUndefined();
