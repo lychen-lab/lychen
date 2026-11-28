@@ -50,11 +50,10 @@ describe('createBarcodeQrDetector', () => {
     expect(constructed).not.toHaveBeenCalled();
   });
 
-  it('asks only for QR codes, and lets the constructor judge when formats are not listed', async () => {
-    const { constructed } = stubBarcodeDetector({ formats: 'unknown' });
+  it('lets the constructor judge when the browser does not list its formats', async () => {
+    stubBarcodeDetector({ formats: 'unknown' });
 
     expect(await createBarcodeQrDetector()).toBeDefined();
-    expect(constructed).toHaveBeenCalledWith({ formats: ['qr_code'] });
   });
 
   it('has no detector when the constructor refuses', async () => {
@@ -63,12 +62,13 @@ describe('createBarcodeQrDetector', () => {
     expect(await createBarcodeQrDetector()).toBeUndefined();
   });
 
-  it('reads the content of the first code on the frame', async () => {
-    const { detect } = stubBarcodeDetector({
+  it('asks only for QR codes, and reads the content of the first one on the frame', async () => {
+    const { detect, constructed } = stubBarcodeDetector({
       codes: [{ rawValue: 'first' }, { rawValue: 'second' }],
     });
     const detector = await createBarcodeQrDetector();
 
+    expect(constructed).toHaveBeenCalledWith({ formats: ['qr_code'] });
     expect(await detector?.detect(FRAME)).toBe('first');
     expect(detect).toHaveBeenCalledWith(FRAME);
   });

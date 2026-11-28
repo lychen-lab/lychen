@@ -1,56 +1,59 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
-
-import { createQrDetector } from './createQrDetector';
-
-const jsqr = vi.hoisted(() => ({ loaded: vi.fn() }));
-
-vi.mock('jsqr', () => {
-  jsqr.loaded();
-  return { default: () => null };
-});
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const FRAME = {} as HTMLVideoElement;
+const jsqrLoaded = vi.fn();
 
-function stubBrowserDetector() {
-  vi.stubGlobal(
-    'BarcodeDetector',
-    class {
-      static getSupportedFormats = async () => ['qr_code'];
-      detect = async () => [{ rawValue: 'native' }];
-    },
-  );
+// A fresh module registry for each test, so that "jsQR was loaded" means loaded by this test.
+async function importCreateQrDetector() {
+  const { createQrDetector } = await import('./createQrDetector');
+
+  return createQrDetector;
 }
 
 describe('createQrDetector', () => {
+  beforeEach(() => {
+    vi.resetModules();
+    jsqrLoaded.mockClear();
+    vi.doMock('jsqr', () => {
+      jsqrLoaded();
+      return { default: () => null };
+    });
+  });
+
   afterEach(() => {
     vi.unstubAllGlobals();
+    vi.doUnmock('jsqr');
   });
 
   it("takes the browser's own detector, and does not even load the library", async () => {
-    stubBrowserDetector();
+    vi.stubGlobal(
+      'BarcodeDetector',
+      class {
+        static getSupportedFormats = async () => ['qr_code'];
+        detect = async () => [{ rawValue: 'native' }];
+      },
+    );
 
-    const detector = await createQrDetector();
+    const detector = await (await importCreateQrDetector())();
 
     expect(await detector?.detect(FRAME)).toBe('native');
-    expect(jsqr.loaded).not.toHaveBeenCalled();
+    expect(jsqrLoaded).not.toHaveBeenCalled();
   });
 
   it('takes the library where the browser has no detector', async () => {
     vi.stubGlobal('BarcodeDetector', undefined);
-    vi.stubGlobal('document', {
-      createElement: () => ({ getContext: () => ({}) }),
-    });
+    vi.stubGlobal('document', { createElement: () => ({ getContext: () => ({}) }) });
 
-    const detector = await createQrDetector();
+    const detector = await (await importCreateQrDetector())();
 
     expect(detector).toBeDefined();
-    expect(jsqr.loaded).toHaveBeenCalledOnce();
+    expect(jsqrLoaded).toHaveBeenCalledOnce();
   });
 
   it('has no detector when neither can be made', async () => {
     vi.stubGlobal('BarcodeDetector', undefined);
     vi.stubGlobal('document', undefined);
 
-    expect(await createQrDetector()).toBeUndefined();
+    expect(await (await importCreateQrDetector())()).toBeUndefined();
   });
 });

@@ -144,8 +144,11 @@ describe('paginateLabels', () => {
 describe('labelTextFontSizeMm', () => {
   const box = { widthMm: 18.3, heightMm: 21.4 };
 
-  it('fills the width of the box with a short label, and shrinks for a longer one', () => {
+  it('fills the width of the box with a short label', () => {
     expect(labelTextFontSizeMm('B-012', box)).toBeCloseTo(18.3 / (5 * 0.62), 5);
+  });
+
+  it('is smaller for a longer label', () => {
     expect(labelTextFontSizeMm('B-0123456', box)).toBeLessThan(labelTextFontSizeMm('B-012', box));
   });
 

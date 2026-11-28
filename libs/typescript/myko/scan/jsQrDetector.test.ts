@@ -77,6 +77,16 @@ describe('createJsQrDetector', () => {
     expect(await detector?.detect(frame)).toBeUndefined();
   });
 
+  it('says there is nothing when the code is empty', async () => {
+    const { frame } = stubPage(renderQrPixels(content, { scale: 6 }));
+    vi.resetModules();
+    vi.doMock('jsqr', () => ({ default: () => ({ data: '' }) }));
+    const { createJsQrDetector: createWithEmptyCode } = await import('./jsQrDetector');
+    const detector = await createWithEmptyCode();
+
+    expect(await detector?.detect(frame)).toBeUndefined();
+  });
+
   it('does not decode a frame before the camera has started', async () => {
     stubPage(renderQrPixels(content, { scale: 6 }));
     const detector = await createJsQrDetector();
