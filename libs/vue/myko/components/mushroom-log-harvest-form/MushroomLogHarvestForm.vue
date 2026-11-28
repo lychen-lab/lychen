@@ -13,7 +13,7 @@
       name="harvestedAt"
       type="date"
       :label="t('day_label')"
-      :max="today"
+      :max="toDayInputValue(new Date())"
     />
     <FormFieldText
       name="notes"
@@ -39,7 +39,6 @@
 
 <script lang="ts" setup>
 import { useForm } from 'vee-validate';
-import { ref } from 'vue';
 
 import type { HarvestInput } from '@lychen/typescript-front-model-business/mushroom/Harvest';
 import { toDayInputValue } from '@lychen/typescript-myko/form/dayInput';
@@ -68,20 +67,17 @@ const emit = defineEmits<{ submit: [input: HarvestInput] }>();
 
 const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
 
-const today = ref(toDayInputValue(new Date()));
+// Today, computed again on reset: the sheet may open the next day.
+function startValues() {
+  return { weightGrams: undefined, harvestedAt: toDayInputValue(new Date()), notes: '' };
+}
 
 const { handleSubmit, resetForm } = useForm({
   validationSchema: toFormSchema(harvestFormSchema(t)),
-  initialValues: { weightGrams: undefined, harvestedAt: today.value, notes: '' },
+  initialValues: startValues(),
 });
 
 const onSubmit = handleSubmit((input) => emit('submit', input));
 
-// Today again: the sheet may open the next day.
-function reset(): void {
-  today.value = toDayInputValue(new Date());
-  resetForm({ values: { weightGrams: undefined, harvestedAt: today.value, notes: '' } });
-}
-
-defineExpose({ reset });
+defineExpose({ reset: () => resetForm({ values: startValues() }) });
 </script>

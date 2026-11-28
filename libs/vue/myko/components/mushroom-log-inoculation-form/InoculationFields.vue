@@ -18,6 +18,7 @@
           type="single"
           variant="outline"
           class="flex-wrap justify-start gap-2"
+          :aria-label="t('method_label')"
           :model-value="value"
           @update:model-value="(method) => method && handleChange(method)"
         >
