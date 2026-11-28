@@ -2,10 +2,17 @@ import { resolveMushroomLogQrOrigin } from '@lychen/typescript-myko/qr/mushroomL
 
 /**
  * The origin written in the QR codes of the labels: `VITE_MYKO_APP_URL` (`MYKO_APP_URL` in the
- * container) when it is set, else the origin the app runs on. Every screen that draws or prints a
- * QR code takes it from here, never from `window.location`: a label printed from a laptop or a
- * staging build must still open the real app (projects/myko/CLAUDE.md, "App conventions").
+ * container). Every screen that draws or prints a QR code takes it from here, never from
+ * `window.location`: a label printed from a laptop or a staging build must still open the real app
+ * (projects/myko/CLAUDE.md, "App conventions").
+ *
+ * In development, an unset value falls back to the origin the app runs on. A production build has
+ * no fallback, as a printed label is for good: unset, this is undefined, and the labels screen
+ * refuses to print.
  */
-export function getMushroomLogQrOrigin(): string {
-  return resolveMushroomLogQrOrigin(import.meta.env.VITE_MYKO_APP_URL, window.location.origin);
+export function getMushroomLogQrOrigin(): string | undefined {
+  return resolveMushroomLogQrOrigin(
+    import.meta.env.VITE_MYKO_APP_URL,
+    import.meta.env.DEV ? window.location.origin : undefined,
+  );
 }

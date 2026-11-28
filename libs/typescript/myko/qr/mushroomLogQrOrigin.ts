@@ -6,13 +6,17 @@
  * `configured` is the deployment's value (`VITE_MYKO_APP_URL`). It is only used when it is an http(s)
  * address; anything else (unset, empty, blanks, the `${MYKO_APP_URL}` an image's entrypoint leaves
  * when the variable is not in the container's environment, a path-only value, `javascript:…`) falls
- * back to `currentOrigin`, so that a missing value never breaks the app or its tests.
+ * back to `fallbackOrigin`, the origin the app runs on in local runs. Without a fallback (a
+ * production build: a printed label is for good), there is no origin, and no label to print.
  */
 export function resolveMushroomLogQrOrigin(
   configured: string | undefined,
-  currentOrigin: string,
-): string {
-  return httpOrigin(configured) ?? new URL(currentOrigin).origin;
+  fallbackOrigin: string | undefined,
+): string | undefined {
+  if (fallbackOrigin === undefined) {
+    return httpOrigin(configured);
+  }
+  return httpOrigin(configured) ?? new URL(fallbackOrigin).origin;
 }
 
 function httpOrigin(value: string | undefined): string | undefined {
