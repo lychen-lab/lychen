@@ -1,4 +1,5 @@
 import { type ObjectValues } from '@lychen/typescript-utils/transformers/ObjectValues';
+import type { WithRequired } from '../WithRequired';
 import type { Harvest } from './Harvest';
 import type { Inoculation } from './Inoculation';
 import type { JournalEntry } from './JournalEntry';
@@ -13,11 +14,23 @@ export const MUSHROOM_LOG_TIMELINE_ITEM_TYPE = {
 
 export type MushroomLogTimelineItemType = ObjectValues<typeof MUSHROOM_LOG_TIMELINE_ITEM_TYPE>;
 
+type TimelineInoculation = WithRequired<Inoculation, 'id' | 'inoculatedAt'>;
+type TimelineJournalEntry = WithRequired<JournalEntry, 'id' | 'occurredAt'>;
+type TimelineHarvest = WithRequired<Harvest, 'id' | 'harvestedAt'>;
+
+/** What a log's timeline is made of: items with their `id` and their date. */
+export interface MushroomLogTimelineSources {
+  /** One per log in v0. */
+  inoculation?: TimelineInoculation;
+  journalEntries?: readonly TimelineJournalEntry[];
+  harvests?: readonly TimelineHarvest[];
+}
+
 interface TimelineItemBase {
   /** Unique within a timeline, to key a list on: the type and the item's id. */
   key: string;
-  /** When it happened. Undefined only for an item the API gave without a date. */
-  date?: Date;
+  /** When it happened. */
+  date: Date;
 }
 
 /**
@@ -27,39 +40,21 @@ interface TimelineItemBase {
 export type MushroomLogTimelineItem =
   | (TimelineItemBase & {
       type: typeof MUSHROOM_LOG_TIMELINE_ITEM_TYPE.Inoculation;
-      inoculation: Inoculation;
+      inoculation: TimelineInoculation;
     })
   | (TimelineItemBase & {
       type: typeof MUSHROOM_LOG_TIMELINE_ITEM_TYPE.JournalEntry;
-      journalEntry: JournalEntry;
+      journalEntry: TimelineJournalEntry;
     })
   | (TimelineItemBase & {
       type: typeof MUSHROOM_LOG_TIMELINE_ITEM_TYPE.Harvest;
-      harvest: Harvest;
+      harvest: TimelineHarvest;
     });
-
-/** What a log's timeline is made of. */
-export interface MushroomLogTimelineSources {
-  /** One per log in v0. */
-  inoculation?: Inoculation;
-  journalEntries?: readonly JournalEntry[];
-  harvests?: readonly Harvest[];
-}
-
-// Of two items at the very same instant, the one that comes first in the (most recent first) list:
-// a journal entry (the state change a harvest or an inoculation causes) before its cause.
-const RANK: Record<MushroomLogTimelineItemType, number> = {
-  [MUSHROOM_LOG_TIMELINE_ITEM_TYPE.JournalEntry]: 0,
-  [MUSHROOM_LOG_TIMELINE_ITEM_TYPE.Harvest]: 1,
-  [MUSHROOM_LOG_TIMELINE_ITEM_TYPE.Inoculation]: 2,
-};
 
 /**
  * Merges a log's inoculation, journal entries and harvests into one list, from the most recent
- * to the oldest. An inoculation and a harvest are dated to the day, a journal entry to the
- * moment: two items of the same instant keep a fixed order (journal, harvest, inoculation), and
- * two of the same type and instant keep the order they came in. An item without a date goes last
- * rather than vanishing. The sources are not modified.
+ * to the oldest. Items of the same date come inoculation first, then journal entries, then
+ * harvests, each in the order given. The sources are not modified.
  */
 export function buildMushroomLogTimeline(
   sources: MushroomLogTimelineSources,
@@ -67,47 +62,32 @@ export function buildMushroomLogTimeline(
   const items: MushroomLogTimelineItem[] = [];
 
   if (sources.inoculation) {
+    const { inoculation } = sources;
     items.push({
       type: MUSHROOM_LOG_TIMELINE_ITEM_TYPE.Inoculation,
-      key: itemKey(MUSHROOM_LOG_TIMELINE_ITEM_TYPE.Inoculation, sources.inoculation.id, 0),
-      date: sources.inoculation.inoculatedAt,
-      inoculation: sources.inoculation,
+      key: `${MUSHROOM_LOG_TIMELINE_ITEM_TYPE.Inoculation}:${inoculation.id}`,
+      date: inoculation.inoculatedAt,
+      inoculation,
     });
   }
 
-  (sources.journalEntries ?? []).forEach((journalEntry, index) => {
+  for (const journalEntry of sources.journalEntries ?? []) {
     items.push({
       type: MUSHROOM_LOG_TIMELINE_ITEM_TYPE.JournalEntry,
-      key: itemKey(MUSHROOM_LOG_TIMELINE_ITEM_TYPE.JournalEntry, journalEntry.id, index),
+      key: `${MUSHROOM_LOG_TIMELINE_ITEM_TYPE.JournalEntry}:${journalEntry.id}`,
       date: journalEntry.occurredAt,
       journalEntry,
     });
-  });
+  }
 
-  (sources.harvests ?? []).forEach((harvest, index) => {
+  for (const harvest of sources.harvests ?? []) {
     items.push({
       type: MUSHROOM_LOG_TIMELINE_ITEM_TYPE.Harvest,
-      key: itemKey(MUSHROOM_LOG_TIMELINE_ITEM_TYPE.Harvest, harvest.id, index),
+      key: `${MUSHROOM_LOG_TIMELINE_ITEM_TYPE.Harvest}:${harvest.id}`,
       date: harvest.harvestedAt,
       harvest,
     });
-  });
-
-  return items.sort(compareMostRecentFirst);
-}
-
-function itemKey(type: MushroomLogTimelineItemType, id: string | undefined, index: number): string {
-  return `${type}:${id ?? `#${index}`}`;
-}
-
-function compareMostRecentFirst(a: MushroomLogTimelineItem, b: MushroomLogTimelineItem): number {
-  const aTime = a.date?.getTime();
-  const bTime = b.date?.getTime();
-
-  if (aTime === undefined || bTime === undefined) {
-    // Undated items go last; two of them keep their order.
-    return aTime === bTime ? 0 : aTime === undefined ? 1 : -1;
   }
 
-  return bTime - aTime || RANK[a.type] - RANK[b.type];
+  return items.sort((a, b) => b.date.getTime() - a.date.getTime());
 }

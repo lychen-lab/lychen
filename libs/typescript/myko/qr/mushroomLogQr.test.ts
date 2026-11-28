@@ -31,7 +31,6 @@ describe('mushroomLogUuidFromQrContent', () => {
     const content = mushroomLogQrContent('https://myko.lychen.org', UUID);
 
     expect(mushroomLogUuidFromQrContent(content)).toBe(UUID);
-    expect(mushroomLogUuidFromQrContent(content, 'https://myko.lychen.org')).toBe(UUID);
   });
 
   it('reads a label as a scanner gives it: spaces around, a trailing slash, upper case', () => {
@@ -45,11 +44,8 @@ describe('mushroomLogUuidFromQrContent', () => {
     expect(mushroomLogUuidFromQrContent(`https://myko.lychen.org/l/${UUID}?utm=x#top`)).toBe(UUID);
   });
 
-  it('refuses a label of another origin when the app origin is given', () => {
-    const staging = `https://staging.myko.lychen.org/l/${UUID}`;
-
-    expect(mushroomLogUuidFromQrContent(staging, 'https://myko.lychen.org')).toBeUndefined();
-    expect(mushroomLogUuidFromQrContent(staging)).toBe(UUID);
+  it('accepts a label of any origin: a label printed from staging is still a label', () => {
+    expect(mushroomLogUuidFromQrContent(`https://staging.myko.lychen.org/l/${UUID}`)).toBe(UUID);
   });
 
   it.each([
