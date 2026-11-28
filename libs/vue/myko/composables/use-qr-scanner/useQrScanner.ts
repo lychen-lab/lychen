@@ -104,7 +104,8 @@ export function useQrScanner(options: UseQrScannerOptions) {
 
     state.value = QR_SCANNER_STATE.Starting;
 
-    const detector = await createQrDetector();
+    // A detector that cannot even be made is no better than none.
+    const detector = await createQrDetector().catch(() => undefined);
     if (mine !== session) {
       return;
     }
@@ -163,27 +164,29 @@ export function useQrScanner(options: UseQrScannerOptions) {
         return;
       }
 
+      let content: string | undefined;
       if (element.readyState >= HAVE_CURRENT_DATA) {
         try {
-          const content = await detector.detect(element);
-          const now = Date.now();
-
-          if (
-            mine === session &&
-            content !== undefined &&
-            (content !== lastContent || now - lastReportedAt >= REPEAT_DELAY_MS)
-          ) {
-            lastContent = content;
-            lastReportedAt = now;
-            options.onScan(content);
-          }
+          content = await detector.detect(element);
         } catch {
           // A frame the detector could not read is not the end of the scan: the next one will do.
         }
       }
 
-      if (mine === session) {
-        scheduleNextRead(mine, element, detector);
+      if (mine !== session) {
+        return;
+      }
+      scheduleNextRead(mine, element, detector);
+
+      // Outside the detector's `try`: an error of `onScan` is the screen's, not an unreadable frame.
+      const now = Date.now();
+      if (
+        content !== undefined &&
+        (content !== lastContent || now - lastReportedAt >= REPEAT_DELAY_MS)
+      ) {
+        lastContent = content;
+        lastReportedAt = now;
+        options.onScan(content);
       }
     }, INTERVAL_MS);
   }

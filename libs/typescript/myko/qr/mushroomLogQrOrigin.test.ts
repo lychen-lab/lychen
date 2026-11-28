@@ -37,18 +37,31 @@ describe('resolveMushroomLogQrOrigin', () => {
     expect(resolveMushroomLogQrOrigin(value, CURRENT)).toBe(CURRENT);
   });
 
+  it.each([
+    ['unset', undefined],
+    ['an unfilled placeholder', '${MYKO_APP_URL}'],
+  ])('is no origin at all without a fallback when the value is %s', (_what, value) => {
+    expect(resolveMushroomLogQrOrigin(value, undefined)).toBeUndefined();
+  });
+
+  it('is the configured origin without a fallback too', () => {
+    expect(resolveMushroomLogQrOrigin('https://myko.lychen.org/', undefined)).toBe(
+      'https://myko.lychen.org',
+    );
+  });
+
   it('ignores a path of the fallback too', () => {
     expect(resolveMushroomLogQrOrigin(undefined, 'https://localhost:5820/logs/1')).toBe(CURRENT);
   });
 
-  it('gives an origin the QR content can be built from, in every case', () => {
+  it('gives an origin the QR content can be built from, whenever it gives one', () => {
     const uuid = '0192f3a4-7b1c-7d2e-8f3a-4b5c6d7e8f90';
 
-    expect(mushroomLogQrContent(resolveMushroomLogQrOrigin(undefined, CURRENT), uuid)).toBe(
+    expect(mushroomLogQrContent(resolveMushroomLogQrOrigin(undefined, CURRENT)!, uuid)).toBe(
       `${CURRENT}/l/${uuid}`,
     );
     expect(
-      mushroomLogQrContent(resolveMushroomLogQrOrigin('https://myko.lychen.org/', CURRENT), uuid),
+      mushroomLogQrContent(resolveMushroomLogQrOrigin('https://myko.lychen.org/', CURRENT)!, uuid),
     ).toBe(`https://myko.lychen.org/l/${uuid}`);
   });
 });

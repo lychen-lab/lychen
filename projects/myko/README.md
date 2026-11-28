@@ -45,13 +45,15 @@ The app reads them at runtime, as Espace does: `.env` maps each `VITE_*` variabl
 `${…}` placeholder, the build writes them to `dist/config.js`, and the image's entrypoint fills
 them in from the container's environment. In development, Vite takes them from the shell or from
 `projects/myko/app/.env.development.local` (git-ignored). A missing value breaks neither the
-build nor the tests: without Zitadel, the sign-in screen (`/sign-in`) says that sign-in is not configured.
+build nor the tests: without Zitadel (unset, or still the `${ZITADEL_ISSUER}` and `${ZITADEL_CLIENT_ID}`
+placeholders, or an issuer that is not an http(s) address), the sign-in screen (`/sign-in`) says that
+sign-in is not configured.
 
 | Variable (container)          | In the app                         | What it is for                                                                                 |
 | ----------------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------- |
 | `APP_ID`                      | `VITE_APP_ID`                      | The application's id in the Lychen ecosystem.                                                  |
 | `MYKO_API_HOST`               | `VITE_MYKO_API_HOST`               | Base URL of the Myko API (`projects/myko/api`), e.g. `https://localhost:8082`. Not called yet. |
-| `MYKO_APP_URL`                | `VITE_MYKO_APP_URL`                | Optional. Origin of the QR codes' address. Unset: where the app runs. See below.               |
+| `MYKO_APP_URL`                | `VITE_MYKO_APP_URL`                | Origin of the QR codes' address. Required in production. See below.                            |
 | `ZITADEL_ISSUER`              | `VITE_ZITADEL_ISSUER`              | URL of the Zitadel instance (OIDC issuer).                                                     |
 | `ZITADEL_CLIENT_ID`           | `VITE_ZITADEL_CLIENT_ID`           | Client id of Myko's Zitadel application (PKCE, user agent).                                    |
 | `ZITADEL_PROJECT_RESOURCE_ID` | `VITE_ZITADEL_PROJECT_RESOURCE_ID` | Resource id of the Zitadel project holding that application (audience and roles).              |
@@ -61,18 +63,23 @@ build nor the tests: without Zitadel, the sign-in screen (`/sign-in`) says that 
 
 A label's QR code holds `<origin>/l/<log uuid>`, and that address never changes once printed. Set
 `MYKO_APP_URL` to the address the labels must open for good (the production origin, say
-`https://myko.lychen.org`): a label printed from a laptop or a staging build then still opens the real
-app. Unset (or not an http(s) address), the origin is the one the app runs on, which is right for
-local runs. The screens read it through `getMushroomLogQrOrigin()` (`src/config/mushroomLogQrOrigin.ts`).
+`https://myko.lychen.org`). The app is served at the root of its domain (`<origin>/`, never `<origin>/myko/`): the QR code
+holds the origin alone, and `/l/<log uuid>` must be one of the app's routes there.
+
+Unset (or not an http(s) address), a production build has no origin for the QR codes:
+`getMushroomLogQrOrigin()` (`src/config/mushroomLogQrOrigin.ts`) is `undefined`, and a screen that
+prints labels must print none, as a label printed with the wrong address would be lost for good.
+Only `moon myko-app:dev` falls back to the origin the app runs on, for local runs.
 
 ### Signing in without Zitadel
 
 `VITE_MYKO_FAKE_AUTH=true moon myko-app:dev` (or the line in `.env.development.local`) swaps
 Zitadel for a fake login: "Se connecter" on the sign-in screen (every other screen sends an anonymous
-visitor there) signs in a fake "Dev Myko" user, kept in the browser's
-local storage, and sends no token to the API. The switch is read behind `import.meta.env.DEV`
-(`src/auth/createAuth.ts`) and excluded from the runtime configuration (`vite.config.ts`), so a
-production bundle contains neither the fake login nor the variable: after `moon myko-app:build`,
+visitor there) signs in a fake "Dev Myko" user, kept in the browser's local storage, and sends no
+token to the API; signing out goes back to the sign-in screen. The switch is read behind
+`import.meta.env.DEV` (`src/auth/createAuth.ts`) and excluded from the runtime configuration
+(`vite.config.ts`), and `vite build` fails outright when it is `true`, so a production bundle
+contains neither the fake login nor the variable: after `moon myko-app:build`,
 `grep -rniE --include='*.js' 'fake|MYKO_FAKE_AUTH' projects/myko/app/dist` finds nothing. The source
 maps carry the source of `src/auth/createAuth.ts` (the condition and the variable's name), never
 that of `src/auth/fake/`.
@@ -109,14 +116,14 @@ values below exist). Everything else is in place, so that Nathan's answer only f
    the domain pointed at the container's port 80 (a suggestion, any host works:
    `staging.myko.lychen.org`). Its environment gets the variables of the table above:
 
-   | Variable                      | Staging value                                                                       |
-   | ----------------------------- | ----------------------------------------------------------------------------------- |
-   | `APP_ID`                      | `myko-app` (only hides the app from the ecosystem menu, which Myko has none of yet) |
-   | `MYKO_API_HOST`               | the staging API's URL (a suggestion: `https://staging.api.myko.lychen.org`)         |
-   | `MYKO_APP_URL`                | leave unset on staging; production only (see "Origin of the QR codes")              |
-   | `ZITADEL_ISSUER`              | the Zitadel instance's URL                                                          |
-   | `ZITADEL_CLIENT_ID`           | step 1                                                                              |
-   | `ZITADEL_PROJECT_RESOURCE_ID` | step 1                                                                              |
+   | Variable                      | Staging value                                                                                   |
+   | ----------------------------- | ----------------------------------------------------------------------------------------------- |
+   | `APP_ID`                      | `myko-app` (only hides the app from the ecosystem menu, which Myko has none of yet)             |
+   | `MYKO_API_HOST`               | the staging API's URL (a suggestion: `https://staging.api.myko.lychen.org`)                     |
+   | `MYKO_APP_URL`                | unset on staging (no origin for the QR codes there); production only ("Origin of the QR codes") |
+   | `ZITADEL_ISSUER`              | the Zitadel instance's URL                                                                      |
+   | `ZITADEL_CLIENT_ID`           | step 1                                                                                          |
+   | `ZITADEL_PROJECT_RESOURCE_ID` | step 1                                                                                          |
 
 3. **GitHub**, in the `staging` environment: the compose's id as the secret `MYKO_APP_DOKPLOY_ID`,
    and the app's address as the variable `MYKO_APP_URL` (the pipeline's version check reads it; it is

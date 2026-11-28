@@ -47,9 +47,17 @@ describe('createZitadelAuth', () => {
     });
   });
 
-  describe('not configured', () => {
+  describe.each([
+    ['no issuer', '', 'client-1'],
+    ['no client id', 'https://zitadel.example', ''],
+    ['the placeholders config.js keeps', '${ZITADEL_ISSUER}', '${ZITADEL_CLIENT_ID}'],
+    ['an issuer left as a placeholder', '${ZITADEL_ISSUER}', 'client-1'],
+    ['a client id left as a placeholder', 'https://zitadel.example', '${ZITADEL_CLIENT_ID}'],
+    ['an issuer that is not an http(s) address', 'zitadel.example', 'client-1'],
+  ])('not configured: %s', (_what, issuer, clientId) => {
     beforeEach(() => {
-      vi.stubEnv('VITE_ZITADEL_ISSUER', '');
+      vi.stubEnv('VITE_ZITADEL_ISSUER', issuer);
+      vi.stubEnv('VITE_ZITADEL_CLIENT_ID', clientId);
     });
 
     it('never starts the identity provider, and asks for the sign-in screen instead', async () => {

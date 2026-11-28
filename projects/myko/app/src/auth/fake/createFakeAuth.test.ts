@@ -90,4 +90,23 @@ describe('createFakeAuth', () => {
     await router.push('/');
     expect(router.currentRoute.value.name).toBe(ROUTE_NAME.Home);
   });
+
+  it('goes to the sign-in screen on signing out', async () => {
+    const Empty = { render: () => null };
+    const auth = createFakeAuth();
+    const router = createRouter({
+      history: createMemoryHistory(),
+      routes: [
+        { path: '/', component: Empty, meta: auth.protectedRouteMeta, name: ROUTE_NAME.Home },
+        { path: '/sign-in', component: Empty, name: ROUTE_NAME.SignIn },
+      ],
+    });
+    await auth.startup(router);
+    await auth.signIn();
+    await router.push('/');
+
+    await auth.signOut();
+
+    expect(router.currentRoute.value.name).toBe(ROUTE_NAME.SignIn);
+  });
 });

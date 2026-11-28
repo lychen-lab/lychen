@@ -1,6 +1,6 @@
 import path from 'node:path';
 
-import type { UserConfig } from 'vite';
+import { loadEnv, type ConfigEnv, type UserConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import mkcert from 'vite-plugin-mkcert';
 import { VitePWA } from 'vite-plugin-pwa';
@@ -74,4 +74,25 @@ const config: UserConfig = {
   },
 };
 
-export default config;
+/**
+ * A build never contains the fake login: `createAuth` reads its switch behind
+ * `import.meta.env.DEV`, and this refuses to build at all when the switch is on (env files or the
+ * shell), so that no build mode, however it is set, can turn it into a bundle.
+ */
+function refuseFakeAuthInBuild({ command, mode }: ConfigEnv): void {
+  if (command !== 'build') {
+    return;
+  }
+
+  const env = loadEnv(mode, import.meta.dirname, 'VITE_');
+  if (env.VITE_MYKO_FAKE_AUTH === 'true') {
+    throw new Error(
+      'VITE_MYKO_FAKE_AUTH=true is for `vite dev` only: unset it to build (projects/myko/README.md).',
+    );
+  }
+}
+
+export default (configEnv: ConfigEnv): UserConfig => {
+  refuseFakeAuthInBuild(configEnv);
+  return config;
+};
