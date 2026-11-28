@@ -10,7 +10,9 @@ class DefaultSecurityTest extends AbstractApiTestCase
     public function testDocumentationIsPublic(): void
     {
         $this->browser()->get('/api/docs')->assertStatus(200);
-        $this->browser()->get('/api/docs.jsonopenapi')->assertStatus(200);
+        $this->browser()
+            ->get('/api/docs.jsonopenapi', ['headers' => ['Accept' => 'application/vnd.openapi+json']])
+            ->assertStatus(200);
     }
 
     public function testAnonymousUserIsDeniedEverythingElse(): void
