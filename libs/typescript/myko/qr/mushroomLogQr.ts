@@ -20,15 +20,10 @@ export function mushroomLogQrContent(appOrigin: string, logUuid: string): string
 /**
  * The uuid of the log a QR code opens, or `undefined` when the content is not a Myko label: not an
  * http(s) address, another path, or something other than a uuid after `/l/`. The uuid comes back
- * in lower case, as the API gives it (a scanner may read the code in upper case).
- *
- * With `appOrigin`, a label of another origin (a staging label scanned by the production app) is not
- * one either: leave it out to accept any origin.
+ * in lower case, as the API gives it (a scanner may read the code in upper case). The origin does
+ * not matter: a label printed from staging is still a label.
  */
-export function mushroomLogUuidFromQrContent(
-  content: string,
-  appOrigin?: string,
-): string | undefined {
+export function mushroomLogUuidFromQrContent(content: string): string | undefined {
   let url: URL;
   try {
     url = new URL(content.trim());
@@ -37,10 +32,6 @@ export function mushroomLogUuidFromQrContent(
   }
 
   if (url.protocol !== 'http:' && url.protocol !== 'https:') {
-    return undefined;
-  }
-
-  if (appOrigin !== undefined && url.origin !== new URL(appOrigin).origin) {
     return undefined;
   }
 
