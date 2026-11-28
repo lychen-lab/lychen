@@ -3,6 +3,9 @@
   "include": ["**/*"],
   "references": [
     {
+      "path": "../../../libs/typescript/myko"
+    },
+    {
       "path": "../../../libs/vue/color-scheme"
     },
     {
@@ -19,6 +22,9 @@
     },
     {
       "path": "../../../libs/vue/layouts"
+    },
+    {
+      "path": "../../../libs/vue/myko"
     },
     {
       "path": "../../../libs/vue/zitadel"

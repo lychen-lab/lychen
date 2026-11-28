@@ -68,6 +68,11 @@ logging everywhere.
 - `WoodSpecies`, `FungusSpecies`: reference data, seeded by a story, read-only through the API.
   `code` (unique slug, e.g. `oak`, `shiitake`) and `scientificName` (e.g. `Quercus`,
   `Lentinula edodes`). No translated names in the database: the app translates `code` with i18n.
+  The seeded codes and scientific names are listed once, in `libs/typescript/myko/constants/`
+  (`FungusSpecies.ts`, `WoodSpecies.ts`): the API's story seeds exactly those, and
+  `useSpeciesLabels` (`libs/vue/myko`) translates them to fr-FR and en-US. A species the story does
+  not know has no translation: the app falls back to its scientific name, then to its code.
+  Adding a species means adding it to the constants, to the story and to both locale files.
 - `Strain`: `fungusSpecies` (required), `name` (required, e.g. `M3782`), `supplier` (nullable),
   `notes` (nullable), `owner`.
 - `MushroomLog`: `zone` (required, owned by the same person), `label` (required, unique per owner,
@@ -119,7 +124,8 @@ JournalEntry (`from → to` in its text).
   gives `[{ key, label, totalGrams, harvestCount }]`, from an API Platform provider, scoped to the
   current person.
 - A log's timeline is not an endpoint: the app merges its inoculation, journal entries and
-  harvests (`useMushroomLogTimeline` in `vue-myko-api`).
+  harvests (`useMushroomLogTimeline` in `vue-myko-api`), with the pure
+  `buildMushroomLogTimeline` (`front-model-business/mushroom/MushroomLogTimeline.ts`).
 
 ## App conventions
 
@@ -128,10 +134,21 @@ JournalEntry (`from → to` in its text).
 - Routes: `/`, `/logs`, `/logs/new`, `/logs/new-batch`, `/logs/:uuid`, `/logs/:uuid/edit`,
   `/l/:uuid` (QR entry point, redirects to `/logs/:uuid`), `/zones`, `/zones/new`,
   `/zones/:uuid/edit`, `/strains`, `/strains/new`, `/strains/:uuid/edit`, `/labels`, `/scan`,
-  `/stats`.
+  `/stats`, `/sign-in`. Every route needs a signed-in user, except `/sign-in`.
 - **The QR code content is `<app origin>/l/<log uuid>` and must never change**: labels are printed,
-  and will later be engraved on steel.
-- Every string in `fr-FR` (default) and `en-US`, in the view's `i18n/` folder, as in Espace.
+  and will later be engraved on steel. One function writes it, one reads it, a test pins it. In a
+  production build the origin comes from `VITE_MYKO_APP_URL` only, never from wherever the app
+  happens to run, and the app is served at the root of its domain.
+- Forms use the repository's form stack, as Tera's (`libs/vue/tera/components/land/forms/`): a zod
+  schema, vee-validate's `useForm`, the `components-core/form` fields. A form emits its input; the
+  screen adds the log it applies to, calls the endpoint and shows its errors. The API has the last
+  word.
+- Days are read and written in local time (`YYYY-MM-DD`), never through `toISOString()`.
+- A list keeps its filters in the URL, typed with the SDK's query type.
+- Every screen titles the page.
+- Every string in `fr-FR` (default) and `en-US`, in the view's `i18n/` folder, as in Espace. Each
+  `en-US` file is typed from its `fr-FR` (`satisfies typeof frFr`), so a missing key fails the
+  type check.
 - Reuse `components-core`, `components-business` and `components-app` before writing a component.
   Myko-specific components go in `libs/vue/myko`.
 - Quick entries (journal, harvest, inoculation, transitions) open in a bottom sheet: three taps at
@@ -153,6 +170,30 @@ M01, M02…), mostly by a night agent that merges its own PRs. To keep that safe
 - PR titles are Conventional Commits, scoped by project: `feat(myko-api): …`,
   `feat(myko-app): …`, `feat(vue-myko-api): …`, `docs(myko): …`. A PR body says `Closes #<issue>`,
   so that merging it closes its issue.
+- Library code ships with its first consumer: the screen or endpoint that uses it, in the same PR.
+  No code for a screen or an endpoint that does not exist yet.
+- This file and `docs/myko/spec.fr.md` are Nathan's. A feature PR may add or correct a factual line
+  here (a port, a command, a path) when its issue asks for it; any other change to them goes in a
+  PR of its own, left open for his review. Never describe the code here: it says it itself.
+- Every PR gets a cold review by two larger models before it is merged (see "Keep it simple" for
+  what they look for).
+
+## Keep it simple
+
+Nathan wants code he can read in one pass. Simple beats clever, and the issue decides what is
+needed, not what might be needed one day.
+
+- Write the straightforward version: a function before a class, a component before a component
+  factory, a plain object before a registry. Two or three similar lines are fine; extract a
+  helper the third time the same thing appears.
+- No abstraction for a future that no issue asks for: no generic base classes, plugin systems,
+  strategy patterns, options nobody sets, or layers that only forward a call.
+- Follow the repository's patterns as they are (the front lib rules of the root CLAUDE.md,
+  Flora's API layout); never add a layer on top of them.
+- Small files, explicit names, few dependencies. A new dependency is justified in the PR's
+  `## Why`.
+- Tests prove behaviour, not implementation details, and stay simpler than the code they test.
+- Delete what is no longer used in the same PR.
 
 ## Never blocked
 
@@ -179,10 +220,10 @@ his answer only fills in a value:
 - **Shared code**: prefer a Myko-local solution, in Myko's libraries, to a change in shared code.
   If a shared change is truly needed, open it as its own PR for Nathan's review and keep Myko
   moving on the local solution meanwhile.
-- **Nothing ready?** There is always something within Myko's scope: missing tests, i18n gaps,
-  accessibility, the demo data, docs, small UX fixes found while reading the app, groundwork for
-  the next issues that only waits on a dependency. One coherent PR at a time, explained like any
-  other.
+- **Nothing ready?** Never write code ahead of the screen or endpoint that will use it. What is
+  worth doing: simplify existing Myko code, fix what a review found, test code that is used, fill
+  an i18n gap, docs. When nothing like that is left, end the run: an idle night saves Nathan's
+  quota.
 
 ## Working from a cloud session
 

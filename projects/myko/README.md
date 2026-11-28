@@ -47,21 +47,31 @@ The app reads them at runtime, as Espace does: `.env` maps each `VITE_*` variabl
 `${…}` placeholder, the build writes them to `dist/config.js`, and the image's entrypoint fills
 them in from the container's environment. In development, Vite takes them from the shell or from
 `projects/myko/app/.env.development.local` (git-ignored). A missing value breaks neither the
-build nor the tests: without Zitadel, the home page says that sign-in is not configured.
+build nor the tests: without Zitadel, the sign-in screen (`/sign-in`) says that sign-in is not configured.
 
 | Variable (container)          | In the app                         | What it is for                                                                                 |
 | ----------------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------- |
 | `APP_ID`                      | `VITE_APP_ID`                      | The application's id in the Lychen ecosystem.                                                  |
 | `MYKO_API_HOST`               | `VITE_MYKO_API_HOST`               | Base URL of the Myko API (`projects/myko/api`), e.g. `https://localhost:8082`. Not called yet. |
+| `MYKO_APP_URL`                | `VITE_MYKO_APP_URL`                | Optional. Origin of the QR codes' address. Unset: where the app runs. See below.               |
 | `ZITADEL_ISSUER`              | `VITE_ZITADEL_ISSUER`              | URL of the Zitadel instance (OIDC issuer).                                                     |
 | `ZITADEL_CLIENT_ID`           | `VITE_ZITADEL_CLIENT_ID`           | Client id of Myko's Zitadel application (PKCE, user agent).                                    |
 | `ZITADEL_PROJECT_RESOURCE_ID` | `VITE_ZITADEL_PROJECT_RESOURCE_ID` | Resource id of the Zitadel project holding that application (audience and roles).              |
 | —                             | `VITE_MYKO_FAKE_AUTH`              | Development only: `true` replaces Zitadel with a fake login. See below.                        |
 
+### Origin of the QR codes
+
+A label's QR code holds `<origin>/l/<log uuid>`, and that address never changes once printed. Set
+`MYKO_APP_URL` to the address the labels must open for good (the production origin, say
+`https://myko.lychen.org`): a label printed from a laptop or a staging build then still opens the real
+app. Unset (or not an http(s) address), the origin is the one the app runs on, which is right for
+local runs. The screens read it through `getMushroomLogQrOrigin()` (`src/config/mushroomLogQrOrigin.ts`).
+
 ### Signing in without Zitadel
 
 `VITE_MYKO_FAKE_AUTH=true moon myko-app:dev` (or the line in `.env.development.local`) swaps
-Zitadel for a fake login: "Se connecter" signs in a fake "Dev Myko" user, kept in the browser's
+Zitadel for a fake login: "Se connecter" on the sign-in screen (every other screen sends an anonymous
+visitor there) signs in a fake "Dev Myko" user, kept in the browser's
 local storage, and sends no token to the API. The switch is read behind `import.meta.env.DEV`
 (`src/auth/createAuth.ts`) and excluded from the runtime configuration (`vite.config.ts`), so a
 production build contains neither the fake login nor the variable: after `moon myko-app:build`,
@@ -74,6 +84,48 @@ A "User Agent" application with PKCE in the Lychen Zitadel project, whose redire
 `<app origin>/auth/signinwin/zitadel`, `<app origin>/auth/signinsilent/zitadel` and
 `<app origin>/auth/signinpop/zitadel`; post-logout URIs `<app origin>/` and
 `<app origin>/auth/signoutpop/zitadel`; for `https://localhost:5820` and each deployed origin. Its client id and the project's resource id go in the variables above.
+
+### Deploying the app to staging
+
+Myko is not deployed yet: `myko-app` has no `dokploy` tag and no Dokploy id (M35 adds them once the
+values below exist). Everything else is in place, so that Nathan's answer only fills in values.
+
+**Ready in the repository**
+
+- The image: `moon myko-app:docker-build` (and `docker-push`) builds the app and serves `dist/` with
+  Caddy, from the Dockerfile every frontend shares (`libs/docker/frontend`, tag `docker`). It is pushed
+  as `ghcr.io/lychen-lab/lychen/myko-app:<tag>` and serves the commit it was built from at
+  `/version.txt`, which the staging pipeline polls to check that a deploy is live.
+- `projects/myko/app/compose.yml`: one `app` service, `image: …/myko-app:${IMAGE_TAG:-latest}`, its
+  variables read from the compose's environment, as Tera's. The pipeline pins `IMAGE_TAG` to the commit.
+- The runtime variables, in the table above. None is needed to build or test; without them the app
+  runs and the sign-in screen says that sign-in is not configured.
+
+**To create, in this order**
+
+1. **Zitadel**: the application described above, for the staging origin. Keep its client id and the
+   project's resource id.
+2. **Dokploy**: a Compose service on `projects/myko/app/compose.yml`, as the other frontends, with
+   the domain pointed at the container's port 80 (a suggestion, any host works:
+   `staging.myko.lychen.org`). Its environment gets the variables of the table above:
+
+   | Variable                      | Staging value                                                                       |
+   | ----------------------------- | ----------------------------------------------------------------------------------- |
+   | `APP_ID`                      | `myko-app` (only hides the app from the ecosystem menu, which Myko has none of yet) |
+   | `MYKO_API_HOST`               | the staging API's URL (a suggestion: `https://staging.api.myko.lychen.org`)         |
+   | `MYKO_APP_URL`                | leave unset on staging; production only (see "Origin of the QR codes")              |
+   | `ZITADEL_ISSUER`              | the Zitadel instance's URL                                                          |
+   | `ZITADEL_CLIENT_ID`           | step 1                                                                              |
+   | `ZITADEL_PROJECT_RESOURCE_ID` | step 1                                                                              |
+
+3. **GitHub**, in the `staging` environment: the compose's id as the secret `MYKO_APP_DOKPLOY_ID`,
+   and the app's address as the variable `MYKO_APP_URL` (the pipeline's version check reads it; it is
+   not the container's variable of the same name). See `docs/deployment.md`.
+4. **Hand the three values over** (client id, resource id, Dokploy compose id) and the host chosen:
+   M35 then adds the `dokploy` tag and wires the rest.
+
+Before printing labels for good, set the container's `MYKO_APP_URL` to the production origin: a QR
+code never changes once printed.
 
 ### Icons
 

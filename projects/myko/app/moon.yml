@@ -1,11 +1,13 @@
 dependsOn:
   - css-core
+  - typescript-myko
   - vue-color-scheme
   - vue-components-app
   - vue-components-core
   - vue-i18n
   - vue-icons
   - vue-layouts
+  - vue-myko
   - vue-zitadel
 id: myko-app
 language: typescript

@@ -20,28 +20,13 @@
         @click="auth.signOut()"
       />
     </div>
-    <div
-      v-else
-      class="flex flex-col items-center gap-3"
-    >
-      <p>{{ t('signed_out') }}</p>
-      <Button
-        v-if="auth.isConfigured"
-        :label="t('sign_in')"
-        @click="auth.signIn()"
-      />
-      <small
-        v-else
-        class="text-on-surface/60"
-        >{{ t('not_configured') }}</small
-      >
-    </div>
   </section>
 </template>
 
 <script lang="ts" setup>
 import { Button } from '@lychen/vue-components-core/button';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
+import { useDocumentTitle } from '@lychen/vue-myko/composables/use-document-title/useDocumentTitle';
 
 import { useAuth } from '@/auth';
 
@@ -50,4 +35,6 @@ import { MESSAGES, TRANSLATION_KEY } from './i18n';
 const { t } = useI18nExtended({ messages: MESSAGES, rootKey: TRANSLATION_KEY, prefixed: true });
 
 const auth = useAuth();
+
+useDocumentTitle(() => t('page_title'));
 </script>
