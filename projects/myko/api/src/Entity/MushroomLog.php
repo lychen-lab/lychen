@@ -119,6 +119,14 @@ class MushroomLog extends AbstractIdOrmAndUuidApiIdentified
         return $this->state;
     }
 
+    // The workflow's marking store: change the state by applying a transition, never directly.
+    public function setState(string $state): static
+    {
+        $this->state = $state;
+
+        return $this;
+    }
+
     public function getZone(): Zone
     {
         return $this->zone;

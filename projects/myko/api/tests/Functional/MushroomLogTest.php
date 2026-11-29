@@ -9,8 +9,6 @@ use App\Factory\ZoneFactory;
 use Lychen\Test\AbstractApiTestCase;
 use Symfony\Component\Uid\Uuid;
 
-use function Zenstruck\Foundry\force;
-
 class MushroomLogTest extends AbstractApiTestCase
 {
     public function testGetExposesTheLogWithItsZoneAndWoodSpeciesByUuid(): void
@@ -71,7 +69,7 @@ class MushroomLogTest extends AbstractApiTestCase
         $garden = ZoneFactory::createOne(['owner' => $person]);
         $oak = WoodSpeciesFactory::createOne();
         MushroomLogFactory::createOne(['zone' => $cellar, 'label' => 'B-001', 'woodSpecies' => $oak]);
-        MushroomLogFactory::createOne(['zone' => $garden, 'label' => 'B-002', 'state' => force('incubating')]);
+        MushroomLogFactory::createOne(['zone' => $garden, 'label' => 'B-002', 'state' => 'incubating']);
         MushroomLogFactory::createOne(['zone' => $garden, 'label' => 'C-003']);
 
         $this->assertLabelsOf('/api/mushroom_logs?zone='.$garden->getUuid(), $person, ['B-002', 'C-003']);
