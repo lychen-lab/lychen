@@ -35,18 +35,12 @@ final readonly class MushroomLogProvider implements ProviderInterface
 
     public function provide(Operation $operation, array $uriVariables = [], array $context = []): object|array|null
     {
-        if ($operation instanceof CollectionOperationInterface) {
-            $logs = $this->collectionProvider->provide($operation, $uriVariables, $context);
-            // The page's paginator keeps its results: iterating it here runs no query again.
-            $this->addHarvestTotals(\is_iterable($logs) ? $logs : []);
+        $provider = $operation instanceof CollectionOperationInterface ? $this->collectionProvider : $this->itemProvider;
+        $result = $provider->provide($operation, $uriVariables, $context);
+        // The page's paginator keeps its results: iterating it here runs no query again.
+        $this->addHarvestTotals(\is_iterable($result) ? $result : [$result]);
 
-            return $logs;
-        }
-
-        $log = $this->itemProvider->provide($operation, $uriVariables, $context);
-        $this->addHarvestTotals([$log]);
-
-        return $log;
+        return $result;
     }
 
     /**

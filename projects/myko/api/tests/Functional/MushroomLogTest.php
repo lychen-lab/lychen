@@ -420,6 +420,14 @@ class MushroomLogTest extends AbstractApiTestCase
             ->assertStatus(200)
             ->assertJsonMatches('totalHarvestedGrams', 300)
             ->assertJsonMatches('harvestCount', 1);
+
+        // A transition answers with the totals too.
+        $this->browser()
+            ->actingAs($person)
+            ->patch($uri.'/retire')
+            ->assertStatus(200)
+            ->assertJsonMatches('totalHarvestedGrams', 300)
+            ->assertJsonMatches('harvestCount', 1);
     }
 
     public function testANewLogHasNoHarvests(): void

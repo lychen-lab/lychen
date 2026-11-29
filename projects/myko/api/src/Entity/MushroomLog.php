@@ -59,7 +59,7 @@ class MushroomLog extends AbstractIdOrmAndUuidApiIdentified
     #[ORM\OneToOne(mappedBy: 'mushroomLog')]
     private ?Inoculation $inoculation = null;
 
-    // Not columns: MushroomLogProvider sums the log's harvests on each read of the API.
+    // Not columns: 0 unless MushroomLogProvider filled them, which it does on each read of the API.
     private int $totalHarvestedGrams = 0;
 
     private int $harvestCount = 0;
