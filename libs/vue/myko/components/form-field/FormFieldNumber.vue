@@ -1,20 +1,20 @@
 <template>
   <FormField
-    v-slot="{ value, handleChange }"
+    v-slot="{ field }"
     :name="name"
   >
     <FormItem>
       <FormLabel>{{ label }}</FormLabel>
       <NumberField
-        :model-value="value"
+        :model-value="field.state.value"
         :locale="locale"
         :format-options="{ useGrouping: false }"
         disable-wheel-change
-        @update:model-value="handleChange"
+        @update:model-value="field.handleChange"
       >
         <NumberFieldContent>
           <FormControl>
-            <NumberFieldInput />
+            <NumberFieldInput @blur="field.handleBlur" />
           </FormControl>
         </NumberFieldContent>
       </NumberField>

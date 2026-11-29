@@ -1,6 +1,6 @@
 <template>
   <FormField
-    v-slot="{ value, handleChange, handleBlur }"
+    v-slot="{ field }"
     :name="name"
   >
     <FormItem>
@@ -9,9 +9,9 @@
         <textarea
           rows="3"
           :class="TEXTAREA_CLASS"
-          :value="value"
-          @input="handleChange"
-          @blur="handleBlur"
+          :value="field.state.value"
+          @input="field.handleChange(($event.target as HTMLTextAreaElement).value)"
+          @blur="field.handleBlur"
         />
       </FormControl>
       <FormMessage />

@@ -7,8 +7,7 @@
     "@lychen/vue-components-core": "workspace:*",
     "@lychen/vue-composables": "workspace:*",
     "@lychen/vue-i18n": "workspace:*",
-    "@vee-validate/zod": "^4.15.1",
-    "vee-validate": "^4.15.1",
+    "@tanstack/vue-form": "^1.33.6",
     "vue": "^3.5.44",
     "vue-i18n": "^11.4.16",
     "zod": "^4.6.7"

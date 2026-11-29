@@ -1,29 +1,27 @@
 <template>
-  <form
+  <Form
+    :form="form"
     class="flex flex-col gap-6"
-    @submit.prevent="onSubmit"
   >
-    <FormFieldTeraLandRoleName :is-field-dirty="isFieldDirty('name')" />
-    <FormFieldTeraPermissions
-      :is-field-dirty="isFieldDirty('permissions')"
-      @update:model-value="setFieldValue('permissions', $event)"
-    />
+    <FormFieldTeraLandRoleName />
+    <FormFieldTeraPermissions />
     <Button
-      :disabled="!meta.valid || isPending"
+      :disabled="!canSubmit || isPending"
       :loading="isPending"
       type="submit"
       class="self-end"
       :label="t('action.create.label')"
     />
-  </form>
+  </Form>
 </template>
 
 <script lang="ts" setup>
 import { toast } from '@lychen/vue-components-core/toast/use-toast';
 import Button from '@lychen/vue-components-core/button/Button.vue';
+import { Form } from '@lychen/vue-components-core/form';
 import { messages, TRANSLATION_KEY } from '@lychen/i18n-tera/land-role';
 
-import { useForm } from 'vee-validate';
+import { useForm } from '@tanstack/vue-form';
 
 import { useMutation } from '@tanstack/vue-query';
 import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
@@ -36,18 +34,16 @@ import type {
   ApiLandRolesPostData,
   LandJsonld,
 } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
+import type { LandRolePermission } from '@lychen/typescript-tera-api-sdk/enums';
 
 const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
 
 const { land } = defineProps<{ land: LandJsonld }>();
 
-type FormType = ApiLandRolesPostData['body'];
-
-const { isFieldDirty, handleSubmit, meta, setFieldValue } = useForm<FormType>({
-  initialValues: {
-    permissions: undefined,
-  },
-});
+type PostInput = ApiLandRolesPostData['body'];
+// The generated SDK types `permissions` as a scalar enum union (see FormTeraLandRoleUpdate), but the
+// API takes an array of those permission strings, as FormFieldTeraPermissions holds them.
+type FormType = Omit<PostInput, 'permissions'> & { permissions: string[] };
 
 const { emit } = useEventBus(landRolePostSucceededEvent);
 
@@ -58,7 +54,14 @@ const { mutate, isPending } = useMutation({
     if (!land['@id']) {
       throw new Error('missing.@id');
     }
-    const response = await api.apiLandRolesPost({ body: { ...data, land: land['@id']! } });
+    const response = await api.apiLandRolesPost({
+      body: {
+        ...data,
+        land: land['@id']!,
+        // Send the permission list using the generated enum element type (see FormType note above).
+        permissions: data.permissions as unknown as LandRolePermission,
+      },
+    });
     return response.data;
   },
   onSuccess: (data, variables, context) => {
@@ -77,7 +80,12 @@ const { mutate, isPending } = useMutation({
   },
 });
 
-const onSubmit = handleSubmit((values) => {
-  mutate(values);
+const defaultValues: FormType = { name: '', permissions: [] };
+
+const form = useForm({
+  defaultValues,
+  onSubmit: ({ value }) => mutate(value),
 });
+
+const canSubmit = form.useSelector((state) => state.canSubmit);
 </script>

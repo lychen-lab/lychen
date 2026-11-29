@@ -1,11 +1,10 @@
 <template>
-  <form
+  <Form
+    :form="form"
     class="flex flex-col gap-4"
-    novalidate
-    @submit.prevent="onSubmit"
   >
     <FormField
-      v-slot="{ value, handleChange }"
+      v-slot="{ field }"
       name="kind"
     >
       <FormItem>
@@ -16,8 +15,8 @@
             variant="outline"
             class="flex-wrap justify-start gap-2"
             :aria-label="t('kind_label')"
-            :model-value="value"
-            @update:model-value="handleChange"
+            :model-value="field.state.value"
+            @update:model-value="field.handleChange"
           >
             <ToggleGroupItem
               v-for="kind in JOURNAL_ENTRY_FORM_KINDS"
@@ -35,7 +34,7 @@
 
     <FormFieldTextarea
       name="text"
-      :label="isJournalEntryTextRequired(values.kind) ? t('text_label') : t('text_label_optional')"
+      :label="isJournalEntryTextRequired(selectedKind) ? t('text_label') : t('text_label_optional')"
     />
     <FormFieldText
       name="occurredAt"
@@ -57,16 +56,17 @@
       :label="t('submit')"
       :loading="submitting"
     />
-  </form>
+  </Form>
 </template>
 
 <script lang="ts" setup>
-import { useForm } from 'vee-validate';
+import { useForm } from '@tanstack/vue-form';
 
 import type { JournalEntryInput } from '@lychen/typescript-front-model-business/mushroom/JournalEntry';
 import { toDateTimeInputValue } from '@lychen/typescript-myko/form/dayInput';
 import { Button } from '@lychen/vue-components-core/button';
 import {
+  Form,
   FormControl,
   FormField,
   FormItem,
@@ -76,7 +76,7 @@ import {
 import { ToggleGroup, ToggleGroupItem } from '@lychen/vue-components-core/toggle-group';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 
-import { toFormSchema } from '../form-field/fieldSchemas';
+import type { FormValues } from '../form-field/fieldSchemas';
 import { useMushroomLabels } from '../../composables/use-mushroom-labels/useMushroomLabels';
 import FormFieldText from '../form-field/FormFieldText.vue';
 import FormFieldTextarea from '../form-field/FormFieldTextarea.vue';
@@ -108,16 +108,19 @@ const emit = defineEmits<{ submit: [input: JournalEntryInput] }>();
 const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
 const { journalEntryKindLabel } = useMushroomLabels();
 
-function startValues() {
+const schema = journalEntryFormSchema(t);
+
+function startValues(): FormValues<typeof schema> {
   return { kind: props.initialKind, text: '', occurredAt: toDateTimeInputValue(new Date()) };
 }
 
-const { values, handleSubmit, resetForm } = useForm({
-  validationSchema: toFormSchema(journalEntryFormSchema(t)),
-  initialValues: startValues(),
+const form = useForm({
+  defaultValues: startValues(),
+  validators: { onChange: schema },
+  onSubmit: ({ value }) => emit('submit', schema.parse(value)),
 });
 
-const onSubmit = handleSubmit((input) => emit('submit', input));
+const selectedKind = form.useSelector((state) => state.values.kind);
 
-defineExpose({ reset: () => resetForm({ values: startValues() }) });
+defineExpose({ reset: () => form.reset(startValues()) });
 </script>

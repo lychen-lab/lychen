@@ -1,36 +1,31 @@
 <template>
-  <form
+  <Form
+    :form="form"
     class="flex flex-col gap-6"
-    @submit.prevent="onSubmit"
   >
-    <FormFieldTeraLandName :is-field-dirty="isFieldDirty('name')" />
+    <FormFieldTeraLandName />
     <div class="gap-4 md:grid md:grid-cols-2">
-      <FormFieldTeraLandSurface
-        :is-field-dirty="isFieldDirty('surface')"
-        @update:model-value="setFieldValue('surface', $event)"
-      />
-      <FormFieldTeraLandAltitude
-        :is-field-dirty="isFieldDirty('altitude')"
-        @update:model-value="setFieldValue('altitude', $event)"
-      />
+      <FormFieldTeraLandSurface />
+      <FormFieldTeraLandAltitude />
     </div>
     <Button
-      :disabled="!meta.valid || isPending || !meta.dirty"
+      :disabled="!canSubmit || isPending || isDefaultValue"
       :loading="isPending"
       size="sm"
       type="submit"
       class="self-end"
       :label="t('action.update.label')"
     />
-  </form>
+  </Form>
 </template>
 
 <script lang="ts" setup>
 import { toast } from '@lychen/vue-components-core/toast/use-toast';
 import Button from '@lychen/vue-components-core/button/Button.vue';
+import { Form } from '@lychen/vue-components-core/form';
 import { messages, TRANSLATION_KEY } from '@lychen/i18n-tera/land';
 
-import { useForm } from 'vee-validate';
+import { useForm } from '@tanstack/vue-form';
 
 import { useMutation } from '@tanstack/vue-query';
 import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
@@ -50,14 +45,6 @@ const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: tr
 const { land } = defineProps<{ land: LandJsonld }>(); //TODO check if necessary to link to generated code
 
 type LandPatchRequest = ApiLandsUlidPatchData['body'];
-
-const { isFieldDirty, handleSubmit, meta, setFieldValue } = useForm<LandPatchRequest>({
-  initialValues: {
-    altitude: land.altitude || 0,
-    surface: land.surface || 1,
-    name: land.name,
-  },
-});
 
 const { emit } = useEventBus(landPatchSucceededEvent);
 
@@ -90,7 +77,18 @@ const { mutate, isPending } = useMutation({
   },
 });
 
-const onSubmit = handleSubmit((values) => {
-  mutate(values);
+const defaultValues: LandPatchRequest = {
+  altitude: land.altitude || 0,
+  surface: land.surface || 1,
+  name: land.name,
+};
+
+const form = useForm({
+  defaultValues,
+  onSubmit: ({ value }) => mutate(value),
 });
+
+const canSubmit = form.useSelector((state) => state.canSubmit);
+// Nothing changed yet: there is nothing to send.
+const isDefaultValue = form.useSelector((state) => state.isDefaultValue);
 </script>

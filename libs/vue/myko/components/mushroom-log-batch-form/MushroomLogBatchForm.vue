@@ -1,8 +1,7 @@
 <template>
-  <form
+  <Form
+    :form="form"
     class="flex flex-col gap-4"
-    novalidate
-    @submit.prevent="onSubmit"
   >
     <FormFieldText
       name="prefix"
@@ -67,13 +66,13 @@
       <Label :for="inoculateId">{{ t('inoculate_label') }}</Label>
       <Switch
         :id="inoculateId"
-        :model-value="values.inoculation !== undefined"
+        :model-value="inoculated"
         @update:model-value="onInoculateChange"
       />
     </div>
 
     <InoculationFields
-      v-if="values.inoculation !== undefined"
+      v-if="inoculated"
       :strains="strains"
       name-prefix="inoculation."
     />
@@ -94,11 +93,11 @@
       "
       :loading="submitting"
     />
-  </form>
+  </Form>
 </template>
 
 <script lang="ts" setup>
-import { useForm } from 'vee-validate';
+import { useForm } from '@tanstack/vue-form';
 import { computed, useId } from 'vue';
 
 import type { MushroomLogBatchInput } from '@lychen/typescript-front-model-business/mushroom/MushroomLogBatchInput';
@@ -108,11 +107,12 @@ import type { WoodSpecies } from '@lychen/typescript-front-model-business/mushro
 import type { Zone } from '@lychen/typescript-front-model-business/mushroom/Zone';
 import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 import { Button } from '@lychen/vue-components-core/button';
+import { Form } from '@lychen/vue-components-core/form';
 import { Label } from '@lychen/vue-components-core/label';
 import { Switch } from '@lychen/vue-components-core/switch';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 
-import { toFormSchema } from '../form-field/fieldSchemas';
+import type { FormValues } from '../form-field/fieldSchemas';
 import { useSpeciesLabels } from '../../composables/use-species-labels/useSpeciesLabels';
 import FormFieldNumber from '../form-field/FormFieldNumber.vue';
 import FormFieldSelect from '../form-field/FormFieldSelect.vue';
@@ -164,7 +164,9 @@ const { woodSpeciesLabel } = useSpeciesLabels();
 
 const inoculateId = useId();
 
-function startValues() {
+const schema = mushroomLogBatchFormSchema(t, inoculationFormSchema(inoculationT));
+
+function startValues(): FormValues<typeof schema> {
   const initial = props.initialValues;
 
   return {
@@ -179,16 +181,18 @@ function startValues() {
   };
 }
 
-const { values, handleSubmit, resetForm, setFieldValue } = useForm({
-  validationSchema: toFormSchema(
-    mushroomLogBatchFormSchema(t, inoculationFormSchema(inoculationT)),
-  ),
-  initialValues: startValues(),
+const form = useForm({
+  defaultValues: startValues(),
+  validators: { onChange: schema },
+  onSubmit: ({ value }) => emit('submit', schema.parse(value)),
 });
+
+const values = form.useSelector((state) => state.values);
+const inoculated = computed(() => values.value.inoculation !== undefined);
 
 // Empty until the numbering is complete and within its bounds: the preview waits for a count.
 const labels = computed(() => {
-  const { prefix, startNumber, count, digits } = values;
+  const { prefix, startNumber, count, digits } = values.value;
 
   return startNumber === undefined || count === undefined || digits === undefined
     ? []
@@ -205,13 +209,11 @@ const woodSpeciesOptions = computed(() => [
 
 // Most batches are not inoculated yet: the inoculation is only there while the switch is on.
 function onInoculateChange(on: boolean): void {
-  setFieldValue(
+  form.setFieldValue(
     'inoculation',
     on ? inoculationFormInitialValues(props.initialStrainId) : undefined,
   );
 }
 
-const onSubmit = handleSubmit((input) => emit('submit', input));
-
-defineExpose({ reset: () => resetForm({ values: startValues() }) });
+defineExpose({ reset: () => form.reset(startValues()) });
 </script>

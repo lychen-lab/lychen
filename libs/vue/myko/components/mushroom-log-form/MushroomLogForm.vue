@@ -1,8 +1,7 @@
 <template>
-  <form
+  <Form
+    :form="form"
     class="flex flex-col gap-4"
-    novalidate
-    @submit.prevent="onSubmit"
   >
     <FormFieldText
       name="label"
@@ -57,11 +56,11 @@
       :label="mode === 'edit' ? t('submit_edit') : t('submit_create')"
       :loading="submitting"
     />
-  </form>
+  </Form>
 </template>
 
 <script lang="ts" setup>
-import { useForm } from 'vee-validate';
+import { useForm } from '@tanstack/vue-form';
 import { computed } from 'vue';
 
 import type {
@@ -73,9 +72,10 @@ import type { Zone } from '@lychen/typescript-front-model-business/mushroom/Zone
 import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 import { toDayInputValue } from '@lychen/typescript-myko/form/dayInput';
 import { Button } from '@lychen/vue-components-core/button';
+import { Form } from '@lychen/vue-components-core/form';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 
-import { toFormSchema } from '../form-field/fieldSchemas';
+import type { FormValues } from '../form-field/fieldSchemas';
 import { useSpeciesLabels } from '../../composables/use-species-labels/useSpeciesLabels';
 import FormFieldNumber from '../form-field/FormFieldNumber.vue';
 import FormFieldSelect from '../form-field/FormFieldSelect.vue';
@@ -112,18 +112,22 @@ const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: tr
 const { woodSpeciesLabel } = useSpeciesLabels();
 
 const initial = props.initialValues;
+const schema = mushroomLogFormSchema(t);
 
-const { handleSubmit, resetForm } = useForm({
-  validationSchema: toFormSchema(mushroomLogFormSchema(t)),
-  initialValues: {
-    label: initial?.label ?? '',
-    zone: initial?.zone?.id ?? '',
-    woodSpecies: initial?.woodSpecies?.id ?? null,
-    cutAt: initial?.cutAt ? toDayInputValue(initial.cutAt) : '',
-    diameterCm: initial?.diameterCm,
-    lengthCm: initial?.lengthCm,
-    notes: initial?.notes ?? '',
-  },
+const defaultValues: FormValues<typeof schema> = {
+  label: initial?.label ?? '',
+  zone: initial?.zone?.id ?? '',
+  woodSpecies: initial?.woodSpecies?.id ?? null,
+  cutAt: initial?.cutAt ? toDayInputValue(initial.cutAt) : '',
+  diameterCm: initial?.diameterCm,
+  lengthCm: initial?.lengthCm,
+  notes: initial?.notes ?? '',
+};
+
+const form = useForm({
+  defaultValues,
+  validators: { onChange: schema },
+  onSubmit: ({ value }) => emit('submit', schema.parse(value)),
 });
 
 // "None" first, then the species by their name in the current language, alphabetically.
@@ -134,7 +138,5 @@ const woodSpeciesOptions = computed(() => [
     .sort((first, second) => first.label.localeCompare(second.label)),
 ]);
 
-const onSubmit = handleSubmit((input) => emit('submit', input));
-
-defineExpose({ reset: () => resetForm() });
+defineExpose({ reset: () => form.reset() });
 </script>

@@ -140,9 +140,10 @@ JournalEntry (`from → to` in its text).
   production build the origin comes from `VITE_MYKO_APP_URL` only, never from wherever the app
   happens to run, and the app is served at the root of its domain.
 - Forms use the repository's form stack, as Tera's (`libs/vue/tera/components/land/forms/`): a zod
-  schema, vee-validate's `useForm`, the `components-core/form` fields. A form emits its input; the
-  screen adds the log it applies to, calls the endpoint and shows its errors. The API has the last
-  word.
+  schema, TanStack Form's `useForm` (the schema as its `validators.onChange`, parsed again in
+  `onSubmit` to give the input), the `components-core/form` fields inside its `<Form :form>`. A
+  form emits its input; the screen adds the log it applies to, calls the endpoint and shows its
+  errors. The API has the last word.
 - Days are read and written in local time (`YYYY-MM-DD`), never through `toISOString()`.
 - A list keeps its filters in the URL, typed with the SDK's query type.
 - Every screen titles the page.

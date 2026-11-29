@@ -1,8 +1,7 @@
 <template>
-  <form
+  <Form
+    :form="form"
     class="flex flex-col gap-4"
-    novalidate
-    @submit.prevent="onSubmit"
   >
     <FormFieldSelect
       name="fungusSpecies"
@@ -38,20 +37,21 @@
       :label="mode === 'edit' ? t('submit_edit') : t('submit_create')"
       :loading="submitting"
     />
-  </form>
+  </Form>
 </template>
 
 <script lang="ts" setup>
-import { useForm } from 'vee-validate';
+import { useForm } from '@tanstack/vue-form';
 import { computed } from 'vue';
 
 import type { FungusSpecies } from '@lychen/typescript-front-model-business/mushroom/FungusSpecies';
 import type { Strain, StrainInput } from '@lychen/typescript-front-model-business/mushroom/Strain';
 import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 import { Button } from '@lychen/vue-components-core/button';
+import { Form } from '@lychen/vue-components-core/form';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 
-import { toFormSchema } from '../form-field/fieldSchemas';
+import type { FormValues } from '../form-field/fieldSchemas';
 import { useSpeciesLabels } from '../../composables/use-species-labels/useSpeciesLabels';
 import FormFieldSelect from '../form-field/FormFieldSelect.vue';
 import FormFieldText from '../form-field/FormFieldText.vue';
@@ -81,14 +81,19 @@ const emit = defineEmits<{ submit: [input: StrainInput] }>();
 const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
 const { fungusSpeciesLabel } = useSpeciesLabels();
 
-const { handleSubmit, resetForm } = useForm({
-  validationSchema: toFormSchema(strainFormSchema(t)),
-  initialValues: {
-    fungusSpecies: props.initialValues?.fungusSpecies?.id ?? '',
-    name: props.initialValues?.name ?? '',
-    supplier: props.initialValues?.supplier ?? '',
-    notes: props.initialValues?.notes ?? '',
-  },
+const schema = strainFormSchema(t);
+
+const defaultValues: FormValues<typeof schema> = {
+  fungusSpecies: props.initialValues?.fungusSpecies?.id ?? '',
+  name: props.initialValues?.name ?? '',
+  supplier: props.initialValues?.supplier ?? '',
+  notes: props.initialValues?.notes ?? '',
+};
+
+const form = useForm({
+  defaultValues,
+  validators: { onChange: schema },
+  onSubmit: ({ value }) => emit('submit', schema.parse(value)),
 });
 
 // By their name in the current language: the list is long, and alphabetical is how people look.
@@ -98,7 +103,5 @@ const speciesOptions = computed(() =>
     .sort((first, second) => first.label.localeCompare(second.label)),
 );
 
-const onSubmit = handleSubmit((input) => emit('submit', input));
-
-defineExpose({ reset: () => resetForm() });
+defineExpose({ reset: () => form.reset() });
 </script>

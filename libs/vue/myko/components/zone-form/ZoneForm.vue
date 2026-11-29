@@ -1,8 +1,7 @@
 <template>
-  <form
+  <Form
+    :form="form"
     class="flex flex-col gap-4"
-    novalidate
-    @submit.prevent="onSubmit"
   >
     <FormFieldText
       name="name"
@@ -27,17 +26,18 @@
       :label="mode === 'edit' ? t('submit_edit') : t('submit_create')"
       :loading="submitting"
     />
-  </form>
+  </Form>
 </template>
 
 <script lang="ts" setup>
-import { useForm } from 'vee-validate';
+import { useForm } from '@tanstack/vue-form';
 
 import type { Zone, ZoneInput } from '@lychen/typescript-front-model-business/mushroom/Zone';
 import { Button } from '@lychen/vue-components-core/button';
+import { Form } from '@lychen/vue-components-core/form';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 
-import { toFormSchema } from '../form-field/fieldSchemas';
+import type { FormValues } from '../form-field/fieldSchemas';
 import FormFieldText from '../form-field/FormFieldText.vue';
 import FormFieldTextarea from '../form-field/FormFieldTextarea.vue';
 import { TRANSLATION_KEY, messages } from './i18n';
@@ -61,15 +61,18 @@ const emit = defineEmits<{ submit: [input: ZoneInput] }>();
 
 const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
 
-const { handleSubmit, resetForm } = useForm({
-  validationSchema: toFormSchema(zoneFormSchema(t)),
-  initialValues: {
-    name: props.initialValues?.name ?? '',
-    description: props.initialValues?.description ?? '',
-  },
+const schema = zoneFormSchema(t);
+
+const defaultValues: FormValues<typeof schema> = {
+  name: props.initialValues?.name ?? '',
+  description: props.initialValues?.description ?? '',
+};
+
+const form = useForm({
+  defaultValues,
+  validators: { onChange: schema },
+  onSubmit: ({ value }) => emit('submit', schema.parse(value)),
 });
 
-const onSubmit = handleSubmit((input) => emit('submit', input));
-
-defineExpose({ reset: () => resetForm() });
+defineExpose({ reset: () => form.reset() });
 </script>

@@ -1,13 +1,13 @@
 <template>
   <FormField
-    v-slot="{ value, handleChange }"
+    v-slot="{ field }"
     :name="name"
   >
     <FormItem>
       <FormLabel>{{ label }}</FormLabel>
       <Select
-        :model-value="value"
-        @update:model-value="handleChange"
+        :model-value="field.state.value"
+        @update:model-value="field.handleChange"
       >
         <FormControl>
           <SelectTrigger class="w-full">

@@ -1,9 +1,6 @@
 import * as z from 'zod';
 
-import {
-  INOCULATION_METHOD,
-  type InoculationMethod,
-} from '@lychen/typescript-front-model-business/mushroom/Inoculation';
+import { INOCULATION_METHOD } from '@lychen/typescript-front-model-business/mushroom/Inoculation';
 import { toDayInputValue } from '@lychen/typescript-myko/form/dayInput';
 
 import {
@@ -30,10 +27,12 @@ export function inoculationFormSchema(t: Translate) {
 }
 
 /** Where the fields start: the strain given (the last one used, say), dowels and today. */
-export function inoculationFormInitialValues(strainId?: string) {
+export function inoculationFormInitialValues(
+  strainId?: string,
+): z.input<ReturnType<typeof inoculationFormSchema>> {
   return {
     strain: strainId ?? '',
-    method: INOCULATION_METHOD.Dowels as InoculationMethod,
+    method: INOCULATION_METHOD.Dowels,
     inoculatedAt: toDayInputValue(new Date()),
     quantity: undefined,
     notes: '',
