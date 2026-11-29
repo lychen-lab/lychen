@@ -1,0 +1,89 @@
+<?php
+
+namespace App\Tests\Functional;
+
+use App\Factory\FungusSpeciesFactory;
+use App\Factory\HarvestFactory;
+use App\Factory\InoculationFactory;
+use App\Factory\MushroomLogFactory;
+use App\Factory\PersonFactory;
+use App\Factory\StrainFactory;
+use App\Factory\WoodSpeciesFactory;
+use App\Factory\ZoneFactory;
+use Lychen\Test\AbstractApiTestCase;
+
+class HarvestStatTest extends AbstractApiTestCase
+{
+    public function testEachGroupTotalsTheHarvestsBiggestFirst(): void
+    {
+        $person = PersonFactory::createOne();
+        $undergrowth = ZoneFactory::createOne(['owner' => $person, 'name' => 'Sous-bois']);
+        $cellar = ZoneFactory::createOne(['owner' => $person, 'name' => 'Cave']);
+        $oak = WoodSpeciesFactory::createOne(['code' => 'oak']);
+        $shiitake = FungusSpeciesFactory::createOne(['code' => 'shiitake']);
+        $strain = StrainFactory::createOne(['owner' => $person, 'fungusSpecies' => $shiitake, 'name' => 'M3782']);
+
+        // An inoculated oak log, and a log with neither a strain nor a wood species.
+        $inoculated = MushroomLogFactory::createOne(['zone' => $undergrowth, 'label' => 'B-001', 'woodSpecies' => $oak, 'state' => 'fruiting']);
+        InoculationFactory::createOne(['mushroomLog' => $inoculated, 'strain' => $strain]);
+        $bare = MushroomLogFactory::createOne(['zone' => $cellar, 'label' => 'B-002', 'state' => 'fruiting']);
+        HarvestFactory::createOne(['mushroomLog' => $inoculated, 'harvestedAt' => new \DateTimeImmutable('2026-03-10'), 'weightGrams' => 200]);
+        HarvestFactory::createOne(['mushroomLog' => $inoculated, 'harvestedAt' => new \DateTimeImmutable('2026-04-02'), 'weightGrams' => 300]);
+        HarvestFactory::createOne(['mushroomLog' => $bare, 'harvestedAt' => new \DateTimeImmutable('2026-03-20'), 'weightGrams' => 100]);
+
+        foreach ([
+            'mushroomLog' => [[(string) $inoculated->getUuid(), 'B-001', 500, 2], [(string) $bare->getUuid(), 'B-002', 100, 1]],
+            'strain' => [[(string) $strain->getUuid(), 'M3782', 500, 2], [null, null, 100, 1]],
+            'fungusSpecies' => [[(string) $shiitake->getUuid(), 'shiitake', 500, 2], [null, null, 100, 1]],
+            'woodSpecies' => [[(string) $oak->getUuid(), 'oak', 500, 2], [null, null, 100, 1]],
+            'zone' => [[(string) $undergrowth->getUuid(), 'Sous-bois', 500, 2], [(string) $cellar->getUuid(), 'Cave', 100, 1]],
+            // Months in calendar order, whatever their totals.
+            'month' => [['2026-03', '2026-03', 300, 2], ['2026-04', '2026-04', 300, 1]],
+        ] as $groupBy => $stats) {
+            $this->browser()
+                ->actingAs($person)
+                ->get('/api/harvest_stats?groupBy='.$groupBy)
+                ->assertStatus(200)
+                ->assertJsonMatches('member[*].[key, label, totalGrams, harvestCount]', $stats);
+        }
+    }
+
+    public function testFromAndToBoundTheHarvestDayInclusively(): void
+    {
+        $person = PersonFactory::createOne();
+        $log = MushroomLogFactory::createOne(['zone' => ZoneFactory::createOne(['owner' => $person]), 'state' => 'fruiting']);
+        foreach (['2026-03-01' => 100, '2026-03-10' => 200, '2026-03-20' => 400] as $day => $weight) {
+            HarvestFactory::createOne(['mushroomLog' => $log, 'harvestedAt' => new \DateTimeImmutable($day), 'weightGrams' => $weight]);
+        }
+
+        foreach ([
+            '' => [[700, 3]],
+            '&from=2026-03-10' => [[600, 2]],
+            '&to=2026-03-10' => [[300, 2]],
+            '&from=2026-03-10&to=2026-03-10' => [[200, 1]],
+            '&from=2026-03-11&to=2026-03-19' => [],
+        ] as $period => $stats) {
+            $this->browser()
+                ->actingAs($person)
+                ->get('/api/harvest_stats?groupBy=mushroomLog'.$period)
+                ->assertStatus(200)
+                ->assertJsonMatches('member[*].[totalGrams, harvestCount]', $stats);
+        }
+    }
+
+    public function testTheQueryParametersAreValidated(): void
+    {
+        $person = PersonFactory::createOne();
+
+        foreach ([
+            '',
+            'groupBy=',
+            'groupBy=year',
+            'groupBy=month&from=',
+            'groupBy=month&from=2026-13-01',
+            'groupBy=month&to=yesterday',
+        ] as $query) {
+            $this->browser()->actingAs($person)->get('/api/harvest_stats?'.$query)->assertStatus(422);
+        }
+    }
+}
