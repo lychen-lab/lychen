@@ -30,8 +30,8 @@ class Harvest extends AbstractIdOrmAndUuidApiIdentified
     #[Assert\LessThanOrEqual('today', message: 'The harvest date cannot be in the future.')]
     private \DateTimeImmutable $harvestedAt;
 
-    #[ORM\Column]
     // Up to a tonne: more is a typing mistake, and would overflow the column.
+    #[ORM\Column]
     #[Assert\Range(min: 1, max: 1_000_000)]
     private int $weightGrams;
 

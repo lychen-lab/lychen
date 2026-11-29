@@ -115,8 +115,6 @@ class HarvestTest extends AbstractApiTestCase
         $otherLog = (string) MushroomLogFactory::createOne(['zone' => ZoneFactory::createOne(['owner' => $person])])->getUuid();
         $uri = '/api/harvests/'.$harvest->getUuid();
 
-        $this->browser()->actingAs($person)->get($uri)->assertStatus(200)->assertJsonMatches('mushroomLog', $log);
-
         $this->browser()
             ->actingAs($person)
             ->patch($uri, ['json' => ['mushroomLog' => $otherLog, 'harvestedAt' => '2026-02-01', 'weightGrams' => 310, 'notes' => null]])
@@ -126,6 +124,7 @@ class HarvestTest extends AbstractApiTestCase
             ->assertJsonMatches('weightGrams', 310)
             ->assertJsonMatches('notes', null);
 
+        $this->browser()->actingAs($person)->get($uri)->assertStatus(200)->assertJsonMatches('mushroomLog', $log);
         $this->browser()->actingAs($person)->patch($uri, ['json' => ['weightGrams' => 0]])->assertStatus(422);
         $this->browser()->actingAs($person)->patch($uri, ['json' => ['harvestedAt' => (new \DateTimeImmutable('tomorrow'))->format('Y-m-d')]])->assertStatus(422);
     }

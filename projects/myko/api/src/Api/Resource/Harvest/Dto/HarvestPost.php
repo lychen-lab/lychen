@@ -13,7 +13,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * Body of POST /api/harvests. The log takes its uuid, and must be one of the current person's.
- * The weight (above 0) and the date (not in the future) are checked on the entity, once mapped;
+ * The weight (1 g to 1 t) and the date (not in the future) are checked on the entity, once mapped;
  * the log's state (not prepared, not retired) by HarvestPostProcessor.
  */
 #[Map(target: Harvest::class)]

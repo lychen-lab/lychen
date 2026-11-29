@@ -30,10 +30,10 @@ use Symfony\Component\Validator\Constraints as Assert;
  * The API representation of a Harvest entity.
  *
  * A harvest belongs to the owner of its log's zone: a person only reaches the harvests of their
- * own logs (MushroomLogChildOwnerExtension), another person's answers 404. The log is exposed and written
- * by uuid, and cannot be changed once the harvest is created. Creating one is refused (422) on a
- * prepared or retired log, and moves an incubating log to fruiting (HarvestPostProcessor); a
- * harvest can be edited and deleted whatever the log's state.
+ * own logs (MushroomLogChildOwnerExtension), another person's answers 404. The log is exposed and
+ * written by uuid, and cannot be changed once the harvest is created. Creating one is refused
+ * (422) on a prepared or retired log, and moves an incubating log to fruiting
+ * (HarvestPostProcessor); a harvest can be edited and deleted whatever the log's state.
  */
 #[ApiResource(
     stateOptions: new Options(entityClass: HarvestEntity::class),
