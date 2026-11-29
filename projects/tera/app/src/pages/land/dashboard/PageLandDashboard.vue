@@ -18,7 +18,7 @@
           </Button>
         </DialogTeraLandMemberDelete>
         <RouterLink
-          :to="{ name: RoutePageLandMemberSettings.name, params: { landUlid: land.ulid } }"
+          :to="{ name: RoutePageLandMemberSettings.name, params: { landUuid: land.uuid } }"
         >
           <Button variant="ghost">
             <template #icon>
@@ -28,7 +28,7 @@
         </RouterLink>
         <RouterLink
           v-if="settingsButtonAllowed"
-          :to="{ name: RoutePageLandSettings.name, params: { landUlid: land.ulid } }"
+          :to="{ name: RoutePageLandSettings.name, params: { landUuid: land.uuid } }"
         >
           <Button variant="ghost">
             <template #icon>
@@ -186,7 +186,7 @@
             class="h-25 basis-3/5 md:basis-1/2 lg:basis-1/10"
           >
             <CardTeraLandArea
-              :land-area="asLandArea(item)"
+              :land-area="item"
               hoverable
             />
           </CarouselItem>
@@ -262,11 +262,7 @@ import IconUserPlus from '@lychen/vue-icons/IconUserPlus.vue';
 import IconCalendarCirclePlus from '@lychen/vue-icons/IconCalendarCirclePlus.vue';
 import IconTasks from '@lychen/vue-icons/IconTasks.vue';
 import IconRightFromBracket from '@lychen/vue-icons/IconRightFromBracket.vue';
-import type {
-  LandAreaJsonld,
-  LandAreaJsonldLandAreaCollection,
-  LandMemberJsonld,
-} from '@lychen/typescript-tera-api-sdk/generated/tera-api';
+import { LandRolePermission } from '@lychen/typescript-tera-api-sdk/enums';
 
 const Title = defineAsyncComponent(() => import('@lychen/vue-components-website/title/Title.vue'));
 
@@ -277,31 +273,20 @@ const { api } = useTeraApi();
 const land = inject(INJECTION_KEY_LAND);
 const landMember = inject(INJECTION_KEY_LAND_MEMBER);
 
-const { allowed: settingsButtonAllowed } = useLandGuard(landMember, ['land_update']);
+const { allowed: settingsButtonAllowed } = useLandGuard(landMember, [
+  LandRolePermission['land_member:land:patch'],
+]);
 
-// `DialogTeraLandMemberDelete` expects the broader `LandMember.jsonld` shape, which
-// differs from the injected `land_member.me` group only by a generated `@context`
-// enum that is never read. Cast for the delete dialog binding.
-const landMemberForDelete = computed(
-  () => landMember?.value as unknown as Omit<LandMemberJsonld, 'landRoles'> | undefined,
-);
+const landMemberForDelete = computed(() => landMember?.value);
 
-const landUlid = computed(() => land?.value?.ulid);
-const enabled = computed(() => !!landUlid.value);
-
-// The `/api/land_areas` query returns the leaner `land_area.collection` projection, while
-// CardTeraLandArea is typed against the base `LandArea.jsonld`. The projection is a runtime
-// subset (it only omits optional base fields such as `@context` and uses nominally distinct
-// but value-identical enums), so it is safe to widen at this prop boundary.
-function asLandArea(landArea: LandAreaJsonldLandAreaCollection) {
-  return landArea as unknown as LandAreaJsonld;
-}
+const landUuid = computed(() => land?.value?.uuid);
+const enabled = computed(() => !!landUuid.value);
 
 const { data: landAreas } = useQuery({
-  queryKey: ['landAreas', landUlid],
+  queryKey: ['landAreas', landUuid],
   queryFn: async () => {
     const response = await api.apiLandAreasGetCollection({
-      query: { land: landUlid.value! },
+      query: { land: landUuid.value! },
     });
 
     return response.data;
@@ -310,10 +295,10 @@ const { data: landAreas } = useQuery({
 });
 
 const { data: landGreenhouses } = useQuery({
-  queryKey: ['landGreenhouses', landUlid],
+  queryKey: ['landGreenhouses', landUuid],
   queryFn: async () => {
     const response = await api.apiLandGreenhousesGetCollection({
-      query: { land: landUlid.value! },
+      query: { land: landUuid.value! },
     });
 
     return response.data;

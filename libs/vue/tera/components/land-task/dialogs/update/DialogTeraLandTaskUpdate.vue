@@ -4,7 +4,7 @@
       <slot />
     </DialogTrigger>
     <DialogContent
-      :id="`dialog-content-${landTask.ulid}`"
+      :id="`dialog-content-${landTask.uuid}`"
       class="max-h-dvh w-full md:max-w-[70%]"
     >
       <div class="flex flex-col gap-4 overflow-y-auto">
@@ -24,7 +24,7 @@
             <Badge
               variant="outline"
               class="text-on-surface/60"
-              >{{ landTask.ulid }}</Badge
+              >{{ landTask.uuid }}</Badge
             >
           </div>
           <div class="flew-row flex items-center gap-4">
@@ -111,8 +111,8 @@ const router = useRouter();
 watch(
   open,
   (newValue) => {
-    if (newValue && landTask.ulid) {
-      router.push({ query: { taskId: landTask.ulid } });
+    if (newValue && landTask.uuid) {
+      router.push({ query: { taskId: landTask.uuid } });
     }
   },
   { immediate: true },

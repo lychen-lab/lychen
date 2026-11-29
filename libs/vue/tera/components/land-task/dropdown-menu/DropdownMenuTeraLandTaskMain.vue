@@ -4,14 +4,14 @@
     <DropdownMenuContent class="w-56">
       <DropdownMenuGroup>
         <DropdownMenuItem
-          v-if="isSupported && landTask.ulid"
-          @click="copy(landTask.ulid)"
+          v-if="isSupported && landTask.uuid"
+          @click="copy(landTask.uuid)"
         >
           <IconHash />
           <span>Copier l'ID</span>
         </DropdownMenuItem>
         <DropdownMenuItem
-          v-if="isSupported && landTask.ulid"
+          v-if="isSupported && landTask.uuid"
           @click="copy(landTaskURL)"
         >
           <IconClipboardCopy />
@@ -67,7 +67,7 @@ const DialogTeraLandTaskDelete = defineAsyncComponent(
 const router = useRouter();
 
 const landTaskURL = computed(() => {
-  return window.location.origin + router.resolve({ query: { taskId: landTask.ulid } }).href;
+  return window.location.origin + router.resolve({ query: { taskId: landTask.uuid } }).href;
 });
 
 const { copy, isSupported } = useClipboard();

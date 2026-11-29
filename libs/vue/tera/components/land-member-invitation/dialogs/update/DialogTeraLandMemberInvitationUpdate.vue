@@ -47,15 +47,12 @@ import FormTeraLandMemberInvitationUpdate from '../../forms/FormTeraLandMemberIn
 import type {
   LandJsonld,
   LandMemberInvitationJsonld,
-  LandRoleJsonld,
 } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
 
 const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
 
 const { landMemberInvitation } = defineProps<{
-  landMemberInvitation: Omit<LandMemberInvitationJsonld, 'landRoles'> & {
-    landRoles?: LandRoleJsonld[];
-  };
+  landMemberInvitation: LandMemberInvitationJsonld;
   land: LandJsonld;
 }>();
 

@@ -1,5 +1,5 @@
 import type {
-  LandMemberInvitationJsonldLandMemberInvitationCollection,
+  LandMemberInvitationJsonld,
   LandRoleJsonld,
   LandTaskJsonld,
 } from './generated/tera-api';
@@ -17,18 +17,15 @@ export const LandTaskState = {
   done: 'done',
 } as const satisfies { [K in LandTaskState]: K };
 
-export type LandMemberInvitationState = NonNullable<
-  LandMemberInvitationJsonldLandMemberInvitationCollection['state']
->;
+export type LandMemberInvitationState = NonNullable<LandMemberInvitationJsonld['state']>;
 export const LandMemberInvitationState = {
   pending: 'pending',
   accepted: 'accepted',
   refused: 'refused',
 } as const satisfies { [K in LandMemberInvitationState]: K };
 
-// The spec declares the permission enum on the `permissions` array itself (no `items`),
-// so the generated type is a single permission although the API sends a list of them.
-export type LandRolePermission = NonNullable<LandRoleJsonld['permissions']>;
+// A role's `permissions` is a list: one permission is an item of it.
+export type LandRolePermission = NonNullable<LandRoleJsonld['permissions']>[number];
 export const LandRolePermission = {
   'land_member:land:delete': 'land_member:land:delete',
   'land_member:land:patch': 'land_member:land:patch',

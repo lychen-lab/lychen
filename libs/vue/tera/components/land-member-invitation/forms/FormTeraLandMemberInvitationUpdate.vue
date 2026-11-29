@@ -28,25 +28,23 @@ import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { useEventBus } from '@vueuse/core';
 import FormFieldTeraLandRole from '../../land-role/forms/fields/FormFieldTeraLandRole.vue';
+import { toLandRoleOptions, type LandRoleOption } from '../../land-role/forms/fields';
 
 import { landMemberInvitationPatchSucceededEvent } from '@lychen/vue-tera/events/LandMemberInvitationEvents';
 import { extractValuesByKey } from '@lychen/typescript-utils/transformers/extractValuesByKey';
 import type {
   LandJsonld,
   LandMemberInvitationJsonld,
-  LandRoleJsonld,
 } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
 
 const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
 
 const { landMemberInvitation } = defineProps<{
-  landMemberInvitation: Omit<LandMemberInvitationJsonld, 'landRoles'> & {
-    landRoles?: Pick<LandRoleJsonld, '@id' | 'name'>[];
-  };
+  landMemberInvitation: Pick<LandMemberInvitationJsonld, 'uuid' | 'landRoles' | 'landRoleNames'>;
   land: LandJsonld;
 }>();
 
-type FormType = { landRoles: Pick<LandRoleJsonld, '@id' | 'name'>[] };
+type FormType = { landRoles: LandRoleOption[] };
 
 const { emit } = useEventBus(landMemberInvitationPatchSucceededEvent);
 
@@ -54,15 +52,15 @@ const { api } = useTeraApi();
 
 const { mutate, isPending } = useMutation({
   mutationFn: async (data: FormType) => {
-    if (!landMemberInvitation.ulid) {
-      throw new Error('missing.ulid');
+    if (!landMemberInvitation.uuid) {
+      throw new Error('missing.uuid');
     }
     let landRoleIds;
     if (data.landRoles) {
-      landRoleIds = extractValuesByKey(data.landRoles, '@id');
+      landRoleIds = extractValuesByKey(data.landRoles, 'uuid');
     }
-    const response = await api.apiLandMemberInvitationsUlidPatch({
-      path: { ulid: landMemberInvitation.ulid },
+    const response = await api.apiLandMemberInvitationsUuidPatch({
+      path: { uuid: landMemberInvitation.uuid },
       body: {
         landRoles: landRoleIds,
       },
@@ -85,7 +83,9 @@ const { mutate, isPending } = useMutation({
   },
 });
 
-const defaultValues: FormType = { landRoles: [...(landMemberInvitation.landRoles ?? [])] };
+const defaultValues: FormType = {
+  landRoles: toLandRoleOptions(landMemberInvitation.landRoles, landMemberInvitation.landRoleNames),
+};
 
 const form = useForm({
   defaultValues,

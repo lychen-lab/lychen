@@ -6,7 +6,7 @@ import { landKeys } from '../queryKeys';
 import { mapToModel, type Model } from './mapToModel';
 
 /**
- * One land, `GET /api/lands/{ulid}`. The query waits for an id, and fetches again
+ * One land, `GET /api/lands/{uuid}`. The query waits for an id, and fetches again
  * whenever it changes.
  */
 export function useGetLand(
@@ -25,7 +25,7 @@ export function useGetLand(
       if (!current) {
         throw new Error('useGetLand: there is no id to fetch yet.');
       }
-      const { data } = await api.apiLandsUlidGet({ path: { ulid: current }, throwOnError: true });
+      const { data } = await api.apiLandsUuidGet({ path: { uuid: current }, throwOnError: true });
       return mapToModel(data);
     },
   });

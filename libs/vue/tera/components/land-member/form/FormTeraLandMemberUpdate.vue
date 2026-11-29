@@ -21,6 +21,7 @@ import Button from '@lychen/vue-components-core/button/Button.vue';
 import { Form } from '@lychen/vue-components-core/form';
 import { messages, TRANSLATION_KEY } from '@lychen/i18n-tera/land-member';
 import FormFieldTeraLandRole from '../../land-role/forms/fields/FormFieldTeraLandRole.vue';
+import { toLandRoleOptions, type LandRoleOption } from '../../land-role/forms/fields';
 
 import { useForm } from '@tanstack/vue-form';
 
@@ -34,20 +35,17 @@ import { extractValuesByKey } from '@lychen/typescript-utils/transformers/extrac
 import type {
   LandJsonld,
   LandMemberJsonld,
-  LandRoleJsonld,
 } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
 
 const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
 
 const { landMember } = defineProps<{
-  landMember: Omit<LandMemberJsonld, 'landRoles'> & {
-    landRoles?: Pick<LandRoleJsonld, '@id' | 'name'>[];
-  };
+  landMember: Pick<LandMemberJsonld, 'uuid' | 'landRoles' | 'landRoleNames'>;
   land: LandJsonld;
 }>();
 
 interface FormType {
-  landRoles: Pick<LandRoleJsonld, '@id' | 'name'>[];
+  landRoles: LandRoleOption[];
 }
 
 const { emit } = useEventBus(landMemberPatchSucceededEvent);
@@ -56,12 +54,12 @@ const { api } = useTeraApi();
 
 const { mutate, isPending } = useMutation({
   mutationFn: async (values: FormType) => {
-    if (!landMember.ulid) {
-      throw new Error('missing.ulid');
+    if (!landMember.uuid) {
+      throw new Error('missing.uuid');
     }
-    const landRoleIds = extractValuesByKey(values.landRoles, '@id');
-    const response = await api.apiLandMembersUlidPatch({
-      path: { ulid: landMember.ulid },
+    const landRoleIds = extractValuesByKey(values.landRoles, 'uuid');
+    const response = await api.apiLandMembersUuidPatch({
+      path: { uuid: landMember.uuid },
       body: {
         landRoles: landRoleIds,
       },
@@ -84,7 +82,9 @@ const { mutate, isPending } = useMutation({
   },
 });
 
-const defaultValues: FormType = { landRoles: [...(landMember.landRoles ?? [])] };
+const defaultValues: FormType = {
+  landRoles: toLandRoleOptions(landMember.landRoles, landMember.landRoleNames),
+};
 
 const form = useForm({
   defaultValues,

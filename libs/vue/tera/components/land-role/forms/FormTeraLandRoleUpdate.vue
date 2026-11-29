@@ -33,20 +33,15 @@ import FormFieldTeraPermissions from '../../permission/form/field/FormFieldTeraP
 
 import { landRolePatchSucceededEvent } from '@lychen/vue-tera/events/LandRoleEvents';
 import type {
-  ApiLandRolesUlidPatchData,
+  ApiLandRolesUuidPatchData,
   LandRoleJsonld,
 } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
-import type { LandRolePermission } from '@lychen/typescript-tera-api-sdk/enums';
 
 const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
 
 const { landRole } = defineProps<{ landRole: LandRoleJsonld }>();
 
-type PatchInput = ApiLandRolesUlidPatchData['body'];
-// The generated SDK types `permissions` as a scalar enum union (the spec declares the enum on the
-// array itself, without `items`), but the API accepts/returns an array of those permission strings. Model it as an array
-// here so the form and FormFieldTeraPermissions (which manages a string list) line up.
-type FormType = Omit<PatchInput, 'permissions'> & { permissions?: string[] };
+type FormType = ApiLandRolesUuidPatchData['body'];
 
 const { emit } = useEventBus(landRolePatchSucceededEvent);
 
@@ -54,16 +49,12 @@ const { api } = useTeraApi();
 
 const { mutate, isPending } = useMutation({
   mutationFn: async (data: FormType) => {
-    if (!landRole.ulid) {
-      throw new Error('missing.ulid');
+    if (!landRole.uuid) {
+      throw new Error('missing.uuid');
     }
-    const response = await api.apiLandRolesUlidPatch({
-      path: { ulid: landRole.ulid },
-      body: {
-        ...data,
-        // Send the permission list using the generated enum element type (see FormType note above).
-        permissions: data.permissions as unknown as LandRolePermission | undefined,
-      },
+    const response = await api.apiLandRolesUuidPatch({
+      path: { uuid: landRole.uuid },
+      body: data,
     });
     return response.data;
   },
@@ -84,9 +75,8 @@ const { mutate, isPending } = useMutation({
 });
 
 const defaultValues: FormType = {
-  name: landRole.name,
-  // `landRole.permissions` is an array of permission strings at runtime despite its scalar enum type.
-  permissions: landRole.permissions as unknown as string[] | undefined,
+  name: landRole.name ?? undefined,
+  permissions: landRole.permissions,
 };
 
 const form = useForm({

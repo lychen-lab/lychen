@@ -1,4 +1,4 @@
-import type { ApiLandsUlidPatchData } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
+import type { ApiLandsUuidPatchData } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
 import { withoutUndefined } from '@lychen/typescript-api-mapping/mapping';
 import type { LandUpdateInput } from '@lychen/typescript-front-model-business/land/Land';
 
@@ -12,9 +12,9 @@ export interface UpdateLandVariables {
 export function mapToRequest({
   id,
   input,
-}: UpdateLandVariables): Omit<ApiLandsUlidPatchData, 'url'> {
+}: UpdateLandVariables): Omit<ApiLandsUuidPatchData, 'url'> {
   return {
-    path: { ulid: id },
+    path: { uuid: id },
     body: withoutUndefined({
       name: input.name,
       surface: input.surface,

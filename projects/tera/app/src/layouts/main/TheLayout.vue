@@ -61,7 +61,7 @@
               :key="indexItems"
               :to="{
                 name: typeof item.to === 'object' && 'name' in item.to ? item.to.name : undefined,
-                params: { landUlid: selectedLand.ulid },
+                params: { landUuid: selectedLand.uuid },
               }"
               :icon="item.icon"
               :label="item.label"
@@ -142,7 +142,7 @@ import zitadelAuth from '@lychen/vue-zitadel/ZitadelAuth';
 const open = ref(false);
 
 const { menus: navigation, landSection } = useMenus();
-const selectedLand = ref<{ ulid?: string | null }>();
+const selectedLand = ref<{ uuid?: string | null }>();
 
 const { api } = useTeraApi();
 

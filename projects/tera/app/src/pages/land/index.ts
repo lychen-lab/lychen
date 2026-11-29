@@ -1,1 +1,1 @@
-export const LAND_ROUTE_PATH = 'land/:landUlid';
+export const LAND_ROUTE_PATH = 'land/:landUuid';

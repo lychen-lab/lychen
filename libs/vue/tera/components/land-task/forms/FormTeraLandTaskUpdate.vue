@@ -51,7 +51,7 @@ const { landTask } = defineProps<{
 }>();
 
 interface FormType {
-  title: LandTaskJsonld['title'];
+  title: NonNullable<LandTaskJsonld['title']>;
 }
 
 const { emit } = useEventBus(EVENT_landTaskPatchSucceeded);
@@ -60,11 +60,11 @@ const { api } = useTeraApi();
 
 const { mutate, isPending } = useMutation({
   mutationFn: async (values: FormType) => {
-    if (!landTask.ulid) {
-      throw new Error('missing.ulid');
+    if (!landTask.uuid) {
+      throw new Error('missing.uuid');
     }
-    const response = await api.apiLandTasksUlidPatch({
-      path: { ulid: landTask.ulid },
+    const response = await api.apiLandTasksUuidPatch({
+      path: { uuid: landTask.uuid },
       body: values,
     });
     return response.data;

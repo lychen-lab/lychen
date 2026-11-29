@@ -20,7 +20,7 @@
       </div>
       <Button
         variant="ghost"
-        class="border-negative text-negative border-1"
+        class="border border-negative text-negative"
       >
         {{ t('tabs.general.danger_zone.transfer.button.label') }}
       </Button>
@@ -40,7 +40,7 @@
         :land="land"
         ><Button
           variant="ghost"
-          class="border-negative text-negative border-1"
+          class="border border-negative text-negative"
         >
           {{ t('tabs.general.danger_zone.delete.button.label') }}
         </Button>

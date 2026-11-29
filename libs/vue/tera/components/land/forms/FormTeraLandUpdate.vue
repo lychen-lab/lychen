@@ -36,7 +36,7 @@ import FormFieldTeraLandAltitude from './fields/FormFieldTeraLandAltitude.vue';
 import FormFieldTeraLandSurface from './fields/FormFieldTeraLandSurface.vue';
 import { landPatchSucceededEvent } from '@lychen/vue-tera/events/LandEvents';
 import type {
-  ApiLandsUlidPatchData,
+  ApiLandsUuidPatchData,
   LandJsonld,
 } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
 
@@ -44,7 +44,7 @@ const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: tr
 
 const { land } = defineProps<{ land: LandJsonld }>(); //TODO check if necessary to link to generated code
 
-type LandPatchRequest = ApiLandsUlidPatchData['body'];
+type LandPatchRequest = ApiLandsUuidPatchData['body'];
 
 const { emit } = useEventBus(landPatchSucceededEvent);
 
@@ -52,11 +52,11 @@ const { api } = useTeraApi();
 
 const { mutate, isPending } = useMutation({
   mutationFn: async (data: LandPatchRequest) => {
-    if (!land.ulid) {
-      throw new Error('missing.land_ulid');
+    if (!land.uuid) {
+      throw new Error('missing.land_uuid');
     }
-    const response = await api.apiLandsUlidPatch({
-      path: { ulid: land.ulid },
+    const response = await api.apiLandsUuidPatch({
+      path: { uuid: land.uuid },
       body: data,
     });
     return response.data;
@@ -80,7 +80,7 @@ const { mutate, isPending } = useMutation({
 const defaultValues: LandPatchRequest = {
   altitude: land.altitude || 0,
   surface: land.surface || 1,
-  name: land.name,
+  name: land.name ?? undefined,
 };
 
 const form = useForm({

@@ -6,7 +6,7 @@ import { mapToModel, type Model } from './mapToModel';
 import { mapToRequest, type UpdateLandVariables } from './mapToRequest';
 
 /**
- * Changes a land, `PATCH /api/lands/{ulid}`, and resolves with it. By default, it then
+ * Changes a land, `PATCH /api/lands/{uuid}`, and resolves with it. By default, it then
  * refetches that land and the lists.
  */
 export function useUpdateLand(options: ApiMutationOptions<Model, UpdateLandVariables> = {}) {
@@ -21,7 +21,7 @@ export function useUpdateLand(options: ApiMutationOptions<Model, UpdateLandVaria
       ]),
     ...options,
     async mutationFn(variables: UpdateLandVariables) {
-      const { data } = await api.apiLandsUlidPatch({
+      const { data } = await api.apiLandsUuidPatch({
         ...mapToRequest(variables),
         throwOnError: true,
       });
