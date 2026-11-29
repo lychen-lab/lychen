@@ -27,7 +27,7 @@ use Symfony\Component\Validator\Constraints as Assert;
  * The API representation of a JournalEntry entity.
  *
  * An entry belongs to the owner of its log's zone: a person only reaches the entries of their
- * own logs (JournalEntryOwnerExtension), another person's entry answers 404. The log is
+ * own logs (MushroomLogChildOwnerExtension), another person's entry answers 404. The log is
  * exposed and written by uuid, and neither it nor the kind can be changed once the entry is
  * created. A `state_change` entry is read-only: it can be neither created, changed nor deleted
  * (JournalEntryDeleteProcessor for the deletion).
