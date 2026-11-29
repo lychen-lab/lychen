@@ -31,7 +31,8 @@ use Symfony\Component\Validator\Constraints as Assert;
  */
 #[ApiResource(
     stateOptions: new Options(entityClass: StrainEntity::class),
-    order: ['name' => 'ASC'],
+    // Names are not unique: the uuid keeps the order stable from one page to the next.
+    order: ['name' => 'ASC', 'uuid' => 'ASC'],
 )]
 #[Get]
 #[GetCollection(
@@ -39,7 +40,8 @@ use Symfony\Component\Validator\Constraints as Assert;
         'fungusSpecies' => new QueryParameter(
             filter: new ExactFilter(),
             property: 'fungusSpecies.uuid',
-            constraints: new Assert\Uuid(),
+            // An empty value is not ignored by ExactFilter: without NotBlank it reaches the database.
+            constraints: [new Assert\NotBlank(allowNull: true), new Assert\Uuid()],
             description: 'Filter by fungus species uuid',
         ),
     ],

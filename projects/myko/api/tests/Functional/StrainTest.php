@@ -69,12 +69,12 @@ class StrainTest extends AbstractApiTestCase
             ->assertJsonMatches('member[0].name', 'Shii');
     }
 
-    public function testGetCollectionRejectsAMalformedSpeciesFilter(): void
+    public function testGetCollectionRejectsAMalformedOrEmptySpeciesFilter(): void
     {
-        $this->browser()
-            ->actingAs(PersonFactory::createOne())
-            ->get('/api/strains?fungusSpecies=not-a-uuid')
-            ->assertStatus(422);
+        $person = PersonFactory::createOne();
+
+        $this->browser()->actingAs($person)->get('/api/strains?fungusSpecies=not-a-uuid')->assertStatus(422);
+        $this->browser()->actingAs($person)->get('/api/strains?fungusSpecies=')->assertStatus(422);
     }
 
     public function testPostCreatesAStrainOwnedByTheCurrentPerson(): void
@@ -178,6 +178,12 @@ class StrainTest extends AbstractApiTestCase
             ->post('/api/strains', ['json' => ['fungusSpecies' => $species, 'name' => str_repeat('a', 256)]])
             ->assertStatus(422)
             ->assertJsonMatches("length(violations[?propertyPath=='name'])", 1);
+
+        $this->browser()
+            ->actingAs($person)
+            ->post('/api/strains', ['json' => ['fungusSpecies' => $species, 'name' => 'M3782', 'supplier' => str_repeat('a', 256)]])
+            ->assertStatus(422)
+            ->assertJsonMatches("length(violations[?propertyPath=='supplier'])", 1);
 
         StrainFactory::assert()->empty();
     }
