@@ -78,7 +78,9 @@ class InoculationTest extends AbstractApiTestCase
                 'inoculatedAt' => '2026-03-12',
                 'method' => 'dowels',
             ]])
-            ->assertStatus(422);
+            ->assertStatus(422)
+            // The rule of the entity, not the workflow's refusal (that one has no violations).
+            ->assertJsonMatches("length(violations[?propertyPath=='mushroomLog'])", 1);
 
         InoculationFactory::assert()->count(1);
     }
@@ -184,6 +186,20 @@ class InoculationTest extends AbstractApiTestCase
         JournalEntryFactory::assert()->empty();
     }
 
+    public function testDeletingTheLogDeletesItsInoculation(): void
+    {
+        $person = PersonFactory::createOne();
+        $inoculation = InoculationFactory::createOne([
+            'mushroomLog' => MushroomLogFactory::createOne(['zone' => ZoneFactory::createOne(['owner' => $person]), 'state' => 'incubating']),
+            'strain' => StrainFactory::createOne(['owner' => $person]),
+        ]);
+
+        $this->browser()->actingAs($person)->delete('/api/mushroom_logs/'.$inoculation->getMushroomLog()->getUuid())->assertStatus(204);
+
+        InoculationFactory::assert()->empty();
+        StrainFactory::assert()->count(1);
+    }
+
     public function testTheLogExposesItsInoculationAndIsFilteredByItsStrain(): void
     {
         $person = PersonFactory::createOne();
@@ -205,12 +221,14 @@ class InoculationTest extends AbstractApiTestCase
             ->actingAs($person)
             ->get('/api/mushroom_logs/'.$inoculation->getMushroomLog()->getUuid())
             ->assertStatus(200)
-            ->assertJsonMatches('inoculation', (string) $inoculation->getUuid());
+            ->assertJsonMatches('inoculation', (string) $inoculation->getUuid())
+            ->assertJsonMatches('strain', (string) $strain->getUuid());
 
         $this->browser()
             ->actingAs($person)
             ->get('/api/mushroom_logs?label=C')
-            ->assertJsonMatches('member[0].inoculation', null);
+            ->assertJsonMatches('member[0].inoculation', null)
+            ->assertJsonMatches('member[0].strain', null);
 
         foreach ([
             '/api/mushroom_logs?inoculation.strain='.$strain->getUuid(),

@@ -48,9 +48,15 @@ final readonly class MushroomLogOwnerExtension implements QueryCollectionExtensi
         $alias = $queryBuilder->getRootAliases()[0];
         $zone = $queryNameGenerator->generateJoinAlias('zone');
         $parameter = $queryNameGenerator->generateParameterName('owner');
+        $inoculation = $queryNameGenerator->generateJoinAlias('inoculation');
+        $strain = $queryNameGenerator->generateJoinAlias('strain');
         $queryBuilder
             ->innerJoin(\sprintf('%s.zone', $alias), $zone)
             ->andWhere(\sprintf('%s.owner = :%s', $zone, $parameter))
-            ->setParameter($parameter, $owner);
+            ->setParameter($parameter, $owner)
+            // The resource exposes the inoculation and its strain: one query for all the logs.
+            ->leftJoin(\sprintf('%s.inoculation', $alias), $inoculation)
+            ->leftJoin(\sprintf('%s.strain', $inoculation), $strain)
+            ->addSelect($inoculation, $strain);
     }
 }
