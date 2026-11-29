@@ -24,6 +24,7 @@ when@dev:
       arguments:
         $domain: '%env(ZITADEL_DOMAIN)%'
         $pat: '%env(ZITADEL_MTOM_PAT)%'
+    Lychen\UtilZitadelBundle\Fixtures\TestAccounts: ~
     _defaults:
       autoconfigure: true
       autowire: true
@@ -42,6 +43,7 @@ when@test:
       arguments:
         $domain: '%env(ZITADEL_DOMAIN)%'
         $pat: '%env(ZITADEL_MTOM_PAT)%'
+    Lychen\UtilZitadelBundle\Fixtures\TestAccounts: ~
     _defaults:
       autoconfigure: true
       autowire: true
