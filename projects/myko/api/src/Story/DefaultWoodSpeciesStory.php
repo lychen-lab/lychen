@@ -7,7 +7,7 @@ use Zenstruck\Foundry\Story;
 
 /**
  * The wood species Myko ships with, by code, as in libs/typescript/myko/constants/WoodSpecies.ts
- * (the app translates the code).
+ * (the app translates the code), and as in the migration that seeds production.
  */
 final class DefaultWoodSpeciesStory extends Story
 {
@@ -29,7 +29,7 @@ final class DefaultWoodSpeciesStory extends Story
     public function build(): void
     {
         foreach (self::ALL as $code => $scientificName) {
-            $this->addState($code, WoodSpeciesFactory::new(['code' => $code, 'scientificName' => $scientificName])->create());
+            WoodSpeciesFactory::createOne(['code' => $code, 'scientificName' => $scientificName]);
         }
     }
 }
