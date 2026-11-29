@@ -8,7 +8,7 @@
   />
 
   <FormField
-    v-slot="{ value, handleChange }"
+    v-slot="{ field }"
     :name="`${namePrefix}method`"
   >
     <FormItem>
@@ -19,8 +19,8 @@
           variant="outline"
           class="flex-wrap justify-start gap-2"
           :aria-label="t('method_label')"
-          :model-value="value"
-          @update:model-value="(method) => method && handleChange(method)"
+          :model-value="field.state.value"
+          @update:model-value="(method) => method && field.handleChange(method)"
         >
           <ToggleGroupItem
             v-for="method in METHODS"

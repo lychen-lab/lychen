@@ -1,6 +1,6 @@
 <template>
   <FormField
-    v-slot="{ componentField }"
+    v-slot="{ field }"
     :name="name"
   >
     <FormItem>
@@ -8,7 +8,11 @@
       <FormControl>
         <Input
           autocomplete="off"
-          v-bind="{ ...componentField, ...$attrs }"
+          v-bind="$attrs"
+          :name="name"
+          :model-value="field.state.value"
+          @update:model-value="field.handleChange"
+          @blur="field.handleBlur"
         />
       </FormControl>
       <FormMessage />

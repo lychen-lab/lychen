@@ -1,4 +1,3 @@
-import { toTypedSchema } from '@vee-validate/zod';
 import * as z from 'zod';
 
 import {
@@ -15,13 +14,13 @@ import {
  */
 
 /**
- * vee-validate's schema of a form (`useForm`'s `validationSchema`): it checks the fields as they are
- * typed and gives the input on submit. Its `cast` is left out: vee-validate would run the schema's
- * transforms on the initial values and put the input's values (a `Date`, an `{ id }`) in the fields.
+ * The values of a form's fields, as they are typed: what its schema reads (`z.input`), any of them
+ * still blank (a number not entered yet). The schema is TanStack Form's validator of the form
+ * (`useForm`'s `validators.onChange`): it checks the fields as they are typed. TanStack Form keeps
+ * the values as they are and never gives the schema's output: `onSubmit` parses them with the
+ * schema to give the input (a `Date`, an `{ id }`), which the check has just let through.
  */
-export function toFormSchema<Schema extends z.ZodType>(schema: Schema) {
-  return { ...toTypedSchema(schema), cast: undefined };
-}
+export type FormValues<Schema extends z.ZodType> = Partial<z.input<Schema>>;
 
 /** A form's own `t`, which words the messages of its schema. */
 export type Translate = (key: string, values?: Record<string, unknown>) => string;

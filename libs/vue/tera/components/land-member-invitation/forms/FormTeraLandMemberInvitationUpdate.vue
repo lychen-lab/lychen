@@ -1,31 +1,27 @@
 <template>
-  <form
+  <Form
+    :form="form"
     class="flex flex-col gap-6"
-    @submit.prevent="onSubmit"
   >
-    <FormFieldTeraLandRole
-      :is-field-dirty="isFieldDirty('landRoles')"
-      :land="land"
-      :initial-values="landMemberInvitation.landRoles"
-      @update:model-value="setFieldValue('landRoles', $event)"
-    />
+    <FormFieldTeraLandRole :land="land" />
     <Button
-      :disabled="!meta.valid || isPending || !meta.dirty"
+      :disabled="!canSubmit || isPending || isDefaultValue"
       :loading="isPending"
       size="sm"
       type="submit"
       class="self-end"
       :label="t('action.update.label')"
     />
-  </form>
+  </Form>
 </template>
 
 <script lang="ts" setup>
 import { toast } from '@lychen/vue-components-core/toast/use-toast';
 import Button from '@lychen/vue-components-core/button/Button.vue';
+import { Form } from '@lychen/vue-components-core/form';
 import { messages, TRANSLATION_KEY } from '@lychen/i18n-tera/land-member-invitation';
 
-import { useForm } from 'vee-validate';
+import { useForm } from '@tanstack/vue-form';
 
 import { useMutation } from '@tanstack/vue-query';
 import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
@@ -51,8 +47,6 @@ const { landMemberInvitation } = defineProps<{
 }>();
 
 type FormType = { landRoles: Pick<LandRoleJsonld, '@id' | 'name'>[] };
-
-const { isFieldDirty, handleSubmit, meta, setFieldValue } = useForm<FormType>({});
 
 const { emit } = useEventBus(landMemberInvitationPatchSucceededEvent);
 
@@ -91,7 +85,14 @@ const { mutate, isPending } = useMutation({
   },
 });
 
-const onSubmit = handleSubmit((values) => {
-  mutate(values);
+const defaultValues: FormType = { landRoles: [...(landMemberInvitation.landRoles ?? [])] };
+
+const form = useForm({
+  defaultValues,
+  onSubmit: ({ value }) => mutate(value),
 });
+
+const canSubmit = form.useSelector((state) => state.canSubmit);
+// Nothing changed yet: there is nothing to send.
+const isDefaultValue = form.useSelector((state) => state.isDefaultValue);
 </script>

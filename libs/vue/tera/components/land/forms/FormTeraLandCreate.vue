@@ -1,33 +1,28 @@
 <template>
-  <form
+  <Form
+    :form="form"
     class="flex flex-col gap-6"
-    @submit.prevent="onSubmit"
   >
-    <FormFieldTeraLandName :is-field-dirty="isFieldDirty('name')" />
-    <FormFieldTeraLandSurface
-      :is-field-dirty="isFieldDirty('surface')"
-      @update:model-value="setFieldValue('surface', $event)"
-    />
-    <FormFieldTeraLandAltitude
-      :is-field-dirty="isFieldDirty('altitude')"
-      @update:model-value="setFieldValue('altitude', $event)"
-    />
+    <FormFieldTeraLandName />
+    <FormFieldTeraLandSurface />
+    <FormFieldTeraLandAltitude />
     <Button
-      :disabled="!meta.valid || isPending"
+      :disabled="!canSubmit || isPending"
       :loading="isPending"
       type="submit"
       class="self-end"
       :label="t('action.create.label')"
     />
-  </form>
+  </Form>
 </template>
 
 <script lang="ts" setup>
 import { toast } from '@lychen/vue-components-core/toast/use-toast';
 import Button from '@lychen/vue-components-core/button/Button.vue';
+import { Form } from '@lychen/vue-components-core/form';
 import { messages, TRANSLATION_KEY } from '@lychen/i18n-tera/land';
 
-import { useForm } from 'vee-validate';
+import { useForm } from '@tanstack/vue-form';
 
 import { useMutation } from '@tanstack/vue-query';
 import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
@@ -42,13 +37,6 @@ import type { ApiLandsPostData } from '@lychen/typescript-tera-api-sdk/generated
 const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
 
 type LandPostRequest = ApiLandsPostData['body'];
-
-const { isFieldDirty, handleSubmit, meta, setFieldValue } = useForm<LandPostRequest>({
-  initialValues: {
-    altitude: 0,
-    surface: 1,
-  },
-});
 
 const { emit } = useEventBus(landPostSucceededEvent);
 
@@ -75,7 +63,12 @@ const { mutate, isPending } = useMutation({
   },
 });
 
-const onSubmit = handleSubmit((values) => {
-  mutate(values);
+const defaultValues: LandPostRequest = { name: '', altitude: 0, surface: 1 };
+
+const form = useForm({
+  defaultValues,
+  onSubmit: ({ value }) => mutate(value),
 });
+
+const canSubmit = form.useSelector((state) => state.canSubmit);
 </script>

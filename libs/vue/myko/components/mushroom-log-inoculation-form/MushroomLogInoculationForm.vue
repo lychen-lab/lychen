@@ -1,8 +1,7 @@
 <template>
-  <form
+  <Form
+    :form="form"
     class="flex flex-col gap-4"
-    novalidate
-    @submit.prevent="onSubmit"
   >
     <InoculationFields :strains="strains" />
 
@@ -20,19 +19,19 @@
       :label="t('submit')"
       :loading="submitting"
     />
-  </form>
+  </Form>
 </template>
 
 <script lang="ts" setup>
-import { useForm } from 'vee-validate';
+import { useForm } from '@tanstack/vue-form';
 
 import type { InoculationInput } from '@lychen/typescript-front-model-business/mushroom/Inoculation';
 import type { Strain } from '@lychen/typescript-front-model-business/mushroom/Strain';
 import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 import { Button } from '@lychen/vue-components-core/button';
+import { Form } from '@lychen/vue-components-core/form';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 
-import { toFormSchema } from '../form-field/fieldSchemas';
 import InoculationFields from './InoculationFields.vue';
 import { TRANSLATION_KEY, messages } from './i18n';
 import { inoculationFormInitialValues, inoculationFormSchema } from './inoculationFormSchema';
@@ -55,14 +54,13 @@ const emit = defineEmits<{ submit: [input: InoculationInput] }>();
 
 const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
 
-const { handleSubmit, resetForm } = useForm({
-  validationSchema: toFormSchema(inoculationFormSchema(t)),
-  initialValues: inoculationFormInitialValues(props.initialStrainId),
+const schema = inoculationFormSchema(t);
+
+const form = useForm({
+  defaultValues: inoculationFormInitialValues(props.initialStrainId),
+  validators: { onChange: schema },
+  onSubmit: ({ value }) => emit('submit', schema.parse(value)),
 });
 
-const onSubmit = handleSubmit((input) => emit('submit', input));
-
-defineExpose({
-  reset: () => resetForm({ values: inoculationFormInitialValues(props.initialStrainId) }),
-});
+defineExpose({ reset: () => form.reset(inoculationFormInitialValues(props.initialStrainId)) });
 </script>

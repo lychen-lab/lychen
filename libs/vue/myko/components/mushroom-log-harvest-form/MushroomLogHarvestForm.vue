@@ -1,8 +1,7 @@
 <template>
-  <form
+  <Form
+    :form="form"
     class="flex flex-col gap-4"
-    novalidate
-    @submit.prevent="onSubmit"
   >
     <FormFieldNumber
       name="weightGrams"
@@ -33,18 +32,19 @@
       :label="t('submit')"
       :loading="submitting"
     />
-  </form>
+  </Form>
 </template>
 
 <script lang="ts" setup>
-import { useForm } from 'vee-validate';
+import { useForm } from '@tanstack/vue-form';
 
 import type { HarvestInput } from '@lychen/typescript-front-model-business/mushroom/Harvest';
 import { toDayInputValue } from '@lychen/typescript-myko/form/dayInput';
 import { Button } from '@lychen/vue-components-core/button';
+import { Form } from '@lychen/vue-components-core/form';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 
-import { toFormSchema } from '../form-field/fieldSchemas';
+import type { FormValues } from '../form-field/fieldSchemas';
 import FormFieldNumber from '../form-field/FormFieldNumber.vue';
 import FormFieldText from '../form-field/FormFieldText.vue';
 import { harvestFormSchema } from './harvestFormSchema';
@@ -66,17 +66,18 @@ const emit = defineEmits<{ submit: [input: HarvestInput] }>();
 
 const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
 
+const schema = harvestFormSchema(t);
+
 // Today, computed again on reset: the sheet may open the next day.
-function startValues() {
+function startValues(): FormValues<typeof schema> {
   return { weightGrams: undefined, harvestedAt: toDayInputValue(new Date()), notes: '' };
 }
 
-const { handleSubmit, resetForm } = useForm({
-  validationSchema: toFormSchema(harvestFormSchema(t)),
-  initialValues: startValues(),
+const form = useForm({
+  defaultValues: startValues(),
+  validators: { onChange: schema },
+  onSubmit: ({ value }) => emit('submit', schema.parse(value)),
 });
 
-const onSubmit = handleSubmit((input) => emit('submit', input));
-
-defineExpose({ reset: () => resetForm({ values: startValues() }) });
+defineExpose({ reset: () => form.reset(startValues()) });
 </script>

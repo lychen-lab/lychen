@@ -168,6 +168,11 @@ make phpunit c="--group e2e"                         # Run by group
   - `libs/vue/[domain]-*` → Domain-specific components (tera, espace, etc.)
 - **Headless components** via Reka UI, styled with Tailwind CSS v4
 - **Server state** managed by Tanstack Query; table logic via Tanstack Table
+- **Forms** via TanStack Form (`@tanstack/vue-form`): `useForm` in the form, its fields from
+  `libs/vue/components-core/form` inside `<Form :form="form">` (`<FormField name>` binds its
+  control to `field.state.value`, `field.handleChange`, `field.handleBlur`). A zod schema is a
+  validator as is (Standard Schema); TanStack Form never gives its output, so `onSubmit` parses
+  the values with it. An error shows once its field is touched or the form submitted
 - **Routing** via Vue Router 5; **auth** via Zitadel OIDC
 - **Websites** use Vite-SSG for static generation
 
