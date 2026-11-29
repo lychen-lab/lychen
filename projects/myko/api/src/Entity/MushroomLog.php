@@ -160,5 +160,4 @@ class MushroomLog extends AbstractIdOrmAndUuidApiIdentified
     {
         return $this->inoculation;
     }
-
 }
