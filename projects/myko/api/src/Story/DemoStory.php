@@ -58,9 +58,9 @@ final class DemoStory extends Story
     public function build(): void
     {
         $account = $this->testAccounts->isConfigured() ? $this->testAccounts->ensure(TestAccounts::PERSON_1) : null;
-        $authId = $account?->userId ?? self::AUTH_ID;
+        $authId = $account->userId ?? self::AUTH_ID;
         $person = PersonFactory::findBy(['authId' => $authId])[0]
-            ?? PersonFactory::createOne(['authId' => $authId, 'email' => $account?->email ?? 'demo@myko.test']);
+            ?? PersonFactory::createOne(['authId' => $authId, 'email' => $account->email ?? 'demo@myko.test']);
 
         if (ZoneFactory::count(['owner' => $person]) > 0) {
             return;
