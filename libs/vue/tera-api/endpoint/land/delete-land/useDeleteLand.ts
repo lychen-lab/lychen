@@ -4,7 +4,7 @@ import { useTeraApi } from '../../../client/useTeraApi';
 import { landKeys } from '../queryKeys';
 
 /**
- * Deletes a land, `DELETE /api/lands/{ulid}`, given its id. By default, it then drops it
+ * Deletes a land, `DELETE /api/lands/{uuid}`, given its id. By default, it then drops it
  * from the cache and refetches the lists.
  */
 export function useDeleteLand(options: ApiMutationOptions<void, string> = {}) {
@@ -19,7 +19,7 @@ export function useDeleteLand(options: ApiMutationOptions<void, string> = {}) {
     },
     ...options,
     async mutationFn(id: string) {
-      await api.apiLandsUlidDelete({ path: { ulid: id }, throwOnError: true });
+      await api.apiLandsUuidDelete({ path: { uuid: id }, throwOnError: true });
     },
   });
 }

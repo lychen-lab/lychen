@@ -4,7 +4,7 @@ namespace App\Provider;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use App\ApiResource\Plant;
+use App\Api\Resource\Plant\Plant;
 use App\Service\Flora\FloraPlantClient;
 use App\Service\Flora\FloraUnavailableException;
 use Symfony\Component\HttpKernel\Exception\ServiceUnavailableHttpException;
@@ -24,7 +24,7 @@ final readonly class PlantProvider implements ProviderInterface
     public function provide(Operation $operation, array $uriVariables = [], array $context = []): ?Plant
     {
         try {
-            return $this->floraPlantClient->find((string) $uriVariables['ulid']);
+            return $this->floraPlantClient->find((string) $uriVariables['uuid']);
         } catch (FloraUnavailableException $e) {
             throw new ServiceUnavailableHttpException(null, 'Flora is unavailable, try again later.', $e);
         }

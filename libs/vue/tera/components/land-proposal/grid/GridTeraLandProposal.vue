@@ -11,20 +11,16 @@
         :key="landProposal['@id']"
         :title="landProposal.title"
         :description="landProposal.description"
-        :sharing-conditions="
-          (() => landProposal.sharingConditions as unknown as LandSharingCondition[])()
-        "
+        :sharing-conditions="landProposal.sharingConditions"
       >
         <CardTeraLandProposal
           :title="landProposal.title"
-          :land-name="landProposal.land?.name"
-          :land-altitude="landProposal.land?.altitude"
-          :land-surface="landProposal.land?.surface"
-          :land-city="landProposal.land?.address?.city"
+          :land-name="landProposal.landName"
+          :land-altitude="landProposal.landAltitude"
+          :land-surface="landProposal.landSurface"
+          :land-city="landProposal.landCity"
           :expiration-date="landProposal.expirationDate"
-          :sharing-conditions="
-            (() => landProposal.sharingConditions as unknown as LandSharingCondition[])()
-          "
+          :sharing-conditions="landProposal.sharingConditions"
           :preferred-interaction-mode="landProposal.preferredInteractionMode"
         />
       </DialogTeraLandProposalView>
@@ -47,7 +43,6 @@
 import CardTeraLandProposal from '@lychen/vue-tera/components/land-proposal/card/CardTeraLandProposal.vue';
 import DialogTeraLandProposalView from '@lychen/vue-tera/components/land-proposal/dialogs/view/DialogTeraLandProposalView.vue';
 
-import type { LandSharingCondition } from '@lychen/typescript-tera-core/constants/LandSharingCondition';
 import type { LandProposalCollectionPublicResponses } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
 import type { QueryStatus } from '@tanstack/vue-query';
 import IconLoaderCircle from '@lychen/vue-icons/IconLoaderCircle.vue';

@@ -41,19 +41,19 @@ import { useQuery } from '@tanstack/vue-query';
 
 const open = ref(false);
 
-const land = ref<{ ulid: string }>();
-const landUlid = computed(() => land?.value?.ulid);
-const enabled = computed(() => !!landUlid.value);
+const land = ref<{ uuid: string }>();
+const landUuid = computed(() => land?.value?.uuid);
+const enabled = computed(() => !!landUuid.value);
 const { api } = useTeraApi();
 
 useQuery({
   queryKey: ['landProposalsCollection', land],
   queryFn: async () => {
-    if (!landUlid.value) {
-      throw new Error('missing.ulid');
+    if (!landUuid.value) {
+      throw new Error('missing.uuid');
     }
     const response = await api.apiLandProposalsGetCollection({
-      query: { land: landUlid.value },
+      query: { land: landUuid.value },
     });
     return response.data;
   },

@@ -34,16 +34,16 @@ import type {
   ApiLandRolesPostData,
   LandJsonld,
 } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
-import type { LandRolePermission } from '@lychen/typescript-tera-api-sdk/enums';
 
 const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
 
 const { land } = defineProps<{ land: LandJsonld }>();
 
 type PostInput = ApiLandRolesPostData['body'];
-// The generated SDK types `permissions` as a scalar enum union (see FormTeraLandRoleUpdate), but the
-// API takes an array of those permission strings, as FormFieldTeraPermissions holds them.
-type FormType = Omit<PostInput, 'permissions'> & { permissions: string[] };
+// The land is the form's own, not a field.
+type FormType = Omit<PostInput, 'land' | 'permissions'> & {
+  permissions: NonNullable<PostInput['permissions']>;
+};
 
 const { emit } = useEventBus(landRolePostSucceededEvent);
 
@@ -51,15 +51,13 @@ const { api } = useTeraApi();
 
 const { mutate, isPending } = useMutation({
   mutationFn: async (data: FormType) => {
-    if (!land['@id']) {
-      throw new Error('missing.@id');
+    if (!land.uuid) {
+      throw new Error('missing.uuid');
     }
     const response = await api.apiLandRolesPost({
       body: {
         ...data,
-        land: land['@id']!,
-        // Send the permission list using the generated enum element type (see FormType note above).
-        permissions: data.permissions as unknown as LandRolePermission,
+        land: land.uuid,
       },
     });
     return response.data;

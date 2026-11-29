@@ -12,15 +12,15 @@ readonly class PlantVerifier
     {
     }
 
-    public function assertPlantExists(string $plantUlid): void
+    public function assertPlantExists(string $plantUuid): void
     {
         try {
             $this->floraClient->request(
                 'GET',
-                "/api/plants/{$plantUlid}",
+                "/api/plants/{$plantUuid}",
             );
         } catch (\Exception $e) {
-            throw new NotFoundHttpException("Plant {$plantUlid} not found in Flora.");
+            throw new NotFoundHttpException("Plant {$plantUuid} not found in Flora.");
         }
     }
 }

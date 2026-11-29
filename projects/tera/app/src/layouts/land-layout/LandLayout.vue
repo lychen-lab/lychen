@@ -16,10 +16,9 @@
 import { RoutePageDashboard } from '@/pages/dashboard';
 import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
 import { useQuery } from '@tanstack/vue-query';
-import { computed, provide, watch, type Ref } from 'vue';
+import { computed, provide, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { INJECTION_KEY_LAND, INJECTION_KEY_LAND_MEMBER } from './index';
-import type { LandJsonld } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
 import { landPatchSucceededEvent } from '@lychen/vue-tera/events/LandEvents';
 import { useEventBus } from '@vueuse/core';
 import { BaseHeading } from '@lychen/vue-components-app/base-heading';
@@ -32,8 +31,8 @@ const { data: land, refetch } = useQuery({
   queryKey: ['land'],
   queryFn: async () => {
     try {
-      const response = await api.apiLandsUlidGet({
-        path: { ulid: route.params.landUlid as string },
+      const response = await api.apiLandsUuidGet({
+        path: { uuid: route.params.landUuid as string },
       });
       return response.data;
     } catch {
@@ -41,14 +40,10 @@ const { data: land, refetch } = useQuery({
       return Promise.reject(new Error('Failed to fetch land data'));
     }
   },
-  enabled: !!route.params.landUlid,
+  enabled: !!route.params.landUuid,
 });
 
-// The `/api/lands/{ulid}` endpoint returns the `Land.jsonld-land.get` serialization
-// group, which differs from the base `Land.jsonld` only by a generated `@context`
-// enum that is never read by consumers. Cast at the provide boundary so downstream
-// components receive the broader `Land.jsonld` shape they expect.
-provide(INJECTION_KEY_LAND, land as unknown as Ref<LandJsonld | undefined>);
+provide(INJECTION_KEY_LAND, land);
 
 const { on } = useEventBus(landPatchSucceededEvent);
 
@@ -57,23 +52,23 @@ on(() => {
 });
 
 watch(
-  () => route.params.landUlid,
+  () => route.params.landUuid,
   () => {
     refetch();
   },
 );
 
-const landUlid = computed(() => land?.value?.ulid);
-const enabled = computed(() => !!landUlid.value);
+const landUuid = computed(() => land?.value?.uuid);
+const enabled = computed(() => !!landUuid.value);
 
 const { data: landMember } = useQuery({
-  queryKey: ['landMember', landUlid],
+  queryKey: ['landMember', landUuid],
   queryFn: async () => {
-    if (!landUlid.value) {
-      throw new Error('missing.ulid');
+    if (!landUuid.value) {
+      throw new Error('missing.uuid');
     }
     const response = await api.landMemberMe({
-      query: { land: landUlid.value },
+      query: { land: landUuid.value },
     });
     return response.data;
   },

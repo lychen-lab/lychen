@@ -275,10 +275,10 @@ const columns = columnHelper.columns([
       return h('div', { class: '' }, formatted);
     },
   }),
-  columnHelper.accessor('ulid', {
+  columnHelper.accessor('uuid', {
     header: ({ column }) => h('div', { class: 'flex flex-row items-center gap-2' }, ['ID']),
     cell: ({ row }) => {
-      return h('div', { class: 'truncate w-30' }, row.getValue('ulid'));
+      return h('div', { class: 'truncate w-30' }, row.getValue('uuid'));
     },
   }),
   columnHelper.display({

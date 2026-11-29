@@ -2,30 +2,18 @@
 
 namespace App\Entity;
 
-use ApiPlatform\Metadata\ApiResource;
-use ApiPlatform\Metadata\Delete;
-use ApiPlatform\Metadata\Get;
-use ApiPlatform\Metadata\GetCollection;
-use ApiPlatform\Metadata\Patch;
-use ApiPlatform\Metadata\Post;
 use App\Repository\SeedStockEntryRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
-use Lychen\UtilModel\Abstract\AbstractIdOrmAndUlidApiIdentified;
+use Lychen\UtilModel\Abstract\AbstractIdOrmAndUuidApiIdentified;
 use Lychen\UtilModel\Trait\CreatedAtTrait;
 use Lychen\UtilModel\Trait\UpdatedAtTrait;
 use Symfony\Bridge\Doctrine\Types\UuidType;
 use Symfony\Component\Uid\Uuid;
 
 #[ORM\Entity(repositoryClass: SeedStockEntryRepository::class)]
-#[ApiResource]
-#[GetCollection()]
-#[Post()]
-#[Patch()]
-#[Delete()]
-#[Get()]
 #[ORM\HasLifecycleCallbacks]
-class SeedStockEntry extends AbstractIdOrmAndUlidApiIdentified
+class SeedStockEntry extends AbstractIdOrmAndUuidApiIdentified
 {
     use CreatedAtTrait;
     use UpdatedAtTrait;

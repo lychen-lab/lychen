@@ -4,41 +4,46 @@ export type ClientOptions = {
     baseUrl: `${string}://${string}` | (string & {});
 };
 
-export type Address = {
-    streetLine?: string | null;
-    postalCode?: string | null;
-    countryCode?: string | null;
-    city?: string | null;
-    createdAt?: string;
-    updatedAt?: string | null;
-    readonly id?: number;
-    ulid?: string | null;
+/**
+ * A postal address (a land's, Land::$address).
+ *
+ * Its operations have no security yet, as before this resource was kept apart from its entity.
+ */
+export type AddressAddressPatchJsonMergePatch = {
+    streetLine?: string;
+    postalCode?: string;
+    city?: string;
+    countryCode?: string;
 };
 
-export type AddressJsonMergePatch = {
-    streetLine?: string | null;
-    postalCode?: string | null;
-    countryCode?: string | null;
-    city?: string | null;
-    createdAt?: string;
-    updatedAt?: string | null;
-    readonly id?: number;
-    ulid?: string | null;
+/**
+ * A postal address (a land's, Land::$address).
+ *
+ * Its operations have no security yet, as before this resource was kept apart from its entity.
+ */
+export type AddressAddressPost = {
+    streetLine?: string;
+    postalCode?: string;
+    city?: string;
+    countryCode?: string;
 };
 
+/**
+ * A postal address (a land's, Land::$address).
+ *
+ * Its operations have no security yet, as before this resource was kept apart from its entity.
+ */
 export type AddressJsonld = HydraItemBaseSchema & {
     streetLine?: string | null;
     postalCode?: string | null;
+    city?: string | null;
+    /**
+     * ISO 3166-1 alpha-2.
+     */
     countryCode?: string | null;
-    city?: string | null;
-    createdAt?: string;
+    uuid?: string | null;
+    createdAt?: string | null;
     updatedAt?: string | null;
-    readonly id?: number;
-    ulid?: string | null;
-};
-
-export type AddressJsonldLandProposalCollectionPublic = HydraItemBaseSchema & {
-    city?: string | null;
 };
 
 /**
@@ -195,273 +200,149 @@ export type HydraItemBaseSchema = {
     '@type': string;
 };
 
-export type LandLandPatchLandPatchInputJsonMergePatch = {
+/**
+ * A land and its members. LandExtension keeps a person's collection to the lands they are a
+ * member of; LandVoter decides on each land.
+ */
+export type LandLandPatchJsonMergePatch = {
     name?: string;
     surface?: number | null;
     altitude?: number | null;
 };
 
-export type LandLandPostLandPostInput = {
-    name?: string;
+/**
+ * A land and its members. LandExtension keeps a person's collection to the lands they are a
+ * member of; LandVoter decides on each land.
+ */
+export type LandLandPost = {
+    name: string;
     surface?: number | null;
     altitude?: number | null;
 };
 
+/**
+ * A land and its members. LandExtension keeps a person's collection to the lands they are a
+ * member of; LandVoter decides on each land.
+ */
 export type LandJsonld = HydraItemBaseSchema & {
-    owner?: PersonJsonld | null;
-    name?: string;
-    landMembers?: Array<string>;
+    name?: string | null;
+    surface?: number | null;
+    altitude?: number | null;
     landSetting?: string | null;
-    landAreas?: Array<string>;
-    landTasks?: Array<string>;
-    landMemberInvitations?: Array<string>;
-    surface?: number | null;
-    landCultivationPlans?: Array<string>;
-    landRoles?: Array<string>;
-    defaultRole?: string | null;
-    landGreenhouses?: Array<string>;
-    altitude?: number | null;
-    landProposals?: Array<string>;
-    landDeals?: Array<string>;
-    address?: string | null;
-    landApiKeys?: Array<string>;
-    landHarvestEntries?: Array<string>;
-    createdAt?: string;
-    updatedAt?: string | null;
-    readonly id?: number;
-    ulid?: string | null;
-    readonly land?: string;
-};
-
-export type LandJsonldLandCollection = HydraItemBaseSchema & {
-    name?: string;
     landMembers?: Array<string>;
-    landSetting?: string | null;
     landAreas?: Array<string>;
-    surface?: number | null;
-    altitude?: number | null;
-    createdAt?: string;
+    uuid?: string | null;
+    createdAt?: string | null;
     updatedAt?: string | null;
-    ulid?: string | null;
 };
 
-export type LandJsonldLandGet = HydraItemBaseSchema & {
-    name?: string;
-    landMembers?: Array<string>;
-    landSetting?: string | null;
-    landAreas?: Array<string>;
-    surface?: number | null;
-    altitude?: number | null;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
+/**
+ * An API key acting for a land, with some of the permissions a member may hold there
+ * (LandMemberPermission).
+ */
+export type LandApiKeyLandApiKeyPost = {
+    land: string;
+    name: string;
+    permissions?: Array<'land_member:land:delete' | 'land_member:land:patch' | 'person-land_member:land:get' | 'land_member:land_member:delete' | 'land_member:land_member:patch' | 'land_member:land_member:get' | 'land_member:land_member:collection' | 'land_member:land_task:delete' | 'land_member:land_task:post' | 'land_member:land_task:patch' | 'land_member:land_task:get' | 'land_member:land_task:collection' | 'land_member:land_task:mark_as_done' | 'land_member:land_task:mark_as_in_progress' | 'land_member:land_area:delete' | 'land_member:land_area:post' | 'land_member:land_area:patch' | 'land_member:land_area:get' | 'land_member:land_area:collection' | 'land_member:land_area_setting:patch' | 'land_member:land_area_setting:get' | 'land_member:land_area_parameter:patch' | 'land_member:land_area_parameter:get' | 'land_member:land_setting:patch' | 'land_member:land_setting:get' | 'land_member:land_greenhouse:delete' | 'land_member:land_greenhouse:post' | 'land_member:land_greenhouse:patch' | 'land_member:land_greenhouse:get' | 'land_member:land_greenhouse:collection' | 'land_member:land_greenhouse_setting:patch' | 'land_member:land_greenhouse_setting:get' | 'land_member:land_greenhouse_parameter:patch' | 'land_member:land_greenhouse_parameter:get' | 'land_member:land_cultivation_plan:delete' | 'land_member:land_cultivation_plan:post' | 'land_member:land_cultivation_plan:patch' | 'land_member:land_cultivation_plan:get' | 'land_member:land_cultivation_plan:collection' | 'land_member:land_member_invitation:delete' | 'land_member:land_member_invitation:patch' | 'land_member:land_member_invitation:post' | 'land_member:land_member_invitation:get' | 'land_member:land_member_invitation:collection' | 'land_member:land_member_invitation:check_email_unicity' | 'land_member:land_api_key:delete' | 'land_member:land_api_key:post' | 'land_member:land_api_key:get' | 'land_member:land_api_key:collection' | 'land_member:land_proposal:post' | 'person-land_member:land_proposal:get' | 'land_member:land_proposal:patch' | 'land_member:land_proposal:delete' | 'land_member:land_proposal:publish' | 'land_member:land_proposal:archive' | 'land_member:land_proposal:collection' | 'land_member:land_harvest_entry:delete' | 'land_member:land_harvest_entry:post' | 'land_member:land_harvest_entry:patch' | 'land_member:land_harvest_entry:get' | 'land_member:land_harvest_entry:collection'>;
 };
 
-export type LandJsonldLandPatchLandPatchOutput = HydraItemBaseSchema & {
-    name?: string;
-    landAreas?: Array<string>;
-    surface?: number | null;
-    altitude?: number | null;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type LandJsonldLandPostLandPostOutput = HydraItemBaseSchema & {
-    name?: string;
-    landAreas?: Array<string>;
-    surface?: number | null;
-    altitude?: number | null;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type LandJsonldLandMemberInvitationCollectionByEmail = HydraItemBaseSchema & {
-    name?: string;
-};
-
-export type LandJsonldLandProposalCollectionPublic = HydraItemBaseSchema & {
-    name?: string;
-    surface?: number | null;
-    altitude?: number | null;
-    address?: AddressJsonldLandProposalCollectionPublic | null;
-};
-
-export type LandApiKeyLandApiKeyPostLandApiKeyPostInput = {
-    permissions?: Array<string | null> | null;
-    name?: string;
-    land?: string;
-};
-
+/**
+ * An API key acting for a land, with some of the permissions a member may hold there
+ * (LandMemberPermission).
+ */
 export type LandApiKeyJsonld = HydraItemBaseSchema & {
-    permissions?: Array<string | null> | null;
+    name?: string | null;
+    land?: string | null;
+    permissions?: Array<'land_member:land:delete' | 'land_member:land:patch' | 'person-land_member:land:get' | 'land_member:land_member:delete' | 'land_member:land_member:patch' | 'land_member:land_member:get' | 'land_member:land_member:collection' | 'land_member:land_task:delete' | 'land_member:land_task:post' | 'land_member:land_task:patch' | 'land_member:land_task:get' | 'land_member:land_task:collection' | 'land_member:land_task:mark_as_done' | 'land_member:land_task:mark_as_in_progress' | 'land_member:land_area:delete' | 'land_member:land_area:post' | 'land_member:land_area:patch' | 'land_member:land_area:get' | 'land_member:land_area:collection' | 'land_member:land_area_setting:patch' | 'land_member:land_area_setting:get' | 'land_member:land_area_parameter:patch' | 'land_member:land_area_parameter:get' | 'land_member:land_setting:patch' | 'land_member:land_setting:get' | 'land_member:land_greenhouse:delete' | 'land_member:land_greenhouse:post' | 'land_member:land_greenhouse:patch' | 'land_member:land_greenhouse:get' | 'land_member:land_greenhouse:collection' | 'land_member:land_greenhouse_setting:patch' | 'land_member:land_greenhouse_setting:get' | 'land_member:land_greenhouse_parameter:patch' | 'land_member:land_greenhouse_parameter:get' | 'land_member:land_cultivation_plan:delete' | 'land_member:land_cultivation_plan:post' | 'land_member:land_cultivation_plan:patch' | 'land_member:land_cultivation_plan:get' | 'land_member:land_cultivation_plan:collection' | 'land_member:land_member_invitation:delete' | 'land_member:land_member_invitation:patch' | 'land_member:land_member_invitation:post' | 'land_member:land_member_invitation:get' | 'land_member:land_member_invitation:collection' | 'land_member:land_member_invitation:check_email_unicity' | 'land_member:land_api_key:delete' | 'land_member:land_api_key:post' | 'land_member:land_api_key:get' | 'land_member:land_api_key:collection' | 'land_member:land_proposal:post' | 'person-land_member:land_proposal:get' | 'land_member:land_proposal:patch' | 'land_member:land_proposal:delete' | 'land_member:land_proposal:publish' | 'land_member:land_proposal:archive' | 'land_member:land_proposal:collection' | 'land_member:land_harvest_entry:delete' | 'land_member:land_harvest_entry:post' | 'land_member:land_harvest_entry:patch' | 'land_member:land_harvest_entry:get' | 'land_member:land_harvest_entry:collection'>;
     lastUsedDate?: string | null;
-    name?: string;
-    land?: string;
-    jti?: string;
+    expirationDate?: string | null;
+    /**
+     * The key to send as a Bearer token: given once, in the answer of its creation, null afterwards.
+     */
     token?: string | null;
-    expirationDate?: string | null;
-    createdAt?: string;
-    readonly id?: number;
-    ulid?: string | null;
-    readonly apiKeys?: Array<string | null>;
-    readonly userIdentifier?: string;
-    readonly roles?: Array<string | null>;
-    readonly jWTPayload?: Array<string | null>;
+    uuid?: string | null;
 };
 
-export type LandApiKeyJsonldLandApiKeyCollection = HydraItemBaseSchema & {
-    [key: string]: unknown;
-};
-
-export type LandApiKeyJsonldLandApiKeyGet = HydraItemBaseSchema & {
-    permissions?: Array<string | null> | null;
-    lastUsedDate?: string | null;
-    name?: string;
-    land?: string;
-    expirationDate?: string | null;
-    ulid?: string | null;
-};
-
-export type LandApiKeyJsonldLandApiKeyPostLandApiKeyPostOutput = HydraItemBaseSchema & {
-    permissions?: Array<string | null> | null;
-    name?: string;
-    land?: string;
-    token?: string | null;
-    expirationDate?: string | null;
-    ulid?: string | null;
-};
-
-export type LandAreaLandAreaPatchLandAreaPatchInputJsonMergePatch = {
+/**
+ * An area of a land (a bed, a plot...), with its own settings and parameters.
+ */
+export type LandAreaLandAreaPatchJsonMergePatch = {
     name?: string;
     description?: string | null;
     kind?: 'open_soil' | 'soil_less';
 };
 
-export type LandAreaLandAreaPostLandAreaPostInput = {
+/**
+ * An area of a land (a bed, a plot...), with its own settings and parameters.
+ */
+export type LandAreaLandAreaPost = {
+    land: string;
     name: string;
-    land?: string;
     description?: string | null;
     kind?: 'open_soil' | 'soil_less';
 };
 
+/**
+ * An area of a land (a bed, a plot...), with its own settings and parameters.
+ */
 export type LandAreaJsonld = HydraItemBaseSchema & {
-    name: string;
-    land?: string;
+    state?: 'active' | 'archived';
+    name?: string | null;
     description?: string | null;
+    kind?: string | null;
+    land?: string | null;
     landAreaSetting?: string | null;
     landAreaParameter?: string | null;
     landGreenhouse?: string | null;
     landTasks?: Array<string>;
-    state: 'active' | 'archived';
     landCultivationPlans?: Array<string>;
-    kind?: 'open_soil' | 'soil_less';
-    createdAt?: string;
+    uuid?: string | null;
+    createdAt?: string | null;
     updatedAt?: string | null;
-    readonly id?: number;
-    ulid?: string | null;
 };
 
-export type LandAreaJsonldLandAreaCollection = HydraItemBaseSchema & {
-    name: string;
-    description?: string | null;
-    landAreaSetting?: string | null;
-    landAreaParameter?: string | null;
-    landGreenhouse?: string | null;
-    landTasks?: Array<string>;
-    state: 'active' | 'archived';
-    landCultivationPlans?: Array<string>;
-    kind?: 'open_soil' | 'soil_less';
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type LandAreaJsonldLandAreaGet = HydraItemBaseSchema & {
-    name: string;
-    land?: string;
-    description?: string | null;
-    landAreaSetting?: string | null;
-    landAreaParameter?: string | null;
-    landGreenhouse?: string | null;
-    landTasks?: Array<string>;
-    state: 'active' | 'archived';
-    landCultivationPlans?: Array<string>;
-    kind?: 'open_soil' | 'soil_less';
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type LandAreaJsonldLandAreaPatchLandAreaPatchOutput = HydraItemBaseSchema & {
-    name: string;
-    description?: string | null;
-    landAreaSetting?: string | null;
-    landAreaParameter?: string | null;
-    landGreenhouse?: string | null;
-    landTasks?: Array<string>;
-    state: 'active' | 'archived';
-    landCultivationPlans?: Array<string>;
-    kind?: 'open_soil' | 'soil_less';
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type LandAreaJsonldLandAreaPostLandAreaPostOutput = HydraItemBaseSchema & {
-    name: string;
-    land?: string;
-    description?: string | null;
-    landAreaSetting?: string | null;
-    landAreaParameter?: string | null;
-    landGreenhouse?: string | null;
-    landTasks?: Array<string>;
-    state: 'active' | 'archived';
-    landCultivationPlans?: Array<string>;
-    kind?: 'open_soil' | 'soil_less';
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type LandAreaParameterLandAreaParameterPatchLandAreaParameterPatchInputJsonMergePatch = {
+/**
+ * The physical parameters of a land area, created with it (LandArea::$landAreaParameter).
+ */
+export type LandAreaParameterLandAreaParameterPatchJsonMergePatch = {
     aboveGround?: boolean;
     width?: number | null;
     length?: number | null;
 };
 
-export type LandAreaParameterJsonldLandAreaParameterGet = HydraItemBaseSchema & {
-    landArea?: string;
-    aboveGround?: boolean;
+/**
+ * The physical parameters of a land area, created with it (LandArea::$landAreaParameter).
+ */
+export type LandAreaParameterJsonld = HydraItemBaseSchema & {
+    landArea?: string | null;
+    aboveGround?: boolean | null;
     width?: number | null;
     length?: number | null;
-    ulid?: string | null;
+    uuid?: string | null;
 };
 
-export type LandAreaParameterJsonldLandAreaParameterPatchLandAreaParameterPatchOutput = HydraItemBaseSchema & {
-    aboveGround?: boolean;
-    width?: number | null;
-    length?: number | null;
-    ulid?: string | null;
-};
-
-export type LandAreaSettingLandAreaSettingPatchLandAreaSettingPatchInputJsonMergePatch = {
+/**
+ * The settings of a land area, created with it (LandArea::$landAreaSetting).
+ */
+export type LandAreaSettingLandAreaSettingPatchJsonMergePatch = {
     rotationActivated?: boolean;
 };
 
-export type LandAreaSettingJsonldLandAreaSettingGet = HydraItemBaseSchema & {
-    landArea?: string;
-    rotationActivated?: boolean;
-    ulid?: string | null;
+/**
+ * The settings of a land area, created with it (LandArea::$landAreaSetting).
+ */
+export type LandAreaSettingJsonld = HydraItemBaseSchema & {
+    landArea?: string | null;
+    rotationActivated?: boolean | null;
+    uuid?: string | null;
 };
 
-export type LandAreaSettingJsonldLandAreaSettingPatchLandAreaSettingPatchOutput = HydraItemBaseSchema & {
-    rotationActivated?: boolean;
-    ulid?: string | null;
-};
-
-export type LandCultivationPlanLandCultivationPlanPatchLandCultivationPlanPatchInputJsonMergePatch = {
+/**
+ * The plan of a cultivation on a land, possibly in one of its areas: when it is sown, planted
+ * and harvested, expected and actual.
+ */
+export type LandCultivationPlanLandCultivationPlanPatchJsonMergePatch = {
+    landArea?: string | null;
     startDate?: string | null;
     endDate?: string | null;
     expectedSowingDate?: string | null;
@@ -471,10 +352,15 @@ export type LandCultivationPlanLandCultivationPlanPatchLandCultivationPlanPatchI
     expectedHarvestingDate?: string | null;
     harvestingDate?: string | null;
     forecastedEndDate?: string | null;
-    landArea?: string | null;
 };
 
-export type LandCultivationPlanLandCultivationPlanPostLandCultivationPlanPostInput = {
+/**
+ * The plan of a cultivation on a land, possibly in one of its areas: when it is sown, planted
+ * and harvested, expected and actual.
+ */
+export type LandCultivationPlanLandCultivationPlanPost = {
+    land: string;
+    landArea?: string | null;
     startDate?: string | null;
     endDate?: string | null;
     expectedSowingDate?: string | null;
@@ -484,11 +370,14 @@ export type LandCultivationPlanLandCultivationPlanPostLandCultivationPlanPostInp
     expectedHarvestingDate?: string | null;
     harvestingDate?: string | null;
     forecastedEndDate?: string | null;
-    land?: string;
-    landArea?: string | null;
 };
 
+/**
+ * The plan of a cultivation on a land, possibly in one of its areas: when it is sown, planted
+ * and harvested, expected and actual.
+ */
 export type LandCultivationPlanJsonld = HydraItemBaseSchema & {
+    state?: 'active' | 'draft';
     startDate?: string | null;
     endDate?: string | null;
     expectedSowingDate?: string | null;
@@ -498,509 +387,245 @@ export type LandCultivationPlanJsonld = HydraItemBaseSchema & {
     expectedHarvestingDate?: string | null;
     harvestingDate?: string | null;
     forecastedEndDate?: string | null;
-    state?: string;
-    land?: string;
+    land?: string | null;
     landArea?: string | null;
-    createdAt?: string;
+    uuid?: string | null;
+    createdAt?: string | null;
     updatedAt?: string | null;
-    readonly id?: number;
-    ulid?: string | null;
 };
 
-export type LandCultivationPlanJsonldLandCultivationPlanCollection = HydraItemBaseSchema & {
-    startDate?: string | null;
-    endDate?: string | null;
-    expectedSowingDate?: string | null;
-    sowingDate?: string | null;
-    expectedPlantingDate?: string | null;
-    plantingDate?: string | null;
-    expectedHarvestingDate?: string | null;
-    harvestingDate?: string | null;
-    forecastedEndDate?: string | null;
-    state?: string;
-    landArea?: string | null;
-    ulid?: string | null;
-};
-
-export type LandCultivationPlanJsonldLandCultivationPlanGet = HydraItemBaseSchema & {
-    startDate?: string | null;
-    endDate?: string | null;
-    expectedSowingDate?: string | null;
-    sowingDate?: string | null;
-    expectedPlantingDate?: string | null;
-    plantingDate?: string | null;
-    expectedHarvestingDate?: string | null;
-    harvestingDate?: string | null;
-    forecastedEndDate?: string | null;
-    state?: string;
-    land?: string;
-    landArea?: string | null;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type LandCultivationPlanJsonldLandCultivationPlanPatchLandCultivationPlanPatchOutput = HydraItemBaseSchema & {
-    startDate?: string | null;
-    endDate?: string | null;
-    expectedSowingDate?: string | null;
-    sowingDate?: string | null;
-    expectedPlantingDate?: string | null;
-    plantingDate?: string | null;
-    expectedHarvestingDate?: string | null;
-    harvestingDate?: string | null;
-    forecastedEndDate?: string | null;
-    land?: string;
-    landArea?: string | null;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type LandCultivationPlanJsonldLandCultivationPlanPostLandCultivationPlanPostOutput = HydraItemBaseSchema & {
-    startDate?: string | null;
-    endDate?: string | null;
-    expectedSowingDate?: string | null;
-    sowingDate?: string | null;
-    expectedPlantingDate?: string | null;
-    plantingDate?: string | null;
-    expectedHarvestingDate?: string | null;
-    harvestingDate?: string | null;
-    forecastedEndDate?: string | null;
-    land?: string;
-    landArea?: string | null;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type LandDeal = {
-    [key: string]: unknown;
-};
-
-export type LandDealLandDealAcceptLandDealAcceptInputJsonMergePatch = {
-    [key: string]: unknown;
-};
-
-export type LandDealLandDealPatchLandDealPatchInputJsonMergePatch = {
-    [key: string]: unknown;
-};
-
-export type LandDealLandDealPostLandDealPostInput = {
-    [key: string]: unknown;
-};
-
-export type LandDealLandDealRefuseLandDealRefuseInputJsonMergePatch = {
-    [key: string]: unknown;
-};
-
-export type LandDealLandDealArchiveLandDealArchiveInputJsonMergePatch = {
-    [key: string]: unknown;
-};
-
-export type LandDealJsonld = HydraItemBaseSchema & {
-    state?: 'opened' | 'archived' | 'accepted' | 'refused';
-    land?: string;
-    person?: PersonJsonld;
-    landAcceptedAt?: string | null;
-    landRefusedAt?: string | null;
-    isLandAccepted?: boolean;
-    isLandRefused?: boolean;
-    personAcceptedAt?: string | null;
-    personRefusedAt?: string | null;
-    isPersonAccepted?: boolean;
-    isPersonRefused?: boolean;
-    createdAt?: string;
-    updatedAt?: string | null;
-    readonly id?: number;
-    ulid?: string | null;
-};
-
-export type LandDealJsonldLandDealAcceptLandDealAcceptOutput = HydraItemBaseSchema & {
-    [key: string]: unknown;
-};
-
-export type LandDealJsonldLandDealCollection = HydraItemBaseSchema & {
-    [key: string]: unknown;
-};
-
-export type LandDealJsonldLandDealGet = HydraItemBaseSchema & {
-    [key: string]: unknown;
-};
-
-export type LandDealJsonldLandDealPatchLandDealPatchOutput = HydraItemBaseSchema & {
-    [key: string]: unknown;
-};
-
-export type LandDealJsonldLandDealPostLandDealPostOutput = HydraItemBaseSchema & {
-    [key: string]: unknown;
-};
-
-export type LandDealJsonldLandDealRefuseLandDealRefuseOutput = HydraItemBaseSchema & {
-    [key: string]: unknown;
-};
-
-export type LandDealJsonldLandDealArchiveLandDealArchiveOutput = HydraItemBaseSchema & {
-    [key: string]: unknown;
-};
-
-export type LandGreenhouseLandGreenhousePatchLandGreenhousePatchInputJsonMergePatch = {
+/**
+ * A greenhouse of a land, holding some of its areas.
+ */
+export type LandGreenhouseLandGreenhousePatchJsonMergePatch = {
     name?: string;
     constructionDate?: string | null;
 };
 
-export type LandGreenhouseLandGreenhousePostLandGreenhousePostInput = {
+/**
+ * A greenhouse of a land, holding some of its areas.
+ */
+export type LandGreenhouseLandGreenhousePost = {
+    land: string;
     name: string;
     constructionDate?: string | null;
-    land?: string;
 };
 
+/**
+ * A greenhouse of a land, holding some of its areas.
+ */
 export type LandGreenhouseJsonld = HydraItemBaseSchema & {
-    name: string;
+    name?: string | null;
     constructionDate?: string | null;
+    land?: string | null;
+    landGreenhouseParameter?: string | null;
+    landGreenhouseSetting?: string | null;
     landAreas?: Array<string>;
-    land?: string;
-    landGreenhouseParameter?: string | null;
-    landGreenhouseSetting?: string | null;
-    createdAt?: string;
+    uuid?: string | null;
+    createdAt?: string | null;
     updatedAt?: string | null;
-    readonly id?: number;
-    ulid?: string;
 };
 
-export type LandGreenhouseJsonldLandGreenhouseCollection = HydraItemBaseSchema & {
-    name: string;
-    constructionDate?: string | null;
-    landAreas?: Array<string>;
-    landGreenhouseParameter?: string | null;
-    landGreenhouseSetting?: string | null;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string;
-};
-
-export type LandGreenhouseJsonldLandGreenhouseGet = HydraItemBaseSchema & {
-    name: string;
-    constructionDate?: string | null;
-    landAreas?: Array<string>;
-    land?: string;
-    landGreenhouseParameter?: string | null;
-    landGreenhouseSetting?: string | null;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string;
-};
-
-export type LandGreenhouseJsonldLandGreenhousePatchLandGreenhousePatchOutput = HydraItemBaseSchema & {
-    name: string;
-    constructionDate?: string | null;
-    land?: string;
-    landGreenhouseParameter?: string | null;
-    landGreenhouseSetting?: string | null;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string;
-};
-
-export type LandGreenhouseJsonldLandGreenhousePostLandGreenhousePostOutput = HydraItemBaseSchema & {
-    name: string;
-    constructionDate?: string | null;
-    land?: string;
-    landGreenhouseParameter?: string | null;
-    landGreenhouseSetting?: string | null;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string;
-};
-
-export type LandGreenhouseParameterLandGreenhouseParameterPatchLandGreenhouseParameterPatchInputJsonMergePatch = {
+/**
+ * The parameters of a greenhouse, created with it (LandGreenhouse::$landGreenhouseParameter). It has
+ * no field of its own yet.
+ */
+export type LandGreenhouseParameterLandGreenhouseParameterPatchJsonMergePatch = {
     [key: string]: unknown;
 };
 
-export type LandGreenhouseParameterJsonldLandGreenhouseParameterGet = HydraItemBaseSchema & {
-    landGreenhouse?: string;
-    ulid?: string | null;
+/**
+ * The parameters of a greenhouse, created with it (LandGreenhouse::$landGreenhouseParameter). It has
+ * no field of its own yet.
+ */
+export type LandGreenhouseParameterJsonld = HydraItemBaseSchema & {
+    landGreenhouse?: string | null;
+    uuid?: string | null;
 };
 
-export type LandGreenhouseParameterJsonldLandGreenhouseParameterPatchLandGreenhouseParameterPatchOutput = HydraItemBaseSchema & {
-    ulid?: string | null;
-};
-
-export type LandGreenhouseSettingLandGreenhouseSettingPatchLandGreenhouseSettingPatchInputJsonMergePatch = {
+/**
+ * The settings of a greenhouse, created with it (LandGreenhouse::$landGreenhouseSetting). It has
+ * no field of its own yet.
+ */
+export type LandGreenhouseSettingLandGreenhouseSettingPatchJsonMergePatch = {
     [key: string]: unknown;
 };
 
-export type LandGreenhouseSettingJsonldLandGreenhouseSettingGet = HydraItemBaseSchema & {
-    landGreenhouse?: string;
-    ulid?: string | null;
+/**
+ * The settings of a greenhouse, created with it (LandGreenhouse::$landGreenhouseSetting). It has
+ * no field of its own yet.
+ */
+export type LandGreenhouseSettingJsonld = HydraItemBaseSchema & {
+    landGreenhouse?: string | null;
+    uuid?: string | null;
 };
 
-export type LandGreenhouseSettingJsonldLandGreenhouseSettingPatchLandGreenhouseSettingPatchOutput = HydraItemBaseSchema & {
-    ulid?: string | null;
-};
-
-export type LandHarvestEntryLandHarvestEntryPatchLandHarvestEntryPatchInputJsonMergePatch = {
+/**
+ * A harvest on a land: how much of a plant of Flora's catalogue (`plantId`), when, how good.
+ */
+export type LandHarvestEntryLandHarvestEntryPatchJsonMergePatch = {
     weight?: number;
-    /**
-     * Tiptap JSON Object
-     */
-    notes?: Array<string | null> | null;
+    notes?: {
+        [key: string]: unknown;
+    };
     harvestedAt?: string;
     quality?: 'very_poor' | 'poor' | 'standard' | 'good' | 'excellent';
     plantId?: string;
 };
 
-export type LandHarvestEntryLandHarvestEntryPostLandHarvestEntryPostInput = {
-    land?: string;
+/**
+ * A harvest on a land: how much of a plant of Flora's catalogue (`plantId`), when, how good.
+ */
+export type LandHarvestEntryLandHarvestEntryPost = {
+    land: string;
     weight: number;
-    /**
-     * Tiptap JSON Object
-     */
-    notes?: Array<string | null> | null;
+    notes?: {
+        [key: string]: unknown;
+    };
     harvestedAt?: string;
     quality?: 'very_poor' | 'poor' | 'standard' | 'good' | 'excellent';
-    plantId?: string;
+    /**
+     * The uuid of the plant in Flora's catalogue.
+     */
+    plantId: string;
 };
 
+/**
+ * A harvest on a land: how much of a plant of Flora's catalogue (`plantId`), when, how good.
+ */
 export type LandHarvestEntryJsonld = HydraItemBaseSchema & {
-    land?: string;
-    weight: number;
     /**
-     * Tiptap JSON Object
+     * In grams.
      */
-    notes?: Array<string | null> | null;
-    harvestedAt?: string;
+    weight?: number | null;
+    notes?: {
+        [key: string]: unknown;
+    };
+    harvestedAt?: string | null;
     quality?: 'very_poor' | 'poor' | 'standard' | 'good' | 'excellent';
-    plantId?: string;
-    createdAt?: string;
-    updatedAt?: string | null;
-    readonly id?: number;
-    ulid?: string | null;
-};
-
-export type LandHarvestEntryJsonldLandHarvestEntryCollection = HydraItemBaseSchema & {
-    land?: string;
-    weight: number;
     /**
-     * Tiptap JSON Object
+     * The uuid of the plant in Flora's catalogue.
      */
-    notes?: Array<string | null> | null;
-    harvestedAt?: string;
-    quality?: 'very_poor' | 'poor' | 'standard' | 'good' | 'excellent';
-    plantId?: string;
-    createdAt?: string;
+    plantId?: string | null;
+    land?: string | null;
+    uuid?: string | null;
+    createdAt?: string | null;
     updatedAt?: string | null;
-    ulid?: string | null;
 };
 
-export type LandHarvestEntryJsonldLandHarvestEntryGet = HydraItemBaseSchema & {
-    land?: string;
-    weight: number;
-    /**
-     * Tiptap JSON Object
-     */
-    notes?: Array<string | null> | null;
-    harvestedAt?: string;
-    quality?: 'very_poor' | 'poor' | 'standard' | 'good' | 'excellent';
-    plantId?: string;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
+/**
+ * A person's membership of a land: their roles, hence their permissions there.
+ *
+ * GET /api/land_members/me?land={uuid} is the current user's own membership of that land, with
+ * the permissions it grants (`permissions`, every permission of its roles): what a screen
+ * checks before offering an action.
+ */
+export type LandMemberLandMemberPatchJsonMergePatch = {
+    landRoles?: Array<string> | null;
 };
 
-export type LandHarvestEntryJsonldLandHarvestEntryPatchLandHarvestEntryPatchOutput = HydraItemBaseSchema & {
-    weight: number;
-    /**
-     * Tiptap JSON Object
-     */
-    notes?: Array<string | null> | null;
-    harvestedAt?: string;
-    quality?: 'very_poor' | 'poor' | 'standard' | 'good' | 'excellent';
-    plantId?: string;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type LandHarvestEntryJsonldLandHarvestEntryPostLandHarvestEntryPostOutput = HydraItemBaseSchema & {
-    land?: string;
-    weight: number;
-    /**
-     * Tiptap JSON Object
-     */
-    notes?: Array<string | null> | null;
-    harvestedAt?: string;
-    quality?: 'very_poor' | 'poor' | 'standard' | 'good' | 'excellent';
-    plantId?: string;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type LandMemberLandMemberPatchLandMemberPatchInputJsonMergePatch = {
-    landRoles?: Array<string>;
-};
-
-export type LandMemberJsonMergePatch = {
-    readonly joinedAt?: string;
-    readonly owner?: boolean;
-    readonly land?: string;
-    person?: Person;
-    readonly landMemberSetting?: string | null;
-    landRoles?: Array<string>;
-    ulid?: string | null;
-};
-
+/**
+ * A person's membership of a land: their roles, hence their permissions there.
+ *
+ * GET /api/land_members/me?land={uuid} is the current user's own membership of that land, with
+ * the permissions it grants (`permissions`, every permission of its roles): what a screen
+ * checks before offering an action.
+ */
 export type LandMemberJsonld = HydraItemBaseSchema & {
-    readonly joinedAt?: string;
-    readonly owner?: boolean;
-    readonly land?: string;
-    person?: PersonJsonld;
-    readonly landMemberSetting?: string | null;
-    landRoles?: Array<string>;
-    ulid?: string | null;
-};
-
-export type LandMemberJsonldLandMemberCollection = HydraItemBaseSchema & {
-    joinedAt?: string;
-    owner?: boolean;
-    person?: PersonJsonldLandMemberCollection;
-    landMemberSetting?: string | null;
-    landRoles?: Array<LandRoleJsonldLandMemberCollection>;
-    ulid?: string | null;
-};
-
-export type LandMemberJsonldLandMemberGet = HydraItemBaseSchema & {
-    joinedAt?: string;
-    owner?: boolean;
-    person?: PersonJsonldLandMemberGet;
+    joinedAt?: string | null;
+    owner?: boolean | null;
+    land?: string | null;
+    personGivenName?: string | null;
+    personFamilyName?: string | null;
     landMemberSetting?: string | null;
     landRoles?: Array<string>;
-    ulid?: string | null;
+    landRoleNames?: Array<string>;
+    /**
+     * Every permission the member's roles grant (an owner may do anything, whatever its roles).
+     */
+    permissions?: Array<string>;
+    uuid?: string | null;
 };
 
-export type LandMemberJsonldLandMemberMe = HydraItemBaseSchema & {
-    owner?: boolean;
-    land?: string;
-    landRoles?: Array<LandRoleJsonldLandMemberMe>;
-    ulid?: string | null;
-};
-
-export type LandMemberJsonldLandMemberPatchLandMemberPatchOutput = HydraItemBaseSchema & {
-    joinedAt?: string;
-    owner?: boolean;
-    land?: string;
-    person?: PersonJsonldLandMemberPatchLandMemberPatchOutput;
-    landMemberSetting?: string | null;
-    landRoles?: Array<string>;
-    ulid?: string | null;
-};
-
-export type LandMemberInvitation = {
-    land?: string;
-    email?: string;
-    landRoles?: Array<string>;
-    readonly ulid?: string;
-};
-
-export type LandMemberInvitationLandMemberInvitationAcceptLandMemberInvitationAcceptInputJsonMergePatch = {
-    [key: string]: unknown;
-};
-
-export type LandMemberInvitationLandMemberInvitationPatchLandMemberInvitationPatchInputJsonMergePatch = {
-    landRoles?: Array<string>;
-};
-
-export type LandMemberInvitationLandMemberInvitationPostLandMemberInvitationPostInput = {
-    land?: string;
-    email?: string;
-    landRoles?: Array<string>;
-};
-
-export type LandMemberInvitationLandMemberInvitationRefuseLandMemberInvitationRefuseInputJsonMergePatch = {
-    [key: string]: unknown;
-};
-
-export type LandMemberInvitationLandMemberInvitationCheckEmailUnicityDtoJsonldLandMemberInvitationCheckEmailUnicity = HydraItemBaseSchema & {
+/**
+ * An invitation to join a land, by email, with the roles the invitee will get. The invitee
+ * reads theirs at /api/land_member_invitations/by_email and accepts or refuses it (one PATCH
+ * per transition of its workflow, 409 when its state does not allow it).
+ */
+export type LandMemberInvitationLandMemberInvitationEmailUnicityJsonld = HydraItemBaseSchema & {
     isUnique?: boolean;
 };
 
+/**
+ * An invitation to join a land, by email, with the roles the invitee will get. The invitee
+ * reads theirs at /api/land_member_invitations/by_email and accepts or refuses it (one PATCH
+ * per transition of its workflow, 409 when its state does not allow it).
+ */
+export type LandMemberInvitationLandMemberInvitationPatchJsonMergePatch = {
+    landRoles?: Array<string> | null;
+};
+
+/**
+ * An invitation to join a land, by email, with the roles the invitee will get. The invitee
+ * reads theirs at /api/land_member_invitations/by_email and accepts or refuses it (one PATCH
+ * per transition of its workflow, 409 when its state does not allow it).
+ */
+export type LandMemberInvitationLandMemberInvitationPost = {
+    land: string;
+    email: string;
+    landRoles?: Array<string>;
+};
+
+/**
+ * An invitation to join a land, by email, with the roles the invitee will get. The invitee
+ * reads theirs at /api/land_member_invitations/by_email and accepts or refuses it (one PATCH
+ * per transition of its workflow, 409 when its state does not allow it).
+ */
 export type LandMemberInvitationJsonld = HydraItemBaseSchema & {
-    land?: string;
-    email?: string;
-    landRoles?: Array<string>;
-    readonly ulid?: string;
-};
-
-export type LandMemberInvitationJsonldLandMemberInvitationAcceptLandMemberInvitationAcceptOutput = HydraItemBaseSchema & {
-    [key: string]: unknown;
-};
-
-export type LandMemberInvitationJsonldLandMemberInvitationCollection = HydraItemBaseSchema & {
-    email?: string;
-    landRoles?: Array<LandRoleJsonldLandMemberInvitationCollection>;
     state?: 'pending' | 'accepted' | 'refused';
-    person?: PersonJsonldLandMemberInvitationCollection | null;
-    ulid?: string;
-};
-
-export type LandMemberInvitationJsonldLandMemberInvitationCollectionByEmail = HydraItemBaseSchema & {
-    land?: LandJsonldLandMemberInvitationCollectionByEmail;
-    landRoles?: Array<LandRoleJsonldLandMemberInvitationCollectionByEmail>;
-    createdAt?: string;
-    ulid?: string;
-};
-
-export type LandMemberInvitationJsonldLandMemberInvitationGet = HydraItemBaseSchema & {
-    land?: string;
-    email?: string;
-    landRoles?: Array<string>;
-    state?: 'pending' | 'accepted' | 'refused';
-    person?: PersonJsonldLandMemberInvitationGet | null;
-    createdAt?: string;
-    ulid?: string;
-};
-
-export type LandMemberInvitationJsonldLandMemberInvitationPatchLandMemberInvitationPatchOutput = HydraItemBaseSchema & {
-    landRoles?: Array<string>;
-    ulid?: string;
-};
-
-export type LandMemberInvitationJsonldLandMemberInvitationPostLandMemberInvitationPostOutput = HydraItemBaseSchema & {
-    land?: string;
-    email?: string;
-    landRoles?: Array<string>;
-    ulid?: string;
-};
-
-export type LandMemberInvitationJsonldLandMemberInvitationRefuseLandMemberInvitationRefuseOutput = HydraItemBaseSchema & {
-    [key: string]: unknown;
-};
-
-export type LandMemberSettingLandMemberSettingPatchLandMemberSettingPatchInputJsonMergePatch = {
-    emailNotificationActivated?: boolean;
-};
-
-export type LandMemberSettingJsonldLandMemberSettingGet = HydraItemBaseSchema & {
-    emailNotificationActivated?: boolean;
-    ulid?: string | null;
-};
-
-export type LandMemberSettingJsonldLandMemberSettingPatchLandMemberSettingPatchOutput = HydraItemBaseSchema & {
-    emailNotificationActivated?: boolean;
-    ulid?: string | null;
-};
-
-export type LandProposalLandProposalArchiveLandProposalArchiveInputJsonMergePatch = {
-    [key: string]: unknown;
-};
-
-export type LandProposalLandProposalPatchLandProposalPatchInputJsonMergePatch = {
-    title?: string;
+    email?: string | null;
+    land?: string | null;
     /**
-     * Tiptap JSON Object
+     * The name of the land, for the invitee, who is not a member of it yet.
      */
-    description?: Array<string | null> | null;
+    landName?: string | null;
+    landRoles?: Array<string>;
+    landRoleNames?: Array<string>;
+    acceptedAt?: string | null;
+    refusedAt?: string | null;
+    uuid?: string | null;
+    createdAt?: string | null;
+};
+
+/**
+ * A member's own settings for a land, created with the membership: only that member reads and
+ * changes them.
+ */
+export type LandMemberSettingLandMemberSettingPatchJsonMergePatch = {
+    emailNotificationActivated?: boolean;
+};
+
+/**
+ * A member's own settings for a land, created with the membership: only that member reads and
+ * changes them.
+ */
+export type LandMemberSettingJsonld = HydraItemBaseSchema & {
+    emailNotificationActivated?: boolean | null;
+    uuid?: string | null;
+};
+
+/**
+ * A land offered to gardeners. /api/land_proposals lists a land's own (`land` required),
+ * /api/land_proposals/public every published one but those of the user's lands
+ * (LandProposalExtension), with what a reader who is not a member may know of the land
+ * (`landName`, `landSurface`, `landAltitude`, `landCity`). Its state follows its workflow, one
+ * PATCH per transition (409 when its state does not allow it).
+ */
+export type LandProposalLandProposalPatchJsonMergePatch = {
+    title?: string;
+    description?: {
+        [key: string]: unknown;
+    };
     soilType?: 'sandy' | 'humus_rich' | 'clay' | 'silty' | 'loamy' | 'stony' | 'peaty' | 'chalky';
     orientation?: 'north' | 'north_east' | 'east' | 'south_east' | 'south' | 'south_west' | 'west' | 'north_west';
     hasParking?: boolean;
@@ -1014,15 +639,22 @@ export type LandProposalLandProposalPatchLandProposalPatchInputJsonMergePatch = 
     lookingForGardenerLevel?: 'beginner' | 'intermediate' | 'advanced';
     gardenTotalSurface?: number;
     foodSecurityParticipation?: boolean;
-    sharingConditions?: 'general_maintenance' | 'beehives' | 'gardening' | 'vegetable_sharing' | 'fruit_sharing' | 'flower_planting' | 'tree_planting';
+    sharingConditions?: Array<'general_maintenance' | 'beehives' | 'gardening' | 'vegetable_sharing' | 'fruit_sharing' | 'flower_planting' | 'tree_planting'>;
 };
 
-export type LandProposalLandProposalPostLandProposalPostInput = {
-    title?: string;
-    /**
-     * Tiptap JSON Object
-     */
-    description?: Array<string | null> | null;
+/**
+ * A land offered to gardeners. /api/land_proposals lists a land's own (`land` required),
+ * /api/land_proposals/public every published one but those of the user's lands
+ * (LandProposalExtension), with what a reader who is not a member may know of the land
+ * (`landName`, `landSurface`, `landAltitude`, `landCity`). Its state follows its workflow, one
+ * PATCH per transition (409 when its state does not allow it).
+ */
+export type LandProposalLandProposalPost = {
+    land: string;
+    title: string;
+    description?: {
+        [key: string]: unknown;
+    };
     soilType?: 'sandy' | 'humus_rich' | 'clay' | 'silty' | 'loamy' | 'stony' | 'peaty' | 'chalky';
     orientation?: 'north' | 'north_east' | 'east' | 'south_east' | 'south' | 'south_west' | 'west' | 'north_west';
     hasParking?: boolean;
@@ -1030,886 +662,327 @@ export type LandProposalLandProposalPostLandProposalPostInput = {
     hasShed?: boolean;
     hasWaterPoint?: boolean;
     hasIndependentAccess?: boolean;
-    gardenState?: string;
+    gardenState: string;
     preferredInteractionMode?: 'alone' | 'together' | 'together_but_not_all_time' | 'no_preference';
     gardeningLevel?: 'beginner' | 'intermediate' | 'advanced';
     lookingForGardenerLevel?: 'beginner' | 'intermediate' | 'advanced';
-    gardenTotalSurface?: number;
+    gardenTotalSurface: number;
     foodSecurityParticipation?: boolean;
-    land?: string;
-    sharingConditions?: 'general_maintenance' | 'beehives' | 'gardening' | 'vegetable_sharing' | 'fruit_sharing' | 'flower_planting' | 'tree_planting';
+    sharingConditions?: Array<'general_maintenance' | 'beehives' | 'gardening' | 'vegetable_sharing' | 'fruit_sharing' | 'flower_planting' | 'tree_planting'>;
 };
 
-export type LandProposalLandProposalPublishLandProposalPublishInputJsonMergePatch = {
-    [key: string]: unknown;
-};
-
+/**
+ * A land offered to gardeners. /api/land_proposals lists a land's own (`land` required),
+ * /api/land_proposals/public every published one but those of the user's lands
+ * (LandProposalExtension), with what a reader who is not a member may know of the land
+ * (`landName`, `landSurface`, `landAltitude`, `landCity`). Its state follows its workflow, one
+ * PATCH per transition (409 when its state does not allow it).
+ */
 export type LandProposalJsonld = HydraItemBaseSchema & {
-    title?: string;
-    /**
-     * Tiptap JSON Object
-     */
-    description?: Array<string | null> | null;
+    title?: string | null;
+    description?: {
+        [key: string]: unknown;
+    };
     soilType?: 'sandy' | 'humus_rich' | 'clay' | 'silty' | 'loamy' | 'stony' | 'peaty' | 'chalky';
     orientation?: 'north' | 'north_east' | 'east' | 'south_east' | 'south' | 'south_west' | 'west' | 'north_west';
-    hasParking?: boolean;
-    hasTools?: boolean;
-    hasShed?: boolean;
-    hasWaterPoint?: boolean;
-    hasIndependentAccess?: boolean;
-    gardenState?: string;
+    hasParking?: boolean | null;
+    hasTools?: boolean | null;
+    hasShed?: boolean | null;
+    hasWaterPoint?: boolean | null;
+    hasIndependentAccess?: boolean | null;
+    gardenState?: string | null;
     preferredInteractionMode?: 'alone' | 'together' | 'together_but_not_all_time' | 'no_preference';
     gardeningLevel?: 'beginner' | 'intermediate' | 'advanced';
     lookingForGardenerLevel?: 'beginner' | 'intermediate' | 'advanced';
-    gardenTotalSurface?: number;
-    foodSecurityParticipation?: boolean;
-    land?: string;
+    gardenTotalSurface?: number | null;
+    foodSecurityParticipation?: boolean | null;
+    sharingConditions?: Array<'general_maintenance' | 'beehives' | 'gardening' | 'vegetable_sharing' | 'fruit_sharing' | 'flower_planting' | 'tree_planting'>;
     state?: 'draft' | 'published' | 'archived';
-    sharingConditions?: 'general_maintenance' | 'beehives' | 'gardening' | 'vegetable_sharing' | 'fruit_sharing' | 'flower_planting' | 'tree_planting';
     publishedAt?: string | null;
     archivedAt?: string | null;
     expirationDate?: string | null;
-    createdAt?: string;
+    land?: string | null;
+    landName?: string | null;
+    landSurface?: number | null;
+    landAltitude?: number | null;
+    landCity?: string | null;
+    uuid?: string | null;
+    createdAt?: string | null;
     updatedAt?: string | null;
-    readonly id?: number;
-    ulid?: string | null;
 };
 
-export type LandProposalJsonldLandProposalArchiveLandProposalArchiveOutput = HydraItemBaseSchema & {
+/**
+ * A person looking for a land to garden. /api/land_requests lists the person's own (whatever
+ * their state), /api/land_requests/public the others' published ones (LandRequestExtension).
+ * Its state follows its workflow, one PATCH per transition (409 when its state does not allow it).
+ */
+export type LandRequestLandRequestPatchJsonMergePatch = {
     title?: string;
-    /**
-     * Tiptap JSON Object
-     */
-    description?: Array<string | null> | null;
-    soilType?: 'sandy' | 'humus_rich' | 'clay' | 'silty' | 'loamy' | 'stony' | 'peaty' | 'chalky';
-    orientation?: 'north' | 'north_east' | 'east' | 'south_east' | 'south' | 'south_west' | 'west' | 'north_west';
-    hasParking?: boolean;
-    hasTools?: boolean;
-    hasShed?: boolean;
-    hasWaterPoint?: boolean;
-    hasIndependentAccess?: boolean;
-    gardenState?: string;
-    preferredInteractionMode?: 'alone' | 'together' | 'together_but_not_all_time' | 'no_preference';
-    gardeningLevel?: 'beginner' | 'intermediate' | 'advanced';
-    lookingForGardenerLevel?: 'beginner' | 'intermediate' | 'advanced';
-    gardenTotalSurface?: number;
-    foodSecurityParticipation?: boolean;
-    state?: 'draft' | 'published' | 'archived';
-    sharingConditions?: 'general_maintenance' | 'beehives' | 'gardening' | 'vegetable_sharing' | 'fruit_sharing' | 'flower_planting' | 'tree_planting';
-    publishedAt?: string | null;
-    archivedAt?: string | null;
-    expirationDate?: string | null;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type LandProposalJsonldLandProposalCollection = HydraItemBaseSchema & {
-    title?: string;
-    /**
-     * Tiptap JSON Object
-     */
-    description?: Array<string | null> | null;
-    soilType?: 'sandy' | 'humus_rich' | 'clay' | 'silty' | 'loamy' | 'stony' | 'peaty' | 'chalky';
-    orientation?: 'north' | 'north_east' | 'east' | 'south_east' | 'south' | 'south_west' | 'west' | 'north_west';
-    hasParking?: boolean;
-    hasTools?: boolean;
-    hasShed?: boolean;
-    hasWaterPoint?: boolean;
-    hasIndependentAccess?: boolean;
-    gardenState?: string;
-    preferredInteractionMode?: 'alone' | 'together' | 'together_but_not_all_time' | 'no_preference';
-    gardeningLevel?: 'beginner' | 'intermediate' | 'advanced';
-    lookingForGardenerLevel?: 'beginner' | 'intermediate' | 'advanced';
-    gardenTotalSurface?: number;
-    foodSecurityParticipation?: boolean;
-    state?: 'draft' | 'published' | 'archived';
-    sharingConditions?: 'general_maintenance' | 'beehives' | 'gardening' | 'vegetable_sharing' | 'fruit_sharing' | 'flower_planting' | 'tree_planting';
-    publishedAt?: string | null;
-    archivedAt?: string | null;
-    expirationDate?: string | null;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type LandProposalJsonldLandProposalCollectionPublic = HydraItemBaseSchema & {
-    title?: string;
-    /**
-     * Tiptap JSON Object
-     */
-    description?: Array<string | null> | null;
-    soilType?: 'sandy' | 'humus_rich' | 'clay' | 'silty' | 'loamy' | 'stony' | 'peaty' | 'chalky';
-    orientation?: 'north' | 'north_east' | 'east' | 'south_east' | 'south' | 'south_west' | 'west' | 'north_west';
-    hasParking?: boolean;
-    hasTools?: boolean;
-    hasShed?: boolean;
-    hasWaterPoint?: boolean;
-    hasIndependentAccess?: boolean;
-    gardenState?: string;
-    preferredInteractionMode?: 'alone' | 'together' | 'together_but_not_all_time' | 'no_preference';
-    gardeningLevel?: 'beginner' | 'intermediate' | 'advanced';
-    lookingForGardenerLevel?: 'beginner' | 'intermediate' | 'advanced';
-    gardenTotalSurface?: number;
-    foodSecurityParticipation?: boolean;
-    land?: LandJsonldLandProposalCollectionPublic;
-    state?: 'draft' | 'published' | 'archived';
-    sharingConditions?: 'general_maintenance' | 'beehives' | 'gardening' | 'vegetable_sharing' | 'fruit_sharing' | 'flower_planting' | 'tree_planting';
-    expirationDate?: string | null;
-    ulid?: string | null;
-};
-
-export type LandProposalJsonldLandProposalGet = HydraItemBaseSchema & {
-    title?: string;
-    /**
-     * Tiptap JSON Object
-     */
-    description?: Array<string | null> | null;
-    soilType?: 'sandy' | 'humus_rich' | 'clay' | 'silty' | 'loamy' | 'stony' | 'peaty' | 'chalky';
-    orientation?: 'north' | 'north_east' | 'east' | 'south_east' | 'south' | 'south_west' | 'west' | 'north_west';
-    hasParking?: boolean;
-    hasTools?: boolean;
-    hasShed?: boolean;
-    hasWaterPoint?: boolean;
-    hasIndependentAccess?: boolean;
-    gardenState?: string;
-    preferredInteractionMode?: 'alone' | 'together' | 'together_but_not_all_time' | 'no_preference';
-    gardeningLevel?: 'beginner' | 'intermediate' | 'advanced';
-    lookingForGardenerLevel?: 'beginner' | 'intermediate' | 'advanced';
-    gardenTotalSurface?: number;
-    foodSecurityParticipation?: boolean;
-    land?: string;
-    state?: 'draft' | 'published' | 'archived';
-    sharingConditions?: 'general_maintenance' | 'beehives' | 'gardening' | 'vegetable_sharing' | 'fruit_sharing' | 'flower_planting' | 'tree_planting';
-    publishedAt?: string | null;
-    archivedAt?: string | null;
-    expirationDate?: string | null;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type LandProposalJsonldLandProposalPatchLandProposalPatchOutput = HydraItemBaseSchema & {
-    title?: string;
-    /**
-     * Tiptap JSON Object
-     */
-    description?: Array<string | null> | null;
-    soilType?: 'sandy' | 'humus_rich' | 'clay' | 'silty' | 'loamy' | 'stony' | 'peaty' | 'chalky';
-    orientation?: 'north' | 'north_east' | 'east' | 'south_east' | 'south' | 'south_west' | 'west' | 'north_west';
-    hasParking?: boolean;
-    hasTools?: boolean;
-    hasShed?: boolean;
-    hasWaterPoint?: boolean;
-    hasIndependentAccess?: boolean;
-    gardenState?: string;
-    preferredInteractionMode?: 'alone' | 'together' | 'together_but_not_all_time' | 'no_preference';
-    gardeningLevel?: 'beginner' | 'intermediate' | 'advanced';
-    lookingForGardenerLevel?: 'beginner' | 'intermediate' | 'advanced';
-    gardenTotalSurface?: number;
-    foodSecurityParticipation?: boolean;
-    land?: string;
-    state?: 'draft' | 'published' | 'archived';
-    sharingConditions?: 'general_maintenance' | 'beehives' | 'gardening' | 'vegetable_sharing' | 'fruit_sharing' | 'flower_planting' | 'tree_planting';
-    publishedAt?: string | null;
-    archivedAt?: string | null;
-    expirationDate?: string | null;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type LandProposalJsonldLandProposalPostLandProposalPostOutput = HydraItemBaseSchema & {
-    title?: string;
-    /**
-     * Tiptap JSON Object
-     */
-    description?: Array<string | null> | null;
-    soilType?: 'sandy' | 'humus_rich' | 'clay' | 'silty' | 'loamy' | 'stony' | 'peaty' | 'chalky';
-    orientation?: 'north' | 'north_east' | 'east' | 'south_east' | 'south' | 'south_west' | 'west' | 'north_west';
-    hasParking?: boolean;
-    hasTools?: boolean;
-    hasShed?: boolean;
-    hasWaterPoint?: boolean;
-    hasIndependentAccess?: boolean;
-    gardenState?: string;
-    preferredInteractionMode?: 'alone' | 'together' | 'together_but_not_all_time' | 'no_preference';
-    gardeningLevel?: 'beginner' | 'intermediate' | 'advanced';
-    lookingForGardenerLevel?: 'beginner' | 'intermediate' | 'advanced';
-    gardenTotalSurface?: number;
-    foodSecurityParticipation?: boolean;
-    land?: string;
-    state?: 'draft' | 'published' | 'archived';
-    sharingConditions?: 'general_maintenance' | 'beehives' | 'gardening' | 'vegetable_sharing' | 'fruit_sharing' | 'flower_planting' | 'tree_planting';
-    publishedAt?: string | null;
-    archivedAt?: string | null;
-    expirationDate?: string | null;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type LandProposalJsonldLandProposalPublishLandProposalPublishOutput = HydraItemBaseSchema & {
-    title?: string;
-    /**
-     * Tiptap JSON Object
-     */
-    description?: Array<string | null> | null;
-    soilType?: 'sandy' | 'humus_rich' | 'clay' | 'silty' | 'loamy' | 'stony' | 'peaty' | 'chalky';
-    orientation?: 'north' | 'north_east' | 'east' | 'south_east' | 'south' | 'south_west' | 'west' | 'north_west';
-    hasParking?: boolean;
-    hasTools?: boolean;
-    hasShed?: boolean;
-    hasWaterPoint?: boolean;
-    hasIndependentAccess?: boolean;
-    gardenState?: string;
-    preferredInteractionMode?: 'alone' | 'together' | 'together_but_not_all_time' | 'no_preference';
-    gardeningLevel?: 'beginner' | 'intermediate' | 'advanced';
-    lookingForGardenerLevel?: 'beginner' | 'intermediate' | 'advanced';
-    gardenTotalSurface?: number;
-    foodSecurityParticipation?: boolean;
-    state?: 'draft' | 'published' | 'archived';
-    sharingConditions?: 'general_maintenance' | 'beehives' | 'gardening' | 'vegetable_sharing' | 'fruit_sharing' | 'flower_planting' | 'tree_planting';
-    publishedAt?: string | null;
-    archivedAt?: string | null;
-    expirationDate?: string | null;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type LandRequest = {
-    readonly state?: 'draft' | 'published' | 'archived';
-    /**
-     * Tiptap JSON Object
-     */
-    message?: Array<string | null> | null;
+    message?: {
+        [key: string]: unknown;
+    };
     minimumSurfaceWanted?: number | null;
     gardeningLevel?: 'beginner' | 'intermediate' | 'advanced';
     hasTools?: boolean;
-    title?: string;
     preferredInteractionMode?: 'alone' | 'together' | 'together_but_not_all_time' | 'no_preference';
     supportsLocalFoodSecurity?: boolean;
-    sharingConditions?: 'general_maintenance' | 'beehives' | 'gardening' | 'vegetable_sharing' | 'fruit_sharing' | 'flower_planting' | 'tree_planting';
-    readonly publishedAt?: string | null;
-    readonly archivedAt?: string | null;
-    readonly expirationDate?: string | null;
-    readonly createdAt?: string;
-    readonly updatedAt?: string | null;
-    ulid?: string | null;
+    sharingConditions?: Array<'general_maintenance' | 'beehives' | 'gardening' | 'vegetable_sharing' | 'fruit_sharing' | 'flower_planting' | 'tree_planting'>;
 };
 
-export type LandRequestLandRequestArchiveLandRequestArchiveInputJsonMergePatch = {
-    [key: string]: unknown;
-};
-
-export type LandRequestLandRequestPatchLandRequestPatchInputJsonMergePatch = {
-    /**
-     * Tiptap JSON Object
-     */
-    message?: Array<string | null> | null;
+/**
+ * A person looking for a land to garden. /api/land_requests lists the person's own (whatever
+ * their state), /api/land_requests/public the others' published ones (LandRequestExtension).
+ * Its state follows its workflow, one PATCH per transition (409 when its state does not allow it).
+ */
+export type LandRequestLandRequestPost = {
+    title: string;
+    message?: {
+        [key: string]: unknown;
+    };
     minimumSurfaceWanted?: number | null;
     gardeningLevel?: 'beginner' | 'intermediate' | 'advanced';
     hasTools?: boolean;
-    title?: string;
     preferredInteractionMode?: 'alone' | 'together' | 'together_but_not_all_time' | 'no_preference';
     supportsLocalFoodSecurity?: boolean;
-    sharingConditions?: 'general_maintenance' | 'beehives' | 'gardening' | 'vegetable_sharing' | 'fruit_sharing' | 'flower_planting' | 'tree_planting';
+    sharingConditions?: Array<'general_maintenance' | 'beehives' | 'gardening' | 'vegetable_sharing' | 'fruit_sharing' | 'flower_planting' | 'tree_planting'>;
 };
 
-export type LandRequestLandRequestPostLandRequestPostInput = {
-    /**
-     * Tiptap JSON Object
-     */
-    message?: Array<string | null> | null;
-    minimumSurfaceWanted?: number | null;
-    gardeningLevel?: 'beginner' | 'intermediate' | 'advanced';
-    hasTools?: boolean;
-    title?: string;
-    preferredInteractionMode?: 'alone' | 'together' | 'together_but_not_all_time' | 'no_preference';
-    supportsLocalFoodSecurity?: boolean;
-    sharingConditions?: 'general_maintenance' | 'beehives' | 'gardening' | 'vegetable_sharing' | 'fruit_sharing' | 'flower_planting' | 'tree_planting';
-};
-
-export type LandRequestLandRequestPublishLandRequestPublishInputJsonMergePatch = {
-    [key: string]: unknown;
-};
-
+/**
+ * A person looking for a land to garden. /api/land_requests lists the person's own (whatever
+ * their state), /api/land_requests/public the others' published ones (LandRequestExtension).
+ * Its state follows its workflow, one PATCH per transition (409 when its state does not allow it).
+ */
 export type LandRequestJsonld = HydraItemBaseSchema & {
-    person?: PersonJsonld;
-    state?: 'draft' | 'published' | 'archived';
-    /**
-     * Tiptap JSON Object
-     */
-    message?: Array<string | null> | null;
+    title?: string | null;
+    message?: {
+        [key: string]: unknown;
+    };
     minimumSurfaceWanted?: number | null;
     gardeningLevel?: 'beginner' | 'intermediate' | 'advanced';
-    hasTools?: boolean;
-    title?: string;
+    hasTools?: boolean | null;
     preferredInteractionMode?: 'alone' | 'together' | 'together_but_not_all_time' | 'no_preference';
-    supportsLocalFoodSecurity?: boolean;
-    sharingConditions?: 'general_maintenance' | 'beehives' | 'gardening' | 'vegetable_sharing' | 'fruit_sharing' | 'flower_planting' | 'tree_planting';
+    supportsLocalFoodSecurity?: boolean | null;
+    sharingConditions?: Array<'general_maintenance' | 'beehives' | 'gardening' | 'vegetable_sharing' | 'fruit_sharing' | 'flower_planting' | 'tree_planting'>;
+    state?: 'draft' | 'published' | 'archived';
     publishedAt?: string | null;
     archivedAt?: string | null;
     expirationDate?: string | null;
-    createdAt?: string;
+    uuid?: string | null;
+    createdAt?: string | null;
     updatedAt?: string | null;
-    readonly id?: number;
-    ulid?: string | null;
 };
 
-export type LandRequestJsonldLandRequestArchiveLandRequestArchiveOutput = HydraItemBaseSchema & {
-    state?: 'draft' | 'published' | 'archived';
-    /**
-     * Tiptap JSON Object
-     */
-    message?: Array<string | null> | null;
-    minimumSurfaceWanted?: number | null;
-    gardeningLevel?: 'beginner' | 'intermediate' | 'advanced';
-    hasTools?: boolean;
-    title?: string;
-    preferredInteractionMode?: 'alone' | 'together' | 'together_but_not_all_time' | 'no_preference';
-    supportsLocalFoodSecurity?: boolean;
-    sharingConditions?: 'general_maintenance' | 'beehives' | 'gardening' | 'vegetable_sharing' | 'fruit_sharing' | 'flower_planting' | 'tree_planting';
-    publishedAt?: string | null;
-    archivedAt?: string | null;
-    expirationDate?: string | null;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type LandRequestJsonldLandRequestCollection = HydraItemBaseSchema & {
-    state?: 'draft' | 'published' | 'archived';
-    /**
-     * Tiptap JSON Object
-     */
-    message?: Array<string | null> | null;
-    minimumSurfaceWanted?: number | null;
-    gardeningLevel?: 'beginner' | 'intermediate' | 'advanced';
-    hasTools?: boolean;
-    title?: string;
-    preferredInteractionMode?: 'alone' | 'together' | 'together_but_not_all_time' | 'no_preference';
-    supportsLocalFoodSecurity?: boolean;
-    sharingConditions?: 'general_maintenance' | 'beehives' | 'gardening' | 'vegetable_sharing' | 'fruit_sharing' | 'flower_planting' | 'tree_planting';
-    publishedAt?: string | null;
-    archivedAt?: string | null;
-    expirationDate?: string | null;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type LandRequestJsonldLandRequestCollectionPublic = HydraItemBaseSchema & {
-    state?: 'draft' | 'published' | 'archived';
-    /**
-     * Tiptap JSON Object
-     */
-    message?: Array<string | null> | null;
-    minimumSurfaceWanted?: number | null;
-    gardeningLevel?: 'beginner' | 'intermediate' | 'advanced';
-    hasTools?: boolean;
-    title?: string;
-    preferredInteractionMode?: 'alone' | 'together' | 'together_but_not_all_time' | 'no_preference';
-    supportsLocalFoodSecurity?: boolean;
-    sharingConditions?: 'general_maintenance' | 'beehives' | 'gardening' | 'vegetable_sharing' | 'fruit_sharing' | 'flower_planting' | 'tree_planting';
-    publishedAt?: string | null;
-    archivedAt?: string | null;
-    expirationDate?: string | null;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type LandRequestJsonldLandRequestGet = HydraItemBaseSchema & {
-    state?: 'draft' | 'published' | 'archived';
-    /**
-     * Tiptap JSON Object
-     */
-    message?: Array<string | null> | null;
-    minimumSurfaceWanted?: number | null;
-    gardeningLevel?: 'beginner' | 'intermediate' | 'advanced';
-    hasTools?: boolean;
-    title?: string;
-    preferredInteractionMode?: 'alone' | 'together' | 'together_but_not_all_time' | 'no_preference';
-    supportsLocalFoodSecurity?: boolean;
-    sharingConditions?: 'general_maintenance' | 'beehives' | 'gardening' | 'vegetable_sharing' | 'fruit_sharing' | 'flower_planting' | 'tree_planting';
-    publishedAt?: string | null;
-    archivedAt?: string | null;
-    expirationDate?: string | null;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type LandRequestJsonldLandRequestPatchLandRequestPatchOutput = HydraItemBaseSchema & {
-    state?: 'draft' | 'published' | 'archived';
-    /**
-     * Tiptap JSON Object
-     */
-    message?: Array<string | null> | null;
-    minimumSurfaceWanted?: number | null;
-    gardeningLevel?: 'beginner' | 'intermediate' | 'advanced';
-    hasTools?: boolean;
-    title?: string;
-    preferredInteractionMode?: 'alone' | 'together' | 'together_but_not_all_time' | 'no_preference';
-    supportsLocalFoodSecurity?: boolean;
-    sharingConditions?: 'general_maintenance' | 'beehives' | 'gardening' | 'vegetable_sharing' | 'fruit_sharing' | 'flower_planting' | 'tree_planting';
-    publishedAt?: string | null;
-    archivedAt?: string | null;
-    expirationDate?: string | null;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type LandRequestJsonldLandRequestPostLandRequestPostOutput = HydraItemBaseSchema & {
-    state?: 'draft' | 'published' | 'archived';
-    /**
-     * Tiptap JSON Object
-     */
-    message?: Array<string | null> | null;
-    minimumSurfaceWanted?: number | null;
-    gardeningLevel?: 'beginner' | 'intermediate' | 'advanced';
-    hasTools?: boolean;
-    title?: string;
-    preferredInteractionMode?: 'alone' | 'together' | 'together_but_not_all_time' | 'no_preference';
-    supportsLocalFoodSecurity?: boolean;
-    sharingConditions?: 'general_maintenance' | 'beehives' | 'gardening' | 'vegetable_sharing' | 'fruit_sharing' | 'flower_planting' | 'tree_planting';
-    publishedAt?: string | null;
-    archivedAt?: string | null;
-    expirationDate?: string | null;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type LandRequestJsonldLandRequestPublishLandRequestPublishOutput = HydraItemBaseSchema & {
-    state?: 'draft' | 'published' | 'archived';
-    /**
-     * Tiptap JSON Object
-     */
-    message?: Array<string | null> | null;
-    minimumSurfaceWanted?: number | null;
-    gardeningLevel?: 'beginner' | 'intermediate' | 'advanced';
-    hasTools?: boolean;
-    title?: string;
-    preferredInteractionMode?: 'alone' | 'together' | 'together_but_not_all_time' | 'no_preference';
-    supportsLocalFoodSecurity?: boolean;
-    sharingConditions?: 'general_maintenance' | 'beehives' | 'gardening' | 'vegetable_sharing' | 'fruit_sharing' | 'flower_planting' | 'tree_planting';
-    publishedAt?: string | null;
-    archivedAt?: string | null;
-    expirationDate?: string | null;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type LandRoleLandRolePatchLandRolePatchInputJsonMergePatch = {
+/**
+ * A role of a land: the permissions its members get (LandMemberPermission), ordered by position.
+ */
+export type LandRoleLandRolePatchJsonMergePatch = {
     name?: string;
-    permissions?: 'land_member:land:delete' | 'land_member:land:patch' | 'person-land_member:land:get' | 'land_member:land_member:delete' | 'land_member:land_member:patch' | 'land_member:land_member:get' | 'land_member:land_member:collection' | 'land_member:land_task:delete' | 'land_member:land_task:post' | 'land_member:land_task:patch' | 'land_member:land_task:get' | 'land_member:land_task:collection' | 'land_member:land_task:mark_as_done' | 'land_member:land_task:mark_as_in_progress' | 'land_member:land_area:delete' | 'land_member:land_area:post' | 'land_member:land_area:patch' | 'land_member:land_area:get' | 'land_member:land_area:collection' | 'land_member:land_area_setting:patch' | 'land_member:land_area_setting:get' | 'land_member:land_area_parameter:patch' | 'land_member:land_area_parameter:get' | 'land_member:land_setting:patch' | 'land_member:land_setting:get' | 'land_member:land_greenhouse:delete' | 'land_member:land_greenhouse:post' | 'land_member:land_greenhouse:patch' | 'land_member:land_greenhouse:get' | 'land_member:land_greenhouse:collection' | 'land_member:land_greenhouse_setting:patch' | 'land_member:land_greenhouse_setting:get' | 'land_member:land_greenhouse_parameter:patch' | 'land_member:land_greenhouse_parameter:get' | 'land_member:land_cultivation_plan:delete' | 'land_member:land_cultivation_plan:post' | 'land_member:land_cultivation_plan:patch' | 'land_member:land_cultivation_plan:get' | 'land_member:land_cultivation_plan:collection' | 'land_member:land_member_invitation:delete' | 'land_member:land_member_invitation:patch' | 'land_member:land_member_invitation:post' | 'land_member:land_member_invitation:get' | 'land_member:land_member_invitation:collection' | 'land_member:land_member_invitation:check_email_unicity' | 'land_member:land_api_key:delete' | 'land_member:land_api_key:post' | 'land_member:land_api_key:get' | 'land_member:land_api_key:collection' | 'land_member:land_proposal:post' | 'person-land_member:land_proposal:get' | 'land_member:land_proposal:patch' | 'land_member:land_proposal:delete' | 'land_member:land_proposal:publish' | 'land_member:land_proposal:archive' | 'land_member:land_proposal:collection' | 'land_member:land_harvest_entry:delete' | 'land_member:land_harvest_entry:post' | 'land_member:land_harvest_entry:patch' | 'land_member:land_harvest_entry:get' | 'land_member:land_harvest_entry:collection';
+    permissions?: Array<'land_member:land:delete' | 'land_member:land:patch' | 'person-land_member:land:get' | 'land_member:land_member:delete' | 'land_member:land_member:patch' | 'land_member:land_member:get' | 'land_member:land_member:collection' | 'land_member:land_task:delete' | 'land_member:land_task:post' | 'land_member:land_task:patch' | 'land_member:land_task:get' | 'land_member:land_task:collection' | 'land_member:land_task:mark_as_done' | 'land_member:land_task:mark_as_in_progress' | 'land_member:land_area:delete' | 'land_member:land_area:post' | 'land_member:land_area:patch' | 'land_member:land_area:get' | 'land_member:land_area:collection' | 'land_member:land_area_setting:patch' | 'land_member:land_area_setting:get' | 'land_member:land_area_parameter:patch' | 'land_member:land_area_parameter:get' | 'land_member:land_setting:patch' | 'land_member:land_setting:get' | 'land_member:land_greenhouse:delete' | 'land_member:land_greenhouse:post' | 'land_member:land_greenhouse:patch' | 'land_member:land_greenhouse:get' | 'land_member:land_greenhouse:collection' | 'land_member:land_greenhouse_setting:patch' | 'land_member:land_greenhouse_setting:get' | 'land_member:land_greenhouse_parameter:patch' | 'land_member:land_greenhouse_parameter:get' | 'land_member:land_cultivation_plan:delete' | 'land_member:land_cultivation_plan:post' | 'land_member:land_cultivation_plan:patch' | 'land_member:land_cultivation_plan:get' | 'land_member:land_cultivation_plan:collection' | 'land_member:land_member_invitation:delete' | 'land_member:land_member_invitation:patch' | 'land_member:land_member_invitation:post' | 'land_member:land_member_invitation:get' | 'land_member:land_member_invitation:collection' | 'land_member:land_member_invitation:check_email_unicity' | 'land_member:land_api_key:delete' | 'land_member:land_api_key:post' | 'land_member:land_api_key:get' | 'land_member:land_api_key:collection' | 'land_member:land_proposal:post' | 'person-land_member:land_proposal:get' | 'land_member:land_proposal:patch' | 'land_member:land_proposal:delete' | 'land_member:land_proposal:publish' | 'land_member:land_proposal:archive' | 'land_member:land_proposal:collection' | 'land_member:land_harvest_entry:delete' | 'land_member:land_harvest_entry:post' | 'land_member:land_harvest_entry:patch' | 'land_member:land_harvest_entry:get' | 'land_member:land_harvest_entry:collection'>;
 };
 
-export type LandRoleLandRolePostLandRolePostInput = {
+/**
+ * A role of a land: the permissions its members get (LandMemberPermission), ordered by position.
+ */
+export type LandRoleLandRolePost = {
+    land: string;
     name: string;
-    land?: string;
-    permissions?: 'land_member:land:delete' | 'land_member:land:patch' | 'person-land_member:land:get' | 'land_member:land_member:delete' | 'land_member:land_member:patch' | 'land_member:land_member:get' | 'land_member:land_member:collection' | 'land_member:land_task:delete' | 'land_member:land_task:post' | 'land_member:land_task:patch' | 'land_member:land_task:get' | 'land_member:land_task:collection' | 'land_member:land_task:mark_as_done' | 'land_member:land_task:mark_as_in_progress' | 'land_member:land_area:delete' | 'land_member:land_area:post' | 'land_member:land_area:patch' | 'land_member:land_area:get' | 'land_member:land_area:collection' | 'land_member:land_area_setting:patch' | 'land_member:land_area_setting:get' | 'land_member:land_area_parameter:patch' | 'land_member:land_area_parameter:get' | 'land_member:land_setting:patch' | 'land_member:land_setting:get' | 'land_member:land_greenhouse:delete' | 'land_member:land_greenhouse:post' | 'land_member:land_greenhouse:patch' | 'land_member:land_greenhouse:get' | 'land_member:land_greenhouse:collection' | 'land_member:land_greenhouse_setting:patch' | 'land_member:land_greenhouse_setting:get' | 'land_member:land_greenhouse_parameter:patch' | 'land_member:land_greenhouse_parameter:get' | 'land_member:land_cultivation_plan:delete' | 'land_member:land_cultivation_plan:post' | 'land_member:land_cultivation_plan:patch' | 'land_member:land_cultivation_plan:get' | 'land_member:land_cultivation_plan:collection' | 'land_member:land_member_invitation:delete' | 'land_member:land_member_invitation:patch' | 'land_member:land_member_invitation:post' | 'land_member:land_member_invitation:get' | 'land_member:land_member_invitation:collection' | 'land_member:land_member_invitation:check_email_unicity' | 'land_member:land_api_key:delete' | 'land_member:land_api_key:post' | 'land_member:land_api_key:get' | 'land_member:land_api_key:collection' | 'land_member:land_proposal:post' | 'person-land_member:land_proposal:get' | 'land_member:land_proposal:patch' | 'land_member:land_proposal:delete' | 'land_member:land_proposal:publish' | 'land_member:land_proposal:archive' | 'land_member:land_proposal:collection' | 'land_member:land_harvest_entry:delete' | 'land_member:land_harvest_entry:post' | 'land_member:land_harvest_entry:patch' | 'land_member:land_harvest_entry:get' | 'land_member:land_harvest_entry:collection';
+    permissions?: Array<'land_member:land:delete' | 'land_member:land:patch' | 'person-land_member:land:get' | 'land_member:land_member:delete' | 'land_member:land_member:patch' | 'land_member:land_member:get' | 'land_member:land_member:collection' | 'land_member:land_task:delete' | 'land_member:land_task:post' | 'land_member:land_task:patch' | 'land_member:land_task:get' | 'land_member:land_task:collection' | 'land_member:land_task:mark_as_done' | 'land_member:land_task:mark_as_in_progress' | 'land_member:land_area:delete' | 'land_member:land_area:post' | 'land_member:land_area:patch' | 'land_member:land_area:get' | 'land_member:land_area:collection' | 'land_member:land_area_setting:patch' | 'land_member:land_area_setting:get' | 'land_member:land_area_parameter:patch' | 'land_member:land_area_parameter:get' | 'land_member:land_setting:patch' | 'land_member:land_setting:get' | 'land_member:land_greenhouse:delete' | 'land_member:land_greenhouse:post' | 'land_member:land_greenhouse:patch' | 'land_member:land_greenhouse:get' | 'land_member:land_greenhouse:collection' | 'land_member:land_greenhouse_setting:patch' | 'land_member:land_greenhouse_setting:get' | 'land_member:land_greenhouse_parameter:patch' | 'land_member:land_greenhouse_parameter:get' | 'land_member:land_cultivation_plan:delete' | 'land_member:land_cultivation_plan:post' | 'land_member:land_cultivation_plan:patch' | 'land_member:land_cultivation_plan:get' | 'land_member:land_cultivation_plan:collection' | 'land_member:land_member_invitation:delete' | 'land_member:land_member_invitation:patch' | 'land_member:land_member_invitation:post' | 'land_member:land_member_invitation:get' | 'land_member:land_member_invitation:collection' | 'land_member:land_member_invitation:check_email_unicity' | 'land_member:land_api_key:delete' | 'land_member:land_api_key:post' | 'land_member:land_api_key:get' | 'land_member:land_api_key:collection' | 'land_member:land_proposal:post' | 'person-land_member:land_proposal:get' | 'land_member:land_proposal:patch' | 'land_member:land_proposal:delete' | 'land_member:land_proposal:publish' | 'land_member:land_proposal:archive' | 'land_member:land_proposal:collection' | 'land_member:land_harvest_entry:delete' | 'land_member:land_harvest_entry:post' | 'land_member:land_harvest_entry:patch' | 'land_member:land_harvest_entry:get' | 'land_member:land_harvest_entry:collection'>;
 };
 
+/**
+ * A role of a land: the permissions its members get (LandMemberPermission), ordered by position.
+ */
 export type LandRoleJsonld = HydraItemBaseSchema & {
-    name: string;
-    land?: string;
+    name?: string | null;
+    position?: number | null;
+    permissions?: Array<'land_member:land:delete' | 'land_member:land:patch' | 'person-land_member:land:get' | 'land_member:land_member:delete' | 'land_member:land_member:patch' | 'land_member:land_member:get' | 'land_member:land_member:collection' | 'land_member:land_task:delete' | 'land_member:land_task:post' | 'land_member:land_task:patch' | 'land_member:land_task:get' | 'land_member:land_task:collection' | 'land_member:land_task:mark_as_done' | 'land_member:land_task:mark_as_in_progress' | 'land_member:land_area:delete' | 'land_member:land_area:post' | 'land_member:land_area:patch' | 'land_member:land_area:get' | 'land_member:land_area:collection' | 'land_member:land_area_setting:patch' | 'land_member:land_area_setting:get' | 'land_member:land_area_parameter:patch' | 'land_member:land_area_parameter:get' | 'land_member:land_setting:patch' | 'land_member:land_setting:get' | 'land_member:land_greenhouse:delete' | 'land_member:land_greenhouse:post' | 'land_member:land_greenhouse:patch' | 'land_member:land_greenhouse:get' | 'land_member:land_greenhouse:collection' | 'land_member:land_greenhouse_setting:patch' | 'land_member:land_greenhouse_setting:get' | 'land_member:land_greenhouse_parameter:patch' | 'land_member:land_greenhouse_parameter:get' | 'land_member:land_cultivation_plan:delete' | 'land_member:land_cultivation_plan:post' | 'land_member:land_cultivation_plan:patch' | 'land_member:land_cultivation_plan:get' | 'land_member:land_cultivation_plan:collection' | 'land_member:land_member_invitation:delete' | 'land_member:land_member_invitation:patch' | 'land_member:land_member_invitation:post' | 'land_member:land_member_invitation:get' | 'land_member:land_member_invitation:collection' | 'land_member:land_member_invitation:check_email_unicity' | 'land_member:land_api_key:delete' | 'land_member:land_api_key:post' | 'land_member:land_api_key:get' | 'land_member:land_api_key:collection' | 'land_member:land_proposal:post' | 'person-land_member:land_proposal:get' | 'land_member:land_proposal:patch' | 'land_member:land_proposal:delete' | 'land_member:land_proposal:publish' | 'land_member:land_proposal:archive' | 'land_member:land_proposal:collection' | 'land_member:land_harvest_entry:delete' | 'land_member:land_harvest_entry:post' | 'land_member:land_harvest_entry:patch' | 'land_member:land_harvest_entry:get' | 'land_member:land_harvest_entry:collection'>;
+    land?: string | null;
     landMembers?: Array<string>;
-    permissions?: 'land_member:land:delete' | 'land_member:land:patch' | 'person-land_member:land:get' | 'land_member:land_member:delete' | 'land_member:land_member:patch' | 'land_member:land_member:get' | 'land_member:land_member:collection' | 'land_member:land_task:delete' | 'land_member:land_task:post' | 'land_member:land_task:patch' | 'land_member:land_task:get' | 'land_member:land_task:collection' | 'land_member:land_task:mark_as_done' | 'land_member:land_task:mark_as_in_progress' | 'land_member:land_area:delete' | 'land_member:land_area:post' | 'land_member:land_area:patch' | 'land_member:land_area:get' | 'land_member:land_area:collection' | 'land_member:land_area_setting:patch' | 'land_member:land_area_setting:get' | 'land_member:land_area_parameter:patch' | 'land_member:land_area_parameter:get' | 'land_member:land_setting:patch' | 'land_member:land_setting:get' | 'land_member:land_greenhouse:delete' | 'land_member:land_greenhouse:post' | 'land_member:land_greenhouse:patch' | 'land_member:land_greenhouse:get' | 'land_member:land_greenhouse:collection' | 'land_member:land_greenhouse_setting:patch' | 'land_member:land_greenhouse_setting:get' | 'land_member:land_greenhouse_parameter:patch' | 'land_member:land_greenhouse_parameter:get' | 'land_member:land_cultivation_plan:delete' | 'land_member:land_cultivation_plan:post' | 'land_member:land_cultivation_plan:patch' | 'land_member:land_cultivation_plan:get' | 'land_member:land_cultivation_plan:collection' | 'land_member:land_member_invitation:delete' | 'land_member:land_member_invitation:patch' | 'land_member:land_member_invitation:post' | 'land_member:land_member_invitation:get' | 'land_member:land_member_invitation:collection' | 'land_member:land_member_invitation:check_email_unicity' | 'land_member:land_api_key:delete' | 'land_member:land_api_key:post' | 'land_member:land_api_key:get' | 'land_member:land_api_key:collection' | 'land_member:land_proposal:post' | 'person-land_member:land_proposal:get' | 'land_member:land_proposal:patch' | 'land_member:land_proposal:delete' | 'land_member:land_proposal:publish' | 'land_member:land_proposal:archive' | 'land_member:land_proposal:collection' | 'land_member:land_harvest_entry:delete' | 'land_member:land_harvest_entry:post' | 'land_member:land_harvest_entry:patch' | 'land_member:land_harvest_entry:get' | 'land_member:land_harvest_entry:collection';
-    createdAt?: string;
+    uuid?: string | null;
+    createdAt?: string | null;
     updatedAt?: string | null;
-    position?: number;
-    readonly id?: number;
-    ulid?: string;
 };
 
-export type LandRoleJsonldLandMemberCollection = HydraItemBaseSchema & {
-    name: string;
-};
-
-export type LandRoleJsonldLandMemberMe = HydraItemBaseSchema & {
-    name: string;
-    permissions?: 'land_member:land:delete' | 'land_member:land:patch' | 'person-land_member:land:get' | 'land_member:land_member:delete' | 'land_member:land_member:patch' | 'land_member:land_member:get' | 'land_member:land_member:collection' | 'land_member:land_task:delete' | 'land_member:land_task:post' | 'land_member:land_task:patch' | 'land_member:land_task:get' | 'land_member:land_task:collection' | 'land_member:land_task:mark_as_done' | 'land_member:land_task:mark_as_in_progress' | 'land_member:land_area:delete' | 'land_member:land_area:post' | 'land_member:land_area:patch' | 'land_member:land_area:get' | 'land_member:land_area:collection' | 'land_member:land_area_setting:patch' | 'land_member:land_area_setting:get' | 'land_member:land_area_parameter:patch' | 'land_member:land_area_parameter:get' | 'land_member:land_setting:patch' | 'land_member:land_setting:get' | 'land_member:land_greenhouse:delete' | 'land_member:land_greenhouse:post' | 'land_member:land_greenhouse:patch' | 'land_member:land_greenhouse:get' | 'land_member:land_greenhouse:collection' | 'land_member:land_greenhouse_setting:patch' | 'land_member:land_greenhouse_setting:get' | 'land_member:land_greenhouse_parameter:patch' | 'land_member:land_greenhouse_parameter:get' | 'land_member:land_cultivation_plan:delete' | 'land_member:land_cultivation_plan:post' | 'land_member:land_cultivation_plan:patch' | 'land_member:land_cultivation_plan:get' | 'land_member:land_cultivation_plan:collection' | 'land_member:land_member_invitation:delete' | 'land_member:land_member_invitation:patch' | 'land_member:land_member_invitation:post' | 'land_member:land_member_invitation:get' | 'land_member:land_member_invitation:collection' | 'land_member:land_member_invitation:check_email_unicity' | 'land_member:land_api_key:delete' | 'land_member:land_api_key:post' | 'land_member:land_api_key:get' | 'land_member:land_api_key:collection' | 'land_member:land_proposal:post' | 'person-land_member:land_proposal:get' | 'land_member:land_proposal:patch' | 'land_member:land_proposal:delete' | 'land_member:land_proposal:publish' | 'land_member:land_proposal:archive' | 'land_member:land_proposal:collection' | 'land_member:land_harvest_entry:delete' | 'land_member:land_harvest_entry:post' | 'land_member:land_harvest_entry:patch' | 'land_member:land_harvest_entry:get' | 'land_member:land_harvest_entry:collection';
-};
-
-export type LandRoleJsonldLandMemberInvitationCollection = HydraItemBaseSchema & {
-    name: string;
-};
-
-export type LandRoleJsonldLandMemberInvitationCollectionByEmail = HydraItemBaseSchema & {
-    name: string;
-};
-
-export type LandRoleJsonldLandRoleCollection = HydraItemBaseSchema & {
-    name: string;
-    landMembers?: Array<string>;
-    permissions?: 'land_member:land:delete' | 'land_member:land:patch' | 'person-land_member:land:get' | 'land_member:land_member:delete' | 'land_member:land_member:patch' | 'land_member:land_member:get' | 'land_member:land_member:collection' | 'land_member:land_task:delete' | 'land_member:land_task:post' | 'land_member:land_task:patch' | 'land_member:land_task:get' | 'land_member:land_task:collection' | 'land_member:land_task:mark_as_done' | 'land_member:land_task:mark_as_in_progress' | 'land_member:land_area:delete' | 'land_member:land_area:post' | 'land_member:land_area:patch' | 'land_member:land_area:get' | 'land_member:land_area:collection' | 'land_member:land_area_setting:patch' | 'land_member:land_area_setting:get' | 'land_member:land_area_parameter:patch' | 'land_member:land_area_parameter:get' | 'land_member:land_setting:patch' | 'land_member:land_setting:get' | 'land_member:land_greenhouse:delete' | 'land_member:land_greenhouse:post' | 'land_member:land_greenhouse:patch' | 'land_member:land_greenhouse:get' | 'land_member:land_greenhouse:collection' | 'land_member:land_greenhouse_setting:patch' | 'land_member:land_greenhouse_setting:get' | 'land_member:land_greenhouse_parameter:patch' | 'land_member:land_greenhouse_parameter:get' | 'land_member:land_cultivation_plan:delete' | 'land_member:land_cultivation_plan:post' | 'land_member:land_cultivation_plan:patch' | 'land_member:land_cultivation_plan:get' | 'land_member:land_cultivation_plan:collection' | 'land_member:land_member_invitation:delete' | 'land_member:land_member_invitation:patch' | 'land_member:land_member_invitation:post' | 'land_member:land_member_invitation:get' | 'land_member:land_member_invitation:collection' | 'land_member:land_member_invitation:check_email_unicity' | 'land_member:land_api_key:delete' | 'land_member:land_api_key:post' | 'land_member:land_api_key:get' | 'land_member:land_api_key:collection' | 'land_member:land_proposal:post' | 'person-land_member:land_proposal:get' | 'land_member:land_proposal:patch' | 'land_member:land_proposal:delete' | 'land_member:land_proposal:publish' | 'land_member:land_proposal:archive' | 'land_member:land_proposal:collection' | 'land_member:land_harvest_entry:delete' | 'land_member:land_harvest_entry:post' | 'land_member:land_harvest_entry:patch' | 'land_member:land_harvest_entry:get' | 'land_member:land_harvest_entry:collection';
-    createdAt?: string;
-    updatedAt?: string | null;
-    position?: number;
-    ulid?: string;
-};
-
-export type LandRoleJsonldLandRoleGet = HydraItemBaseSchema & {
-    name: string;
-    land?: string;
-    landMembers?: Array<string>;
-    permissions?: 'land_member:land:delete' | 'land_member:land:patch' | 'person-land_member:land:get' | 'land_member:land_member:delete' | 'land_member:land_member:patch' | 'land_member:land_member:get' | 'land_member:land_member:collection' | 'land_member:land_task:delete' | 'land_member:land_task:post' | 'land_member:land_task:patch' | 'land_member:land_task:get' | 'land_member:land_task:collection' | 'land_member:land_task:mark_as_done' | 'land_member:land_task:mark_as_in_progress' | 'land_member:land_area:delete' | 'land_member:land_area:post' | 'land_member:land_area:patch' | 'land_member:land_area:get' | 'land_member:land_area:collection' | 'land_member:land_area_setting:patch' | 'land_member:land_area_setting:get' | 'land_member:land_area_parameter:patch' | 'land_member:land_area_parameter:get' | 'land_member:land_setting:patch' | 'land_member:land_setting:get' | 'land_member:land_greenhouse:delete' | 'land_member:land_greenhouse:post' | 'land_member:land_greenhouse:patch' | 'land_member:land_greenhouse:get' | 'land_member:land_greenhouse:collection' | 'land_member:land_greenhouse_setting:patch' | 'land_member:land_greenhouse_setting:get' | 'land_member:land_greenhouse_parameter:patch' | 'land_member:land_greenhouse_parameter:get' | 'land_member:land_cultivation_plan:delete' | 'land_member:land_cultivation_plan:post' | 'land_member:land_cultivation_plan:patch' | 'land_member:land_cultivation_plan:get' | 'land_member:land_cultivation_plan:collection' | 'land_member:land_member_invitation:delete' | 'land_member:land_member_invitation:patch' | 'land_member:land_member_invitation:post' | 'land_member:land_member_invitation:get' | 'land_member:land_member_invitation:collection' | 'land_member:land_member_invitation:check_email_unicity' | 'land_member:land_api_key:delete' | 'land_member:land_api_key:post' | 'land_member:land_api_key:get' | 'land_member:land_api_key:collection' | 'land_member:land_proposal:post' | 'person-land_member:land_proposal:get' | 'land_member:land_proposal:patch' | 'land_member:land_proposal:delete' | 'land_member:land_proposal:publish' | 'land_member:land_proposal:archive' | 'land_member:land_proposal:collection' | 'land_member:land_harvest_entry:delete' | 'land_member:land_harvest_entry:post' | 'land_member:land_harvest_entry:patch' | 'land_member:land_harvest_entry:get' | 'land_member:land_harvest_entry:collection';
-    createdAt?: string;
-    updatedAt?: string | null;
-    position?: number;
-    ulid?: string;
-};
-
-export type LandRoleJsonldLandRolePatchLandRolePatchOutput = HydraItemBaseSchema & {
-    name: string;
-    permissions?: 'land_member:land:delete' | 'land_member:land:patch' | 'person-land_member:land:get' | 'land_member:land_member:delete' | 'land_member:land_member:patch' | 'land_member:land_member:get' | 'land_member:land_member:collection' | 'land_member:land_task:delete' | 'land_member:land_task:post' | 'land_member:land_task:patch' | 'land_member:land_task:get' | 'land_member:land_task:collection' | 'land_member:land_task:mark_as_done' | 'land_member:land_task:mark_as_in_progress' | 'land_member:land_area:delete' | 'land_member:land_area:post' | 'land_member:land_area:patch' | 'land_member:land_area:get' | 'land_member:land_area:collection' | 'land_member:land_area_setting:patch' | 'land_member:land_area_setting:get' | 'land_member:land_area_parameter:patch' | 'land_member:land_area_parameter:get' | 'land_member:land_setting:patch' | 'land_member:land_setting:get' | 'land_member:land_greenhouse:delete' | 'land_member:land_greenhouse:post' | 'land_member:land_greenhouse:patch' | 'land_member:land_greenhouse:get' | 'land_member:land_greenhouse:collection' | 'land_member:land_greenhouse_setting:patch' | 'land_member:land_greenhouse_setting:get' | 'land_member:land_greenhouse_parameter:patch' | 'land_member:land_greenhouse_parameter:get' | 'land_member:land_cultivation_plan:delete' | 'land_member:land_cultivation_plan:post' | 'land_member:land_cultivation_plan:patch' | 'land_member:land_cultivation_plan:get' | 'land_member:land_cultivation_plan:collection' | 'land_member:land_member_invitation:delete' | 'land_member:land_member_invitation:patch' | 'land_member:land_member_invitation:post' | 'land_member:land_member_invitation:get' | 'land_member:land_member_invitation:collection' | 'land_member:land_member_invitation:check_email_unicity' | 'land_member:land_api_key:delete' | 'land_member:land_api_key:post' | 'land_member:land_api_key:get' | 'land_member:land_api_key:collection' | 'land_member:land_proposal:post' | 'person-land_member:land_proposal:get' | 'land_member:land_proposal:patch' | 'land_member:land_proposal:delete' | 'land_member:land_proposal:publish' | 'land_member:land_proposal:archive' | 'land_member:land_proposal:collection' | 'land_member:land_harvest_entry:delete' | 'land_member:land_harvest_entry:post' | 'land_member:land_harvest_entry:patch' | 'land_member:land_harvest_entry:get' | 'land_member:land_harvest_entry:collection';
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string;
-};
-
-export type LandRoleJsonldLandRolePostLandRolePostOutput = HydraItemBaseSchema & {
-    name: string;
-    land?: string;
-    permissions?: 'land_member:land:delete' | 'land_member:land:patch' | 'person-land_member:land:get' | 'land_member:land_member:delete' | 'land_member:land_member:patch' | 'land_member:land_member:get' | 'land_member:land_member:collection' | 'land_member:land_task:delete' | 'land_member:land_task:post' | 'land_member:land_task:patch' | 'land_member:land_task:get' | 'land_member:land_task:collection' | 'land_member:land_task:mark_as_done' | 'land_member:land_task:mark_as_in_progress' | 'land_member:land_area:delete' | 'land_member:land_area:post' | 'land_member:land_area:patch' | 'land_member:land_area:get' | 'land_member:land_area:collection' | 'land_member:land_area_setting:patch' | 'land_member:land_area_setting:get' | 'land_member:land_area_parameter:patch' | 'land_member:land_area_parameter:get' | 'land_member:land_setting:patch' | 'land_member:land_setting:get' | 'land_member:land_greenhouse:delete' | 'land_member:land_greenhouse:post' | 'land_member:land_greenhouse:patch' | 'land_member:land_greenhouse:get' | 'land_member:land_greenhouse:collection' | 'land_member:land_greenhouse_setting:patch' | 'land_member:land_greenhouse_setting:get' | 'land_member:land_greenhouse_parameter:patch' | 'land_member:land_greenhouse_parameter:get' | 'land_member:land_cultivation_plan:delete' | 'land_member:land_cultivation_plan:post' | 'land_member:land_cultivation_plan:patch' | 'land_member:land_cultivation_plan:get' | 'land_member:land_cultivation_plan:collection' | 'land_member:land_member_invitation:delete' | 'land_member:land_member_invitation:patch' | 'land_member:land_member_invitation:post' | 'land_member:land_member_invitation:get' | 'land_member:land_member_invitation:collection' | 'land_member:land_member_invitation:check_email_unicity' | 'land_member:land_api_key:delete' | 'land_member:land_api_key:post' | 'land_member:land_api_key:get' | 'land_member:land_api_key:collection' | 'land_member:land_proposal:post' | 'person-land_member:land_proposal:get' | 'land_member:land_proposal:patch' | 'land_member:land_proposal:delete' | 'land_member:land_proposal:publish' | 'land_member:land_proposal:archive' | 'land_member:land_proposal:collection' | 'land_member:land_harvest_entry:delete' | 'land_member:land_harvest_entry:post' | 'land_member:land_harvest_entry:patch' | 'land_member:land_harvest_entry:get' | 'land_member:land_harvest_entry:collection';
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string;
-};
-
-export type LandSettingLandSettingPatchLandSettingPatchInputJsonMergePatch = {
+/**
+ * The settings of a land, created with it (one per land, Land::$landSetting).
+ */
+export type LandSettingLandSettingPatchJsonMergePatch = {
     lookingForMember?: boolean;
 };
 
-export type LandSettingJsonldLandSettingGet = HydraItemBaseSchema & {
-    land?: string;
-    lookingForMember?: boolean;
-    ulid?: string | null;
+/**
+ * The settings of a land, created with it (one per land, Land::$landSetting).
+ */
+export type LandSettingJsonld = HydraItemBaseSchema & {
+    land?: string | null;
+    lookingForMember?: boolean | null;
+    uuid?: string | null;
 };
 
-export type LandSettingJsonldLandSettingPatchLandSettingPatchOutput = HydraItemBaseSchema & {
-    land?: string;
-    lookingForMember?: boolean;
-    ulid?: string | null;
-};
-
-export type LandTaskLandTaskMarkAsDoneLandTaskMarkAsDoneInputJsonMergePatch = {
-    [key: string]: unknown;
-};
-
-export type LandTaskLandTaskMarkAsInProgressLandTaskMarkAsInProgressInputJsonMergePatch = {
-    [key: string]: unknown;
-};
-
-export type LandTaskLandTaskPatchLandTaskPatchInputJsonMergePatch = {
+/**
+ * A task to do on a land, possibly in one of its areas. Its state follows its workflow, one
+ * PATCH per transition (409 when its state does not allow it).
+ */
+export type LandTaskLandTaskPatchJsonMergePatch = {
     title?: string;
-    /**
-     * Tiptap JSON Object
-     */
-    content?: Array<string | null> | null;
-    dueDate?: string | null;
+    content?: {
+        [key: string]: unknown;
+    };
     startDate?: string | null;
+    dueDate?: string | null;
     landArea?: string | null;
 };
 
-export type LandTaskLandTaskPostLandTaskPostInput = {
+/**
+ * A task to do on a land, possibly in one of its areas. Its state follows its workflow, one
+ * PATCH per transition (409 when its state does not allow it).
+ */
+export type LandTaskLandTaskPost = {
+    land: string;
     title: string;
-    land?: string;
-    /**
-     * Tiptap JSON Object
-     */
-    content?: Array<string | null> | null;
-    dueDate?: string | null;
+    content?: {
+        [key: string]: unknown;
+    };
     startDate?: string | null;
+    dueDate?: string | null;
     landArea?: string | null;
 };
 
+/**
+ * A task to do on a land, possibly in one of its areas. Its state follows its workflow, one
+ * PATCH per transition (409 when its state does not allow it).
+ */
 export type LandTaskJsonld = HydraItemBaseSchema & {
-    title: string;
-    land?: string;
-    /**
-     * Tiptap JSON Object
-     */
-    content?: Array<string | null> | null;
-    dueDate?: string | null;
+    title?: string | null;
+    content?: {
+        [key: string]: unknown;
+    };
     startDate?: string | null;
-    landArea?: string | null;
-    state?: 'to_be_done' | 'in_progress' | 'done';
-    createdAt?: string;
-    updatedAt?: string | null;
-    readonly id?: number;
-    ulid?: string | null;
-};
-
-export type LandTaskJsonldLandTaskCollection = HydraItemBaseSchema & {
-    title: string;
     dueDate?: string | null;
-    startDate?: string | null;
-    landArea?: string | null;
     state?: 'to_be_done' | 'in_progress' | 'done';
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type LandTaskJsonldLandTaskGet = HydraItemBaseSchema & {
-    title: string;
-    land?: string;
-    /**
-     * Tiptap JSON Object
-     */
-    content?: Array<string | null> | null;
-    dueDate?: string | null;
-    startDate?: string | null;
+    land?: string | null;
     landArea?: string | null;
-    state?: 'to_be_done' | 'in_progress' | 'done';
-    createdAt?: string;
+    uuid?: string | null;
+    createdAt?: string | null;
     updatedAt?: string | null;
-    ulid?: string | null;
 };
 
-export type LandTaskJsonldLandTaskMarkAsDoneLandTaskMarkAsDoneOutput = HydraItemBaseSchema & {
-    [key: string]: unknown;
+/**
+ * An API key acting for the person who created it (PersonApiKeyLinkOwnerListener), with some
+ * of their permissions (PersonPermission).
+ */
+export type PersonApiKeyPersonApiKeyPost = {
+    name: string;
+    permissions?: Array<'person:land_request:post' | 'person:land_request:patch' | 'person:land_request:delete' | 'person:land_request:publish' | 'person:land_request:archive' | 'person:land_request:get' | 'person:land_request:collection' | 'person:land_request:collection_public' | 'person:land:post' | 'person-land_member:land:get' | 'person:land:collection' | 'person:land_member:me' | 'person:land_member_invitation:accept' | 'person:land_member_invitation:refuse' | 'person:land_member_invitation:collection_by_email' | 'person:person_api_key:delete' | 'person:person_api_key:post' | 'person:person_api_key:get' | 'person:person_api_key:collection' | 'person-land_member:land_proposal:get' | 'person:land_proposal:collection_public'>;
 };
 
-export type LandTaskJsonldLandTaskMarkAsInProgressLandTaskMarkAsInProgressOutput = HydraItemBaseSchema & {
-    [key: string]: unknown;
-};
-
-export type LandTaskJsonldLandTaskPatchLandTaskPatchOutput = HydraItemBaseSchema & {
-    title: string;
-    land?: string;
-    /**
-     * Tiptap JSON Object
-     */
-    content?: Array<string | null> | null;
-    dueDate?: string | null;
-    startDate?: string | null;
-    landArea?: string | null;
-    state?: 'to_be_done' | 'in_progress' | 'done';
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type LandTaskJsonldLandTaskPostLandTaskPostOutput = HydraItemBaseSchema & {
-    title: string;
-    land?: string;
-    /**
-     * Tiptap JSON Object
-     */
-    content?: Array<string | null> | null;
-    dueDate?: string | null;
-    startDate?: string | null;
-    landArea?: string | null;
-    state?: 'to_be_done' | 'in_progress' | 'done';
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type Person = {
-    landMembers?: Array<LandMemberJsonMergePatch>;
-    landRequests?: Array<LandRequest>;
-    seedStocks?: Array<SeedStock>;
-    landMemberInvitations?: Array<LandMemberInvitation>;
-    landDeals?: Array<LandDeal>;
-    permissions?: Array<string | null> | null;
-    personApiKeys?: Array<PersonApiKey>;
-    authId?: string;
-    /**
-     * The user roles
-     */
-    roles?: Array<string>;
-    readonly id?: number;
-    email?: string | null;
-    givenName?: string | null;
-    familyName?: string | null;
-    readonly userIdentifier?: string;
-};
-
-export type PersonJsonld = {
-    landMembers?: Array<LandMemberJsonld>;
-    landRequests?: Array<LandRequestJsonld>;
-    seedStocks?: Array<SeedStockJsonld>;
-    landMemberInvitations?: Array<LandMemberInvitationJsonld>;
-    landDeals?: Array<LandDealJsonld>;
-    permissions?: Array<string | null> | null;
-    personApiKeys?: Array<PersonApiKeyJsonld>;
-    authId?: string;
-    /**
-     * The user roles
-     */
-    roles?: Array<string>;
-    readonly id?: number;
-    email?: string | null;
-    givenName?: string | null;
-    familyName?: string | null;
-    readonly userIdentifier?: string;
-};
-
-export type PersonJsonldLandMemberCollection = {
-    givenName?: string | null;
-    familyName?: string | null;
-};
-
-export type PersonJsonldLandMemberGet = {
-    [key: string]: unknown;
-};
-
-export type PersonJsonldLandMemberPatchLandMemberPatchOutput = {
-    [key: string]: unknown;
-};
-
-export type PersonJsonldLandMemberInvitationCollection = {
-    [key: string]: unknown;
-};
-
-export type PersonJsonldLandMemberInvitationGet = {
-    [key: string]: unknown;
-};
-
-export type PersonApiKey = {
-    permissions?: Array<string | null> | null;
-    name?: string;
-    readonly token?: string | null;
-    readonly expirationDate?: string | null;
-    ulid?: string | null;
-};
-
-export type PersonApiKeyPersonApiKeyPostPersonApiKeyPostInput = {
-    permissions?: Array<string | null> | null;
-    name?: string;
-};
-
+/**
+ * An API key acting for the person who created it (PersonApiKeyLinkOwnerListener), with some
+ * of their permissions (PersonPermission).
+ */
 export type PersonApiKeyJsonld = HydraItemBaseSchema & {
-    permissions?: Array<string | null> | null;
-    name?: string;
-    readonly token?: string | null;
-    readonly expirationDate?: string | null;
-    ulid?: string | null;
-};
-
-export type PersonApiKeyJsonldPersonApiKeyCollection = HydraItemBaseSchema & {
-    [key: string]: unknown;
-};
-
-export type PersonApiKeyJsonldPersonApiKeyGet = HydraItemBaseSchema & {
-    permissions?: Array<string | null> | null;
+    name?: string | null;
+    permissions?: Array<'person:land_request:post' | 'person:land_request:patch' | 'person:land_request:delete' | 'person:land_request:publish' | 'person:land_request:archive' | 'person:land_request:get' | 'person:land_request:collection' | 'person:land_request:collection_public' | 'person:land:post' | 'person-land_member:land:get' | 'person:land:collection' | 'person:land_member:me' | 'person:land_member_invitation:accept' | 'person:land_member_invitation:refuse' | 'person:land_member_invitation:collection_by_email' | 'person:person_api_key:delete' | 'person:person_api_key:post' | 'person:person_api_key:get' | 'person:person_api_key:collection' | 'person-land_member:land_proposal:get' | 'person:land_proposal:collection_public'>;
     lastUsedDate?: string | null;
-    name?: string;
     expirationDate?: string | null;
-    ulid?: string | null;
-};
-
-export type PersonApiKeyJsonldPersonApiKeyPostPersonApiKeyPostOutput = HydraItemBaseSchema & {
-    permissions?: Array<string | null> | null;
-    name?: string;
+    /**
+     * The key to send as a Bearer token: given once, in the answer of its creation, null afterwards.
+     */
     token?: string | null;
-    expirationDate?: string | null;
-    ulid?: string | null;
+    uuid?: string | null;
 };
 
-export type SeedStock = {
+/**
+ * A plant of Flora's catalogue, as tera exposes it: not stored here, read from Flora on
+ * every request (PlantProvider → FloraPlantClient).
+ */
+export type PlantJsonld = HydraItemBaseSchema & {
+    uuid?: string;
     name?: string;
-    person?: Person;
-    seedStockEntries?: Array<string>;
-    createdAt?: string;
-    updatedAt?: string | null;
-    readonly id?: number;
-    ulid?: string;
+    melliferous?: boolean;
+    medicinal?: boolean;
 };
 
-export type SeedStockJsonMergePatch = {
+/**
+ * A person's seed stock, to that person alone (SeedStockCustomExtension keeps the collection to
+ * their own; no permission gives an API key access to it). It is created for the current
+ * person (SeedStockLinkPersonListener).
+ */
+export type SeedStockSeedStockPatchJsonMergePatch = {
     name?: string;
-    person?: Person;
-    seedStockEntries?: Array<string>;
-    createdAt?: string;
-    updatedAt?: string | null;
-    readonly id?: number;
-    ulid?: string;
 };
 
+/**
+ * A person's seed stock, to that person alone (SeedStockCustomExtension keeps the collection to
+ * their own; no permission gives an API key access to it). It is created for the current
+ * person (SeedStockLinkPersonListener).
+ */
+export type SeedStockSeedStockPost = {
+    name: string;
+};
+
+/**
+ * A person's seed stock, to that person alone (SeedStockCustomExtension keeps the collection to
+ * their own; no permission gives an API key access to it). It is created for the current
+ * person (SeedStockLinkPersonListener).
+ */
 export type SeedStockJsonld = HydraItemBaseSchema & {
-    name?: string;
-    person?: PersonJsonld;
+    name?: string | null;
     seedStockEntries?: Array<string>;
-    createdAt?: string;
+    uuid?: string | null;
+    createdAt?: string | null;
     updatedAt?: string | null;
-    readonly id?: number;
-    ulid?: string;
 };
 
-export type SeedStockEntry = {
-    seedStock?: string;
+/**
+ * Seeds entered in a seed stock: bought, or received from a Flora seed library
+ * (`receivedFromSeedLot`, see SeedLotGivenHandler).
+ *
+ * Its operations have no security yet, as before this resource was kept apart from its entity.
+ */
+export type SeedStockEntrySeedStockEntryPatchJsonMergePatch = {
+    variety?: string | null;
     quantityInGram?: number | null;
     quantityInNumberOfSeed?: number | null;
     purchaseDate?: string | null;
     publiclyShared?: boolean;
-    createdAt?: string;
-    updatedAt?: string | null;
-    readonly id?: number;
-    ulid?: string | null;
 };
 
-export type SeedStockEntryJsonMergePatch = {
-    seedStock?: string;
+/**
+ * Seeds entered in a seed stock: bought, or received from a Flora seed library
+ * (`receivedFromSeedLot`, see SeedLotGivenHandler).
+ *
+ * Its operations have no security yet, as before this resource was kept apart from its entity.
+ */
+export type SeedStockEntrySeedStockEntryPost = {
+    seedStock: string;
+    variety?: string | null;
     quantityInGram?: number | null;
     quantityInNumberOfSeed?: number | null;
     purchaseDate?: string | null;
     publiclyShared?: boolean;
-    createdAt?: string;
-    updatedAt?: string | null;
-    readonly id?: number;
-    ulid?: string | null;
 };
 
+/**
+ * Seeds entered in a seed stock: bought, or received from a Flora seed library
+ * (`receivedFromSeedLot`, see SeedLotGivenHandler).
+ *
+ * Its operations have no security yet, as before this resource was kept apart from its entity.
+ */
 export type SeedStockEntryJsonld = HydraItemBaseSchema & {
-    seedStock?: string;
+    seedStock?: string | null;
+    variety?: string | null;
     quantityInGram?: number | null;
     quantityInNumberOfSeed?: number | null;
     purchaseDate?: string | null;
-    publiclyShared?: boolean;
-    createdAt?: string;
+    publiclyShared?: boolean | null;
+    /**
+     * The uuid of the Flora seed lot the seeds came from, when a seed library gave them.
+     */
+    receivedFromSeedLot?: string | null;
+    uuid?: string | null;
+    createdAt?: string | null;
     updatedAt?: string | null;
-    readonly id?: number;
-    ulid?: string | null;
-};
-
-export type AddressWritable = {
-    streetLine?: string | null;
-    postalCode?: string | null;
-    countryCode?: string | null;
-    city?: string | null;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type AddressJsonMergePatchWritable = {
-    streetLine?: string | null;
-    postalCode?: string | null;
-    countryCode?: string | null;
-    city?: string | null;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type AddressJsonldWritable = HydraItemBaseSchema & {
-    streetLine?: string | null;
-    postalCode?: string | null;
-    countryCode?: string | null;
-    city?: string | null;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
 };
 
 /**
@@ -1988,346 +1061,6 @@ export type ErrorJsonldWritable = HydraItemBaseSchema & {
     status?: number | null;
 };
 
-export type LandJsonldWritable = HydraItemBaseSchema & {
-    owner?: PersonJsonldWritable | null;
-    name?: string;
-    landMembers?: Array<string>;
-    landSetting?: string | null;
-    landAreas?: Array<string>;
-    landTasks?: Array<string>;
-    landMemberInvitations?: Array<string>;
-    surface?: number | null;
-    landCultivationPlans?: Array<string>;
-    landRoles?: Array<string>;
-    defaultRole?: string | null;
-    landGreenhouses?: Array<string>;
-    altitude?: number | null;
-    landProposals?: Array<string>;
-    landDeals?: Array<string>;
-    address?: string | null;
-    landApiKeys?: Array<string>;
-    landHarvestEntries?: Array<string>;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type LandApiKeyJsonldWritable = HydraItemBaseSchema & {
-    permissions?: Array<string | null> | null;
-    lastUsedDate?: string | null;
-    name?: string;
-    land?: string;
-    jti?: string;
-    token?: string | null;
-    expirationDate?: string | null;
-    createdAt?: string;
-    ulid?: string | null;
-};
-
-export type LandAreaJsonldWritable = HydraItemBaseSchema & {
-    name: string;
-    land?: string;
-    description?: string | null;
-    landAreaSetting?: string | null;
-    landAreaParameter?: string | null;
-    landGreenhouse?: string | null;
-    landTasks?: Array<string>;
-    state: 'active' | 'archived';
-    landCultivationPlans?: Array<string>;
-    kind?: 'open_soil' | 'soil_less';
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type LandCultivationPlanJsonldWritable = HydraItemBaseSchema & {
-    startDate?: string | null;
-    endDate?: string | null;
-    expectedSowingDate?: string | null;
-    sowingDate?: string | null;
-    expectedPlantingDate?: string | null;
-    plantingDate?: string | null;
-    expectedHarvestingDate?: string | null;
-    harvestingDate?: string | null;
-    forecastedEndDate?: string | null;
-    state?: string;
-    land?: string;
-    landArea?: string | null;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type LandDealJsonldWritable = HydraItemBaseSchema & {
-    state?: 'opened' | 'archived' | 'accepted' | 'refused';
-    land?: string;
-    person?: PersonJsonldWritable;
-    landAcceptedAt?: string | null;
-    landRefusedAt?: string | null;
-    isLandAccepted?: boolean;
-    isLandRefused?: boolean;
-    personAcceptedAt?: string | null;
-    personRefusedAt?: string | null;
-    isPersonAccepted?: boolean;
-    isPersonRefused?: boolean;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type LandGreenhouseJsonldWritable = HydraItemBaseSchema & {
-    name: string;
-    constructionDate?: string | null;
-    landAreas?: Array<string>;
-    land?: string;
-    landGreenhouseParameter?: string | null;
-    landGreenhouseSetting?: string | null;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string;
-};
-
-export type LandHarvestEntryJsonldWritable = HydraItemBaseSchema & {
-    land?: string;
-    weight: number;
-    /**
-     * Tiptap JSON Object
-     */
-    notes?: Array<string | null> | null;
-    harvestedAt?: string;
-    quality?: 'very_poor' | 'poor' | 'standard' | 'good' | 'excellent';
-    plantId?: string;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type LandMemberJsonMergePatchWritable = {
-    person?: PersonWritable;
-    landRoles?: Array<string>;
-    ulid?: string | null;
-};
-
-export type LandMemberJsonldWritable = HydraItemBaseSchema & {
-    person?: PersonJsonldWritable;
-    landRoles?: Array<string>;
-    ulid?: string | null;
-};
-
-export type LandMemberInvitationWritable = {
-    land?: string;
-    email?: string;
-    landRoles?: Array<string>;
-};
-
-export type LandMemberInvitationJsonldWritable = HydraItemBaseSchema & {
-    land?: string;
-    email?: string;
-    landRoles?: Array<string>;
-};
-
-export type LandProposalJsonldWritable = HydraItemBaseSchema & {
-    title?: string;
-    /**
-     * Tiptap JSON Object
-     */
-    description?: Array<string | null> | null;
-    soilType?: 'sandy' | 'humus_rich' | 'clay' | 'silty' | 'loamy' | 'stony' | 'peaty' | 'chalky';
-    orientation?: 'north' | 'north_east' | 'east' | 'south_east' | 'south' | 'south_west' | 'west' | 'north_west';
-    hasParking?: boolean;
-    hasTools?: boolean;
-    hasShed?: boolean;
-    hasWaterPoint?: boolean;
-    hasIndependentAccess?: boolean;
-    gardenState?: string;
-    preferredInteractionMode?: 'alone' | 'together' | 'together_but_not_all_time' | 'no_preference';
-    gardeningLevel?: 'beginner' | 'intermediate' | 'advanced';
-    lookingForGardenerLevel?: 'beginner' | 'intermediate' | 'advanced';
-    gardenTotalSurface?: number;
-    foodSecurityParticipation?: boolean;
-    land?: string;
-    state?: 'draft' | 'published' | 'archived';
-    sharingConditions?: 'general_maintenance' | 'beehives' | 'gardening' | 'vegetable_sharing' | 'fruit_sharing' | 'flower_planting' | 'tree_planting';
-    publishedAt?: string | null;
-    archivedAt?: string | null;
-    expirationDate?: string | null;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type LandRequestWritable = {
-    /**
-     * Tiptap JSON Object
-     */
-    message?: Array<string | null> | null;
-    minimumSurfaceWanted?: number | null;
-    gardeningLevel?: 'beginner' | 'intermediate' | 'advanced';
-    hasTools?: boolean;
-    title?: string;
-    preferredInteractionMode?: 'alone' | 'together' | 'together_but_not_all_time' | 'no_preference';
-    supportsLocalFoodSecurity?: boolean;
-    sharingConditions?: 'general_maintenance' | 'beehives' | 'gardening' | 'vegetable_sharing' | 'fruit_sharing' | 'flower_planting' | 'tree_planting';
-    ulid?: string | null;
-};
-
-export type LandRequestJsonldWritable = HydraItemBaseSchema & {
-    person?: PersonJsonldWritable;
-    state?: 'draft' | 'published' | 'archived';
-    /**
-     * Tiptap JSON Object
-     */
-    message?: Array<string | null> | null;
-    minimumSurfaceWanted?: number | null;
-    gardeningLevel?: 'beginner' | 'intermediate' | 'advanced';
-    hasTools?: boolean;
-    title?: string;
-    preferredInteractionMode?: 'alone' | 'together' | 'together_but_not_all_time' | 'no_preference';
-    supportsLocalFoodSecurity?: boolean;
-    sharingConditions?: 'general_maintenance' | 'beehives' | 'gardening' | 'vegetable_sharing' | 'fruit_sharing' | 'flower_planting' | 'tree_planting';
-    publishedAt?: string | null;
-    archivedAt?: string | null;
-    expirationDate?: string | null;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type LandRoleJsonldWritable = HydraItemBaseSchema & {
-    name: string;
-    land?: string;
-    landMembers?: Array<string>;
-    permissions?: 'land_member:land:delete' | 'land_member:land:patch' | 'person-land_member:land:get' | 'land_member:land_member:delete' | 'land_member:land_member:patch' | 'land_member:land_member:get' | 'land_member:land_member:collection' | 'land_member:land_task:delete' | 'land_member:land_task:post' | 'land_member:land_task:patch' | 'land_member:land_task:get' | 'land_member:land_task:collection' | 'land_member:land_task:mark_as_done' | 'land_member:land_task:mark_as_in_progress' | 'land_member:land_area:delete' | 'land_member:land_area:post' | 'land_member:land_area:patch' | 'land_member:land_area:get' | 'land_member:land_area:collection' | 'land_member:land_area_setting:patch' | 'land_member:land_area_setting:get' | 'land_member:land_area_parameter:patch' | 'land_member:land_area_parameter:get' | 'land_member:land_setting:patch' | 'land_member:land_setting:get' | 'land_member:land_greenhouse:delete' | 'land_member:land_greenhouse:post' | 'land_member:land_greenhouse:patch' | 'land_member:land_greenhouse:get' | 'land_member:land_greenhouse:collection' | 'land_member:land_greenhouse_setting:patch' | 'land_member:land_greenhouse_setting:get' | 'land_member:land_greenhouse_parameter:patch' | 'land_member:land_greenhouse_parameter:get' | 'land_member:land_cultivation_plan:delete' | 'land_member:land_cultivation_plan:post' | 'land_member:land_cultivation_plan:patch' | 'land_member:land_cultivation_plan:get' | 'land_member:land_cultivation_plan:collection' | 'land_member:land_member_invitation:delete' | 'land_member:land_member_invitation:patch' | 'land_member:land_member_invitation:post' | 'land_member:land_member_invitation:get' | 'land_member:land_member_invitation:collection' | 'land_member:land_member_invitation:check_email_unicity' | 'land_member:land_api_key:delete' | 'land_member:land_api_key:post' | 'land_member:land_api_key:get' | 'land_member:land_api_key:collection' | 'land_member:land_proposal:post' | 'person-land_member:land_proposal:get' | 'land_member:land_proposal:patch' | 'land_member:land_proposal:delete' | 'land_member:land_proposal:publish' | 'land_member:land_proposal:archive' | 'land_member:land_proposal:collection' | 'land_member:land_harvest_entry:delete' | 'land_member:land_harvest_entry:post' | 'land_member:land_harvest_entry:patch' | 'land_member:land_harvest_entry:get' | 'land_member:land_harvest_entry:collection';
-    createdAt?: string;
-    updatedAt?: string | null;
-    position?: number;
-    ulid?: string;
-};
-
-export type LandTaskJsonldWritable = HydraItemBaseSchema & {
-    title: string;
-    land?: string;
-    /**
-     * Tiptap JSON Object
-     */
-    content?: Array<string | null> | null;
-    dueDate?: string | null;
-    startDate?: string | null;
-    landArea?: string | null;
-    state?: 'to_be_done' | 'in_progress' | 'done';
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type PersonWritable = {
-    landMembers?: Array<LandMemberJsonMergePatchWritable>;
-    landRequests?: Array<LandRequestWritable>;
-    seedStocks?: Array<SeedStockWritable>;
-    landMemberInvitations?: Array<LandMemberInvitationWritable>;
-    landDeals?: Array<LandDeal>;
-    permissions?: Array<string | null> | null;
-    personApiKeys?: Array<PersonApiKeyWritable>;
-    authId?: string;
-    /**
-     * The user roles
-     */
-    roles?: Array<string>;
-    email?: string | null;
-    givenName?: string | null;
-    familyName?: string | null;
-};
-
-export type PersonJsonldWritable = {
-    landMembers?: Array<LandMemberJsonldWritable>;
-    landRequests?: Array<LandRequestJsonldWritable>;
-    seedStocks?: Array<SeedStockJsonldWritable>;
-    landMemberInvitations?: Array<LandMemberInvitationJsonldWritable>;
-    landDeals?: Array<LandDealJsonldWritable>;
-    permissions?: Array<string | null> | null;
-    personApiKeys?: Array<PersonApiKeyJsonldWritable>;
-    authId?: string;
-    /**
-     * The user roles
-     */
-    roles?: Array<string>;
-    email?: string | null;
-    givenName?: string | null;
-    familyName?: string | null;
-};
-
-export type PersonApiKeyWritable = {
-    permissions?: Array<string | null> | null;
-    name?: string;
-    ulid?: string | null;
-};
-
-export type PersonApiKeyJsonldWritable = HydraItemBaseSchema & {
-    permissions?: Array<string | null> | null;
-    name?: string;
-    ulid?: string | null;
-};
-
-export type SeedStockWritable = {
-    name?: string;
-    person?: PersonWritable;
-    seedStockEntries?: Array<string>;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string;
-};
-
-export type SeedStockJsonMergePatchWritable = {
-    name?: string;
-    person?: PersonWritable;
-    seedStockEntries?: Array<string>;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string;
-};
-
-export type SeedStockJsonldWritable = HydraItemBaseSchema & {
-    name?: string;
-    person?: PersonJsonldWritable;
-    seedStockEntries?: Array<string>;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string;
-};
-
-export type SeedStockEntryWritable = {
-    seedStock?: string;
-    quantityInGram?: number | null;
-    quantityInNumberOfSeed?: number | null;
-    purchaseDate?: string | null;
-    publiclyShared?: boolean;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type SeedStockEntryJsonMergePatchWritable = {
-    seedStock?: string;
-    quantityInGram?: number | null;
-    quantityInNumberOfSeed?: number | null;
-    purchaseDate?: string | null;
-    publiclyShared?: boolean;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
-export type SeedStockEntryJsonldWritable = HydraItemBaseSchema & {
-    seedStock?: string;
-    quantityInGram?: number | null;
-    quantityInNumberOfSeed?: number | null;
-    purchaseDate?: string | null;
-    publiclyShared?: boolean;
-    createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
-};
-
 export type ApiAddressesGetCollectionData = {
     body?: never;
     path?: never;
@@ -2363,7 +1096,7 @@ export type ApiAddressesPostData = {
     /**
      * The new Address resource
      */
-    body: AddressWritable;
+    body: AddressAddressPost;
     path?: never;
     query?: never;
     url: '/api/addresses';
@@ -2391,82 +1124,82 @@ export type ApiAddressesPostResponses = {
 
 export type ApiAddressesPostResponse = ApiAddressesPostResponses[keyof ApiAddressesPostResponses];
 
-export type ApiAddressesUlidDeleteData = {
+export type ApiAddressesUuidDeleteData = {
     body?: never;
     path: {
         /**
          * Address identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/addresses/{ulid}';
+    url: '/api/addresses/{uuid}';
 };
 
-export type ApiAddressesUlidDeleteErrors = {
+export type ApiAddressesUuidDeleteErrors = {
     /**
      * Not found
      */
     404: ErrorJsonld;
 };
 
-export type ApiAddressesUlidDeleteError = ApiAddressesUlidDeleteErrors[keyof ApiAddressesUlidDeleteErrors];
+export type ApiAddressesUuidDeleteError = ApiAddressesUuidDeleteErrors[keyof ApiAddressesUuidDeleteErrors];
 
-export type ApiAddressesUlidDeleteResponses = {
+export type ApiAddressesUuidDeleteResponses = {
     /**
      * Address resource deleted
      */
     204: void;
 };
 
-export type ApiAddressesUlidDeleteResponse = ApiAddressesUlidDeleteResponses[keyof ApiAddressesUlidDeleteResponses];
+export type ApiAddressesUuidDeleteResponse = ApiAddressesUuidDeleteResponses[keyof ApiAddressesUuidDeleteResponses];
 
-export type ApiAddressesUlidGetData = {
+export type ApiAddressesUuidGetData = {
     body?: never;
     path: {
         /**
          * Address identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/addresses/{ulid}';
+    url: '/api/addresses/{uuid}';
 };
 
-export type ApiAddressesUlidGetErrors = {
+export type ApiAddressesUuidGetErrors = {
     /**
      * Not found
      */
     404: ErrorJsonld;
 };
 
-export type ApiAddressesUlidGetError = ApiAddressesUlidGetErrors[keyof ApiAddressesUlidGetErrors];
+export type ApiAddressesUuidGetError = ApiAddressesUuidGetErrors[keyof ApiAddressesUuidGetErrors];
 
-export type ApiAddressesUlidGetResponses = {
+export type ApiAddressesUuidGetResponses = {
     /**
      * Address resource
      */
     200: AddressJsonld;
 };
 
-export type ApiAddressesUlidGetResponse = ApiAddressesUlidGetResponses[keyof ApiAddressesUlidGetResponses];
+export type ApiAddressesUuidGetResponse = ApiAddressesUuidGetResponses[keyof ApiAddressesUuidGetResponses];
 
-export type ApiAddressesUlidPatchData = {
+export type ApiAddressesUuidPatchData = {
     /**
      * The updated Address resource
      */
-    body: AddressJsonMergePatchWritable;
+    body: AddressAddressPatchJsonMergePatch;
     path: {
         /**
          * Address identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/addresses/{ulid}';
+    url: '/api/addresses/{uuid}';
 };
 
-export type ApiAddressesUlidPatchErrors = {
+export type ApiAddressesUuidPatchErrors = {
     /**
      * Invalid input
      */
@@ -2481,16 +1214,16 @@ export type ApiAddressesUlidPatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiAddressesUlidPatchError = ApiAddressesUlidPatchErrors[keyof ApiAddressesUlidPatchErrors];
+export type ApiAddressesUuidPatchError = ApiAddressesUuidPatchErrors[keyof ApiAddressesUuidPatchErrors];
 
-export type ApiAddressesUlidPatchResponses = {
+export type ApiAddressesUuidPatchResponses = {
     /**
      * Address resource updated
      */
     200: AddressJsonld;
 };
 
-export type ApiAddressesUlidPatchResponse = ApiAddressesUlidPatchResponses[keyof ApiAddressesUlidPatchResponses];
+export type ApiAddressesUuidPatchResponse = ApiAddressesUuidPatchResponses[keyof ApiAddressesUuidPatchResponses];
 
 export type ApiLandsGetCollectionData = {
     body?: never;
@@ -2523,10 +1256,10 @@ export type ApiLandsGetCollectionError = ApiLandsGetCollectionErrors[keyof ApiLa
 
 export type ApiLandsGetCollectionResponses = {
     /**
-     * Land.jsonld-land.collection collection.
+     * Land.jsonld collection.
      */
     200: HydraCollectionBaseSchema & {
-        member: Array<LandJsonldLandCollection>;
+        member: Array<LandJsonld>;
     };
 };
 
@@ -2536,7 +1269,7 @@ export type ApiLandsPostData = {
     /**
      * The new Land resource
      */
-    body: LandLandPostLandPostInput;
+    body: LandLandPost;
     path?: never;
     query?: never;
     url: '/api/lands';
@@ -2563,24 +1296,24 @@ export type ApiLandsPostResponses = {
     /**
      * Land resource created
      */
-    201: LandJsonldLandPostLandPostOutput;
+    201: LandJsonld;
 };
 
 export type ApiLandsPostResponse = ApiLandsPostResponses[keyof ApiLandsPostResponses];
 
-export type ApiLandsUlidDeleteData = {
+export type ApiLandsUuidDeleteData = {
     body?: never;
     path: {
         /**
          * Land identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/lands/{ulid}';
+    url: '/api/lands/{uuid}';
 };
 
-export type ApiLandsUlidDeleteErrors = {
+export type ApiLandsUuidDeleteErrors = {
     /**
      * Forbidden
      */
@@ -2591,30 +1324,30 @@ export type ApiLandsUlidDeleteErrors = {
     404: ErrorJsonld;
 };
 
-export type ApiLandsUlidDeleteError = ApiLandsUlidDeleteErrors[keyof ApiLandsUlidDeleteErrors];
+export type ApiLandsUuidDeleteError = ApiLandsUuidDeleteErrors[keyof ApiLandsUuidDeleteErrors];
 
-export type ApiLandsUlidDeleteResponses = {
+export type ApiLandsUuidDeleteResponses = {
     /**
      * Land resource deleted
      */
     204: void;
 };
 
-export type ApiLandsUlidDeleteResponse = ApiLandsUlidDeleteResponses[keyof ApiLandsUlidDeleteResponses];
+export type ApiLandsUuidDeleteResponse = ApiLandsUuidDeleteResponses[keyof ApiLandsUuidDeleteResponses];
 
-export type ApiLandsUlidGetData = {
+export type ApiLandsUuidGetData = {
     body?: never;
     path: {
         /**
          * Land identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/lands/{ulid}';
+    url: '/api/lands/{uuid}';
 };
 
-export type ApiLandsUlidGetErrors = {
+export type ApiLandsUuidGetErrors = {
     /**
      * Forbidden
      */
@@ -2625,33 +1358,33 @@ export type ApiLandsUlidGetErrors = {
     404: ErrorJsonld;
 };
 
-export type ApiLandsUlidGetError = ApiLandsUlidGetErrors[keyof ApiLandsUlidGetErrors];
+export type ApiLandsUuidGetError = ApiLandsUuidGetErrors[keyof ApiLandsUuidGetErrors];
 
-export type ApiLandsUlidGetResponses = {
+export type ApiLandsUuidGetResponses = {
     /**
      * Land resource
      */
-    200: LandJsonldLandGet;
+    200: LandJsonld;
 };
 
-export type ApiLandsUlidGetResponse = ApiLandsUlidGetResponses[keyof ApiLandsUlidGetResponses];
+export type ApiLandsUuidGetResponse = ApiLandsUuidGetResponses[keyof ApiLandsUuidGetResponses];
 
-export type ApiLandsUlidPatchData = {
+export type ApiLandsUuidPatchData = {
     /**
      * The updated Land resource
      */
-    body: LandLandPatchLandPatchInputJsonMergePatch;
+    body: LandLandPatchJsonMergePatch;
     path: {
         /**
          * Land identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/lands/{ulid}';
+    url: '/api/lands/{uuid}';
 };
 
-export type ApiLandsUlidPatchErrors = {
+export type ApiLandsUuidPatchErrors = {
     /**
      * Invalid input
      */
@@ -2670,16 +1403,16 @@ export type ApiLandsUlidPatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiLandsUlidPatchError = ApiLandsUlidPatchErrors[keyof ApiLandsUlidPatchErrors];
+export type ApiLandsUuidPatchError = ApiLandsUuidPatchErrors[keyof ApiLandsUuidPatchErrors];
 
-export type ApiLandsUlidPatchResponses = {
+export type ApiLandsUuidPatchResponses = {
     /**
      * Land resource updated
      */
-    200: LandJsonldLandPatchLandPatchOutput;
+    200: LandJsonld;
 };
 
-export type ApiLandsUlidPatchResponse = ApiLandsUlidPatchResponses[keyof ApiLandsUlidPatchResponses];
+export type ApiLandsUuidPatchResponse = ApiLandsUuidPatchResponses[keyof ApiLandsUuidPatchResponses];
 
 export type ApiLandApiKeysGetCollectionData = {
     body?: never;
@@ -2716,10 +1449,10 @@ export type ApiLandApiKeysGetCollectionError = ApiLandApiKeysGetCollectionErrors
 
 export type ApiLandApiKeysGetCollectionResponses = {
     /**
-     * LandApiKey.jsonld-land_api_key.collection collection.
+     * LandApiKey.jsonld collection.
      */
     200: HydraCollectionBaseSchema & {
-        member: Array<LandApiKeyJsonldLandApiKeyCollection>;
+        member: Array<LandApiKeyJsonld>;
     };
 };
 
@@ -2729,7 +1462,7 @@ export type ApiLandApiKeysPostData = {
     /**
      * The new LandApiKey resource
      */
-    body: LandApiKeyLandApiKeyPostLandApiKeyPostInput;
+    body: LandApiKeyLandApiKeyPost;
     path?: never;
     query?: never;
     url: '/api/land_api_keys';
@@ -2752,24 +1485,24 @@ export type ApiLandApiKeysPostResponses = {
     /**
      * LandApiKey resource created
      */
-    201: LandApiKeyJsonldLandApiKeyPostLandApiKeyPostOutput;
+    201: LandApiKeyJsonld;
 };
 
 export type ApiLandApiKeysPostResponse = ApiLandApiKeysPostResponses[keyof ApiLandApiKeysPostResponses];
 
-export type ApiLandApiKeysUlidDeleteData = {
+export type ApiLandApiKeysUuidDeleteData = {
     body?: never;
     path: {
         /**
          * LandApiKey identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_api_keys/{ulid}';
+    url: '/api/land_api_keys/{uuid}';
 };
 
-export type ApiLandApiKeysUlidDeleteErrors = {
+export type ApiLandApiKeysUuidDeleteErrors = {
     /**
      * Forbidden
      */
@@ -2780,30 +1513,30 @@ export type ApiLandApiKeysUlidDeleteErrors = {
     404: ErrorJsonld;
 };
 
-export type ApiLandApiKeysUlidDeleteError = ApiLandApiKeysUlidDeleteErrors[keyof ApiLandApiKeysUlidDeleteErrors];
+export type ApiLandApiKeysUuidDeleteError = ApiLandApiKeysUuidDeleteErrors[keyof ApiLandApiKeysUuidDeleteErrors];
 
-export type ApiLandApiKeysUlidDeleteResponses = {
+export type ApiLandApiKeysUuidDeleteResponses = {
     /**
      * LandApiKey resource deleted
      */
     204: void;
 };
 
-export type ApiLandApiKeysUlidDeleteResponse = ApiLandApiKeysUlidDeleteResponses[keyof ApiLandApiKeysUlidDeleteResponses];
+export type ApiLandApiKeysUuidDeleteResponse = ApiLandApiKeysUuidDeleteResponses[keyof ApiLandApiKeysUuidDeleteResponses];
 
-export type ApiLandApiKeysUlidGetData = {
+export type ApiLandApiKeysUuidGetData = {
     body?: never;
     path: {
         /**
          * LandApiKey identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_api_keys/{ulid}';
+    url: '/api/land_api_keys/{uuid}';
 };
 
-export type ApiLandApiKeysUlidGetErrors = {
+export type ApiLandApiKeysUuidGetErrors = {
     /**
      * Forbidden
      */
@@ -2814,16 +1547,16 @@ export type ApiLandApiKeysUlidGetErrors = {
     404: ErrorJsonld;
 };
 
-export type ApiLandApiKeysUlidGetError = ApiLandApiKeysUlidGetErrors[keyof ApiLandApiKeysUlidGetErrors];
+export type ApiLandApiKeysUuidGetError = ApiLandApiKeysUuidGetErrors[keyof ApiLandApiKeysUuidGetErrors];
 
-export type ApiLandApiKeysUlidGetResponses = {
+export type ApiLandApiKeysUuidGetResponses = {
     /**
      * LandApiKey resource
      */
-    200: LandApiKeyJsonldLandApiKeyGet;
+    200: LandApiKeyJsonld;
 };
 
-export type ApiLandApiKeysUlidGetResponse = ApiLandApiKeysUlidGetResponses[keyof ApiLandApiKeysUlidGetResponses];
+export type ApiLandApiKeysUuidGetResponse = ApiLandApiKeysUuidGetResponses[keyof ApiLandApiKeysUuidGetResponses];
 
 export type ApiLandAreasGetCollectionData = {
     body?: never;
@@ -2860,10 +1593,10 @@ export type ApiLandAreasGetCollectionError = ApiLandAreasGetCollectionErrors[key
 
 export type ApiLandAreasGetCollectionResponses = {
     /**
-     * LandArea.jsonld-land_area.collection collection.
+     * LandArea.jsonld collection.
      */
     200: HydraCollectionBaseSchema & {
-        member: Array<LandAreaJsonldLandAreaCollection>;
+        member: Array<LandAreaJsonld>;
     };
 };
 
@@ -2873,7 +1606,7 @@ export type ApiLandAreasPostData = {
     /**
      * The new LandArea resource
      */
-    body: LandAreaLandAreaPostLandAreaPostInput;
+    body: LandAreaLandAreaPost;
     path?: never;
     query?: never;
     url: '/api/land_areas';
@@ -2896,24 +1629,24 @@ export type ApiLandAreasPostResponses = {
     /**
      * LandArea resource created
      */
-    201: LandAreaJsonldLandAreaPostLandAreaPostOutput;
+    201: LandAreaJsonld;
 };
 
 export type ApiLandAreasPostResponse = ApiLandAreasPostResponses[keyof ApiLandAreasPostResponses];
 
-export type ApiLandAreasUlidDeleteData = {
+export type ApiLandAreasUuidDeleteData = {
     body?: never;
     path: {
         /**
          * LandArea identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_areas/{ulid}';
+    url: '/api/land_areas/{uuid}';
 };
 
-export type ApiLandAreasUlidDeleteErrors = {
+export type ApiLandAreasUuidDeleteErrors = {
     /**
      * Forbidden
      */
@@ -2924,30 +1657,30 @@ export type ApiLandAreasUlidDeleteErrors = {
     404: ErrorJsonld;
 };
 
-export type ApiLandAreasUlidDeleteError = ApiLandAreasUlidDeleteErrors[keyof ApiLandAreasUlidDeleteErrors];
+export type ApiLandAreasUuidDeleteError = ApiLandAreasUuidDeleteErrors[keyof ApiLandAreasUuidDeleteErrors];
 
-export type ApiLandAreasUlidDeleteResponses = {
+export type ApiLandAreasUuidDeleteResponses = {
     /**
      * LandArea resource deleted
      */
     204: void;
 };
 
-export type ApiLandAreasUlidDeleteResponse = ApiLandAreasUlidDeleteResponses[keyof ApiLandAreasUlidDeleteResponses];
+export type ApiLandAreasUuidDeleteResponse = ApiLandAreasUuidDeleteResponses[keyof ApiLandAreasUuidDeleteResponses];
 
-export type ApiLandAreasUlidGetData = {
+export type ApiLandAreasUuidGetData = {
     body?: never;
     path: {
         /**
          * LandArea identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_areas/{ulid}';
+    url: '/api/land_areas/{uuid}';
 };
 
-export type ApiLandAreasUlidGetErrors = {
+export type ApiLandAreasUuidGetErrors = {
     /**
      * Forbidden
      */
@@ -2958,33 +1691,33 @@ export type ApiLandAreasUlidGetErrors = {
     404: ErrorJsonld;
 };
 
-export type ApiLandAreasUlidGetError = ApiLandAreasUlidGetErrors[keyof ApiLandAreasUlidGetErrors];
+export type ApiLandAreasUuidGetError = ApiLandAreasUuidGetErrors[keyof ApiLandAreasUuidGetErrors];
 
-export type ApiLandAreasUlidGetResponses = {
+export type ApiLandAreasUuidGetResponses = {
     /**
      * LandArea resource
      */
-    200: LandAreaJsonldLandAreaGet;
+    200: LandAreaJsonld;
 };
 
-export type ApiLandAreasUlidGetResponse = ApiLandAreasUlidGetResponses[keyof ApiLandAreasUlidGetResponses];
+export type ApiLandAreasUuidGetResponse = ApiLandAreasUuidGetResponses[keyof ApiLandAreasUuidGetResponses];
 
-export type ApiLandAreasUlidPatchData = {
+export type ApiLandAreasUuidPatchData = {
     /**
      * The updated LandArea resource
      */
-    body: LandAreaLandAreaPatchLandAreaPatchInputJsonMergePatch;
+    body: LandAreaLandAreaPatchJsonMergePatch;
     path: {
         /**
          * LandArea identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_areas/{ulid}';
+    url: '/api/land_areas/{uuid}';
 };
 
-export type ApiLandAreasUlidPatchErrors = {
+export type ApiLandAreasUuidPatchErrors = {
     /**
      * Invalid input
      */
@@ -3003,30 +1736,30 @@ export type ApiLandAreasUlidPatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiLandAreasUlidPatchError = ApiLandAreasUlidPatchErrors[keyof ApiLandAreasUlidPatchErrors];
+export type ApiLandAreasUuidPatchError = ApiLandAreasUuidPatchErrors[keyof ApiLandAreasUuidPatchErrors];
 
-export type ApiLandAreasUlidPatchResponses = {
+export type ApiLandAreasUuidPatchResponses = {
     /**
      * LandArea resource updated
      */
-    200: LandAreaJsonldLandAreaPatchLandAreaPatchOutput;
+    200: LandAreaJsonld;
 };
 
-export type ApiLandAreasUlidPatchResponse = ApiLandAreasUlidPatchResponses[keyof ApiLandAreasUlidPatchResponses];
+export type ApiLandAreasUuidPatchResponse = ApiLandAreasUuidPatchResponses[keyof ApiLandAreasUuidPatchResponses];
 
-export type ApiLandAreaParametersUlidGetData = {
+export type ApiLandAreaParametersUuidGetData = {
     body?: never;
     path: {
         /**
          * LandAreaParameter identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_area_parameters/{ulid}';
+    url: '/api/land_area_parameters/{uuid}';
 };
 
-export type ApiLandAreaParametersUlidGetErrors = {
+export type ApiLandAreaParametersUuidGetErrors = {
     /**
      * Forbidden
      */
@@ -3037,33 +1770,33 @@ export type ApiLandAreaParametersUlidGetErrors = {
     404: ErrorJsonld;
 };
 
-export type ApiLandAreaParametersUlidGetError = ApiLandAreaParametersUlidGetErrors[keyof ApiLandAreaParametersUlidGetErrors];
+export type ApiLandAreaParametersUuidGetError = ApiLandAreaParametersUuidGetErrors[keyof ApiLandAreaParametersUuidGetErrors];
 
-export type ApiLandAreaParametersUlidGetResponses = {
+export type ApiLandAreaParametersUuidGetResponses = {
     /**
      * LandAreaParameter resource
      */
-    200: LandAreaParameterJsonldLandAreaParameterGet;
+    200: LandAreaParameterJsonld;
 };
 
-export type ApiLandAreaParametersUlidGetResponse = ApiLandAreaParametersUlidGetResponses[keyof ApiLandAreaParametersUlidGetResponses];
+export type ApiLandAreaParametersUuidGetResponse = ApiLandAreaParametersUuidGetResponses[keyof ApiLandAreaParametersUuidGetResponses];
 
-export type ApiLandAreaParametersUlidPatchData = {
+export type ApiLandAreaParametersUuidPatchData = {
     /**
      * The updated LandAreaParameter resource
      */
-    body: LandAreaParameterLandAreaParameterPatchLandAreaParameterPatchInputJsonMergePatch;
+    body: LandAreaParameterLandAreaParameterPatchJsonMergePatch;
     path: {
         /**
          * LandAreaParameter identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_area_parameters/{ulid}';
+    url: '/api/land_area_parameters/{uuid}';
 };
 
-export type ApiLandAreaParametersUlidPatchErrors = {
+export type ApiLandAreaParametersUuidPatchErrors = {
     /**
      * Invalid input
      */
@@ -3082,30 +1815,30 @@ export type ApiLandAreaParametersUlidPatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiLandAreaParametersUlidPatchError = ApiLandAreaParametersUlidPatchErrors[keyof ApiLandAreaParametersUlidPatchErrors];
+export type ApiLandAreaParametersUuidPatchError = ApiLandAreaParametersUuidPatchErrors[keyof ApiLandAreaParametersUuidPatchErrors];
 
-export type ApiLandAreaParametersUlidPatchResponses = {
+export type ApiLandAreaParametersUuidPatchResponses = {
     /**
      * LandAreaParameter resource updated
      */
-    200: LandAreaParameterJsonldLandAreaParameterPatchLandAreaParameterPatchOutput;
+    200: LandAreaParameterJsonld;
 };
 
-export type ApiLandAreaParametersUlidPatchResponse = ApiLandAreaParametersUlidPatchResponses[keyof ApiLandAreaParametersUlidPatchResponses];
+export type ApiLandAreaParametersUuidPatchResponse = ApiLandAreaParametersUuidPatchResponses[keyof ApiLandAreaParametersUuidPatchResponses];
 
-export type ApiLandAreaSettingsUlidGetData = {
+export type ApiLandAreaSettingsUuidGetData = {
     body?: never;
     path: {
         /**
          * LandAreaSetting identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_area_settings/{ulid}';
+    url: '/api/land_area_settings/{uuid}';
 };
 
-export type ApiLandAreaSettingsUlidGetErrors = {
+export type ApiLandAreaSettingsUuidGetErrors = {
     /**
      * Forbidden
      */
@@ -3116,33 +1849,33 @@ export type ApiLandAreaSettingsUlidGetErrors = {
     404: ErrorJsonld;
 };
 
-export type ApiLandAreaSettingsUlidGetError = ApiLandAreaSettingsUlidGetErrors[keyof ApiLandAreaSettingsUlidGetErrors];
+export type ApiLandAreaSettingsUuidGetError = ApiLandAreaSettingsUuidGetErrors[keyof ApiLandAreaSettingsUuidGetErrors];
 
-export type ApiLandAreaSettingsUlidGetResponses = {
+export type ApiLandAreaSettingsUuidGetResponses = {
     /**
      * LandAreaSetting resource
      */
-    200: LandAreaSettingJsonldLandAreaSettingGet;
+    200: LandAreaSettingJsonld;
 };
 
-export type ApiLandAreaSettingsUlidGetResponse = ApiLandAreaSettingsUlidGetResponses[keyof ApiLandAreaSettingsUlidGetResponses];
+export type ApiLandAreaSettingsUuidGetResponse = ApiLandAreaSettingsUuidGetResponses[keyof ApiLandAreaSettingsUuidGetResponses];
 
-export type ApiLandAreaSettingsUlidPatchData = {
+export type ApiLandAreaSettingsUuidPatchData = {
     /**
      * The updated LandAreaSetting resource
      */
-    body: LandAreaSettingLandAreaSettingPatchLandAreaSettingPatchInputJsonMergePatch;
+    body: LandAreaSettingLandAreaSettingPatchJsonMergePatch;
     path: {
         /**
          * LandAreaSetting identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_area_settings/{ulid}';
+    url: '/api/land_area_settings/{uuid}';
 };
 
-export type ApiLandAreaSettingsUlidPatchErrors = {
+export type ApiLandAreaSettingsUuidPatchErrors = {
     /**
      * Invalid input
      */
@@ -3161,16 +1894,16 @@ export type ApiLandAreaSettingsUlidPatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiLandAreaSettingsUlidPatchError = ApiLandAreaSettingsUlidPatchErrors[keyof ApiLandAreaSettingsUlidPatchErrors];
+export type ApiLandAreaSettingsUuidPatchError = ApiLandAreaSettingsUuidPatchErrors[keyof ApiLandAreaSettingsUuidPatchErrors];
 
-export type ApiLandAreaSettingsUlidPatchResponses = {
+export type ApiLandAreaSettingsUuidPatchResponses = {
     /**
      * LandAreaSetting resource updated
      */
-    200: LandAreaSettingJsonldLandAreaSettingPatchLandAreaSettingPatchOutput;
+    200: LandAreaSettingJsonld;
 };
 
-export type ApiLandAreaSettingsUlidPatchResponse = ApiLandAreaSettingsUlidPatchResponses[keyof ApiLandAreaSettingsUlidPatchResponses];
+export type ApiLandAreaSettingsUuidPatchResponse = ApiLandAreaSettingsUuidPatchResponses[keyof ApiLandAreaSettingsUuidPatchResponses];
 
 export type ApiLandCultivationPlansGetCollectionData = {
     body?: never;
@@ -3207,10 +1940,10 @@ export type ApiLandCultivationPlansGetCollectionError = ApiLandCultivationPlansG
 
 export type ApiLandCultivationPlansGetCollectionResponses = {
     /**
-     * LandCultivationPlan.jsonld-land_cultivation_plan.collection collection.
+     * LandCultivationPlan.jsonld collection.
      */
     200: HydraCollectionBaseSchema & {
-        member: Array<LandCultivationPlanJsonldLandCultivationPlanCollection>;
+        member: Array<LandCultivationPlanJsonld>;
     };
 };
 
@@ -3220,7 +1953,7 @@ export type ApiLandCultivationPlansPostData = {
     /**
      * The new LandCultivationPlan resource
      */
-    body: LandCultivationPlanLandCultivationPlanPostLandCultivationPlanPostInput;
+    body: LandCultivationPlanLandCultivationPlanPost;
     path?: never;
     query?: never;
     url: '/api/land_cultivation_plans';
@@ -3243,24 +1976,24 @@ export type ApiLandCultivationPlansPostResponses = {
     /**
      * LandCultivationPlan resource created
      */
-    201: LandCultivationPlanJsonldLandCultivationPlanPostLandCultivationPlanPostOutput;
+    201: LandCultivationPlanJsonld;
 };
 
 export type ApiLandCultivationPlansPostResponse = ApiLandCultivationPlansPostResponses[keyof ApiLandCultivationPlansPostResponses];
 
-export type ApiLandCultivationPlansUlidDeleteData = {
+export type ApiLandCultivationPlansUuidDeleteData = {
     body?: never;
     path: {
         /**
          * LandCultivationPlan identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_cultivation_plans/{ulid}';
+    url: '/api/land_cultivation_plans/{uuid}';
 };
 
-export type ApiLandCultivationPlansUlidDeleteErrors = {
+export type ApiLandCultivationPlansUuidDeleteErrors = {
     /**
      * Forbidden
      */
@@ -3271,30 +2004,30 @@ export type ApiLandCultivationPlansUlidDeleteErrors = {
     404: ErrorJsonld;
 };
 
-export type ApiLandCultivationPlansUlidDeleteError = ApiLandCultivationPlansUlidDeleteErrors[keyof ApiLandCultivationPlansUlidDeleteErrors];
+export type ApiLandCultivationPlansUuidDeleteError = ApiLandCultivationPlansUuidDeleteErrors[keyof ApiLandCultivationPlansUuidDeleteErrors];
 
-export type ApiLandCultivationPlansUlidDeleteResponses = {
+export type ApiLandCultivationPlansUuidDeleteResponses = {
     /**
      * LandCultivationPlan resource deleted
      */
     204: void;
 };
 
-export type ApiLandCultivationPlansUlidDeleteResponse = ApiLandCultivationPlansUlidDeleteResponses[keyof ApiLandCultivationPlansUlidDeleteResponses];
+export type ApiLandCultivationPlansUuidDeleteResponse = ApiLandCultivationPlansUuidDeleteResponses[keyof ApiLandCultivationPlansUuidDeleteResponses];
 
-export type ApiLandCultivationPlansUlidGetData = {
+export type ApiLandCultivationPlansUuidGetData = {
     body?: never;
     path: {
         /**
          * LandCultivationPlan identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_cultivation_plans/{ulid}';
+    url: '/api/land_cultivation_plans/{uuid}';
 };
 
-export type ApiLandCultivationPlansUlidGetErrors = {
+export type ApiLandCultivationPlansUuidGetErrors = {
     /**
      * Forbidden
      */
@@ -3305,33 +2038,33 @@ export type ApiLandCultivationPlansUlidGetErrors = {
     404: ErrorJsonld;
 };
 
-export type ApiLandCultivationPlansUlidGetError = ApiLandCultivationPlansUlidGetErrors[keyof ApiLandCultivationPlansUlidGetErrors];
+export type ApiLandCultivationPlansUuidGetError = ApiLandCultivationPlansUuidGetErrors[keyof ApiLandCultivationPlansUuidGetErrors];
 
-export type ApiLandCultivationPlansUlidGetResponses = {
+export type ApiLandCultivationPlansUuidGetResponses = {
     /**
      * LandCultivationPlan resource
      */
-    200: LandCultivationPlanJsonldLandCultivationPlanGet;
+    200: LandCultivationPlanJsonld;
 };
 
-export type ApiLandCultivationPlansUlidGetResponse = ApiLandCultivationPlansUlidGetResponses[keyof ApiLandCultivationPlansUlidGetResponses];
+export type ApiLandCultivationPlansUuidGetResponse = ApiLandCultivationPlansUuidGetResponses[keyof ApiLandCultivationPlansUuidGetResponses];
 
-export type ApiLandCultivationPlansUlidPatchData = {
+export type ApiLandCultivationPlansUuidPatchData = {
     /**
      * The updated LandCultivationPlan resource
      */
-    body: LandCultivationPlanLandCultivationPlanPatchLandCultivationPlanPatchInputJsonMergePatch;
+    body: LandCultivationPlanLandCultivationPlanPatchJsonMergePatch;
     path: {
         /**
          * LandCultivationPlan identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_cultivation_plans/{ulid}';
+    url: '/api/land_cultivation_plans/{uuid}';
 };
 
-export type ApiLandCultivationPlansUlidPatchErrors = {
+export type ApiLandCultivationPlansUuidPatchErrors = {
     /**
      * Invalid input
      */
@@ -3350,303 +2083,16 @@ export type ApiLandCultivationPlansUlidPatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiLandCultivationPlansUlidPatchError = ApiLandCultivationPlansUlidPatchErrors[keyof ApiLandCultivationPlansUlidPatchErrors];
+export type ApiLandCultivationPlansUuidPatchError = ApiLandCultivationPlansUuidPatchErrors[keyof ApiLandCultivationPlansUuidPatchErrors];
 
-export type ApiLandCultivationPlansUlidPatchResponses = {
+export type ApiLandCultivationPlansUuidPatchResponses = {
     /**
      * LandCultivationPlan resource updated
      */
-    200: LandCultivationPlanJsonldLandCultivationPlanPatchLandCultivationPlanPatchOutput;
+    200: LandCultivationPlanJsonld;
 };
 
-export type ApiLandCultivationPlansUlidPatchResponse = ApiLandCultivationPlansUlidPatchResponses[keyof ApiLandCultivationPlansUlidPatchResponses];
-
-export type ApiLandDealsGetCollectionData = {
-    body?: never;
-    path?: never;
-    query?: {
-        /**
-         * The collection page number
-         */
-        page?: number;
-        /**
-         * The number of items per page
-         */
-        itemsPerPage?: number;
-        /**
-         * Enable or disable pagination
-         */
-        pagination?: boolean;
-    };
-    url: '/api/land_deals';
-};
-
-export type ApiLandDealsGetCollectionResponses = {
-    /**
-     * LandDeal.jsonld-land_deal.collection collection.
-     */
-    200: HydraCollectionBaseSchema & {
-        member: Array<LandDealJsonldLandDealCollection>;
-    };
-};
-
-export type ApiLandDealsGetCollectionResponse = ApiLandDealsGetCollectionResponses[keyof ApiLandDealsGetCollectionResponses];
-
-export type ApiLandDealsPostData = {
-    /**
-     * The new LandDeal resource
-     */
-    body: LandDealLandDealPostLandDealPostInput;
-    path?: never;
-    query?: never;
-    url: '/api/land_deals';
-};
-
-export type ApiLandDealsPostErrors = {
-    /**
-     * Invalid input
-     */
-    400: ErrorJsonld;
-    /**
-     * An error occurred
-     */
-    422: ConstraintViolationJsonld;
-};
-
-export type ApiLandDealsPostError = ApiLandDealsPostErrors[keyof ApiLandDealsPostErrors];
-
-export type ApiLandDealsPostResponses = {
-    /**
-     * LandDeal resource created
-     */
-    201: LandDealJsonldLandDealPostLandDealPostOutput;
-};
-
-export type ApiLandDealsPostResponse = ApiLandDealsPostResponses[keyof ApiLandDealsPostResponses];
-
-export type ApiLandDealsUlidDeleteData = {
-    body?: never;
-    path: {
-        /**
-         * LandDeal identifier
-         */
-        ulid: string;
-    };
-    query?: never;
-    url: '/api/land_deals/{ulid}';
-};
-
-export type ApiLandDealsUlidDeleteErrors = {
-    /**
-     * Not found
-     */
-    404: ErrorJsonld;
-};
-
-export type ApiLandDealsUlidDeleteError = ApiLandDealsUlidDeleteErrors[keyof ApiLandDealsUlidDeleteErrors];
-
-export type ApiLandDealsUlidDeleteResponses = {
-    /**
-     * LandDeal resource deleted
-     */
-    204: void;
-};
-
-export type ApiLandDealsUlidDeleteResponse = ApiLandDealsUlidDeleteResponses[keyof ApiLandDealsUlidDeleteResponses];
-
-export type ApiLandDealsUlidGetData = {
-    body?: never;
-    path: {
-        /**
-         * LandDeal identifier
-         */
-        ulid: string;
-    };
-    query?: never;
-    url: '/api/land_deals/{ulid}';
-};
-
-export type ApiLandDealsUlidGetErrors = {
-    /**
-     * Not found
-     */
-    404: ErrorJsonld;
-};
-
-export type ApiLandDealsUlidGetError = ApiLandDealsUlidGetErrors[keyof ApiLandDealsUlidGetErrors];
-
-export type ApiLandDealsUlidGetResponses = {
-    /**
-     * LandDeal resource
-     */
-    200: LandDealJsonldLandDealGet;
-};
-
-export type ApiLandDealsUlidGetResponse = ApiLandDealsUlidGetResponses[keyof ApiLandDealsUlidGetResponses];
-
-export type ApiLandDealsUlidPatchData = {
-    /**
-     * The updated LandDeal resource
-     */
-    body: LandDealLandDealPatchLandDealPatchInputJsonMergePatch;
-    path: {
-        /**
-         * LandDeal identifier
-         */
-        ulid: string;
-    };
-    query?: never;
-    url: '/api/land_deals/{ulid}';
-};
-
-export type ApiLandDealsUlidPatchErrors = {
-    /**
-     * Invalid input
-     */
-    400: ErrorJsonld;
-    /**
-     * Not found
-     */
-    404: ErrorJsonld;
-    /**
-     * An error occurred
-     */
-    422: ConstraintViolationJsonld;
-};
-
-export type ApiLandDealsUlidPatchError = ApiLandDealsUlidPatchErrors[keyof ApiLandDealsUlidPatchErrors];
-
-export type ApiLandDealsUlidPatchResponses = {
-    /**
-     * LandDeal resource updated
-     */
-    200: LandDealJsonldLandDealPatchLandDealPatchOutput;
-};
-
-export type ApiLandDealsUlidPatchResponse = ApiLandDealsUlidPatchResponses[keyof ApiLandDealsUlidPatchResponses];
-
-export type ApiLandDealsUlidacceptPatchData = {
-    /**
-     * The updated LandDeal resource
-     */
-    body: LandDealLandDealAcceptLandDealAcceptInputJsonMergePatch;
-    path: {
-        /**
-         * LandDeal identifier
-         */
-        ulid: string;
-    };
-    query?: never;
-    url: '/api/land_deals/{ulid}/accept';
-};
-
-export type ApiLandDealsUlidacceptPatchErrors = {
-    /**
-     * Invalid input
-     */
-    400: ErrorJsonld;
-    /**
-     * Not found
-     */
-    404: ErrorJsonld;
-    /**
-     * An error occurred
-     */
-    422: ConstraintViolationJsonld;
-};
-
-export type ApiLandDealsUlidacceptPatchError = ApiLandDealsUlidacceptPatchErrors[keyof ApiLandDealsUlidacceptPatchErrors];
-
-export type ApiLandDealsUlidacceptPatchResponses = {
-    /**
-     * LandDeal resource updated
-     */
-    200: LandDealJsonldLandDealAcceptLandDealAcceptOutput;
-};
-
-export type ApiLandDealsUlidacceptPatchResponse = ApiLandDealsUlidacceptPatchResponses[keyof ApiLandDealsUlidacceptPatchResponses];
-
-export type ApiLandDealsUlidarchivePatchData = {
-    /**
-     * The updated LandDeal resource
-     */
-    body: LandDealLandDealArchiveLandDealArchiveInputJsonMergePatch;
-    path: {
-        /**
-         * LandDeal identifier
-         */
-        ulid: string;
-    };
-    query?: never;
-    url: '/api/land_deals/{ulid}/archive';
-};
-
-export type ApiLandDealsUlidarchivePatchErrors = {
-    /**
-     * Invalid input
-     */
-    400: ErrorJsonld;
-    /**
-     * Not found
-     */
-    404: ErrorJsonld;
-    /**
-     * An error occurred
-     */
-    422: ConstraintViolationJsonld;
-};
-
-export type ApiLandDealsUlidarchivePatchError = ApiLandDealsUlidarchivePatchErrors[keyof ApiLandDealsUlidarchivePatchErrors];
-
-export type ApiLandDealsUlidarchivePatchResponses = {
-    /**
-     * LandDeal resource updated
-     */
-    200: LandDealJsonldLandDealArchiveLandDealArchiveOutput;
-};
-
-export type ApiLandDealsUlidarchivePatchResponse = ApiLandDealsUlidarchivePatchResponses[keyof ApiLandDealsUlidarchivePatchResponses];
-
-export type ApiLandDealsUlidrefusePatchData = {
-    /**
-     * The updated LandDeal resource
-     */
-    body: LandDealLandDealRefuseLandDealRefuseInputJsonMergePatch;
-    path: {
-        /**
-         * LandDeal identifier
-         */
-        ulid: string;
-    };
-    query?: never;
-    url: '/api/land_deals/{ulid}/refuse';
-};
-
-export type ApiLandDealsUlidrefusePatchErrors = {
-    /**
-     * Invalid input
-     */
-    400: ErrorJsonld;
-    /**
-     * Not found
-     */
-    404: ErrorJsonld;
-    /**
-     * An error occurred
-     */
-    422: ConstraintViolationJsonld;
-};
-
-export type ApiLandDealsUlidrefusePatchError = ApiLandDealsUlidrefusePatchErrors[keyof ApiLandDealsUlidrefusePatchErrors];
-
-export type ApiLandDealsUlidrefusePatchResponses = {
-    /**
-     * LandDeal resource updated
-     */
-    200: LandDealJsonldLandDealRefuseLandDealRefuseOutput;
-};
-
-export type ApiLandDealsUlidrefusePatchResponse = ApiLandDealsUlidrefusePatchResponses[keyof ApiLandDealsUlidrefusePatchResponses];
+export type ApiLandCultivationPlansUuidPatchResponse = ApiLandCultivationPlansUuidPatchResponses[keyof ApiLandCultivationPlansUuidPatchResponses];
 
 export type ApiLandGreenhousesGetCollectionData = {
     body?: never;
@@ -3683,10 +2129,10 @@ export type ApiLandGreenhousesGetCollectionError = ApiLandGreenhousesGetCollecti
 
 export type ApiLandGreenhousesGetCollectionResponses = {
     /**
-     * LandGreenhouse.jsonld-land_greenhouse.collection collection.
+     * LandGreenhouse.jsonld collection.
      */
     200: HydraCollectionBaseSchema & {
-        member: Array<LandGreenhouseJsonldLandGreenhouseCollection>;
+        member: Array<LandGreenhouseJsonld>;
     };
 };
 
@@ -3696,7 +2142,7 @@ export type ApiLandGreenhousesPostData = {
     /**
      * The new LandGreenhouse resource
      */
-    body: LandGreenhouseLandGreenhousePostLandGreenhousePostInput;
+    body: LandGreenhouseLandGreenhousePost;
     path?: never;
     query?: never;
     url: '/api/land_greenhouses';
@@ -3719,24 +2165,24 @@ export type ApiLandGreenhousesPostResponses = {
     /**
      * LandGreenhouse resource created
      */
-    201: LandGreenhouseJsonldLandGreenhousePostLandGreenhousePostOutput;
+    201: LandGreenhouseJsonld;
 };
 
 export type ApiLandGreenhousesPostResponse = ApiLandGreenhousesPostResponses[keyof ApiLandGreenhousesPostResponses];
 
-export type ApiLandGreenhousesUlidDeleteData = {
+export type ApiLandGreenhousesUuidDeleteData = {
     body?: never;
     path: {
         /**
          * LandGreenhouse identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_greenhouses/{ulid}';
+    url: '/api/land_greenhouses/{uuid}';
 };
 
-export type ApiLandGreenhousesUlidDeleteErrors = {
+export type ApiLandGreenhousesUuidDeleteErrors = {
     /**
      * Forbidden
      */
@@ -3747,30 +2193,30 @@ export type ApiLandGreenhousesUlidDeleteErrors = {
     404: ErrorJsonld;
 };
 
-export type ApiLandGreenhousesUlidDeleteError = ApiLandGreenhousesUlidDeleteErrors[keyof ApiLandGreenhousesUlidDeleteErrors];
+export type ApiLandGreenhousesUuidDeleteError = ApiLandGreenhousesUuidDeleteErrors[keyof ApiLandGreenhousesUuidDeleteErrors];
 
-export type ApiLandGreenhousesUlidDeleteResponses = {
+export type ApiLandGreenhousesUuidDeleteResponses = {
     /**
      * LandGreenhouse resource deleted
      */
     204: void;
 };
 
-export type ApiLandGreenhousesUlidDeleteResponse = ApiLandGreenhousesUlidDeleteResponses[keyof ApiLandGreenhousesUlidDeleteResponses];
+export type ApiLandGreenhousesUuidDeleteResponse = ApiLandGreenhousesUuidDeleteResponses[keyof ApiLandGreenhousesUuidDeleteResponses];
 
-export type ApiLandGreenhousesUlidGetData = {
+export type ApiLandGreenhousesUuidGetData = {
     body?: never;
     path: {
         /**
          * LandGreenhouse identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_greenhouses/{ulid}';
+    url: '/api/land_greenhouses/{uuid}';
 };
 
-export type ApiLandGreenhousesUlidGetErrors = {
+export type ApiLandGreenhousesUuidGetErrors = {
     /**
      * Forbidden
      */
@@ -3781,33 +2227,33 @@ export type ApiLandGreenhousesUlidGetErrors = {
     404: ErrorJsonld;
 };
 
-export type ApiLandGreenhousesUlidGetError = ApiLandGreenhousesUlidGetErrors[keyof ApiLandGreenhousesUlidGetErrors];
+export type ApiLandGreenhousesUuidGetError = ApiLandGreenhousesUuidGetErrors[keyof ApiLandGreenhousesUuidGetErrors];
 
-export type ApiLandGreenhousesUlidGetResponses = {
+export type ApiLandGreenhousesUuidGetResponses = {
     /**
      * LandGreenhouse resource
      */
-    200: LandGreenhouseJsonldLandGreenhouseGet;
+    200: LandGreenhouseJsonld;
 };
 
-export type ApiLandGreenhousesUlidGetResponse = ApiLandGreenhousesUlidGetResponses[keyof ApiLandGreenhousesUlidGetResponses];
+export type ApiLandGreenhousesUuidGetResponse = ApiLandGreenhousesUuidGetResponses[keyof ApiLandGreenhousesUuidGetResponses];
 
-export type ApiLandGreenhousesUlidPatchData = {
+export type ApiLandGreenhousesUuidPatchData = {
     /**
      * The updated LandGreenhouse resource
      */
-    body: LandGreenhouseLandGreenhousePatchLandGreenhousePatchInputJsonMergePatch;
+    body: LandGreenhouseLandGreenhousePatchJsonMergePatch;
     path: {
         /**
          * LandGreenhouse identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_greenhouses/{ulid}';
+    url: '/api/land_greenhouses/{uuid}';
 };
 
-export type ApiLandGreenhousesUlidPatchErrors = {
+export type ApiLandGreenhousesUuidPatchErrors = {
     /**
      * Invalid input
      */
@@ -3826,30 +2272,30 @@ export type ApiLandGreenhousesUlidPatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiLandGreenhousesUlidPatchError = ApiLandGreenhousesUlidPatchErrors[keyof ApiLandGreenhousesUlidPatchErrors];
+export type ApiLandGreenhousesUuidPatchError = ApiLandGreenhousesUuidPatchErrors[keyof ApiLandGreenhousesUuidPatchErrors];
 
-export type ApiLandGreenhousesUlidPatchResponses = {
+export type ApiLandGreenhousesUuidPatchResponses = {
     /**
      * LandGreenhouse resource updated
      */
-    200: LandGreenhouseJsonldLandGreenhousePatchLandGreenhousePatchOutput;
+    200: LandGreenhouseJsonld;
 };
 
-export type ApiLandGreenhousesUlidPatchResponse = ApiLandGreenhousesUlidPatchResponses[keyof ApiLandGreenhousesUlidPatchResponses];
+export type ApiLandGreenhousesUuidPatchResponse = ApiLandGreenhousesUuidPatchResponses[keyof ApiLandGreenhousesUuidPatchResponses];
 
-export type ApiLandGreenhouseParametersUlidGetData = {
+export type ApiLandGreenhouseParametersUuidGetData = {
     body?: never;
     path: {
         /**
          * LandGreenhouseParameter identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_greenhouse_parameters/{ulid}';
+    url: '/api/land_greenhouse_parameters/{uuid}';
 };
 
-export type ApiLandGreenhouseParametersUlidGetErrors = {
+export type ApiLandGreenhouseParametersUuidGetErrors = {
     /**
      * Forbidden
      */
@@ -3860,33 +2306,33 @@ export type ApiLandGreenhouseParametersUlidGetErrors = {
     404: ErrorJsonld;
 };
 
-export type ApiLandGreenhouseParametersUlidGetError = ApiLandGreenhouseParametersUlidGetErrors[keyof ApiLandGreenhouseParametersUlidGetErrors];
+export type ApiLandGreenhouseParametersUuidGetError = ApiLandGreenhouseParametersUuidGetErrors[keyof ApiLandGreenhouseParametersUuidGetErrors];
 
-export type ApiLandGreenhouseParametersUlidGetResponses = {
+export type ApiLandGreenhouseParametersUuidGetResponses = {
     /**
      * LandGreenhouseParameter resource
      */
-    200: LandGreenhouseParameterJsonldLandGreenhouseParameterGet;
+    200: LandGreenhouseParameterJsonld;
 };
 
-export type ApiLandGreenhouseParametersUlidGetResponse = ApiLandGreenhouseParametersUlidGetResponses[keyof ApiLandGreenhouseParametersUlidGetResponses];
+export type ApiLandGreenhouseParametersUuidGetResponse = ApiLandGreenhouseParametersUuidGetResponses[keyof ApiLandGreenhouseParametersUuidGetResponses];
 
-export type ApiLandGreenhouseParametersUlidPatchData = {
+export type ApiLandGreenhouseParametersUuidPatchData = {
     /**
      * The updated LandGreenhouseParameter resource
      */
-    body: LandGreenhouseParameterLandGreenhouseParameterPatchLandGreenhouseParameterPatchInputJsonMergePatch;
+    body: LandGreenhouseParameterLandGreenhouseParameterPatchJsonMergePatch;
     path: {
         /**
          * LandGreenhouseParameter identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_greenhouse_parameters/{ulid}';
+    url: '/api/land_greenhouse_parameters/{uuid}';
 };
 
-export type ApiLandGreenhouseParametersUlidPatchErrors = {
+export type ApiLandGreenhouseParametersUuidPatchErrors = {
     /**
      * Invalid input
      */
@@ -3905,30 +2351,30 @@ export type ApiLandGreenhouseParametersUlidPatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiLandGreenhouseParametersUlidPatchError = ApiLandGreenhouseParametersUlidPatchErrors[keyof ApiLandGreenhouseParametersUlidPatchErrors];
+export type ApiLandGreenhouseParametersUuidPatchError = ApiLandGreenhouseParametersUuidPatchErrors[keyof ApiLandGreenhouseParametersUuidPatchErrors];
 
-export type ApiLandGreenhouseParametersUlidPatchResponses = {
+export type ApiLandGreenhouseParametersUuidPatchResponses = {
     /**
      * LandGreenhouseParameter resource updated
      */
-    200: LandGreenhouseParameterJsonldLandGreenhouseParameterPatchLandGreenhouseParameterPatchOutput;
+    200: LandGreenhouseParameterJsonld;
 };
 
-export type ApiLandGreenhouseParametersUlidPatchResponse = ApiLandGreenhouseParametersUlidPatchResponses[keyof ApiLandGreenhouseParametersUlidPatchResponses];
+export type ApiLandGreenhouseParametersUuidPatchResponse = ApiLandGreenhouseParametersUuidPatchResponses[keyof ApiLandGreenhouseParametersUuidPatchResponses];
 
-export type ApiLandGreenhouseSettingsUlidGetData = {
+export type ApiLandGreenhouseSettingsUuidGetData = {
     body?: never;
     path: {
         /**
          * LandGreenhouseSetting identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_greenhouse_settings/{ulid}';
+    url: '/api/land_greenhouse_settings/{uuid}';
 };
 
-export type ApiLandGreenhouseSettingsUlidGetErrors = {
+export type ApiLandGreenhouseSettingsUuidGetErrors = {
     /**
      * Forbidden
      */
@@ -3939,33 +2385,33 @@ export type ApiLandGreenhouseSettingsUlidGetErrors = {
     404: ErrorJsonld;
 };
 
-export type ApiLandGreenhouseSettingsUlidGetError = ApiLandGreenhouseSettingsUlidGetErrors[keyof ApiLandGreenhouseSettingsUlidGetErrors];
+export type ApiLandGreenhouseSettingsUuidGetError = ApiLandGreenhouseSettingsUuidGetErrors[keyof ApiLandGreenhouseSettingsUuidGetErrors];
 
-export type ApiLandGreenhouseSettingsUlidGetResponses = {
+export type ApiLandGreenhouseSettingsUuidGetResponses = {
     /**
      * LandGreenhouseSetting resource
      */
-    200: LandGreenhouseSettingJsonldLandGreenhouseSettingGet;
+    200: LandGreenhouseSettingJsonld;
 };
 
-export type ApiLandGreenhouseSettingsUlidGetResponse = ApiLandGreenhouseSettingsUlidGetResponses[keyof ApiLandGreenhouseSettingsUlidGetResponses];
+export type ApiLandGreenhouseSettingsUuidGetResponse = ApiLandGreenhouseSettingsUuidGetResponses[keyof ApiLandGreenhouseSettingsUuidGetResponses];
 
-export type ApiLandGreenhouseSettingsUlidPatchData = {
+export type ApiLandGreenhouseSettingsUuidPatchData = {
     /**
      * The updated LandGreenhouseSetting resource
      */
-    body: LandGreenhouseSettingLandGreenhouseSettingPatchLandGreenhouseSettingPatchInputJsonMergePatch;
+    body: LandGreenhouseSettingLandGreenhouseSettingPatchJsonMergePatch;
     path: {
         /**
          * LandGreenhouseSetting identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_greenhouse_settings/{ulid}';
+    url: '/api/land_greenhouse_settings/{uuid}';
 };
 
-export type ApiLandGreenhouseSettingsUlidPatchErrors = {
+export type ApiLandGreenhouseSettingsUuidPatchErrors = {
     /**
      * Invalid input
      */
@@ -3984,16 +2430,16 @@ export type ApiLandGreenhouseSettingsUlidPatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiLandGreenhouseSettingsUlidPatchError = ApiLandGreenhouseSettingsUlidPatchErrors[keyof ApiLandGreenhouseSettingsUlidPatchErrors];
+export type ApiLandGreenhouseSettingsUuidPatchError = ApiLandGreenhouseSettingsUuidPatchErrors[keyof ApiLandGreenhouseSettingsUuidPatchErrors];
 
-export type ApiLandGreenhouseSettingsUlidPatchResponses = {
+export type ApiLandGreenhouseSettingsUuidPatchResponses = {
     /**
      * LandGreenhouseSetting resource updated
      */
-    200: LandGreenhouseSettingJsonldLandGreenhouseSettingPatchLandGreenhouseSettingPatchOutput;
+    200: LandGreenhouseSettingJsonld;
 };
 
-export type ApiLandGreenhouseSettingsUlidPatchResponse = ApiLandGreenhouseSettingsUlidPatchResponses[keyof ApiLandGreenhouseSettingsUlidPatchResponses];
+export type ApiLandGreenhouseSettingsUuidPatchResponse = ApiLandGreenhouseSettingsUuidPatchResponses[keyof ApiLandGreenhouseSettingsUuidPatchResponses];
 
 export type ApiLandHarvestEntriesGetCollectionData = {
     body?: never;
@@ -4038,10 +2484,10 @@ export type ApiLandHarvestEntriesGetCollectionError = ApiLandHarvestEntriesGetCo
 
 export type ApiLandHarvestEntriesGetCollectionResponses = {
     /**
-     * LandHarvestEntry.jsonld-land_harvest_entry.collection collection.
+     * LandHarvestEntry.jsonld collection.
      */
     200: HydraCollectionBaseSchema & {
-        member: Array<LandHarvestEntryJsonldLandHarvestEntryCollection>;
+        member: Array<LandHarvestEntryJsonld>;
     };
 };
 
@@ -4051,7 +2497,7 @@ export type ApiLandHarvestEntriesPostData = {
     /**
      * The new LandHarvestEntry resource
      */
-    body: LandHarvestEntryLandHarvestEntryPostLandHarvestEntryPostInput;
+    body: LandHarvestEntryLandHarvestEntryPost;
     path?: never;
     query?: never;
     url: '/api/land_harvest_entries';
@@ -4074,24 +2520,24 @@ export type ApiLandHarvestEntriesPostResponses = {
     /**
      * LandHarvestEntry resource created
      */
-    201: LandHarvestEntryJsonldLandHarvestEntryPostLandHarvestEntryPostOutput;
+    201: LandHarvestEntryJsonld;
 };
 
 export type ApiLandHarvestEntriesPostResponse = ApiLandHarvestEntriesPostResponses[keyof ApiLandHarvestEntriesPostResponses];
 
-export type ApiLandHarvestEntriesUlidDeleteData = {
+export type ApiLandHarvestEntriesUuidDeleteData = {
     body?: never;
     path: {
         /**
          * LandHarvestEntry identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_harvest_entries/{ulid}';
+    url: '/api/land_harvest_entries/{uuid}';
 };
 
-export type ApiLandHarvestEntriesUlidDeleteErrors = {
+export type ApiLandHarvestEntriesUuidDeleteErrors = {
     /**
      * Forbidden
      */
@@ -4102,30 +2548,30 @@ export type ApiLandHarvestEntriesUlidDeleteErrors = {
     404: ErrorJsonld;
 };
 
-export type ApiLandHarvestEntriesUlidDeleteError = ApiLandHarvestEntriesUlidDeleteErrors[keyof ApiLandHarvestEntriesUlidDeleteErrors];
+export type ApiLandHarvestEntriesUuidDeleteError = ApiLandHarvestEntriesUuidDeleteErrors[keyof ApiLandHarvestEntriesUuidDeleteErrors];
 
-export type ApiLandHarvestEntriesUlidDeleteResponses = {
+export type ApiLandHarvestEntriesUuidDeleteResponses = {
     /**
      * LandHarvestEntry resource deleted
      */
     204: void;
 };
 
-export type ApiLandHarvestEntriesUlidDeleteResponse = ApiLandHarvestEntriesUlidDeleteResponses[keyof ApiLandHarvestEntriesUlidDeleteResponses];
+export type ApiLandHarvestEntriesUuidDeleteResponse = ApiLandHarvestEntriesUuidDeleteResponses[keyof ApiLandHarvestEntriesUuidDeleteResponses];
 
-export type ApiLandHarvestEntriesUlidGetData = {
+export type ApiLandHarvestEntriesUuidGetData = {
     body?: never;
     path: {
         /**
          * LandHarvestEntry identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_harvest_entries/{ulid}';
+    url: '/api/land_harvest_entries/{uuid}';
 };
 
-export type ApiLandHarvestEntriesUlidGetErrors = {
+export type ApiLandHarvestEntriesUuidGetErrors = {
     /**
      * Forbidden
      */
@@ -4136,33 +2582,33 @@ export type ApiLandHarvestEntriesUlidGetErrors = {
     404: ErrorJsonld;
 };
 
-export type ApiLandHarvestEntriesUlidGetError = ApiLandHarvestEntriesUlidGetErrors[keyof ApiLandHarvestEntriesUlidGetErrors];
+export type ApiLandHarvestEntriesUuidGetError = ApiLandHarvestEntriesUuidGetErrors[keyof ApiLandHarvestEntriesUuidGetErrors];
 
-export type ApiLandHarvestEntriesUlidGetResponses = {
+export type ApiLandHarvestEntriesUuidGetResponses = {
     /**
      * LandHarvestEntry resource
      */
-    200: LandHarvestEntryJsonldLandHarvestEntryGet;
+    200: LandHarvestEntryJsonld;
 };
 
-export type ApiLandHarvestEntriesUlidGetResponse = ApiLandHarvestEntriesUlidGetResponses[keyof ApiLandHarvestEntriesUlidGetResponses];
+export type ApiLandHarvestEntriesUuidGetResponse = ApiLandHarvestEntriesUuidGetResponses[keyof ApiLandHarvestEntriesUuidGetResponses];
 
-export type ApiLandHarvestEntriesUlidPatchData = {
+export type ApiLandHarvestEntriesUuidPatchData = {
     /**
      * The updated LandHarvestEntry resource
      */
-    body: LandHarvestEntryLandHarvestEntryPatchLandHarvestEntryPatchInputJsonMergePatch;
+    body: LandHarvestEntryLandHarvestEntryPatchJsonMergePatch;
     path: {
         /**
          * LandHarvestEntry identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_harvest_entries/{ulid}';
+    url: '/api/land_harvest_entries/{uuid}';
 };
 
-export type ApiLandHarvestEntriesUlidPatchErrors = {
+export type ApiLandHarvestEntriesUuidPatchErrors = {
     /**
      * Invalid input
      */
@@ -4181,16 +2627,16 @@ export type ApiLandHarvestEntriesUlidPatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiLandHarvestEntriesUlidPatchError = ApiLandHarvestEntriesUlidPatchErrors[keyof ApiLandHarvestEntriesUlidPatchErrors];
+export type ApiLandHarvestEntriesUuidPatchError = ApiLandHarvestEntriesUuidPatchErrors[keyof ApiLandHarvestEntriesUuidPatchErrors];
 
-export type ApiLandHarvestEntriesUlidPatchResponses = {
+export type ApiLandHarvestEntriesUuidPatchResponses = {
     /**
      * LandHarvestEntry resource updated
      */
-    200: LandHarvestEntryJsonldLandHarvestEntryPatchLandHarvestEntryPatchOutput;
+    200: LandHarvestEntryJsonld;
 };
 
-export type ApiLandHarvestEntriesUlidPatchResponse = ApiLandHarvestEntriesUlidPatchResponses[keyof ApiLandHarvestEntriesUlidPatchResponses];
+export type ApiLandHarvestEntriesUuidPatchResponse = ApiLandHarvestEntriesUuidPatchResponses[keyof ApiLandHarvestEntriesUuidPatchResponses];
 
 export type ApiLandMembersGetCollectionData = {
     body?: never;
@@ -4227,10 +2673,10 @@ export type ApiLandMembersGetCollectionError = ApiLandMembersGetCollectionErrors
 
 export type ApiLandMembersGetCollectionResponses = {
     /**
-     * LandMember.jsonld-land_member.collection collection.
+     * LandMember.jsonld collection.
      */
     200: HydraCollectionBaseSchema & {
-        member: Array<LandMemberJsonldLandMemberCollection>;
+        member: Array<LandMemberJsonld>;
     };
 };
 
@@ -4265,24 +2711,24 @@ export type LandMemberMeResponses = {
     /**
      * LandMember resource
      */
-    200: LandMemberJsonldLandMemberMe;
+    200: LandMemberJsonld;
 };
 
 export type LandMemberMeResponse = LandMemberMeResponses[keyof LandMemberMeResponses];
 
-export type ApiLandMembersUlidDeleteData = {
+export type ApiLandMembersUuidDeleteData = {
     body?: never;
     path: {
         /**
          * LandMember identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_members/{ulid}';
+    url: '/api/land_members/{uuid}';
 };
 
-export type ApiLandMembersUlidDeleteErrors = {
+export type ApiLandMembersUuidDeleteErrors = {
     /**
      * Forbidden
      */
@@ -4293,30 +2739,30 @@ export type ApiLandMembersUlidDeleteErrors = {
     404: ErrorJsonld;
 };
 
-export type ApiLandMembersUlidDeleteError = ApiLandMembersUlidDeleteErrors[keyof ApiLandMembersUlidDeleteErrors];
+export type ApiLandMembersUuidDeleteError = ApiLandMembersUuidDeleteErrors[keyof ApiLandMembersUuidDeleteErrors];
 
-export type ApiLandMembersUlidDeleteResponses = {
+export type ApiLandMembersUuidDeleteResponses = {
     /**
      * LandMember resource deleted
      */
     204: void;
 };
 
-export type ApiLandMembersUlidDeleteResponse = ApiLandMembersUlidDeleteResponses[keyof ApiLandMembersUlidDeleteResponses];
+export type ApiLandMembersUuidDeleteResponse = ApiLandMembersUuidDeleteResponses[keyof ApiLandMembersUuidDeleteResponses];
 
-export type ApiLandMembersUlidGetData = {
+export type ApiLandMembersUuidGetData = {
     body?: never;
     path: {
         /**
          * LandMember identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_members/{ulid}';
+    url: '/api/land_members/{uuid}';
 };
 
-export type ApiLandMembersUlidGetErrors = {
+export type ApiLandMembersUuidGetErrors = {
     /**
      * Forbidden
      */
@@ -4327,33 +2773,33 @@ export type ApiLandMembersUlidGetErrors = {
     404: ErrorJsonld;
 };
 
-export type ApiLandMembersUlidGetError = ApiLandMembersUlidGetErrors[keyof ApiLandMembersUlidGetErrors];
+export type ApiLandMembersUuidGetError = ApiLandMembersUuidGetErrors[keyof ApiLandMembersUuidGetErrors];
 
-export type ApiLandMembersUlidGetResponses = {
+export type ApiLandMembersUuidGetResponses = {
     /**
      * LandMember resource
      */
-    200: LandMemberJsonldLandMemberGet;
+    200: LandMemberJsonld;
 };
 
-export type ApiLandMembersUlidGetResponse = ApiLandMembersUlidGetResponses[keyof ApiLandMembersUlidGetResponses];
+export type ApiLandMembersUuidGetResponse = ApiLandMembersUuidGetResponses[keyof ApiLandMembersUuidGetResponses];
 
-export type ApiLandMembersUlidPatchData = {
+export type ApiLandMembersUuidPatchData = {
     /**
      * The updated LandMember resource
      */
-    body: LandMemberLandMemberPatchLandMemberPatchInputJsonMergePatch;
+    body: LandMemberLandMemberPatchJsonMergePatch;
     path: {
         /**
          * LandMember identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_members/{ulid}';
+    url: '/api/land_members/{uuid}';
 };
 
-export type ApiLandMembersUlidPatchErrors = {
+export type ApiLandMembersUuidPatchErrors = {
     /**
      * Invalid input
      */
@@ -4372,16 +2818,16 @@ export type ApiLandMembersUlidPatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiLandMembersUlidPatchError = ApiLandMembersUlidPatchErrors[keyof ApiLandMembersUlidPatchErrors];
+export type ApiLandMembersUuidPatchError = ApiLandMembersUuidPatchErrors[keyof ApiLandMembersUuidPatchErrors];
 
-export type ApiLandMembersUlidPatchResponses = {
+export type ApiLandMembersUuidPatchResponses = {
     /**
      * LandMember resource updated
      */
-    200: LandMemberJsonldLandMemberPatchLandMemberPatchOutput;
+    200: LandMemberJsonld;
 };
 
-export type ApiLandMembersUlidPatchResponse = ApiLandMembersUlidPatchResponses[keyof ApiLandMembersUlidPatchResponses];
+export type ApiLandMembersUuidPatchResponse = ApiLandMembersUuidPatchResponses[keyof ApiLandMembersUuidPatchResponses];
 
 export type ApiLandMemberInvitationsGetCollectionData = {
     body?: never;
@@ -4418,10 +2864,10 @@ export type ApiLandMemberInvitationsGetCollectionError = ApiLandMemberInvitation
 
 export type ApiLandMemberInvitationsGetCollectionResponses = {
     /**
-     * LandMemberInvitation.jsonld-land_member_invitation.collection collection.
+     * LandMemberInvitation.jsonld collection.
      */
     200: HydraCollectionBaseSchema & {
-        member: Array<LandMemberInvitationJsonldLandMemberInvitationCollection>;
+        member: Array<LandMemberInvitationJsonld>;
     };
 };
 
@@ -4431,7 +2877,7 @@ export type ApiLandMemberInvitationsPostData = {
     /**
      * The new LandMemberInvitation resource
      */
-    body: LandMemberInvitationLandMemberInvitationPostLandMemberInvitationPostInput;
+    body: LandMemberInvitationLandMemberInvitationPost;
     path?: never;
     query?: never;
     url: '/api/land_member_invitations';
@@ -4454,7 +2900,7 @@ export type ApiLandMemberInvitationsPostResponses = {
     /**
      * LandMemberInvitation resource created
      */
-    201: LandMemberInvitationJsonldLandMemberInvitationPostLandMemberInvitationPostOutput;
+    201: LandMemberInvitationJsonld;
 };
 
 export type ApiLandMemberInvitationsPostResponse = ApiLandMemberInvitationsPostResponses[keyof ApiLandMemberInvitationsPostResponses];
@@ -4479,6 +2925,9 @@ export type ApiLandMemberInvitationsbyEmailGetCollectionData = {
          * Filter by email
          */
         email: string;
+        /**
+         * Filter by state
+         */
         state?: string;
         'state[]'?: Array<string>;
     };
@@ -4496,10 +2945,10 @@ export type ApiLandMemberInvitationsbyEmailGetCollectionError = ApiLandMemberInv
 
 export type ApiLandMemberInvitationsbyEmailGetCollectionResponses = {
     /**
-     * LandMemberInvitation.jsonld-land_member_invitation.collection-by-email collection.
+     * LandMemberInvitation.jsonld collection.
      */
     200: HydraCollectionBaseSchema & {
-        member: Array<LandMemberInvitationJsonldLandMemberInvitationCollectionByEmail>;
+        member: Array<LandMemberInvitationJsonld>;
     };
 };
 
@@ -4514,7 +2963,7 @@ export type LandMemberInvitationCheckEmailUnicityData = {
          */
         email: string;
         /**
-         * The land IRI to check against
+         * The uuid of the land to check against
          */
         land: string;
     };
@@ -4549,19 +2998,19 @@ export type LandMemberInvitationCheckEmailUnicityResponses = {
 
 export type LandMemberInvitationCheckEmailUnicityResponse = LandMemberInvitationCheckEmailUnicityResponses[keyof LandMemberInvitationCheckEmailUnicityResponses];
 
-export type ApiLandMemberInvitationsUlidDeleteData = {
+export type ApiLandMemberInvitationsUuidDeleteData = {
     body?: never;
     path: {
         /**
          * LandMemberInvitation identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_member_invitations/{ulid}';
+    url: '/api/land_member_invitations/{uuid}';
 };
 
-export type ApiLandMemberInvitationsUlidDeleteErrors = {
+export type ApiLandMemberInvitationsUuidDeleteErrors = {
     /**
      * Forbidden
      */
@@ -4572,30 +3021,30 @@ export type ApiLandMemberInvitationsUlidDeleteErrors = {
     404: ErrorJsonld;
 };
 
-export type ApiLandMemberInvitationsUlidDeleteError = ApiLandMemberInvitationsUlidDeleteErrors[keyof ApiLandMemberInvitationsUlidDeleteErrors];
+export type ApiLandMemberInvitationsUuidDeleteError = ApiLandMemberInvitationsUuidDeleteErrors[keyof ApiLandMemberInvitationsUuidDeleteErrors];
 
-export type ApiLandMemberInvitationsUlidDeleteResponses = {
+export type ApiLandMemberInvitationsUuidDeleteResponses = {
     /**
      * LandMemberInvitation resource deleted
      */
     204: void;
 };
 
-export type ApiLandMemberInvitationsUlidDeleteResponse = ApiLandMemberInvitationsUlidDeleteResponses[keyof ApiLandMemberInvitationsUlidDeleteResponses];
+export type ApiLandMemberInvitationsUuidDeleteResponse = ApiLandMemberInvitationsUuidDeleteResponses[keyof ApiLandMemberInvitationsUuidDeleteResponses];
 
-export type ApiLandMemberInvitationsUlidGetData = {
+export type ApiLandMemberInvitationsUuidGetData = {
     body?: never;
     path: {
         /**
          * LandMemberInvitation identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_member_invitations/{ulid}';
+    url: '/api/land_member_invitations/{uuid}';
 };
 
-export type ApiLandMemberInvitationsUlidGetErrors = {
+export type ApiLandMemberInvitationsUuidGetErrors = {
     /**
      * Forbidden
      */
@@ -4606,33 +3055,33 @@ export type ApiLandMemberInvitationsUlidGetErrors = {
     404: ErrorJsonld;
 };
 
-export type ApiLandMemberInvitationsUlidGetError = ApiLandMemberInvitationsUlidGetErrors[keyof ApiLandMemberInvitationsUlidGetErrors];
+export type ApiLandMemberInvitationsUuidGetError = ApiLandMemberInvitationsUuidGetErrors[keyof ApiLandMemberInvitationsUuidGetErrors];
 
-export type ApiLandMemberInvitationsUlidGetResponses = {
+export type ApiLandMemberInvitationsUuidGetResponses = {
     /**
      * LandMemberInvitation resource
      */
-    200: LandMemberInvitationJsonldLandMemberInvitationGet;
+    200: LandMemberInvitationJsonld;
 };
 
-export type ApiLandMemberInvitationsUlidGetResponse = ApiLandMemberInvitationsUlidGetResponses[keyof ApiLandMemberInvitationsUlidGetResponses];
+export type ApiLandMemberInvitationsUuidGetResponse = ApiLandMemberInvitationsUuidGetResponses[keyof ApiLandMemberInvitationsUuidGetResponses];
 
-export type ApiLandMemberInvitationsUlidPatchData = {
+export type ApiLandMemberInvitationsUuidPatchData = {
     /**
      * The updated LandMemberInvitation resource
      */
-    body: LandMemberInvitationLandMemberInvitationPatchLandMemberInvitationPatchInputJsonMergePatch;
+    body: LandMemberInvitationLandMemberInvitationPatchJsonMergePatch;
     path: {
         /**
          * LandMemberInvitation identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_member_invitations/{ulid}';
+    url: '/api/land_member_invitations/{uuid}';
 };
 
-export type ApiLandMemberInvitationsUlidPatchErrors = {
+export type ApiLandMemberInvitationsUuidPatchErrors = {
     /**
      * Invalid input
      */
@@ -4651,30 +3100,27 @@ export type ApiLandMemberInvitationsUlidPatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiLandMemberInvitationsUlidPatchError = ApiLandMemberInvitationsUlidPatchErrors[keyof ApiLandMemberInvitationsUlidPatchErrors];
+export type ApiLandMemberInvitationsUuidPatchError = ApiLandMemberInvitationsUuidPatchErrors[keyof ApiLandMemberInvitationsUuidPatchErrors];
 
-export type ApiLandMemberInvitationsUlidPatchResponses = {
+export type ApiLandMemberInvitationsUuidPatchResponses = {
     /**
      * LandMemberInvitation resource updated
      */
-    200: LandMemberInvitationJsonldLandMemberInvitationPatchLandMemberInvitationPatchOutput;
+    200: LandMemberInvitationJsonld;
 };
 
-export type ApiLandMemberInvitationsUlidPatchResponse = ApiLandMemberInvitationsUlidPatchResponses[keyof ApiLandMemberInvitationsUlidPatchResponses];
+export type ApiLandMemberInvitationsUuidPatchResponse = ApiLandMemberInvitationsUuidPatchResponses[keyof ApiLandMemberInvitationsUuidPatchResponses];
 
 export type LandMemberInvitationAcceptData = {
-    /**
-     * The updated LandMemberInvitation resource
-     */
-    body: LandMemberInvitationLandMemberInvitationAcceptLandMemberInvitationAcceptInputJsonMergePatch;
+    body?: never;
     path: {
         /**
          * LandMemberInvitation identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_member_invitations/{ulid}/accept';
+    url: '/api/land_member_invitations/{uuid}/accept';
 };
 
 export type LandMemberInvitationAcceptErrors = {
@@ -4702,24 +3148,21 @@ export type LandMemberInvitationAcceptResponses = {
     /**
      * LandMemberInvitation resource updated
      */
-    200: LandMemberInvitationJsonldLandMemberInvitationAcceptLandMemberInvitationAcceptOutput;
+    200: LandMemberInvitationJsonld;
 };
 
 export type LandMemberInvitationAcceptResponse = LandMemberInvitationAcceptResponses[keyof LandMemberInvitationAcceptResponses];
 
 export type LandMemberInvitationRefuseData = {
-    /**
-     * The updated LandMemberInvitation resource
-     */
-    body: LandMemberInvitationLandMemberInvitationRefuseLandMemberInvitationRefuseInputJsonMergePatch;
+    body?: never;
     path: {
         /**
          * LandMemberInvitation identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_member_invitations/{ulid}/refuse';
+    url: '/api/land_member_invitations/{uuid}/refuse';
 };
 
 export type LandMemberInvitationRefuseErrors = {
@@ -4747,24 +3190,24 @@ export type LandMemberInvitationRefuseResponses = {
     /**
      * LandMemberInvitation resource updated
      */
-    200: LandMemberInvitationJsonldLandMemberInvitationRefuseLandMemberInvitationRefuseOutput;
+    200: LandMemberInvitationJsonld;
 };
 
 export type LandMemberInvitationRefuseResponse = LandMemberInvitationRefuseResponses[keyof LandMemberInvitationRefuseResponses];
 
-export type ApiLandMemberSettingsUlidGetData = {
+export type ApiLandMemberSettingsUuidGetData = {
     body?: never;
     path: {
         /**
          * LandMemberSetting identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_member_settings/{ulid}';
+    url: '/api/land_member_settings/{uuid}';
 };
 
-export type ApiLandMemberSettingsUlidGetErrors = {
+export type ApiLandMemberSettingsUuidGetErrors = {
     /**
      * Forbidden
      */
@@ -4775,33 +3218,33 @@ export type ApiLandMemberSettingsUlidGetErrors = {
     404: ErrorJsonld;
 };
 
-export type ApiLandMemberSettingsUlidGetError = ApiLandMemberSettingsUlidGetErrors[keyof ApiLandMemberSettingsUlidGetErrors];
+export type ApiLandMemberSettingsUuidGetError = ApiLandMemberSettingsUuidGetErrors[keyof ApiLandMemberSettingsUuidGetErrors];
 
-export type ApiLandMemberSettingsUlidGetResponses = {
+export type ApiLandMemberSettingsUuidGetResponses = {
     /**
      * LandMemberSetting resource
      */
-    200: LandMemberSettingJsonldLandMemberSettingGet;
+    200: LandMemberSettingJsonld;
 };
 
-export type ApiLandMemberSettingsUlidGetResponse = ApiLandMemberSettingsUlidGetResponses[keyof ApiLandMemberSettingsUlidGetResponses];
+export type ApiLandMemberSettingsUuidGetResponse = ApiLandMemberSettingsUuidGetResponses[keyof ApiLandMemberSettingsUuidGetResponses];
 
-export type ApiLandMemberSettingsUlidPatchData = {
+export type ApiLandMemberSettingsUuidPatchData = {
     /**
      * The updated LandMemberSetting resource
      */
-    body: LandMemberSettingLandMemberSettingPatchLandMemberSettingPatchInputJsonMergePatch;
+    body: LandMemberSettingLandMemberSettingPatchJsonMergePatch;
     path: {
         /**
          * LandMemberSetting identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_member_settings/{ulid}';
+    url: '/api/land_member_settings/{uuid}';
 };
 
-export type ApiLandMemberSettingsUlidPatchErrors = {
+export type ApiLandMemberSettingsUuidPatchErrors = {
     /**
      * Invalid input
      */
@@ -4820,16 +3263,16 @@ export type ApiLandMemberSettingsUlidPatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiLandMemberSettingsUlidPatchError = ApiLandMemberSettingsUlidPatchErrors[keyof ApiLandMemberSettingsUlidPatchErrors];
+export type ApiLandMemberSettingsUuidPatchError = ApiLandMemberSettingsUuidPatchErrors[keyof ApiLandMemberSettingsUuidPatchErrors];
 
-export type ApiLandMemberSettingsUlidPatchResponses = {
+export type ApiLandMemberSettingsUuidPatchResponses = {
     /**
      * LandMemberSetting resource updated
      */
-    200: LandMemberSettingJsonldLandMemberSettingPatchLandMemberSettingPatchOutput;
+    200: LandMemberSettingJsonld;
 };
 
-export type ApiLandMemberSettingsUlidPatchResponse = ApiLandMemberSettingsUlidPatchResponses[keyof ApiLandMemberSettingsUlidPatchResponses];
+export type ApiLandMemberSettingsUuidPatchResponse = ApiLandMemberSettingsUuidPatchResponses[keyof ApiLandMemberSettingsUuidPatchResponses];
 
 export type ApiLandProposalsGetCollectionData = {
     body?: never;
@@ -4851,6 +3294,9 @@ export type ApiLandProposalsGetCollectionData = {
          * Filter by land using its IRI.
          */
         land: string;
+        /**
+         * Filter by state
+         */
         state?: string;
         'state[]'?: Array<string>;
         'order[archivedAt]'?: 'asc' | 'desc';
@@ -4878,10 +3324,10 @@ export type ApiLandProposalsGetCollectionError = ApiLandProposalsGetCollectionEr
 
 export type ApiLandProposalsGetCollectionResponses = {
     /**
-     * LandProposal.jsonld-land_proposal.collection collection.
+     * LandProposal.jsonld collection.
      */
     200: HydraCollectionBaseSchema & {
-        member: Array<LandProposalJsonldLandProposalCollection>;
+        member: Array<LandProposalJsonld>;
     };
 };
 
@@ -4891,7 +3337,7 @@ export type ApiLandProposalsPostData = {
     /**
      * The new LandProposal resource
      */
-    body: LandProposalLandProposalPostLandProposalPostInput;
+    body: LandProposalLandProposalPost;
     path?: never;
     query?: never;
     url: '/api/land_proposals';
@@ -4914,7 +3360,7 @@ export type ApiLandProposalsPostResponses = {
     /**
      * LandProposal resource created
      */
-    201: LandProposalJsonldLandProposalPostLandProposalPostOutput;
+    201: LandProposalJsonld;
 };
 
 export type ApiLandProposalsPostResponse = ApiLandProposalsPostResponses[keyof ApiLandProposalsPostResponses];
@@ -4935,6 +3381,9 @@ export type LandProposalCollectionPublicData = {
          * Enable or disable pagination
          */
         pagination?: boolean;
+        /**
+         * Filter by preferred interaction mode
+         */
         preferredInteractionMode?: string;
         'preferredInteractionMode[]'?: Array<string>;
         /**
@@ -4966,28 +3415,28 @@ export type LandProposalCollectionPublicError = LandProposalCollectionPublicErro
 
 export type LandProposalCollectionPublicResponses = {
     /**
-     * LandProposal.jsonld-land_proposal.collection-public collection.
+     * LandProposal.jsonld collection.
      */
     200: HydraCollectionBaseSchema & {
-        member: Array<LandProposalJsonldLandProposalCollectionPublic>;
+        member: Array<LandProposalJsonld>;
     };
 };
 
 export type LandProposalCollectionPublicResponse = LandProposalCollectionPublicResponses[keyof LandProposalCollectionPublicResponses];
 
-export type ApiLandProposalsUlidDeleteData = {
+export type ApiLandProposalsUuidDeleteData = {
     body?: never;
     path: {
         /**
          * LandProposal identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_proposals/{ulid}';
+    url: '/api/land_proposals/{uuid}';
 };
 
-export type ApiLandProposalsUlidDeleteErrors = {
+export type ApiLandProposalsUuidDeleteErrors = {
     /**
      * Forbidden
      */
@@ -4998,30 +3447,30 @@ export type ApiLandProposalsUlidDeleteErrors = {
     404: ErrorJsonld;
 };
 
-export type ApiLandProposalsUlidDeleteError = ApiLandProposalsUlidDeleteErrors[keyof ApiLandProposalsUlidDeleteErrors];
+export type ApiLandProposalsUuidDeleteError = ApiLandProposalsUuidDeleteErrors[keyof ApiLandProposalsUuidDeleteErrors];
 
-export type ApiLandProposalsUlidDeleteResponses = {
+export type ApiLandProposalsUuidDeleteResponses = {
     /**
      * LandProposal resource deleted
      */
     204: void;
 };
 
-export type ApiLandProposalsUlidDeleteResponse = ApiLandProposalsUlidDeleteResponses[keyof ApiLandProposalsUlidDeleteResponses];
+export type ApiLandProposalsUuidDeleteResponse = ApiLandProposalsUuidDeleteResponses[keyof ApiLandProposalsUuidDeleteResponses];
 
-export type ApiLandProposalsUlidGetData = {
+export type ApiLandProposalsUuidGetData = {
     body?: never;
     path: {
         /**
          * LandProposal identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_proposals/{ulid}';
+    url: '/api/land_proposals/{uuid}';
 };
 
-export type ApiLandProposalsUlidGetErrors = {
+export type ApiLandProposalsUuidGetErrors = {
     /**
      * Forbidden
      */
@@ -5032,33 +3481,33 @@ export type ApiLandProposalsUlidGetErrors = {
     404: ErrorJsonld;
 };
 
-export type ApiLandProposalsUlidGetError = ApiLandProposalsUlidGetErrors[keyof ApiLandProposalsUlidGetErrors];
+export type ApiLandProposalsUuidGetError = ApiLandProposalsUuidGetErrors[keyof ApiLandProposalsUuidGetErrors];
 
-export type ApiLandProposalsUlidGetResponses = {
+export type ApiLandProposalsUuidGetResponses = {
     /**
      * LandProposal resource
      */
-    200: LandProposalJsonldLandProposalGet;
+    200: LandProposalJsonld;
 };
 
-export type ApiLandProposalsUlidGetResponse = ApiLandProposalsUlidGetResponses[keyof ApiLandProposalsUlidGetResponses];
+export type ApiLandProposalsUuidGetResponse = ApiLandProposalsUuidGetResponses[keyof ApiLandProposalsUuidGetResponses];
 
-export type ApiLandProposalsUlidPatchData = {
+export type ApiLandProposalsUuidPatchData = {
     /**
      * The updated LandProposal resource
      */
-    body: LandProposalLandProposalPatchLandProposalPatchInputJsonMergePatch;
+    body: LandProposalLandProposalPatchJsonMergePatch;
     path: {
         /**
          * LandProposal identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_proposals/{ulid}';
+    url: '/api/land_proposals/{uuid}';
 };
 
-export type ApiLandProposalsUlidPatchErrors = {
+export type ApiLandProposalsUuidPatchErrors = {
     /**
      * Invalid input
      */
@@ -5077,33 +3526,30 @@ export type ApiLandProposalsUlidPatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiLandProposalsUlidPatchError = ApiLandProposalsUlidPatchErrors[keyof ApiLandProposalsUlidPatchErrors];
+export type ApiLandProposalsUuidPatchError = ApiLandProposalsUuidPatchErrors[keyof ApiLandProposalsUuidPatchErrors];
 
-export type ApiLandProposalsUlidPatchResponses = {
+export type ApiLandProposalsUuidPatchResponses = {
     /**
      * LandProposal resource updated
      */
-    200: LandProposalJsonldLandProposalPatchLandProposalPatchOutput;
+    200: LandProposalJsonld;
 };
 
-export type ApiLandProposalsUlidPatchResponse = ApiLandProposalsUlidPatchResponses[keyof ApiLandProposalsUlidPatchResponses];
+export type ApiLandProposalsUuidPatchResponse = ApiLandProposalsUuidPatchResponses[keyof ApiLandProposalsUuidPatchResponses];
 
-export type ApiLandProposalsUlidarchivePatchData = {
-    /**
-     * The updated LandProposal resource
-     */
-    body: LandProposalLandProposalArchiveLandProposalArchiveInputJsonMergePatch;
+export type ApiLandProposalsUuidarchivePatchData = {
+    body?: never;
     path: {
         /**
          * LandProposal identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_proposals/{ulid}/archive';
+    url: '/api/land_proposals/{uuid}/archive';
 };
 
-export type ApiLandProposalsUlidarchivePatchErrors = {
+export type ApiLandProposalsUuidarchivePatchErrors = {
     /**
      * Invalid input
      */
@@ -5122,33 +3568,30 @@ export type ApiLandProposalsUlidarchivePatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiLandProposalsUlidarchivePatchError = ApiLandProposalsUlidarchivePatchErrors[keyof ApiLandProposalsUlidarchivePatchErrors];
+export type ApiLandProposalsUuidarchivePatchError = ApiLandProposalsUuidarchivePatchErrors[keyof ApiLandProposalsUuidarchivePatchErrors];
 
-export type ApiLandProposalsUlidarchivePatchResponses = {
+export type ApiLandProposalsUuidarchivePatchResponses = {
     /**
      * LandProposal resource updated
      */
-    200: LandProposalJsonldLandProposalArchiveLandProposalArchiveOutput;
+    200: LandProposalJsonld;
 };
 
-export type ApiLandProposalsUlidarchivePatchResponse = ApiLandProposalsUlidarchivePatchResponses[keyof ApiLandProposalsUlidarchivePatchResponses];
+export type ApiLandProposalsUuidarchivePatchResponse = ApiLandProposalsUuidarchivePatchResponses[keyof ApiLandProposalsUuidarchivePatchResponses];
 
-export type ApiLandProposalsUlidpublishPatchData = {
-    /**
-     * The updated LandProposal resource
-     */
-    body: LandProposalLandProposalPublishLandProposalPublishInputJsonMergePatch;
+export type ApiLandProposalsUuidpublishPatchData = {
+    body?: never;
     path: {
         /**
          * LandProposal identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_proposals/{ulid}/publish';
+    url: '/api/land_proposals/{uuid}/publish';
 };
 
-export type ApiLandProposalsUlidpublishPatchErrors = {
+export type ApiLandProposalsUuidpublishPatchErrors = {
     /**
      * Invalid input
      */
@@ -5167,16 +3610,16 @@ export type ApiLandProposalsUlidpublishPatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiLandProposalsUlidpublishPatchError = ApiLandProposalsUlidpublishPatchErrors[keyof ApiLandProposalsUlidpublishPatchErrors];
+export type ApiLandProposalsUuidpublishPatchError = ApiLandProposalsUuidpublishPatchErrors[keyof ApiLandProposalsUuidpublishPatchErrors];
 
-export type ApiLandProposalsUlidpublishPatchResponses = {
+export type ApiLandProposalsUuidpublishPatchResponses = {
     /**
      * LandProposal resource updated
      */
-    200: LandProposalJsonldLandProposalPublishLandProposalPublishOutput;
+    200: LandProposalJsonld;
 };
 
-export type ApiLandProposalsUlidpublishPatchResponse = ApiLandProposalsUlidpublishPatchResponses[keyof ApiLandProposalsUlidpublishPatchResponses];
+export type ApiLandProposalsUuidpublishPatchResponse = ApiLandProposalsUuidpublishPatchResponses[keyof ApiLandProposalsUuidpublishPatchResponses];
 
 export type ApiLandRequestsGetCollectionData = {
     body?: never;
@@ -5194,6 +3637,9 @@ export type ApiLandRequestsGetCollectionData = {
          * Enable or disable pagination
          */
         pagination?: boolean;
+        /**
+         * Filter by state
+         */
         state?: string;
         'state[]'?: Array<string>;
         'order[archivedAt]'?: 'asc' | 'desc';
@@ -5221,10 +3667,10 @@ export type ApiLandRequestsGetCollectionError = ApiLandRequestsGetCollectionErro
 
 export type ApiLandRequestsGetCollectionResponses = {
     /**
-     * LandRequest.jsonld-land_request.collection collection.
+     * LandRequest.jsonld collection.
      */
     200: HydraCollectionBaseSchema & {
-        member: Array<LandRequestJsonldLandRequestCollection>;
+        member: Array<LandRequestJsonld>;
     };
 };
 
@@ -5234,7 +3680,7 @@ export type ApiLandRequestsPostData = {
     /**
      * The new LandRequest resource
      */
-    body: LandRequestLandRequestPostLandRequestPostInput;
+    body: LandRequestLandRequestPost;
     path?: never;
     query?: never;
     url: '/api/land_requests';
@@ -5261,7 +3707,7 @@ export type ApiLandRequestsPostResponses = {
     /**
      * LandRequest resource created
      */
-    201: LandRequestJsonldLandRequestPostLandRequestPostOutput;
+    201: LandRequestJsonld;
 };
 
 export type ApiLandRequestsPostResponse = ApiLandRequestsPostResponses[keyof ApiLandRequestsPostResponses];
@@ -5307,28 +3753,28 @@ export type ApiLandRequestspublicGetCollectionError = ApiLandRequestspublicGetCo
 
 export type ApiLandRequestspublicGetCollectionResponses = {
     /**
-     * LandRequest.jsonld-land_request.collection-public collection.
+     * LandRequest.jsonld collection.
      */
     200: HydraCollectionBaseSchema & {
-        member: Array<LandRequestJsonldLandRequestCollectionPublic>;
+        member: Array<LandRequestJsonld>;
     };
 };
 
 export type ApiLandRequestspublicGetCollectionResponse = ApiLandRequestspublicGetCollectionResponses[keyof ApiLandRequestspublicGetCollectionResponses];
 
-export type ApiLandRequestsUlidDeleteData = {
+export type ApiLandRequestsUuidDeleteData = {
     body?: never;
     path: {
         /**
          * LandRequest identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_requests/{ulid}';
+    url: '/api/land_requests/{uuid}';
 };
 
-export type ApiLandRequestsUlidDeleteErrors = {
+export type ApiLandRequestsUuidDeleteErrors = {
     /**
      * Forbidden
      */
@@ -5339,30 +3785,30 @@ export type ApiLandRequestsUlidDeleteErrors = {
     404: ErrorJsonld;
 };
 
-export type ApiLandRequestsUlidDeleteError = ApiLandRequestsUlidDeleteErrors[keyof ApiLandRequestsUlidDeleteErrors];
+export type ApiLandRequestsUuidDeleteError = ApiLandRequestsUuidDeleteErrors[keyof ApiLandRequestsUuidDeleteErrors];
 
-export type ApiLandRequestsUlidDeleteResponses = {
+export type ApiLandRequestsUuidDeleteResponses = {
     /**
      * LandRequest resource deleted
      */
     204: void;
 };
 
-export type ApiLandRequestsUlidDeleteResponse = ApiLandRequestsUlidDeleteResponses[keyof ApiLandRequestsUlidDeleteResponses];
+export type ApiLandRequestsUuidDeleteResponse = ApiLandRequestsUuidDeleteResponses[keyof ApiLandRequestsUuidDeleteResponses];
 
-export type ApiLandRequestsUlidGetData = {
+export type ApiLandRequestsUuidGetData = {
     body?: never;
     path: {
         /**
          * LandRequest identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_requests/{ulid}';
+    url: '/api/land_requests/{uuid}';
 };
 
-export type ApiLandRequestsUlidGetErrors = {
+export type ApiLandRequestsUuidGetErrors = {
     /**
      * Forbidden
      */
@@ -5373,33 +3819,33 @@ export type ApiLandRequestsUlidGetErrors = {
     404: ErrorJsonld;
 };
 
-export type ApiLandRequestsUlidGetError = ApiLandRequestsUlidGetErrors[keyof ApiLandRequestsUlidGetErrors];
+export type ApiLandRequestsUuidGetError = ApiLandRequestsUuidGetErrors[keyof ApiLandRequestsUuidGetErrors];
 
-export type ApiLandRequestsUlidGetResponses = {
+export type ApiLandRequestsUuidGetResponses = {
     /**
      * LandRequest resource
      */
-    200: LandRequestJsonldLandRequestGet;
+    200: LandRequestJsonld;
 };
 
-export type ApiLandRequestsUlidGetResponse = ApiLandRequestsUlidGetResponses[keyof ApiLandRequestsUlidGetResponses];
+export type ApiLandRequestsUuidGetResponse = ApiLandRequestsUuidGetResponses[keyof ApiLandRequestsUuidGetResponses];
 
-export type ApiLandRequestsUlidPatchData = {
+export type ApiLandRequestsUuidPatchData = {
     /**
      * The updated LandRequest resource
      */
-    body: LandRequestLandRequestPatchLandRequestPatchInputJsonMergePatch;
+    body: LandRequestLandRequestPatchJsonMergePatch;
     path: {
         /**
          * LandRequest identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_requests/{ulid}';
+    url: '/api/land_requests/{uuid}';
 };
 
-export type ApiLandRequestsUlidPatchErrors = {
+export type ApiLandRequestsUuidPatchErrors = {
     /**
      * Invalid input
      */
@@ -5418,33 +3864,30 @@ export type ApiLandRequestsUlidPatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiLandRequestsUlidPatchError = ApiLandRequestsUlidPatchErrors[keyof ApiLandRequestsUlidPatchErrors];
+export type ApiLandRequestsUuidPatchError = ApiLandRequestsUuidPatchErrors[keyof ApiLandRequestsUuidPatchErrors];
 
-export type ApiLandRequestsUlidPatchResponses = {
+export type ApiLandRequestsUuidPatchResponses = {
     /**
      * LandRequest resource updated
      */
-    200: LandRequestJsonldLandRequestPatchLandRequestPatchOutput;
+    200: LandRequestJsonld;
 };
 
-export type ApiLandRequestsUlidPatchResponse = ApiLandRequestsUlidPatchResponses[keyof ApiLandRequestsUlidPatchResponses];
+export type ApiLandRequestsUuidPatchResponse = ApiLandRequestsUuidPatchResponses[keyof ApiLandRequestsUuidPatchResponses];
 
-export type ApiLandRequestsUlidarchivePatchData = {
-    /**
-     * The updated LandRequest resource
-     */
-    body: LandRequestLandRequestArchiveLandRequestArchiveInputJsonMergePatch;
+export type ApiLandRequestsUuidarchivePatchData = {
+    body?: never;
     path: {
         /**
          * LandRequest identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_requests/{ulid}/archive';
+    url: '/api/land_requests/{uuid}/archive';
 };
 
-export type ApiLandRequestsUlidarchivePatchErrors = {
+export type ApiLandRequestsUuidarchivePatchErrors = {
     /**
      * Invalid input
      */
@@ -5463,33 +3906,30 @@ export type ApiLandRequestsUlidarchivePatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiLandRequestsUlidarchivePatchError = ApiLandRequestsUlidarchivePatchErrors[keyof ApiLandRequestsUlidarchivePatchErrors];
+export type ApiLandRequestsUuidarchivePatchError = ApiLandRequestsUuidarchivePatchErrors[keyof ApiLandRequestsUuidarchivePatchErrors];
 
-export type ApiLandRequestsUlidarchivePatchResponses = {
+export type ApiLandRequestsUuidarchivePatchResponses = {
     /**
      * LandRequest resource updated
      */
-    200: LandRequestJsonldLandRequestArchiveLandRequestArchiveOutput;
+    200: LandRequestJsonld;
 };
 
-export type ApiLandRequestsUlidarchivePatchResponse = ApiLandRequestsUlidarchivePatchResponses[keyof ApiLandRequestsUlidarchivePatchResponses];
+export type ApiLandRequestsUuidarchivePatchResponse = ApiLandRequestsUuidarchivePatchResponses[keyof ApiLandRequestsUuidarchivePatchResponses];
 
-export type ApiLandRequestsUlidpublishPatchData = {
-    /**
-     * The updated LandRequest resource
-     */
-    body: LandRequestLandRequestPublishLandRequestPublishInputJsonMergePatch;
+export type ApiLandRequestsUuidpublishPatchData = {
+    body?: never;
     path: {
         /**
          * LandRequest identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_requests/{ulid}/publish';
+    url: '/api/land_requests/{uuid}/publish';
 };
 
-export type ApiLandRequestsUlidpublishPatchErrors = {
+export type ApiLandRequestsUuidpublishPatchErrors = {
     /**
      * Invalid input
      */
@@ -5508,16 +3948,16 @@ export type ApiLandRequestsUlidpublishPatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiLandRequestsUlidpublishPatchError = ApiLandRequestsUlidpublishPatchErrors[keyof ApiLandRequestsUlidpublishPatchErrors];
+export type ApiLandRequestsUuidpublishPatchError = ApiLandRequestsUuidpublishPatchErrors[keyof ApiLandRequestsUuidpublishPatchErrors];
 
-export type ApiLandRequestsUlidpublishPatchResponses = {
+export type ApiLandRequestsUuidpublishPatchResponses = {
     /**
      * LandRequest resource updated
      */
-    200: LandRequestJsonldLandRequestPublishLandRequestPublishOutput;
+    200: LandRequestJsonld;
 };
 
-export type ApiLandRequestsUlidpublishPatchResponse = ApiLandRequestsUlidpublishPatchResponses[keyof ApiLandRequestsUlidpublishPatchResponses];
+export type ApiLandRequestsUuidpublishPatchResponse = ApiLandRequestsUuidpublishPatchResponses[keyof ApiLandRequestsUuidpublishPatchResponses];
 
 export type ApiLandRolesGetCollectionData = {
     body?: never;
@@ -5556,10 +3996,10 @@ export type ApiLandRolesGetCollectionError = ApiLandRolesGetCollectionErrors[key
 
 export type ApiLandRolesGetCollectionResponses = {
     /**
-     * LandRole.jsonld-land_role.collection collection.
+     * LandRole.jsonld collection.
      */
     200: HydraCollectionBaseSchema & {
-        member: Array<LandRoleJsonldLandRoleCollection>;
+        member: Array<LandRoleJsonld>;
     };
 };
 
@@ -5569,7 +4009,7 @@ export type ApiLandRolesPostData = {
     /**
      * The new LandRole resource
      */
-    body: LandRoleLandRolePostLandRolePostInput;
+    body: LandRoleLandRolePost;
     path?: never;
     query?: never;
     url: '/api/land_roles';
@@ -5592,24 +4032,24 @@ export type ApiLandRolesPostResponses = {
     /**
      * LandRole resource created
      */
-    201: LandRoleJsonldLandRolePostLandRolePostOutput;
+    201: LandRoleJsonld;
 };
 
 export type ApiLandRolesPostResponse = ApiLandRolesPostResponses[keyof ApiLandRolesPostResponses];
 
-export type ApiLandRolesUlidDeleteData = {
+export type ApiLandRolesUuidDeleteData = {
     body?: never;
     path: {
         /**
          * LandRole identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_roles/{ulid}';
+    url: '/api/land_roles/{uuid}';
 };
 
-export type ApiLandRolesUlidDeleteErrors = {
+export type ApiLandRolesUuidDeleteErrors = {
     /**
      * Forbidden
      */
@@ -5620,30 +4060,30 @@ export type ApiLandRolesUlidDeleteErrors = {
     404: ErrorJsonld;
 };
 
-export type ApiLandRolesUlidDeleteError = ApiLandRolesUlidDeleteErrors[keyof ApiLandRolesUlidDeleteErrors];
+export type ApiLandRolesUuidDeleteError = ApiLandRolesUuidDeleteErrors[keyof ApiLandRolesUuidDeleteErrors];
 
-export type ApiLandRolesUlidDeleteResponses = {
+export type ApiLandRolesUuidDeleteResponses = {
     /**
      * LandRole resource deleted
      */
     204: void;
 };
 
-export type ApiLandRolesUlidDeleteResponse = ApiLandRolesUlidDeleteResponses[keyof ApiLandRolesUlidDeleteResponses];
+export type ApiLandRolesUuidDeleteResponse = ApiLandRolesUuidDeleteResponses[keyof ApiLandRolesUuidDeleteResponses];
 
-export type ApiLandRolesUlidGetData = {
+export type ApiLandRolesUuidGetData = {
     body?: never;
     path: {
         /**
          * LandRole identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_roles/{ulid}';
+    url: '/api/land_roles/{uuid}';
 };
 
-export type ApiLandRolesUlidGetErrors = {
+export type ApiLandRolesUuidGetErrors = {
     /**
      * Forbidden
      */
@@ -5654,33 +4094,33 @@ export type ApiLandRolesUlidGetErrors = {
     404: ErrorJsonld;
 };
 
-export type ApiLandRolesUlidGetError = ApiLandRolesUlidGetErrors[keyof ApiLandRolesUlidGetErrors];
+export type ApiLandRolesUuidGetError = ApiLandRolesUuidGetErrors[keyof ApiLandRolesUuidGetErrors];
 
-export type ApiLandRolesUlidGetResponses = {
+export type ApiLandRolesUuidGetResponses = {
     /**
      * LandRole resource
      */
-    200: LandRoleJsonldLandRoleGet;
+    200: LandRoleJsonld;
 };
 
-export type ApiLandRolesUlidGetResponse = ApiLandRolesUlidGetResponses[keyof ApiLandRolesUlidGetResponses];
+export type ApiLandRolesUuidGetResponse = ApiLandRolesUuidGetResponses[keyof ApiLandRolesUuidGetResponses];
 
-export type ApiLandRolesUlidPatchData = {
+export type ApiLandRolesUuidPatchData = {
     /**
      * The updated LandRole resource
      */
-    body: LandRoleLandRolePatchLandRolePatchInputJsonMergePatch;
+    body: LandRoleLandRolePatchJsonMergePatch;
     path: {
         /**
          * LandRole identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_roles/{ulid}';
+    url: '/api/land_roles/{uuid}';
 };
 
-export type ApiLandRolesUlidPatchErrors = {
+export type ApiLandRolesUuidPatchErrors = {
     /**
      * Invalid input
      */
@@ -5699,30 +4139,30 @@ export type ApiLandRolesUlidPatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiLandRolesUlidPatchError = ApiLandRolesUlidPatchErrors[keyof ApiLandRolesUlidPatchErrors];
+export type ApiLandRolesUuidPatchError = ApiLandRolesUuidPatchErrors[keyof ApiLandRolesUuidPatchErrors];
 
-export type ApiLandRolesUlidPatchResponses = {
+export type ApiLandRolesUuidPatchResponses = {
     /**
      * LandRole resource updated
      */
-    200: LandRoleJsonldLandRolePatchLandRolePatchOutput;
+    200: LandRoleJsonld;
 };
 
-export type ApiLandRolesUlidPatchResponse = ApiLandRolesUlidPatchResponses[keyof ApiLandRolesUlidPatchResponses];
+export type ApiLandRolesUuidPatchResponse = ApiLandRolesUuidPatchResponses[keyof ApiLandRolesUuidPatchResponses];
 
-export type ApiLandSettingsUlidGetData = {
+export type ApiLandSettingsUuidGetData = {
     body?: never;
     path: {
         /**
          * LandSetting identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_settings/{ulid}';
+    url: '/api/land_settings/{uuid}';
 };
 
-export type ApiLandSettingsUlidGetErrors = {
+export type ApiLandSettingsUuidGetErrors = {
     /**
      * Forbidden
      */
@@ -5733,33 +4173,33 @@ export type ApiLandSettingsUlidGetErrors = {
     404: ErrorJsonld;
 };
 
-export type ApiLandSettingsUlidGetError = ApiLandSettingsUlidGetErrors[keyof ApiLandSettingsUlidGetErrors];
+export type ApiLandSettingsUuidGetError = ApiLandSettingsUuidGetErrors[keyof ApiLandSettingsUuidGetErrors];
 
-export type ApiLandSettingsUlidGetResponses = {
+export type ApiLandSettingsUuidGetResponses = {
     /**
      * LandSetting resource
      */
-    200: LandSettingJsonldLandSettingGet;
+    200: LandSettingJsonld;
 };
 
-export type ApiLandSettingsUlidGetResponse = ApiLandSettingsUlidGetResponses[keyof ApiLandSettingsUlidGetResponses];
+export type ApiLandSettingsUuidGetResponse = ApiLandSettingsUuidGetResponses[keyof ApiLandSettingsUuidGetResponses];
 
-export type ApiLandSettingsUlidPatchData = {
+export type ApiLandSettingsUuidPatchData = {
     /**
      * The updated LandSetting resource
      */
-    body: LandSettingLandSettingPatchLandSettingPatchInputJsonMergePatch;
+    body: LandSettingLandSettingPatchJsonMergePatch;
     path: {
         /**
          * LandSetting identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_settings/{ulid}';
+    url: '/api/land_settings/{uuid}';
 };
 
-export type ApiLandSettingsUlidPatchErrors = {
+export type ApiLandSettingsUuidPatchErrors = {
     /**
      * Invalid input
      */
@@ -5778,16 +4218,16 @@ export type ApiLandSettingsUlidPatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiLandSettingsUlidPatchError = ApiLandSettingsUlidPatchErrors[keyof ApiLandSettingsUlidPatchErrors];
+export type ApiLandSettingsUuidPatchError = ApiLandSettingsUuidPatchErrors[keyof ApiLandSettingsUuidPatchErrors];
 
-export type ApiLandSettingsUlidPatchResponses = {
+export type ApiLandSettingsUuidPatchResponses = {
     /**
      * LandSetting resource updated
      */
-    200: LandSettingJsonldLandSettingPatchLandSettingPatchOutput;
+    200: LandSettingJsonld;
 };
 
-export type ApiLandSettingsUlidPatchResponse = ApiLandSettingsUlidPatchResponses[keyof ApiLandSettingsUlidPatchResponses];
+export type ApiLandSettingsUuidPatchResponse = ApiLandSettingsUuidPatchResponses[keyof ApiLandSettingsUuidPatchResponses];
 
 export type ApiLandTasksGetCollectionData = {
     body?: never;
@@ -5809,6 +4249,9 @@ export type ApiLandTasksGetCollectionData = {
          * Filter by land using its IRI.
          */
         land: string;
+        /**
+         * Filter by state
+         */
         state?: string;
         'state[]'?: Array<string>;
         'order[dueDate]'?: 'asc' | 'desc';
@@ -5828,10 +4271,10 @@ export type ApiLandTasksGetCollectionError = ApiLandTasksGetCollectionErrors[key
 
 export type ApiLandTasksGetCollectionResponses = {
     /**
-     * LandTask.jsonld-land_task.collection collection.
+     * LandTask.jsonld collection.
      */
     200: HydraCollectionBaseSchema & {
-        member: Array<LandTaskJsonldLandTaskCollection>;
+        member: Array<LandTaskJsonld>;
     };
 };
 
@@ -5841,7 +4284,7 @@ export type ApiLandTasksPostData = {
     /**
      * The new LandTask resource
      */
-    body: LandTaskLandTaskPostLandTaskPostInput;
+    body: LandTaskLandTaskPost;
     path?: never;
     query?: never;
     url: '/api/land_tasks';
@@ -5864,24 +4307,24 @@ export type ApiLandTasksPostResponses = {
     /**
      * LandTask resource created
      */
-    201: LandTaskJsonldLandTaskPostLandTaskPostOutput;
+    201: LandTaskJsonld;
 };
 
 export type ApiLandTasksPostResponse = ApiLandTasksPostResponses[keyof ApiLandTasksPostResponses];
 
-export type ApiLandTasksUlidDeleteData = {
+export type ApiLandTasksUuidDeleteData = {
     body?: never;
     path: {
         /**
          * LandTask identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_tasks/{ulid}';
+    url: '/api/land_tasks/{uuid}';
 };
 
-export type ApiLandTasksUlidDeleteErrors = {
+export type ApiLandTasksUuidDeleteErrors = {
     /**
      * Forbidden
      */
@@ -5892,30 +4335,30 @@ export type ApiLandTasksUlidDeleteErrors = {
     404: ErrorJsonld;
 };
 
-export type ApiLandTasksUlidDeleteError = ApiLandTasksUlidDeleteErrors[keyof ApiLandTasksUlidDeleteErrors];
+export type ApiLandTasksUuidDeleteError = ApiLandTasksUuidDeleteErrors[keyof ApiLandTasksUuidDeleteErrors];
 
-export type ApiLandTasksUlidDeleteResponses = {
+export type ApiLandTasksUuidDeleteResponses = {
     /**
      * LandTask resource deleted
      */
     204: void;
 };
 
-export type ApiLandTasksUlidDeleteResponse = ApiLandTasksUlidDeleteResponses[keyof ApiLandTasksUlidDeleteResponses];
+export type ApiLandTasksUuidDeleteResponse = ApiLandTasksUuidDeleteResponses[keyof ApiLandTasksUuidDeleteResponses];
 
-export type ApiLandTasksUlidGetData = {
+export type ApiLandTasksUuidGetData = {
     body?: never;
     path: {
         /**
          * LandTask identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_tasks/{ulid}';
+    url: '/api/land_tasks/{uuid}';
 };
 
-export type ApiLandTasksUlidGetErrors = {
+export type ApiLandTasksUuidGetErrors = {
     /**
      * Forbidden
      */
@@ -5926,33 +4369,33 @@ export type ApiLandTasksUlidGetErrors = {
     404: ErrorJsonld;
 };
 
-export type ApiLandTasksUlidGetError = ApiLandTasksUlidGetErrors[keyof ApiLandTasksUlidGetErrors];
+export type ApiLandTasksUuidGetError = ApiLandTasksUuidGetErrors[keyof ApiLandTasksUuidGetErrors];
 
-export type ApiLandTasksUlidGetResponses = {
+export type ApiLandTasksUuidGetResponses = {
     /**
      * LandTask resource
      */
-    200: LandTaskJsonldLandTaskGet;
+    200: LandTaskJsonld;
 };
 
-export type ApiLandTasksUlidGetResponse = ApiLandTasksUlidGetResponses[keyof ApiLandTasksUlidGetResponses];
+export type ApiLandTasksUuidGetResponse = ApiLandTasksUuidGetResponses[keyof ApiLandTasksUuidGetResponses];
 
-export type ApiLandTasksUlidPatchData = {
+export type ApiLandTasksUuidPatchData = {
     /**
      * The updated LandTask resource
      */
-    body: LandTaskLandTaskPatchLandTaskPatchInputJsonMergePatch;
+    body: LandTaskLandTaskPatchJsonMergePatch;
     path: {
         /**
          * LandTask identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_tasks/{ulid}';
+    url: '/api/land_tasks/{uuid}';
 };
 
-export type ApiLandTasksUlidPatchErrors = {
+export type ApiLandTasksUuidPatchErrors = {
     /**
      * Invalid input
      */
@@ -5971,33 +4414,30 @@ export type ApiLandTasksUlidPatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiLandTasksUlidPatchError = ApiLandTasksUlidPatchErrors[keyof ApiLandTasksUlidPatchErrors];
+export type ApiLandTasksUuidPatchError = ApiLandTasksUuidPatchErrors[keyof ApiLandTasksUuidPatchErrors];
 
-export type ApiLandTasksUlidPatchResponses = {
+export type ApiLandTasksUuidPatchResponses = {
     /**
      * LandTask resource updated
      */
-    200: LandTaskJsonldLandTaskPatchLandTaskPatchOutput;
+    200: LandTaskJsonld;
 };
 
-export type ApiLandTasksUlidPatchResponse = ApiLandTasksUlidPatchResponses[keyof ApiLandTasksUlidPatchResponses];
+export type ApiLandTasksUuidPatchResponse = ApiLandTasksUuidPatchResponses[keyof ApiLandTasksUuidPatchResponses];
 
-export type ApiLandTasksUlidmarkAsDonePatchData = {
-    /**
-     * The updated LandTask resource
-     */
-    body: LandTaskLandTaskMarkAsDoneLandTaskMarkAsDoneInputJsonMergePatch;
+export type ApiLandTasksUuidmarkAsDonePatchData = {
+    body?: never;
     path: {
         /**
          * LandTask identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_tasks/{ulid}/mark_as_done';
+    url: '/api/land_tasks/{uuid}/mark_as_done';
 };
 
-export type ApiLandTasksUlidmarkAsDonePatchErrors = {
+export type ApiLandTasksUuidmarkAsDonePatchErrors = {
     /**
      * Invalid input
      */
@@ -6016,33 +4456,30 @@ export type ApiLandTasksUlidmarkAsDonePatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiLandTasksUlidmarkAsDonePatchError = ApiLandTasksUlidmarkAsDonePatchErrors[keyof ApiLandTasksUlidmarkAsDonePatchErrors];
+export type ApiLandTasksUuidmarkAsDonePatchError = ApiLandTasksUuidmarkAsDonePatchErrors[keyof ApiLandTasksUuidmarkAsDonePatchErrors];
 
-export type ApiLandTasksUlidmarkAsDonePatchResponses = {
+export type ApiLandTasksUuidmarkAsDonePatchResponses = {
     /**
      * LandTask resource updated
      */
-    200: LandTaskJsonldLandTaskMarkAsDoneLandTaskMarkAsDoneOutput;
+    200: LandTaskJsonld;
 };
 
-export type ApiLandTasksUlidmarkAsDonePatchResponse = ApiLandTasksUlidmarkAsDonePatchResponses[keyof ApiLandTasksUlidmarkAsDonePatchResponses];
+export type ApiLandTasksUuidmarkAsDonePatchResponse = ApiLandTasksUuidmarkAsDonePatchResponses[keyof ApiLandTasksUuidmarkAsDonePatchResponses];
 
-export type ApiLandTasksUlidmarkAsInProgressPatchData = {
-    /**
-     * The updated LandTask resource
-     */
-    body: LandTaskLandTaskMarkAsInProgressLandTaskMarkAsInProgressInputJsonMergePatch;
+export type ApiLandTasksUuidmarkAsInProgressPatchData = {
+    body?: never;
     path: {
         /**
          * LandTask identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/land_tasks/{ulid}/mark_as_in_progress';
+    url: '/api/land_tasks/{uuid}/mark_as_in_progress';
 };
 
-export type ApiLandTasksUlidmarkAsInProgressPatchErrors = {
+export type ApiLandTasksUuidmarkAsInProgressPatchErrors = {
     /**
      * Invalid input
      */
@@ -6061,16 +4498,16 @@ export type ApiLandTasksUlidmarkAsInProgressPatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiLandTasksUlidmarkAsInProgressPatchError = ApiLandTasksUlidmarkAsInProgressPatchErrors[keyof ApiLandTasksUlidmarkAsInProgressPatchErrors];
+export type ApiLandTasksUuidmarkAsInProgressPatchError = ApiLandTasksUuidmarkAsInProgressPatchErrors[keyof ApiLandTasksUuidmarkAsInProgressPatchErrors];
 
-export type ApiLandTasksUlidmarkAsInProgressPatchResponses = {
+export type ApiLandTasksUuidmarkAsInProgressPatchResponses = {
     /**
      * LandTask resource updated
      */
-    200: LandTaskJsonldLandTaskMarkAsInProgressLandTaskMarkAsInProgressOutput;
+    200: LandTaskJsonld;
 };
 
-export type ApiLandTasksUlidmarkAsInProgressPatchResponse = ApiLandTasksUlidmarkAsInProgressPatchResponses[keyof ApiLandTasksUlidmarkAsInProgressPatchResponses];
+export type ApiLandTasksUuidmarkAsInProgressPatchResponse = ApiLandTasksUuidmarkAsInProgressPatchResponses[keyof ApiLandTasksUuidmarkAsInProgressPatchResponses];
 
 export type ApiPersonApiKeysGetCollectionData = {
     body?: never;
@@ -6103,10 +4540,10 @@ export type ApiPersonApiKeysGetCollectionError = ApiPersonApiKeysGetCollectionEr
 
 export type ApiPersonApiKeysGetCollectionResponses = {
     /**
-     * PersonApiKey.jsonld-person_api_key.collection collection.
+     * PersonApiKey.jsonld collection.
      */
     200: HydraCollectionBaseSchema & {
-        member: Array<PersonApiKeyJsonldPersonApiKeyCollection>;
+        member: Array<PersonApiKeyJsonld>;
     };
 };
 
@@ -6116,7 +4553,7 @@ export type ApiPersonApiKeysPostData = {
     /**
      * The new PersonApiKey resource
      */
-    body: PersonApiKeyPersonApiKeyPostPersonApiKeyPostInput;
+    body: PersonApiKeyPersonApiKeyPost;
     path?: never;
     query?: never;
     url: '/api/person_api_keys';
@@ -6143,24 +4580,24 @@ export type ApiPersonApiKeysPostResponses = {
     /**
      * PersonApiKey resource created
      */
-    201: PersonApiKeyJsonldPersonApiKeyPostPersonApiKeyPostOutput;
+    201: PersonApiKeyJsonld;
 };
 
 export type ApiPersonApiKeysPostResponse = ApiPersonApiKeysPostResponses[keyof ApiPersonApiKeysPostResponses];
 
-export type ApiPersonApiKeysUlidDeleteData = {
+export type ApiPersonApiKeysUuidDeleteData = {
     body?: never;
     path: {
         /**
          * PersonApiKey identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/person_api_keys/{ulid}';
+    url: '/api/person_api_keys/{uuid}';
 };
 
-export type ApiPersonApiKeysUlidDeleteErrors = {
+export type ApiPersonApiKeysUuidDeleteErrors = {
     /**
      * Forbidden
      */
@@ -6171,30 +4608,30 @@ export type ApiPersonApiKeysUlidDeleteErrors = {
     404: ErrorJsonld;
 };
 
-export type ApiPersonApiKeysUlidDeleteError = ApiPersonApiKeysUlidDeleteErrors[keyof ApiPersonApiKeysUlidDeleteErrors];
+export type ApiPersonApiKeysUuidDeleteError = ApiPersonApiKeysUuidDeleteErrors[keyof ApiPersonApiKeysUuidDeleteErrors];
 
-export type ApiPersonApiKeysUlidDeleteResponses = {
+export type ApiPersonApiKeysUuidDeleteResponses = {
     /**
      * PersonApiKey resource deleted
      */
     204: void;
 };
 
-export type ApiPersonApiKeysUlidDeleteResponse = ApiPersonApiKeysUlidDeleteResponses[keyof ApiPersonApiKeysUlidDeleteResponses];
+export type ApiPersonApiKeysUuidDeleteResponse = ApiPersonApiKeysUuidDeleteResponses[keyof ApiPersonApiKeysUuidDeleteResponses];
 
-export type ApiPersonApiKeysUlidGetData = {
+export type ApiPersonApiKeysUuidGetData = {
     body?: never;
     path: {
         /**
          * PersonApiKey identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/person_api_keys/{ulid}';
+    url: '/api/person_api_keys/{uuid}';
 };
 
-export type ApiPersonApiKeysUlidGetErrors = {
+export type ApiPersonApiKeysUuidGetErrors = {
     /**
      * Forbidden
      */
@@ -6205,16 +4642,46 @@ export type ApiPersonApiKeysUlidGetErrors = {
     404: ErrorJsonld;
 };
 
-export type ApiPersonApiKeysUlidGetError = ApiPersonApiKeysUlidGetErrors[keyof ApiPersonApiKeysUlidGetErrors];
+export type ApiPersonApiKeysUuidGetError = ApiPersonApiKeysUuidGetErrors[keyof ApiPersonApiKeysUuidGetErrors];
 
-export type ApiPersonApiKeysUlidGetResponses = {
+export type ApiPersonApiKeysUuidGetResponses = {
     /**
      * PersonApiKey resource
      */
-    200: PersonApiKeyJsonldPersonApiKeyGet;
+    200: PersonApiKeyJsonld;
 };
 
-export type ApiPersonApiKeysUlidGetResponse = ApiPersonApiKeysUlidGetResponses[keyof ApiPersonApiKeysUlidGetResponses];
+export type ApiPersonApiKeysUuidGetResponse = ApiPersonApiKeysUuidGetResponses[keyof ApiPersonApiKeysUuidGetResponses];
+
+export type ApiPlantsUuidGetData = {
+    body?: never;
+    path: {
+        /**
+         * Plant identifier
+         */
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/plants/{uuid}';
+};
+
+export type ApiPlantsUuidGetErrors = {
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+};
+
+export type ApiPlantsUuidGetError = ApiPlantsUuidGetErrors[keyof ApiPlantsUuidGetErrors];
+
+export type ApiPlantsUuidGetResponses = {
+    /**
+     * Plant resource
+     */
+    200: PlantJsonld;
+};
+
+export type ApiPlantsUuidGetResponse = ApiPlantsUuidGetResponses[keyof ApiPlantsUuidGetResponses];
 
 export type ApiSeedStocksGetCollectionData = {
     body?: never;
@@ -6251,7 +4718,7 @@ export type ApiSeedStocksPostData = {
     /**
      * The new SeedStock resource
      */
-    body: SeedStockWritable;
+    body: SeedStockSeedStockPost;
     path?: never;
     query?: never;
     url: '/api/seed_stocks';
@@ -6279,19 +4746,19 @@ export type ApiSeedStocksPostResponses = {
 
 export type ApiSeedStocksPostResponse = ApiSeedStocksPostResponses[keyof ApiSeedStocksPostResponses];
 
-export type ApiSeedStocksUlidDeleteData = {
+export type ApiSeedStocksUuidDeleteData = {
     body?: never;
     path: {
         /**
          * SeedStock identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/seed_stocks/{ulid}';
+    url: '/api/seed_stocks/{uuid}';
 };
 
-export type ApiSeedStocksUlidDeleteErrors = {
+export type ApiSeedStocksUuidDeleteErrors = {
     /**
      * Forbidden
      */
@@ -6302,30 +4769,30 @@ export type ApiSeedStocksUlidDeleteErrors = {
     404: ErrorJsonld;
 };
 
-export type ApiSeedStocksUlidDeleteError = ApiSeedStocksUlidDeleteErrors[keyof ApiSeedStocksUlidDeleteErrors];
+export type ApiSeedStocksUuidDeleteError = ApiSeedStocksUuidDeleteErrors[keyof ApiSeedStocksUuidDeleteErrors];
 
-export type ApiSeedStocksUlidDeleteResponses = {
+export type ApiSeedStocksUuidDeleteResponses = {
     /**
      * SeedStock resource deleted
      */
     204: void;
 };
 
-export type ApiSeedStocksUlidDeleteResponse = ApiSeedStocksUlidDeleteResponses[keyof ApiSeedStocksUlidDeleteResponses];
+export type ApiSeedStocksUuidDeleteResponse = ApiSeedStocksUuidDeleteResponses[keyof ApiSeedStocksUuidDeleteResponses];
 
-export type ApiSeedStocksUlidGetData = {
+export type ApiSeedStocksUuidGetData = {
     body?: never;
     path: {
         /**
          * SeedStock identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/seed_stocks/{ulid}';
+    url: '/api/seed_stocks/{uuid}';
 };
 
-export type ApiSeedStocksUlidGetErrors = {
+export type ApiSeedStocksUuidGetErrors = {
     /**
      * Forbidden
      */
@@ -6336,33 +4803,33 @@ export type ApiSeedStocksUlidGetErrors = {
     404: ErrorJsonld;
 };
 
-export type ApiSeedStocksUlidGetError = ApiSeedStocksUlidGetErrors[keyof ApiSeedStocksUlidGetErrors];
+export type ApiSeedStocksUuidGetError = ApiSeedStocksUuidGetErrors[keyof ApiSeedStocksUuidGetErrors];
 
-export type ApiSeedStocksUlidGetResponses = {
+export type ApiSeedStocksUuidGetResponses = {
     /**
      * SeedStock resource
      */
     200: SeedStockJsonld;
 };
 
-export type ApiSeedStocksUlidGetResponse = ApiSeedStocksUlidGetResponses[keyof ApiSeedStocksUlidGetResponses];
+export type ApiSeedStocksUuidGetResponse = ApiSeedStocksUuidGetResponses[keyof ApiSeedStocksUuidGetResponses];
 
-export type ApiSeedStocksUlidPatchData = {
+export type ApiSeedStocksUuidPatchData = {
     /**
      * The updated SeedStock resource
      */
-    body: SeedStockJsonMergePatchWritable;
+    body: SeedStockSeedStockPatchJsonMergePatch;
     path: {
         /**
          * SeedStock identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/seed_stocks/{ulid}';
+    url: '/api/seed_stocks/{uuid}';
 };
 
-export type ApiSeedStocksUlidPatchErrors = {
+export type ApiSeedStocksUuidPatchErrors = {
     /**
      * Invalid input
      */
@@ -6381,16 +4848,16 @@ export type ApiSeedStocksUlidPatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiSeedStocksUlidPatchError = ApiSeedStocksUlidPatchErrors[keyof ApiSeedStocksUlidPatchErrors];
+export type ApiSeedStocksUuidPatchError = ApiSeedStocksUuidPatchErrors[keyof ApiSeedStocksUuidPatchErrors];
 
-export type ApiSeedStocksUlidPatchResponses = {
+export type ApiSeedStocksUuidPatchResponses = {
     /**
      * SeedStock resource updated
      */
     200: SeedStockJsonld;
 };
 
-export type ApiSeedStocksUlidPatchResponse = ApiSeedStocksUlidPatchResponses[keyof ApiSeedStocksUlidPatchResponses];
+export type ApiSeedStocksUuidPatchResponse = ApiSeedStocksUuidPatchResponses[keyof ApiSeedStocksUuidPatchResponses];
 
 export type ApiSeedStockEntriesGetCollectionData = {
     body?: never;
@@ -6427,7 +4894,7 @@ export type ApiSeedStockEntriesPostData = {
     /**
      * The new SeedStockEntry resource
      */
-    body: SeedStockEntryWritable;
+    body: SeedStockEntrySeedStockEntryPost;
     path?: never;
     query?: never;
     url: '/api/seed_stock_entries';
@@ -6455,82 +4922,82 @@ export type ApiSeedStockEntriesPostResponses = {
 
 export type ApiSeedStockEntriesPostResponse = ApiSeedStockEntriesPostResponses[keyof ApiSeedStockEntriesPostResponses];
 
-export type ApiSeedStockEntriesUlidDeleteData = {
+export type ApiSeedStockEntriesUuidDeleteData = {
     body?: never;
     path: {
         /**
          * SeedStockEntry identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/seed_stock_entries/{ulid}';
+    url: '/api/seed_stock_entries/{uuid}';
 };
 
-export type ApiSeedStockEntriesUlidDeleteErrors = {
+export type ApiSeedStockEntriesUuidDeleteErrors = {
     /**
      * Not found
      */
     404: ErrorJsonld;
 };
 
-export type ApiSeedStockEntriesUlidDeleteError = ApiSeedStockEntriesUlidDeleteErrors[keyof ApiSeedStockEntriesUlidDeleteErrors];
+export type ApiSeedStockEntriesUuidDeleteError = ApiSeedStockEntriesUuidDeleteErrors[keyof ApiSeedStockEntriesUuidDeleteErrors];
 
-export type ApiSeedStockEntriesUlidDeleteResponses = {
+export type ApiSeedStockEntriesUuidDeleteResponses = {
     /**
      * SeedStockEntry resource deleted
      */
     204: void;
 };
 
-export type ApiSeedStockEntriesUlidDeleteResponse = ApiSeedStockEntriesUlidDeleteResponses[keyof ApiSeedStockEntriesUlidDeleteResponses];
+export type ApiSeedStockEntriesUuidDeleteResponse = ApiSeedStockEntriesUuidDeleteResponses[keyof ApiSeedStockEntriesUuidDeleteResponses];
 
-export type ApiSeedStockEntriesUlidGetData = {
+export type ApiSeedStockEntriesUuidGetData = {
     body?: never;
     path: {
         /**
          * SeedStockEntry identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/seed_stock_entries/{ulid}';
+    url: '/api/seed_stock_entries/{uuid}';
 };
 
-export type ApiSeedStockEntriesUlidGetErrors = {
+export type ApiSeedStockEntriesUuidGetErrors = {
     /**
      * Not found
      */
     404: ErrorJsonld;
 };
 
-export type ApiSeedStockEntriesUlidGetError = ApiSeedStockEntriesUlidGetErrors[keyof ApiSeedStockEntriesUlidGetErrors];
+export type ApiSeedStockEntriesUuidGetError = ApiSeedStockEntriesUuidGetErrors[keyof ApiSeedStockEntriesUuidGetErrors];
 
-export type ApiSeedStockEntriesUlidGetResponses = {
+export type ApiSeedStockEntriesUuidGetResponses = {
     /**
      * SeedStockEntry resource
      */
     200: SeedStockEntryJsonld;
 };
 
-export type ApiSeedStockEntriesUlidGetResponse = ApiSeedStockEntriesUlidGetResponses[keyof ApiSeedStockEntriesUlidGetResponses];
+export type ApiSeedStockEntriesUuidGetResponse = ApiSeedStockEntriesUuidGetResponses[keyof ApiSeedStockEntriesUuidGetResponses];
 
-export type ApiSeedStockEntriesUlidPatchData = {
+export type ApiSeedStockEntriesUuidPatchData = {
     /**
      * The updated SeedStockEntry resource
      */
-    body: SeedStockEntryJsonMergePatchWritable;
+    body: SeedStockEntrySeedStockEntryPatchJsonMergePatch;
     path: {
         /**
          * SeedStockEntry identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/seed_stock_entries/{ulid}';
+    url: '/api/seed_stock_entries/{uuid}';
 };
 
-export type ApiSeedStockEntriesUlidPatchErrors = {
+export type ApiSeedStockEntriesUuidPatchErrors = {
     /**
      * Invalid input
      */
@@ -6545,13 +5012,13 @@ export type ApiSeedStockEntriesUlidPatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiSeedStockEntriesUlidPatchError = ApiSeedStockEntriesUlidPatchErrors[keyof ApiSeedStockEntriesUlidPatchErrors];
+export type ApiSeedStockEntriesUuidPatchError = ApiSeedStockEntriesUuidPatchErrors[keyof ApiSeedStockEntriesUuidPatchErrors];
 
-export type ApiSeedStockEntriesUlidPatchResponses = {
+export type ApiSeedStockEntriesUuidPatchResponses = {
     /**
      * SeedStockEntry resource updated
      */
     200: SeedStockEntryJsonld;
 };
 
-export type ApiSeedStockEntriesUlidPatchResponse = ApiSeedStockEntriesUlidPatchResponses[keyof ApiSeedStockEntriesUlidPatchResponses];
+export type ApiSeedStockEntriesUuidPatchResponse = ApiSeedStockEntriesUuidPatchResponses[keyof ApiSeedStockEntriesUuidPatchResponses];

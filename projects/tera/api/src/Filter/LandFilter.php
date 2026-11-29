@@ -58,7 +58,7 @@ class LandFilter extends AbstractFilter
 
         $alias = $queryBuilder->getRootAliases()[0];
 
-        $land = $this->managerRegistry->getRepository(Land::class)->findOneBy(['ulid' => $value]);
+        $land = $this->managerRegistry->getRepository(Land::class)->findOneBy(['uuid' => $value]);
 
         if (!$land instanceof Land) {
             return;

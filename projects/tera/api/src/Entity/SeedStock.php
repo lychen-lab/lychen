@@ -2,29 +2,19 @@
 
 namespace App\Entity;
 
-use ApiPlatform\Metadata\ApiResource;
-use ApiPlatform\Metadata\Delete;
-use ApiPlatform\Metadata\Get;
-use ApiPlatform\Metadata\GetCollection;
-use ApiPlatform\Metadata\Patch;
-use ApiPlatform\Metadata\Post;
 use App\Repository\SeedStockRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
-use Lychen\UtilModel\Abstract\AbstractIdOrmAndUlidApiIdentified;
+use Lychen\UtilModel\Abstract\AbstractIdOrmAndUuidApiIdentified;
 use Lychen\UtilModel\Trait\CreatedAtTrait;
 use Lychen\UtilModel\Trait\UpdatedAtTrait;
 
 #[ORM\Entity(repositoryClass: SeedStockRepository::class)]
-#[ApiResource]
-#[GetCollection()]
-#[Post()]
-#[Patch(security: 'object.person == user')]
-#[Delete(security: 'object.person == user')]
-#[Get(security: 'object.person == user')]
+// To its person alone: no permission gives an API key access to seed stocks (SeedStockCustomExtension
+// scopes the collection the same way). The getter, as ExpressionLanguage cannot read a private property.
 #[ORM\HasLifecycleCallbacks]
-class SeedStock extends AbstractIdOrmAndUlidApiIdentified
+class SeedStock extends AbstractIdOrmAndUuidApiIdentified
 {
     use CreatedAtTrait;
     use UpdatedAtTrait;

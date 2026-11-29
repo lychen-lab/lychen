@@ -23,7 +23,7 @@ class LandApiKeySecurityTest extends AbstractApiTestCase
                 ['json' => [
                     'name' => 'Test API Key',
                     'permissions' => [LandTaskVoter::POST, LandTaskVoter::COLLECTION],
-                    'land' => $this->getIriFromResource($context2->land),
+                    'land' => $this->uuidOf($context2->land),
                 ]])
             ->assertStatus(403);
     }
@@ -37,7 +37,7 @@ class LandApiKeySecurityTest extends AbstractApiTestCase
                 ['json' => [
                     'name' => 'Test API Key',
                     'permissions' => [LandVoter::GET, LandTaskVoter::POST, LandTaskVoter::COLLECTION],
-                    'land' => $this->getIriFromResource($context->land),
+                    'land' => $this->uuidOf($context->land),
                 ]])
             ->assertSuccessful()
             ->json()->decoded();
@@ -76,7 +76,7 @@ class LandApiKeySecurityTest extends AbstractApiTestCase
                 ['json' => [
                     'name' => 'Test API Key',
                     'permissions' => ['land_member:land_task:post'],
-                    'land' => $this->getIriFromResource($context->land),
+                    'land' => $this->uuidOf($context->land),
                 ]])->assertStatus(403);
 
         $this->browser()->actingAs($landApiKey)
@@ -84,7 +84,7 @@ class LandApiKeySecurityTest extends AbstractApiTestCase
                 ['json' => [
                     'name' => 'Test API Key',
                     'permissions' => ['land_member:land_task:post'],
-                    'land' => $this->getIriFromResource($context->land),
+                    'land' => $this->uuidOf($context->land),
                 ]])->assertStatus(403);
     }
 }

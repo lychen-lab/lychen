@@ -68,8 +68,8 @@ final class LandFilterValidateRequestListener
                     'operation_name' => $operationName,
                     'attribute' => self::HAS_LAND_FILTER_ATTRIBUTE,
                 ]);
-            $landUlid = $request->query->get('land');
-            if (empty($landUlid)) {
+            $landUuid = $request->query->get('land');
+            if (empty($landUuid)) {
                 throw new HttpException(400, "Land query parameter shouldn't be empty");
             }
         }

@@ -1,4 +1,4 @@
-import type { ApiLandProposalsUlidpublishPatchResponse } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
+import type { ApiLandProposalsUuidpublishPatchResponse } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
 import { oneOf, required } from '@lychen/typescript-api-mapping/mapping';
 import {
   LAND_PROPOSAL_STATE,
@@ -13,9 +13,9 @@ export type Model = WithRequired<LandProposal, 'id'>;
  * Where the published proposal stands: the API answers with the whole proposal, the front
  * only needs which one and its state.
  */
-export function mapToModel(data: ApiLandProposalsUlidpublishPatchResponse): Model {
+export function mapToModel(data: ApiLandProposalsUuidpublishPatchResponse): Model {
   return {
-    id: required(data.ulid, 'land proposal ulid'),
+    id: required(data.uuid, 'land proposal uuid'),
     state: oneOf(LAND_PROPOSAL_STATE, data.state),
   };
 }

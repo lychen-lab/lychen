@@ -17,7 +17,7 @@ class LandMemberSettingTest extends AbstractApiTestCase
         $this->browser()->actingAs($context->landMembers[0]->getPerson())
             ->get($this->getIriFromResource($landMemberSetting))
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $landMemberSetting->getUlid()->toString())
+            ->assertJsonMatches('uuid', $landMemberSetting->getUuid()->toString())
             ->assertJsonMatches('emailNotificationActivated', $landMemberSetting->isEmailNotificationActivated());
     }
 
@@ -35,7 +35,7 @@ class LandMemberSettingTest extends AbstractApiTestCase
                 'emailNotificationActivated' => false,
             ]])
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $landMemberSetting->getUlid()->toString())
+            ->assertJsonMatches('uuid', $landMemberSetting->getUuid()->toString())
             ->assertJsonMatches('emailNotificationActivated', false);
     }
 }

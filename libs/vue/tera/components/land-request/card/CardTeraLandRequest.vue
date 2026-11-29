@@ -78,7 +78,7 @@ const props = defineProps<{
   /**
    * The main title of the land request card.
    */
-  title?: string;
+  title?: string | null;
   /**
    * The city where the land is requested.
    */

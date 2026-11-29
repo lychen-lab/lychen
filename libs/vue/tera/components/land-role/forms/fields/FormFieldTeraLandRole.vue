@@ -20,7 +20,7 @@
               <div class="flex flex-wrap items-center gap-2">
                 <TagsInputItem
                   v-for="item in selectedRoles(field)"
-                  :key="item['@id']"
+                  :key="item.uuid"
                   :value="item"
                 >
                   <TagsInputItemText class="px-2">
@@ -50,7 +50,7 @@
           <ComboboxGroup>
             <ComboboxItem
               v-for="landRole in filteredOptions(selectedRoles(field))"
-              :key="landRole.value['@id']"
+              :key="landRole.value.uuid"
               :value="landRole.value"
               @select.prevent="handleSelect(field, landRole.value)"
             >
@@ -103,56 +103,52 @@ import {
   TagsInput,
   TagsInputInput,
 } from '@lychen/vue-components-core/tags-input';
-import type {
-  LandJsonld,
-  LandRoleJsonld,
-} from '@lychen/typescript-tera-api-sdk/generated/tera-api';
+import type { LandJsonld } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
 import IconCheck from '@lychen/vue-icons/IconCheck.vue';
-
-// Land roles reach this field from several API projections (land_role / land_member /
-// land_member_invitation collections). The field only needs `@id` (selection key) and `name`
-// (label), so model the minimal shape all projections satisfy. Same convention as
-// CardTeraLandMemberInvitation's `landRoles` prop. The form holds them as its `landRoles` value.
-type LandRoleOption = Pick<LandRoleJsonld, '@id' | 'name'>;
+import type { LandRoleOption } from '.';
 
 const props = defineProps<{
   land: LandJsonld;
 }>();
 
-const fieldSchema = z.array(z.object({ '@id': z.string() })).min(1, {
+const fieldSchema = z.array(z.object({ uuid: z.string() })).min(1, {
   message: 'Please select at least one land role.',
 });
 
-const landUlid = computed(() => props.land?.ulid);
+const landUuid = computed(() => props.land?.uuid);
 
 const { api } = useTeraApi();
 
 const { data: landRoles } = useQuery({
-  queryKey: ['landRoles', landUlid],
+  queryKey: ['landRoles', landUuid],
   queryFn: async () => {
-    if (!landUlid.value) {
-      throw new Error('missing.ulid');
+    if (!landUuid.value) {
+      throw new Error('missing.uuid');
     }
     const response = await api.apiLandRolesGetCollection({
       query: {
-        land: landUlid.value,
+        land: landUuid.value,
       },
     });
     return response.data;
   },
-  enabled: !!landUlid.value,
+  enabled: !!landUuid.value,
 });
 
 const landRoleOptions = computed(() =>
-  (landRoles.value?.member || []).map((landRole) => ({
-    label: landRole.name,
-    value: landRole,
-  })),
+  (landRoles.value?.member || []).flatMap((landRole) =>
+    landRole.uuid
+      ? [{ label: landRole.name ?? '', value: { uuid: landRole.uuid, name: landRole.name } }]
+      : [],
+  ),
 );
 const searchTerm = ref('');
 const open = ref(false);
 const { contains } = useFilter({ sensitivity: 'base' });
 
+// The form holds the chosen roles as its `landRoles` value: their uuids are what it sends, their
+// names what this field shows. An update form's defaults are the member's or invitation's own
+// roles (toLandRoleOptions), the options the land's roles.
 function selectedRoles(field: AnyFieldApi): LandRoleOption[] {
   return field.state.value ?? [];
 }
@@ -160,7 +156,7 @@ function selectedRoles(field: AnyFieldApi): LandRoleOption[] {
 // The roles not chosen yet that match the search.
 function filteredOptions(selected: LandRoleOption[]) {
   const options = landRoleOptions.value.filter(
-    (i) => !selected.some((m) => m['@id'] === i.value['@id']),
+    (i) => !selected.some((m) => m.uuid === i.value.uuid),
   );
   return searchTerm.value
     ? options.filter((option) => contains(option.label, searchTerm.value))

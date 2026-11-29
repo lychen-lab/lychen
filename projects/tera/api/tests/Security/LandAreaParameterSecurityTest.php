@@ -109,13 +109,13 @@ class LandAreaParameterSecurityTest extends AbstractApiTestCase
 
         // User cannot patch a LandAreaParameter with a LandArea they are not a member of (landArea property should be ignored)
         $this->browser()->actingAs($context1->owner)
-            ->patch($this->getIriFromResource($context1->landAreas[0]->getLandAreaParameter()), ['json' => ['landArea' => $this->getIriFromResource($context2->landAreas[0])]])
+            ->patch($this->getIriFromResource($context1->landAreas[0]->getLandAreaParameter()), ['json' => ['landArea' => $this->uuidOf($context2->landAreas[0])]])
             ->assertSuccessful();
 
         $this->browser()->actingAs($context1->owner)
             ->get($this->getIriFromResource($context1->landAreas[0]->getLandAreaParameter()))
             ->assertSuccessful()
-            ->assertJsonMatches('landArea', $this->findIriBy(LandArea::class, ['id' => $context1->landAreas[0]->getId()]));
+            ->assertJsonMatches('landArea', $this->uuidOf($context1->landAreas[0]));
 
         $this->browser()->actingAs($context2->owner)
             ->get($this->getIriFromResource($context1->landAreas[0]->getLandAreaParameter()))

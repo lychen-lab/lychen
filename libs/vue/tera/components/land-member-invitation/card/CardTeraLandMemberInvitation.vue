@@ -13,9 +13,9 @@
       <template v-if="variant === VARIANT.ForUser">
         <small class="opacity-80">{{ t('invite_sentence.prefix') }}</small>
         <BaseHeading
-          v-if="land"
+          v-if="landMemberInvitation.landName"
           variant="h3"
-          >{{ land.name }}</BaseHeading
+          >{{ landMemberInvitation.landName }}</BaseHeading
         >
         <small
           v-if="variant === VARIANT.ForUser"
@@ -25,13 +25,13 @@
       </template>
 
       <div
-        v-if="landRoles"
+        v-if="landMemberInvitation.landRoleNames"
         class="flex flex-row gap-2"
       >
         <BadgeTeraLandRole
-          v-for="(item, index) in landRoles"
+          v-for="(item, index) in landMemberInvitation.landRoleNames"
           :key="index"
-          :land-role="item"
+          :land-role="{ name: item }"
         />
       </div>
     </div>
@@ -84,11 +84,7 @@ import DialogTeraLandMemberInvitationDelete from '../dialogs/delete/DialogTeraLa
 import Button from '@lychen/vue-components-core/button/Button.vue';
 import { VARIANT, type Variant } from '.';
 import BadgeTeraLandMemberInvitation from '../badge/BadgeTeraLandMemberInvitation.vue';
-import type {
-  LandJsonld,
-  LandMemberInvitationJsonldLandMemberInvitationCollection,
-  LandRoleJsonld,
-} from '@lychen/typescript-tera-api-sdk/generated/tera-api';
+import type { LandMemberInvitationJsonld } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
 import { defineAsyncComponent } from 'vue';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { TRANSLATION_KEY, messages } from './i18n';
@@ -112,18 +108,12 @@ const BaseHeading = defineAsyncComponent(
   () => import('@lychen/vue-components-app/base-heading/BaseHeading.vue'),
 );
 
-const {
-  variant = VARIANT.Settings,
-  landMemberInvitation,
-  landRoles = undefined,
-  land = undefined,
-} = defineProps<{
+const { variant = VARIANT.Settings, landMemberInvitation } = defineProps<{
   variant?: Variant;
-  landMemberInvitation: Partial<
-    Pick<LandMemberInvitationJsonldLandMemberInvitationCollection, 'email' | 'state' | 'ulid'>
+  landMemberInvitation: Pick<
+    LandMemberInvitationJsonld,
+    'email' | 'state' | 'uuid' | 'landName' | 'landRoleNames'
   >;
-  landRoles?: Pick<LandRoleJsonld, 'name'>[];
-  land?: Pick<LandJsonld, 'name'>;
 }>();
 
 const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
@@ -139,12 +129,11 @@ const { emit: emitAccept } = useEventBus(landMemberInvitationAcceptSucceededEven
 
 const { mutate: accept } = useMutation({
   mutationFn: async () => {
-    if (!landMemberInvitation.ulid) {
-      throw new Error('missing.ulid');
+    if (!landMemberInvitation.uuid) {
+      throw new Error('missing.uuid');
     }
     const response = await api.landMemberInvitationAccept({
-      path: { ulid: landMemberInvitation.ulid },
-      body: {},
+      path: { uuid: landMemberInvitation.uuid },
     });
 
     return response.data;
@@ -168,12 +157,11 @@ const { mutate: accept } = useMutation({
 const { emit: emitRefuse } = useEventBus(landMemberInvitationRefuseSucceededEvent);
 const { mutate: refuse } = useMutation({
   mutationFn: async () => {
-    if (!landMemberInvitation.ulid) {
-      throw new Error('missing.ulid');
+    if (!landMemberInvitation.uuid) {
+      throw new Error('missing.uuid');
     }
     const response = await api.landMemberInvitationRefuse({
-      path: { ulid: landMemberInvitation.ulid },
-      body: {},
+      path: { uuid: landMemberInvitation.uuid },
     });
 
     return response.data;

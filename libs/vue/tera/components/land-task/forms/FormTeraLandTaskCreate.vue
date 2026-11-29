@@ -37,16 +37,20 @@ const { land } = defineProps<{ land: LandJsonld }>();
 
 const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
 
-type LandTaskPostRequest = ApiLandTasksPostData['body'];
+// The land is the form's own, not a field.
+type FormType = Omit<ApiLandTasksPostData['body'], 'land'>;
 
 const { emit } = useEventBus(EVENT_landTaskPostSucceeded);
 
 const { api } = useTeraApi();
 
 const { mutate, isPending } = useMutation({
-  mutationFn: async (data: LandTaskPostRequest) => {
+  mutationFn: async (data: FormType) => {
+    if (!land.uuid) {
+      throw new Error('missing.uuid');
+    }
     const response = await api.apiLandTasksPost({
-      body: data,
+      body: { ...data, land: land.uuid },
     });
     return response.data;
   },
@@ -66,7 +70,7 @@ const { mutate, isPending } = useMutation({
   },
 });
 
-const defaultValues: LandTaskPostRequest = { title: '', land: land['@id'] };
+const defaultValues: FormType = { title: '' };
 
 const form = useForm({
   defaultValues,

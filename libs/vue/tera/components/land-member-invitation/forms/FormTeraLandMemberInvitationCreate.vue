@@ -30,19 +30,19 @@ import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { useEventBus } from '@vueuse/core';
 import { landMemberInvitationPostSucceededEvent } from '@lychen/vue-tera/events/LandMemberInvitationEvents';
 import FormFieldTeraLandRole from '../../land-role/forms/fields/FormFieldTeraLandRole.vue';
+import type { LandRoleOption } from '../../land-role/forms/fields';
 import { extractValuesByKey } from '@lychen/typescript-utils/transformers/extractValuesByKey';
 import type {
   ApiLandMemberInvitationsPostData,
   LandJsonld,
-  LandRoleJsonld,
 } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
 
 const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
 
 const { land } = defineProps<{ land: LandJsonld }>();
 
-type FormType = Omit<ApiLandMemberInvitationsPostData['body'], 'landRoles'> & {
-  landRoles: Pick<LandRoleJsonld, '@id' | 'name'>[];
+type FormType = Pick<ApiLandMemberInvitationsPostData['body'], 'email'> & {
+  landRoles: LandRoleOption[];
 };
 
 // Once the address is well formed (FormFieldEmail's own check), the API says whether it is free,
@@ -50,14 +50,14 @@ type FormType = Omit<ApiLandMemberInvitationsPostData['body'], 'landRoles'> & {
 const emailValidators: FormFieldValidators = {
   onChangeAsyncDebounceMs: 500,
   onChangeAsync: async ({ value: email }: { value: string }) => {
-    if (!land.ulid) {
-      throw new Error('missing.ulid');
+    if (!land.uuid) {
+      throw new Error('missing.uuid');
     }
     if (!email) {
       return undefined;
     }
     const response = await api.landMemberInvitationCheckEmailUnicity({
-      query: { email, land: land.ulid },
+      query: { email, land: land.uuid },
     });
     return response.data?.isUnique ? undefined : 'This email is already invited';
   },
@@ -69,15 +69,15 @@ const { api } = useTeraApi();
 
 const { mutate, isPending } = useMutation({
   mutationFn: async (values: FormType) => {
-    if (!land['@id']) {
-      throw new Error('missing.land_id');
+    if (!land.uuid) {
+      throw new Error('missing.uuid');
     }
-    const landRoleIds = extractValuesByKey(values.landRoles, '@id');
+    const landRoleIds = extractValuesByKey(values.landRoles, 'uuid');
     const response = await api.apiLandMemberInvitationsPost({
       body: {
         email: values.email,
         landRoles: landRoleIds,
-        land: land['@id'],
+        land: land.uuid,
       },
     });
 

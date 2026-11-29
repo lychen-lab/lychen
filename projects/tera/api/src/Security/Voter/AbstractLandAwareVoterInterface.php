@@ -127,8 +127,8 @@ abstract class AbstractLandAwareVoterInterface extends AbstractPermissionVoter i
             return $this->can($permissionHolder, $permission);
         }
 
-        $landUlid = $this->currentRequest->query->get('land');
-        $land = $this->managerRegistry->getRepository(Land::class)->findOneBy(['ulid' => $landUlid]);
+        $landUuid = $this->currentRequest->query->get('land');
+        $land = $this->managerRegistry->getRepository(Land::class)->findOneBy(['uuid' => $landUuid]);
 
         if (!$land instanceof Land) {
             throw new \LogicException('Land not found.');

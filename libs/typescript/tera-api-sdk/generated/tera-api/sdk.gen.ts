@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { ApiAddressesGetCollectionData, ApiAddressesGetCollectionResponses, ApiAddressesPostData, ApiAddressesPostErrors, ApiAddressesPostResponses, ApiAddressesUlidDeleteData, ApiAddressesUlidDeleteErrors, ApiAddressesUlidDeleteResponses, ApiAddressesUlidGetData, ApiAddressesUlidGetErrors, ApiAddressesUlidGetResponses, ApiAddressesUlidPatchData, ApiAddressesUlidPatchErrors, ApiAddressesUlidPatchResponses, ApiLandApiKeysGetCollectionData, ApiLandApiKeysGetCollectionErrors, ApiLandApiKeysGetCollectionResponses, ApiLandApiKeysPostData, ApiLandApiKeysPostErrors, ApiLandApiKeysPostResponses, ApiLandApiKeysUlidDeleteData, ApiLandApiKeysUlidDeleteErrors, ApiLandApiKeysUlidDeleteResponses, ApiLandApiKeysUlidGetData, ApiLandApiKeysUlidGetErrors, ApiLandApiKeysUlidGetResponses, ApiLandAreaParametersUlidGetData, ApiLandAreaParametersUlidGetErrors, ApiLandAreaParametersUlidGetResponses, ApiLandAreaParametersUlidPatchData, ApiLandAreaParametersUlidPatchErrors, ApiLandAreaParametersUlidPatchResponses, ApiLandAreaSettingsUlidGetData, ApiLandAreaSettingsUlidGetErrors, ApiLandAreaSettingsUlidGetResponses, ApiLandAreaSettingsUlidPatchData, ApiLandAreaSettingsUlidPatchErrors, ApiLandAreaSettingsUlidPatchResponses, ApiLandAreasGetCollectionData, ApiLandAreasGetCollectionErrors, ApiLandAreasGetCollectionResponses, ApiLandAreasPostData, ApiLandAreasPostErrors, ApiLandAreasPostResponses, ApiLandAreasUlidDeleteData, ApiLandAreasUlidDeleteErrors, ApiLandAreasUlidDeleteResponses, ApiLandAreasUlidGetData, ApiLandAreasUlidGetErrors, ApiLandAreasUlidGetResponses, ApiLandAreasUlidPatchData, ApiLandAreasUlidPatchErrors, ApiLandAreasUlidPatchResponses, ApiLandCultivationPlansGetCollectionData, ApiLandCultivationPlansGetCollectionErrors, ApiLandCultivationPlansGetCollectionResponses, ApiLandCultivationPlansPostData, ApiLandCultivationPlansPostErrors, ApiLandCultivationPlansPostResponses, ApiLandCultivationPlansUlidDeleteData, ApiLandCultivationPlansUlidDeleteErrors, ApiLandCultivationPlansUlidDeleteResponses, ApiLandCultivationPlansUlidGetData, ApiLandCultivationPlansUlidGetErrors, ApiLandCultivationPlansUlidGetResponses, ApiLandCultivationPlansUlidPatchData, ApiLandCultivationPlansUlidPatchErrors, ApiLandCultivationPlansUlidPatchResponses, ApiLandDealsGetCollectionData, ApiLandDealsGetCollectionResponses, ApiLandDealsPostData, ApiLandDealsPostErrors, ApiLandDealsPostResponses, ApiLandDealsUlidacceptPatchData, ApiLandDealsUlidacceptPatchErrors, ApiLandDealsUlidacceptPatchResponses, ApiLandDealsUlidarchivePatchData, ApiLandDealsUlidarchivePatchErrors, ApiLandDealsUlidarchivePatchResponses, ApiLandDealsUlidDeleteData, ApiLandDealsUlidDeleteErrors, ApiLandDealsUlidDeleteResponses, ApiLandDealsUlidGetData, ApiLandDealsUlidGetErrors, ApiLandDealsUlidGetResponses, ApiLandDealsUlidPatchData, ApiLandDealsUlidPatchErrors, ApiLandDealsUlidPatchResponses, ApiLandDealsUlidrefusePatchData, ApiLandDealsUlidrefusePatchErrors, ApiLandDealsUlidrefusePatchResponses, ApiLandGreenhouseParametersUlidGetData, ApiLandGreenhouseParametersUlidGetErrors, ApiLandGreenhouseParametersUlidGetResponses, ApiLandGreenhouseParametersUlidPatchData, ApiLandGreenhouseParametersUlidPatchErrors, ApiLandGreenhouseParametersUlidPatchResponses, ApiLandGreenhouseSettingsUlidGetData, ApiLandGreenhouseSettingsUlidGetErrors, ApiLandGreenhouseSettingsUlidGetResponses, ApiLandGreenhouseSettingsUlidPatchData, ApiLandGreenhouseSettingsUlidPatchErrors, ApiLandGreenhouseSettingsUlidPatchResponses, ApiLandGreenhousesGetCollectionData, ApiLandGreenhousesGetCollectionErrors, ApiLandGreenhousesGetCollectionResponses, ApiLandGreenhousesPostData, ApiLandGreenhousesPostErrors, ApiLandGreenhousesPostResponses, ApiLandGreenhousesUlidDeleteData, ApiLandGreenhousesUlidDeleteErrors, ApiLandGreenhousesUlidDeleteResponses, ApiLandGreenhousesUlidGetData, ApiLandGreenhousesUlidGetErrors, ApiLandGreenhousesUlidGetResponses, ApiLandGreenhousesUlidPatchData, ApiLandGreenhousesUlidPatchErrors, ApiLandGreenhousesUlidPatchResponses, ApiLandHarvestEntriesGetCollectionData, ApiLandHarvestEntriesGetCollectionErrors, ApiLandHarvestEntriesGetCollectionResponses, ApiLandHarvestEntriesPostData, ApiLandHarvestEntriesPostErrors, ApiLandHarvestEntriesPostResponses, ApiLandHarvestEntriesUlidDeleteData, ApiLandHarvestEntriesUlidDeleteErrors, ApiLandHarvestEntriesUlidDeleteResponses, ApiLandHarvestEntriesUlidGetData, ApiLandHarvestEntriesUlidGetErrors, ApiLandHarvestEntriesUlidGetResponses, ApiLandHarvestEntriesUlidPatchData, ApiLandHarvestEntriesUlidPatchErrors, ApiLandHarvestEntriesUlidPatchResponses, ApiLandMemberInvitationsbyEmailGetCollectionData, ApiLandMemberInvitationsbyEmailGetCollectionErrors, ApiLandMemberInvitationsbyEmailGetCollectionResponses, ApiLandMemberInvitationsGetCollectionData, ApiLandMemberInvitationsGetCollectionErrors, ApiLandMemberInvitationsGetCollectionResponses, ApiLandMemberInvitationsPostData, ApiLandMemberInvitationsPostErrors, ApiLandMemberInvitationsPostResponses, ApiLandMemberInvitationsUlidDeleteData, ApiLandMemberInvitationsUlidDeleteErrors, ApiLandMemberInvitationsUlidDeleteResponses, ApiLandMemberInvitationsUlidGetData, ApiLandMemberInvitationsUlidGetErrors, ApiLandMemberInvitationsUlidGetResponses, ApiLandMemberInvitationsUlidPatchData, ApiLandMemberInvitationsUlidPatchErrors, ApiLandMemberInvitationsUlidPatchResponses, ApiLandMemberSettingsUlidGetData, ApiLandMemberSettingsUlidGetErrors, ApiLandMemberSettingsUlidGetResponses, ApiLandMemberSettingsUlidPatchData, ApiLandMemberSettingsUlidPatchErrors, ApiLandMemberSettingsUlidPatchResponses, ApiLandMembersGetCollectionData, ApiLandMembersGetCollectionErrors, ApiLandMembersGetCollectionResponses, ApiLandMembersUlidDeleteData, ApiLandMembersUlidDeleteErrors, ApiLandMembersUlidDeleteResponses, ApiLandMembersUlidGetData, ApiLandMembersUlidGetErrors, ApiLandMembersUlidGetResponses, ApiLandMembersUlidPatchData, ApiLandMembersUlidPatchErrors, ApiLandMembersUlidPatchResponses, ApiLandProposalsGetCollectionData, ApiLandProposalsGetCollectionErrors, ApiLandProposalsGetCollectionResponses, ApiLandProposalsPostData, ApiLandProposalsPostErrors, ApiLandProposalsPostResponses, ApiLandProposalsUlidarchivePatchData, ApiLandProposalsUlidarchivePatchErrors, ApiLandProposalsUlidarchivePatchResponses, ApiLandProposalsUlidDeleteData, ApiLandProposalsUlidDeleteErrors, ApiLandProposalsUlidDeleteResponses, ApiLandProposalsUlidGetData, ApiLandProposalsUlidGetErrors, ApiLandProposalsUlidGetResponses, ApiLandProposalsUlidPatchData, ApiLandProposalsUlidPatchErrors, ApiLandProposalsUlidPatchResponses, ApiLandProposalsUlidpublishPatchData, ApiLandProposalsUlidpublishPatchErrors, ApiLandProposalsUlidpublishPatchResponses, ApiLandRequestsGetCollectionData, ApiLandRequestsGetCollectionErrors, ApiLandRequestsGetCollectionResponses, ApiLandRequestsPostData, ApiLandRequestsPostErrors, ApiLandRequestsPostResponses, ApiLandRequestspublicGetCollectionData, ApiLandRequestspublicGetCollectionErrors, ApiLandRequestspublicGetCollectionResponses, ApiLandRequestsUlidarchivePatchData, ApiLandRequestsUlidarchivePatchErrors, ApiLandRequestsUlidarchivePatchResponses, ApiLandRequestsUlidDeleteData, ApiLandRequestsUlidDeleteErrors, ApiLandRequestsUlidDeleteResponses, ApiLandRequestsUlidGetData, ApiLandRequestsUlidGetErrors, ApiLandRequestsUlidGetResponses, ApiLandRequestsUlidPatchData, ApiLandRequestsUlidPatchErrors, ApiLandRequestsUlidPatchResponses, ApiLandRequestsUlidpublishPatchData, ApiLandRequestsUlidpublishPatchErrors, ApiLandRequestsUlidpublishPatchResponses, ApiLandRolesGetCollectionData, ApiLandRolesGetCollectionErrors, ApiLandRolesGetCollectionResponses, ApiLandRolesPostData, ApiLandRolesPostErrors, ApiLandRolesPostResponses, ApiLandRolesUlidDeleteData, ApiLandRolesUlidDeleteErrors, ApiLandRolesUlidDeleteResponses, ApiLandRolesUlidGetData, ApiLandRolesUlidGetErrors, ApiLandRolesUlidGetResponses, ApiLandRolesUlidPatchData, ApiLandRolesUlidPatchErrors, ApiLandRolesUlidPatchResponses, ApiLandSettingsUlidGetData, ApiLandSettingsUlidGetErrors, ApiLandSettingsUlidGetResponses, ApiLandSettingsUlidPatchData, ApiLandSettingsUlidPatchErrors, ApiLandSettingsUlidPatchResponses, ApiLandsGetCollectionData, ApiLandsGetCollectionErrors, ApiLandsGetCollectionResponses, ApiLandsPostData, ApiLandsPostErrors, ApiLandsPostResponses, ApiLandsUlidDeleteData, ApiLandsUlidDeleteErrors, ApiLandsUlidDeleteResponses, ApiLandsUlidGetData, ApiLandsUlidGetErrors, ApiLandsUlidGetResponses, ApiLandsUlidPatchData, ApiLandsUlidPatchErrors, ApiLandsUlidPatchResponses, ApiLandTasksGetCollectionData, ApiLandTasksGetCollectionErrors, ApiLandTasksGetCollectionResponses, ApiLandTasksPostData, ApiLandTasksPostErrors, ApiLandTasksPostResponses, ApiLandTasksUlidDeleteData, ApiLandTasksUlidDeleteErrors, ApiLandTasksUlidDeleteResponses, ApiLandTasksUlidGetData, ApiLandTasksUlidGetErrors, ApiLandTasksUlidGetResponses, ApiLandTasksUlidmarkAsDonePatchData, ApiLandTasksUlidmarkAsDonePatchErrors, ApiLandTasksUlidmarkAsDonePatchResponses, ApiLandTasksUlidmarkAsInProgressPatchData, ApiLandTasksUlidmarkAsInProgressPatchErrors, ApiLandTasksUlidmarkAsInProgressPatchResponses, ApiLandTasksUlidPatchData, ApiLandTasksUlidPatchErrors, ApiLandTasksUlidPatchResponses, ApiPersonApiKeysGetCollectionData, ApiPersonApiKeysGetCollectionErrors, ApiPersonApiKeysGetCollectionResponses, ApiPersonApiKeysPostData, ApiPersonApiKeysPostErrors, ApiPersonApiKeysPostResponses, ApiPersonApiKeysUlidDeleteData, ApiPersonApiKeysUlidDeleteErrors, ApiPersonApiKeysUlidDeleteResponses, ApiPersonApiKeysUlidGetData, ApiPersonApiKeysUlidGetErrors, ApiPersonApiKeysUlidGetResponses, ApiSeedStockEntriesGetCollectionData, ApiSeedStockEntriesGetCollectionResponses, ApiSeedStockEntriesPostData, ApiSeedStockEntriesPostErrors, ApiSeedStockEntriesPostResponses, ApiSeedStockEntriesUlidDeleteData, ApiSeedStockEntriesUlidDeleteErrors, ApiSeedStockEntriesUlidDeleteResponses, ApiSeedStockEntriesUlidGetData, ApiSeedStockEntriesUlidGetErrors, ApiSeedStockEntriesUlidGetResponses, ApiSeedStockEntriesUlidPatchData, ApiSeedStockEntriesUlidPatchErrors, ApiSeedStockEntriesUlidPatchResponses, ApiSeedStocksGetCollectionData, ApiSeedStocksGetCollectionResponses, ApiSeedStocksPostData, ApiSeedStocksPostErrors, ApiSeedStocksPostResponses, ApiSeedStocksUlidDeleteData, ApiSeedStocksUlidDeleteErrors, ApiSeedStocksUlidDeleteResponses, ApiSeedStocksUlidGetData, ApiSeedStocksUlidGetErrors, ApiSeedStocksUlidGetResponses, ApiSeedStocksUlidPatchData, ApiSeedStocksUlidPatchErrors, ApiSeedStocksUlidPatchResponses, LandMemberInvitationAcceptData, LandMemberInvitationAcceptErrors, LandMemberInvitationAcceptResponses, LandMemberInvitationCheckEmailUnicityData, LandMemberInvitationCheckEmailUnicityErrors, LandMemberInvitationCheckEmailUnicityResponses, LandMemberInvitationRefuseData, LandMemberInvitationRefuseErrors, LandMemberInvitationRefuseResponses, LandMemberMeData, LandMemberMeErrors, LandMemberMeResponses, LandProposalCollectionPublicData, LandProposalCollectionPublicErrors, LandProposalCollectionPublicResponses } from './types.gen';
+import type { ApiAddressesGetCollectionData, ApiAddressesGetCollectionResponses, ApiAddressesPostData, ApiAddressesPostErrors, ApiAddressesPostResponses, ApiAddressesUuidDeleteData, ApiAddressesUuidDeleteErrors, ApiAddressesUuidDeleteResponses, ApiAddressesUuidGetData, ApiAddressesUuidGetErrors, ApiAddressesUuidGetResponses, ApiAddressesUuidPatchData, ApiAddressesUuidPatchErrors, ApiAddressesUuidPatchResponses, ApiLandApiKeysGetCollectionData, ApiLandApiKeysGetCollectionErrors, ApiLandApiKeysGetCollectionResponses, ApiLandApiKeysPostData, ApiLandApiKeysPostErrors, ApiLandApiKeysPostResponses, ApiLandApiKeysUuidDeleteData, ApiLandApiKeysUuidDeleteErrors, ApiLandApiKeysUuidDeleteResponses, ApiLandApiKeysUuidGetData, ApiLandApiKeysUuidGetErrors, ApiLandApiKeysUuidGetResponses, ApiLandAreaParametersUuidGetData, ApiLandAreaParametersUuidGetErrors, ApiLandAreaParametersUuidGetResponses, ApiLandAreaParametersUuidPatchData, ApiLandAreaParametersUuidPatchErrors, ApiLandAreaParametersUuidPatchResponses, ApiLandAreaSettingsUuidGetData, ApiLandAreaSettingsUuidGetErrors, ApiLandAreaSettingsUuidGetResponses, ApiLandAreaSettingsUuidPatchData, ApiLandAreaSettingsUuidPatchErrors, ApiLandAreaSettingsUuidPatchResponses, ApiLandAreasGetCollectionData, ApiLandAreasGetCollectionErrors, ApiLandAreasGetCollectionResponses, ApiLandAreasPostData, ApiLandAreasPostErrors, ApiLandAreasPostResponses, ApiLandAreasUuidDeleteData, ApiLandAreasUuidDeleteErrors, ApiLandAreasUuidDeleteResponses, ApiLandAreasUuidGetData, ApiLandAreasUuidGetErrors, ApiLandAreasUuidGetResponses, ApiLandAreasUuidPatchData, ApiLandAreasUuidPatchErrors, ApiLandAreasUuidPatchResponses, ApiLandCultivationPlansGetCollectionData, ApiLandCultivationPlansGetCollectionErrors, ApiLandCultivationPlansGetCollectionResponses, ApiLandCultivationPlansPostData, ApiLandCultivationPlansPostErrors, ApiLandCultivationPlansPostResponses, ApiLandCultivationPlansUuidDeleteData, ApiLandCultivationPlansUuidDeleteErrors, ApiLandCultivationPlansUuidDeleteResponses, ApiLandCultivationPlansUuidGetData, ApiLandCultivationPlansUuidGetErrors, ApiLandCultivationPlansUuidGetResponses, ApiLandCultivationPlansUuidPatchData, ApiLandCultivationPlansUuidPatchErrors, ApiLandCultivationPlansUuidPatchResponses, ApiLandGreenhouseParametersUuidGetData, ApiLandGreenhouseParametersUuidGetErrors, ApiLandGreenhouseParametersUuidGetResponses, ApiLandGreenhouseParametersUuidPatchData, ApiLandGreenhouseParametersUuidPatchErrors, ApiLandGreenhouseParametersUuidPatchResponses, ApiLandGreenhouseSettingsUuidGetData, ApiLandGreenhouseSettingsUuidGetErrors, ApiLandGreenhouseSettingsUuidGetResponses, ApiLandGreenhouseSettingsUuidPatchData, ApiLandGreenhouseSettingsUuidPatchErrors, ApiLandGreenhouseSettingsUuidPatchResponses, ApiLandGreenhousesGetCollectionData, ApiLandGreenhousesGetCollectionErrors, ApiLandGreenhousesGetCollectionResponses, ApiLandGreenhousesPostData, ApiLandGreenhousesPostErrors, ApiLandGreenhousesPostResponses, ApiLandGreenhousesUuidDeleteData, ApiLandGreenhousesUuidDeleteErrors, ApiLandGreenhousesUuidDeleteResponses, ApiLandGreenhousesUuidGetData, ApiLandGreenhousesUuidGetErrors, ApiLandGreenhousesUuidGetResponses, ApiLandGreenhousesUuidPatchData, ApiLandGreenhousesUuidPatchErrors, ApiLandGreenhousesUuidPatchResponses, ApiLandHarvestEntriesGetCollectionData, ApiLandHarvestEntriesGetCollectionErrors, ApiLandHarvestEntriesGetCollectionResponses, ApiLandHarvestEntriesPostData, ApiLandHarvestEntriesPostErrors, ApiLandHarvestEntriesPostResponses, ApiLandHarvestEntriesUuidDeleteData, ApiLandHarvestEntriesUuidDeleteErrors, ApiLandHarvestEntriesUuidDeleteResponses, ApiLandHarvestEntriesUuidGetData, ApiLandHarvestEntriesUuidGetErrors, ApiLandHarvestEntriesUuidGetResponses, ApiLandHarvestEntriesUuidPatchData, ApiLandHarvestEntriesUuidPatchErrors, ApiLandHarvestEntriesUuidPatchResponses, ApiLandMemberInvitationsbyEmailGetCollectionData, ApiLandMemberInvitationsbyEmailGetCollectionErrors, ApiLandMemberInvitationsbyEmailGetCollectionResponses, ApiLandMemberInvitationsGetCollectionData, ApiLandMemberInvitationsGetCollectionErrors, ApiLandMemberInvitationsGetCollectionResponses, ApiLandMemberInvitationsPostData, ApiLandMemberInvitationsPostErrors, ApiLandMemberInvitationsPostResponses, ApiLandMemberInvitationsUuidDeleteData, ApiLandMemberInvitationsUuidDeleteErrors, ApiLandMemberInvitationsUuidDeleteResponses, ApiLandMemberInvitationsUuidGetData, ApiLandMemberInvitationsUuidGetErrors, ApiLandMemberInvitationsUuidGetResponses, ApiLandMemberInvitationsUuidPatchData, ApiLandMemberInvitationsUuidPatchErrors, ApiLandMemberInvitationsUuidPatchResponses, ApiLandMemberSettingsUuidGetData, ApiLandMemberSettingsUuidGetErrors, ApiLandMemberSettingsUuidGetResponses, ApiLandMemberSettingsUuidPatchData, ApiLandMemberSettingsUuidPatchErrors, ApiLandMemberSettingsUuidPatchResponses, ApiLandMembersGetCollectionData, ApiLandMembersGetCollectionErrors, ApiLandMembersGetCollectionResponses, ApiLandMembersUuidDeleteData, ApiLandMembersUuidDeleteErrors, ApiLandMembersUuidDeleteResponses, ApiLandMembersUuidGetData, ApiLandMembersUuidGetErrors, ApiLandMembersUuidGetResponses, ApiLandMembersUuidPatchData, ApiLandMembersUuidPatchErrors, ApiLandMembersUuidPatchResponses, ApiLandProposalsGetCollectionData, ApiLandProposalsGetCollectionErrors, ApiLandProposalsGetCollectionResponses, ApiLandProposalsPostData, ApiLandProposalsPostErrors, ApiLandProposalsPostResponses, ApiLandProposalsUuidarchivePatchData, ApiLandProposalsUuidarchivePatchErrors, ApiLandProposalsUuidarchivePatchResponses, ApiLandProposalsUuidDeleteData, ApiLandProposalsUuidDeleteErrors, ApiLandProposalsUuidDeleteResponses, ApiLandProposalsUuidGetData, ApiLandProposalsUuidGetErrors, ApiLandProposalsUuidGetResponses, ApiLandProposalsUuidPatchData, ApiLandProposalsUuidPatchErrors, ApiLandProposalsUuidPatchResponses, ApiLandProposalsUuidpublishPatchData, ApiLandProposalsUuidpublishPatchErrors, ApiLandProposalsUuidpublishPatchResponses, ApiLandRequestsGetCollectionData, ApiLandRequestsGetCollectionErrors, ApiLandRequestsGetCollectionResponses, ApiLandRequestsPostData, ApiLandRequestsPostErrors, ApiLandRequestsPostResponses, ApiLandRequestspublicGetCollectionData, ApiLandRequestspublicGetCollectionErrors, ApiLandRequestspublicGetCollectionResponses, ApiLandRequestsUuidarchivePatchData, ApiLandRequestsUuidarchivePatchErrors, ApiLandRequestsUuidarchivePatchResponses, ApiLandRequestsUuidDeleteData, ApiLandRequestsUuidDeleteErrors, ApiLandRequestsUuidDeleteResponses, ApiLandRequestsUuidGetData, ApiLandRequestsUuidGetErrors, ApiLandRequestsUuidGetResponses, ApiLandRequestsUuidPatchData, ApiLandRequestsUuidPatchErrors, ApiLandRequestsUuidPatchResponses, ApiLandRequestsUuidpublishPatchData, ApiLandRequestsUuidpublishPatchErrors, ApiLandRequestsUuidpublishPatchResponses, ApiLandRolesGetCollectionData, ApiLandRolesGetCollectionErrors, ApiLandRolesGetCollectionResponses, ApiLandRolesPostData, ApiLandRolesPostErrors, ApiLandRolesPostResponses, ApiLandRolesUuidDeleteData, ApiLandRolesUuidDeleteErrors, ApiLandRolesUuidDeleteResponses, ApiLandRolesUuidGetData, ApiLandRolesUuidGetErrors, ApiLandRolesUuidGetResponses, ApiLandRolesUuidPatchData, ApiLandRolesUuidPatchErrors, ApiLandRolesUuidPatchResponses, ApiLandSettingsUuidGetData, ApiLandSettingsUuidGetErrors, ApiLandSettingsUuidGetResponses, ApiLandSettingsUuidPatchData, ApiLandSettingsUuidPatchErrors, ApiLandSettingsUuidPatchResponses, ApiLandsGetCollectionData, ApiLandsGetCollectionErrors, ApiLandsGetCollectionResponses, ApiLandsPostData, ApiLandsPostErrors, ApiLandsPostResponses, ApiLandsUuidDeleteData, ApiLandsUuidDeleteErrors, ApiLandsUuidDeleteResponses, ApiLandsUuidGetData, ApiLandsUuidGetErrors, ApiLandsUuidGetResponses, ApiLandsUuidPatchData, ApiLandsUuidPatchErrors, ApiLandsUuidPatchResponses, ApiLandTasksGetCollectionData, ApiLandTasksGetCollectionErrors, ApiLandTasksGetCollectionResponses, ApiLandTasksPostData, ApiLandTasksPostErrors, ApiLandTasksPostResponses, ApiLandTasksUuidDeleteData, ApiLandTasksUuidDeleteErrors, ApiLandTasksUuidDeleteResponses, ApiLandTasksUuidGetData, ApiLandTasksUuidGetErrors, ApiLandTasksUuidGetResponses, ApiLandTasksUuidmarkAsDonePatchData, ApiLandTasksUuidmarkAsDonePatchErrors, ApiLandTasksUuidmarkAsDonePatchResponses, ApiLandTasksUuidmarkAsInProgressPatchData, ApiLandTasksUuidmarkAsInProgressPatchErrors, ApiLandTasksUuidmarkAsInProgressPatchResponses, ApiLandTasksUuidPatchData, ApiLandTasksUuidPatchErrors, ApiLandTasksUuidPatchResponses, ApiPersonApiKeysGetCollectionData, ApiPersonApiKeysGetCollectionErrors, ApiPersonApiKeysGetCollectionResponses, ApiPersonApiKeysPostData, ApiPersonApiKeysPostErrors, ApiPersonApiKeysPostResponses, ApiPersonApiKeysUuidDeleteData, ApiPersonApiKeysUuidDeleteErrors, ApiPersonApiKeysUuidDeleteResponses, ApiPersonApiKeysUuidGetData, ApiPersonApiKeysUuidGetErrors, ApiPersonApiKeysUuidGetResponses, ApiPlantsUuidGetData, ApiPlantsUuidGetErrors, ApiPlantsUuidGetResponses, ApiSeedStockEntriesGetCollectionData, ApiSeedStockEntriesGetCollectionResponses, ApiSeedStockEntriesPostData, ApiSeedStockEntriesPostErrors, ApiSeedStockEntriesPostResponses, ApiSeedStockEntriesUuidDeleteData, ApiSeedStockEntriesUuidDeleteErrors, ApiSeedStockEntriesUuidDeleteResponses, ApiSeedStockEntriesUuidGetData, ApiSeedStockEntriesUuidGetErrors, ApiSeedStockEntriesUuidGetResponses, ApiSeedStockEntriesUuidPatchData, ApiSeedStockEntriesUuidPatchErrors, ApiSeedStockEntriesUuidPatchResponses, ApiSeedStocksGetCollectionData, ApiSeedStocksGetCollectionResponses, ApiSeedStocksPostData, ApiSeedStocksPostErrors, ApiSeedStocksPostResponses, ApiSeedStocksUuidDeleteData, ApiSeedStocksUuidDeleteErrors, ApiSeedStocksUuidDeleteResponses, ApiSeedStocksUuidGetData, ApiSeedStocksUuidGetErrors, ApiSeedStocksUuidGetResponses, ApiSeedStocksUuidPatchData, ApiSeedStocksUuidPatchErrors, ApiSeedStocksUuidPatchResponses, LandMemberInvitationAcceptData, LandMemberInvitationAcceptErrors, LandMemberInvitationAcceptResponses, LandMemberInvitationCheckEmailUnicityData, LandMemberInvitationCheckEmailUnicityErrors, LandMemberInvitationCheckEmailUnicityResponses, LandMemberInvitationRefuseData, LandMemberInvitationRefuseErrors, LandMemberInvitationRefuseResponses, LandMemberMeData, LandMemberMeErrors, LandMemberMeResponses, LandProposalCollectionPublicData, LandProposalCollectionPublicErrors, LandProposalCollectionPublicResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -92,10 +92,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Removes the Address resource.
      */
-    public apiAddressesUlidDelete<ThrowOnError extends boolean = false>(options: Options<ApiAddressesUlidDeleteData, ThrowOnError>): RequestResult<ApiAddressesUlidDeleteResponses, ApiAddressesUlidDeleteErrors, ThrowOnError> {
-        return (options.client ?? this.client).delete<ApiAddressesUlidDeleteResponses, ApiAddressesUlidDeleteErrors, ThrowOnError>({
+    public apiAddressesUuidDelete<ThrowOnError extends boolean = false>(options: Options<ApiAddressesUuidDeleteData, ThrowOnError>): RequestResult<ApiAddressesUuidDeleteResponses, ApiAddressesUuidDeleteErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<ApiAddressesUuidDeleteResponses, ApiAddressesUuidDeleteErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/addresses/{ulid}',
+            url: '/api/addresses/{uuid}',
             ...options
         });
     }
@@ -105,10 +105,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Retrieves a Address resource.
      */
-    public apiAddressesUlidGet<ThrowOnError extends boolean = false>(options: Options<ApiAddressesUlidGetData, ThrowOnError>): RequestResult<ApiAddressesUlidGetResponses, ApiAddressesUlidGetErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<ApiAddressesUlidGetResponses, ApiAddressesUlidGetErrors, ThrowOnError>({
+    public apiAddressesUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiAddressesUuidGetData, ThrowOnError>): RequestResult<ApiAddressesUuidGetResponses, ApiAddressesUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiAddressesUuidGetResponses, ApiAddressesUuidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/addresses/{ulid}',
+            url: '/api/addresses/{uuid}',
             ...options
         });
     }
@@ -118,10 +118,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Updates the Address resource.
      */
-    public apiAddressesUlidPatch<ThrowOnError extends boolean = false>(options: Options<ApiAddressesUlidPatchData, ThrowOnError>): RequestResult<ApiAddressesUlidPatchResponses, ApiAddressesUlidPatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiAddressesUlidPatchResponses, ApiAddressesUlidPatchErrors, ThrowOnError>({
+    public apiAddressesUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiAddressesUuidPatchData, ThrowOnError>): RequestResult<ApiAddressesUuidPatchResponses, ApiAddressesUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiAddressesUuidPatchResponses, ApiAddressesUuidPatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/addresses/{ulid}',
+            url: '/api/addresses/{uuid}',
             ...options,
             headers: {
                 'Content-Type': 'application/merge-patch+json',
@@ -165,10 +165,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Removes the Land resource.
      */
-    public apiLandsUlidDelete<ThrowOnError extends boolean = false>(options: Options<ApiLandsUlidDeleteData, ThrowOnError>): RequestResult<ApiLandsUlidDeleteResponses, ApiLandsUlidDeleteErrors, ThrowOnError> {
-        return (options.client ?? this.client).delete<ApiLandsUlidDeleteResponses, ApiLandsUlidDeleteErrors, ThrowOnError>({
+    public apiLandsUuidDelete<ThrowOnError extends boolean = false>(options: Options<ApiLandsUuidDeleteData, ThrowOnError>): RequestResult<ApiLandsUuidDeleteResponses, ApiLandsUuidDeleteErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<ApiLandsUuidDeleteResponses, ApiLandsUuidDeleteErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/lands/{ulid}',
+            url: '/api/lands/{uuid}',
             ...options
         });
     }
@@ -178,10 +178,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Retrieves a Land resource.
      */
-    public apiLandsUlidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandsUlidGetData, ThrowOnError>): RequestResult<ApiLandsUlidGetResponses, ApiLandsUlidGetErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<ApiLandsUlidGetResponses, ApiLandsUlidGetErrors, ThrowOnError>({
+    public apiLandsUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandsUuidGetData, ThrowOnError>): RequestResult<ApiLandsUuidGetResponses, ApiLandsUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiLandsUuidGetResponses, ApiLandsUuidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/lands/{ulid}',
+            url: '/api/lands/{uuid}',
             ...options
         });
     }
@@ -191,10 +191,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Updates the Land resource.
      */
-    public apiLandsUlidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandsUlidPatchData, ThrowOnError>): RequestResult<ApiLandsUlidPatchResponses, ApiLandsUlidPatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiLandsUlidPatchResponses, ApiLandsUlidPatchErrors, ThrowOnError>({
+    public apiLandsUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandsUuidPatchData, ThrowOnError>): RequestResult<ApiLandsUuidPatchResponses, ApiLandsUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiLandsUuidPatchResponses, ApiLandsUuidPatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/lands/{ulid}',
+            url: '/api/lands/{uuid}',
             ...options,
             headers: {
                 'Content-Type': 'application/merge-patch+json',
@@ -238,10 +238,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Removes the LandApiKey resource.
      */
-    public apiLandApiKeysUlidDelete<ThrowOnError extends boolean = false>(options: Options<ApiLandApiKeysUlidDeleteData, ThrowOnError>): RequestResult<ApiLandApiKeysUlidDeleteResponses, ApiLandApiKeysUlidDeleteErrors, ThrowOnError> {
-        return (options.client ?? this.client).delete<ApiLandApiKeysUlidDeleteResponses, ApiLandApiKeysUlidDeleteErrors, ThrowOnError>({
+    public apiLandApiKeysUuidDelete<ThrowOnError extends boolean = false>(options: Options<ApiLandApiKeysUuidDeleteData, ThrowOnError>): RequestResult<ApiLandApiKeysUuidDeleteResponses, ApiLandApiKeysUuidDeleteErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<ApiLandApiKeysUuidDeleteResponses, ApiLandApiKeysUuidDeleteErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_api_keys/{ulid}',
+            url: '/api/land_api_keys/{uuid}',
             ...options
         });
     }
@@ -251,10 +251,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Retrieves a LandApiKey resource.
      */
-    public apiLandApiKeysUlidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandApiKeysUlidGetData, ThrowOnError>): RequestResult<ApiLandApiKeysUlidGetResponses, ApiLandApiKeysUlidGetErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<ApiLandApiKeysUlidGetResponses, ApiLandApiKeysUlidGetErrors, ThrowOnError>({
+    public apiLandApiKeysUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandApiKeysUuidGetData, ThrowOnError>): RequestResult<ApiLandApiKeysUuidGetResponses, ApiLandApiKeysUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiLandApiKeysUuidGetResponses, ApiLandApiKeysUuidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_api_keys/{ulid}',
+            url: '/api/land_api_keys/{uuid}',
             ...options
         });
     }
@@ -294,10 +294,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Removes the LandArea resource.
      */
-    public apiLandAreasUlidDelete<ThrowOnError extends boolean = false>(options: Options<ApiLandAreasUlidDeleteData, ThrowOnError>): RequestResult<ApiLandAreasUlidDeleteResponses, ApiLandAreasUlidDeleteErrors, ThrowOnError> {
-        return (options.client ?? this.client).delete<ApiLandAreasUlidDeleteResponses, ApiLandAreasUlidDeleteErrors, ThrowOnError>({
+    public apiLandAreasUuidDelete<ThrowOnError extends boolean = false>(options: Options<ApiLandAreasUuidDeleteData, ThrowOnError>): RequestResult<ApiLandAreasUuidDeleteResponses, ApiLandAreasUuidDeleteErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<ApiLandAreasUuidDeleteResponses, ApiLandAreasUuidDeleteErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_areas/{ulid}',
+            url: '/api/land_areas/{uuid}',
             ...options
         });
     }
@@ -307,10 +307,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Retrieves a LandArea resource.
      */
-    public apiLandAreasUlidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandAreasUlidGetData, ThrowOnError>): RequestResult<ApiLandAreasUlidGetResponses, ApiLandAreasUlidGetErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<ApiLandAreasUlidGetResponses, ApiLandAreasUlidGetErrors, ThrowOnError>({
+    public apiLandAreasUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandAreasUuidGetData, ThrowOnError>): RequestResult<ApiLandAreasUuidGetResponses, ApiLandAreasUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiLandAreasUuidGetResponses, ApiLandAreasUuidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_areas/{ulid}',
+            url: '/api/land_areas/{uuid}',
             ...options
         });
     }
@@ -320,10 +320,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Updates the LandArea resource.
      */
-    public apiLandAreasUlidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandAreasUlidPatchData, ThrowOnError>): RequestResult<ApiLandAreasUlidPatchResponses, ApiLandAreasUlidPatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiLandAreasUlidPatchResponses, ApiLandAreasUlidPatchErrors, ThrowOnError>({
+    public apiLandAreasUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandAreasUuidPatchData, ThrowOnError>): RequestResult<ApiLandAreasUuidPatchResponses, ApiLandAreasUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiLandAreasUuidPatchResponses, ApiLandAreasUuidPatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_areas/{ulid}',
+            url: '/api/land_areas/{uuid}',
             ...options,
             headers: {
                 'Content-Type': 'application/merge-patch+json',
@@ -337,10 +337,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Retrieves a LandAreaParameter resource.
      */
-    public apiLandAreaParametersUlidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandAreaParametersUlidGetData, ThrowOnError>): RequestResult<ApiLandAreaParametersUlidGetResponses, ApiLandAreaParametersUlidGetErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<ApiLandAreaParametersUlidGetResponses, ApiLandAreaParametersUlidGetErrors, ThrowOnError>({
+    public apiLandAreaParametersUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandAreaParametersUuidGetData, ThrowOnError>): RequestResult<ApiLandAreaParametersUuidGetResponses, ApiLandAreaParametersUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiLandAreaParametersUuidGetResponses, ApiLandAreaParametersUuidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_area_parameters/{ulid}',
+            url: '/api/land_area_parameters/{uuid}',
             ...options
         });
     }
@@ -350,10 +350,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Updates the LandAreaParameter resource.
      */
-    public apiLandAreaParametersUlidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandAreaParametersUlidPatchData, ThrowOnError>): RequestResult<ApiLandAreaParametersUlidPatchResponses, ApiLandAreaParametersUlidPatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiLandAreaParametersUlidPatchResponses, ApiLandAreaParametersUlidPatchErrors, ThrowOnError>({
+    public apiLandAreaParametersUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandAreaParametersUuidPatchData, ThrowOnError>): RequestResult<ApiLandAreaParametersUuidPatchResponses, ApiLandAreaParametersUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiLandAreaParametersUuidPatchResponses, ApiLandAreaParametersUuidPatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_area_parameters/{ulid}',
+            url: '/api/land_area_parameters/{uuid}',
             ...options,
             headers: {
                 'Content-Type': 'application/merge-patch+json',
@@ -367,10 +367,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Retrieves a LandAreaSetting resource.
      */
-    public apiLandAreaSettingsUlidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandAreaSettingsUlidGetData, ThrowOnError>): RequestResult<ApiLandAreaSettingsUlidGetResponses, ApiLandAreaSettingsUlidGetErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<ApiLandAreaSettingsUlidGetResponses, ApiLandAreaSettingsUlidGetErrors, ThrowOnError>({
+    public apiLandAreaSettingsUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandAreaSettingsUuidGetData, ThrowOnError>): RequestResult<ApiLandAreaSettingsUuidGetResponses, ApiLandAreaSettingsUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiLandAreaSettingsUuidGetResponses, ApiLandAreaSettingsUuidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_area_settings/{ulid}',
+            url: '/api/land_area_settings/{uuid}',
             ...options
         });
     }
@@ -380,10 +380,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Updates the LandAreaSetting resource.
      */
-    public apiLandAreaSettingsUlidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandAreaSettingsUlidPatchData, ThrowOnError>): RequestResult<ApiLandAreaSettingsUlidPatchResponses, ApiLandAreaSettingsUlidPatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiLandAreaSettingsUlidPatchResponses, ApiLandAreaSettingsUlidPatchErrors, ThrowOnError>({
+    public apiLandAreaSettingsUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandAreaSettingsUuidPatchData, ThrowOnError>): RequestResult<ApiLandAreaSettingsUuidPatchResponses, ApiLandAreaSettingsUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiLandAreaSettingsUuidPatchResponses, ApiLandAreaSettingsUuidPatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_area_settings/{ulid}',
+            url: '/api/land_area_settings/{uuid}',
             ...options,
             headers: {
                 'Content-Type': 'application/merge-patch+json',
@@ -427,10 +427,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Removes the LandCultivationPlan resource.
      */
-    public apiLandCultivationPlansUlidDelete<ThrowOnError extends boolean = false>(options: Options<ApiLandCultivationPlansUlidDeleteData, ThrowOnError>): RequestResult<ApiLandCultivationPlansUlidDeleteResponses, ApiLandCultivationPlansUlidDeleteErrors, ThrowOnError> {
-        return (options.client ?? this.client).delete<ApiLandCultivationPlansUlidDeleteResponses, ApiLandCultivationPlansUlidDeleteErrors, ThrowOnError>({
+    public apiLandCultivationPlansUuidDelete<ThrowOnError extends boolean = false>(options: Options<ApiLandCultivationPlansUuidDeleteData, ThrowOnError>): RequestResult<ApiLandCultivationPlansUuidDeleteResponses, ApiLandCultivationPlansUuidDeleteErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<ApiLandCultivationPlansUuidDeleteResponses, ApiLandCultivationPlansUuidDeleteErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_cultivation_plans/{ulid}',
+            url: '/api/land_cultivation_plans/{uuid}',
             ...options
         });
     }
@@ -440,10 +440,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Retrieves a LandCultivationPlan resource.
      */
-    public apiLandCultivationPlansUlidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandCultivationPlansUlidGetData, ThrowOnError>): RequestResult<ApiLandCultivationPlansUlidGetResponses, ApiLandCultivationPlansUlidGetErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<ApiLandCultivationPlansUlidGetResponses, ApiLandCultivationPlansUlidGetErrors, ThrowOnError>({
+    public apiLandCultivationPlansUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandCultivationPlansUuidGetData, ThrowOnError>): RequestResult<ApiLandCultivationPlansUuidGetResponses, ApiLandCultivationPlansUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiLandCultivationPlansUuidGetResponses, ApiLandCultivationPlansUuidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_cultivation_plans/{ulid}',
+            url: '/api/land_cultivation_plans/{uuid}',
             ...options
         });
     }
@@ -453,134 +453,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Updates the LandCultivationPlan resource.
      */
-    public apiLandCultivationPlansUlidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandCultivationPlansUlidPatchData, ThrowOnError>): RequestResult<ApiLandCultivationPlansUlidPatchResponses, ApiLandCultivationPlansUlidPatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiLandCultivationPlansUlidPatchResponses, ApiLandCultivationPlansUlidPatchErrors, ThrowOnError>({
+    public apiLandCultivationPlansUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandCultivationPlansUuidPatchData, ThrowOnError>): RequestResult<ApiLandCultivationPlansUuidPatchResponses, ApiLandCultivationPlansUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiLandCultivationPlansUuidPatchResponses, ApiLandCultivationPlansUuidPatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_cultivation_plans/{ulid}',
-            ...options,
-            headers: {
-                'Content-Type': 'application/merge-patch+json',
-                ...options.headers
-            }
-        });
-    }
-    
-    /**
-     * Retrieves the collection of LandDeal resources.
-     *
-     * Retrieves the collection of LandDeal resources.
-     */
-    public apiLandDealsGetCollection<ThrowOnError extends boolean = false>(options?: Options<ApiLandDealsGetCollectionData, ThrowOnError>): RequestResult<ApiLandDealsGetCollectionResponses, unknown, ThrowOnError> {
-        return (options?.client ?? this.client).get<ApiLandDealsGetCollectionResponses, unknown, ThrowOnError>({
-            security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_deals',
-            ...options
-        });
-    }
-    
-    /**
-     * Creates a LandDeal resource.
-     *
-     * Creates a LandDeal resource.
-     */
-    public apiLandDealsPost<ThrowOnError extends boolean = false>(options: Options<ApiLandDealsPostData, ThrowOnError>): RequestResult<ApiLandDealsPostResponses, ApiLandDealsPostErrors, ThrowOnError> {
-        return (options.client ?? this.client).post<ApiLandDealsPostResponses, ApiLandDealsPostErrors, ThrowOnError>({
-            security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_deals',
-            ...options,
-            headers: {
-                'Content-Type': 'application/ld+json',
-                ...options.headers
-            }
-        });
-    }
-    
-    /**
-     * Removes the LandDeal resource.
-     *
-     * Removes the LandDeal resource.
-     */
-    public apiLandDealsUlidDelete<ThrowOnError extends boolean = false>(options: Options<ApiLandDealsUlidDeleteData, ThrowOnError>): RequestResult<ApiLandDealsUlidDeleteResponses, ApiLandDealsUlidDeleteErrors, ThrowOnError> {
-        return (options.client ?? this.client).delete<ApiLandDealsUlidDeleteResponses, ApiLandDealsUlidDeleteErrors, ThrowOnError>({
-            security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_deals/{ulid}',
-            ...options
-        });
-    }
-    
-    /**
-     * Retrieves a LandDeal resource.
-     *
-     * Retrieves a LandDeal resource.
-     */
-    public apiLandDealsUlidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandDealsUlidGetData, ThrowOnError>): RequestResult<ApiLandDealsUlidGetResponses, ApiLandDealsUlidGetErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<ApiLandDealsUlidGetResponses, ApiLandDealsUlidGetErrors, ThrowOnError>({
-            security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_deals/{ulid}',
-            ...options
-        });
-    }
-    
-    /**
-     * Updates the LandDeal resource.
-     *
-     * Updates the LandDeal resource.
-     */
-    public apiLandDealsUlidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandDealsUlidPatchData, ThrowOnError>): RequestResult<ApiLandDealsUlidPatchResponses, ApiLandDealsUlidPatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiLandDealsUlidPatchResponses, ApiLandDealsUlidPatchErrors, ThrowOnError>({
-            security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_deals/{ulid}',
-            ...options,
-            headers: {
-                'Content-Type': 'application/merge-patch+json',
-                ...options.headers
-            }
-        });
-    }
-    
-    /**
-     * Updates the LandDeal resource.
-     *
-     * Updates the LandDeal resource.
-     */
-    public apiLandDealsUlidacceptPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandDealsUlidacceptPatchData, ThrowOnError>): RequestResult<ApiLandDealsUlidacceptPatchResponses, ApiLandDealsUlidacceptPatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiLandDealsUlidacceptPatchResponses, ApiLandDealsUlidacceptPatchErrors, ThrowOnError>({
-            security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_deals/{ulid}/accept',
-            ...options,
-            headers: {
-                'Content-Type': 'application/merge-patch+json',
-                ...options.headers
-            }
-        });
-    }
-    
-    /**
-     * Updates the LandDeal resource.
-     *
-     * Updates the LandDeal resource.
-     */
-    public apiLandDealsUlidarchivePatch<ThrowOnError extends boolean = false>(options: Options<ApiLandDealsUlidarchivePatchData, ThrowOnError>): RequestResult<ApiLandDealsUlidarchivePatchResponses, ApiLandDealsUlidarchivePatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiLandDealsUlidarchivePatchResponses, ApiLandDealsUlidarchivePatchErrors, ThrowOnError>({
-            security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_deals/{ulid}/archive',
-            ...options,
-            headers: {
-                'Content-Type': 'application/merge-patch+json',
-                ...options.headers
-            }
-        });
-    }
-    
-    /**
-     * Updates the LandDeal resource.
-     *
-     * Updates the LandDeal resource.
-     */
-    public apiLandDealsUlidrefusePatch<ThrowOnError extends boolean = false>(options: Options<ApiLandDealsUlidrefusePatchData, ThrowOnError>): RequestResult<ApiLandDealsUlidrefusePatchResponses, ApiLandDealsUlidrefusePatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiLandDealsUlidrefusePatchResponses, ApiLandDealsUlidrefusePatchErrors, ThrowOnError>({
-            security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_deals/{ulid}/refuse',
+            url: '/api/land_cultivation_plans/{uuid}',
             ...options,
             headers: {
                 'Content-Type': 'application/merge-patch+json',
@@ -624,10 +500,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Removes the LandGreenhouse resource.
      */
-    public apiLandGreenhousesUlidDelete<ThrowOnError extends boolean = false>(options: Options<ApiLandGreenhousesUlidDeleteData, ThrowOnError>): RequestResult<ApiLandGreenhousesUlidDeleteResponses, ApiLandGreenhousesUlidDeleteErrors, ThrowOnError> {
-        return (options.client ?? this.client).delete<ApiLandGreenhousesUlidDeleteResponses, ApiLandGreenhousesUlidDeleteErrors, ThrowOnError>({
+    public apiLandGreenhousesUuidDelete<ThrowOnError extends boolean = false>(options: Options<ApiLandGreenhousesUuidDeleteData, ThrowOnError>): RequestResult<ApiLandGreenhousesUuidDeleteResponses, ApiLandGreenhousesUuidDeleteErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<ApiLandGreenhousesUuidDeleteResponses, ApiLandGreenhousesUuidDeleteErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_greenhouses/{ulid}',
+            url: '/api/land_greenhouses/{uuid}',
             ...options
         });
     }
@@ -637,10 +513,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Retrieves a LandGreenhouse resource.
      */
-    public apiLandGreenhousesUlidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandGreenhousesUlidGetData, ThrowOnError>): RequestResult<ApiLandGreenhousesUlidGetResponses, ApiLandGreenhousesUlidGetErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<ApiLandGreenhousesUlidGetResponses, ApiLandGreenhousesUlidGetErrors, ThrowOnError>({
+    public apiLandGreenhousesUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandGreenhousesUuidGetData, ThrowOnError>): RequestResult<ApiLandGreenhousesUuidGetResponses, ApiLandGreenhousesUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiLandGreenhousesUuidGetResponses, ApiLandGreenhousesUuidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_greenhouses/{ulid}',
+            url: '/api/land_greenhouses/{uuid}',
             ...options
         });
     }
@@ -650,10 +526,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Updates the LandGreenhouse resource.
      */
-    public apiLandGreenhousesUlidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandGreenhousesUlidPatchData, ThrowOnError>): RequestResult<ApiLandGreenhousesUlidPatchResponses, ApiLandGreenhousesUlidPatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiLandGreenhousesUlidPatchResponses, ApiLandGreenhousesUlidPatchErrors, ThrowOnError>({
+    public apiLandGreenhousesUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandGreenhousesUuidPatchData, ThrowOnError>): RequestResult<ApiLandGreenhousesUuidPatchResponses, ApiLandGreenhousesUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiLandGreenhousesUuidPatchResponses, ApiLandGreenhousesUuidPatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_greenhouses/{ulid}',
+            url: '/api/land_greenhouses/{uuid}',
             ...options,
             headers: {
                 'Content-Type': 'application/merge-patch+json',
@@ -667,10 +543,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Retrieves a LandGreenhouseParameter resource.
      */
-    public apiLandGreenhouseParametersUlidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandGreenhouseParametersUlidGetData, ThrowOnError>): RequestResult<ApiLandGreenhouseParametersUlidGetResponses, ApiLandGreenhouseParametersUlidGetErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<ApiLandGreenhouseParametersUlidGetResponses, ApiLandGreenhouseParametersUlidGetErrors, ThrowOnError>({
+    public apiLandGreenhouseParametersUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandGreenhouseParametersUuidGetData, ThrowOnError>): RequestResult<ApiLandGreenhouseParametersUuidGetResponses, ApiLandGreenhouseParametersUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiLandGreenhouseParametersUuidGetResponses, ApiLandGreenhouseParametersUuidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_greenhouse_parameters/{ulid}',
+            url: '/api/land_greenhouse_parameters/{uuid}',
             ...options
         });
     }
@@ -680,10 +556,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Updates the LandGreenhouseParameter resource.
      */
-    public apiLandGreenhouseParametersUlidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandGreenhouseParametersUlidPatchData, ThrowOnError>): RequestResult<ApiLandGreenhouseParametersUlidPatchResponses, ApiLandGreenhouseParametersUlidPatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiLandGreenhouseParametersUlidPatchResponses, ApiLandGreenhouseParametersUlidPatchErrors, ThrowOnError>({
+    public apiLandGreenhouseParametersUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandGreenhouseParametersUuidPatchData, ThrowOnError>): RequestResult<ApiLandGreenhouseParametersUuidPatchResponses, ApiLandGreenhouseParametersUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiLandGreenhouseParametersUuidPatchResponses, ApiLandGreenhouseParametersUuidPatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_greenhouse_parameters/{ulid}',
+            url: '/api/land_greenhouse_parameters/{uuid}',
             ...options,
             headers: {
                 'Content-Type': 'application/merge-patch+json',
@@ -697,10 +573,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Retrieves a LandGreenhouseSetting resource.
      */
-    public apiLandGreenhouseSettingsUlidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandGreenhouseSettingsUlidGetData, ThrowOnError>): RequestResult<ApiLandGreenhouseSettingsUlidGetResponses, ApiLandGreenhouseSettingsUlidGetErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<ApiLandGreenhouseSettingsUlidGetResponses, ApiLandGreenhouseSettingsUlidGetErrors, ThrowOnError>({
+    public apiLandGreenhouseSettingsUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandGreenhouseSettingsUuidGetData, ThrowOnError>): RequestResult<ApiLandGreenhouseSettingsUuidGetResponses, ApiLandGreenhouseSettingsUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiLandGreenhouseSettingsUuidGetResponses, ApiLandGreenhouseSettingsUuidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_greenhouse_settings/{ulid}',
+            url: '/api/land_greenhouse_settings/{uuid}',
             ...options
         });
     }
@@ -710,10 +586,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Updates the LandGreenhouseSetting resource.
      */
-    public apiLandGreenhouseSettingsUlidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandGreenhouseSettingsUlidPatchData, ThrowOnError>): RequestResult<ApiLandGreenhouseSettingsUlidPatchResponses, ApiLandGreenhouseSettingsUlidPatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiLandGreenhouseSettingsUlidPatchResponses, ApiLandGreenhouseSettingsUlidPatchErrors, ThrowOnError>({
+    public apiLandGreenhouseSettingsUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandGreenhouseSettingsUuidPatchData, ThrowOnError>): RequestResult<ApiLandGreenhouseSettingsUuidPatchResponses, ApiLandGreenhouseSettingsUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiLandGreenhouseSettingsUuidPatchResponses, ApiLandGreenhouseSettingsUuidPatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_greenhouse_settings/{ulid}',
+            url: '/api/land_greenhouse_settings/{uuid}',
             ...options,
             headers: {
                 'Content-Type': 'application/merge-patch+json',
@@ -757,10 +633,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Removes the LandHarvestEntry resource.
      */
-    public apiLandHarvestEntriesUlidDelete<ThrowOnError extends boolean = false>(options: Options<ApiLandHarvestEntriesUlidDeleteData, ThrowOnError>): RequestResult<ApiLandHarvestEntriesUlidDeleteResponses, ApiLandHarvestEntriesUlidDeleteErrors, ThrowOnError> {
-        return (options.client ?? this.client).delete<ApiLandHarvestEntriesUlidDeleteResponses, ApiLandHarvestEntriesUlidDeleteErrors, ThrowOnError>({
+    public apiLandHarvestEntriesUuidDelete<ThrowOnError extends boolean = false>(options: Options<ApiLandHarvestEntriesUuidDeleteData, ThrowOnError>): RequestResult<ApiLandHarvestEntriesUuidDeleteResponses, ApiLandHarvestEntriesUuidDeleteErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<ApiLandHarvestEntriesUuidDeleteResponses, ApiLandHarvestEntriesUuidDeleteErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_harvest_entries/{ulid}',
+            url: '/api/land_harvest_entries/{uuid}',
             ...options
         });
     }
@@ -770,10 +646,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Retrieves a LandHarvestEntry resource.
      */
-    public apiLandHarvestEntriesUlidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandHarvestEntriesUlidGetData, ThrowOnError>): RequestResult<ApiLandHarvestEntriesUlidGetResponses, ApiLandHarvestEntriesUlidGetErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<ApiLandHarvestEntriesUlidGetResponses, ApiLandHarvestEntriesUlidGetErrors, ThrowOnError>({
+    public apiLandHarvestEntriesUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandHarvestEntriesUuidGetData, ThrowOnError>): RequestResult<ApiLandHarvestEntriesUuidGetResponses, ApiLandHarvestEntriesUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiLandHarvestEntriesUuidGetResponses, ApiLandHarvestEntriesUuidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_harvest_entries/{ulid}',
+            url: '/api/land_harvest_entries/{uuid}',
             ...options
         });
     }
@@ -783,10 +659,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Updates the LandHarvestEntry resource.
      */
-    public apiLandHarvestEntriesUlidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandHarvestEntriesUlidPatchData, ThrowOnError>): RequestResult<ApiLandHarvestEntriesUlidPatchResponses, ApiLandHarvestEntriesUlidPatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiLandHarvestEntriesUlidPatchResponses, ApiLandHarvestEntriesUlidPatchErrors, ThrowOnError>({
+    public apiLandHarvestEntriesUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandHarvestEntriesUuidPatchData, ThrowOnError>): RequestResult<ApiLandHarvestEntriesUuidPatchResponses, ApiLandHarvestEntriesUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiLandHarvestEntriesUuidPatchResponses, ApiLandHarvestEntriesUuidPatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_harvest_entries/{ulid}',
+            url: '/api/land_harvest_entries/{uuid}',
             ...options,
             headers: {
                 'Content-Type': 'application/merge-patch+json',
@@ -826,10 +702,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Removes the LandMember resource.
      */
-    public apiLandMembersUlidDelete<ThrowOnError extends boolean = false>(options: Options<ApiLandMembersUlidDeleteData, ThrowOnError>): RequestResult<ApiLandMembersUlidDeleteResponses, ApiLandMembersUlidDeleteErrors, ThrowOnError> {
-        return (options.client ?? this.client).delete<ApiLandMembersUlidDeleteResponses, ApiLandMembersUlidDeleteErrors, ThrowOnError>({
+    public apiLandMembersUuidDelete<ThrowOnError extends boolean = false>(options: Options<ApiLandMembersUuidDeleteData, ThrowOnError>): RequestResult<ApiLandMembersUuidDeleteResponses, ApiLandMembersUuidDeleteErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<ApiLandMembersUuidDeleteResponses, ApiLandMembersUuidDeleteErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_members/{ulid}',
+            url: '/api/land_members/{uuid}',
             ...options
         });
     }
@@ -839,10 +715,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Retrieves a LandMember resource.
      */
-    public apiLandMembersUlidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandMembersUlidGetData, ThrowOnError>): RequestResult<ApiLandMembersUlidGetResponses, ApiLandMembersUlidGetErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<ApiLandMembersUlidGetResponses, ApiLandMembersUlidGetErrors, ThrowOnError>({
+    public apiLandMembersUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandMembersUuidGetData, ThrowOnError>): RequestResult<ApiLandMembersUuidGetResponses, ApiLandMembersUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiLandMembersUuidGetResponses, ApiLandMembersUuidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_members/{ulid}',
+            url: '/api/land_members/{uuid}',
             ...options
         });
     }
@@ -852,10 +728,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Updates the LandMember resource.
      */
-    public apiLandMembersUlidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandMembersUlidPatchData, ThrowOnError>): RequestResult<ApiLandMembersUlidPatchResponses, ApiLandMembersUlidPatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiLandMembersUlidPatchResponses, ApiLandMembersUlidPatchErrors, ThrowOnError>({
+    public apiLandMembersUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandMembersUuidPatchData, ThrowOnError>): RequestResult<ApiLandMembersUuidPatchResponses, ApiLandMembersUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiLandMembersUuidPatchResponses, ApiLandMembersUuidPatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_members/{ulid}',
+            url: '/api/land_members/{uuid}',
             ...options,
             headers: {
                 'Content-Type': 'application/merge-patch+json',
@@ -925,10 +801,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Removes the LandMemberInvitation resource.
      */
-    public apiLandMemberInvitationsUlidDelete<ThrowOnError extends boolean = false>(options: Options<ApiLandMemberInvitationsUlidDeleteData, ThrowOnError>): RequestResult<ApiLandMemberInvitationsUlidDeleteResponses, ApiLandMemberInvitationsUlidDeleteErrors, ThrowOnError> {
-        return (options.client ?? this.client).delete<ApiLandMemberInvitationsUlidDeleteResponses, ApiLandMemberInvitationsUlidDeleteErrors, ThrowOnError>({
+    public apiLandMemberInvitationsUuidDelete<ThrowOnError extends boolean = false>(options: Options<ApiLandMemberInvitationsUuidDeleteData, ThrowOnError>): RequestResult<ApiLandMemberInvitationsUuidDeleteResponses, ApiLandMemberInvitationsUuidDeleteErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<ApiLandMemberInvitationsUuidDeleteResponses, ApiLandMemberInvitationsUuidDeleteErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_member_invitations/{ulid}',
+            url: '/api/land_member_invitations/{uuid}',
             ...options
         });
     }
@@ -938,10 +814,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Retrieves a LandMemberInvitation resource.
      */
-    public apiLandMemberInvitationsUlidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandMemberInvitationsUlidGetData, ThrowOnError>): RequestResult<ApiLandMemberInvitationsUlidGetResponses, ApiLandMemberInvitationsUlidGetErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<ApiLandMemberInvitationsUlidGetResponses, ApiLandMemberInvitationsUlidGetErrors, ThrowOnError>({
+    public apiLandMemberInvitationsUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandMemberInvitationsUuidGetData, ThrowOnError>): RequestResult<ApiLandMemberInvitationsUuidGetResponses, ApiLandMemberInvitationsUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiLandMemberInvitationsUuidGetResponses, ApiLandMemberInvitationsUuidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_member_invitations/{ulid}',
+            url: '/api/land_member_invitations/{uuid}',
             ...options
         });
     }
@@ -951,10 +827,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Updates the LandMemberInvitation resource.
      */
-    public apiLandMemberInvitationsUlidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandMemberInvitationsUlidPatchData, ThrowOnError>): RequestResult<ApiLandMemberInvitationsUlidPatchResponses, ApiLandMemberInvitationsUlidPatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiLandMemberInvitationsUlidPatchResponses, ApiLandMemberInvitationsUlidPatchErrors, ThrowOnError>({
+    public apiLandMemberInvitationsUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandMemberInvitationsUuidPatchData, ThrowOnError>): RequestResult<ApiLandMemberInvitationsUuidPatchResponses, ApiLandMemberInvitationsUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiLandMemberInvitationsUuidPatchResponses, ApiLandMemberInvitationsUuidPatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_member_invitations/{ulid}',
+            url: '/api/land_member_invitations/{uuid}',
             ...options,
             headers: {
                 'Content-Type': 'application/merge-patch+json',
@@ -971,12 +847,8 @@ export class TeraApi extends HeyApiClient {
     public landMemberInvitationAccept<ThrowOnError extends boolean = false>(options: Options<LandMemberInvitationAcceptData, ThrowOnError>): RequestResult<LandMemberInvitationAcceptResponses, LandMemberInvitationAcceptErrors, ThrowOnError> {
         return (options.client ?? this.client).patch<LandMemberInvitationAcceptResponses, LandMemberInvitationAcceptErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_member_invitations/{ulid}/accept',
-            ...options,
-            headers: {
-                'Content-Type': 'application/merge-patch+json',
-                ...options.headers
-            }
+            url: '/api/land_member_invitations/{uuid}/accept',
+            ...options
         });
     }
     
@@ -988,12 +860,8 @@ export class TeraApi extends HeyApiClient {
     public landMemberInvitationRefuse<ThrowOnError extends boolean = false>(options: Options<LandMemberInvitationRefuseData, ThrowOnError>): RequestResult<LandMemberInvitationRefuseResponses, LandMemberInvitationRefuseErrors, ThrowOnError> {
         return (options.client ?? this.client).patch<LandMemberInvitationRefuseResponses, LandMemberInvitationRefuseErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_member_invitations/{ulid}/refuse',
-            ...options,
-            headers: {
-                'Content-Type': 'application/merge-patch+json',
-                ...options.headers
-            }
+            url: '/api/land_member_invitations/{uuid}/refuse',
+            ...options
         });
     }
     
@@ -1002,10 +870,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Retrieves a LandMemberSetting resource.
      */
-    public apiLandMemberSettingsUlidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandMemberSettingsUlidGetData, ThrowOnError>): RequestResult<ApiLandMemberSettingsUlidGetResponses, ApiLandMemberSettingsUlidGetErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<ApiLandMemberSettingsUlidGetResponses, ApiLandMemberSettingsUlidGetErrors, ThrowOnError>({
+    public apiLandMemberSettingsUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandMemberSettingsUuidGetData, ThrowOnError>): RequestResult<ApiLandMemberSettingsUuidGetResponses, ApiLandMemberSettingsUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiLandMemberSettingsUuidGetResponses, ApiLandMemberSettingsUuidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_member_settings/{ulid}',
+            url: '/api/land_member_settings/{uuid}',
             ...options
         });
     }
@@ -1015,10 +883,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Updates the LandMemberSetting resource.
      */
-    public apiLandMemberSettingsUlidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandMemberSettingsUlidPatchData, ThrowOnError>): RequestResult<ApiLandMemberSettingsUlidPatchResponses, ApiLandMemberSettingsUlidPatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiLandMemberSettingsUlidPatchResponses, ApiLandMemberSettingsUlidPatchErrors, ThrowOnError>({
+    public apiLandMemberSettingsUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandMemberSettingsUuidPatchData, ThrowOnError>): RequestResult<ApiLandMemberSettingsUuidPatchResponses, ApiLandMemberSettingsUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiLandMemberSettingsUuidPatchResponses, ApiLandMemberSettingsUuidPatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_member_settings/{ulid}',
+            url: '/api/land_member_settings/{uuid}',
             ...options,
             headers: {
                 'Content-Type': 'application/merge-patch+json',
@@ -1075,10 +943,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Removes the LandProposal resource.
      */
-    public apiLandProposalsUlidDelete<ThrowOnError extends boolean = false>(options: Options<ApiLandProposalsUlidDeleteData, ThrowOnError>): RequestResult<ApiLandProposalsUlidDeleteResponses, ApiLandProposalsUlidDeleteErrors, ThrowOnError> {
-        return (options.client ?? this.client).delete<ApiLandProposalsUlidDeleteResponses, ApiLandProposalsUlidDeleteErrors, ThrowOnError>({
+    public apiLandProposalsUuidDelete<ThrowOnError extends boolean = false>(options: Options<ApiLandProposalsUuidDeleteData, ThrowOnError>): RequestResult<ApiLandProposalsUuidDeleteResponses, ApiLandProposalsUuidDeleteErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<ApiLandProposalsUuidDeleteResponses, ApiLandProposalsUuidDeleteErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_proposals/{ulid}',
+            url: '/api/land_proposals/{uuid}',
             ...options
         });
     }
@@ -1088,10 +956,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Retrieves a LandProposal resource.
      */
-    public apiLandProposalsUlidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandProposalsUlidGetData, ThrowOnError>): RequestResult<ApiLandProposalsUlidGetResponses, ApiLandProposalsUlidGetErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<ApiLandProposalsUlidGetResponses, ApiLandProposalsUlidGetErrors, ThrowOnError>({
+    public apiLandProposalsUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandProposalsUuidGetData, ThrowOnError>): RequestResult<ApiLandProposalsUuidGetResponses, ApiLandProposalsUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiLandProposalsUuidGetResponses, ApiLandProposalsUuidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_proposals/{ulid}',
+            url: '/api/land_proposals/{uuid}',
             ...options
         });
     }
@@ -1101,10 +969,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Updates the LandProposal resource.
      */
-    public apiLandProposalsUlidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandProposalsUlidPatchData, ThrowOnError>): RequestResult<ApiLandProposalsUlidPatchResponses, ApiLandProposalsUlidPatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiLandProposalsUlidPatchResponses, ApiLandProposalsUlidPatchErrors, ThrowOnError>({
+    public apiLandProposalsUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandProposalsUuidPatchData, ThrowOnError>): RequestResult<ApiLandProposalsUuidPatchResponses, ApiLandProposalsUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiLandProposalsUuidPatchResponses, ApiLandProposalsUuidPatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_proposals/{ulid}',
+            url: '/api/land_proposals/{uuid}',
             ...options,
             headers: {
                 'Content-Type': 'application/merge-patch+json',
@@ -1118,15 +986,11 @@ export class TeraApi extends HeyApiClient {
      *
      * Updates the LandProposal resource.
      */
-    public apiLandProposalsUlidarchivePatch<ThrowOnError extends boolean = false>(options: Options<ApiLandProposalsUlidarchivePatchData, ThrowOnError>): RequestResult<ApiLandProposalsUlidarchivePatchResponses, ApiLandProposalsUlidarchivePatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiLandProposalsUlidarchivePatchResponses, ApiLandProposalsUlidarchivePatchErrors, ThrowOnError>({
+    public apiLandProposalsUuidarchivePatch<ThrowOnError extends boolean = false>(options: Options<ApiLandProposalsUuidarchivePatchData, ThrowOnError>): RequestResult<ApiLandProposalsUuidarchivePatchResponses, ApiLandProposalsUuidarchivePatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiLandProposalsUuidarchivePatchResponses, ApiLandProposalsUuidarchivePatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_proposals/{ulid}/archive',
-            ...options,
-            headers: {
-                'Content-Type': 'application/merge-patch+json',
-                ...options.headers
-            }
+            url: '/api/land_proposals/{uuid}/archive',
+            ...options
         });
     }
     
@@ -1135,15 +999,11 @@ export class TeraApi extends HeyApiClient {
      *
      * Updates the LandProposal resource.
      */
-    public apiLandProposalsUlidpublishPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandProposalsUlidpublishPatchData, ThrowOnError>): RequestResult<ApiLandProposalsUlidpublishPatchResponses, ApiLandProposalsUlidpublishPatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiLandProposalsUlidpublishPatchResponses, ApiLandProposalsUlidpublishPatchErrors, ThrowOnError>({
+    public apiLandProposalsUuidpublishPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandProposalsUuidpublishPatchData, ThrowOnError>): RequestResult<ApiLandProposalsUuidpublishPatchResponses, ApiLandProposalsUuidpublishPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiLandProposalsUuidpublishPatchResponses, ApiLandProposalsUuidpublishPatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_proposals/{ulid}/publish',
-            ...options,
-            headers: {
-                'Content-Type': 'application/merge-patch+json',
-                ...options.headers
-            }
+            url: '/api/land_proposals/{uuid}/publish',
+            ...options
         });
     }
     
@@ -1195,10 +1055,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Removes the LandRequest resource.
      */
-    public apiLandRequestsUlidDelete<ThrowOnError extends boolean = false>(options: Options<ApiLandRequestsUlidDeleteData, ThrowOnError>): RequestResult<ApiLandRequestsUlidDeleteResponses, ApiLandRequestsUlidDeleteErrors, ThrowOnError> {
-        return (options.client ?? this.client).delete<ApiLandRequestsUlidDeleteResponses, ApiLandRequestsUlidDeleteErrors, ThrowOnError>({
+    public apiLandRequestsUuidDelete<ThrowOnError extends boolean = false>(options: Options<ApiLandRequestsUuidDeleteData, ThrowOnError>): RequestResult<ApiLandRequestsUuidDeleteResponses, ApiLandRequestsUuidDeleteErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<ApiLandRequestsUuidDeleteResponses, ApiLandRequestsUuidDeleteErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_requests/{ulid}',
+            url: '/api/land_requests/{uuid}',
             ...options
         });
     }
@@ -1208,10 +1068,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Retrieves a LandRequest resource.
      */
-    public apiLandRequestsUlidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandRequestsUlidGetData, ThrowOnError>): RequestResult<ApiLandRequestsUlidGetResponses, ApiLandRequestsUlidGetErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<ApiLandRequestsUlidGetResponses, ApiLandRequestsUlidGetErrors, ThrowOnError>({
+    public apiLandRequestsUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandRequestsUuidGetData, ThrowOnError>): RequestResult<ApiLandRequestsUuidGetResponses, ApiLandRequestsUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiLandRequestsUuidGetResponses, ApiLandRequestsUuidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_requests/{ulid}',
+            url: '/api/land_requests/{uuid}',
             ...options
         });
     }
@@ -1221,10 +1081,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Updates the LandRequest resource.
      */
-    public apiLandRequestsUlidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandRequestsUlidPatchData, ThrowOnError>): RequestResult<ApiLandRequestsUlidPatchResponses, ApiLandRequestsUlidPatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiLandRequestsUlidPatchResponses, ApiLandRequestsUlidPatchErrors, ThrowOnError>({
+    public apiLandRequestsUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandRequestsUuidPatchData, ThrowOnError>): RequestResult<ApiLandRequestsUuidPatchResponses, ApiLandRequestsUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiLandRequestsUuidPatchResponses, ApiLandRequestsUuidPatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_requests/{ulid}',
+            url: '/api/land_requests/{uuid}',
             ...options,
             headers: {
                 'Content-Type': 'application/merge-patch+json',
@@ -1238,15 +1098,11 @@ export class TeraApi extends HeyApiClient {
      *
      * Updates the LandRequest resource.
      */
-    public apiLandRequestsUlidarchivePatch<ThrowOnError extends boolean = false>(options: Options<ApiLandRequestsUlidarchivePatchData, ThrowOnError>): RequestResult<ApiLandRequestsUlidarchivePatchResponses, ApiLandRequestsUlidarchivePatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiLandRequestsUlidarchivePatchResponses, ApiLandRequestsUlidarchivePatchErrors, ThrowOnError>({
+    public apiLandRequestsUuidarchivePatch<ThrowOnError extends boolean = false>(options: Options<ApiLandRequestsUuidarchivePatchData, ThrowOnError>): RequestResult<ApiLandRequestsUuidarchivePatchResponses, ApiLandRequestsUuidarchivePatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiLandRequestsUuidarchivePatchResponses, ApiLandRequestsUuidarchivePatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_requests/{ulid}/archive',
-            ...options,
-            headers: {
-                'Content-Type': 'application/merge-patch+json',
-                ...options.headers
-            }
+            url: '/api/land_requests/{uuid}/archive',
+            ...options
         });
     }
     
@@ -1255,15 +1111,11 @@ export class TeraApi extends HeyApiClient {
      *
      * Updates the LandRequest resource.
      */
-    public apiLandRequestsUlidpublishPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandRequestsUlidpublishPatchData, ThrowOnError>): RequestResult<ApiLandRequestsUlidpublishPatchResponses, ApiLandRequestsUlidpublishPatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiLandRequestsUlidpublishPatchResponses, ApiLandRequestsUlidpublishPatchErrors, ThrowOnError>({
+    public apiLandRequestsUuidpublishPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandRequestsUuidpublishPatchData, ThrowOnError>): RequestResult<ApiLandRequestsUuidpublishPatchResponses, ApiLandRequestsUuidpublishPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiLandRequestsUuidpublishPatchResponses, ApiLandRequestsUuidpublishPatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_requests/{ulid}/publish',
-            ...options,
-            headers: {
-                'Content-Type': 'application/merge-patch+json',
-                ...options.headers
-            }
+            url: '/api/land_requests/{uuid}/publish',
+            ...options
         });
     }
     
@@ -1302,10 +1154,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Removes the LandRole resource.
      */
-    public apiLandRolesUlidDelete<ThrowOnError extends boolean = false>(options: Options<ApiLandRolesUlidDeleteData, ThrowOnError>): RequestResult<ApiLandRolesUlidDeleteResponses, ApiLandRolesUlidDeleteErrors, ThrowOnError> {
-        return (options.client ?? this.client).delete<ApiLandRolesUlidDeleteResponses, ApiLandRolesUlidDeleteErrors, ThrowOnError>({
+    public apiLandRolesUuidDelete<ThrowOnError extends boolean = false>(options: Options<ApiLandRolesUuidDeleteData, ThrowOnError>): RequestResult<ApiLandRolesUuidDeleteResponses, ApiLandRolesUuidDeleteErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<ApiLandRolesUuidDeleteResponses, ApiLandRolesUuidDeleteErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_roles/{ulid}',
+            url: '/api/land_roles/{uuid}',
             ...options
         });
     }
@@ -1315,10 +1167,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Retrieves a LandRole resource.
      */
-    public apiLandRolesUlidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandRolesUlidGetData, ThrowOnError>): RequestResult<ApiLandRolesUlidGetResponses, ApiLandRolesUlidGetErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<ApiLandRolesUlidGetResponses, ApiLandRolesUlidGetErrors, ThrowOnError>({
+    public apiLandRolesUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandRolesUuidGetData, ThrowOnError>): RequestResult<ApiLandRolesUuidGetResponses, ApiLandRolesUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiLandRolesUuidGetResponses, ApiLandRolesUuidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_roles/{ulid}',
+            url: '/api/land_roles/{uuid}',
             ...options
         });
     }
@@ -1328,10 +1180,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Updates the LandRole resource.
      */
-    public apiLandRolesUlidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandRolesUlidPatchData, ThrowOnError>): RequestResult<ApiLandRolesUlidPatchResponses, ApiLandRolesUlidPatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiLandRolesUlidPatchResponses, ApiLandRolesUlidPatchErrors, ThrowOnError>({
+    public apiLandRolesUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandRolesUuidPatchData, ThrowOnError>): RequestResult<ApiLandRolesUuidPatchResponses, ApiLandRolesUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiLandRolesUuidPatchResponses, ApiLandRolesUuidPatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_roles/{ulid}',
+            url: '/api/land_roles/{uuid}',
             ...options,
             headers: {
                 'Content-Type': 'application/merge-patch+json',
@@ -1345,10 +1197,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Retrieves a LandSetting resource.
      */
-    public apiLandSettingsUlidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandSettingsUlidGetData, ThrowOnError>): RequestResult<ApiLandSettingsUlidGetResponses, ApiLandSettingsUlidGetErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<ApiLandSettingsUlidGetResponses, ApiLandSettingsUlidGetErrors, ThrowOnError>({
+    public apiLandSettingsUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandSettingsUuidGetData, ThrowOnError>): RequestResult<ApiLandSettingsUuidGetResponses, ApiLandSettingsUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiLandSettingsUuidGetResponses, ApiLandSettingsUuidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_settings/{ulid}',
+            url: '/api/land_settings/{uuid}',
             ...options
         });
     }
@@ -1358,10 +1210,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Updates the LandSetting resource.
      */
-    public apiLandSettingsUlidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandSettingsUlidPatchData, ThrowOnError>): RequestResult<ApiLandSettingsUlidPatchResponses, ApiLandSettingsUlidPatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiLandSettingsUlidPatchResponses, ApiLandSettingsUlidPatchErrors, ThrowOnError>({
+    public apiLandSettingsUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandSettingsUuidPatchData, ThrowOnError>): RequestResult<ApiLandSettingsUuidPatchResponses, ApiLandSettingsUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiLandSettingsUuidPatchResponses, ApiLandSettingsUuidPatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_settings/{ulid}',
+            url: '/api/land_settings/{uuid}',
             ...options,
             headers: {
                 'Content-Type': 'application/merge-patch+json',
@@ -1405,10 +1257,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Removes the LandTask resource.
      */
-    public apiLandTasksUlidDelete<ThrowOnError extends boolean = false>(options: Options<ApiLandTasksUlidDeleteData, ThrowOnError>): RequestResult<ApiLandTasksUlidDeleteResponses, ApiLandTasksUlidDeleteErrors, ThrowOnError> {
-        return (options.client ?? this.client).delete<ApiLandTasksUlidDeleteResponses, ApiLandTasksUlidDeleteErrors, ThrowOnError>({
+    public apiLandTasksUuidDelete<ThrowOnError extends boolean = false>(options: Options<ApiLandTasksUuidDeleteData, ThrowOnError>): RequestResult<ApiLandTasksUuidDeleteResponses, ApiLandTasksUuidDeleteErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<ApiLandTasksUuidDeleteResponses, ApiLandTasksUuidDeleteErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_tasks/{ulid}',
+            url: '/api/land_tasks/{uuid}',
             ...options
         });
     }
@@ -1418,10 +1270,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Retrieves a LandTask resource.
      */
-    public apiLandTasksUlidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandTasksUlidGetData, ThrowOnError>): RequestResult<ApiLandTasksUlidGetResponses, ApiLandTasksUlidGetErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<ApiLandTasksUlidGetResponses, ApiLandTasksUlidGetErrors, ThrowOnError>({
+    public apiLandTasksUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiLandTasksUuidGetData, ThrowOnError>): RequestResult<ApiLandTasksUuidGetResponses, ApiLandTasksUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiLandTasksUuidGetResponses, ApiLandTasksUuidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_tasks/{ulid}',
+            url: '/api/land_tasks/{uuid}',
             ...options
         });
     }
@@ -1431,10 +1283,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Updates the LandTask resource.
      */
-    public apiLandTasksUlidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandTasksUlidPatchData, ThrowOnError>): RequestResult<ApiLandTasksUlidPatchResponses, ApiLandTasksUlidPatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiLandTasksUlidPatchResponses, ApiLandTasksUlidPatchErrors, ThrowOnError>({
+    public apiLandTasksUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandTasksUuidPatchData, ThrowOnError>): RequestResult<ApiLandTasksUuidPatchResponses, ApiLandTasksUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiLandTasksUuidPatchResponses, ApiLandTasksUuidPatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_tasks/{ulid}',
+            url: '/api/land_tasks/{uuid}',
             ...options,
             headers: {
                 'Content-Type': 'application/merge-patch+json',
@@ -1448,15 +1300,11 @@ export class TeraApi extends HeyApiClient {
      *
      * Updates the LandTask resource.
      */
-    public apiLandTasksUlidmarkAsDonePatch<ThrowOnError extends boolean = false>(options: Options<ApiLandTasksUlidmarkAsDonePatchData, ThrowOnError>): RequestResult<ApiLandTasksUlidmarkAsDonePatchResponses, ApiLandTasksUlidmarkAsDonePatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiLandTasksUlidmarkAsDonePatchResponses, ApiLandTasksUlidmarkAsDonePatchErrors, ThrowOnError>({
+    public apiLandTasksUuidmarkAsDonePatch<ThrowOnError extends boolean = false>(options: Options<ApiLandTasksUuidmarkAsDonePatchData, ThrowOnError>): RequestResult<ApiLandTasksUuidmarkAsDonePatchResponses, ApiLandTasksUuidmarkAsDonePatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiLandTasksUuidmarkAsDonePatchResponses, ApiLandTasksUuidmarkAsDonePatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_tasks/{ulid}/mark_as_done',
-            ...options,
-            headers: {
-                'Content-Type': 'application/merge-patch+json',
-                ...options.headers
-            }
+            url: '/api/land_tasks/{uuid}/mark_as_done',
+            ...options
         });
     }
     
@@ -1465,15 +1313,11 @@ export class TeraApi extends HeyApiClient {
      *
      * Updates the LandTask resource.
      */
-    public apiLandTasksUlidmarkAsInProgressPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandTasksUlidmarkAsInProgressPatchData, ThrowOnError>): RequestResult<ApiLandTasksUlidmarkAsInProgressPatchResponses, ApiLandTasksUlidmarkAsInProgressPatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiLandTasksUlidmarkAsInProgressPatchResponses, ApiLandTasksUlidmarkAsInProgressPatchErrors, ThrowOnError>({
+    public apiLandTasksUuidmarkAsInProgressPatch<ThrowOnError extends boolean = false>(options: Options<ApiLandTasksUuidmarkAsInProgressPatchData, ThrowOnError>): RequestResult<ApiLandTasksUuidmarkAsInProgressPatchResponses, ApiLandTasksUuidmarkAsInProgressPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiLandTasksUuidmarkAsInProgressPatchResponses, ApiLandTasksUuidmarkAsInProgressPatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/land_tasks/{ulid}/mark_as_in_progress',
-            ...options,
-            headers: {
-                'Content-Type': 'application/merge-patch+json',
-                ...options.headers
-            }
+            url: '/api/land_tasks/{uuid}/mark_as_in_progress',
+            ...options
         });
     }
     
@@ -1512,10 +1356,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Removes the PersonApiKey resource.
      */
-    public apiPersonApiKeysUlidDelete<ThrowOnError extends boolean = false>(options: Options<ApiPersonApiKeysUlidDeleteData, ThrowOnError>): RequestResult<ApiPersonApiKeysUlidDeleteResponses, ApiPersonApiKeysUlidDeleteErrors, ThrowOnError> {
-        return (options.client ?? this.client).delete<ApiPersonApiKeysUlidDeleteResponses, ApiPersonApiKeysUlidDeleteErrors, ThrowOnError>({
+    public apiPersonApiKeysUuidDelete<ThrowOnError extends boolean = false>(options: Options<ApiPersonApiKeysUuidDeleteData, ThrowOnError>): RequestResult<ApiPersonApiKeysUuidDeleteResponses, ApiPersonApiKeysUuidDeleteErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<ApiPersonApiKeysUuidDeleteResponses, ApiPersonApiKeysUuidDeleteErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/person_api_keys/{ulid}',
+            url: '/api/person_api_keys/{uuid}',
             ...options
         });
     }
@@ -1525,10 +1369,23 @@ export class TeraApi extends HeyApiClient {
      *
      * Retrieves a PersonApiKey resource.
      */
-    public apiPersonApiKeysUlidGet<ThrowOnError extends boolean = false>(options: Options<ApiPersonApiKeysUlidGetData, ThrowOnError>): RequestResult<ApiPersonApiKeysUlidGetResponses, ApiPersonApiKeysUlidGetErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<ApiPersonApiKeysUlidGetResponses, ApiPersonApiKeysUlidGetErrors, ThrowOnError>({
+    public apiPersonApiKeysUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiPersonApiKeysUuidGetData, ThrowOnError>): RequestResult<ApiPersonApiKeysUuidGetResponses, ApiPersonApiKeysUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiPersonApiKeysUuidGetResponses, ApiPersonApiKeysUuidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/person_api_keys/{ulid}',
+            url: '/api/person_api_keys/{uuid}',
+            ...options
+        });
+    }
+    
+    /**
+     * Retrieves a Plant resource.
+     *
+     * Retrieves a Plant resource.
+     */
+    public apiPlantsUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiPlantsUuidGetData, ThrowOnError>): RequestResult<ApiPlantsUuidGetResponses, ApiPlantsUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiPlantsUuidGetResponses, ApiPlantsUuidGetErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/plants/{uuid}',
             ...options
         });
     }
@@ -1568,10 +1425,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Removes the SeedStock resource.
      */
-    public apiSeedStocksUlidDelete<ThrowOnError extends boolean = false>(options: Options<ApiSeedStocksUlidDeleteData, ThrowOnError>): RequestResult<ApiSeedStocksUlidDeleteResponses, ApiSeedStocksUlidDeleteErrors, ThrowOnError> {
-        return (options.client ?? this.client).delete<ApiSeedStocksUlidDeleteResponses, ApiSeedStocksUlidDeleteErrors, ThrowOnError>({
+    public apiSeedStocksUuidDelete<ThrowOnError extends boolean = false>(options: Options<ApiSeedStocksUuidDeleteData, ThrowOnError>): RequestResult<ApiSeedStocksUuidDeleteResponses, ApiSeedStocksUuidDeleteErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<ApiSeedStocksUuidDeleteResponses, ApiSeedStocksUuidDeleteErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/seed_stocks/{ulid}',
+            url: '/api/seed_stocks/{uuid}',
             ...options
         });
     }
@@ -1581,10 +1438,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Retrieves a SeedStock resource.
      */
-    public apiSeedStocksUlidGet<ThrowOnError extends boolean = false>(options: Options<ApiSeedStocksUlidGetData, ThrowOnError>): RequestResult<ApiSeedStocksUlidGetResponses, ApiSeedStocksUlidGetErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<ApiSeedStocksUlidGetResponses, ApiSeedStocksUlidGetErrors, ThrowOnError>({
+    public apiSeedStocksUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiSeedStocksUuidGetData, ThrowOnError>): RequestResult<ApiSeedStocksUuidGetResponses, ApiSeedStocksUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiSeedStocksUuidGetResponses, ApiSeedStocksUuidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/seed_stocks/{ulid}',
+            url: '/api/seed_stocks/{uuid}',
             ...options
         });
     }
@@ -1594,10 +1451,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Updates the SeedStock resource.
      */
-    public apiSeedStocksUlidPatch<ThrowOnError extends boolean = false>(options: Options<ApiSeedStocksUlidPatchData, ThrowOnError>): RequestResult<ApiSeedStocksUlidPatchResponses, ApiSeedStocksUlidPatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiSeedStocksUlidPatchResponses, ApiSeedStocksUlidPatchErrors, ThrowOnError>({
+    public apiSeedStocksUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiSeedStocksUuidPatchData, ThrowOnError>): RequestResult<ApiSeedStocksUuidPatchResponses, ApiSeedStocksUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiSeedStocksUuidPatchResponses, ApiSeedStocksUuidPatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/seed_stocks/{ulid}',
+            url: '/api/seed_stocks/{uuid}',
             ...options,
             headers: {
                 'Content-Type': 'application/merge-patch+json',
@@ -1641,10 +1498,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Removes the SeedStockEntry resource.
      */
-    public apiSeedStockEntriesUlidDelete<ThrowOnError extends boolean = false>(options: Options<ApiSeedStockEntriesUlidDeleteData, ThrowOnError>): RequestResult<ApiSeedStockEntriesUlidDeleteResponses, ApiSeedStockEntriesUlidDeleteErrors, ThrowOnError> {
-        return (options.client ?? this.client).delete<ApiSeedStockEntriesUlidDeleteResponses, ApiSeedStockEntriesUlidDeleteErrors, ThrowOnError>({
+    public apiSeedStockEntriesUuidDelete<ThrowOnError extends boolean = false>(options: Options<ApiSeedStockEntriesUuidDeleteData, ThrowOnError>): RequestResult<ApiSeedStockEntriesUuidDeleteResponses, ApiSeedStockEntriesUuidDeleteErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<ApiSeedStockEntriesUuidDeleteResponses, ApiSeedStockEntriesUuidDeleteErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/seed_stock_entries/{ulid}',
+            url: '/api/seed_stock_entries/{uuid}',
             ...options
         });
     }
@@ -1654,10 +1511,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Retrieves a SeedStockEntry resource.
      */
-    public apiSeedStockEntriesUlidGet<ThrowOnError extends boolean = false>(options: Options<ApiSeedStockEntriesUlidGetData, ThrowOnError>): RequestResult<ApiSeedStockEntriesUlidGetResponses, ApiSeedStockEntriesUlidGetErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<ApiSeedStockEntriesUlidGetResponses, ApiSeedStockEntriesUlidGetErrors, ThrowOnError>({
+    public apiSeedStockEntriesUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiSeedStockEntriesUuidGetData, ThrowOnError>): RequestResult<ApiSeedStockEntriesUuidGetResponses, ApiSeedStockEntriesUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiSeedStockEntriesUuidGetResponses, ApiSeedStockEntriesUuidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/seed_stock_entries/{ulid}',
+            url: '/api/seed_stock_entries/{uuid}',
             ...options
         });
     }
@@ -1667,10 +1524,10 @@ export class TeraApi extends HeyApiClient {
      *
      * Updates the SeedStockEntry resource.
      */
-    public apiSeedStockEntriesUlidPatch<ThrowOnError extends boolean = false>(options: Options<ApiSeedStockEntriesUlidPatchData, ThrowOnError>): RequestResult<ApiSeedStockEntriesUlidPatchResponses, ApiSeedStockEntriesUlidPatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiSeedStockEntriesUlidPatchResponses, ApiSeedStockEntriesUlidPatchErrors, ThrowOnError>({
+    public apiSeedStockEntriesUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiSeedStockEntriesUuidPatchData, ThrowOnError>): RequestResult<ApiSeedStockEntriesUuidPatchResponses, ApiSeedStockEntriesUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiSeedStockEntriesUuidPatchResponses, ApiSeedStockEntriesUuidPatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/seed_stock_entries/{ulid}',
+            url: '/api/seed_stock_entries/{uuid}',
             ...options,
             headers: {
                 'Content-Type': 'application/merge-patch+json',

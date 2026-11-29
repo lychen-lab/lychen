@@ -2,9 +2,12 @@
 
 namespace App\Tests\Functional\Land;
 
+use App\Factory\LandFactory;
+use App\Repository\LandMemberRepository;
 use App\Security\Voter\LandVoter;
 use App\Tests\Utils\Abstract\AbstractApiTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Symfony\Component\Uid\Uuid;
 use Zenstruck\Browser\Json;
 
 use function Zenstruck\Foundry\faker;
@@ -30,7 +33,7 @@ class LandTest extends AbstractApiTestCase
             ->assertJsonMatches('surface', $surface)
             ->assertJsonMatches('altitude', $altitude)
             ->use(function (Json $json) {
-                $json->assertThat('ulid', fn (Json $json) => $json->isNotNull());
+                $json->assertThat('uuid', fn (Json $json) => $json->isNotNull());
             });
 
         // API Key
@@ -50,7 +53,7 @@ class LandTest extends AbstractApiTestCase
         $this->browser()->actingAs($context->owner)
             ->get($this->getIriFromResource($context->land))
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $context->land->getUlid()->toString())
+            ->assertJsonMatches('uuid', $context->land->getUuid()->toString())
             ->assertJsonMatches('name', $context->land->getName())
             ->assertJsonMatches('surface', $context->land->getSurface())
             ->assertJsonMatches('altitude', $context->land->getAltitude())
@@ -66,7 +69,7 @@ class LandTest extends AbstractApiTestCase
         $this->browser()->actingAs($context->landMembers[0]->getPerson())
             ->get($this->getIriFromResource($context->land))
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $context->land->getUlid()->toString())
+            ->assertJsonMatches('uuid', $context->land->getUuid()->toString())
             ->assertJsonMatches('name', $context->land->getName())
             ->assertJsonMatches('surface', $context->land->getSurface())
             ->assertJsonMatches('altitude', $context->land->getAltitude())
@@ -100,7 +103,7 @@ class LandTest extends AbstractApiTestCase
                 ],
             ])
             ->assertStatus(200)
-            ->assertJsonMatches('ulid', $context->land->getUlid()->toString())
+            ->assertJsonMatches('uuid', $context->land->getUuid()->toString())
             ->assertJsonMatches('name', $newName)
             ->assertJsonMatches('surface', $newSurface)
             ->assertJsonMatches('altitude', $newAltitude)
@@ -126,7 +129,7 @@ class LandTest extends AbstractApiTestCase
                 ],
             ])
             ->assertStatus(200)
-            ->assertJsonMatches('ulid', $context->land->getUlid()->toString())
+            ->assertJsonMatches('uuid', $context->land->getUuid()->toString())
             ->assertJsonMatches('name', $newName)
             ->assertJsonMatches('surface', $newSurface)
             ->assertJsonMatches('altitude', $newAltitude)
@@ -197,7 +200,7 @@ class LandTest extends AbstractApiTestCase
             ->get('/api/lands')
             ->assertSuccessful()
             ->assertJsonMatches('totalItems', 2)
-            ->assertJsonMatches('member[0].ulid', $context1->land->getUlid()->toString())
+            ->assertJsonMatches('member[0].uuid', $context1->land->getUuid()->toString())
             ->assertJsonMatches('member[0].name', $context1->land->getName())
             ->assertJsonMatches('member[0].surface', $context1->land->getSurface())
             ->assertJsonMatches('member[0].altitude', $context1->land->getAltitude());
@@ -222,5 +225,27 @@ class LandTest extends AbstractApiTestCase
             ->use(function (Json $json) {
                 $json->assertThat('member', fn (Json $json) => $json->hasCount(10));
             });
+    }
+
+    public function testGetByUuidOfRowCreatedWithUlid(): void
+    {
+        // A row created while tera identified it by ULID kept its 128 bits: read as a uuid, its
+        // version and variant digits are anything (here `c` and `7`), which a uuid v7 never has.
+        $legacy = Uuid::fromString('0193a7b2-1c4d-c9e8-7f6a-5b4c3d2e1f00');
+        $owner = $this->createPerson();
+        $land = LandFactory::new()->create(['owner' => $owner, 'uuid' => $legacy]);
+        $member = static::getContainer()->get(LandMemberRepository::class)->findOneBy(['land' => $land, 'person' => $owner]);
+        $this->assertNotNull($member);
+
+        $this->browser()->actingAs($owner)
+            ->get('/api/lands/'.$legacy->toRfc4122())
+            ->assertSuccessful()
+            ->assertJsonMatches('uuid', $legacy->toRfc4122())
+            ->assertJsonMatches('"@id"', '/api/lands/'.$legacy->toRfc4122());
+
+        // Including the routes whose uuid has a requirement (/api/land_members/me sits next to it)
+        $this->browser()->actingAs($owner)
+            ->get('/api/land_members/'.$member->getUuid()->toRfc4122())
+            ->assertSuccessful();
     }
 }

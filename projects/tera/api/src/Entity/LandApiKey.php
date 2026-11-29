@@ -2,54 +2,19 @@
 
 namespace App\Entity;
 
-use ApiPlatform\Metadata\ApiResource;
-use ApiPlatform\Metadata\Delete;
-use ApiPlatform\Metadata\Get;
-use ApiPlatform\Metadata\GetCollection;
-use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\QueryParameter;
-use App\Filter\LandFilter;
 use App\Repository\LandApiKeyRepository;
-use App\Security\Constant\LandMemberPermission;
 use App\Security\Interface\LandAwareInterface;
 use App\Security\Interface\PermissionHolder;
 use App\Security\JWT\JWTPayloadable;
-use App\Security\Voter\LandApiKeyVoter;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
-use Lychen\UtilModel\Abstract\AbstractIdOrmAndUlidApiIdentified;
+use Lychen\UtilModel\Abstract\AbstractIdOrmAndUuidApiIdentified;
 use Lychen\UtilModel\Trait\CreatedAtTrait;
 use Symfony\Component\Security\Core\User\UserInterface;
-use Symfony\Component\Serializer\Attribute\Groups;
-use Symfony\Component\Uid\Ulid;
-use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: LandApiKeyRepository::class)]
-#[ApiResource]
-#[Post(
-    normalizationContext   : ['groups' => ['land_api_key:post', 'land_api_key:post:output']],
-    denormalizationContext : ['groups' => ['land_api_key:post', 'land_api_key:post:input']],
-    securityPostDenormalize: "is_granted('".LandApiKeyVoter::POST."', object)"
-)]
-#[Delete(
-    security: "is_granted('".LandApiKeyVoter::DELETE."', object)"
-)]
-#[Get(
-    normalizationContext: ['groups' => ['land_api_key:get']],
-    security            : "is_granted('".LandApiKeyVoter::GET."', object)"
-)]
-#[GetCollection(
-    normalizationContext: ['groups' => ['land_api_key:collection']],
-    security            : "is_granted('".LandApiKeyVoter::COLLECTION."')",
-    parameters          : [
-        'land' => new QueryParameter(
-            key   : 'land',
-            filter: LandFilter::class,
-        ),
-    ]
-)]
 #[ORM\HasLifecycleCallbacks]
-class LandApiKey extends AbstractIdOrmAndUlidApiIdentified implements PermissionHolder, UserInterface, JWTPayloadable, LandAwareInterface
+class LandApiKey extends AbstractIdOrmAndUuidApiIdentified implements PermissionHolder, UserInterface, JWTPayloadable, LandAwareInterface
 {
     use CreatedAtTrait;
 
@@ -59,21 +24,16 @@ class LandApiKey extends AbstractIdOrmAndUlidApiIdentified implements Permission
      * @phpstan-var array<string>|null
      */
     #[ORM\Column(nullable: true, options: ['jsonb' => true])]
-    #[Assert\Choice(choices: LandMemberPermission::ALL, multiple: true)]
-    #[Groups(['land_api_key:post', 'land_api_key:get'])]
     private ?array $permissions = [];
 
     #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
-    #[Groups(['land_api_key:get'])]
     private ?\DateTimeInterface $lastUsedDate = null;
 
     #[ORM\Column(length: 255)]
-    #[Groups(['land_api_key:post', 'land_api_key:get'])]
     private string $name;
 
     #[ORM\ManyToOne(inversedBy: 'landApiKeys')]
     #[ORM\JoinColumn(nullable: false)]
-    #[Groups(['land_api_key:post', 'land_api_key:get'])]
     private Land $land;
 
     #[ORM\Column(length: 255)]
@@ -82,14 +42,7 @@ class LandApiKey extends AbstractIdOrmAndUlidApiIdentified implements Permission
     private ?string $token = null;
 
     #[ORM\Column(nullable: true)]
-    #[Groups(['land_api_key:post:output', 'land_api_key:get'])]
     private ?\DateTimeImmutable $expirationDate = null;
-
-    #[Groups(['land_api_key:post:output', 'land_api_key:get'])]
-    public function getUlid(): Ulid
-    {
-        return parent::getUlid();
-    }
 
     public function getPermissions(): array
     {
@@ -120,7 +73,7 @@ class LandApiKey extends AbstractIdOrmAndUlidApiIdentified implements Permission
 
     public function getUserIdentifier(): string
     {
-        return $this->ulid->toString();
+        return $this->uuid->toRfc4122();
     }
 
     public function getLastUsedDate(): ?\DateTimeInterface
@@ -204,13 +157,13 @@ class LandApiKey extends AbstractIdOrmAndUlidApiIdentified implements Permission
         return $this;
     }
 
-    #[Groups(['land_api_key:post:output'])]
-    public function getToken(): string
+    /**
+     * The key itself, prefixed: known only to the request creating it (the encoded JWT is never
+     * stored, JWTPayloadableGenerateListener sets it on persist), null once read again.
+     */
+    public function getToken(): ?string
     {
-        $token = $this->token;
-        $this->setToken(null);
-
-        return self::PREFIX.$token;
+        return null === $this->token ? null : self::PREFIX.$this->token;
     }
 
     public function setToken(?string $token): static

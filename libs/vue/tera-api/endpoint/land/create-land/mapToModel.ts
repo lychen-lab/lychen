@@ -9,13 +9,13 @@ export type Model = WithRequired<Land, 'id' | 'name'>;
 /** The created land as the front's model. */
 export function mapToModel(data: ApiLandsPostResponse): Model {
   return {
-    id: required(data.ulid, 'land ulid'),
+    id: required(data.uuid, 'land uuid'),
     name: data.name ?? '',
     surface: optional(data.surface),
     altitude: optional(data.altitude),
     createdAt: toDate(data.createdAt),
     updatedAt: toDate(data.updatedAt),
-    // landMembers, landAreas and landSetting are IRIs of other resources: left out until a
-    // screen needs them, then mapped to their ulids.
+    // landMembers, landAreas and landSetting are the uuids of other resources: left out until
+    // a screen needs them.
   };
 }

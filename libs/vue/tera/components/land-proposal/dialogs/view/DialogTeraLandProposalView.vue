@@ -58,8 +58,8 @@ import { DISPLAY } from '../../../common/sharing-conditions-icons';
 import type { LandSharingCondition } from '@lychen/typescript-tera-core/constants/LandSharingCondition';
 
 defineProps<{
-  title?: string;
-  description?: unknown[] | null;
+  title?: string | null;
+  description?: { [key: string]: unknown } | null;
   preferredInteractionMode?: string;
   sharingConditions?: LandSharingCondition[];
   expirationDate?: string;

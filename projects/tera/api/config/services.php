@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use App\Security\JWT\JWTDecoder;
 use App\Security\JWT\JWTEncoder;
-use App\Serializer\ContextBuilder\DynamicGroupsContextBuilder;
 use Aws\S3\S3Client;
 use Stripe\StripeClient;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
@@ -25,7 +24,7 @@ return static function (ContainerConfigurator $containerConfigurator): void {
 
     $services->load('App\\', __DIR__.'/../src/*')
         ->exclude([
-            __DIR__.'/../src/{ApiResource,DependencyInjection,Entity,Migrations,Tests,Kernel.php}',
+            __DIR__.'/../src/{Api/Resource,DependencyInjection,Entity,Migrations,Tests,Kernel.php}',
         ]);
 
     $services->set(JWTDecoder::class)
@@ -35,10 +34,6 @@ return static function (ContainerConfigurator $containerConfigurator): void {
     $services->set(JWTEncoder::class)
         ->arg('$algorithm', '%env(JWT_ALGORITHM)%')
         ->arg('$secret', '%env(JWT_SECRET)%');
-
-    $services->set(DynamicGroupsContextBuilder::class)
-        ->autoconfigure(false)
-        ->decorate('api_platform.serializer.context_builder');
 
     $services->set(S3Client::class)
         ->args([

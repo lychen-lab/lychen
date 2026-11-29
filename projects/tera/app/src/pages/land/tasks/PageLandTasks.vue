@@ -20,7 +20,7 @@
         >
           <template v-if="tasksQueries[index]?.data?.member">
             <DataTableTeraLandTask
-              :data="asLandTaskList(tasksQueries[index].data.member)"
+              :data="tasksQueries[index].data.member"
               :state="state"
               :total-items="tasksQueries[index]?.data?.totalItems"
             />
@@ -62,7 +62,7 @@
                 :state="state"
               >
                 <CardTeraLandTask
-                  :land-task="asLandTask(landTask)"
+                  :land-task="landTask"
                   no-state
                   class="cursor-pointer"
                   @click="openDialog(landTask)"
@@ -106,10 +106,7 @@ import DataTableTeraLandTask from '@lychen/vue-tera/components/land-task/data-ta
 import BadgeTeraLandTaskState from '@lychen/vue-tera/components/land-task/badges/state/BadgeTeraLandTaskState.vue';
 import DialogTeraLandTaskUpdate from '@lychen/vue-tera/components/land-task/dialogs/update/DialogTeraLandTaskUpdate.vue';
 import DialogTeraLandTaskCreate from '@lychen/vue-tera/components/land-task/dialogs/create/DialogTeraLandTaskCreate.vue';
-import type {
-  LandTaskJsonld,
-  LandTaskJsonldLandTaskCollection,
-} from '@lychen/typescript-tera-api-sdk/generated/tera-api';
+import type { LandTaskJsonld } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
 import { LandTaskState } from '@lychen/typescript-tera-api-sdk/enums';
 import SectionDevelopmentInProgress from '@lychen/vue-components-app/section-development-in-progress/SectionDevelopmentInProgress.vue';
 import { useEventBus } from '@vueuse/core';
@@ -123,8 +120,8 @@ import IconList from '@lychen/vue-icons/IconList.vue';
 const land = inject(INJECTION_KEY_LAND);
 provide(INJECTKEY_DIALOG_LAND_TASK_UPDATE_LAND, land);
 
-const landUlid = computed(() => land?.value?.ulid);
-const enabled = computed(() => !!landUlid.value);
+const landUuid = computed(() => land?.value?.uuid);
+const enabled = computed(() => !!landUuid.value);
 
 const { api } = useTeraApi();
 
@@ -133,11 +130,11 @@ const states = computed(() => Object.values(LandTaskState));
 const queries = computed(() =>
   states.value.map((state) => {
     return {
-      queryKey: ['landTasks', state, landUlid],
+      queryKey: ['landTasks', state, landUuid],
       queryFn: async () => {
         const response = await api.apiLandTasksGetCollection({
           query: {
-            land: landUlid.value!,
+            land: landUuid.value!,
             'order[dueDate]': 'asc',
             state: state,
           },
@@ -169,8 +166,8 @@ const { data: taskFromURL } = useQuery({
   queryKey: ['land-task', taskIdFromURL],
   queryFn: async () => {
     if (taskIdFromURL.value) {
-      const response = await api.apiLandTasksUlidGet({
-        path: { ulid: taskIdFromURL.value as string },
+      const response = await api.apiLandTasksUuidGet({
+        path: { uuid: taskIdFromURL.value as string },
       });
       return response.data;
     }
@@ -188,22 +185,8 @@ const isDialogForTaskVisible = ref(false);
 
 const currentLandTask = ref();
 
-type LandTaskCollectionItem = LandTaskJsonldLandTaskCollection;
-
-// The list/kanban queries return the leaner `land_task.collection` projection, while
-// the display components and dialog are typed against the base `LandTask.jsonld`. The
-// projection is a runtime subset (it only omits optional base fields and uses a nominally
-// distinct but value-identical `state` enum), so it is safe to widen at these boundaries.
-function asLandTask(landTask: LandTaskCollectionItem) {
-  return landTask as unknown as LandTaskJsonld;
-}
-
-function asLandTaskList(landTasks: LandTaskCollectionItem[]) {
-  return landTasks as unknown as LandTaskJsonld[];
-}
-
-function openDialog(landTask: LandTaskCollectionItem) {
-  currentLandTask.value = asLandTask(landTask);
+function openDialog(landTask: LandTaskJsonld) {
+  currentLandTask.value = landTask;
   isDialogForTaskVisible.value = true;
 }
 
