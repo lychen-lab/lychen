@@ -39,7 +39,6 @@ final readonly class InoculationDeleteProcessor implements ProcessorInterface
         }
 
         $this->workflow->apply($log, MushroomLogWorkflow::TRANSITION_CANCEL_INOCULATION);
-        $log->setInoculation(null);
 
         $this->removeProcessor->process($data, $operation, $uriVariables, $context);
     }

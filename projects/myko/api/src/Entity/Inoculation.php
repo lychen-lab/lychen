@@ -54,11 +54,9 @@ class Inoculation extends AbstractIdOrmAndUuidApiIdentified
         return $this->mushroomLog;
     }
 
-    // Also sets the log's side, so that the log in memory shows its inoculation.
     public function setMushroomLog(MushroomLog $mushroomLog): static
     {
         $this->mushroomLog = $mushroomLog;
-        $mushroomLog->setInoculation($this);
 
         return $this;
     }

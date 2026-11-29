@@ -199,19 +199,18 @@ class InoculationTest extends AbstractApiTestCase
             'strain' => StrainFactory::createOne(['owner' => $person]),
         ]);
         MushroomLogFactory::createOne(['zone' => $zone, 'label' => 'C']);
+        self::getContainer()->get(EntityManagerInterface::class)->clear();
 
         $this->browser()
             ->actingAs($person)
             ->get('/api/mushroom_logs/'.$inoculation->getMushroomLog()->getUuid())
             ->assertStatus(200)
-            ->assertJsonMatches('inoculation', (string) $inoculation->getUuid())
-            ->assertJsonMatches('strain', (string) $strain->getUuid());
+            ->assertJsonMatches('inoculation', (string) $inoculation->getUuid());
 
         $this->browser()
             ->actingAs($person)
             ->get('/api/mushroom_logs?label=C')
-            ->assertJsonMatches('member[0].inoculation', null)
-            ->assertJsonMatches('member[0].strain', null);
+            ->assertJsonMatches('member[0].inoculation', null);
 
         foreach ([
             '/api/mushroom_logs?inoculation.strain='.$strain->getUuid(),

@@ -32,8 +32,8 @@ use Symfony\Component\Validator\Constraints as Assert;
  *
  * A log belongs to the owner of its zone: a person only reaches the logs of their own zones
  * (MushroomLogOwnerExtension), another person's log answers 404. The zone and the wood species
- * are exposed and written by uuid. Its inoculation and that inoculation's strain are exposed
- * by uuid, read-only: an Inoculation of its own creates or deletes them.
+ * are exposed and written by uuid. Its inoculation is exposed by uuid, read-only: POST and
+ * DELETE /api/inoculations create and delete it, and read its strain.
  *
  * The state is read-only: MushroomLogWorkflow moves it. Its exposed transitions are one PATCH
  * each, with no body (/api/mushroom_logs/{uuid}/start_fruiting, /retire), handled by lychen/api's
@@ -134,10 +134,4 @@ final class MushroomLog
      */
     #[Map(source: 'inoculation', transform: RelationToUuid::class)]
     public ?Uuid $inoculation = null;
-
-    /**
-     * The uuid of the strain of the log's inoculation, null until it is inoculated. Read-only.
-     */
-    #[Map(source: 'strain', transform: RelationToUuid::class)]
-    public ?Uuid $strain = null;
 }
