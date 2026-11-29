@@ -22,33 +22,23 @@ final readonly class MushroomLogWorkflowSubscriber
 
     /**
      * Records every transition in the log's journal, as a `state_change` entry "from → to".
-     * Runs before the marking changes: the log's state is still the one it leaves.
+     * A state machine has one transition per origin state, so each has a single from and to.
      *
      * @param Event<object> $event
      */
     #[AsTransitionListener(workflow: MushroomLogWorkflow::NAME)]
     public function onTransition(Event $event): void
     {
-        $log = $this->mushroomLog($event);
+        $log = $event->getSubject();
+        \assert($log instanceof MushroomLog);
+        $transition = $event->getTransition();
 
         $entry = (new JournalEntry())
             ->setMushroomLog($log)
             ->setOccurredAt(new \DateTimeImmutable())
             ->setKind(JournalEntry::STATE_CHANGE)
-            ->setText(\sprintf('%s → %s', $log->getState(), $event->getTransition()->getTos()[0]));
+            ->setText(\sprintf('%s → %s', $transition->getFroms()[0], $transition->getTos()[0]));
 
         $this->entityManager->persist($entry);
-    }
-
-    /**
-     * @param Event<object> $event
-     */
-    private function mushroomLog(Event $event): MushroomLog
-    {
-        $subject = $event->getSubject();
-
-        return $subject instanceof MushroomLog
-            ? $subject
-            : throw new \LogicException(\sprintf('The "%s" workflow only supports %s, got %s.', MushroomLogWorkflow::NAME, MushroomLog::class, get_debug_type($subject)));
     }
 }

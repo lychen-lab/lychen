@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use App\Repository\MushroomLogRepository;
+use App\Workflow\MushroomLog\MushroomLogWorkflow;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Lychen\UtilModel\Abstract\AbstractIdOrmAndUuidApiIdentified;
@@ -45,7 +46,7 @@ class MushroomLog extends AbstractIdOrmAndUuidApiIdentified
     private ?string $notes = null;
 
     #[ORM\Column(length: 20)]
-    private string $state = 'prepared';
+    private string $state = MushroomLogWorkflow::PLACE_PREPARED;
 
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(nullable: false)]

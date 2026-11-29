@@ -28,11 +28,4 @@ final class MushroomLogWorkflow
     public const string TRANSITION_CANCEL_INOCULATION = 'cancel_inoculation';
     public const string TRANSITION_START_FRUITING = 'start_fruiting';
     public const string TRANSITION_RETIRE = 'retire';
-
-    public const array TRANSITIONS = [
-        self::TRANSITION_INOCULATE,
-        self::TRANSITION_CANCEL_INOCULATION,
-        self::TRANSITION_START_FRUITING,
-        self::TRANSITION_RETIRE,
-    ];
 }
