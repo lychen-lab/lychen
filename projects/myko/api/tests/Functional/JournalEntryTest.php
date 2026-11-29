@@ -42,13 +42,16 @@ class JournalEntryTest extends AbstractApiTestCase
         JournalEntryFactory::createOne(['mushroomLog' => $log, 'text' => 'B', 'occurredAt' => new \DateTimeImmutable('2026-03-02T08:00:00+00:00')]);
         JournalEntryFactory::createOne(['mushroomLog' => $log, 'text' => 'C', 'occurredAt' => new \DateTimeImmutable('2026-03-03T08:00:00+00:00')]);
         JournalEntryFactory::createOne(['mushroomLog' => $log, 'text' => 'A', 'occurredAt' => new \DateTimeImmutable('2026-03-01T08:00:00+00:00')]);
+        // Two entries of the same second: the one created last comes first.
+        JournalEntryFactory::createOne(['mushroomLog' => $log, 'text' => 'D1', 'occurredAt' => new \DateTimeImmutable('2026-03-04T08:00:00+00:00')]);
+        JournalEntryFactory::createOne(['mushroomLog' => $log, 'text' => 'D2', 'occurredAt' => new \DateTimeImmutable('2026-03-04T08:00:00+00:00')]);
 
         $this->browser()
             ->actingAs($person)
             ->get('/api/journal_entries')
             ->assertStatus(200)
-            ->assertJsonMatches('totalItems', 3)
-            ->assertJsonMatches('member[*].text', ['C', 'B', 'A']);
+            ->assertJsonMatches('totalItems', 5)
+            ->assertJsonMatches('member[*].text', ['D2', 'D1', 'C', 'B', 'A']);
     }
 
     public function testGetCollectionFilters(): void
@@ -95,6 +98,22 @@ class JournalEntryTest extends AbstractApiTestCase
             ->assertJsonMatches('type(uuid)', 'string');
 
         JournalEntryFactory::assert()->count(1, ['mushroomLog' => $log, 'kind' => 'note', 'text' => 'Trempée une nuit']);
+    }
+
+    public function testPostKeepsTheInstantOfADateWithAnOffset(): void
+    {
+        $person = PersonFactory::createOne();
+        $log = MushroomLogFactory::createOne(['zone' => ZoneFactory::createOne(['owner' => $person])]);
+
+        $this->browser()
+            ->actingAs($person)
+            ->post('/api/journal_entries', ['json' => ['mushroomLog' => (string) $log->getUuid(), 'kind' => 'watering', 'occurredAt' => '2026-03-12T10:00:00+01:00']])
+            ->assertStatus(201);
+
+        self::assertSame(
+            (new \DateTimeImmutable('2026-03-12T09:00:00+00:00'))->getTimestamp(),
+            JournalEntryFactory::find(['kind' => 'watering'])->getOccurredAt()->getTimestamp(),
+        );
     }
 
     public function testPostWithoutADateHappensNow(): void
@@ -164,7 +183,7 @@ class JournalEntryTest extends AbstractApiTestCase
         $log = (string) MushroomLogFactory::createOne(['zone' => ZoneFactory::createOne(['owner' => $person])])->getUuid();
 
         foreach (['note', 'observation'] as $kind) {
-            foreach ([['kind' => $kind], ['kind' => $kind, 'text' => ''], ['kind' => $kind, 'text' => null]] as $body) {
+            foreach ([['kind' => $kind], ['kind' => $kind, 'text' => ''], ['kind' => $kind, 'text' => '   '], ['kind' => $kind, 'text' => null]] as $body) {
                 $this->browser()
                     ->actingAs($person)
                     ->post('/api/journal_entries', ['json' => ['mushroomLog' => $log] + $body])
@@ -205,10 +224,9 @@ class JournalEntryTest extends AbstractApiTestCase
             ->assertJsonMatches('kind', 'soaking')
             ->assertJsonMatches('text', 'Deux nuits');
 
-        // The kind is not an input: it is ignored, as the log is.
         $this->browser()
             ->actingAs($person)
-            ->patch($uri, ['json' => ['occurredAt' => '2026-03-13T07:30:00+00:00', 'kind' => 'watering']])
+            ->patch($uri, ['json' => ['occurredAt' => '2026-03-13T07:30:00+00:00']])
             ->assertStatus(200)
             ->assertJsonMatches('occurredAt', '2026-03-13T07:30:00+00:00')
             ->assertJsonMatches('kind', 'soaking')
@@ -224,7 +242,7 @@ class JournalEntryTest extends AbstractApiTestCase
         JournalEntryFactory::assert()->count(1, ['mushroomLog' => $log, 'kind' => 'soaking', 'text' => null]);
     }
 
-    public function testPatchRejectsABadDateAndTheTextOfANoteBeingCleared(): void
+    public function testPatchRejectsABadDateABlankNoteAndAKind(): void
     {
         $person = PersonFactory::createOne();
         $entry = JournalEntryFactory::createOne([
@@ -239,8 +257,15 @@ class JournalEntryTest extends AbstractApiTestCase
         // A note keeps its text.
         $this->browser()->actingAs($person)->patch($uri, ['json' => ['text' => null]])->assertStatus(422);
         $this->browser()->actingAs($person)->patch($uri, ['json' => ['text' => '']])->assertStatus(422);
-        // The kind is never an input, so a PATCH cannot turn the note into a state change.
-        $this->browser()->actingAs($person)->patch($uri, ['json' => ['kind' => 'state_change']])->assertStatus(200);
+        $this->browser()->actingAs($person)->patch($uri, ['json' => ['text' => '   ']])->assertStatus(422);
+        // The kind is never an input of a PATCH: whatever it says, and a null is as if it was not sent.
+        $this->browser()
+            ->actingAs($person)
+            ->patch($uri, ['json' => ['kind' => 'state_change']])
+            ->assertStatus(422)
+            ->assertJsonMatches("length(violations[?propertyPath=='kind'])", 1);
+        $this->browser()->actingAs($person)->patch($uri, ['json' => ['kind' => 'observation']])->assertStatus(422);
+        $this->browser()->actingAs($person)->patch($uri, ['json' => ['kind' => null]])->assertStatus(200)->assertJsonMatches('kind', 'note');
 
         JournalEntryFactory::assert()->count(1, ['kind' => 'note', 'text' => 'Une note']);
     }
@@ -273,7 +298,7 @@ class JournalEntryTest extends AbstractApiTestCase
         $this->assertTextsOf('/api/journal_entries?kind=state_change', $person, ['prepared → incubating']);
 
         $this->browser()->actingAs($person)->patch($uri, ['json' => ['text' => 'Réécrit']])->assertStatus(422);
-        // Its kind cannot be sent to turn it into a note, so it stays a state change, and refused.
+        // The kind cannot be sent to turn it into a note: that is a 422 too.
         $this->browser()->actingAs($person)->patch($uri, ['json' => ['kind' => 'note']])->assertStatus(422);
         $this->browser()->actingAs($person)->delete($uri)->assertStatus(422);
 

@@ -29,13 +29,13 @@ use Symfony\Component\Validator\Constraints as Assert;
  * An entry belongs to the owner of its log's zone: a person only reaches the entries of their
  * own logs (JournalEntryOwnerExtension), another person's entry answers 404. The log is
  * exposed and written by uuid, and neither it nor the kind can be changed once the entry is
- * created. A `state_change`
- * entry is read-only: it can be neither created, changed nor deleted (JournalEntryDeleteProcessor
- * for the deletion).
+ * created. A `state_change` entry is read-only: it can be neither created, changed nor deleted
+ * (JournalEntryDeleteProcessor for the deletion).
  */
 #[ApiResource(
     stateOptions: new Options(entityClass: JournalEntryEntity::class),
-    order: ['occurredAt' => 'DESC'],
+    // Two entries of the same second come the latest created first.
+    order: ['occurredAt' => 'DESC', 'id' => 'DESC'],
 )]
 #[Get]
 #[GetCollection(
@@ -67,7 +67,8 @@ final class JournalEntry
     #[Map(source: 'mushroomLog', transform: RelationToUuid::class)]
     public ?Uuid $mushroomLog = null;
 
-    // A date and time with its offset, e.g. 2026-03-12T10:00:00+01:00.
+    // Sent with its offset (2026-03-12T10:00:00+01:00), stored as an instant: read back in the
+    // database's time zone.
     public ?\DateTimeImmutable $occurredAt = null;
 
     public ?string $kind = null;

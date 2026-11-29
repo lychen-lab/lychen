@@ -24,23 +24,24 @@ class JournalEntry extends AbstractIdOrmAndUuidApiIdentified
 
     public const STATE_CHANGE = 'state_change';
 
-    public const KINDS = ['note', 'observation', 'soaking', 'watering', 'moving', 'treatment', 'other'];
+    public const WRITABLE_KINDS = ['note', 'observation', 'soaking', 'watering', 'moving', 'treatment', 'other'];
 
     // Deleting a log deletes its journal.
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
     private MushroomLog $mushroomLog;
 
-    // With its offset: the instant a person writes is the instant that is kept.
+    // An instant: the offset a client sends places it, and is not kept (a naive column would keep
+    // the wall clock and lose the offset).
     #[ORM\Column(type: Types::DATETIMETZ_IMMUTABLE)]
     private \DateTimeImmutable $occurredAt;
 
     #[ORM\Column(length: 20)]
-    #[Assert\Choice(choices: self::KINDS, message: 'This kind is not valid, or a state change entry cannot be changed.')]
+    #[Assert\Choice(choices: self::WRITABLE_KINDS, message: 'This kind cannot be written through the API.')]
     private string $kind;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
-    #[Assert\When(expression: 'this.getKind() in ["note", "observation"]', constraints: [new Assert\NotBlank()])]
+    #[Assert\When(expression: 'this.getKind() in ["note", "observation"]', constraints: [new Assert\NotBlank(normalizer: 'trim')])]
     private ?string $text = null;
 
     public function getMushroomLog(): MushroomLog
