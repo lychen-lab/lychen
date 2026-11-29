@@ -1,0 +1,1 @@
+export { useGetZones } from './useGetZones';
