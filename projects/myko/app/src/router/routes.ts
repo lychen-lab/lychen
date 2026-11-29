@@ -5,6 +5,8 @@ import { ROUTE_HOME } from '@/views/home';
 import { ROUTE_MORE } from '@/views/more';
 import { ROUTES_PROVISIONAL } from '@/views/provisional';
 import { ROUTE_SIGN_IN } from '@/views/sign-in';
+import { ROUTE_ZONE_EDIT, ROUTE_ZONE_NEW } from '@/views/zone-form';
+import { ROUTE_ZONES } from '@/views/zones';
 
 import { ROUTE_NAME } from './routeNames';
 
@@ -18,7 +20,14 @@ export function createRoutes(auth: Auth): RouteRecordRaw[] {
       path: '/',
       component: () => import('@/layouts/main/LayoutMain.vue'),
       meta: auth.protectedRouteMeta,
-      children: [ROUTE_HOME, ROUTE_MORE, ...ROUTES_PROVISIONAL],
+      children: [
+        ROUTE_HOME,
+        ROUTE_MORE,
+        ROUTE_ZONES,
+        ROUTE_ZONE_NEW,
+        ROUTE_ZONE_EDIT,
+        ...ROUTES_PROVISIONAL,
+      ],
     },
     ROUTE_SIGN_IN,
     {

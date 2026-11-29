@@ -1,10 +1,12 @@
 dependsOn:
   - css-core
+  - typescript-front-model-business
   - typescript-myko
   - vue-color-scheme
   - vue-components-core
   - vue-i18n
   - vue-icons
+  - vue-myko
   - vue-myko-api
   - vue-zitadel
 id: myko-app
