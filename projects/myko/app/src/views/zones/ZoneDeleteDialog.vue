@@ -56,7 +56,7 @@ import {
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { useDeleteZone } from '@lychen/vue-myko-api/endpoint/zone/delete-zone';
 
-import { readApiRefusal } from '@/api/readApiRefusal';
+import { readApiStatus } from '@/api/readApiStatus';
 
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
 
@@ -72,6 +72,6 @@ const errorMessage = computed(() => {
   if (!deletion.error.value) {
     return undefined;
   }
-  return readApiRefusal(deletion.error.value).status === 409 ? t('has_logs') : t('error');
+  return readApiStatus(deletion.error.value) === 409 ? t('has_logs') : t('error');
 });
 </script>

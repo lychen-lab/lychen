@@ -3,7 +3,7 @@
     <h1 class="font-lexend text-2xl font-bold">{{ title }}</h1>
 
     <div
-      v-if="uuid && zone.isError.value"
+      v-if="uuid && zone.isError.value && !zone.data.value"
       class="flex flex-col items-start gap-3"
     >
       <p
@@ -50,7 +50,6 @@ import { useCreateZone } from '@lychen/vue-myko-api/endpoint/zone/create-zone';
 import { useGetZone } from '@lychen/vue-myko-api/endpoint/zone/get-zone';
 import { useUpdateZone } from '@lychen/vue-myko-api/endpoint/zone/update-zone';
 
-import { readApiRefusal } from '@/api/readApiRefusal';
 import { ROUTE_NAME } from '@/router/routeNames';
 
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
@@ -68,19 +67,15 @@ const uuid = computed(() =>
 const title = computed(() => (uuid.value ? t('edit_title') : t('new_title')));
 useTitle(title, { titleTemplate: TITLE_TEMPLATE });
 
-const zone = useGetZone(uuid);
+// No retries: an unknown zone (404) is not worth waiting for.
+const zone = useGetZone(uuid, { retry: false });
 const create = useCreateZone();
 const update = useUpdateZone();
 
-// A refusal of the input (422) says what to fix; any other failure gets one sentence.
-const errorMessage = computed(() => {
-  const error = create.error.value ?? update.error.value;
-  if (!error) {
-    return undefined;
-  }
-  const { status, detail } = readApiRefusal(error);
-  return status === 422 && detail ? detail : t('error');
-});
+// Whatever the API refuses, one sentence: the form's own schema already holds every rule of a zone.
+const errorMessage = computed(() =>
+  create.error.value || update.error.value ? t('error') : undefined,
+);
 
 function save(input: ZoneInput) {
   function onSuccess() {

@@ -41,7 +41,9 @@ useTitle(() => t('page_title'), { titleTemplate: TITLE_TEMPLATE });
 
 // A first launch is a person with no zone: one is enough to know. While the answer is awaited, or
 // if it fails, the screen stays as it is. The answer kept from before is not trusted until it is
-// refreshed: after the first zone is created, it still says there is none.
+// fetched again: after the first zone is created, it still says there is none.
 const zones = useGetZones({ itemsPerPage: 1 });
-const hasNoZone = computed(() => !zones.isFetching.value && zones.data.value?.member.length === 0);
+const hasNoZone = computed(
+  () => zones.isFetchedAfterMount.value && zones.data.value?.member.length === 0,
+);
 </script>
