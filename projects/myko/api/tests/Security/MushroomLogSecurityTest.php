@@ -2,6 +2,7 @@
 
 namespace App\Tests\Security;
 
+use App\Factory\JournalEntryFactory;
 use App\Factory\MushroomLogFactory;
 use App\Factory\PersonFactory;
 use App\Factory\ZoneFactory;
@@ -18,6 +19,8 @@ class MushroomLogSecurityTest extends AbstractApiTestCase
         $this->browser()->get($uri)->assertStatus(401);
         $this->browser()->patch($uri, ['json' => ['label' => 'Anonyme']])->assertStatus(401);
         $this->browser()->delete($uri)->assertStatus(401);
+        $this->browser()->patch($uri.'/start_fruiting')->assertStatus(401);
+        $this->browser()->patch($uri.'/retire')->assertStatus(401);
     }
 
     public function testAPersonOnlyListsTheLogsOfTheirOwnZones(): void
@@ -98,5 +101,18 @@ class MushroomLogSecurityTest extends AbstractApiTestCase
             ->assertJsonMatches("length(violations[?propertyPath=='zone'])", 1);
 
         MushroomLogFactory::assert()->count(1, ['zone' => $bobsZone]);
+    }
+
+    public function testAPersonCannotChangeTheStateOfAnotherPersonsLog(): void
+    {
+        $alice = PersonFactory::createOne();
+        $bob = PersonFactory::createOne();
+        $uri = '/api/mushroom_logs/'.MushroomLogFactory::createOne(['zone' => ZoneFactory::createOne(['owner' => $alice]), 'state' => 'incubating'])->getUuid();
+
+        $this->browser()->actingAs($bob)->patch($uri.'/start_fruiting')->assertStatus(404);
+        $this->browser()->actingAs($bob)->patch($uri.'/retire')->assertStatus(404);
+
+        MushroomLogFactory::assert()->count(1, ['state' => 'incubating']);
+        JournalEntryFactory::assert()->empty();
     }
 }

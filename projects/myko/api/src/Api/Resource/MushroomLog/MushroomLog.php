@@ -15,6 +15,8 @@ use ApiPlatform\Metadata\QueryParameter;
 use App\Api\Resource\MushroomLog\Dto\MushroomLogPatch;
 use App\Api\Resource\MushroomLog\Dto\MushroomLogPost;
 use App\Entity\MushroomLog as MushroomLogEntity;
+use App\Workflow\MushroomLog\MushroomLogWorkflow;
+use Lychen\Api\State\WorkflowTransitionProcessor;
 use Lychen\Api\Trait\CreatedAtTrait;
 use Lychen\Api\Trait\UpdatedAtTrait;
 use Lychen\Api\Trait\UuidIdentifierTrait;
@@ -30,7 +32,11 @@ use Symfony\Component\Validator\Constraints as Assert;
  *
  * A log belongs to the owner of its zone: a person only reaches the logs of their own zones
  * (MushroomLogOwnerExtension), another person's log answers 404. The zone and the wood species
- * are exposed and written by uuid. The state is read-only: the workflow moves it.
+ * are exposed and written by uuid.
+ *
+ * The state is read-only: MushroomLogWorkflow moves it. Its exposed transitions are one PATCH
+ * each, with no body (/api/mushroom_logs/{uuid}/start_fruiting, /retire), handled by lychen/api's
+ * WorkflowTransitionProcessor: 200 with the log, or 409 when its state does not allow it.
  */
 #[ApiResource(
     stateOptions: new Options(entityClass: MushroomLogEntity::class),
@@ -60,6 +66,22 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[Patch(input: MushroomLogPatch::class, collectDenormalizationErrors: true)]
 // A deletion needs no representation: skip mapping the entity to the resource and back.
 #[Delete(map: false)]
+// map: false hands the entity itself to the processor, which applies the transition and answers
+// with this resource mapped from it.
+#[Patch(
+    uriTemplate: '/mushroom_logs/{uuid}/'.MushroomLogWorkflow::TRANSITION_START_FRUITING,
+    options: ['transition' => MushroomLogWorkflow::TRANSITION_START_FRUITING],
+    input: false,
+    map: false,
+    processor: WorkflowTransitionProcessor::class,
+)]
+#[Patch(
+    uriTemplate: '/mushroom_logs/{uuid}/'.MushroomLogWorkflow::TRANSITION_RETIRE,
+    options: ['transition' => MushroomLogWorkflow::TRANSITION_RETIRE],
+    input: false,
+    map: false,
+    processor: WorkflowTransitionProcessor::class,
+)]
 #[Map(source: MushroomLogEntity::class)]
 final class MushroomLog
 {
