@@ -13,16 +13,21 @@ use App\Factory\StrainFactory;
 use App\Factory\WoodSpeciesFactory;
 use App\Factory\ZoneFactory;
 use App\Workflow\MushroomLog\MushroomLogWorkflow;
+use Lychen\UtilZitadelBundle\Fixtures\TestAccounts;
 use Zenstruck\Foundry\Attribute\AsFixture;
 use Zenstruck\Foundry\Story;
 
 /**
- * Demo data for local development and screenshots, never for production: a demo person with two
- * zones, four strains, forty logs (some prepared, some incubating, some fruiting, two retired),
- * their journal and harvests over the last two seasons. Everything is relative to today, so the
- * data is always recent, and there is no randomness, so two loads give the same screens.
+ * Demo data for local development and screenshots, never for production: two zones, four strains,
+ * forty logs (some prepared, some incubating, some fruiting, two retired), their journal and
+ * their harvests over the last two seasons, the last one today. Everything is relative to today
+ * and there is no randomness, so two loads give the same screens.
  *
- * Loaded by name, never with the Doctrine fixtures:
+ * It belongs to the shared test account person-1 (lychen/zitadel TestAccounts) when there is a
+ * Zitadel, so that you can sign in and see it, and to a fictional person `demo` otherwise.
+ *
+ * Loaded by name, never with the Doctrine fixtures. The reference data (species) must be there,
+ * as in any migrated database:
  *
  *     bin/console foundry:load-fixtures demo --append
  *
@@ -41,23 +46,23 @@ final class DemoStory extends Story
         ['lions-mane', 'H4', 'La Cave aux Champignons'],
     ];
 
-    private const array WOODS = ['oak', 'beech', 'hornbeam', 'chestnut', 'birch', 'poplar', 'maple', 'alder'];
+    private const array WOODS = ['oak', 'beech', 'hornbeam', 'chestnut', 'birch', 'poplar', 'maple'];
+
+    public function __construct(private readonly TestAccounts $testAccounts)
+    {
+    }
 
     public function build(): void
     {
-        if (PersonFactory::count(['authId' => self::AUTH_ID]) > 0) {
+        $account = $this->testAccounts->isConfigured() ? $this->testAccounts->ensure(TestAccounts::PERSON_1) : null;
+        $authId = $account?->userId ?? self::AUTH_ID;
+        $person = PersonFactory::findBy(['authId' => $authId])[0]
+            ?? PersonFactory::createOne(['authId' => $authId, 'email' => $account?->email ?? 'demo@myko.test']);
+
+        if (ZoneFactory::count(['owner' => $person]) > 0) {
             return;
         }
 
-        // A migration seeds the reference data; a database built from the mapping has none yet.
-        if (0 === WoodSpeciesFactory::count()) {
-            DefaultWoodSpeciesStory::load();
-        }
-        if (0 === FungusSpeciesFactory::count()) {
-            DefaultFungusSpeciesStory::load();
-        }
-
-        $person = PersonFactory::createOne(['authId' => self::AUTH_ID, 'email' => 'demo@myko.test']);
         $zones = [
             ZoneFactory::createOne(['owner' => $person, 'name' => 'Sous-bois', 'description' => 'Au nord du jardin, à l’ombre des chênes.']),
             ZoneFactory::createOne(['owner' => $person, 'name' => 'Cave', 'description' => 'Fraîche et humide, pour la production d’automne.']),
@@ -67,6 +72,7 @@ final class DemoStory extends Story
             'fungusSpecies' => FungusSpeciesFactory::find(['code' => $strain[0]]),
             'name' => $strain[1],
             'supplier' => $strain[2],
+            'notes' => null,
         ]), self::STRAINS);
 
         $today = new \DateTimeImmutable('today');
@@ -88,8 +94,8 @@ final class DemoStory extends Story
                 'zone' => $zones[$i <= 24 ? 0 : 1],
                 'label' => sprintf('B-%03d', $i),
                 'woodSpecies' => WoodSpeciesFactory::find(['code' => self::WOODS[$i % count(self::WOODS)]]),
-                'cutAt' => $today->modify('-22 months'),
-                'diameterCm' => 10 + $i % 8,
+                'cutAt' => ($inoculatedAt ?? $today)->modify('-1 month'),
+                'diameterCm' => 10 + $i % 5,
                 'lengthCm' => 80 + 10 * ($i % 3),
                 'notes' => null,
                 'state' => $state,
@@ -106,7 +112,7 @@ final class DemoStory extends Story
                 'notes' => null,
             ]);
             $this->journal($log, $inoculatedAt, 'state_change', 'prepared → incubating');
-            if (0 === $i % 4) {
+            if (0 === $i % 3) {
                 $this->journal($log, $inoculatedAt->modify('+3 months'), 'observation', 'Le mycélium sort aux extrémités.');
             }
 
@@ -114,7 +120,7 @@ final class DemoStory extends Story
             $harvestedAt = match (true) {
                 $i <= 18 => array_slice(['-16 months', '-12 months', '-4 months', '-1 month'], $i % 3),
                 $i <= 20 => ['-16 months', '-12 months'],
-                $i <= 30 => ['-1 month', '-2 weeks'],
+                $i <= 30 => ['-1 month', 'today'],
                 default => [],
             };
             foreach ($harvestedAt as $n => $when) {
