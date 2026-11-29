@@ -53,7 +53,7 @@ const { emit } = useEventBus(landMemberDeleteSucceededEvent);
 const { emit: emitLeave } = useEventBus(landMemberLeaveSucceededEvent);
 
 const { landMember, leave = false } = defineProps<{
-  landMember: Omit<LandMemberJsonld, 'landRoles'>;
+  landMember: LandMemberJsonld;
   leave?: boolean;
 }>();
 
@@ -61,11 +61,11 @@ const { api } = useTeraApi();
 
 const { mutate: deleteLandMember, isPending } = useMutation({
   mutationFn: () => {
-    if (!landMember.ulid) {
-      throw new Error('missing.ulid');
+    if (!landMember.uuid) {
+      throw new Error('missing.uuid');
     }
-    return api.apiLandMembersUlidDelete({
-      path: { ulid: landMember.ulid },
+    return api.apiLandMembersUuidDelete({
+      path: { uuid: landMember.uuid },
     });
   },
   onSuccess: (data, variables, context) => {

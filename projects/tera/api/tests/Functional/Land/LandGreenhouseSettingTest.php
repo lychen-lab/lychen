@@ -7,7 +7,7 @@ use App\Tests\Utils\Abstract\AbstractApiTestCase;
 
 class LandGreenhouseSettingTest extends AbstractApiTestCase
 {
-    public function testGet()
+    public function testGet(): void
     {
         $context = $this->createLandContext();
         $this->addOneLandGreenhouse($context);
@@ -17,7 +17,7 @@ class LandGreenhouseSettingTest extends AbstractApiTestCase
         $this->browser()->actingAs($context->owner)
             ->get($this->getIriFromResource($landGreenhouseSetting))
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $landGreenhouseSetting->getUlid()->toString());
+            ->assertJsonMatches('uuid', $landGreenhouseSetting->getUuid()->toString());
 
         // Member with permissions
         $landRole = $this->createLandRole($context->land, [LandGreenhouseSettingVoter::GET]);
@@ -26,10 +26,10 @@ class LandGreenhouseSettingTest extends AbstractApiTestCase
         $this->browser()->actingAs($context->landMembers[0]->getPerson())
             ->get($this->getIriFromResource($landGreenhouseSetting))
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $landGreenhouseSetting->getUlid()->toString());
+            ->assertJsonMatches('uuid', $landGreenhouseSetting->getUuid()->toString());
     }
 
-    public function testPatch()
+    public function testPatch(): void
     {
         $context = $this->createLandContext();
         $this->addOneLandGreenhouse($context);
@@ -40,7 +40,7 @@ class LandGreenhouseSettingTest extends AbstractApiTestCase
             ->patch($this->getIriFromResource($landGreenhouseSetting), ['json' => [
             ]])
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $landGreenhouseSetting->getUlid()->toString());
+            ->assertJsonMatches('uuid', $landGreenhouseSetting->getUuid()->toString());
 
         // Member with permissions
         $landRole = $this->createLandRole($context->land, [LandGreenhouseSettingVoter::PATCH]);
@@ -50,6 +50,6 @@ class LandGreenhouseSettingTest extends AbstractApiTestCase
             ->patch($this->getIriFromResource($landGreenhouseSetting), ['json' => [
             ]])
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $landGreenhouseSetting->getUlid()->toString());
+            ->assertJsonMatches('uuid', $landGreenhouseSetting->getUuid()->toString());
     }
 }

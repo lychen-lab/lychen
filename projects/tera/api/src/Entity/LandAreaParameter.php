@@ -2,52 +2,26 @@
 
 namespace App\Entity;
 
-use ApiPlatform\Metadata\ApiResource;
-use ApiPlatform\Metadata\Get;
-use ApiPlatform\Metadata\Patch;
 use App\Repository\LandAreaParameterRepository;
 use App\Security\Interface\LandAwareInterface;
-use App\Security\Voter\LandAreaParameterVoter;
 use Doctrine\ORM\Mapping as ORM;
-use Lychen\UtilModel\Abstract\AbstractIdOrmAndUlidApiIdentified;
-use Symfony\Component\Serializer\Attribute\Groups;
-use Symfony\Component\Uid\Ulid;
+use Lychen\UtilModel\Abstract\AbstractIdOrmAndUuidApiIdentified;
 
 #[ORM\Entity(repositoryClass: LandAreaParameterRepository::class)]
-#[ApiResource]
-#[Patch(
-    normalizationContext  : ['groups' => ['land_area_parameter:patch', 'land_area_parameter:patch:output']],
-    denormalizationContext: ['groups' => ['land_area_parameter:patch', 'land_area_parameter:patch:input']],
-    security              : "is_granted('".LandAreaParameterVoter::PATCH."', previous_object)"
-)]
-#[Get(
-    normalizationContext: ['groups' => ['land_area_parameter:get']],
-    security            : "is_granted('".LandAreaParameterVoter::GET."', object)"
-)]
-class LandAreaParameter extends AbstractIdOrmAndUlidApiIdentified implements LandAwareInterface
+class LandAreaParameter extends AbstractIdOrmAndUuidApiIdentified implements LandAwareInterface
 {
     #[ORM\OneToOne(inversedBy: 'landAreaParameter', cascade: ['persist', 'remove'])]
     #[ORM\JoinColumn(nullable: false)]
-    #[Groups(['land_area_parameter:get'])]
-    private ?LandArea $landArea = null;
+    private LandArea $landArea;
 
     #[ORM\Column]
-    #[Groups(['land_area_parameter:patch', 'land_area_parameter:get'])]
-    private ?bool $aboveGround = false;
+    private bool $aboveGround = false;
 
     #[ORM\Column(nullable: true)]
-    #[Groups(['land_area_parameter:patch', 'land_area_parameter:get'])]
     private ?int $width = null;
 
     #[ORM\Column(nullable: true)]
-    #[Groups(['land_area_parameter:patch', 'land_area_parameter:get'])]
     private ?int $length = null;
-
-    #[Groups(['land_area_parameter:patch:output', 'land_area_parameter:get'])]
-    public function getUlid(): Ulid
-    {
-        return parent::getUlid();
-    }
 
     public function isAboveGround(): ?bool
     {
@@ -92,7 +66,7 @@ class LandAreaParameter extends AbstractIdOrmAndUlidApiIdentified implements Lan
 
     public function getLandArea(): ?LandArea
     {
-        return $this->landArea;
+        return $this->landArea ?? null;
     }
 
     public function setLandArea(LandArea $landArea): static

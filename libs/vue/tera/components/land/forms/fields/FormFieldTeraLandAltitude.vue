@@ -1,20 +1,19 @@
 <template>
   <FormField
-    v-slot="{ value }"
+    v-slot="{ field }"
     name="altitude"
-    :validate-on-blur="!isFieldDirty"
-    :rules="fieldSchema"
+    :validators="{ onChange: fieldSchema }"
   >
     <FormItem>
       <FormLabel>{{ t('property.altitude.label') }}</FormLabel>
       <NumberField
-        :model-value="value"
-        @update:model-value="onUpdateModelValue"
+        :model-value="field.state.value"
+        @update:model-value="field.handleChange"
       >
         <NumberFieldContent>
           <NumberFieldDecrement />
           <FormControl>
-            <NumberFieldInput />
+            <NumberFieldInput @blur="field.handleBlur" />
           </FormControl>
           <NumberFieldIncrement />
         </NumberFieldContent>
@@ -43,23 +42,9 @@ import {
 import NumberFieldInput from '@lychen/vue-components-core/number-field/NumberFieldInput.vue';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { messages, TRANSLATION_KEY } from '@lychen/i18n-tera/land';
-import { toTypedSchema } from '@vee-validate/zod';
 import * as z from 'zod';
 
 const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
 
-const fieldSchema = toTypedSchema(z.number());
-
-defineProps({
-  isFieldDirty: {
-    type: Boolean,
-    required: true,
-  },
-});
-
-const emit = defineEmits(['update:modelValue']);
-
-function onUpdateModelValue(value: number | undefined) {
-  emit('update:modelValue', value);
-}
+const fieldSchema = z.number();
 </script>

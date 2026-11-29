@@ -10,7 +10,10 @@ Lychen is an environmental and agricultural symbiosis platform connecting food p
 
 Toolchain versions are enforced via [proto](https://moonrepo.dev/proto) (`.prototools`):
 
-- Node 24.21.0, Yarn 4.18.0, Moon 2.5.4
+- Node 26.13.1, Yarn 4.19.0, Moon 2.6.6
+- No PHP on the host: the APIs run in their containers, php-cs-fixer runs from its official
+  image and PHPStan from the monorepo's own (`tools/phpstan/Dockerfile`, built on first use by
+  `.moon/scripts/phpstan.sh`, the editor's runner).
 - `.prototools` is the single source of truth: `.moon/toolchains.yml` leaves `node` and `yarn`
   unpinned so moon inherits them, and `package.json#packageManager` must match the Yarn version.
 
@@ -62,12 +65,21 @@ a stack, then by file name): set `order` when the merge order matters.
 
 Every Symfony API is built from one Dockerfile, `libs/docker/symfony/Dockerfile` (dev, test and
 production stages), with its own directory as the build context: what differs per API stays in
-its `frankenphp/` (Caddyfile, `conf.d`, entrypoint). An API that needs something else puts its own
-`Dockerfile` at its root: `.moon/scripts/docker-buildx.sh` (`docker-build`, `docker-push`,
-`ci-test-image`) then takes it instead of the shared one (`SHARED_DOCKERFILE`, set in
-`tag-symfony.yml`), and the API drops `dockerfile` and `additional_contexts` from its
-`compose.override.yml` (that context only lets compose's bake read a Dockerfile outside the
-build context).
+its `frankenphp/` (`conf.d`, entrypoint, additions to the Caddyfile). An API that needs something
+else puts its own `Dockerfile` at its root: `.moon/scripts/docker-buildx.sh` (`docker-build`,
+`docker-push`, `ci-test-image`) then takes it instead of the shared one (`SHARED_DOCKERFILE`, set
+in `tag-symfony.yml`), and the API drops `dockerfile` and the `docker-symfony` additional context
+from its `compose.override.yml` (that context only lets compose's bake read a Dockerfile outside
+the build context).
+
+Caddy follows the same rule (`libs/caddy/README.md`): one Caddyfile per kind of project
+(`libs/caddy/pwa`, `ssg`, `symfony`), passed to the image build as its `caddy-config` context
+(`SHARED_CADDY_CONFIG` in `tag-pwa.yml`, `tag-ssg.yml`, `tag-symfony.yml`; `additional_contexts`
+in an API's compose files). A project adds to it with fragments in its
+`Caddyfile.d/{global,site,extra}/` (an API's under `frankenphp/`), or replaces it with its own
+`Caddyfile`: it never copies it. Each config is a moon project (`caddy-pwa`, `caddy-ssg`,
+`caddy-symfony`) in the `dependsOn` of the projects whose image uses it, like `docker-symfony`,
+so that a change to it redeploys them.
 
 ```bash
 moon tera-app:dev        # Start dev server for a project
@@ -118,13 +130,14 @@ make phpunit c="--group e2e"                         # Run by group
 ```
 /projects          # Applications (the things that run)
   /tera            # Main agricultural platform
-    /api           # Symfony REST API (PHP, ~port 3000)
+    /api           # Symfony REST API (PHP, ~port 3000). Read docs/architecture-tera.md (DTO resources, voters, uuids) before changing it.
     /app           # Vue 3 SPA (PWA, ~port 5800)
     /website       # Static marketing site (SSG)
     /tests-e2e     # Playwright E2E tests
   /espace          # Another domain product (api/app/website, same structure as tera)
     /CLAUDE.md     # Project-specific context: Temporal workflows, shared DEV infra (Temporal, Novu, Zitadel, Minio). Read this before working in this project — see /docs/architecture-espace.md and architecture-espace.fr.md for details.
   /flora           # Flora domain (API only)
+  /myko            # Mushroom cultivation (api/app). Read projects/myko/CLAUDE.md and docs/myko/spec.fr.md first.
   /robust          # Design system project
   /storybook       # Component workshop (Storybook 10)
   /website         # Main Lychen website (SSG)
@@ -140,14 +153,14 @@ make phpunit c="--group e2e"                         # Run by group
   /assets/         # Shared brand/content assets per domain (fonts, logos, icons)
   /drawio/         # Architecture diagrams (.drawio) per domain
   /vite/           # Shared Vite plugins/config (e.g. SSG scaffold)
-  /caddy/          # Shared Caddy server configs (pwa, ssg)
+  /caddy/          # Shared Caddyfiles (pwa, ssg, symfony), see its README
   /docker/         # Shared Dockerfiles (frontend image, Symfony APIs' image)
 
 /templates         # `moon generate` templates (api-sdk, typescript-lib, vue-lib, php-api)
 
 /.moon             # Moonrepo configuration
   workspace.yml    # Workspace constraints, VCS hooks
-  toolchains.yml   # Node, Yarn, TypeScript settings
+  toolchains.yml   # Node, Yarn, TypeScript, Composer settings
   hooks/           # Pre-commit hook scripts
   tasks/           # Shared task definitions (all.yml, frontend.yml, frontend-docker.yml, php.yml, php-library.yml, symfony-ci.yml, symfony-docker.yml, tag-*.yml)
 ```
@@ -164,6 +177,11 @@ make phpunit c="--group e2e"                         # Run by group
   - `libs/vue/[domain]-*` → Domain-specific components (tera, espace, etc.)
 - **Headless components** via Reka UI, styled with Tailwind CSS v4
 - **Server state** managed by Tanstack Query; table logic via Tanstack Table
+- **Forms** via TanStack Form (`@tanstack/vue-form`): `useForm` in the form, its fields from
+  `libs/vue/components-core/form` inside `<Form :form="form">` (`<FormField name>` binds its
+  control to `field.state.value`, `field.handleChange`, `field.handleBlur`). A zod schema is a
+  validator as is (Standard Schema); TanStack Form never gives its output, so `onSubmit` parses
+  the values with it. An error shows once its field is touched or the form submitted
 - **Routing** via Vue Router 5; **auth** via Zitadel OIDC
 - **Websites** use Vite-SSG for static generation
 
@@ -289,6 +307,14 @@ endpoint/area-activity/get-area-activities/   endpoint/area-activity/create-area
 
 - Workspace dependencies use `@lychen/<lib-name>` with `workspace:*` protocol
 - Each project/lib has a `moon.yml` declaring `dependsOn` and `tasks`
+- In a PHP project, the `lychen/*` packages of `composer.json` are written by moon from `dependsOn`
+  (the `composer` toolchain, on `moon sync projects` and before any task): `require`, `require-dev`
+  for a dependency of `scope: development`, and the `versions` of the `../packages/*` repository.
+  Declare a PHP library in `moon.yml`, never in `composer.json`, then update `composer.lock` with
+  the `composer update <package>` the sync prints. The packages install as links
+  (`pathRepositorySymlink: true` in `.moon/toolchains.yml`): the dev container mounts `libs/php` at
+  `/packages`, so a library change is live in the API; on the host, `.moon/scripts/phpstan.sh` links
+  `projects/<domain>/packages` to `libs/php`, so that `vendor/` resolves there too
 - Global task definitions in `.moon/tasks/` are inherited by projects based on tags/layer
 - Frontend and backend code are strictly separated — libs do not cross layers
 

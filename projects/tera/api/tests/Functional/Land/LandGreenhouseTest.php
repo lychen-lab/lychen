@@ -10,7 +10,7 @@ use function Zenstruck\Foundry\faker;
 
 class LandGreenhouseTest extends AbstractApiTestCase
 {
-    public function testPost()
+    public function testPost(): void
     {
         $context = $this->createLandContext();
 
@@ -23,13 +23,13 @@ class LandGreenhouseTest extends AbstractApiTestCase
                 ['json' => [
                     'name' => $name,
                     'constructionDate' => $constructionDate,
-                    'land' => $this->getIriFromResource($context->land),
+                    'land' => $this->uuidOf($context->land),
                 ]])
             ->assertStatus(201)
             ->assertJsonMatches('name', $name)
             ->assertJsonMatches('constructionDate', $constructionDate)
             ->use(function (Json $json) {
-                $json->assertThat('ulid', fn (Json $json) => $json->isNotNull());
+                $json->assertThat('uuid', fn (Json $json) => $json->isNotNull());
             });
 
         // Member with permissions
@@ -44,17 +44,17 @@ class LandGreenhouseTest extends AbstractApiTestCase
                 ['json' => [
                     'name' => $name,
                     'constructionDate' => $constructionDate,
-                    'land' => $this->getIriFromResource($context->land),
+                    'land' => $this->uuidOf($context->land),
                 ]])
             ->assertStatus(201)
             ->assertJsonMatches('name', $name)
             ->assertJsonMatches('constructionDate', $constructionDate)
             ->use(function (Json $json) {
-                $json->assertThat('ulid', fn (Json $json) => $json->isNotNull());
+                $json->assertThat('uuid', fn (Json $json) => $json->isNotNull());
             });
     }
 
-    public function testGet()
+    public function testGet(): void
     {
         $context = $this->createLandContext();
         $this->addOneLandGreenhouse($context);
@@ -65,7 +65,7 @@ class LandGreenhouseTest extends AbstractApiTestCase
         $this->browser()->actingAs($context->owner)
             ->get($this->getIriFromResource($landGreenhouse))
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $landGreenhouse->getUlid()->toString())
+            ->assertJsonMatches('uuid', $landGreenhouse->getUuid()->toString())
             ->assertJsonMatches('name', $landGreenhouse->getName())
             ->assertJsonMatches('constructionDate', $landGreenhouse->getConstructionDate())
             ->use(function (Json $json) {
@@ -82,7 +82,7 @@ class LandGreenhouseTest extends AbstractApiTestCase
         $this->browser()->actingAs($context->landMembers[0]->getPerson())
             ->get($this->getIriFromResource($landGreenhouse))
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $landGreenhouse->getUlid()->toString())
+            ->assertJsonMatches('uuid', $landGreenhouse->getUuid()->toString())
             ->assertJsonMatches('name', $landGreenhouse->getName())
             ->assertJsonMatches('constructionDate', $landGreenhouse->getConstructionDate())
             ->use(function (Json $json) {
@@ -93,7 +93,7 @@ class LandGreenhouseTest extends AbstractApiTestCase
             });
     }
 
-    public function testPatch()
+    public function testPatch(): void
     {
         $context = $this->createLandContext();
         $this->addOneLandGreenhouse($context);
@@ -112,7 +112,7 @@ class LandGreenhouseTest extends AbstractApiTestCase
                     ],
                 ])
             ->assertStatus(200)
-            ->assertJsonMatches('ulid', $landGreenhouse->getUlid()->toString())
+            ->assertJsonMatches('uuid', $landGreenhouse->getUuid()->toString())
             ->assertJsonMatches('name', $newName)
             ->assertJsonMatches('constructionDate', $newConstructionDate)
             ->use(function (Json $json) {
@@ -136,7 +136,7 @@ class LandGreenhouseTest extends AbstractApiTestCase
                     ],
                 ])
             ->assertStatus(200)
-            ->assertJsonMatches('ulid', $landGreenhouse->getUlid()->toString())
+            ->assertJsonMatches('uuid', $landGreenhouse->getUuid()->toString())
             ->assertJsonMatches('name', $newName)
             ->assertJsonMatches('constructionDate', $newConstructionDate)
             ->use(function (Json $json) {
@@ -145,7 +145,7 @@ class LandGreenhouseTest extends AbstractApiTestCase
             });
     }
 
-    public function testCollection()
+    public function testCollection(): void
     {
         $context = $this->createLandContext();
         $this->addOneLandGreenhouse($context);
@@ -153,13 +153,13 @@ class LandGreenhouseTest extends AbstractApiTestCase
 
         // Owner
         $this->browser()->actingAs($context->owner)
-            ->get('/api/land_greenhouses', ['query' => ['land' => $context->land->getUlid()->toString()]])
+            ->get('/api/land_greenhouses', ['query' => ['land' => $context->land->getUuid()->toString()]])
             ->assertSuccessful()
             ->assertJsonMatches('totalItems', count($context->landGreenhouses))
-            ->assertJsonMatches('member[0].ulid', $context->landGreenhouses[0]->getUlid()->toString())
+            ->assertJsonMatches('member[0].uuid', $context->landGreenhouses[0]->getUuid()->toString())
             ->assertJsonMatches('member[0].name', $context->landGreenhouses[0]->getName())
             ->assertJsonMatches('member[0].constructionDate', $context->landGreenhouses[0]->getConstructionDate())
-            ->assertJsonMatches('member[1].ulid', $context->landGreenhouses[1]->getUlid()->toString())
+            ->assertJsonMatches('member[1].uuid', $context->landGreenhouses[1]->getUuid()->toString())
             ->assertJsonMatches('member[1].name', $context->landGreenhouses[1]->getName())
             ->assertJsonMatches('member[1].constructionDate', $context->landGreenhouses[1]->getConstructionDate());
 
@@ -168,25 +168,25 @@ class LandGreenhouseTest extends AbstractApiTestCase
         $this->addLandMember($context, [$landRole]);
 
         $this->browser()->actingAs($context->landMembers[0]->getPerson())
-            ->get('/api/land_greenhouses', ['query' => ['land' => $context->land->getUlid()->toString()]])
+            ->get('/api/land_greenhouses', ['query' => ['land' => $context->land->getUuid()->toString()]])
             ->assertSuccessful()
             ->assertJsonMatches('totalItems', count($context->landGreenhouses))
-            ->assertJsonMatches('member[0].ulid', $context->landGreenhouses[0]->getUlid()->toString())
+            ->assertJsonMatches('member[0].uuid', $context->landGreenhouses[0]->getUuid()->toString())
             ->assertJsonMatches('member[0].name', $context->landGreenhouses[0]->getName())
             ->assertJsonMatches('member[0].constructionDate', $context->landGreenhouses[0]->getConstructionDate())
-            ->assertJsonMatches('member[1].ulid', $context->landGreenhouses[1]->getUlid()->toString())
+            ->assertJsonMatches('member[1].uuid', $context->landGreenhouses[1]->getUuid()->toString())
             ->assertJsonMatches('member[1].name', $context->landGreenhouses[1]->getName())
             ->assertJsonMatches('member[1].constructionDate', $context->landGreenhouses[1]->getConstructionDate());
     }
 
-    public function testCollectionPagination()
+    public function testCollectionPagination(): void
     {
         $context = $this->createLandContext();
         array_map(fn () => $this->addOneLandGreenhouse($context), range(1, 25));
 
         $this->browser()->actingAs($context->owner)
             ->get('/api/land_greenhouses',
-                ['query' => ['land' => $context->land->getUlid()->toString(), 'itemsPerPage' => 10, 'page' => 2]])
+                ['query' => ['land' => $context->land->getUuid()->toString(), 'itemsPerPage' => 10, 'page' => 2]])
             ->assertSuccessful()
             ->assertJsonMatches('totalItems', 25)
             ->use(function (Json $json) {
@@ -194,7 +194,7 @@ class LandGreenhouseTest extends AbstractApiTestCase
             });
     }
 
-    public function testDelete()
+    public function testDelete(): void
     {
         $context = $this->createLandContext();
         $this->addOneLandGreenhouse($context);

@@ -7,7 +7,7 @@ use App\Tests\Utils\Abstract\AbstractApiTestCase;
 
 class LandAreaSettingTest extends AbstractApiTestCase
 {
-    public function testGet()
+    public function testGet(): void
     {
         $context = $this->createLandContext();
         $this->addOneLandArea($context);
@@ -17,7 +17,7 @@ class LandAreaSettingTest extends AbstractApiTestCase
         $this->browser()->actingAs($context->owner)
             ->get($this->getIriFromResource($landAreaSetting))
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $landAreaSetting->getUlid()->toString())
+            ->assertJsonMatches('uuid', $landAreaSetting->getUuid()->toString())
             ->assertJsonMatches('rotationActivated', $landAreaSetting->isRotationActivated());
 
         // Member with permissions
@@ -27,11 +27,11 @@ class LandAreaSettingTest extends AbstractApiTestCase
         $this->browser()->actingAs($context->landMembers[0]->getPerson())
             ->get($this->getIriFromResource($landAreaSetting))
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $landAreaSetting->getUlid()->toString())
+            ->assertJsonMatches('uuid', $landAreaSetting->getUuid()->toString())
             ->assertJsonMatches('rotationActivated', $landAreaSetting->isRotationActivated());
     }
 
-    public function testPatch()
+    public function testPatch(): void
     {
         $context = $this->createLandContext();
         $this->addOneLandArea($context);
@@ -43,7 +43,7 @@ class LandAreaSettingTest extends AbstractApiTestCase
                 'rotationActivated' => true,
             ]])
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $landAreaSetting->getUlid()->toString())
+            ->assertJsonMatches('uuid', $landAreaSetting->getUuid()->toString())
             ->assertJsonMatches('rotationActivated', true);
 
         // Member with permissions
@@ -55,7 +55,7 @@ class LandAreaSettingTest extends AbstractApiTestCase
                 'rotationActivated' => false,
             ]])
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $landAreaSetting->getUlid()->toString())
+            ->assertJsonMatches('uuid', $landAreaSetting->getUuid()->toString())
             ->assertJsonMatches('rotationActivated', false);
     }
 }

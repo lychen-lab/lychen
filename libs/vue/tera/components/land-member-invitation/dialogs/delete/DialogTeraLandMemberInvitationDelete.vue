@@ -49,18 +49,18 @@ const { t: t } = useI18nExtended({
 const { emit } = useEventBus(landMemberInvitationDeleteSucceededEvent);
 
 const { landMemberInvitation } = defineProps<{
-  landMemberInvitation: Pick<LandMemberInvitationJsonld, 'ulid'>;
+  landMemberInvitation: Pick<LandMemberInvitationJsonld, 'uuid'>;
 }>();
 
 const { api } = useTeraApi();
 
 const { mutate: deleteLandMemberInvitation, isPending } = useMutation({
   mutationFn: () => {
-    if (!landMemberInvitation.ulid) {
-      throw new Error('missing.ulid');
+    if (!landMemberInvitation.uuid) {
+      throw new Error('missing.uuid');
     }
-    return api.apiLandMemberInvitationsUlidDelete({
-      path: { ulid: landMemberInvitation.ulid },
+    return api.apiLandMemberInvitationsUuidDelete({
+      path: { uuid: landMemberInvitation.uuid },
     });
   },
   onSuccess: (data, variables, context) => {

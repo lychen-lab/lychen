@@ -125,12 +125,12 @@ class LandMemberVoter extends AbstractPermissionVoter
         }
 
         $currentRequest = $this->requestStack->getCurrentRequest();
-        $landUlid = $currentRequest->query->get('land');
-        if (empty($landUlid)) {
+        $landUuid = $currentRequest->query->get('land');
+        if (empty($landUuid)) {
             throw new HttpException(422, "Land query parameter shouldn't be empty");
         }
 
-        $land = $this->managerRegistry->getRepository(Land::class)->findOneBy(['ulid' => $landUlid]);
+        $land = $this->managerRegistry->getRepository(Land::class)->findOneBy(['uuid' => $landUuid]);
 
         if (!$land instanceof Land) {
             throw new \LogicException('Land not found.');

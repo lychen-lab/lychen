@@ -9,18 +9,16 @@
     >
       <CardTeraLandMember
         v-if="owner"
-        :land-member="asLandMember(owner)"
+        :land-member="owner"
         :hoverable="false"
       />
       <DialogTeraLandMemberUpdate
-        v-for="(item, index) in landMembers.member.filter(
-          (item: LandMemberCollectionItem) => !item.owner,
-        )"
+        v-for="(item, index) in landMembers.member.filter((item) => !item.owner)"
         :key="index"
-        :land-member="asLandMember(item)"
+        :land-member="item"
         :land="land"
       >
-        <CardTeraLandMember :land-member="asLandMember(item)" />
+        <CardTeraLandMember :land-member="item" />
       </DialogTeraLandMemberUpdate>
     </div>
   </SectionSetting>
@@ -49,13 +47,10 @@
       <DialogTeraLandMemberInvitationUpdate
         v-for="(item, index) in landMemberInvitations.member"
         :key="index"
-        :land-member-invitation="asLandMemberInvitation(item)"
+        :land-member-invitation="item"
         :land="land"
       >
-        <CardTeraLandMemberInvitation
-          :land-member-invitation="asLandMemberInvitation(item)"
-          :land-roles="item.landRoles"
-        />
+        <CardTeraLandMemberInvitation :land-member-invitation="item" />
       </DialogTeraLandMemberInvitationUpdate>
     </div>
     <div
@@ -90,9 +85,9 @@
       <DialogTeraLandRoleUpdate
         v-for="(item, index) in landRoles.member"
         :key="index"
-        :land-role="asLandRole(item)"
+        :land-role="item"
       >
-        <CardTeraLandRole :land-role="asLandRole(item)" />
+        <CardTeraLandRole :land-role="item" />
       </DialogTeraLandRoleUpdate>
     </div>
   </SectionSetting>
@@ -141,46 +136,10 @@ import {
 } from '@lychen/vue-tera/events/LandMemberInvitationEvents';
 import CardTeraLandMemberInvitation from '@lychen/vue-tera/components/land-member-invitation/card/CardTeraLandMemberInvitation.vue';
 import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
-import type {
-  LandMemberInvitationJsonld,
-  LandMemberInvitationJsonldLandMemberInvitationCollection,
-  LandMemberJsonld,
-  LandMemberJsonldLandMemberCollection,
-  LandRoleJsonld,
-  LandRoleJsonldLandRoleCollection,
-} from '@lychen/typescript-tera-api-sdk/generated/tera-api';
-
-type LandMemberCollectionItem = LandMemberJsonldLandMemberCollection;
-type LandMemberInvitationCollectionItem = LandMemberInvitationJsonldLandMemberInvitationCollection;
-type LandRoleCollectionItem = LandRoleJsonldLandRoleCollection;
-
-// The team queries return the leaner `*.collection` projections, while the cards and update
-// dialogs are typed against the base `*.jsonld` shapes. Each projection is a runtime subset
-// (it only omits optional base fields and uses nominally distinct but value-identical enums),
-// and the consuming components read only fields present in the projection, so it is safe to
-// widen at these prop boundaries.
-type LandMemberCardInput = Omit<LandMemberJsonld, 'landRoles'> & {
-  landRoles?: LandRoleJsonld[];
-};
-type LandMemberInvitationCardInput = Omit<LandMemberInvitationJsonld, 'landRoles'> & {
-  landRoles?: LandRoleJsonld[];
-};
-
-function asLandMember(landMember: LandMemberCollectionItem) {
-  return landMember as unknown as LandMemberCardInput;
-}
-
-function asLandMemberInvitation(invitation: LandMemberInvitationCollectionItem) {
-  return invitation as unknown as LandMemberInvitationCardInput;
-}
-
-function asLandRole(landRole: LandRoleCollectionItem) {
-  return landRole as unknown as LandRoleJsonld;
-}
 
 const land = inject(INJECTION_KEY_LAND);
-const landUlid = computed(() => land?.value?.ulid);
-const enabled = computed(() => !!landUlid.value);
+const landUuid = computed(() => land?.value?.uuid);
+const enabled = computed(() => !!landUuid.value);
 
 const { t } = useI18nExtended({
   messages,
@@ -203,15 +162,15 @@ const { t: tLandMemberInvitation } = useI18nExtended({
 const { api } = useTeraApi();
 
 const { data: landRoles, refetch: refetchLandRoles } = useQuery({
-  queryKey: ['landRoles', landUlid],
+  queryKey: ['landRoles', landUuid],
   queryFn: async () => {
-    if (!landUlid.value) {
+    if (!landUuid.value) {
       throw new Error('missing.land_id');
     }
 
     const response = await api.apiLandRolesGetCollection({
       query: {
-        land: landUlid.value,
+        land: landUuid.value,
       },
     });
 
@@ -237,15 +196,15 @@ const unsubscribeOnLandRoleDelete = onLandRoleDelete(() => {
 });
 
 const { data: landMemberInvitations, refetch: refetchLandMemberInvitations } = useQuery({
-  queryKey: ['landMemberInvitations', landUlid],
+  queryKey: ['landMemberInvitations', landUuid],
   queryFn: async () => {
-    if (!landUlid.value) {
+    if (!landUuid.value) {
       throw new Error('missing.land_id');
     }
 
     const response = await api.apiLandMemberInvitationsGetCollection({
       query: {
-        land: landUlid.value,
+        land: landUuid.value,
       },
     });
 
@@ -271,15 +230,15 @@ const unsubscribeOnLandMemberInvitationDelete = onLandMemberInvitationDelete(() 
 });
 
 const { data: landMembers, refetch: refetchLandMembers } = useQuery({
-  queryKey: ['landMembers', landUlid],
+  queryKey: ['landMembers', landUuid],
   queryFn: async () => {
-    if (!landUlid.value) {
+    if (!landUuid.value) {
       throw new Error('missing.land_id');
     }
 
     const response = await api.apiLandMembersGetCollection({
       query: {
-        land: landUlid.value,
+        land: landUuid.value,
       },
     });
 
@@ -290,7 +249,7 @@ const { data: landMembers, refetch: refetchLandMembers } = useQuery({
 
 const owner = computed(() => {
   if (landMembers.value) {
-    return landMembers.value.member.find((item: LandMemberCollectionItem) => item.owner);
+    return landMembers.value.member.find((item) => item.owner);
   }
   return null;
 });

@@ -1,10 +1,11 @@
-import type { LandMemberJsonldLandMemberMe } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
+import type { LandRolePermission } from '@lychen/typescript-tera-api-sdk/enums';
+import type { LandMemberJsonld } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
 import { computed, type Ref } from 'vue';
 import { LAND_GUARD_STRATEGY, type LandGuardStrategy } from '.';
 
 export function useLandGuard(
-  landMember: Ref<LandMemberJsonldLandMemberMe | undefined> | undefined,
-  permissions: string[],
+  landMember: Ref<Pick<LandMemberJsonld, 'owner' | 'permissions'> | undefined> | undefined,
+  permissions: LandRolePermission[],
   strategy: LandGuardStrategy = LAND_GUARD_STRATEGY.Unanimous,
 ) {
   const allowed = computed(() => {
@@ -12,25 +13,17 @@ export function useLandGuard(
       return false;
     }
 
+    // An owner may do anything, whatever its roles.
     if (landMember.value.owner) {
       return true;
     }
 
-    if (!landMember.value.landRoles) {
-      return false;
-    }
-
-    // Each role's `permissions` is an array of permission strings at runtime, but the generated SDK
-    // types it as a scalar enum union (the spec declares the enum on the array itself, without
-    // `items`). Read it as a string array so it can be flattened and compared against the
-    // requested `permissions`.
-    const allPermissions = landMember.value.landRoles.flatMap(
-      (role) => (role.permissions as unknown as string[] | undefined) ?? [],
-    );
+    // Every permission the member's roles grant (`/api/land_members/me?land=`).
+    const granted: string[] = landMember.value.permissions ?? [];
     if (strategy === 'unanimous') {
-      return permissions.every((permission) => allPermissions.includes(permission));
+      return permissions.every((permission) => granted.includes(permission));
     } else if (strategy === 'affirmative') {
-      return permissions.some((permission) => allPermissions.includes(permission));
+      return permissions.some((permission) => granted.includes(permission));
     }
     return false;
   });

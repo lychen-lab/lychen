@@ -6,7 +6,7 @@ import { mapToModel, type Model } from './mapToModel';
 
 /**
  * Publishes a land proposal, given its id: the `publish` transition of its workflow
- * (`PATCH /api/land_proposals/{ulid}/publish`, no field). It resolves with where the proposal
+ * (`PATCH /api/land_proposals/{uuid}/publish`, no body). It resolves with where the proposal
  * stands, and by default then refetches that proposal and the lists.
  */
 export function usePublishLandProposal(options: ApiMutationOptions<Model, string> = {}) {
@@ -21,9 +21,8 @@ export function usePublishLandProposal(options: ApiMutationOptions<Model, string
       ]),
     ...options,
     async mutationFn(id: string) {
-      const { data } = await api.apiLandProposalsUlidpublishPatch({
-        path: { ulid: id },
-        body: {},
+      const { data } = await api.apiLandProposalsUuidpublishPatch({
+        path: { uuid: id },
         throwOnError: true,
       });
       return mapToModel(data);

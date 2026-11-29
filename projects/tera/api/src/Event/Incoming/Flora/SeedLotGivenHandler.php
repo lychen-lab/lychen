@@ -76,8 +76,8 @@ final readonly class SeedLotGivenHandler
         $this->entityManager->persist($entry);
 
         $this->outbox->record(new SeedStockEntryAdded(
-            seedStockEntry: $entry->getUlid(),
-            seedStock: $stock->getUlid(),
+            seedStockEntry: $entry->getUuid(),
+            seedStock: $stock->getUuid(),
             owner: (string) $person->getAuthId(),
             variety: $entry->getVariety(),
             quantityInGrams: $entry->getQuantityInGram(),

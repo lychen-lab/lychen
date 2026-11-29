@@ -4,7 +4,7 @@ namespace App\Provider;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use App\Dto\LandMemberInvitationCheckEmailUnicityDto;
+use App\Api\Resource\LandMemberInvitation\Dto\LandMemberInvitationEmailUnicity;
 use App\Entity\Land;
 use App\Repository\LandMemberInvitationRepository;
 use App\Security\Voter\LandMemberInvitationVoter;
@@ -13,6 +13,9 @@ use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 
+/**
+ * @implements ProviderInterface<LandMemberInvitationEmailUnicity>
+ */
 final readonly class LandMemberInvitationCheckEmailUnicityProvider implements ProviderInterface
 {
     public function __construct(
@@ -22,15 +25,15 @@ final readonly class LandMemberInvitationCheckEmailUnicityProvider implements Pr
     ) {
     }
 
-    public function provide(Operation $operation, array $uriVariables = [], array $context = []): object|array|null
+    public function provide(Operation $operation, array $uriVariables = [], array $context = []): LandMemberInvitationEmailUnicity
     {
         $email = $context['filters']['email'] ?? null;
-        $landUlid = $context['filters']['land'] ?? null;
-        if (!$email || !$landUlid) {
+        $landUuid = $context['filters']['land'] ?? null;
+        if (!$email || !$landUuid) {
             throw new BadRequestHttpException('Email and land are required.');
         }
 
-        $land = $this->managerRegistry->getRepository(Land::class)->findOneBy(['ulid' => $landUlid]);
+        $land = $this->managerRegistry->getRepository(Land::class)->findOneBy(['uuid' => $landUuid]);
 
         if (!$land) {
             throw new BadRequestHttpException('Land not found.');
@@ -45,6 +48,6 @@ final readonly class LandMemberInvitationCheckEmailUnicityProvider implements Pr
             'land' => $land,
         ]);
 
-        return new LandMemberInvitationCheckEmailUnicityDto(!$existingInvitation);
+        return new LandMemberInvitationEmailUnicity(!$existingInvitation);
     }
 }

@@ -3,11 +3,11 @@
 namespace App\Security\Voter;
 
 use ApiPlatform\Metadata\GetCollection;
-use ApiPlatform\Metadata\IriConverterInterface;
 use ApiPlatform\Metadata\Post;
 use App\Entity\Land;
 use App\Entity\LandApiKey;
 use App\Entity\LandDeal;
+use App\Repository\LandRepository;
 use App\Security\Checker\LandApiKeyPermissionChecker;
 use App\Security\Checker\LandMemberPermissionChecker;
 use App\Security\Checker\PersonApiKeyPermissionChecker;
@@ -53,7 +53,7 @@ class LandDealVoter extends AbstractPermissionVoter
         PersonPermissionChecker $personPermissionChecker,
         LandMemberPermissionChecker $landMemberPermissionChecker,
         RequestStack $requestStack,
-        private readonly IriConverterInterface $iriConverter)
+        private readonly LandRepository $landRepository)
     {
         parent::__construct($permissionHolderRetriever,
             $personApiKeyPermissionChecker,
@@ -112,12 +112,12 @@ class LandDealVoter extends AbstractPermissionVoter
         }
 
         $currentRequest = $this->requestStack->getCurrentRequest();
-        $landIri = $currentRequest->query->get('land');
-        if (null === $landIri) {
+        $landUuid = $currentRequest->query->get('land');
+        if (null === $landUuid) {
             throw new HttpException(400, '`land` query parameter is required.');
         }
 
-        $land = $this->iriConverter->getResourceFromIri($landIri);
+        $land = $this->landRepository->findOneBy(['uuid' => $landUuid]);
 
         if (!$land instanceof Land) {
             throw new \LogicException('Land not found.');

@@ -58,10 +58,8 @@
         <template v-if="landMemberInvitations?.member">
           <CardTeraLandMemberInvitation
             v-for="landMemberInvitation in landMemberInvitations.member"
-            :key="landMemberInvitation.ulid"
+            :key="landMemberInvitation['@id']"
             :land-member-invitation="landMemberInvitation"
-            :land-roles="landMemberInvitation.landRoles"
-            :land="landMemberInvitation.land"
             :variant="VARIANT.ForUser"
             :hoverable="false"
             class="border-0 bg-linear-to-tr from-surface-container to-secondary-container outline outline-offset-4 outline-secondary-container/40"
@@ -71,7 +69,7 @@
           <RouterLink
             v-for="land in lands.member"
             :key="land['@id']"
-            :to="{ name: RoutePageLandDashboard.name, params: { landUlid: land.ulid } }"
+            :to="{ name: RoutePageLandDashboard.name, params: { landUuid: land.uuid } }"
           >
             <CardTeraLand
               :name="land.name"

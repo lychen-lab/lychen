@@ -1,34 +1,28 @@
 <template>
-  <form
+  <Form
+    :form="form"
     class="flex flex-col gap-6"
-    @submit.prevent="onSubmit"
   >
-    <FormFieldEmail
-      :is-field-dirty="isFieldDirty('email')"
-      :rules="emailFieldSchema"
-    />
-    <FormFieldTeraLandRole
-      :is-field-dirty="isFieldDirty('landRoles')"
-      :land="land"
-      @update:model-value="setFieldValue('landRoles', $event)"
-    />
+    <FormFieldEmail :validators="emailValidators" />
+    <FormFieldTeraLandRole :land="land" />
     <Button
-      :disabled="!meta.valid || isPending"
+      :disabled="!canSubmit || isPending"
       :loading="isPending"
       type="submit"
       class="self-end"
       :label="t('action.create.label')"
     />
-  </form>
+  </Form>
 </template>
 
 <script lang="ts" setup>
 import { toast } from '@lychen/vue-components-core/toast/use-toast';
 import Button from '@lychen/vue-components-core/button/Button.vue';
+import { Form, type FormFieldValidators } from '@lychen/vue-components-core/form';
 import FormFieldEmail from '@lychen/vue-components-app/fields/email/FormFieldEmail.vue';
 import { messages, TRANSLATION_KEY } from '@lychen/i18n-tera/land-member-invitation';
 
-import { useForm } from 'vee-validate';
+import { useForm } from '@tanstack/vue-form';
 
 import { useMutation } from '@tanstack/vue-query';
 import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
@@ -36,51 +30,38 @@ import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { useEventBus } from '@vueuse/core';
 import { landMemberInvitationPostSucceededEvent } from '@lychen/vue-tera/events/LandMemberInvitationEvents';
 import FormFieldTeraLandRole from '../../land-role/forms/fields/FormFieldTeraLandRole.vue';
+import type { LandRoleOption } from '../../land-role/forms/fields';
 import { extractValuesByKey } from '@lychen/typescript-utils/transformers/extractValuesByKey';
-import { z } from 'zod';
-import { toTypedSchema } from '@vee-validate/zod';
 import type {
   ApiLandMemberInvitationsPostData,
   LandJsonld,
-  LandRoleJsonld,
 } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
 
 const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
 
 const { land } = defineProps<{ land: LandJsonld }>();
 
-type FormType = Omit<ApiLandMemberInvitationsPostData['body'], 'landRoles'> & {
-  landRoles: Pick<LandRoleJsonld, '@id' | 'name'>[];
+type FormType = Pick<ApiLandMemberInvitationsPostData['body'], 'email'> & {
+  landRoles: LandRoleOption[];
 };
 
-const emailFieldSchema = toTypedSchema(
-  z
-    .string()
-    .email()
-    .refine(
-      async (email) => {
-        if (!land.ulid) {
-          throw new Error('missing.ulid');
-        }
-        if (!email) {
-          return true;
-        }
-        const response = await api.landMemberInvitationCheckEmailUnicity({
-          query: { email, land: land.ulid },
-        });
-        return response.data?.isUnique;
-      },
-      {
-        message: 'This email is already invited',
-      },
-    ),
-);
-
-const { isFieldDirty, handleSubmit, meta, setFieldValue } = useForm<FormType>({
-  initialValues: {
-    landRoles: undefined,
+// Once the address is well formed (FormFieldEmail's own check), the API says whether it is free,
+// when the person stops typing.
+const emailValidators: FormFieldValidators = {
+  onChangeAsyncDebounceMs: 500,
+  onChangeAsync: async ({ value: email }: { value: string }) => {
+    if (!land.uuid) {
+      throw new Error('missing.uuid');
+    }
+    if (!email) {
+      return undefined;
+    }
+    const response = await api.landMemberInvitationCheckEmailUnicity({
+      query: { email, land: land.uuid },
+    });
+    return response.data?.isUnique ? undefined : 'This email is already invited';
   },
-});
+};
 
 const { emit } = useEventBus(landMemberInvitationPostSucceededEvent);
 
@@ -88,15 +69,15 @@ const { api } = useTeraApi();
 
 const { mutate, isPending } = useMutation({
   mutationFn: async (values: FormType) => {
-    if (!land['@id']) {
-      throw new Error('missing.land_id');
+    if (!land.uuid) {
+      throw new Error('missing.uuid');
     }
-    const landRoleIds = extractValuesByKey(values.landRoles, '@id');
+    const landRoleIds = extractValuesByKey(values.landRoles, 'uuid');
     const response = await api.apiLandMemberInvitationsPost({
       body: {
         email: values.email,
         landRoles: landRoleIds,
-        land: land['@id'],
+        land: land.uuid,
       },
     });
 
@@ -118,7 +99,12 @@ const { mutate, isPending } = useMutation({
   },
 });
 
-const onSubmit = handleSubmit((values) => {
-  mutate(values);
+const defaultValues: FormType = { email: '', landRoles: [] };
+
+const form = useForm({
+  defaultValues,
+  onSubmit: ({ value }) => mutate(value),
 });
+
+const canSubmit = form.useSelector((state) => state.canSubmit);
 </script>

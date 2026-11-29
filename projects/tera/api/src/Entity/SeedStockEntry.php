@@ -2,37 +2,25 @@
 
 namespace App\Entity;
 
-use ApiPlatform\Metadata\ApiResource;
-use ApiPlatform\Metadata\Delete;
-use ApiPlatform\Metadata\Get;
-use ApiPlatform\Metadata\GetCollection;
-use ApiPlatform\Metadata\Patch;
-use ApiPlatform\Metadata\Post;
 use App\Repository\SeedStockEntryRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
-use Lychen\UtilModel\Abstract\AbstractIdOrmAndUlidApiIdentified;
+use Lychen\UtilModel\Abstract\AbstractIdOrmAndUuidApiIdentified;
 use Lychen\UtilModel\Trait\CreatedAtTrait;
 use Lychen\UtilModel\Trait\UpdatedAtTrait;
 use Symfony\Bridge\Doctrine\Types\UuidType;
 use Symfony\Component\Uid\Uuid;
 
 #[ORM\Entity(repositoryClass: SeedStockEntryRepository::class)]
-#[ApiResource]
-#[GetCollection()]
-#[Post()]
-#[Patch()]
-#[Delete()]
-#[Get()]
 #[ORM\HasLifecycleCallbacks]
-class SeedStockEntry extends AbstractIdOrmAndUlidApiIdentified
+class SeedStockEntry extends AbstractIdOrmAndUuidApiIdentified
 {
     use CreatedAtTrait;
     use UpdatedAtTrait;
 
     #[ORM\ManyToOne(inversedBy: 'seedStockEntries')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?SeedStock $seedStock = null;
+    private SeedStock $seedStock;
 
     #[ORM\Column(nullable: true)]
     private ?int $quantityInGram = null;
@@ -44,7 +32,7 @@ class SeedStockEntry extends AbstractIdOrmAndUlidApiIdentified
     private ?\DateTimeInterface $purchaseDate = null;
 
     #[ORM\Column]
-    private ?bool $publiclyShared = false;
+    private bool $publiclyShared = false;
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $variety = null;
@@ -58,12 +46,17 @@ class SeedStockEntry extends AbstractIdOrmAndUlidApiIdentified
 
     public function getSeedStock(): ?SeedStock
     {
-        return $this->seedStock;
+        return $this->seedStock ?? null;
     }
 
     public function setSeedStock(?SeedStock $seedStock): static
     {
-        $this->seedStock = $seedStock;
+        // Null (from SeedStock::removeSeedStockEntry()) leaves it unset, as Doctrine does for a NOT NULL column.
+        if (null === $seedStock) {
+            unset($this->seedStock);
+        } else {
+            $this->seedStock = $seedStock;
+        }
 
         return $this;
     }

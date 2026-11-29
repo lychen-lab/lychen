@@ -10,7 +10,7 @@ use Zenstruck\Browser\Json;
 
 class LandMemberTest extends AbstractApiTestCase
 {
-    public function testGet()
+    public function testGet(): void
     {
         $context = $this->createLandContext();
         $this->addLandMember($context);
@@ -21,7 +21,7 @@ class LandMemberTest extends AbstractApiTestCase
         $this->browser()->actingAs($context->owner)
             ->get($this->getIriFromResource($landMember))
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $landMember->getUlid()->toString())
+            ->assertJsonMatches('uuid', $landMember->getUuid()->toString())
             ->assertJsonMatches('owner', $landMember->isOwner())
             ->use(function (Json $json) {
                 $json->assertThat('landMemberSetting', fn (Json $json) => $json->isNotNull());
@@ -35,7 +35,7 @@ class LandMemberTest extends AbstractApiTestCase
         $this->browser()->actingAs($context->landMembers[1]->getPerson())
             ->get($this->getIriFromResource($landMember))
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $landMember->getUlid()->toString())
+            ->assertJsonMatches('uuid', $landMember->getUuid()->toString())
             ->assertJsonMatches('owner', $landMember->isOwner())
             ->use(function (Json $json) {
                 $json->assertThat('landMemberSetting', fn (Json $json) => $json->isNotNull());
@@ -49,7 +49,7 @@ class LandMemberTest extends AbstractApiTestCase
         $this->browser()->actingAs($context->landMembers[2]->getPerson())
             ->get($this->getIriFromResource($context->landMembers[2]))
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $context->landMembers[2]->getUlid()->toString())
+            ->assertJsonMatches('uuid', $context->landMembers[2]->getUuid()->toString())
             ->assertJsonMatches('owner', $context->landMembers[2]->isOwner())
             ->use(function (Json $json) {
                 $json->assertThat('landMemberSetting', fn (Json $json) => $json->isNotNull());
@@ -57,7 +57,7 @@ class LandMemberTest extends AbstractApiTestCase
             });
     }
 
-    public function testPatch()
+    public function testPatch(): void
     {
         $context = $this->createLandContext();
         $this->addLandMember($context);
@@ -74,7 +74,7 @@ class LandMemberTest extends AbstractApiTestCase
                     ],
                 ])
             ->assertStatus(200)
-            ->assertJsonMatches('ulid', $landMember->getUlid()->toString())
+            ->assertJsonMatches('uuid', $landMember->getUuid()->toString())
             ->use(function (Json $json) {
                 $json->assertThat('landRoles', fn (Json $json) => $json->isNotNull());
             });
@@ -93,13 +93,13 @@ class LandMemberTest extends AbstractApiTestCase
                     ],
                 ])
             ->assertStatus(200)
-            ->assertJsonMatches('ulid', $landMember->getUlid()->toString())
+            ->assertJsonMatches('uuid', $landMember->getUuid()->toString())
             ->use(function (Json $json) {
                 $json->assertThat('landRoles', fn (Json $json) => $json->isNotNull());
             });
     }
 
-    public function testCollection()
+    public function testCollection(): void
     {
         $context = $this->createLandContext();
         $this->addLandMember($context);
@@ -107,7 +107,7 @@ class LandMemberTest extends AbstractApiTestCase
 
         // Owner
         $this->browser()->actingAs($context->owner)
-            ->get('/api/land_members', ['query' => ['land' => $context->land->getUlid()->toString()]])
+            ->get('/api/land_members', ['query' => ['land' => $context->land->getUuid()->toString()]])
             ->assertSuccessful()
             ->assertJsonMatches('totalItems', count($context->landMembers) + 1);
 
@@ -116,25 +116,25 @@ class LandMemberTest extends AbstractApiTestCase
         $this->addLandMember($context, [$landRole]);
 
         $this->browser()->actingAs($context->landMembers[2]->getPerson())
-            ->get('/api/land_members', ['query' => ['land' => $context->land->getUlid()->toString()]])
+            ->get('/api/land_members', ['query' => ['land' => $context->land->getUuid()->toString()]])
             ->assertSuccessful()
             ->assertJsonMatches('totalItems', count($context->landMembers) + 1);
 
         // API Key
         $landApiKey = $this->createLandApiKey($context->land, ['permissions' => [LandMemberVoter::COLLECTION]]);
         $this->browser()->actingAs($landApiKey)
-            ->get('/api/land_members', ['query' => ['land' => $context->land->getUlid()->toString()]])
+            ->get('/api/land_members', ['query' => ['land' => $context->land->getUuid()->toString()]])
             ->assertSuccessful();
     }
 
-    public function testCollectionPagination()
+    public function testCollectionPagination(): void
     {
         $context = $this->createLandContext();
         array_map(fn () => $this->addLandMember($context), range(1, 25));
 
         $this->browser()->actingAs($context->owner)
             ->get('/api/land_members',
-                ['query' => ['land' => $context->land->getUlid()->toString(),
+                ['query' => ['land' => $context->land->getUuid()->toString(),
                     'itemsPerPage' => 10,
                     'page' => 2]])
             ->assertSuccessful()
@@ -144,7 +144,7 @@ class LandMemberTest extends AbstractApiTestCase
             });
     }
 
-    public function testDelete()
+    public function testDelete(): void
     {
         $context = $this->createLandContext();
         $context = $this->addLandMember($context);
@@ -181,7 +181,7 @@ class LandMemberTest extends AbstractApiTestCase
             ->assertStatus(204);
     }
 
-    public function testCantDeleteOwner()
+    public function testCantDeleteOwner(): void
     {
         $context = $this->createLandContext();
 
@@ -200,7 +200,7 @@ class LandMemberTest extends AbstractApiTestCase
             ->assertStatus(403);
     }
 
-    public function testMe()
+    public function testMe(): void
     {
         $context = $this->createLandContext();
         $context2 = $this->createLandContext();
@@ -212,11 +212,11 @@ class LandMemberTest extends AbstractApiTestCase
             'land' => $context->land]);
 
         $this->browser()->actingAs($context->owner)
-            ->get('/api/land_members/me', ['query' => ['land' => $context->land->getUlid()->toString()]])
+            ->get('/api/land_members/me', ['query' => ['land' => $context->land->getUuid()->toString()]])
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $landMember->getUlid()->toString())
+            ->assertJsonMatches('uuid', $landMember->getUuid()->toString())
             ->assertJsonMatches('owner', $landMember->isOwner())
-            ->assertJsonMatches('land', $this->getIriFromResource($context->land))
+            ->assertJsonMatches('land', $this->uuidOf($context->land))
             ->use(function (Json $json) {
                 $json->assertThat('landRoles', fn (Json $json) => $json->hasCount(0));
             });
@@ -226,21 +226,22 @@ class LandMemberTest extends AbstractApiTestCase
         $landMember = $context->landMembers[0];
 
         $this->browser()->actingAs($landMember->getPerson())
-            ->get('/api/land_members/me', ['query' => ['land' => $context->land->getUlid()->toString()]])
+            ->get('/api/land_members/me', ['query' => ['land' => $context->land->getUuid()->toString()]])
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $landMember->getUlid()->toString())
+            ->assertJsonMatches('uuid', $landMember->getUuid()->toString())
             ->assertJsonMatches('owner', $landMember->isOwner())
-            ->assertJsonMatches('land', $this->getIriFromResource($context->land))
+            ->assertJsonMatches('land', $this->uuidOf($context->land))
             ->use(function (Json $json) {
                 $json->assertThat('landRoles', fn (Json $json) => $json->hasCount(1));
-                $json->assertThat('landRoles[0].permissions', fn (Json $json) => $json->isNotNull());
             })
-            ->assertJsonMatches('landRoles[0].name', $context->landRoles[0]->getName());
+            ->assertJsonMatches('landRoleNames[0]', $context->landRoles[0]->getName())
+            // Every permission its roles grant
+            ->assertJsonMatches('permissions', array_values(array_unique(LandMemberPermission::ALL)));
 
         // API Key
         $personApiKey = $this->createPersonApiKey($context->owner, ['permissions' => [LandMemberVoter::ME]]);
         $this->browser()->actingAs($personApiKey)
-            ->get('/api/land_members/me', ['query' => ['land' => $context->land->getUlid()->toString()]])
+            ->get('/api/land_members/me', ['query' => ['land' => $context->land->getUuid()->toString()]])
             ->assertStatus(200);
     }
 }

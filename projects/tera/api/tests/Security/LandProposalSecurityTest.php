@@ -9,7 +9,7 @@ use App\Workflow\LandProposal\LandProposalWorkflowTransition;
 
 class LandProposalSecurityTest extends AbstractApiTestCase
 {
-    public function testPut()
+    public function testPut(): void
     {
         $context = $this->createLandContext();
         $landProposal = $this->createLandProposal($context->land);
@@ -24,30 +24,30 @@ class LandProposalSecurityTest extends AbstractApiTestCase
             ->assertStatus(405);
     }
 
-    public function testPost()
+    public function testPost(): void
     {
         $context1 = $this->createLandContext();
         $context2 = $this->createLandContext();
 
         // User not authenticated
         $this->browser()
-            ->post('/api/land_proposals', ['json' => ['land' => $this->getIriFromResource($context1->land)]])
+            ->post('/api/land_proposals', ['json' => ['land' => $this->uuidOf($context1->land)]])
             ->assertStatus(401);
 
         // User isn't member of the land
         $this->browser()->actingAs($context2->owner)
-            ->post('/api/land_proposals', ['json' => ['land' => $this->getIriFromResource($context1->land)]])
+            ->post('/api/land_proposals', ['json' => ['land' => $this->uuidOf($context1->land)]])
             ->assertStatus(403);
 
         // User haven't permission
         $landRole = $this->createLandRole($context1->land);
         $this->addLandMember($context1, [$landRole]);
         $this->browser()->actingAs($context1->landMembers[0]->getPerson())
-            ->post('/api/land_proposals', ['json' => ['land' => $this->getIriFromResource($context1->land)]])
+            ->post('/api/land_proposals', ['json' => ['land' => $this->uuidOf($context1->land)]])
             ->assertStatus(403);
     }
 
-    public function testPatch()
+    public function testPatch(): void
     {
         $context1 = $this->createLandContext();
         $context2 = $this->createLandContext();
@@ -66,13 +66,13 @@ class LandProposalSecurityTest extends AbstractApiTestCase
         // User cannot patch with a Land they are not a member of (land property should be ignored)
         $this->browser()->actingAs($context1->owner)
             ->patch($this->getIriFromResource($landProposal),
-                ['json' => ['land' => $this->getIriFromResource($context2->land)]])
+                ['json' => ['land' => $this->uuidOf($context2->land)]])
             ->assertSuccessful();
 
         $this->browser()->actingAs($context1->owner)
             ->get($this->getIriFromResource($landProposal))
             ->assertSuccessful()
-            ->assertJsonMatches('land', $this->findIriBy(Land::class, ['id' => $context1->land->getId()]));
+            ->assertJsonMatches('land', $this->uuidOf($context1->land));
 
         $this->browser()->actingAs($context2->owner)
             ->get($this->getIriFromResource($landProposal))
@@ -86,7 +86,7 @@ class LandProposalSecurityTest extends AbstractApiTestCase
             ->assertStatus(403);
     }
 
-    public function testGet()
+    public function testGet(): void
     {
         $context1 = $this->createLandContext();
         $context2 = $this->createLandContext();
@@ -110,7 +110,7 @@ class LandProposalSecurityTest extends AbstractApiTestCase
             ->assertStatus(403);
     }
 
-    public function testDelete()
+    public function testDelete(): void
     {
         $context1 = $this->createLandContext();
         $context2 = $this->createLandContext();
@@ -134,7 +134,7 @@ class LandProposalSecurityTest extends AbstractApiTestCase
             ->assertStatus(403);
     }
 
-    public function testCollection()
+    public function testCollection(): void
     {
         $context1 = $this->createLandContext();
         $context2 = $this->createLandContext();
@@ -142,7 +142,7 @@ class LandProposalSecurityTest extends AbstractApiTestCase
 
         // User not authenticated
         $this->browser()
-            ->get('/api/land_proposals', ['query' => ['land' => $context1->land->getUlid()->toString()]])
+            ->get('/api/land_proposals', ['query' => ['land' => $context1->land->getUuid()->toString()]])
             ->assertStatus(401);
 
         // User cannot list LandProposal without a Land query parameter
@@ -152,18 +152,18 @@ class LandProposalSecurityTest extends AbstractApiTestCase
 
         // User cannot list LandProposal for a Land they are not a member of
         $this->browser()->actingAs($context2->owner)
-            ->get('/api/land_proposals', ['query' => ['land' => $context1->land->getUlid()->toString()]])
+            ->get('/api/land_proposals', ['query' => ['land' => $context1->land->getUuid()->toString()]])
             ->assertStatus(403);
 
         // User cannot list LandRole for a Land for which they do not have permission
         $landRole = $this->createLandRole($context1->land);
         $this->addLandMember($context1, [$landRole]);
         $this->browser()->actingAs($context1->landMembers[0]->getPerson())
-            ->get('/api/land_proposals', ['query' => ['land' => $context1->land->getUlid()->toString()]])
+            ->get('/api/land_proposals', ['query' => ['land' => $context1->land->getUuid()->toString()]])
             ->assertStatus(403);
     }
 
-    public function testPublish()
+    public function testPublish(): void
     {
         $context1 = $this->createLandContext();
         $context2 = $this->createLandContext();
@@ -182,7 +182,7 @@ class LandProposalSecurityTest extends AbstractApiTestCase
             ->assertStatus(403);
     }
 
-    public function testArchive()
+    public function testArchive(): void
     {
         $context1 = $this->createLandContext();
         $context2 = $this->createLandContext();

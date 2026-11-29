@@ -8,7 +8,7 @@ use Zenstruck\Browser\Json;
 
 class PersonApiKeyTest extends AbstractApiTestCase
 {
-    public function testPost()
+    public function testPost(): void
     {
         $person = $this->createPerson();
 
@@ -23,7 +23,7 @@ class PersonApiKeyTest extends AbstractApiTestCase
             ->assertJsonMatches('lastUsedDate', null)
             ->assertJsonMatches('expirationDate', null)
             ->use(function (Json $json) {
-                $json->assertThat('ulid', fn (Json $json) => $json->isNotNull());
+                $json->assertThat('uuid', fn (Json $json) => $json->isNotNull());
                 $json->assertThat('token', fn (Json $json) => $json->isNotNull());
                 $json->assertThat('token', fn (Json $json) => str_starts_with($json->decoded(), PersonApiKey::PREFIX));
             });

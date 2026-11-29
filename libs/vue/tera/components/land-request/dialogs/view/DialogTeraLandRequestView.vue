@@ -47,8 +47,8 @@ import Button from '@lychen/vue-components-core/button/Button.vue';
 import IconShare2 from '@lychen/vue-icons/IconShare2.vue';
 
 defineProps<{
-  title?: string;
-  description?: unknown[] | null;
+  title?: string | null;
+  description?: { [key: string]: unknown } | null;
   preferredInteractionMode?: string;
   sharingConditions?: string[];
   expirationDate?: string;

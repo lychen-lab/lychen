@@ -14,13 +14,13 @@ export function mapToModel(data: ApiLandsGetCollectionResponse): Collection<Memb
 
 function mapToMember(data: ApiLandsGetCollectionResponse['member'][number]): Member {
   return {
-    id: required(data.ulid, 'land ulid'),
+    id: required(data.uuid, 'land uuid'),
     name: data.name ?? '',
     surface: optional(data.surface),
     altitude: optional(data.altitude),
     createdAt: toDate(data.createdAt),
     updatedAt: toDate(data.updatedAt),
-    // landMembers, landAreas and landSetting are IRIs of other resources: left out until a
-    // screen needs them, then mapped to their ulids.
+    // landMembers, landAreas and landSetting are the uuids of other resources: left out until
+    // a screen needs them.
   };
 }

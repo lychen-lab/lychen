@@ -2,48 +2,24 @@
 
 namespace App\Entity;
 
-use ApiPlatform\Metadata\ApiResource;
-use ApiPlatform\Metadata\Get;
-use ApiPlatform\Metadata\Patch;
 use App\Repository\LandSettingRepository;
 use App\Security\Interface\LandAwareInterface;
-use App\Security\Voter\LandSettingVoter;
 use Doctrine\ORM\Mapping as ORM;
-use Lychen\UtilModel\Abstract\AbstractIdOrmAndUlidApiIdentified;
-use Symfony\Component\Serializer\Attribute\Groups;
-use Symfony\Component\Uid\Ulid;
+use Lychen\UtilModel\Abstract\AbstractIdOrmAndUuidApiIdentified;
 
 #[ORM\Entity(repositoryClass: LandSettingRepository::class)]
-#[ApiResource()]
-#[Patch(
-    normalizationContext  : ['groups' => ['land_setting:patch', 'land_setting:patch:output']],
-    denormalizationContext: ['groups' => ['land_setting:patch', 'land_setting:patch:input']],
-    security              : "is_granted('".LandSettingVoter::PATCH."', previous_object)"
-)]
-#[Get(
-    normalizationContext: ['groups' => ['land_setting:get']],
-    security            : "is_granted('".LandSettingVoter::GET."', object)"
-)]
-class LandSetting extends AbstractIdOrmAndUlidApiIdentified implements LandAwareInterface
+class LandSetting extends AbstractIdOrmAndUuidApiIdentified implements LandAwareInterface
 {
     #[ORM\OneToOne(inversedBy: 'landSetting', cascade: ['persist', 'remove'])]
     #[ORM\JoinColumn(nullable: false)]
-    #[Groups(['land_setting:get', 'land_setting:patch:output'])]
-    private ?Land $land = null;
+    private Land $land;
 
     #[ORM\Column]
-    #[Groups(['land_setting:get', 'land_setting:patch'])]
-    private ?bool $lookingForMember = false;
-
-    #[Groups(['land_setting:patch:output', 'land_setting:get'])]
-    public function getUlid(): Ulid
-    {
-        return parent::getUlid();
-    }
+    private bool $lookingForMember = false;
 
     public function getLand(): ?Land
     {
-        return $this->land;
+        return $this->land ?? null;
     }
 
     public function setLand(Land $land): static

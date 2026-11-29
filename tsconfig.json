@@ -48,6 +48,9 @@
       "path": "./libs/typescript/myko"
     },
     {
+      "path": "./libs/typescript/myko-api-sdk"
+    },
+    {
       "path": "./libs/typescript/novi"
     },
     {
@@ -135,6 +138,9 @@
       "path": "./libs/vue/myko"
     },
     {
+      "path": "./libs/vue/myko-api"
+    },
+    {
       "path": "./libs/vue/novi"
     },
     {
@@ -169,6 +175,9 @@
     },
     {
       "path": "./projects/espace/website"
+    },
+    {
+      "path": "./projects/myko/app"
     },
     {
       "path": "./projects/robust/website"

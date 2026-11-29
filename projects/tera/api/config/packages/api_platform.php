@@ -28,7 +28,7 @@ return static function (ContainerConfigurator $containerConfigurator): void {
         ],
         'mapping' => [
             'paths' => [
-                '%kernel.project_dir%/src/Entity',
+                '%kernel.project_dir%/src/Api/Resource',
             ],
         ],
         'patch_formats' => [

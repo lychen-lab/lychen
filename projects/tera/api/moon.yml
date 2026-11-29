@@ -1,9 +1,12 @@
 dependsOn:
+  - caddy-symfony
   - docker-symfony
+  - lychen-php-api
   - lychen-php-core
   - lychen-php-event-bus
   - lychen-php-model
-  - lychen-php-test
+  - id: lychen-php-test
+    scope: development
   - lychen-php-tiptap
   - lychen-php-zitadel
 id: tera-api

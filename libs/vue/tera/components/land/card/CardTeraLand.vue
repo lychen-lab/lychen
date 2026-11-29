@@ -49,7 +49,7 @@ const BaseHeading = defineAsyncComponent(
 
 withDefaults(
   defineProps<{
-    name?: string;
+    name?: string | null;
     numberOfArea?: number;
     surface?: number | null;
     altitude?: number | null;

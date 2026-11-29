@@ -93,11 +93,11 @@ const props = defineProps<{
   /**
    * The main title of the land proposal card.
    */
-  title?: string;
+  title?: string | null;
   /**
    * The name of the associated land.
    */
-  landName?: string;
+  landName?: string | null;
   /**
    * The surface area of the land (e.g., in square meters).
    */

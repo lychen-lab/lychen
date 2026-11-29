@@ -7,15 +7,18 @@ use App\Entity\LandApiKey;
 use App\Entity\LandMember;
 use App\Entity\Person;
 use App\Repository\LandMemberRepository;
+use App\Repository\LandRepository;
 use App\Security\Constant\PersonPermission;
 use App\Security\Interface\LandAwareInterface;
+use App\Security\Interface\LandUuidAwareInterface;
 use App\Security\Interface\PermissionHolder;
 use Symfony\Bundle\SecurityBundle\Security;
 
 readonly class PermissionHolderRetriever
 {
     public function __construct(private Security $security,
-        private LandMemberRepository $landMemberRepository)
+        private LandMemberRepository $landMemberRepository,
+        private LandRepository $landRepository)
     {
     }
 
@@ -23,12 +26,12 @@ readonly class PermissionHolderRetriever
     {
         $currentUser = $this->security->getUser();
 
-        if ($context->subject instanceof LandAwareInterface) {
+        if ($context->subject instanceof LandAwareInterface || $context->subject instanceof LandUuidAwareInterface) {
             if ($currentUser instanceof LandApiKey) {
                 return $currentUser;
             }
             try {
-                $land = $context->subject->getLand();
+                $land = $this->landOf($context->subject);
                 if ($currentUser instanceof Person && null !== $land) {
                     return $this->getLandMember($land, $currentUser);
                 }
@@ -59,5 +62,20 @@ readonly class PermissionHolderRetriever
         }
 
         return $landMember;
+    }
+
+    /**
+     * The land of an entity, or the land an input DTO names by uuid (null when it names none,
+     * or one that does not exist: the input's validation then answers 422).
+     */
+    private function landOf(LandAwareInterface|LandUuidAwareInterface $subject): ?Land
+    {
+        if ($subject instanceof LandAwareInterface) {
+            return $subject->getLand();
+        }
+
+        $uuid = $subject->landUuid();
+
+        return null === $uuid ? null : $this->landRepository->findOneBy(['uuid' => $uuid]);
     }
 }

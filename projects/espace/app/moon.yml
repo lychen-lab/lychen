@@ -1,4 +1,5 @@
 dependsOn:
+  - caddy-pwa
   - css-core
   - typescript-front-model-business
   - vue-color-scheme

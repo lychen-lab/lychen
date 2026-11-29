@@ -56,7 +56,7 @@ class SeedLotGivenHandlerTest extends AbstractApiTestCase
         self::assertCount(1, $outbox);
         self::assertSame('tera.seed_stock.entry_added.v1', $outbox[0]->getType());
         $payload = json_decode($outbox[0]->getPayload(), true, flags: \JSON_THROW_ON_ERROR);
-        self::assertSame((string) $entries[0]->getUlid(), $payload['seedStockEntry']);
+        self::assertSame((string) $entries[0]->getUuid(), $payload['seedStockEntry']);
         self::assertSame('member-1', $payload['owner']);
         self::assertSame((string) $seedLot, $payload['receivedFromSeedLot']);
     }

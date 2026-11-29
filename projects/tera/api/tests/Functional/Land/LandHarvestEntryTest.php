@@ -8,7 +8,7 @@ use App\Service\PlantVerifier;
 use App\Tests\Utils\Abstract\AbstractApiTestCase;
 use App\Tests\Utils\Mock\PlantVerifierMockTrait;
 use Lychen\UtilTiptap\Service\TipTapFaker;
-use Symfony\Component\Uid\Ulid;
+use Symfony\Component\Uid\Uuid;
 use Zenstruck\Browser\Json;
 
 use function Zenstruck\Foundry\faker;
@@ -17,7 +17,7 @@ class LandHarvestEntryTest extends AbstractApiTestCase
 {
     use PlantVerifierMockTrait;
 
-    public function testPost()
+    public function testPost(): void
     {
         $context = $this->createLandContext();
 
@@ -27,7 +27,7 @@ class LandHarvestEntryTest extends AbstractApiTestCase
         // can return a time later today and fail the test at random.
         $harvestedAt = faker()->dateTimeBetween('-1 month', 'yesterday')->format('c');
         $quality = faker()->randomElement(HarvestQuality::ALL);
-        $plantId = new Ulid()->toString();
+        $plantId = Uuid::v7()->toRfc4122();
 
         // Owner
         $this->browser()
@@ -39,7 +39,7 @@ class LandHarvestEntryTest extends AbstractApiTestCase
                     'notes' => $notes,
                     'harvestedAt' => $harvestedAt,
                     'quality' => $quality,
-                    'land' => $this->getIriFromResource($context->land),
+                    'land' => $this->uuidOf($context->land),
                     'plantId' => $plantId,
                 ]])
             ->assertStatus(201)
@@ -49,7 +49,7 @@ class LandHarvestEntryTest extends AbstractApiTestCase
             ->assertJsonMatches('harvestedAt', $harvestedAt)
             ->assertJsonMatches('plantId', $plantId)
             ->use(function (Json $json) {
-                $json->assertThat('ulid', fn (Json $json) => $json->isNotNull());
+                $json->assertThat('uuid', fn (Json $json) => $json->isNotNull());
             });
 
         // Member with permissions
@@ -59,7 +59,7 @@ class LandHarvestEntryTest extends AbstractApiTestCase
         $weight = faker()->numberBetween(1, 10000);
         $notes = TipTapFaker::paragraphs();
         $quality = faker()->randomElement(HarvestQuality::ALL);
-        $plantId = new Ulid()->toString();
+        $plantId = Uuid::v7()->toRfc4122();
 
         $this->browser()
             ->addMock(PlantVerifier::class, $this->preventAssertPlantExistsException($this->getMockedPlantVerifier()))
@@ -69,7 +69,7 @@ class LandHarvestEntryTest extends AbstractApiTestCase
                     'weight' => $weight,
                     'notes' => $notes,
                     'quality' => $quality,
-                    'land' => $this->getIriFromResource($context->land),
+                    'land' => $this->uuidOf($context->land),
                     'plantId' => $plantId,
                 ]])
             ->assertStatus(201)
@@ -79,11 +79,11 @@ class LandHarvestEntryTest extends AbstractApiTestCase
             ->assertJsonMatches('plantId', $plantId)
             ->use(function (Json $json) {
                 $json->assertThat('harvestedAt', fn (Json $json) => $json->isNotNull());
-                $json->assertThat('ulid', fn (Json $json) => $json->isNotNull());
+                $json->assertThat('uuid', fn (Json $json) => $json->isNotNull());
             });
     }
 
-    public function testGet()
+    public function testGet(): void
     {
         $context = $this->createLandContext();
         $this->addOneLandHarvestEntry($context);
@@ -94,7 +94,7 @@ class LandHarvestEntryTest extends AbstractApiTestCase
         $this->browser()->actingAs($context->owner)
             ->get($this->getIriFromResource($landHarvestEntry))
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $landHarvestEntry->getUlid()->toString())
+            ->assertJsonMatches('uuid', $landHarvestEntry->getUuid()->toString())
             ->assertJsonMatches('weight', $landHarvestEntry->getWeight())
             ->assertJsonMatches('notes', $landHarvestEntry->getNotes())
             ->assertJsonMatches('quality', $landHarvestEntry->getQuality())
@@ -112,7 +112,7 @@ class LandHarvestEntryTest extends AbstractApiTestCase
         $this->browser()->actingAs($context->landMembers[0]->getPerson())
             ->get($this->getIriFromResource($landHarvestEntry))
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $landHarvestEntry->getUlid()->toString())
+            ->assertJsonMatches('uuid', $landHarvestEntry->getUuid()->toString())
             ->assertJsonMatches('weight', $landHarvestEntry->getWeight())
             ->assertJsonMatches('notes', $landHarvestEntry->getNotes())
             ->assertJsonMatches('quality', $landHarvestEntry->getQuality())
@@ -124,7 +124,7 @@ class LandHarvestEntryTest extends AbstractApiTestCase
             });
     }
 
-    public function testPatch()
+    public function testPatch(): void
     {
         $context = $this->createLandContext();
         $this->addOneLandHarvestEntry($context);
@@ -134,7 +134,7 @@ class LandHarvestEntryTest extends AbstractApiTestCase
         $newWeight = faker()->numberBetween(1, 10000);
         $newNotes = TipTapFaker::paragraphs();
         $newQuality = faker()->randomElement(HarvestQuality::ALL);
-        $newPlantId = new Ulid()->toString();
+        $newPlantId = Uuid::v7()->toRfc4122();
 
         $this->browser()
             ->addMock(PlantVerifier::class, $this->preventAssertPlantExistsException($this->getMockedPlantVerifier()))
@@ -149,7 +149,7 @@ class LandHarvestEntryTest extends AbstractApiTestCase
                     ],
                 ])
             ->assertStatus(200)
-            ->assertJsonMatches('ulid', $landHarvestEntry->getUlid()->toString())
+            ->assertJsonMatches('uuid', $landHarvestEntry->getUuid()->toString())
             ->assertJsonMatches('weight', $newWeight)
             ->assertJsonMatches('notes', $newNotes)
             ->assertJsonMatches('quality', $newQuality)
@@ -171,7 +171,7 @@ class LandHarvestEntryTest extends AbstractApiTestCase
         $newWeight = faker()->numberBetween(1, 10000);
         $newNotes = TipTapFaker::paragraphs();
         $newQuality = faker()->randomElement(HarvestQuality::ALL);
-        $newPlantId = new Ulid()->toString();
+        $newPlantId = Uuid::v7()->toRfc4122();
 
         $this->browser()
             ->addMock(PlantVerifier::class, $this->preventAssertPlantExistsException($this->getMockedPlantVerifier()))
@@ -186,7 +186,7 @@ class LandHarvestEntryTest extends AbstractApiTestCase
                     ],
                 ])
             ->assertStatus(200)
-            ->assertJsonMatches('ulid', $landHarvestEntry->getUlid()->toString())
+            ->assertJsonMatches('uuid', $landHarvestEntry->getUuid()->toString())
             ->assertJsonMatches('weight', $newWeight)
             ->assertJsonMatches('notes', $newNotes)
             ->assertJsonMatches('quality', $newQuality)
@@ -198,7 +198,7 @@ class LandHarvestEntryTest extends AbstractApiTestCase
             });
     }
 
-    public function testCollection()
+    public function testCollection(): void
     {
         $context = $this->createLandContext();
         $this->addOneLandHarvestEntry($context);
@@ -206,10 +206,10 @@ class LandHarvestEntryTest extends AbstractApiTestCase
 
         // Owner
         $this->browser()->actingAs($context->owner)
-            ->get('/api/land_harvest_entries', ['query' => ['land' => $context->land->getUlid()->toString()]])
+            ->get('/api/land_harvest_entries', ['query' => ['land' => $context->land->getUuid()->toString()]])
             ->assertSuccessful()
             ->assertJsonMatches('totalItems', count($context->landHarvestEntries))
-            ->assertJsonMatches('member[0].ulid', $context->landHarvestEntries[0]->getUlid()->toString())
+            ->assertJsonMatches('member[0].uuid', $context->landHarvestEntries[0]->getUuid()->toString())
             ->assertJsonMatches('member[0].weight', $context->landHarvestEntries[0]->getWeight())
             ->assertJsonMatches('member[0].quality', $context->landHarvestEntries[0]->getQuality())
             ->assertJsonMatches('member[0].plantId', $context->landHarvestEntries[0]->getPlantId()->toString())
@@ -217,7 +217,7 @@ class LandHarvestEntryTest extends AbstractApiTestCase
             ->use(function (Json $json) {
                 $json->assertThat('member[0].harvestedAt', fn (Json $json) => $json->isNotNull());
             })
-            ->assertJsonMatches('member[1].ulid', $context->landHarvestEntries[1]->getUlid()->toString())
+            ->assertJsonMatches('member[1].uuid', $context->landHarvestEntries[1]->getUuid()->toString())
             ->assertJsonMatches('member[1].weight', $context->landHarvestEntries[1]->getWeight())
             ->assertJsonMatches('member[1].quality', $context->landHarvestEntries[1]->getQuality())
             ->assertJsonMatches('member[1].plantId', $context->landHarvestEntries[1]->getPlantId()->toString())
@@ -231,10 +231,10 @@ class LandHarvestEntryTest extends AbstractApiTestCase
         $this->addLandMember($context, [$landRole]);
 
         $this->browser()->actingAs($context->landMembers[0]->getPerson())
-            ->get('/api/land_harvest_entries', ['query' => ['land' => $context->land->getUlid()->toString()]])
+            ->get('/api/land_harvest_entries', ['query' => ['land' => $context->land->getUuid()->toString()]])
             ->assertSuccessful()
             ->assertJsonMatches('totalItems', count($context->landHarvestEntries))
-            ->assertJsonMatches('member[0].ulid', $context->landHarvestEntries[0]->getUlid()->toString())
+            ->assertJsonMatches('member[0].uuid', $context->landHarvestEntries[0]->getUuid()->toString())
             ->assertJsonMatches('member[0].weight', $context->landHarvestEntries[0]->getWeight())
             ->assertJsonMatches('member[0].quality', $context->landHarvestEntries[0]->getQuality())
             ->assertJsonMatches('member[0].plantId', $context->landHarvestEntries[0]->getPlantId()->toString())
@@ -242,7 +242,7 @@ class LandHarvestEntryTest extends AbstractApiTestCase
             ->use(function (Json $json) {
                 $json->assertThat('member[0].harvestedAt', fn (Json $json) => $json->isNotNull());
             })
-            ->assertJsonMatches('member[1].ulid', $context->landHarvestEntries[1]->getUlid()->toString())
+            ->assertJsonMatches('member[1].uuid', $context->landHarvestEntries[1]->getUuid()->toString())
             ->assertJsonMatches('member[1].weight', $context->landHarvestEntries[1]->getWeight())
             ->assertJsonMatches('member[1].quality', $context->landHarvestEntries[1]->getQuality())
             ->assertJsonMatches('member[1].plantId', $context->landHarvestEntries[1]->getPlantId()->toString())
@@ -252,14 +252,14 @@ class LandHarvestEntryTest extends AbstractApiTestCase
             });
     }
 
-    public function testCollectionPagination()
+    public function testCollectionPagination(): void
     {
         $context = $this->createLandContext();
         array_map(fn () => $this->addOneLandHarvestEntry($context), range(1, 25));
 
         $this->browser()->actingAs($context->owner)
             ->get('/api/land_harvest_entries',
-                ['query' => ['land' => $context->land->getUlid()->toString(), 'itemsPerPage' => 10, 'page' => 2]])
+                ['query' => ['land' => $context->land->getUuid()->toString(), 'itemsPerPage' => 10, 'page' => 2]])
             ->assertSuccessful()
             ->assertJsonMatches('totalItems', 25)
             ->use(function (Json $json) {
@@ -267,7 +267,7 @@ class LandHarvestEntryTest extends AbstractApiTestCase
             });
     }
 
-    public function testDelete()
+    public function testDelete(): void
     {
         $context = $this->createLandContext();
         $this->addOneLandHarvestEntry($context);

@@ -56,11 +56,11 @@ const { api } = useTeraApi();
 
 const { mutate: deleteLandTask, isPending } = useMutation({
   mutationFn: () => {
-    if (!landTask.ulid) {
-      throw new Error('missing.ulid');
+    if (!landTask.uuid) {
+      throw new Error('missing.uuid');
     }
-    return api.apiLandTasksUlidDelete({
-      path: { ulid: landTask.ulid },
+    return api.apiLandTasksUuidDelete({
+      path: { uuid: landTask.uuid },
     });
   },
   onSuccess: (data, variables, context) => {

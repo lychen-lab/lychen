@@ -84,7 +84,7 @@ class LandVoter extends AbstractPermissionVoter
                 return false;
             }
 
-            return $land->getUlid() === $permissionHolder->getLand()->getUlid();
+            return $land->getUuid() === $permissionHolder->getLand()->getUuid();
         }
 
         try {

@@ -2,112 +2,66 @@
 
 namespace App\Entity;
 
-use ApiPlatform\Metadata\ApiResource;
-use ApiPlatform\Metadata\Delete;
-use ApiPlatform\Metadata\Get;
-use ApiPlatform\Metadata\GetCollection;
-use ApiPlatform\Metadata\Patch;
-use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\QueryParameter;
 use App\Constant\LandAreaKind;
-use App\Filter\LandFilter;
 use App\Repository\LandAreaRepository;
 use App\Security\Interface\LandAwareInterface;
-use App\Security\Voter\LandAreaVoter;
 use App\Workflow\LandArea\LandAreaWorkflowPlace;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
-use Lychen\UtilModel\Abstract\AbstractIdOrmAndUlidApiIdentified;
+use Lychen\UtilModel\Abstract\AbstractIdOrmAndUuidApiIdentified;
 use Lychen\UtilModel\Trait\CreatedAtTrait;
 use Lychen\UtilModel\Trait\UpdatedAtTrait;
-use Symfony\Component\Serializer\Attribute\Groups;
-use Symfony\Component\Uid\Ulid;
-use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Uid\Uuid;
 
 #[ORM\Entity(repositoryClass: LandAreaRepository::class)]
-#[ApiResource()]
-#[Post(
-    normalizationContext   : ['groups' => ['land_area:post', 'land_area:post:output']],
-    denormalizationContext : ['groups' => ['land_area:post', 'land_area:post:input']],
-    securityPostDenormalize: "is_granted('".LandAreaVoter::POST."', object)")]
-#[Patch(
-    normalizationContext  : ['groups' => ['land_area:patch', 'land_area:patch:output']],
-    denormalizationContext: ['groups' => ['land_area:patch', 'land_area:patch:input']],
-    security              : "is_granted('".LandAreaVoter::PATCH."', previous_object)")]
-#[Delete(security: "is_granted('".LandAreaVoter::DELETE."', object)")]
-#[Get(normalizationContext: ['groups' => ['land_area:get']], security: "is_granted('".LandAreaVoter::GET."', object)")]
-#[GetCollection(
-    normalizationContext: ['groups' => ['land_area:collection']],
-    security            : "is_granted('".LandAreaVoter::COLLECTION."')",
-    parameters          : [
-        new QueryParameter(
-            key   : 'land',
-            filter: LandFilter::class,
-        ),
-    ]
-)]
 #[ORM\HasLifecycleCallbacks]
-class LandArea extends AbstractIdOrmAndUlidApiIdentified implements LandAwareInterface
+class LandArea extends AbstractIdOrmAndUuidApiIdentified implements LandAwareInterface
 {
     use CreatedAtTrait;
     use UpdatedAtTrait;
 
     #[ORM\Column(length: 255)]
-    #[Groups(['land_area:collection', 'land_area:get', 'land_area:patch', 'land_area:post'])]
-    #[Assert\NotBlank()]
-    private ?string $name = null;
+    private string $name;
 
     #[ORM\ManyToOne(inversedBy: 'landAreas')]
     #[ORM\JoinColumn(nullable: false)]
-    #[Groups(['land_area:get', 'land_area:post'])]
-    private ?Land $land = null;
+    private Land $land;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
-    #[Groups(['land_area:collection', 'land_area:get', 'land_area:patch', 'land_area:post'])]
     private ?string $description = null;
 
     #[ORM\OneToOne(mappedBy: 'landArea', cascade: ['persist', 'remove'])]
-    #[Groups(['land_area:collection', 'land_area:get', 'land_area:patch:output', 'land_area:post:output'])]
     private ?LandAreaSetting $landAreaSetting = null;
 
     #[ORM\OneToOne(mappedBy: 'landArea', cascade: ['persist', 'remove'])]
-    #[Groups(['land_area:collection', 'land_area:get', 'land_area:patch:output', 'land_area:post:output'])]
     private ?LandAreaParameter $landAreaParameter = null;
 
     #[ORM\ManyToOne(inversedBy: 'landAreas')]
-    #[Groups(['land_area:collection', 'land_area:get', 'land_area:patch:output', 'land_area:post:output'])]
     private ?LandGreenhouse $landGreenhouse = null;
 
     /**
      * @var Collection<int, LandTask>
      */
     #[ORM\OneToMany(targetEntity: LandTask::class, mappedBy: 'landArea')]
-    #[Groups(['land_area:collection', 'land_area:get', 'land_area:patch:output', 'land_area:post:output'])]
     private Collection $landTasks;
 
-    #[Assert\Choice(choices: LandAreaWorkflowPlace::PLACES)]
     #[ORM\Column(length: 255)]
-    #[Groups(['land_area:collection', 'land_area:get', 'land_area:patch:output', 'land_area:post:output'])]
-    #[Assert\NotBlank()]
-    private ?string $state = LandAreaWorkflowPlace::ACTIVE;
+    private string $state = LandAreaWorkflowPlace::ACTIVE;
 
     /**
      * @var Collection<int, LandCultivationPlan>
      */
     #[ORM\OneToMany(targetEntity: LandCultivationPlan::class, mappedBy: 'landArea')]
-    #[Groups(['land_area:collection', 'land_area:get', 'land_area:patch:output', 'land_area:post:output'])]
     private Collection $landCultivationPlans;
 
     #[ORM\Column(length: 150, options: ['default' => LandAreaKind::OPEN_SOIL])]
-    #[Assert\Choice(choices: LandAreaKind::ALL)]
-    #[Groups(['land_area:collection', 'land_area:get', 'land_area:patch', 'land_area:post'])]
-    private ?string $kind = LandAreaKind::OPEN_SOIL;
+    private string $kind = LandAreaKind::OPEN_SOIL;
 
-    public function __construct(?Ulid $ulid = null)
+    public function __construct(?Uuid $uuid = null)
     {
-        parent::__construct($ulid);
+        parent::__construct($uuid);
         $this->setLandAreaSetting(new LandAreaSetting());
         $this->setLandAreaParameter(new LandAreaParameter());
         $this->landTasks = new ArrayCollection();
@@ -116,7 +70,7 @@ class LandArea extends AbstractIdOrmAndUlidApiIdentified implements LandAwareInt
 
     public function getName(): ?string
     {
-        return $this->name;
+        return $this->name ?? null;
     }
 
     public function setName(string $name): static
@@ -126,32 +80,19 @@ class LandArea extends AbstractIdOrmAndUlidApiIdentified implements LandAwareInt
         return $this;
     }
 
-    #[Groups(['land_area:collection', 'land_area:get', 'land_area:patch:output', 'land_area:post:output'])]
-    public function getUlid(): Ulid
-    {
-        return parent::getUlid();
-    }
-
-    #[Groups(['land_area:collection', 'land_area:get', 'land_area:patch:output', 'land_area:post:output'])]
-    public function getCreatedAt(): \DateTimeImmutable
-    {
-        return $this->createdAt;
-    }
-
-    #[Groups(['land_area:collection', 'land_area:get', 'land_area:patch:output', 'land_area:post:output'])]
-    public function getUpdatedAt(): \DateTimeInterface
-    {
-        return $this->updatedAt;
-    }
-
     public function getLand(): ?Land
     {
-        return $this->land;
+        return $this->land ?? null;
     }
 
     public function setLand(?Land $land): static
     {
-        $this->land = $land;
+        // Null (from Land::removeLandArea()) leaves it unset, as Doctrine does for a NOT NULL column.
+        if (null === $land) {
+            unset($this->land);
+        } else {
+            $this->land = $land;
+        }
 
         return $this;
     }

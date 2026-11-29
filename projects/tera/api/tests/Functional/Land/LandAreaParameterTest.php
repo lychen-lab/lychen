@@ -7,7 +7,7 @@ use App\Tests\Utils\Abstract\AbstractApiTestCase;
 
 class LandAreaParameterTest extends AbstractApiTestCase
 {
-    public function testGet()
+    public function testGet(): void
     {
         $context = $this->createLandContext();
         $this->addOneLandArea($context);
@@ -17,7 +17,7 @@ class LandAreaParameterTest extends AbstractApiTestCase
         $this->browser()->actingAs($context->owner)
             ->get($this->getIriFromResource($landAreaParameter))
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $landAreaParameter->getUlid()->toString())
+            ->assertJsonMatches('uuid', $landAreaParameter->getUuid()->toString())
             ->assertJsonMatches('aboveGround', $landAreaParameter->isAboveGround())
             ->assertJsonMatches('width', $landAreaParameter->getWidth())
             ->assertJsonMatches('length', $landAreaParameter->getLength());
@@ -29,13 +29,13 @@ class LandAreaParameterTest extends AbstractApiTestCase
         $this->browser()->actingAs($context->landMembers[0]->getPerson())
             ->get($this->getIriFromResource($landAreaParameter))
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $landAreaParameter->getUlid()->toString())
+            ->assertJsonMatches('uuid', $landAreaParameter->getUuid()->toString())
             ->assertJsonMatches('aboveGround', $landAreaParameter->isAboveGround())
             ->assertJsonMatches('width', $landAreaParameter->getWidth())
             ->assertJsonMatches('length', $landAreaParameter->getLength());
     }
 
-    public function testPatch()
+    public function testPatch(): void
     {
         $context = $this->createLandContext();
         $this->addOneLandArea($context);
@@ -50,7 +50,7 @@ class LandAreaParameterTest extends AbstractApiTestCase
                 'length' => $newWidthAndLength,
             ]])
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $landAreaParameter->getUlid()->toString())
+            ->assertJsonMatches('uuid', $landAreaParameter->getUuid()->toString())
             ->assertJsonMatches('aboveGround', true)
             ->assertJsonMatches('width', $newWidthAndLength)
             ->assertJsonMatches('length', $newWidthAndLength);
@@ -66,7 +66,7 @@ class LandAreaParameterTest extends AbstractApiTestCase
                 'length' => $newWidthAndLength,
             ]])
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $landAreaParameter->getUlid()->toString())
+            ->assertJsonMatches('uuid', $landAreaParameter->getUuid()->toString())
             ->assertJsonMatches('aboveGround', false)
             ->assertJsonMatches('width', $newWidthAndLength)
             ->assertJsonMatches('length', $newWidthAndLength);

@@ -15,10 +15,10 @@ class DefaultController extends AbstractController
         return $this->redirectToRoute('api_doc');
     }
 
-    #[Route('/plant-verifier/{plantUlid}', name: 'plant-verifier')]
-    public function test(PlantVerifier $plantVerifier, string $plantUlid): Response
+    #[Route('/plant-verifier/{plantUuid}', name: 'plant-verifier')]
+    public function test(PlantVerifier $plantVerifier, string $plantUuid): Response
     {
-        $plantVerifier->assertPlantExists($plantUlid);
+        $plantVerifier->assertPlantExists($plantUuid);
 
         return new Response('cv');
     }

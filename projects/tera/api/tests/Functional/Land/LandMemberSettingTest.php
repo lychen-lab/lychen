@@ -6,7 +6,7 @@ use App\Tests\Utils\Abstract\AbstractApiTestCase;
 
 class LandMemberSettingTest extends AbstractApiTestCase
 {
-    public function testGet()
+    public function testGet(): void
     {
         $context = $this->createLandContext();
         $landRole = $this->createLandRole($context->land, []);
@@ -17,11 +17,11 @@ class LandMemberSettingTest extends AbstractApiTestCase
         $this->browser()->actingAs($context->landMembers[0]->getPerson())
             ->get($this->getIriFromResource($landMemberSetting))
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $landMemberSetting->getUlid()->toString())
+            ->assertJsonMatches('uuid', $landMemberSetting->getUuid()->toString())
             ->assertJsonMatches('emailNotificationActivated', $landMemberSetting->isEmailNotificationActivated());
     }
 
-    public function testPatch()
+    public function testPatch(): void
     {
         $context = $this->createLandContext();
         $landRole = $this->createLandRole($context->land, []);
@@ -35,7 +35,7 @@ class LandMemberSettingTest extends AbstractApiTestCase
                 'emailNotificationActivated' => false,
             ]])
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $landMemberSetting->getUlid()->toString())
+            ->assertJsonMatches('uuid', $landMemberSetting->getUuid()->toString())
             ->assertJsonMatches('emailNotificationActivated', false);
     }
 }

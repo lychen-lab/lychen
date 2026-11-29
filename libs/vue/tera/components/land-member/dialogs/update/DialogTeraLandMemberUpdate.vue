@@ -61,7 +61,6 @@ import DialogTeraLandMemberDelete from '../delete/DialogTeraLandMemberDelete.vue
 import type {
   LandJsonld,
   LandMemberJsonld,
-  LandRoleJsonld,
 } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
 
 const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
@@ -72,9 +71,7 @@ const { t: tLandMember } = useI18nExtended({
 });
 
 const { landMember } = defineProps<{
-  landMember: Omit<LandMemberJsonld, 'landRoles'> & {
-    landRoles?: LandRoleJsonld[];
-  };
+  landMember: LandMemberJsonld;
   land: LandJsonld;
 }>();
 

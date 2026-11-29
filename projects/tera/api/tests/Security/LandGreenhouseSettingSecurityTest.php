@@ -7,7 +7,7 @@ use App\Tests\Utils\Abstract\AbstractApiTestCase;
 
 class LandGreenhouseSettingSecurityTest extends AbstractApiTestCase
 {
-    public function testPut()
+    public function testPut(): void
     {
         $context = $this->createLandContext();
         $this->addOneLandGreenhouse($context);
@@ -22,7 +22,7 @@ class LandGreenhouseSettingSecurityTest extends AbstractApiTestCase
             ->assertStatus(405);
     }
 
-    public function testPost()
+    public function testPost(): void
     {
         $owner = $this->createPerson();
 
@@ -36,7 +36,7 @@ class LandGreenhouseSettingSecurityTest extends AbstractApiTestCase
             ->assertStatus(404);
     }
 
-    public function testDelete()
+    public function testDelete(): void
     {
         $context = $this->createLandContext();
         $this->addOneLandGreenhouse($context);
@@ -51,7 +51,7 @@ class LandGreenhouseSettingSecurityTest extends AbstractApiTestCase
             ->assertStatus(405);
     }
 
-    public function testCollection()
+    public function testCollection(): void
     {
         $owner = $this->createPerson();
 
@@ -65,7 +65,7 @@ class LandGreenhouseSettingSecurityTest extends AbstractApiTestCase
             ->assertStatus(404);
     }
 
-    public function testGet()
+    public function testGet(): void
     {
         $context1 = $this->createLandContext();
         $context2 = $this->createLandContext();
@@ -89,7 +89,7 @@ class LandGreenhouseSettingSecurityTest extends AbstractApiTestCase
             ->assertStatus(403);
     }
 
-    public function testPatch()
+    public function testPatch(): void
     {
         $context1 = $this->createLandContext();
         $this->addOneLandGreenhouse($context1);
@@ -109,13 +109,13 @@ class LandGreenhouseSettingSecurityTest extends AbstractApiTestCase
 
         // User cannot patch a LandGreenhouseSetting with a LandGreenhouse they are not a member of (landGreenhouse property should be ignored)
         $this->browser()->actingAs($context1->owner)
-            ->patch($this->getIriFromResource($context1->landGreenhouses[0]->getLandGreenhouseSetting()), ['json' => ['landGreenhouse' => $this->getIriFromResource($context2->landGreenhouses[0])]])
+            ->patch($this->getIriFromResource($context1->landGreenhouses[0]->getLandGreenhouseSetting()), ['json' => ['landGreenhouse' => $this->uuidOf($context2->landGreenhouses[0])]])
             ->assertSuccessful();
 
         $this->browser()->actingAs($context1->owner)
             ->get($this->getIriFromResource($context1->landGreenhouses[0]->getLandGreenhouseSetting()))
             ->assertSuccessful()
-            ->assertJsonMatches('landGreenhouse', $this->findIriBy(LandGreenhouse::class, ['id' => $context1->landGreenhouses[0]->getId()]));
+            ->assertJsonMatches('landGreenhouse', $this->uuidOf($context1->landGreenhouses[0]));
 
         $this->browser()->actingAs($context2->owner)
             ->get($this->getIriFromResource($context1->landGreenhouses[0]->getLandGreenhouseSetting()))

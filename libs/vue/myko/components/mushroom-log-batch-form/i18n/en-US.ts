@@ -1,0 +1,25 @@
+import type frFr from './fr-FR';
+
+export default {
+  prefix_label: 'Start of the label',
+  prefix_placeholder: 'For example B-',
+  start_label: 'First number',
+  count_label: 'Number of logs',
+  digits_label: 'Digits',
+  start_invalid: 'The first number is a whole number, from 0.',
+  count_required: 'Say how many logs to create.',
+  count_invalid: 'Enter a whole number of logs, from 1 to {max}.',
+  digits_invalid: 'Enter a number of digits, from 1 to {max}.',
+  preview_to: 'up to',
+  preview_count: '{count} log | {count} logs',
+  preview_empty: 'Enter the number of logs to see their labels.',
+  zone_label: 'Zone',
+  zone_placeholder: 'Choose a zone',
+  zone_required: 'Choose a zone.',
+  zone_none: 'No zone yet: create one first.',
+  wood_label: 'Wood species (optional)',
+  wood_none: 'Not specified',
+  inoculate_label: 'Inoculate them all now',
+  submit: 'Create the series',
+  submit_count: 'Create {count} log | Create {count} logs',
+} satisfies typeof frFr;

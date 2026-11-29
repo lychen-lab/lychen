@@ -5,7 +5,7 @@ namespace App\Factory;
 use App\Constant\HarvestQuality;
 use App\Entity\LandHarvestEntry;
 use Lychen\UtilTiptap\Service\TipTapFaker;
-use Symfony\Component\Uid\Ulid;
+use Symfony\Component\Uid\Uuid;
 use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 
 /**
@@ -29,7 +29,7 @@ final class LandHarvestEntryFactory extends PersistentObjectFactory
             'weight' => self::faker()->numberBetween(1, 10000),
             'harvestedAt' => $harvestedAt,
             'quality' => self::faker()->randomElement(HarvestQuality::ALL),
-            'plantId' => new Ulid(),
+            'plantId' => Uuid::v7(),
         ];
     }
 

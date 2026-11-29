@@ -1,7 +1,9 @@
-moon = "2.5.4"
-node = "24.21.0"
-yarn = "4.18.0"
-npm = "11.19.1"
+moon = "2.6.6"
+node = "26.13.1"
+yarn = "4.19.0"
+npm = "12.2.3"
+# No PHP: the APIs run in their containers, php-cs-fixer and PHPStan from Docker
+# images (.moon/scripts/php-cs-fixer.sh, .moon/scripts/phpstan.sh).
 
 [settings]
 auto-install = true

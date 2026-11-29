@@ -10,7 +10,7 @@ use function Zenstruck\Foundry\faker;
 
 class LandMemberInvitationSecurityTest extends AbstractApiTestCase
 {
-    public function testPut()
+    public function testPut(): void
     {
         $context = $this->createLandContext();
         $this->addOneLandMemberInvitation($context);
@@ -25,19 +25,19 @@ class LandMemberInvitationSecurityTest extends AbstractApiTestCase
             ->assertStatus(405);
     }
 
-    public function testPost()
+    public function testPost(): void
     {
         $context1 = $this->createLandContext();
         $context2 = $this->createLandContext();
 
         // User cannot create a LandMemberInvitation if they are not authenticated
         $this->browser()
-            ->post('/api/land_member_invitations', ['json' => ['land' => $this->getIriFromResource($context1->land)]])
+            ->post('/api/land_member_invitations', ['json' => ['land' => $this->uuidOf($context1->land)]])
             ->assertStatus(401);
 
         // User cannot create a LandMemberInvitation for a Land they are not a member of
         $this->browser()->actingAs($context2->owner)
-            ->post('/api/land_member_invitations', ['json' => ['land' => $this->getIriFromResource($context1->land)]])
+            ->post('/api/land_member_invitations', ['json' => ['land' => $this->uuidOf($context1->land)]])
             ->assertStatus(403);
 
         // User cannot create a LandMemberInvitation for a Land for which they do not have permission
@@ -45,11 +45,11 @@ class LandMemberInvitationSecurityTest extends AbstractApiTestCase
         $this->addLandMember($context1, [$landRole]);
         $this->browser()->actingAs($context1->landMembers[0]->getPerson())
             ->post('/api/land_member_invitations',
-                ['json' => ['land' => $this->getIriFromResource($context1->land)]])
+                ['json' => ['land' => $this->uuidOf($context1->land)]])
             ->assertStatus(403);
     }
 
-    public function testPatch()
+    public function testPatch(): void
     {
         $context1 = $this->createLandContext();
         $context2 = $this->createLandContext();
@@ -68,13 +68,13 @@ class LandMemberInvitationSecurityTest extends AbstractApiTestCase
         // User cannot patch a LandMemberInvitation with a Land they are not a member of (land property should be ignored)
         $this->browser()->actingAs($context1->owner)
             ->patch($this->getIriFromResource($context1->landMemberInvitations[0]),
-                ['json' => ['land' => $this->getIriFromResource($context2->land)]])
+                ['json' => ['land' => $this->uuidOf($context2->land)]])
             ->assertSuccessful();
 
         $this->browser()->actingAs($context1->owner)
             ->get($this->getIriFromResource($context1->landMemberInvitations[0]))
             ->assertSuccessful()
-            ->assertJsonMatches('land', $this->findIriBy(Land::class, ['id' => $context1->land->getId()]));
+            ->assertJsonMatches('land', $this->uuidOf($context1->land));
 
         $this->browser()->actingAs($context2->owner)
             ->get($this->getIriFromResource($context1->landMemberInvitations[0]))
@@ -88,7 +88,7 @@ class LandMemberInvitationSecurityTest extends AbstractApiTestCase
             ->assertStatus(403);
     }
 
-    public function testAccept()
+    public function testAccept(): void
     {
         $context1 = $this->createLandContext();
         $this->addOneLandMemberInvitation($context1);
@@ -113,7 +113,7 @@ class LandMemberInvitationSecurityTest extends AbstractApiTestCase
             ->assertStatus(403);
     }
 
-    public function testRefuse()
+    public function testRefuse(): void
     {
         $context1 = $this->createLandContext();
         $this->addOneLandMemberInvitation($context1);
@@ -137,7 +137,7 @@ class LandMemberInvitationSecurityTest extends AbstractApiTestCase
             ->assertStatus(403);
     }
 
-    public function testGet()
+    public function testGet(): void
     {
         $context1 = $this->createLandContext();
         $context2 = $this->createLandContext();
@@ -161,7 +161,7 @@ class LandMemberInvitationSecurityTest extends AbstractApiTestCase
             ->assertStatus(403);
     }
 
-    public function testDelete()
+    public function testDelete(): void
     {
         $context1 = $this->createLandContext();
         $context2 = $this->createLandContext();
@@ -185,7 +185,7 @@ class LandMemberInvitationSecurityTest extends AbstractApiTestCase
             ->assertStatus(403);
     }
 
-    public function testCollection()
+    public function testCollection(): void
     {
         $context1 = $this->createLandContext();
         $context2 = $this->createLandContext();
@@ -193,7 +193,7 @@ class LandMemberInvitationSecurityTest extends AbstractApiTestCase
 
         // User cannot list LandMemberInvitation if they are not authenticated
         $this->browser()
-            ->get('/api/land_member_invitations', ['query' => ['land' => $context1->land->getUlid()->toString()]])
+            ->get('/api/land_member_invitations', ['query' => ['land' => $context1->land->getUuid()->toString()]])
             ->assertStatus(401);
 
         // User cannot list LandMemberInvitation without a Land query parameter
@@ -204,7 +204,7 @@ class LandMemberInvitationSecurityTest extends AbstractApiTestCase
         // User cannot list LandMemberInvitation for a Land they are not a member of
         $this->browser()->actingAs($context2->owner)
             ->get('/api/land_member_invitations',
-                ['query' => ['land' => $context1->land->getUlid()->toString()]])
+                ['query' => ['land' => $context1->land->getUuid()->toString()]])
             ->assertStatus(403);
 
         // User cannot list LandMemberInvitation for a Land for which they do not have permission
@@ -212,11 +212,11 @@ class LandMemberInvitationSecurityTest extends AbstractApiTestCase
         $this->addLandMember($context1, [$landRole]);
         $this->browser()->actingAs($context1->landMembers[0]->getPerson())
             ->get('/api/land_member_invitations',
-                ['query' => ['land' => $context1->land->getUlid()->toString()]])
+                ['query' => ['land' => $context1->land->getUuid()->toString()]])
             ->assertStatus(403);
     }
 
-    public function testCheckUnicity()
+    public function testCheckUnicity(): void
     {
         $context1 = $this->createLandContext();
         $context2 = $this->createLandContext();
@@ -226,7 +226,7 @@ class LandMemberInvitationSecurityTest extends AbstractApiTestCase
             ->get('/api/land_member_invitations/check_email_unicity',
                 ['query' => [
                     'email' => $email,
-                    'land' => $context1->land->getUlid()->toString(),
+                    'land' => $context1->land->getUuid()->toString(),
                 ]])
             ->assertStatus(403);
 
@@ -237,12 +237,12 @@ class LandMemberInvitationSecurityTest extends AbstractApiTestCase
             ->get('/api/land_member_invitations/check_email_unicity',
                 ['query' => [
                     'email' => $email,
-                    'land' => $context1->land->getUlid()->toString(),
+                    'land' => $context1->land->getUuid()->toString(),
                 ]])
             ->assertStatus(403);
     }
 
-    public function testCollectionByEmail()
+    public function testCollectionByEmail(): void
     {
         $context1 = $this->createLandContext();
         $context2 = $this->createLandContext();
@@ -254,7 +254,7 @@ class LandMemberInvitationSecurityTest extends AbstractApiTestCase
             ->assertStatus(403);
     }
 
-    public function testCantAddRolesFromAnotherLand()
+    public function testCantAddRolesFromAnotherLand(): void
     {
         $this->expectException(\Exception::class);
 

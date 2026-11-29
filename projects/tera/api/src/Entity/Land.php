@@ -2,39 +2,18 @@
 
 namespace App\Entity;
 
-use ApiPlatform\Metadata\ApiResource;
-use ApiPlatform\Metadata\Delete;
-use ApiPlatform\Metadata\Get;
-use ApiPlatform\Metadata\GetCollection;
-use ApiPlatform\Metadata\Patch;
-use ApiPlatform\Metadata\Post;
 use App\Repository\LandRepository;
-use App\Security\Voter\LandVoter;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
-use Lychen\UtilModel\Abstract\AbstractIdOrmAndUlidApiIdentified;
+use Lychen\UtilModel\Abstract\AbstractIdOrmAndUuidApiIdentified;
 use Lychen\UtilModel\Trait\CreatedAtTrait;
 use Lychen\UtilModel\Trait\UpdatedAtTrait;
-use Symfony\Component\Serializer\Attribute\Groups;
-use Symfony\Component\Uid\Ulid;
-use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Uid\Uuid;
 
 #[ORM\Entity(repositoryClass: LandRepository::class)]
-#[ApiResource()]
-#[Get(normalizationContext: ['groups' => ['land:get']], security: "is_granted('".LandVoter::GET."', object)")]
-#[GetCollection(normalizationContext: ['groups' => ['land:collection']], security: "is_granted('".LandVoter::COLLECTION."')")]
-#[Post(
-    normalizationContext  : ['groups' => ['land:post', 'land:post:output']],
-    denormalizationContext: ['groups' => ['land:post', 'land:post:input']],
-    security              : "is_granted('".LandVoter::POST."')")]
-#[Patch(
-    normalizationContext  : ['groups' => ['land:patch', 'land:patch:output']],
-    denormalizationContext: ['groups' => ['land:patch', 'land:patch:input']],
-    security              : "is_granted('".LandVoter::PATCH."', previous_object)")]
-#[Delete(security: "is_granted('".LandVoter::DELETE."', object)")]
 #[ORM\HasLifecycleCallbacks]
-class Land extends AbstractIdOrmAndUlidApiIdentified
+class Land extends AbstractIdOrmAndUuidApiIdentified
 {
     use CreatedAtTrait;
     use UpdatedAtTrait;
@@ -43,30 +22,21 @@ class Land extends AbstractIdOrmAndUlidApiIdentified
     public ?Person $owner = null;
 
     #[ORM\Column(length: 255)]
-    #[Groups(['land:collection',
-        'land:get',
-        'land:patch',
-        'land:post',
-        'land_member_invitation:collection-by-email',
-        'land_proposal:collection-public'])]
-    private ?string $name = null;
+    private string $name;
 
     /**
      * @var Collection<int, LandMember>
      */
     #[ORM\OneToMany(targetEntity: LandMember::class, mappedBy: 'land', orphanRemoval: true)]
-    #[Groups(['land:collection', 'land:get'])]
     private Collection $landMembers;
 
     #[ORM\OneToOne(mappedBy: 'land', cascade: ['persist', 'remove'])]
-    #[Groups(['land:collection', 'land:get'])]
     private ?LandSetting $landSetting = null;
 
     /**
      * @var Collection<int, LandArea>
      */
     #[ORM\OneToMany(targetEntity: LandArea::class, mappedBy: 'land', orphanRemoval: true)]
-    #[Groups(['land:collection', 'land:get', 'land:patch:output', 'land:post:output'])]
     private Collection $landAreas;
 
     /**
@@ -82,8 +52,6 @@ class Land extends AbstractIdOrmAndUlidApiIdentified
     private Collection $landMemberInvitations;
 
     #[ORM\Column(nullable: true)]
-    #[Assert\GreaterThanOrEqual(0)]
-    #[Groups(['land:collection', 'land:get', 'land:patch', 'land:post', 'land_proposal:collection-public'])]
     private ?int $surface = null;
 
     /**
@@ -109,7 +77,6 @@ class Land extends AbstractIdOrmAndUlidApiIdentified
     private Collection $landGreenhouses;
 
     #[ORM\Column(nullable: true)]
-    #[Groups(['land:collection', 'land:get', 'land:patch', 'land:post', 'land_proposal:collection-public'])]
     private ?int $altitude = 1;
 
     /**
@@ -126,7 +93,6 @@ class Land extends AbstractIdOrmAndUlidApiIdentified
 
     #[ORM\OneToOne(cascade: ['persist'])]
     #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
-    #[Groups(['land_proposal:collection-public'])]
     private ?Address $address = null;
 
     /**
@@ -141,9 +107,9 @@ class Land extends AbstractIdOrmAndUlidApiIdentified
     #[ORM\OneToMany(targetEntity: LandHarvestEntry::class, mappedBy: 'land', orphanRemoval: true)]
     private Collection $landHarvestEntries;
 
-    public function __construct(?Ulid $ulid = null)
+    public function __construct(?Uuid $uuid = null)
     {
-        parent::__construct($ulid);
+        parent::__construct($uuid);
         $this->landMembers = new ArrayCollection();
         $this->setLandSetting(new LandSetting());
         $this->landAreas = new ArrayCollection();
@@ -160,7 +126,7 @@ class Land extends AbstractIdOrmAndUlidApiIdentified
 
     public function getName(): ?string
     {
-        return $this->name;
+        return $this->name ?? null;
     }
 
     public function setName(string $name): static
@@ -168,24 +134,6 @@ class Land extends AbstractIdOrmAndUlidApiIdentified
         $this->name = $name;
 
         return $this;
-    }
-
-    #[Groups(['land:collection', 'land:get', 'land:patch:output', 'land:post:output'])]
-    public function getUlid(): Ulid
-    {
-        return parent::getUlid();
-    }
-
-    #[Groups(['land:collection', 'land:get', 'land:patch:output', 'land:post:output'])]
-    public function getCreatedAt(): \DateTimeImmutable
-    {
-        return $this->createdAt;
-    }
-
-    #[Groups(['land:collection', 'land:get', 'land:patch:output', 'land:post:output'])]
-    public function getUpdatedAt(): \DateTimeInterface
-    {
-        return $this->updatedAt;
     }
 
     /**
