@@ -32,10 +32,7 @@ class DemoStoryTest extends AbstractApiTestCase
 
         self::assertSame(2, ZoneFactory::count());
         self::assertSame(4, StrainFactory::count());
-        self::assertSame(
-            3,
-            count(array_unique(array_map(static fn (Strain $strain): string => $strain->getFungusSpecies()->getCode(), StrainFactory::all()))),
-        );
+        self::assertCount(3, array_unique(array_map(static fn (Strain $strain): string => $strain->getFungusSpecies()->getCode(), StrainFactory::all())));
         self::assertSame(40, MushroomLogFactory::count());
         self::assertSame(6, MushroomLogFactory::count(['state' => 'prepared']));
         self::assertSame(4, MushroomLogFactory::count(['state' => 'incubating']));
