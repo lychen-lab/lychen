@@ -1,25 +1,26 @@
 <template>
-  <form
+  <Form
+    :form="form"
     class="flex flex-col gap-6"
-    @submit.prevent="onSubmit"
   >
-    <FormFieldTeraLandTaskTitle :is-field-dirty="isFieldDirty('title')" />
+    <FormFieldTeraLandTaskTitle />
     <Button
-      :disabled="!meta.valid || isPending"
+      :disabled="!canSubmit || isPending"
       :loading="isPending"
       type="submit"
       class="self-end"
       :label="t('action.create.label')"
     />
-  </form>
+  </Form>
 </template>
 
 <script lang="ts" setup>
 import { toast } from '@lychen/vue-components-core/toast/use-toast';
 import Button from '@lychen/vue-components-core/button/Button.vue';
+import { Form } from '@lychen/vue-components-core/form';
 import { messages, TRANSLATION_KEY } from '@lychen/i18n-tera/land-task';
 
-import { useForm } from 'vee-validate';
+import { useForm } from '@tanstack/vue-form';
 
 import { useMutation } from '@tanstack/vue-query';
 import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
@@ -37,12 +38,6 @@ const { land } = defineProps<{ land: LandJsonld }>();
 const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
 
 type LandTaskPostRequest = ApiLandTasksPostData['body'];
-
-const { isFieldDirty, handleSubmit, meta } = useForm<LandTaskPostRequest>({
-  initialValues: {
-    land: land['@id'],
-  },
-});
 
 const { emit } = useEventBus(EVENT_landTaskPostSucceeded);
 
@@ -71,7 +66,12 @@ const { mutate, isPending } = useMutation({
   },
 });
 
-const onSubmit = handleSubmit((values) => {
-  mutate(values);
+const defaultValues: LandTaskPostRequest = { title: '', land: land['@id'] };
+
+const form = useForm({
+  defaultValues,
+  onSubmit: ({ value }) => mutate(value),
 });
+
+const canSubmit = form.useSelector((state) => state.canSubmit);
 </script>

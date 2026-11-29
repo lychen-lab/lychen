@@ -1,16 +1,15 @@
 <template>
-  <ErrorMessage
+  <p
+    v-if="error"
     :id="formMessageId"
-    as="p"
-    :name="toValue(name)"
     class="text-negative text-sm font-medium"
-  />
+  >
+    {{ error }}
+  </p>
 </template>
 
 <script lang="ts" setup>
-import { ErrorMessage } from 'vee-validate';
-import { toValue } from 'vue';
 import { useFormField } from './useFormField';
 
-const { name, formMessageId } = useFormField();
+const { error, formMessageId } = useFormField();
 </script>

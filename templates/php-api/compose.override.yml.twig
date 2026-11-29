@@ -27,6 +27,9 @@ services:
     tty: true
     volumes:
       - ./:/app
+      # The lychen/* bundles, which vendor/ links to (symlinked path repository):
+      # dev only, as the test and production images bake them in /packages.
+      - ../../../libs/php:/packages
       #- ./var:/app/var
       # The shared Caddyfile (libs/caddy/symfony), read at start: a change needs
       # a restart, not a rebuild. An API with its own mounts ./frankenphp/Caddyfile

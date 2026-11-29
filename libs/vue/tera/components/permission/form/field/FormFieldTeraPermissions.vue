@@ -1,8 +1,8 @@
 <template>
   <FormField
-    :validate-on-blur="!isFieldDirty"
+    v-slot="{ field }"
     name="permissions"
-    :rules="fieldSchema"
+    :validators="{ onChange: fieldSchema }"
   >
     <FormItem class="flex flex-col">
       <FormLabel>{{ tLandRole('property.permissions.label') }}</FormLabel>
@@ -10,20 +10,20 @@
         <FormControl class="w-full">
           <ComboboxAnchor>
             <TagsInput
-              v-model="selectedPermissions"
+              :model-value="selectedPermissions(field)"
               class="gap-2 px-2"
-              @update:model-value="emit('update:modelValue', selectedPermissions)"
+              @update:model-value="field.handleChange"
             >
               <div class="flex flex-wrap items-center gap-2">
                 <TagsInputItem
-                  v-for="item in selectedPermissions"
+                  v-for="item in selectedPermissions(field)"
                   :key="item"
                   :value="item"
                 >
                   <TagsInputItemText class="px-2">
                     {{ t(item) }}
                   </TagsInputItemText>
-                  <TagsInputItemDelete @delete="deletePermission(item)" />
+                  <TagsInputItemDelete @delete="deletePermission(field, item)" />
                 </TagsInputItem>
               </div>
 
@@ -39,7 +39,7 @@
               </ComboboxInput>
               <Button
                 size="xs"
-                @click.stop.prevent="addAllOptions()"
+                @click.stop.prevent="addAllOptions(field)"
               >
                 <template #icon> <IconShieldCheck /> </template
               ></Button>
@@ -52,10 +52,10 @@
 
           <ComboboxGroup>
             <ComboboxItem
-              v-for="permission in filteredPermissions"
+              v-for="permission in filteredPermissions(selectedPermissions(field))"
               :key="permission.value"
               :value="permission.value"
-              @select.prevent="handlePermissionSelect(permission.value)"
+              @select.prevent="handlePermissionSelect(field, permission.value)"
             >
               {{ permission.label }}
 
@@ -93,10 +93,10 @@ import {
   FormLabel,
   FormMessage,
 } from '@lychen/vue-components-core/form';
+import type { AnyFieldApi } from '@tanstack/vue-form';
 import { useFilter } from 'reka-ui';
 
-import { toTypedSchema } from '@vee-validate/zod';
-import { computed, ref, onMounted, watch } from 'vue';
+import { ref, onMounted } from 'vue';
 import * as z from 'zod';
 import {
   TagsInputItem,
@@ -125,29 +125,6 @@ const { t: tLandRole } = useI18nExtended({
 const allPermissions = Object.values(LandRolePermission);
 
 const permissionOptions = ref<{ label: string; value: string }[]>([]);
-const selectedPermissions = ref<string[]>([]);
-
-const props = defineProps({
-  isFieldDirty: {
-    type: Boolean,
-    required: true,
-  },
-  modelValue: {
-    type: Array as () => string[],
-    required: false,
-    default: () => [],
-  },
-});
-
-const emit = defineEmits(['update:modelValue']);
-
-watch(
-  () => props.modelValue,
-  (newVal) => {
-    selectedPermissions.value = [...newVal];
-  },
-  { immediate: true, deep: true },
-);
 
 onMounted(async () => {
   permissionOptions.value = await Promise.all(
@@ -158,38 +135,41 @@ onMounted(async () => {
   );
 });
 
-const fieldSchema = toTypedSchema(
-  z.array(z.nativeEnum(LandRolePermission)).min(1, 'Please select at least one permission.'),
-);
+const fieldSchema = z
+  .array(z.nativeEnum(LandRolePermission))
+  .min(1, 'Please select at least one permission.');
 
 const searchTerm = ref('');
 
 const { contains } = useFilter({ sensitivity: 'base' });
-const filteredPermissions = computed(() => {
-  return searchTerm.value
-    ? permissionOptions.value.filter(
-        (option) =>
-          contains(option.label, searchTerm.value) &&
-          !selectedPermissions.value.includes(option.value),
-      )
-    : permissionOptions.value.filter((option) => !selectedPermissions.value.includes(option.value));
-});
 
-function handlePermissionSelect(value: string) {
-  if (!selectedPermissions.value.includes(value)) {
-    selectedPermissions.value.push(value);
-    emit('update:modelValue', selectedPermissions.value);
+// The form holds the chosen permissions as its `permissions` value.
+function selectedPermissions(field: AnyFieldApi): string[] {
+  return field.state.value ?? [];
+}
+
+// The permissions not chosen yet that match the search.
+function filteredPermissions(selected: string[]) {
+  return permissionOptions.value.filter(
+    (option) =>
+      !selected.includes(option.value) &&
+      (!searchTerm.value || contains(option.label, searchTerm.value)),
+  );
+}
+
+function handlePermissionSelect(field: AnyFieldApi, value: string) {
+  const selected = selectedPermissions(field);
+  if (!selected.includes(value)) {
+    field.handleChange([...selected, value]);
   }
   searchTerm.value = ''; // Clear search term after selection
 }
 
-function addAllOptions() {
-  selectedPermissions.value = permissionOptions.value.map((item) => item.value);
-  emit('update:modelValue', selectedPermissions.value);
+function addAllOptions(field: AnyFieldApi) {
+  field.handleChange(permissionOptions.value.map((item) => item.value));
 }
 
-function deletePermission(permission: string) {
-  selectedPermissions.value = selectedPermissions.value.filter((p) => p !== permission);
-  emit('update:modelValue', selectedPermissions.value);
+function deletePermission(field: AnyFieldApi, permission: string) {
+  field.handleChange(selectedPermissions(field).filter((p) => p !== permission));
 }
 </script>

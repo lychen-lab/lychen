@@ -1,10 +1,8 @@
 <template>
   <FormField
-    v-slot="{ componentField }"
-    v-model="model"
-    :validate-on-blur="!isFieldDirty"
+    v-slot="{ field }"
     name="landRoles"
-    :rules="fieldSchema"
+    :validators="{ onChange: fieldSchema }"
   >
     <FormItem class="flex flex-col">
       <FormLabel>Rôles</FormLabel>
@@ -15,13 +13,13 @@
         <FormControl class="w-full">
           <ComboboxAnchor>
             <TagsInput
-              :model-value="componentField.modelValue"
+              :model-value="field.state.value"
               class="gap-2 px-2"
-              @update:model-value="componentField['onUpdate:modelValue']"
+              @update:model-value="field.handleChange"
             >
               <div class="flex flex-wrap items-center gap-2">
                 <TagsInputItem
-                  v-for="item in componentField.modelValue"
+                  v-for="item in selectedRoles(field)"
                   :key="item['@id']"
                   :value="item"
                 >
@@ -51,10 +49,10 @@
 
           <ComboboxGroup>
             <ComboboxItem
-              v-for="landRole in filteredOptions"
+              v-for="landRole in filteredOptions(selectedRoles(field))"
               :key="landRole.value['@id']"
               :value="landRole.value"
-              @select.prevent="handleSelect(landRole.value)"
+              @select.prevent="handleSelect(field, landRole.value)"
             >
               {{ landRole.label }}
 
@@ -92,13 +90,13 @@ import {
   FormLabel,
   FormMessage,
 } from '@lychen/vue-components-core/form';
+import type { AnyFieldApi } from '@tanstack/vue-form';
 import { useFilter } from 'reka-ui';
-import { computed, ref, onMounted } from 'vue';
+import { computed, ref } from 'vue';
 
 import { useQuery } from '@tanstack/vue-query';
 import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
 import { z } from 'zod';
-import { toTypedSchema } from '@vee-validate/zod';
 import {
   TagsInputItem,
   TagsInputItemDelete,
@@ -114,22 +112,16 @@ import IconCheck from '@lychen/vue-icons/IconCheck.vue';
 // Land roles reach this field from several API projections (land_role / land_member /
 // land_member_invitation collections). The field only needs `@id` (selection key) and `name`
 // (label), so model the minimal shape all projections satisfy. Same convention as
-// CardTeraLandMemberInvitation's `landRoles` prop.
+// CardTeraLandMemberInvitation's `landRoles` prop. The form holds them as its `landRoles` value.
 type LandRoleOption = Pick<LandRoleJsonld, '@id' | 'name'>;
 
 const props = defineProps<{
   land: LandJsonld;
-  isFieldDirty: boolean;
-  initialValues?: LandRoleOption[];
 }>();
 
-const model = defineModel<LandRoleOption[]>({ default: () => [] });
-
-const fieldSchema = toTypedSchema(
-  z.array(z.object({ '@id': z.string() })).min(1, {
-    message: 'Please select at least one land role.',
-  }),
-);
+const fieldSchema = z.array(z.object({ '@id': z.string() })).min(1, {
+  message: 'Please select at least one land role.',
+});
 
 const landUlid = computed(() => props.land?.ulid);
 
@@ -161,33 +153,28 @@ const searchTerm = ref('');
 const open = ref(false);
 const { contains } = useFilter({ sensitivity: 'base' });
 
-const filteredOptions = computed(() => {
-  if (!landRoleOptions.value) {
-    return [];
-  }
+function selectedRoles(field: AnyFieldApi): LandRoleOption[] {
+  return field.state.value ?? [];
+}
 
+// The roles not chosen yet that match the search.
+function filteredOptions(selected: LandRoleOption[]) {
   const options = landRoleOptions.value.filter(
-    (i) => !model.value.some((m) => m['@id'] === i.value['@id']),
+    (i) => !selected.some((m) => m['@id'] === i.value['@id']),
   );
   return searchTerm.value
     ? options.filter((option) => contains(option.label, searchTerm.value))
     : options;
-});
+}
 
-function handleSelect(value: LandRoleOption) {
+function handleSelect(field: AnyFieldApi, value: LandRoleOption) {
   searchTerm.value = '';
 
-  model.value.push(value);
-  model.value = [...new Set(model.value)];
+  const selected = [...selectedRoles(field), value];
+  field.handleChange(selected);
 
-  if (filteredOptions.value.length === 0) {
+  if (filteredOptions(selected).length === 0) {
     open.value = false;
   }
 }
-
-onMounted(() => {
-  if (props.initialValues) {
-    model.value = [...props.initialValues];
-  }
-});
 </script>
