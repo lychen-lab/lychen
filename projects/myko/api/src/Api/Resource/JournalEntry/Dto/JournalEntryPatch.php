@@ -2,6 +2,7 @@
 
 namespace App\Api\Resource\JournalEntry\Dto;
 
+use ApiPlatform\Metadata\ApiProperty;
 use App\Entity\JournalEntry;
 use Symfony\Component\ObjectMapper\Attribute\Map;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -22,6 +23,7 @@ final class JournalEntryPatch
 
     public ?string $text;
 
+    #[ApiProperty(description: 'Never accepted: the kind of an entry cannot be changed (422).')]
     #[Map(if: false)]
     #[Assert\IsNull(message: 'The kind of an entry cannot be changed.')]
     public ?string $kind;

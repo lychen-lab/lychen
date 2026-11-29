@@ -6,6 +6,7 @@ use App\Factory\JournalEntryFactory;
 use App\Factory\MushroomLogFactory;
 use App\Factory\PersonFactory;
 use App\Factory\ZoneFactory;
+use Doctrine\ORM\EntityManagerInterface;
 use Lychen\Test\AbstractApiTestCase;
 
 class JournalEntryTest extends AbstractApiTestCase
@@ -109,6 +110,9 @@ class JournalEntryTest extends AbstractApiTestCase
             ->actingAs($person)
             ->post('/api/journal_entries', ['json' => ['mushroomLog' => (string) $log->getUuid(), 'kind' => 'watering', 'occurredAt' => '2026-03-12T10:00:00+01:00']])
             ->assertStatus(201);
+
+        // Read again from the database, not from the entity the request left in memory.
+        self::getContainer()->get(EntityManagerInterface::class)->clear();
 
         self::assertSame(
             (new \DateTimeImmutable('2026-03-12T09:00:00+00:00'))->getTimestamp(),
