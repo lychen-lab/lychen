@@ -36,7 +36,6 @@ describe('createFakeAuth', () => {
 
     await auth.signIn();
     expect(auth.userName.value).toBe('Dev Myko');
-    expect(auth.getAccessToken()).toBeUndefined();
 
     await auth.signOut();
     expect(auth.isAuthenticated.value).toBe(false);

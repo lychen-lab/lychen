@@ -1,7 +1,6 @@
 import { computed } from 'vue';
 
 import zitadelAuth from '@lychen/vue-zitadel/ZitadelAuth';
-import { getAccessToken } from '@lychen/vue-zitadel/getAccessToken';
 
 import type { Auth } from '../Auth';
 import { SIGN_IN_SCREEN_ROUTE_META, installSignInScreenGuard } from '../signInGuard';
@@ -26,7 +25,6 @@ export function createZitadelAuth(): Auth {
         ? (oidcAuth.userProfile.name ?? oidcAuth.userProfile.preferred_username)
         : undefined,
     ),
-    getAccessToken,
     async signIn() {
       await oidcAuth.signIn();
     },

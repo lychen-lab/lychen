@@ -16,7 +16,6 @@ function createTestAuth(isSignedIn = true): Auth {
     isAuthenticated: computed(() => isSignedIn),
     userName: computed(() => (isSignedIn ? 'Test' : undefined)),
     protectedRouteMeta: SIGN_IN_SCREEN_ROUTE_META,
-    getAccessToken: () => undefined,
     signIn: async () => {},
     signOut: async () => {},
     startup: async () => {},

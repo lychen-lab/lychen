@@ -24,7 +24,6 @@ export function createFakeAuth(): Auth {
     isAuthenticated,
     protectedRouteMeta: SIGN_IN_SCREEN_ROUTE_META,
     userName: computed(() => user.value),
-    getAccessToken: () => undefined,
     async signIn() {
       user.value = FAKE_USER_NAME;
       writeUser(user.value);
