@@ -2,10 +2,12 @@
 
 namespace App\Tests\Functional;
 
+use App\Factory\HarvestFactory;
 use App\Factory\MushroomLogFactory;
 use App\Factory\PersonFactory;
 use App\Factory\WoodSpeciesFactory;
 use App\Factory\ZoneFactory;
+use Doctrine\Bundle\DoctrineBundle\DataCollector\DoctrineDataCollector;
 use Lychen\Test\AbstractApiTestCase;
 use Symfony\Component\Uid\Uuid;
 
@@ -378,6 +380,90 @@ class MushroomLogTest extends AbstractApiTestCase
         MushroomLogFactory::assert()->count(1);
         ZoneFactory::assert()->count(1);
         WoodSpeciesFactory::assert()->count(1);
+    }
+
+    public function testTheLogGivesTheTotalsOfItsHarvests(): void
+    {
+        $person = PersonFactory::createOne();
+        $zone = ZoneFactory::createOne(['owner' => $person]);
+        $harvested = MushroomLogFactory::createOne(['zone' => $zone, 'label' => 'B-001', 'state' => 'fruiting']);
+        MushroomLogFactory::createOne(['zone' => $zone, 'label' => 'B-002']);
+        $first = HarvestFactory::createOne(['mushroomLog' => $harvested, 'weightGrams' => 240]);
+        $second = HarvestFactory::createOne(['mushroomLog' => $harvested, 'weightGrams' => 90]);
+        $uri = '/api/mushroom_logs/'.$harvested->getUuid();
+
+        $this->browser()
+            ->actingAs($person)
+            ->get('/api/mushroom_logs')
+            ->assertStatus(200)
+            ->assertJsonMatches('member[*].totalHarvestedGrams', [330, 0])
+            ->assertJsonMatches('member[*].harvestCount', [2, 0]);
+
+        $this->browser()
+            ->actingAs($person)
+            ->get($uri)
+            ->assertStatus(200)
+            ->assertJsonMatches('totalHarvestedGrams', 330)
+            ->assertJsonMatches('harvestCount', 2);
+
+        // A changed or deleted harvest changes the totals.
+        $this->browser()->actingAs($person)->patch('/api/harvests/'.$first->getUuid(), ['json' => ['weightGrams' => 300]])->assertStatus(200);
+        $this->browser()->actingAs($person)->get($uri)->assertJsonMatches('totalHarvestedGrams', 390)->assertJsonMatches('harvestCount', 2);
+
+        $this->browser()->actingAs($person)->delete('/api/harvests/'.$second->getUuid())->assertStatus(204);
+        $this->browser()->actingAs($person)->get($uri)->assertJsonMatches('totalHarvestedGrams', 300)->assertJsonMatches('harvestCount', 1);
+
+        // The totals are read-only: a PATCH ignores them, and answers with the real ones.
+        $this->browser()
+            ->actingAs($person)
+            ->patch($uri, ['json' => ['notes' => 'Note', 'totalHarvestedGrams' => 9999, 'harvestCount' => 99]])
+            ->assertStatus(200)
+            ->assertJsonMatches('totalHarvestedGrams', 300)
+            ->assertJsonMatches('harvestCount', 1);
+    }
+
+    public function testANewLogHasNoHarvests(): void
+    {
+        $person = PersonFactory::createOne();
+        $zone = ZoneFactory::createOne(['owner' => $person]);
+
+        $this->browser()
+            ->actingAs($person)
+            ->post('/api/mushroom_logs', ['json' => ['zone' => (string) $zone->getUuid(), 'label' => 'B-001', 'totalHarvestedGrams' => 9999, 'harvestCount' => 99]])
+            ->assertStatus(201)
+            ->assertJsonMatches('totalHarvestedGrams', 0)
+            ->assertJsonMatches('harvestCount', 0);
+    }
+
+    public function testTheTotalsCostTheSameQueriesWhateverTheNumberOfLogs(): void
+    {
+        $person = PersonFactory::createOne();
+        $zone = ZoneFactory::createOne(['owner' => $person]);
+        HarvestFactory::createMany(2, ['mushroomLog' => MushroomLogFactory::createOne(['zone' => $zone])]);
+        $queriesForOneLog = $this->countQueriesOf('/api/mushroom_logs', $person);
+
+        foreach (MushroomLogFactory::createMany(4, ['zone' => $zone]) as $log) {
+            HarvestFactory::createMany(2, ['mushroomLog' => $log]);
+        }
+
+        self::assertSame($queriesForOneLog, $this->countQueriesOf('/api/mushroom_logs', $person));
+    }
+
+    /**
+     * The number of database queries of one GET, from the profiler.
+     */
+    private function countQueriesOf(string $uri, object $person): int
+    {
+        $collector = $this->browser()
+            ->actingAs($person)
+            ->withProfiling()
+            ->get($uri)
+            ->assertStatus(200)
+            ->profile()
+            ->getCollector('db');
+        self::assertInstanceOf(DoctrineDataCollector::class, $collector);
+
+        return $collector->getQueryCount();
     }
 
     /**
