@@ -25,6 +25,9 @@ Local ports: API HTTP `8082` (HTTPS `32443`, HTTP/3 `42443`), API PostgreSQL `23
 server `5820` (Flora, Tera and Espace already use 8080, 8081, 8089, 21432, 22432, 19432, 5800 and
 5810).
 
+Demo data, for local runs only, from `projects/myko/api`:
+`docker compose -p myko-api run --rm api bin/console foundry:load-fixtures demo --append`.
+
 ## What to copy
 
 - **API**: `projects/flora/api` is the reference. Plain Doctrine entities extending
