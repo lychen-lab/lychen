@@ -18,6 +18,9 @@
       "path": "../../../libs/vue/icons"
     },
     {
+      "path": "../../../libs/vue/myko-api"
+    },
+    {
       "path": "../../../libs/vue/zitadel"
     }
   ],

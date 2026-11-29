@@ -2418,6 +2418,7 @@ __metadata:
     "@lychen/vue-components-core": "workspace:*"
     "@lychen/vue-i18n": "workspace:*"
     "@lychen/vue-icons": "workspace:*"
+    "@lychen/vue-myko-api": "workspace:*"
     "@lychen/vue-zitadel": "workspace:*"
     "@tailwindcss/vite": "npm:^4.3.3"
     "@tanstack/vue-query": "npm:^5.104.5"
@@ -2677,6 +2678,15 @@ __metadata:
   resolution: "@lychen/typescript-meli@workspace:libs/typescript/meli"
   dependencies:
     "@lychen/typescript-utils": "workspace:*"
+  languageName: unknown
+  linkType: soft
+
+"@lychen/typescript-myko-api-sdk@workspace:*, @lychen/typescript-myko-api-sdk@workspace:libs/typescript/myko-api-sdk":
+  version: 0.0.0-use.local
+  resolution: "@lychen/typescript-myko-api-sdk@workspace:libs/typescript/myko-api-sdk"
+  dependencies:
+    "@lychen/typescript-api-sdk-config": "workspace:*"
+    typescript: "npm:^6.0.3"
   languageName: unknown
   linkType: soft
 
@@ -3012,6 +3022,16 @@ __metadata:
     "@lychen/typescript-meli": "workspace:*"
     "@lychen/vue-composables": "workspace:*"
     "@lychen/vue-i18n": "workspace:*"
+  languageName: unknown
+  linkType: soft
+
+"@lychen/vue-myko-api@workspace:*, @lychen/vue-myko-api@workspace:libs/vue/myko-api":
+  version: 0.0.0-use.local
+  resolution: "@lychen/vue-myko-api@workspace:libs/vue/myko-api"
+  dependencies:
+    "@lychen/typescript-api-client": "workspace:*"
+    "@lychen/typescript-myko-api-sdk": "workspace:*"
+    "@lychen/vue-zitadel": "workspace:*"
   languageName: unknown
   linkType: soft
 
