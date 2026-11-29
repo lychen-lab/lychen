@@ -1,0 +1,143 @@
+<?php
+
+namespace App\Story;
+
+use App\Entity\MushroomLog;
+use App\Factory\FungusSpeciesFactory;
+use App\Factory\HarvestFactory;
+use App\Factory\InoculationFactory;
+use App\Factory\JournalEntryFactory;
+use App\Factory\MushroomLogFactory;
+use App\Factory\PersonFactory;
+use App\Factory\StrainFactory;
+use App\Factory\WoodSpeciesFactory;
+use App\Factory\ZoneFactory;
+use App\Workflow\MushroomLog\MushroomLogWorkflow;
+use Zenstruck\Foundry\Attribute\AsFixture;
+use Zenstruck\Foundry\Story;
+
+/**
+ * Demo data for local development and screenshots, never for production: a demo person with two
+ * zones, four strains, forty logs (some prepared, some incubating, some fruiting, two retired),
+ * their journal and harvests over the last two seasons. Everything is relative to today, so the
+ * data is always recent, and there is no randomness, so two loads give the same screens.
+ *
+ * Loaded by name, never with the Doctrine fixtures:
+ *
+ *     bin/console foundry:load-fixtures demo --append
+ *
+ * Loading again changes nothing.
+ */
+#[AsFixture(name: 'demo')]
+final class DemoStory extends Story
+{
+    public const string AUTH_ID = 'demo';
+
+    // Strains: fungus species code, name, supplier.
+    private const array STRAINS = [
+        ['shiitake', 'M3782', 'Mycélium du Jura'],
+        ['shiitake', 'Cs-11', 'Mycélium du Jura'],
+        ['oyster', 'P80', 'La Cave aux Champignons'],
+        ['lions-mane', 'H4', 'La Cave aux Champignons'],
+    ];
+
+    private const array WOODS = ['oak', 'beech', 'hornbeam', 'chestnut', 'birch', 'poplar', 'maple', 'alder'];
+
+    public function build(): void
+    {
+        if (PersonFactory::count(['authId' => self::AUTH_ID]) > 0) {
+            return;
+        }
+
+        // A migration seeds the reference data; a database built from the mapping has none yet.
+        if (0 === WoodSpeciesFactory::count()) {
+            DefaultWoodSpeciesStory::load();
+        }
+        if (0 === FungusSpeciesFactory::count()) {
+            DefaultFungusSpeciesStory::load();
+        }
+
+        $person = PersonFactory::createOne(['authId' => self::AUTH_ID, 'email' => 'demo@myko.test']);
+        $zones = [
+            ZoneFactory::createOne(['owner' => $person, 'name' => 'Sous-bois', 'description' => 'Au nord du jardin, à l’ombre des chênes.']),
+            ZoneFactory::createOne(['owner' => $person, 'name' => 'Cave', 'description' => 'Fraîche et humide, pour la production d’automne.']),
+        ];
+        $strains = array_map(static fn (array $strain) => StrainFactory::createOne([
+            'owner' => $person,
+            'fungusSpecies' => FungusSpeciesFactory::find(['code' => $strain[0]]),
+            'name' => $strain[1],
+            'supplier' => $strain[2],
+        ]), self::STRAINS);
+
+        $today = new \DateTimeImmutable('today');
+        for ($i = 1; $i <= 40; ++$i) {
+            // 1-20 inoculated long ago (the last two retired), 21-34 this season (21-30 are
+            // already fruiting), 35-40 still to inoculate.
+            $inoculatedAt = match (true) {
+                $i <= 20 => $today->modify('-20 months'),
+                $i <= 34 => $today->modify('-8 months'),
+                default => null,
+            };
+            $state = match (true) {
+                null === $inoculatedAt => MushroomLogWorkflow::PLACE_PREPARED,
+                $i >= 19 && $i <= 20 => MushroomLogWorkflow::PLACE_RETIRED,
+                $i <= 30 => MushroomLogWorkflow::PLACE_FRUITING,
+                default => MushroomLogWorkflow::PLACE_INCUBATING,
+            };
+            $log = MushroomLogFactory::createOne([
+                'zone' => $zones[$i <= 24 ? 0 : 1],
+                'label' => sprintf('B-%03d', $i),
+                'woodSpecies' => WoodSpeciesFactory::find(['code' => self::WOODS[$i % count(self::WOODS)]]),
+                'cutAt' => $today->modify('-22 months'),
+                'diameterCm' => 10 + $i % 8,
+                'lengthCm' => 80 + 10 * ($i % 3),
+                'notes' => null,
+                'state' => $state,
+            ]);
+
+            if (null === $inoculatedAt) {
+                continue;
+            }
+            InoculationFactory::createOne([
+                'mushroomLog' => $log,
+                'strain' => $strains[$i % count($strains)],
+                'inoculatedAt' => $inoculatedAt,
+                'quantity' => 30 + 5 * ($i % 3),
+                'notes' => null,
+            ]);
+            $this->journal($log, $inoculatedAt, 'state_change', 'prepared → incubating');
+            if (0 === $i % 4) {
+                $this->journal($log, $inoculatedAt->modify('+3 months'), 'observation', 'Le mycélium sort aux extrémités.');
+            }
+
+            // Harvests: from none to four, the oldest logs having had the most.
+            $harvestedAt = match (true) {
+                $i <= 18 => array_slice(['-16 months', '-12 months', '-4 months', '-1 month'], $i % 3),
+                $i <= 20 => ['-16 months', '-12 months'],
+                $i <= 30 => ['-1 month', '-2 weeks'],
+                default => [],
+            };
+            foreach ($harvestedAt as $n => $when) {
+                $day = $today->modify($when);
+                if (0 === $n) {
+                    $this->journal($log, $day, 'state_change', 'incubating → fruiting');
+                }
+                $this->journal($log, $day->modify('-2 days'), 'soaking', null);
+                HarvestFactory::createOne([
+                    'mushroomLog' => $log,
+                    'harvestedAt' => $day,
+                    'weightGrams' => 150 + ($i * 53 + $n * 71) % 450,
+                    'notes' => null,
+                ]);
+            }
+            if (MushroomLogWorkflow::PLACE_RETIRED === $state) {
+                $this->journal($log, $today->modify('-6 months'), 'state_change', 'fruiting → retired');
+            }
+        }
+    }
+
+    private function journal(MushroomLog $log, \DateTimeImmutable $at, string $kind, ?string $text): void
+    {
+        JournalEntryFactory::createOne(['mushroomLog' => $log, 'occurredAt' => $at, 'kind' => $kind, 'text' => $text]);
+    }
+}
