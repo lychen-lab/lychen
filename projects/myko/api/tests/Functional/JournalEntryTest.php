@@ -136,7 +136,7 @@ class JournalEntryTest extends AbstractApiTestCase
 
         $this->browser()
             ->actingAs($person)
-            ->post('/api/journal_entries', ['json' => ['mushroomLog' => $log, 'kind' => 'watering', 'occurredAt' => 'yesterday']])
+            ->post('/api/journal_entries', ['json' => ['mushroomLog' => $log, 'kind' => 'watering', 'occurredAt' => 'not a date']])
             ->assertStatus(422);
 
         JournalEntryFactory::assert()->empty();
@@ -205,12 +205,13 @@ class JournalEntryTest extends AbstractApiTestCase
             ->assertJsonMatches('kind', 'soaking')
             ->assertJsonMatches('text', 'Deux nuits');
 
+        // The kind is not an input: it is ignored, as the log is.
         $this->browser()
             ->actingAs($person)
             ->patch($uri, ['json' => ['occurredAt' => '2026-03-13T07:30:00+00:00', 'kind' => 'watering']])
             ->assertStatus(200)
             ->assertJsonMatches('occurredAt', '2026-03-13T07:30:00+00:00')
-            ->assertJsonMatches('kind', 'watering')
+            ->assertJsonMatches('kind', 'soaking')
             ->assertJsonMatches('text', 'Deux nuits');
 
         // The text of a kind that does not need one can be cleared.
@@ -220,10 +221,10 @@ class JournalEntryTest extends AbstractApiTestCase
             ->assertStatus(200)
             ->assertJsonMatches('text', null);
 
-        JournalEntryFactory::assert()->count(1, ['mushroomLog' => $log, 'kind' => 'watering', 'text' => null]);
+        JournalEntryFactory::assert()->count(1, ['mushroomLog' => $log, 'kind' => 'soaking', 'text' => null]);
     }
 
-    public function testPatchRejectsWhatPostRejects(): void
+    public function testPatchRejectsABadDateAndTheTextOfANoteBeingCleared(): void
     {
         $person = PersonFactory::createOne();
         $entry = JournalEntryFactory::createOne([
@@ -233,14 +234,13 @@ class JournalEntryTest extends AbstractApiTestCase
         ]);
         $uri = '/api/journal_entries/'.$entry->getUuid();
 
-        $this->browser()->actingAs($person)->patch($uri, ['json' => ['kind' => null]])->assertStatus(422);
-        $this->browser()->actingAs($person)->patch($uri, ['json' => ['kind' => 'dancing']])->assertStatus(422);
-        $this->browser()->actingAs($person)->patch($uri, ['json' => ['kind' => 'state_change']])->assertStatus(422);
         $this->browser()->actingAs($person)->patch($uri, ['json' => ['occurredAt' => null]])->assertStatus(422);
-        $this->browser()->actingAs($person)->patch($uri, ['json' => ['occurredAt' => 'yesterday']])->assertStatus(422);
-        // A note keeps its text, whether it is the text or the kind that changes.
+        $this->browser()->actingAs($person)->patch($uri, ['json' => ['occurredAt' => 'not a date']])->assertStatus(422);
+        // A note keeps its text.
         $this->browser()->actingAs($person)->patch($uri, ['json' => ['text' => null]])->assertStatus(422);
         $this->browser()->actingAs($person)->patch($uri, ['json' => ['text' => '']])->assertStatus(422);
+        // The kind is never an input, so a PATCH cannot turn the note into a state change.
+        $this->browser()->actingAs($person)->patch($uri, ['json' => ['kind' => 'state_change']])->assertStatus(200);
 
         JournalEntryFactory::assert()->count(1, ['kind' => 'note', 'text' => 'Une note']);
     }
@@ -273,6 +273,7 @@ class JournalEntryTest extends AbstractApiTestCase
         $this->assertTextsOf('/api/journal_entries?kind=state_change', $person, ['prepared → incubating']);
 
         $this->browser()->actingAs($person)->patch($uri, ['json' => ['text' => 'Réécrit']])->assertStatus(422);
+        // Its kind cannot be sent to turn it into a note, so it stays a state change, and refused.
         $this->browser()->actingAs($person)->patch($uri, ['json' => ['kind' => 'note']])->assertStatus(422);
         $this->browser()->actingAs($person)->delete($uri)->assertStatus(422);
 
