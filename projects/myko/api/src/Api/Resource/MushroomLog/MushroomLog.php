@@ -1,0 +1,95 @@
+<?php
+
+namespace App\Api\Resource\MushroomLog;
+
+use ApiPlatform\Doctrine\Orm\Filter\ExactFilter;
+use ApiPlatform\Doctrine\Orm\Filter\PartialSearchFilter;
+use ApiPlatform\Doctrine\Orm\State\Options;
+use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Delete;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Patch;
+use ApiPlatform\Metadata\Post;
+use ApiPlatform\Metadata\QueryParameter;
+use App\Api\Resource\MushroomLog\Dto\MushroomLogPatch;
+use App\Api\Resource\MushroomLog\Dto\MushroomLogPost;
+use App\Entity\MushroomLog as MushroomLogEntity;
+use Lychen\Api\Trait\CreatedAtTrait;
+use Lychen\Api\Trait\UpdatedAtTrait;
+use Lychen\Api\Trait\UuidIdentifierTrait;
+use Lychen\Api\Transform\RelationToUuid;
+use Symfony\Component\ObjectMapper\Attribute\Map;
+use Symfony\Component\Serializer\Attribute\Context;
+use Symfony\Component\Serializer\Normalizer\DateTimeNormalizer;
+use Symfony\Component\Uid\Uuid;
+use Symfony\Component\Validator\Constraints as Assert;
+
+/**
+ * The API representation of a MushroomLog entity.
+ *
+ * A log belongs to the owner of its zone: a person only reaches the logs of their own zones
+ * (MushroomLogOwnerExtension), another person's log answers 404. The zone and the wood species
+ * are exposed and written by uuid. The state is read-only: the workflow moves it.
+ */
+#[ApiResource(
+    stateOptions: new Options(entityClass: MushroomLogEntity::class),
+    order: ['label' => 'ASC'],
+)]
+#[Get]
+#[GetCollection(
+    parameters: [
+        // An empty value is not ignored by ExactFilter: without NotBlank it reaches the database.
+        'zone' => new QueryParameter(
+            filter: new ExactFilter(),
+            property: 'zone.uuid',
+            constraints: [new Assert\NotBlank(allowNull: true), new Assert\Uuid()],
+            description: 'Filter by zone uuid',
+        ),
+        'woodSpecies' => new QueryParameter(
+            filter: new ExactFilter(),
+            property: 'woodSpecies.uuid',
+            constraints: [new Assert\NotBlank(allowNull: true), new Assert\Uuid()],
+            description: 'Filter by wood species uuid',
+        ),
+        'state' => new QueryParameter(filter: new ExactFilter(), property: 'state', description: 'Filter by state'),
+        'label' => new QueryParameter(filter: new PartialSearchFilter(), property: 'label', description: 'Search in the label'),
+    ],
+)]
+#[Post(input: MushroomLogPost::class, collectDenormalizationErrors: true)]
+#[Patch(input: MushroomLogPatch::class, collectDenormalizationErrors: true)]
+// A deletion needs no representation: skip mapping the entity to the resource and back.
+#[Delete(map: false)]
+#[Map(source: MushroomLogEntity::class)]
+final class MushroomLog
+{
+    use UuidIdentifierTrait;
+    use CreatedAtTrait;
+    use UpdatedAtTrait;
+
+    public ?string $label = null;
+
+    // A day (YYYY-MM-DD).
+    #[Context([DateTimeNormalizer::FORMAT_KEY => 'Y-m-d'])]
+    public ?\DateTimeImmutable $cutAt = null;
+
+    public ?int $diameterCm = null;
+
+    public ?int $lengthCm = null;
+
+    public ?string $notes = null;
+
+    public ?string $state = null;
+
+    /**
+     * ManyToOne: the uuid of the log's zone.
+     */
+    #[Map(source: 'zone', transform: RelationToUuid::class)]
+    public ?Uuid $zone = null;
+
+    /**
+     * ManyToOne: the uuid of the log's wood species, if known.
+     */
+    #[Map(source: 'woodSpecies', transform: RelationToUuid::class)]
+    public ?Uuid $woodSpecies = null;
+}

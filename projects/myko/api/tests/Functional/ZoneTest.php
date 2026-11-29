@@ -2,6 +2,7 @@
 
 namespace App\Tests\Functional;
 
+use App\Factory\MushroomLogFactory;
 use App\Factory\PersonFactory;
 use App\Factory\ZoneFactory;
 use Lychen\Test\AbstractApiTestCase;
@@ -171,5 +172,24 @@ class ZoneTest extends AbstractApiTestCase
             ->assertStatus(204);
 
         ZoneFactory::assert()->count(1);
+    }
+
+    public function testDeleteIsRefusedWhileTheZoneHoldsLogs(): void
+    {
+        $person = PersonFactory::createOne();
+        $zone = ZoneFactory::createOne(['owner' => $person]);
+        $log = MushroomLogFactory::createOne(['zone' => $zone]);
+        $uri = '/api/zones/'.$zone->getUuid();
+
+        $this->browser()->actingAs($person)->delete($uri)->assertStatus(409);
+
+        ZoneFactory::assert()->count(1);
+        MushroomLogFactory::assert()->count(1);
+
+        // Once the log is gone, so can the zone.
+        $this->browser()->actingAs($person)->delete('/api/mushroom_logs/'.$log->getUuid())->assertStatus(204);
+        $this->browser()->actingAs($person)->delete($uri)->assertStatus(204);
+
+        ZoneFactory::assert()->empty();
     }
 }

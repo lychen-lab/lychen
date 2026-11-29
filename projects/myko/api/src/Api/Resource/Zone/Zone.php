@@ -11,6 +11,7 @@ use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use App\Api\Resource\Zone\Dto\ZonePatch;
 use App\Api\Resource\Zone\Dto\ZonePost;
+use App\Api\State\ZoneDeleteProcessor;
 use App\Entity\Zone as ZoneEntity;
 use Lychen\Api\Trait\CreatedAtTrait;
 use Lychen\Api\Trait\UpdatedAtTrait;
@@ -22,7 +23,7 @@ use Symfony\Component\ObjectMapper\Attribute\Map;
  *
  * A person only reaches their own zones (ZoneOwnerExtension): another person's answers
  * 404. The owner is the person who creates the zone (ZoneLinkOwnerListener), never part
- * of an input.
+ * of an input. A zone that still holds mushroom logs cannot be deleted (ZoneDeleteProcessor).
  */
 #[ApiResource(
     stateOptions: new Options(entityClass: ZoneEntity::class),
@@ -32,7 +33,7 @@ use Symfony\Component\ObjectMapper\Attribute\Map;
 #[Post(input: ZonePost::class, collectDenormalizationErrors: true)]
 #[Patch(input: ZonePatch::class, collectDenormalizationErrors: true)]
 // A deletion needs no representation: skip mapping the entity to the resource and back.
-#[Delete(map: false)]
+#[Delete(map: false, processor: ZoneDeleteProcessor::class)]
 #[Map(source: ZoneEntity::class)]
 final class Zone
 {
