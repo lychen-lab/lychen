@@ -5,6 +5,77 @@ export type ClientOptions = {
 };
 
 /**
+ * Unprocessable entity
+ */
+export type ConstraintViolation = {
+    status?: number;
+    violations?: Array<{
+        /**
+         * The property path of the violation
+         */
+        propertyPath: string;
+        /**
+         * The message associated with the violation
+         */
+        message: string;
+        /**
+         * The code of the violation
+         */
+        code?: string;
+        /**
+         * An extra hint to understand the violation
+         */
+        hint?: string;
+        /**
+         * The serialized payload of the violation
+         */
+        payload?: {
+            [key: string]: unknown;
+        };
+    }>;
+    readonly detail?: string;
+    readonly type?: string;
+    readonly title?: string | null;
+    readonly instance?: string | null;
+};
+
+/**
+ * Unprocessable entity
+ */
+export type ConstraintViolationJsonld = HydraItemBaseSchema & {
+    status?: number;
+    violations?: Array<{
+        /**
+         * The property path of the violation
+         */
+        propertyPath: string;
+        /**
+         * The message associated with the violation
+         */
+        message: string;
+        /**
+         * The code of the violation
+         */
+        code?: string;
+        /**
+         * An extra hint to understand the violation
+         */
+        hint?: string;
+        /**
+         * The serialized payload of the violation
+         */
+        payload?: {
+            [key: string]: unknown;
+        };
+    }>;
+    readonly detail?: string;
+    readonly description?: string;
+    readonly type?: string;
+    readonly title?: string | null;
+    readonly instance?: string | null;
+};
+
+/**
  * A representation of common errors.
  */
 export type Error = {
@@ -103,6 +174,107 @@ export type WoodSpeciesJsonld = HydraItemBaseSchema & {
     scientificName?: string | null;
     uuid?: string | null;
     code?: string | null;
+};
+
+/**
+ * The API representation of a Zone entity.
+ *
+ * A person only reaches their own zones (ZoneOwnerExtension): another person's answers
+ * 404. The owner is the person who creates the zone (ZoneLinkOwnerListener), never part
+ * of an input.
+ */
+export type ZoneZonePatchJsonMergePatch = {
+    name?: string;
+    description?: string | null;
+};
+
+/**
+ * The API representation of a Zone entity.
+ *
+ * A person only reaches their own zones (ZoneOwnerExtension): another person's answers
+ * 404. The owner is the person who creates the zone (ZoneLinkOwnerListener), never part
+ * of an input.
+ */
+export type ZoneZonePost = {
+    name: string;
+    description?: string | null;
+};
+
+/**
+ * The API representation of a Zone entity.
+ *
+ * A person only reaches their own zones (ZoneOwnerExtension): another person's answers
+ * 404. The owner is the person who creates the zone (ZoneLinkOwnerListener), never part
+ * of an input.
+ */
+export type ZoneJsonld = HydraItemBaseSchema & {
+    name?: string | null;
+    description?: string | null;
+    uuid?: string | null;
+    createdAt?: string | null;
+    updatedAt?: string | null;
+};
+
+/**
+ * Unprocessable entity
+ */
+export type ConstraintViolationWritable = {
+    status?: number;
+    violations?: Array<{
+        /**
+         * The property path of the violation
+         */
+        propertyPath: string;
+        /**
+         * The message associated with the violation
+         */
+        message: string;
+        /**
+         * The code of the violation
+         */
+        code?: string;
+        /**
+         * An extra hint to understand the violation
+         */
+        hint?: string;
+        /**
+         * The serialized payload of the violation
+         */
+        payload?: {
+            [key: string]: unknown;
+        };
+    }>;
+};
+
+/**
+ * Unprocessable entity
+ */
+export type ConstraintViolationJsonldWritable = HydraItemBaseSchema & {
+    status?: number;
+    violations?: Array<{
+        /**
+         * The property path of the violation
+         */
+        propertyPath: string;
+        /**
+         * The message associated with the violation
+         */
+        message: string;
+        /**
+         * The code of the violation
+         */
+        code?: string;
+        /**
+         * An extra hint to understand the violation
+         */
+        hint?: string;
+        /**
+         * The serialized payload of the violation
+         */
+        payload?: {
+            [key: string]: unknown;
+        };
+    }>;
 };
 
 /**
@@ -240,3 +412,167 @@ export type ApiWoodSpeciesUuidGetResponses = {
 };
 
 export type ApiWoodSpeciesUuidGetResponse = ApiWoodSpeciesUuidGetResponses[keyof ApiWoodSpeciesUuidGetResponses];
+
+export type ApiZonesGetCollectionData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * The collection page number
+         */
+        page?: number;
+        /**
+         * The number of items per page
+         */
+        itemsPerPage?: number;
+        /**
+         * Enable or disable pagination
+         */
+        pagination?: boolean;
+    };
+    url: '/api/zones';
+};
+
+export type ApiZonesGetCollectionResponses = {
+    /**
+     * Zone.jsonld collection.
+     */
+    200: HydraCollectionBaseSchema & {
+        member: Array<ZoneJsonld>;
+    };
+};
+
+export type ApiZonesGetCollectionResponse = ApiZonesGetCollectionResponses[keyof ApiZonesGetCollectionResponses];
+
+export type ApiZonesPostData = {
+    /**
+     * The new Zone resource
+     */
+    body: ZoneZonePost;
+    path?: never;
+    query?: never;
+    url: '/api/zones';
+};
+
+export type ApiZonesPostErrors = {
+    /**
+     * Invalid input
+     */
+    400: ErrorJsonld;
+    /**
+     * An error occurred
+     */
+    422: ConstraintViolationJsonld;
+};
+
+export type ApiZonesPostError = ApiZonesPostErrors[keyof ApiZonesPostErrors];
+
+export type ApiZonesPostResponses = {
+    /**
+     * Zone resource created
+     */
+    201: ZoneJsonld;
+};
+
+export type ApiZonesPostResponse = ApiZonesPostResponses[keyof ApiZonesPostResponses];
+
+export type ApiZonesUuidDeleteData = {
+    body?: never;
+    path: {
+        /**
+         * Zone identifier
+         */
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/zones/{uuid}';
+};
+
+export type ApiZonesUuidDeleteErrors = {
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+};
+
+export type ApiZonesUuidDeleteError = ApiZonesUuidDeleteErrors[keyof ApiZonesUuidDeleteErrors];
+
+export type ApiZonesUuidDeleteResponses = {
+    /**
+     * Zone resource deleted
+     */
+    204: void;
+};
+
+export type ApiZonesUuidDeleteResponse = ApiZonesUuidDeleteResponses[keyof ApiZonesUuidDeleteResponses];
+
+export type ApiZonesUuidGetData = {
+    body?: never;
+    path: {
+        /**
+         * Zone identifier
+         */
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/zones/{uuid}';
+};
+
+export type ApiZonesUuidGetErrors = {
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+};
+
+export type ApiZonesUuidGetError = ApiZonesUuidGetErrors[keyof ApiZonesUuidGetErrors];
+
+export type ApiZonesUuidGetResponses = {
+    /**
+     * Zone resource
+     */
+    200: ZoneJsonld;
+};
+
+export type ApiZonesUuidGetResponse = ApiZonesUuidGetResponses[keyof ApiZonesUuidGetResponses];
+
+export type ApiZonesUuidPatchData = {
+    /**
+     * The updated Zone resource
+     */
+    body: ZoneZonePatchJsonMergePatch;
+    path: {
+        /**
+         * Zone identifier
+         */
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/zones/{uuid}';
+};
+
+export type ApiZonesUuidPatchErrors = {
+    /**
+     * Invalid input
+     */
+    400: ErrorJsonld;
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+    /**
+     * An error occurred
+     */
+    422: ConstraintViolationJsonld;
+};
+
+export type ApiZonesUuidPatchError = ApiZonesUuidPatchErrors[keyof ApiZonesUuidPatchErrors];
+
+export type ApiZonesUuidPatchResponses = {
+    /**
+     * Zone resource updated
+     */
+    200: ZoneJsonld;
+};
+
+export type ApiZonesUuidPatchResponse = ApiZonesUuidPatchResponses[keyof ApiZonesUuidPatchResponses];

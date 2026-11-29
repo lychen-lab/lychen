@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { ApiFungusSpeciesGetCollectionData, ApiFungusSpeciesGetCollectionResponses, ApiFungusSpeciesUuidGetData, ApiFungusSpeciesUuidGetErrors, ApiFungusSpeciesUuidGetResponses, ApiWoodSpeciesGetCollectionData, ApiWoodSpeciesGetCollectionResponses, ApiWoodSpeciesUuidGetData, ApiWoodSpeciesUuidGetErrors, ApiWoodSpeciesUuidGetResponses } from './types.gen';
+import type { ApiFungusSpeciesGetCollectionData, ApiFungusSpeciesGetCollectionResponses, ApiFungusSpeciesUuidGetData, ApiFungusSpeciesUuidGetErrors, ApiFungusSpeciesUuidGetResponses, ApiWoodSpeciesGetCollectionData, ApiWoodSpeciesGetCollectionResponses, ApiWoodSpeciesUuidGetData, ApiWoodSpeciesUuidGetErrors, ApiWoodSpeciesUuidGetResponses, ApiZonesGetCollectionData, ApiZonesGetCollectionResponses, ApiZonesPostData, ApiZonesPostErrors, ApiZonesPostResponses, ApiZonesUuidDeleteData, ApiZonesUuidDeleteErrors, ApiZonesUuidDeleteResponses, ApiZonesUuidGetData, ApiZonesUuidGetErrors, ApiZonesUuidGetResponses, ApiZonesUuidPatchData, ApiZonesUuidPatchErrors, ApiZonesUuidPatchResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -106,6 +106,79 @@ export class MykoApi extends HeyApiClient {
             security: [{ name: 'Authorization', type: 'apiKey' }],
             url: '/api/wood_species/{uuid}',
             ...options
+        });
+    }
+    
+    /**
+     * Retrieves the collection of Zone resources.
+     *
+     * Retrieves the collection of Zone resources.
+     */
+    public apiZonesGetCollection<ThrowOnError extends boolean = false>(options?: Options<ApiZonesGetCollectionData, ThrowOnError>): RequestResult<ApiZonesGetCollectionResponses, unknown, ThrowOnError> {
+        return (options?.client ?? this.client).get<ApiZonesGetCollectionResponses, unknown, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/zones',
+            ...options
+        });
+    }
+    
+    /**
+     * Creates a Zone resource.
+     *
+     * Creates a Zone resource.
+     */
+    public apiZonesPost<ThrowOnError extends boolean = false>(options: Options<ApiZonesPostData, ThrowOnError>): RequestResult<ApiZonesPostResponses, ApiZonesPostErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<ApiZonesPostResponses, ApiZonesPostErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/zones',
+            ...options,
+            headers: {
+                'Content-Type': 'application/ld+json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Removes the Zone resource.
+     *
+     * Removes the Zone resource.
+     */
+    public apiZonesUuidDelete<ThrowOnError extends boolean = false>(options: Options<ApiZonesUuidDeleteData, ThrowOnError>): RequestResult<ApiZonesUuidDeleteResponses, ApiZonesUuidDeleteErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<ApiZonesUuidDeleteResponses, ApiZonesUuidDeleteErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/zones/{uuid}',
+            ...options
+        });
+    }
+    
+    /**
+     * Retrieves a Zone resource.
+     *
+     * Retrieves a Zone resource.
+     */
+    public apiZonesUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiZonesUuidGetData, ThrowOnError>): RequestResult<ApiZonesUuidGetResponses, ApiZonesUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiZonesUuidGetResponses, ApiZonesUuidGetErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/zones/{uuid}',
+            ...options
+        });
+    }
+    
+    /**
+     * Updates the Zone resource.
+     *
+     * Updates the Zone resource.
+     */
+    public apiZonesUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiZonesUuidPatchData, ThrowOnError>): RequestResult<ApiZonesUuidPatchResponses, ApiZonesUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiZonesUuidPatchResponses, ApiZonesUuidPatchErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/zones/{uuid}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/merge-patch+json',
+                ...options.headers
+            }
         });
     }
 }
