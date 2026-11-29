@@ -28,7 +28,7 @@ deployment. None of them is needed by the tests (`.env.test`, `actingAs()`).
 | `SENTRY_DSN`                                 | Error reporting, production only.                                                                                                                                                    |
 | `ZITADEL_DOMAIN`                             | Zitadel instance that issues the users' tokens.                                                                                                                                      |
 | `ZITADEL_CLIENT_ID`, `ZITADEL_CLIENT_SECRET` | The API's Zitadel application (token introspection).                                                                                                                                 |
-| `ZITADEL_MTOM_PAT`                           | Personal access token of the machine user that reads Zitadel users.                                                                                                                  |
+| `ZITADEL_MTOM_PAT`                           | Personal access token of the machine user (Org Owner) that reads Zitadel users and, in dev, creates the shared test accounts (`TestAccountFixtures`, skipped when empty).            |
 
 ## App (`projects/myko/app`, moon id `myko-app`)
 
