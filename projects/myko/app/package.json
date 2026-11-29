@@ -11,11 +11,13 @@
   },
   "dependencies": {
     "@lychen/css-core": "workspace:*",
+    "@lychen/typescript-front-model-business": "workspace:*",
     "@lychen/typescript-myko": "workspace:*",
     "@lychen/vue-color-scheme": "workspace:*",
     "@lychen/vue-components-core": "workspace:*",
     "@lychen/vue-i18n": "workspace:*",
     "@lychen/vue-icons": "workspace:*",
+    "@lychen/vue-myko": "workspace:*",
     "@lychen/vue-myko-api": "workspace:*",
     "@lychen/vue-zitadel": "workspace:*",
     "@tanstack/vue-query": "^5.108.4",
