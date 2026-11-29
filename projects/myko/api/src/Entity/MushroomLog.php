@@ -3,21 +3,27 @@
 namespace App\Entity;
 
 use App\Repository\MushroomLogRepository;
-use App\Validator\UniqueLabelPerOwner;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Lychen\UtilModel\Abstract\AbstractIdOrmAndUuidApiIdentified;
 use Lychen\UtilModel\Trait\CreatedAtTrait;
 use Lychen\UtilModel\Trait\UpdatedAtTrait;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
 /**
  * A mushroom log (bûche), always in a zone. It has no owner of its own: it belongs to the owner
- * of its zone, so every query reaches it through the zone. Its label is unique per owner
- * (UniqueLabelPerOwner). The workflow moves its state: a log starts prepared.
+ * of its zone, so every query reaches it through the zone. Its label is unique per owner, not per
+ * zone (UniqueEntity, checked once the input DTO is mapped onto the entity). The workflow moves
+ * its state: a log starts prepared.
  */
 #[ORM\Entity(repositoryClass: MushroomLogRepository::class)]
 #[ORM\HasLifecycleCallbacks]
-#[UniqueLabelPerOwner]
+#[UniqueEntity(
+    fields: ['label', 'zone'],
+    message: 'You already have a mushroom log with this label.',
+    errorPath: 'label',
+    repositoryMethod: 'findByLabelOfZoneOwner',
+)]
 class MushroomLog extends AbstractIdOrmAndUuidApiIdentified
 {
     use CreatedAtTrait;

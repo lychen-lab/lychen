@@ -15,7 +15,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 /**
  * Body of POST /api/mushroom_logs. The zone and the wood species take their uuid, as Strain's
  * species. The zone must be one of the current person's. The state is not an input: a log
- * starts prepared. The label's uniqueness is checked on the entity, once mapped.
+ * starts prepared. The label's uniqueness is checked on the entity (UniqueEntity), once mapped.
  */
 #[Map(target: MushroomLog::class)]
 final class MushroomLogPost
@@ -33,7 +33,7 @@ final class MushroomLogPost
     #[Map(transform: UuidToEntity::class)]
     public ?Uuid $woodSpecies = null;
 
-    // A day (YYYY-MM-DD), read strictly: no time and no timezone.
+    // A day (YYYY-MM-DD): a time or a timezone is a 422.
     #[Context([DateTimeNormalizer::FORMAT_KEY => '!Y-m-d'])]
     public ?\DateTimeImmutable $cutAt = null;
 

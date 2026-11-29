@@ -2,6 +2,7 @@
 
 namespace App\Tests\Security;
 
+use App\Factory\MushroomLogFactory;
 use App\Factory\PersonFactory;
 use App\Factory\ZoneFactory;
 use Lychen\Test\AbstractApiTestCase;
@@ -38,7 +39,10 @@ class ZoneSecurityTest extends AbstractApiTestCase
     {
         $alice = PersonFactory::createOne();
         $bob = PersonFactory::createOne();
-        $uri = '/api/zones/'.ZoneFactory::createOne(['owner' => $alice, 'name' => 'Sous-bois'])->getUuid();
+        $zone = ZoneFactory::createOne(['owner' => $alice, 'name' => 'Sous-bois']);
+        // Holding a log must not turn the deletion's 404 into a 409, which would reveal the zone.
+        MushroomLogFactory::createOne(['zone' => $zone]);
+        $uri = '/api/zones/'.$zone->getUuid();
 
         $this->browser()->actingAs($bob)->get($uri)->assertStatus(404);
         $this->browser()->actingAs($bob)->patch($uri, ['json' => ['name' => 'Piraté']])->assertStatus(404);

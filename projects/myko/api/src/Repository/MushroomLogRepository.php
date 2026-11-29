@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\Entity\MushroomLog;
+use App\Entity\Zone;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -17,22 +18,22 @@ class MushroomLogRepository extends ServiceEntityRepository
     }
 
     /**
-     * Whether another log of the same owner (the owner of the zone) already has this label.
+     * The logs of the owner of the zone that have the label: the repository method of the
+     * entity's UniqueEntity, which would otherwise look for the label in the zone only.
+     *
+     * @param array{label: string, zone: Zone} $criteria
+     *
+     * @return list<MushroomLog>
      */
-    public function labelIsTaken(MushroomLog $log): bool
+    public function findByLabelOfZoneOwner(array $criteria): array
     {
-        $query = $this->createQueryBuilder('log')
-            ->select('COUNT(log.id)')
+        return $this->createQueryBuilder('log')
             ->join('log.zone', 'zone')
             ->where('log.label = :label')
             ->andWhere('zone.owner = :owner')
-            ->setParameter('label', $log->getLabel())
-            ->setParameter('owner', $log->getZone()->getOwner());
-
-        if (null !== $log->getId()) {
-            $query->andWhere('log.id != :id')->setParameter('id', $log->getId());
-        }
-
-        return 0 < (int) $query->getQuery()->getSingleScalarResult();
+            ->setParameter('label', $criteria['label'])
+            ->setParameter('owner', $criteria['zone']->getOwner())
+            ->getQuery()
+            ->getResult();
     }
 }

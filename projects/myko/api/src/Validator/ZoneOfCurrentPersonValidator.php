@@ -4,7 +4,7 @@ namespace App\Validator;
 
 use App\Entity\Person;
 use App\Entity\Zone;
-use Lychen\Api\Doctrine\UuidEntityFinder;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
@@ -13,7 +13,7 @@ use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 final class ZoneOfCurrentPersonValidator extends ConstraintValidator
 {
     public function __construct(
-        private readonly UuidEntityFinder $finder,
+        private readonly EntityManagerInterface $entityManager,
         private readonly Security $security,
     ) {
     }
@@ -30,14 +30,12 @@ final class ZoneOfCurrentPersonValidator extends ConstraintValidator
         }
 
         $person = $this->security->getUser();
-        $zone = $this->finder->findByUuids(Zone::class, [$value])[UuidEntityFinder::key($value) ?? ''] ?? null;
-
-        if ($person instanceof Person && $zone?->getOwner()?->getId() === $person->getId()) {
+        if ($person instanceof Person && null !== $this->entityManager->getRepository(Zone::class)->findOneBy(['uuid' => $value, 'owner' => $person])) {
             return;
         }
 
         $this->context->buildViolation($constraint->message)
-            ->setParameter('{{ uuid }}', UuidEntityFinder::key($value) ?? get_debug_type($value))
+            ->setParameter('{{ uuid }}', (string) $value)
             ->setInvalidValue($value)
             ->addViolation();
     }
