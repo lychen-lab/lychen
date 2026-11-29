@@ -32,7 +32,8 @@ use Symfony\Component\Validator\Constraints as Assert;
  *
  * A log belongs to the owner of its zone: a person only reaches the logs of their own zones
  * (MushroomLogOwnerExtension), another person's log answers 404. The zone and the wood species
- * are exposed and written by uuid.
+ * are exposed and written by uuid. Its inoculation and that inoculation's strain are exposed
+ * by uuid, read-only: an Inoculation of its own creates or deletes them.
  *
  * The state is read-only: MushroomLogWorkflow moves it. Its exposed transitions are one PATCH
  * each, with no body (/api/mushroom_logs/{uuid}/start_fruiting, /retire), handled by lychen/api's
@@ -57,6 +58,18 @@ use Symfony\Component\Validator\Constraints as Assert;
             property: 'woodSpecies.uuid',
             constraints: [new Assert\NotBlank(allowNull: true), new Assert\Uuid()],
             description: 'Filter by wood species uuid',
+        ),
+        'inoculation.strain' => new QueryParameter(
+            filter: new ExactFilter(),
+            property: 'inoculation.strain.uuid',
+            constraints: [new Assert\NotBlank(allowNull: true), new Assert\Uuid()],
+            description: 'Filter by the strain uuid of the inoculation',
+        ),
+        'inoculation.strain.fungusSpecies' => new QueryParameter(
+            filter: new ExactFilter(),
+            property: 'inoculation.strain.fungusSpecies.uuid',
+            constraints: [new Assert\NotBlank(allowNull: true), new Assert\Uuid()],
+            description: 'Filter by the fungus species uuid of the inoculation\'s strain',
         ),
         'state' => new QueryParameter(filter: new ExactFilter(), property: 'state', description: 'Filter by state'),
         'label' => new QueryParameter(filter: new PartialSearchFilter(), property: 'label', description: 'Search in the label'),
@@ -114,4 +127,17 @@ final class MushroomLog
      */
     #[Map(source: 'woodSpecies', transform: RelationToUuid::class)]
     public ?Uuid $woodSpecies = null;
+
+    /**
+     * OneToOne: the uuid of the log's inoculation, null until it is inoculated. Read-only:
+     * POST /api/inoculations creates it.
+     */
+    #[Map(source: 'inoculation', transform: RelationToUuid::class)]
+    public ?Uuid $inoculation = null;
+
+    /**
+     * The uuid of the strain of the log's inoculation, null until it is inoculated. Read-only.
+     */
+    #[Map(source: 'strain', transform: RelationToUuid::class)]
+    public ?Uuid $strain = null;
 }

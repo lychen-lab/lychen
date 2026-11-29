@@ -55,6 +55,10 @@ class MushroomLog extends AbstractIdOrmAndUuidApiIdentified
     #[ORM\ManyToOne]
     private ?WoodSpecies $woodSpecies = null;
 
+    // Set by Inoculation::setMushroomLog(), the owning side.
+    #[ORM\OneToOne(mappedBy: 'mushroomLog')]
+    private ?Inoculation $inoculation = null;
+
     public function getLabel(): string
     {
         return $this->label;
@@ -150,5 +154,23 @@ class MushroomLog extends AbstractIdOrmAndUuidApiIdentified
         $this->woodSpecies = $woodSpecies;
 
         return $this;
+    }
+
+    public function getInoculation(): ?Inoculation
+    {
+        return $this->inoculation;
+    }
+
+    public function setInoculation(?Inoculation $inoculation): static
+    {
+        $this->inoculation = $inoculation;
+
+        return $this;
+    }
+
+    // The strain of the log's inoculation, if inoculated: exposed on the log.
+    public function getStrain(): ?Strain
+    {
+        return $this->inoculation?->getStrain();
     }
 }
