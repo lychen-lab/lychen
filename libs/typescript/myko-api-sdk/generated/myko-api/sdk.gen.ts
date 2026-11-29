@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { ApiFungusSpeciesGetCollectionData, ApiFungusSpeciesGetCollectionResponses, ApiFungusSpeciesUuidGetData, ApiFungusSpeciesUuidGetErrors, ApiFungusSpeciesUuidGetResponses, ApiWoodSpeciesGetCollectionData, ApiWoodSpeciesGetCollectionResponses, ApiWoodSpeciesUuidGetData, ApiWoodSpeciesUuidGetErrors, ApiWoodSpeciesUuidGetResponses, ApiZonesGetCollectionData, ApiZonesGetCollectionResponses, ApiZonesPostData, ApiZonesPostErrors, ApiZonesPostResponses, ApiZonesUuidDeleteData, ApiZonesUuidDeleteErrors, ApiZonesUuidDeleteResponses, ApiZonesUuidGetData, ApiZonesUuidGetErrors, ApiZonesUuidGetResponses, ApiZonesUuidPatchData, ApiZonesUuidPatchErrors, ApiZonesUuidPatchResponses } from './types.gen';
+import type { ApiFungusSpeciesGetCollectionData, ApiFungusSpeciesGetCollectionResponses, ApiFungusSpeciesUuidGetData, ApiFungusSpeciesUuidGetErrors, ApiFungusSpeciesUuidGetResponses, ApiStrainsGetCollectionData, ApiStrainsGetCollectionResponses, ApiStrainsPostData, ApiStrainsPostErrors, ApiStrainsPostResponses, ApiStrainsUuidDeleteData, ApiStrainsUuidDeleteErrors, ApiStrainsUuidDeleteResponses, ApiStrainsUuidGetData, ApiStrainsUuidGetErrors, ApiStrainsUuidGetResponses, ApiStrainsUuidPatchData, ApiStrainsUuidPatchErrors, ApiStrainsUuidPatchResponses, ApiWoodSpeciesGetCollectionData, ApiWoodSpeciesGetCollectionResponses, ApiWoodSpeciesUuidGetData, ApiWoodSpeciesUuidGetErrors, ApiWoodSpeciesUuidGetResponses, ApiZonesGetCollectionData, ApiZonesGetCollectionResponses, ApiZonesPostData, ApiZonesPostErrors, ApiZonesPostResponses, ApiZonesUuidDeleteData, ApiZonesUuidDeleteErrors, ApiZonesUuidDeleteResponses, ApiZonesUuidGetData, ApiZonesUuidGetErrors, ApiZonesUuidGetResponses, ApiZonesUuidPatchData, ApiZonesUuidPatchErrors, ApiZonesUuidPatchResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -80,6 +80,79 @@ export class MykoApi extends HeyApiClient {
             security: [{ name: 'Authorization', type: 'apiKey' }],
             url: '/api/fungus_species/{uuid}',
             ...options
+        });
+    }
+    
+    /**
+     * Retrieves the collection of Strain resources.
+     *
+     * Retrieves the collection of Strain resources.
+     */
+    public apiStrainsGetCollection<ThrowOnError extends boolean = false>(options?: Options<ApiStrainsGetCollectionData, ThrowOnError>): RequestResult<ApiStrainsGetCollectionResponses, unknown, ThrowOnError> {
+        return (options?.client ?? this.client).get<ApiStrainsGetCollectionResponses, unknown, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/strains',
+            ...options
+        });
+    }
+    
+    /**
+     * Creates a Strain resource.
+     *
+     * Creates a Strain resource.
+     */
+    public apiStrainsPost<ThrowOnError extends boolean = false>(options: Options<ApiStrainsPostData, ThrowOnError>): RequestResult<ApiStrainsPostResponses, ApiStrainsPostErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<ApiStrainsPostResponses, ApiStrainsPostErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/strains',
+            ...options,
+            headers: {
+                'Content-Type': 'application/ld+json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Removes the Strain resource.
+     *
+     * Removes the Strain resource.
+     */
+    public apiStrainsUuidDelete<ThrowOnError extends boolean = false>(options: Options<ApiStrainsUuidDeleteData, ThrowOnError>): RequestResult<ApiStrainsUuidDeleteResponses, ApiStrainsUuidDeleteErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<ApiStrainsUuidDeleteResponses, ApiStrainsUuidDeleteErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/strains/{uuid}',
+            ...options
+        });
+    }
+    
+    /**
+     * Retrieves a Strain resource.
+     *
+     * Retrieves a Strain resource.
+     */
+    public apiStrainsUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiStrainsUuidGetData, ThrowOnError>): RequestResult<ApiStrainsUuidGetResponses, ApiStrainsUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiStrainsUuidGetResponses, ApiStrainsUuidGetErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/strains/{uuid}',
+            ...options
+        });
+    }
+    
+    /**
+     * Updates the Strain resource.
+     *
+     * Updates the Strain resource.
+     */
+    public apiStrainsUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiStrainsUuidPatchData, ThrowOnError>): RequestResult<ApiStrainsUuidPatchResponses, ApiStrainsUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiStrainsUuidPatchResponses, ApiStrainsUuidPatchErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/strains/{uuid}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/merge-patch+json',
+                ...options.headers
+            }
         });
     }
     
