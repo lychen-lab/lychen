@@ -89,6 +89,12 @@ class HarvestTest extends AbstractApiTestCase
                 ->assertJsonMatches("length(violations[?propertyPath=='$field'])", 1);
         }
 
+        $this->browser()
+            ->actingAs($person)
+            ->post('/api/harvests', ['json' => ['weightGrams' => 3_000_000_000] + $valid])
+            ->assertStatus(422)
+            ->assertJsonMatches("length(violations[?propertyPath=='weightGrams'])", 1);
+
         foreach (['mushroomLog', 'harvestedAt', 'weightGrams'] as $field) {
             $body = $valid;
             unset($body[$field]);
@@ -108,6 +114,8 @@ class HarvestTest extends AbstractApiTestCase
         $log = (string) $harvest->getMushroomLog()->getUuid();
         $otherLog = (string) MushroomLogFactory::createOne(['zone' => ZoneFactory::createOne(['owner' => $person])])->getUuid();
         $uri = '/api/harvests/'.$harvest->getUuid();
+
+        $this->browser()->actingAs($person)->get($uri)->assertStatus(200)->assertJsonMatches('mushroomLog', $log);
 
         $this->browser()
             ->actingAs($person)
@@ -164,7 +172,9 @@ class HarvestTest extends AbstractApiTestCase
                 ->assertJsonMatches('member[*].weightGrams', $weights);
         }
 
-        $this->browser()->actingAs($person)->get('/api/harvests?mushroomLog=')->assertStatus(422);
+        foreach (['', 'not-a-uuid'] as $value) {
+            $this->browser()->actingAs($person)->get('/api/harvests?mushroomLog='.$value)->assertStatus(422);
+        }
     }
 
     public function testDeletingTheLogDeletesItsHarvests(): void

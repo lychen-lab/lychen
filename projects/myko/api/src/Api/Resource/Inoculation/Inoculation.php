@@ -30,7 +30,7 @@ use Symfony\Component\Validator\Constraints as Assert;
  * The API representation of an Inoculation entity.
  *
  * An inoculation belongs to the owner of its log's zone: a person only reaches the inoculations
- * of their own logs (InoculationOwnerExtension), another person's answers 404. The log and the
+ * of their own logs (MushroomLogChildOwnerExtension), another person's answers 404. The log and the
  * strain are exposed and written by uuid; the log cannot be changed once the inoculation is
  * created. Creating one moves its log from prepared to incubating, deleting it moves the log
  * back (InoculationPostProcessor, InoculationDeleteProcessor): 422 when the log's state does

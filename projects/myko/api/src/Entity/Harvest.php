@@ -31,7 +31,8 @@ class Harvest extends AbstractIdOrmAndUuidApiIdentified
     private \DateTimeImmutable $harvestedAt;
 
     #[ORM\Column]
-    #[Assert\Positive]
+    // Up to a tonne: more is a typing mistake, and would overflow the column.
+    #[Assert\Range(min: 1, max: 1_000_000)]
     private int $weightGrams;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]

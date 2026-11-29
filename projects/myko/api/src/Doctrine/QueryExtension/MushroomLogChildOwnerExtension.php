@@ -7,16 +7,19 @@ use ApiPlatform\Doctrine\Orm\Extension\QueryItemExtensionInterface;
 use ApiPlatform\Doctrine\Orm\Util\QueryNameGeneratorInterface;
 use ApiPlatform\Metadata\Operation;
 use App\Entity\Harvest;
+use App\Entity\Inoculation;
+use App\Entity\JournalEntry;
 use App\Entity\Person;
 use Doctrine\ORM\QueryBuilder;
 use Symfony\Bundle\SecurityBundle\Security;
 
 /**
- * Restricts harvests to those of the logs in the current person's zones (a harvest has no
- * owner of its own), for every operation: reads, updates and deletions. The restriction is
- * applied in SQL, so another person's harvest answers 404 instead of revealing that it exists.
+ * Restricts what hangs on a mushroom log (its inoculation, journal entries and harvests: they
+ * have no owner of their own) to the logs in the current person's zones, for every operation:
+ * reads, updates and deletions. The restriction is applied in SQL, so another person's item
+ * answers 404 instead of revealing that it exists.
  */
-final readonly class HarvestOwnerExtension implements QueryCollectionExtensionInterface, QueryItemExtensionInterface
+final readonly class MushroomLogChildOwnerExtension implements QueryCollectionExtensionInterface, QueryItemExtensionInterface
 {
     public function __construct(private Security $security)
     {
@@ -34,7 +37,7 @@ final readonly class HarvestOwnerExtension implements QueryCollectionExtensionIn
 
     private function restrictToOwner(QueryBuilder $queryBuilder, QueryNameGeneratorInterface $queryNameGenerator, string $resourceClass): void
     {
-        if (Harvest::class !== $resourceClass) {
+        if (!\in_array($resourceClass, [Harvest::class, Inoculation::class, JournalEntry::class], true)) {
             return;
         }
 
