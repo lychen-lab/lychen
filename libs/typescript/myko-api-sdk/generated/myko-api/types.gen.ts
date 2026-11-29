@@ -168,6 +168,54 @@ export type HydraItemBaseSchema = {
 };
 
 /**
+ * The API representation of a Strain entity.
+ *
+ * A person only reaches their own strains (StrainOwnerExtension): another person's answers
+ * 404. The owner is the person who creates the strain (StrainLinkOwnerListener), never part
+ * of an input. The fungus species is exposed and written by uuid, as Flora's relations.
+ */
+export type StrainStrainPatchJsonMergePatch = {
+    fungusSpecies?: string;
+    name?: string;
+    supplier?: string | null;
+    notes?: string | null;
+};
+
+/**
+ * The API representation of a Strain entity.
+ *
+ * A person only reaches their own strains (StrainOwnerExtension): another person's answers
+ * 404. The owner is the person who creates the strain (StrainLinkOwnerListener), never part
+ * of an input. The fungus species is exposed and written by uuid, as Flora's relations.
+ */
+export type StrainStrainPost = {
+    fungusSpecies: string;
+    name: string;
+    supplier?: string | null;
+    notes?: string | null;
+};
+
+/**
+ * The API representation of a Strain entity.
+ *
+ * A person only reaches their own strains (StrainOwnerExtension): another person's answers
+ * 404. The owner is the person who creates the strain (StrainLinkOwnerListener), never part
+ * of an input. The fungus species is exposed and written by uuid, as Flora's relations.
+ */
+export type StrainJsonld = HydraItemBaseSchema & {
+    name?: string | null;
+    supplier?: string | null;
+    notes?: string | null;
+    /**
+     * ManyToOne: the uuid of the strain's fungus species.
+     */
+    fungusSpecies?: string | null;
+    uuid?: string | null;
+    createdAt?: string | null;
+    updatedAt?: string | null;
+};
+
+/**
  * The API representation of a WoodSpecies entity: reference data, read-only.
  */
 export type WoodSpeciesJsonld = HydraItemBaseSchema & {
@@ -351,6 +399,178 @@ export type ApiFungusSpeciesUuidGetResponses = {
 };
 
 export type ApiFungusSpeciesUuidGetResponse = ApiFungusSpeciesUuidGetResponses[keyof ApiFungusSpeciesUuidGetResponses];
+
+export type ApiStrainsGetCollectionData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * The collection page number
+         */
+        page?: number;
+        /**
+         * The number of items per page
+         */
+        itemsPerPage?: number;
+        /**
+         * Enable or disable pagination
+         */
+        pagination?: boolean;
+        /**
+         * Filter by fungus species uuid
+         */
+        fungusSpecies?: string;
+        /**
+         * Filter by fungus species uuid
+         */
+        'fungusSpecies[]'?: Array<string>;
+    };
+    url: '/api/strains';
+};
+
+export type ApiStrainsGetCollectionResponses = {
+    /**
+     * Strain.jsonld collection.
+     */
+    200: HydraCollectionBaseSchema & {
+        member: Array<StrainJsonld>;
+    };
+};
+
+export type ApiStrainsGetCollectionResponse = ApiStrainsGetCollectionResponses[keyof ApiStrainsGetCollectionResponses];
+
+export type ApiStrainsPostData = {
+    /**
+     * The new Strain resource
+     */
+    body: StrainStrainPost;
+    path?: never;
+    query?: never;
+    url: '/api/strains';
+};
+
+export type ApiStrainsPostErrors = {
+    /**
+     * Invalid input
+     */
+    400: ErrorJsonld;
+    /**
+     * An error occurred
+     */
+    422: ConstraintViolationJsonld;
+};
+
+export type ApiStrainsPostError = ApiStrainsPostErrors[keyof ApiStrainsPostErrors];
+
+export type ApiStrainsPostResponses = {
+    /**
+     * Strain resource created
+     */
+    201: StrainJsonld;
+};
+
+export type ApiStrainsPostResponse = ApiStrainsPostResponses[keyof ApiStrainsPostResponses];
+
+export type ApiStrainsUuidDeleteData = {
+    body?: never;
+    path: {
+        /**
+         * Strain identifier
+         */
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/strains/{uuid}';
+};
+
+export type ApiStrainsUuidDeleteErrors = {
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+};
+
+export type ApiStrainsUuidDeleteError = ApiStrainsUuidDeleteErrors[keyof ApiStrainsUuidDeleteErrors];
+
+export type ApiStrainsUuidDeleteResponses = {
+    /**
+     * Strain resource deleted
+     */
+    204: void;
+};
+
+export type ApiStrainsUuidDeleteResponse = ApiStrainsUuidDeleteResponses[keyof ApiStrainsUuidDeleteResponses];
+
+export type ApiStrainsUuidGetData = {
+    body?: never;
+    path: {
+        /**
+         * Strain identifier
+         */
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/strains/{uuid}';
+};
+
+export type ApiStrainsUuidGetErrors = {
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+};
+
+export type ApiStrainsUuidGetError = ApiStrainsUuidGetErrors[keyof ApiStrainsUuidGetErrors];
+
+export type ApiStrainsUuidGetResponses = {
+    /**
+     * Strain resource
+     */
+    200: StrainJsonld;
+};
+
+export type ApiStrainsUuidGetResponse = ApiStrainsUuidGetResponses[keyof ApiStrainsUuidGetResponses];
+
+export type ApiStrainsUuidPatchData = {
+    /**
+     * The updated Strain resource
+     */
+    body: StrainStrainPatchJsonMergePatch;
+    path: {
+        /**
+         * Strain identifier
+         */
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/strains/{uuid}';
+};
+
+export type ApiStrainsUuidPatchErrors = {
+    /**
+     * Invalid input
+     */
+    400: ErrorJsonld;
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+    /**
+     * An error occurred
+     */
+    422: ConstraintViolationJsonld;
+};
+
+export type ApiStrainsUuidPatchError = ApiStrainsUuidPatchErrors[keyof ApiStrainsUuidPatchErrors];
+
+export type ApiStrainsUuidPatchResponses = {
+    /**
+     * Strain resource updated
+     */
+    200: StrainJsonld;
+};
+
+export type ApiStrainsUuidPatchResponse = ApiStrainsUuidPatchResponses[keyof ApiStrainsUuidPatchResponses];
 
 export type ApiWoodSpeciesGetCollectionData = {
     body?: never;
