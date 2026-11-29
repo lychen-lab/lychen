@@ -3,8 +3,11 @@
 namespace App\Tests\Functional;
 
 use App\Factory\FungusSpeciesFactory;
+use App\Factory\InoculationFactory;
+use App\Factory\MushroomLogFactory;
 use App\Factory\PersonFactory;
 use App\Factory\StrainFactory;
+use App\Factory\ZoneFactory;
 use Lychen\Test\AbstractApiTestCase;
 use Symfony\Component\Uid\Uuid;
 
@@ -262,5 +265,26 @@ class StrainTest extends AbstractApiTestCase
 
         StrainFactory::assert()->count(1);
         FungusSpeciesFactory::assert()->count(2);
+    }
+
+    public function testDeleteIsRefusedWhileAnInoculationUsesTheStrain(): void
+    {
+        $person = PersonFactory::createOne();
+        $inoculation = InoculationFactory::createOne([
+            'mushroomLog' => MushroomLogFactory::createOne(['zone' => ZoneFactory::createOne(['owner' => $person]), 'state' => 'incubating']),
+            'strain' => StrainFactory::createOne(['owner' => $person]),
+        ]);
+        $uri = '/api/strains/'.$inoculation->getStrain()->getUuid();
+
+        $this->browser()->actingAs($person)->delete($uri)->assertStatus(409);
+
+        StrainFactory::assert()->count(1);
+        InoculationFactory::assert()->count(1);
+
+        // Once the inoculation is cancelled, so can the strain.
+        $this->browser()->actingAs($person)->delete('/api/inoculations/'.$inoculation->getUuid())->assertStatus(204);
+        $this->browser()->actingAs($person)->delete($uri)->assertStatus(204);
+
+        StrainFactory::assert()->empty();
     }
 }

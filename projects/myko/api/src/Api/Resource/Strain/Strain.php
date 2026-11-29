@@ -13,6 +13,7 @@ use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
 use App\Api\Resource\Strain\Dto\StrainPatch;
 use App\Api\Resource\Strain\Dto\StrainPost;
+use App\Api\State\StrainDeleteProcessor;
 use App\Entity\Strain as StrainEntity;
 use Lychen\Api\Trait\CreatedAtTrait;
 use Lychen\Api\Trait\UpdatedAtTrait;
@@ -27,7 +28,8 @@ use Symfony\Component\Validator\Constraints as Assert;
  *
  * A person only reaches their own strains (StrainOwnerExtension): another person's answers
  * 404. The owner is the person who creates the strain (StrainLinkOwnerListener), never part
- * of an input. The fungus species is exposed and written by uuid, as Flora's relations.
+ * of an input. The fungus species is exposed and written by uuid, as Flora's relations. A strain
+ * that an inoculation uses cannot be deleted (StrainDeleteProcessor).
  */
 #[ApiResource(
     stateOptions: new Options(entityClass: StrainEntity::class),
@@ -49,7 +51,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[Post(input: StrainPost::class, collectDenormalizationErrors: true)]
 #[Patch(input: StrainPatch::class, collectDenormalizationErrors: true)]
 // A deletion needs no representation: skip mapping the entity to the resource and back.
-#[Delete(map: false)]
+#[Delete(map: false, processor: StrainDeleteProcessor::class)]
 #[Map(source: StrainEntity::class)]
 final class Strain
 {

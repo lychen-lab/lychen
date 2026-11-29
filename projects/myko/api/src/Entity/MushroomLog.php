@@ -55,6 +55,10 @@ class MushroomLog extends AbstractIdOrmAndUuidApiIdentified
     #[ORM\ManyToOne]
     private ?WoodSpecies $woodSpecies = null;
 
+    // Read-only: the owning side is Inoculation::$mushroomLog.
+    #[ORM\OneToOne(mappedBy: 'mushroomLog')]
+    private ?Inoculation $inoculation = null;
+
     public function getLabel(): string
     {
         return $this->label;
@@ -150,5 +154,10 @@ class MushroomLog extends AbstractIdOrmAndUuidApiIdentified
         $this->woodSpecies = $woodSpecies;
 
         return $this;
+    }
+
+    public function getInoculation(): ?Inoculation
+    {
+        return $this->inoculation;
     }
 }
