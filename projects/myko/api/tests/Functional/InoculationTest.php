@@ -238,7 +238,8 @@ class InoculationTest extends AbstractApiTestCase
                 ->actingAs($person)
                 ->get($uri)
                 ->assertStatus(200)
-                ->assertJsonMatches('member[*].label', ['A']);
+                ->assertJsonMatches('member[*].label', ['A'])
+                ->assertJsonMatches('member[*].strain', [(string) $strain->getUuid()]);
         }
 
         $this->browser()

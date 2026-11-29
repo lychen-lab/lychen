@@ -14,7 +14,8 @@ use Symfony\Bundle\SecurityBundle\Security;
 /**
  * Restricts mushroom logs to those in the current person's zones (a log has no owner of its
  * own), for every operation: reads, updates and deletions. The restriction is applied in SQL,
- * so another person's log answers 404 instead of revealing that it exists.
+ * so another person's log answers 404 instead of revealing that it exists. It also fetch-joins
+ * the inoculation and its strain, which the resource exposes.
  */
 final readonly class MushroomLogOwnerExtension implements QueryCollectionExtensionInterface, QueryItemExtensionInterface
 {
