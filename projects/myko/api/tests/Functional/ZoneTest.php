@@ -138,6 +138,25 @@ class ZoneTest extends AbstractApiTestCase
             ->patch($uri, ['json' => ['name' => '']])
             ->assertStatus(422)
             ->assertJsonMatches("length(violations[?propertyPath=='name'])", 1);
+        $this->browser()
+            ->actingAs($person)
+            ->patch($uri, ['json' => ['name' => str_repeat('a', 256)]])
+            ->assertStatus(422)
+            ->assertJsonMatches("length(violations[?propertyPath=='name'])", 1);
+    }
+
+    public function testPatchIgnoresAnOwnerInTheBody(): void
+    {
+        $person = PersonFactory::createOne();
+        $other = PersonFactory::createOne();
+        $zone = ZoneFactory::createOne(['owner' => $person]);
+
+        $this->browser()
+            ->actingAs($person)
+            ->patch('/api/zones/'.$zone->getUuid(), ['json' => ['name' => 'Nouveau', 'owner' => (string) $other->getId()]])
+            ->assertStatus(200);
+
+        ZoneFactory::assert()->count(1, ['name' => 'Nouveau', 'owner' => $person]);
     }
 
     public function testDeleteRemovesTheZone(): void
