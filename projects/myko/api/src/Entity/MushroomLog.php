@@ -59,6 +59,11 @@ class MushroomLog extends AbstractIdOrmAndUuidApiIdentified
     #[ORM\OneToOne(mappedBy: 'mushroomLog')]
     private ?Inoculation $inoculation = null;
 
+    // Not columns: 0 unless MushroomLogProvider filled them, which it does on each read of the API.
+    private int $totalHarvestedGrams = 0;
+
+    private int $harvestCount = 0;
+
     public function getLabel(): string
     {
         return $this->label;
@@ -159,5 +164,23 @@ class MushroomLog extends AbstractIdOrmAndUuidApiIdentified
     public function getInoculation(): ?Inoculation
     {
         return $this->inoculation;
+    }
+
+    public function getTotalHarvestedGrams(): int
+    {
+        return $this->totalHarvestedGrams;
+    }
+
+    public function getHarvestCount(): int
+    {
+        return $this->harvestCount;
+    }
+
+    public function setHarvestTotals(int $totalHarvestedGrams, int $harvestCount): static
+    {
+        $this->totalHarvestedGrams = $totalHarvestedGrams;
+        $this->harvestCount = $harvestCount;
+
+        return $this;
     }
 }

@@ -14,6 +14,7 @@ use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
 use App\Api\Resource\MushroomLog\Dto\MushroomLogPatch;
 use App\Api\Resource\MushroomLog\Dto\MushroomLogPost;
+use App\Api\State\MushroomLogProvider;
 use App\Entity\Inoculation;
 use App\Entity\MushroomLog as MushroomLogEntity;
 use App\Workflow\MushroomLog\MushroomLogWorkflow;
@@ -39,9 +40,14 @@ use Symfony\Component\Validator\Constraints as Assert;
  * The state is read-only: MushroomLogWorkflow moves it. Its exposed transitions are one PATCH
  * each, with no body (/api/mushroom_logs/{uuid}/start_fruiting, /retire), handled by lychen/api's
  * WorkflowTransitionProcessor: 200 with the log, or 409 when its state does not allow it.
+ *
+ * totalHarvestedGrams and harvestCount are read-only, computed on each read from the log's
+ * harvests (MushroomLogProvider, the provider of every operation that reads a log): 0 and 0
+ * without harvests.
  */
 #[ApiResource(
     stateOptions: new Options(entityClass: MushroomLogEntity::class),
+    provider: MushroomLogProvider::class,
     order: ['label' => 'ASC'],
 )]
 #[Get]
@@ -141,6 +147,16 @@ final class MushroomLog
      */
     #[Map(source: 'inoculation', transform: [self::class, 'strainOf'])]
     public ?Uuid $strain = null;
+
+    /**
+     * The sum of the weights of the log's harvests, in grams. Read-only.
+     */
+    public int $totalHarvestedGrams = 0;
+
+    /**
+     * The number of the log's harvests. Read-only.
+     */
+    public int $harvestCount = 0;
 
     public static function strainOf(?Inoculation $inoculation): ?Uuid
     {
