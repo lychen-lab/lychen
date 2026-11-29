@@ -16,8 +16,6 @@ export interface Auth {
    * up signing in, either at the identity provider or on the app's own sign-in screen.
    */
   readonly protectedRouteMeta: RouteMeta;
-  /** The bearer token provider for createApiClient: undefined when nobody is signed in. */
-  getAccessToken(): string | undefined;
   signIn(): Promise<void>;
   signOut(): Promise<void>;
   /**

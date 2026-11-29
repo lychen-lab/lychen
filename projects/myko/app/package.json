@@ -16,6 +16,7 @@
     "@lychen/vue-components-core": "workspace:*",
     "@lychen/vue-i18n": "workspace:*",
     "@lychen/vue-icons": "workspace:*",
+    "@lychen/vue-myko-api": "workspace:*",
     "@lychen/vue-zitadel": "workspace:*",
     "@tanstack/vue-query": "^5.104.5",
     "@vueuse/core": "^15.0.0",

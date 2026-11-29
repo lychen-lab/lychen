@@ -15,7 +15,6 @@ const oidcAuth = {
 
 // Zitadel itself is not under test, and its library needs a browser.
 vi.mock('@lychen/vue-zitadel/ZitadelAuth', () => ({ default: { oidcAuth } }));
-vi.mock('@lychen/vue-zitadel/getAccessToken', () => ({ getAccessToken: () => undefined }));
 
 async function load() {
   const { createZitadelAuth } = await import('./createZitadelAuth');

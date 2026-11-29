@@ -1,0 +1,9 @@
+{
+  "name": "@lychen/vue-myko-api",
+  "type": "module",
+  "dependencies": {
+    "@lychen/typescript-api-client": "workspace:*",
+    "@lychen/typescript-myko-api-sdk": "workspace:*",
+    "@lychen/vue-zitadel": "workspace:*"
+  }
+}
