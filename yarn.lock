@@ -3029,8 +3029,13 @@ __metadata:
   resolution: "@lychen/vue-myko-api@workspace:libs/vue/myko-api"
   dependencies:
     "@lychen/typescript-api-client": "workspace:*"
+    "@lychen/typescript-api-mapping": "workspace:*"
+    "@lychen/typescript-front-model-business": "workspace:*"
     "@lychen/typescript-myko-api-sdk": "workspace:*"
+    "@lychen/vue-api-query": "workspace:*"
     "@lychen/vue-zitadel": "workspace:*"
+    "@tanstack/vue-query": "npm:^5.108.4"
+    vue: "npm:^3.5.46"
   languageName: unknown
   linkType: soft
 
