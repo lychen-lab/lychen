@@ -5,6 +5,8 @@ import { ROUTE_HOME } from '@/views/home';
 import { ROUTE_MORE } from '@/views/more';
 import { ROUTES_PROVISIONAL } from '@/views/provisional';
 import { ROUTE_SIGN_IN } from '@/views/sign-in';
+import { ROUTE_STRAIN_EDIT, ROUTE_STRAIN_NEW } from '@/views/strain-form';
+import { ROUTE_STRAINS } from '@/views/strains';
 import { ROUTE_ZONE_EDIT, ROUTE_ZONE_NEW } from '@/views/zone-form';
 import { ROUTE_ZONES } from '@/views/zones';
 
@@ -26,6 +28,9 @@ export function createRoutes(auth: Auth): RouteRecordRaw[] {
         ROUTE_ZONES,
         ROUTE_ZONE_NEW,
         ROUTE_ZONE_EDIT,
+        ROUTE_STRAINS,
+        ROUTE_STRAIN_NEW,
+        ROUTE_STRAIN_EDIT,
         ...ROUTES_PROVISIONAL,
       ],
     },

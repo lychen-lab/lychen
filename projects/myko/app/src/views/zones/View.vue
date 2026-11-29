@@ -11,7 +11,7 @@
     </div>
 
     <p
-      v-if="zones.isError.value"
+      v-if="zones.isError.value && !zones.data.value"
       role="alert"
       class="text-negative"
     >
