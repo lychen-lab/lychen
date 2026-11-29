@@ -64,8 +64,10 @@ class SeedStockSecurityTest extends AbstractApiTestCase
             ->patch($iri, ['json' => ['name' => 'Tomatoes']])
             ->assertStatus(403);
 
-        // The owner passes the same expression as on GET and DELETE, but the response of a PATCH does
-        // not serialize yet (SeedStock has no serialization groups: a circular reference through Person)
+        $this->browser()->actingAs($person)
+            ->patch($iri, ['json' => ['name' => 'Tomatoes']])
+            ->assertStatus(200)
+            ->assertJsonMatches('name', 'Tomatoes');
     }
 
     public function testDelete(): void

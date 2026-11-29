@@ -57,7 +57,7 @@ class LandRequestSecurityTest extends AbstractApiTestCase
 
         $this->browser()->actingAs($person)
             ->post('/api/land_requests',
-                ['json' => array_merge($data, ['person' => $this->getIriFromResource($person2)])])
+                ['json' => array_merge($data, ['person' => (string) $person2->getId()])])
             ->assertStatus(201);
 
         $landRequestRepository = static::getContainer()->get(LandMemberRepository::class);
@@ -189,14 +189,14 @@ class LandRequestSecurityTest extends AbstractApiTestCase
             ->get('/api/land_requests')
             ->assertSuccessful()
             ->assertJsonMatches('totalItems', 1)
-            ->assertJsonMatches('member[0].ulid', $landRequest->getUlid()->toString());
+            ->assertJsonMatches('member[0].uuid', $landRequest->getUuid()->toString());
 
         $this->browser()->actingAs($person2)
             ->get('/api/land_requests')
             ->assertSuccessful()
             ->assertJsonMatches('totalItems', 2)
-            ->assertJsonMatches('member[0].ulid', $landRequest2->getUlid()->toString())
-            ->assertJsonMatches('member[1].ulid', $landRequest3->getUlid()->toString());
+            ->assertJsonMatches('member[0].uuid', $landRequest2->getUuid()->toString())
+            ->assertJsonMatches('member[1].uuid', $landRequest3->getUuid()->toString());
 
         // API Key
         $personApiKey = $this->createPersonApiKey($person,

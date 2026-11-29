@@ -40,7 +40,7 @@ class LandProposalTest extends AbstractApiTestCase
             'gardenTotalSurface' => 150,
             'foodSecurityParticipation' => true,
             'sharingConditions' => [LandSharingCondition::GARDENING, LandSharingCondition::VEGETABLE_SHARING],
-            'land' => $this->getIriFromResource($context->land),
+            'land' => $this->uuidOf($context->land),
         ];
 
         $this->browser()->actingAs($context->owner)
@@ -64,7 +64,7 @@ class LandProposalTest extends AbstractApiTestCase
             ->assertJsonMatches('sharingConditions', $data['sharingConditions'])
             ->assertJsonMatches('state', LandProposalWorkflowPlace::DRAFT) // Default state
             ->use(function (Json $json) {
-                $json->assertThat('ulid', fn (Json $json) => $json->isNotNull());
+                $json->assertThat('uuid', fn (Json $json) => $json->isNotNull());
                 $json->assertThat('createdAt', fn (Json $json) => $json->isNotNull());
                 $json->assertThat('updatedAt', fn (Json $json) => $json->isNull());
                 $json->assertThat('publishedAt', fn (Json $json) => $json->isNull());
@@ -152,7 +152,7 @@ class LandProposalTest extends AbstractApiTestCase
         $this->browser()->actingAs($context->owner)
             ->get($this->getIriFromResource($landProposal))
             ->assertStatus(200)
-            ->assertJsonMatches('ulid', $landProposal->getUlid()->toString())
+            ->assertJsonMatches('uuid', $landProposal->getUuid()->toString())
             ->assertJsonMatches('title', $landProposal->getTitle())
             ->assertJsonMatches('description', $landProposal->getDescription())
             ->assertJsonMatches('soilType', $landProposal->getSoilType())
@@ -223,12 +223,12 @@ class LandProposalTest extends AbstractApiTestCase
 
         // --- Test fetching the whole collection (as owner) ---
         $this->browser()->actingAs($context->owner) // Use the owner from the context
-        ->get('/api/land_proposals', ['query' => ['land' => $context->land->getUlid()->toString()]])
+        ->get('/api/land_proposals', ['query' => ['land' => $context->land->getUuid()->toString()]])
             ->assertSuccessful()
             ->assertJsonMatches('totalItems', 4) // Use totalItems for API Platform collections
             // Check properties of the first item (adjust index/order based on default sorting if needed)
             // Assuming default order might be by ID or createdAt, let's check against $landProposal1
-            ->assertJsonMatches('member[0].ulid', $landProposal1->getUlid()->toString())
+            ->assertJsonMatches('member[0].uuid', $landProposal1->getUuid()->toString())
             ->assertJsonMatches('member[0].title', $landProposal1->getTitle())
             ->assertJsonMatches('member[0].description',
                 $landProposal1->getDescription()) // Assuming description is set in createLandProposal or nullable
@@ -256,30 +256,30 @@ class LandProposalTest extends AbstractApiTestCase
         $this->browser()->actingAs($context->owner) // Use the owner
         ->get('/api/land_proposals',
             ['query' => ['state' => LandProposalWorkflowPlace::ARCHIVED,
-                'land' => $context->land->getUlid()->toString()]])
+                'land' => $context->land->getUuid()->toString()]])
             ->assertSuccessful()
             ->assertJsonMatches('totalItems', 2)
-            // Check ULIDs to ensure the correct items are returned (order might vary)
-            ->assertJsonMatches('member[0].ulid', $landProposal1->getUlid()->toString())
-            ->assertJsonMatches('member[1].ulid', $landProposal2->getUlid()->toString());
+            // Check UUIDs to ensure the correct items are returned (order might vary)
+            ->assertJsonMatches('member[0].uuid', $landProposal1->getUuid()->toString())
+            ->assertJsonMatches('member[1].uuid', $landProposal2->getUuid()->toString());
 
         // --- Test filtering by state: DRAFT ---
         $this->browser()->actingAs($context->owner) // Use the owner
         ->get('/api/land_proposals',
             ['query' => ['state' => LandProposalWorkflowPlace::DRAFT,
-                'land' => $context->land->getUlid()->toString()]])
+                'land' => $context->land->getUuid()->toString()]])
             ->assertSuccessful()
             ->assertJsonMatches('totalItems', 1)
-            ->assertJsonMatches('member[0].ulid', $landProposal3->getUlid()->toString());
+            ->assertJsonMatches('member[0].uuid', $landProposal3->getUuid()->toString());
 
         // --- Test filtering by state: PUBLISHED ---
         $this->browser()->actingAs($context->owner) // Use the owner
         ->get('/api/land_proposals',
             ['query' => ['state' => LandProposalWorkflowPlace::PUBLISHED,
-                'land' => $context->land->getUlid()->toString()]])
+                'land' => $context->land->getUuid()->toString()]])
             ->assertSuccessful()
             ->assertJsonMatches('totalItems', 1)
-            ->assertJsonMatches('member[0].ulid', $landProposal4->getUlid()->toString());
+            ->assertJsonMatches('member[0].uuid', $landProposal4->getUuid()->toString());
     }
 
     public function testCollectionPublic(): void
@@ -375,7 +375,7 @@ class LandProposalTest extends AbstractApiTestCase
             'gardenTotalSurface' => 150,
             'foodSecurityParticipation' => true,
             'sharingConditions' => [LandSharingCondition::GARDENING, LandSharingCondition::VEGETABLE_SHARING],
-            'land' => $this->getIriFromResource($context->land),
+            'land' => $this->uuidOf($context->land),
         ];
 
         $this->browser()->actingAs($context->owner)

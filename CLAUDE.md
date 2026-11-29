@@ -130,7 +130,7 @@ make phpunit c="--group e2e"                         # Run by group
 ```
 /projects          # Applications (the things that run)
   /tera            # Main agricultural platform
-    /api           # Symfony REST API (PHP, ~port 3000)
+    /api           # Symfony REST API (PHP, ~port 3000). Read docs/architecture-tera.md (DTO resources, voters, uuids) before changing it.
     /app           # Vue 3 SPA (PWA, ~port 5800)
     /website       # Static marketing site (SSG)
     /tests-e2e     # Playwright E2E tests

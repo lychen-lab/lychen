@@ -40,7 +40,7 @@ class LandRequestTest extends AbstractApiTestCase
             ->assertJsonMatches('supportsLocalFoodSecurity', $data['supportsLocalFoodSecurity'])
             ->assertJsonMatches('sharingConditions', $data['sharingConditions'])
             ->use(function (Json $json) {
-                $json->assertThat('ulid', fn (Json $json) => $json->isNotNull());
+                $json->assertThat('uuid', fn (Json $json) => $json->isNotNull());
                 $json->assertThat('createdAt', fn (Json $json) => $json->isNotNull());
                 $json->assertThat('updatedAt', fn (Json $json) => $json->isNull());
             });
@@ -63,7 +63,7 @@ class LandRequestTest extends AbstractApiTestCase
             ->assertJsonMatches('supportsLocalFoodSecurity', $landRequest->getSupportsLocalFoodSecurity())
             ->assertJsonMatches('sharingConditions', $landRequest->getSharingConditions())
             ->use(function (Json $json) {
-                $json->assertThat('ulid', fn (Json $json) => $json->isNotNull());
+                $json->assertThat('uuid', fn (Json $json) => $json->isNotNull());
             });
 
         $person2 = $this->createPerson();
@@ -86,7 +86,7 @@ class LandRequestTest extends AbstractApiTestCase
             ->get('/api/land_requests')
             ->assertSuccessful()
             ->assertJsonMatches('totalItems', 4)
-            ->assertJsonMatches('member[0].ulid', $landRequest1->getUlid()->toString())
+            ->assertJsonMatches('member[0].uuid', $landRequest1->getUuid()->toString())
             ->assertJsonMatches('member[0].message', $landRequest1->getMessage())
             ->assertJsonMatches('member[0].minimumSurfaceWanted', $landRequest1->getMinimumSurfaceWanted())
             ->assertJsonMatches('member[0].gardeningLevel', $landRequest1->getGardeningLevel())
@@ -101,20 +101,20 @@ class LandRequestTest extends AbstractApiTestCase
             ->get('/api/land_requests', ['query' => ['state' => LandRequestWorkflowPlace::ARCHIVED]])
             ->assertSuccessful()
             ->assertJsonMatches('totalItems', 2)
-            ->assertJsonMatches('member[0].ulid', $landRequest1->getUlid()->toString())
-            ->assertJsonMatches('member[1].ulid', $landRequest2->getUlid()->toString());
+            ->assertJsonMatches('member[0].uuid', $landRequest1->getUuid()->toString())
+            ->assertJsonMatches('member[1].uuid', $landRequest2->getUuid()->toString());
 
         $this->browser()->actingAs($person)
             ->get('/api/land_requests', ['query' => ['state' => LandRequestWorkflowPlace::DRAFT]])
             ->assertSuccessful()
             ->assertJsonMatches('totalItems', 1)
-            ->assertJsonMatches('member[0].ulid', $landRequest3->getUlid()->toString());
+            ->assertJsonMatches('member[0].uuid', $landRequest3->getUuid()->toString());
 
         $this->browser()->actingAs($person)
             ->get('/api/land_requests', ['query' => ['state' => LandRequestWorkflowPlace::PUBLISHED]])
             ->assertSuccessful()
             ->assertJsonMatches('totalItems', 1)
-            ->assertJsonMatches('member[0].ulid', $landRequest4->getUlid()->toString());
+            ->assertJsonMatches('member[0].uuid', $landRequest4->getUuid()->toString());
     }
 
     public function testCollectionPublic(): void
@@ -173,7 +173,7 @@ class LandRequestTest extends AbstractApiTestCase
             ->assertJsonMatches('supportsLocalFoodSecurity', $data['supportsLocalFoodSecurity'])
             ->assertJsonMatches('sharingConditions', $data['sharingConditions'])
             ->use(function (Json $json) {
-                $json->assertThat('ulid', fn (Json $json) => $json->isNotNull());
+                $json->assertThat('uuid', fn (Json $json) => $json->isNotNull());
                 $json->assertThat('updatedAt', fn (Json $json) => $json->isNotNull());
             });
     }

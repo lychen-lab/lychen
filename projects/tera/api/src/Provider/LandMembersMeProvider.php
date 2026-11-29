@@ -38,7 +38,7 @@ final readonly class LandMembersMeProvider implements ProviderInterface
             $user = $user->getPerson();
         }
 
-        $land = $this->managerRegistry->getRepository(Land::class)->findOneBy(['ulid' => $context['filters']['land']]);
+        $land = $this->managerRegistry->getRepository(Land::class)->findOneBy(['uuid' => $context['filters']['land']]);
 
         if (!$land instanceof Land) {
             throw new \LogicException('Land not found.');

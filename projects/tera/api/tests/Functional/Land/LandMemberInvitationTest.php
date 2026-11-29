@@ -25,12 +25,12 @@ class LandMemberInvitationTest extends AbstractApiTestCase
             ->post('/api/land_member_invitations',
                 ['json' => [
                     'email' => $email,
-                    'land' => $this->getIriFromResource($context->land),
+                    'land' => $this->uuidOf($context->land),
                 ]])
             ->assertStatus(201)
             ->assertJsonMatches('email', $email)
             ->use(function (Json $json) {
-                $json->assertThat('ulid', fn (Json $json) => $json->isNotNull());
+                $json->assertThat('uuid', fn (Json $json) => $json->isNotNull());
             });
 
         // Member with permissions
@@ -43,12 +43,12 @@ class LandMemberInvitationTest extends AbstractApiTestCase
             ->post('/api/land_member_invitations',
                 ['json' => [
                     'email' => $email,
-                    'land' => $this->getIriFromResource($context->land),
+                    'land' => $this->uuidOf($context->land),
                 ]])
             ->assertStatus(201)
             ->assertJsonMatches('email', $email)
             ->use(function (Json $json) {
-                $json->assertThat('ulid', fn (Json $json) => $json->isNotNull());
+                $json->assertThat('uuid', fn (Json $json) => $json->isNotNull());
             });
     }
 
@@ -63,7 +63,7 @@ class LandMemberInvitationTest extends AbstractApiTestCase
         $this->browser()->actingAs($context->owner)
             ->get($this->getIriFromResource($landMemberInvitation))
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $landMemberInvitation->getUlid()->toString())
+            ->assertJsonMatches('uuid', $landMemberInvitation->getUuid()->toString())
             ->assertJsonMatches('email', $landMemberInvitation->getEmail())
             ->assertJsonMatches('state', $landMemberInvitation->getState())
             ->use(function (Json $json) {
@@ -78,7 +78,7 @@ class LandMemberInvitationTest extends AbstractApiTestCase
         $this->browser()->actingAs($context->landMembers[0]->getPerson())
             ->get($this->getIriFromResource($landMemberInvitation))
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $landMemberInvitation->getUlid()->toString())
+            ->assertJsonMatches('uuid', $landMemberInvitation->getUuid()->toString())
             ->assertJsonMatches('email', $landMemberInvitation->getEmail())
             ->assertJsonMatches('state', $landMemberInvitation->getState())
             ->use(function (Json $json) {
@@ -95,13 +95,13 @@ class LandMemberInvitationTest extends AbstractApiTestCase
 
         // Owner
         $this->browser()->actingAs($context->owner)
-            ->get('/api/land_member_invitations', ['query' => ['land' => $context->land->getUlid()->toString()]])
+            ->get('/api/land_member_invitations', ['query' => ['land' => $context->land->getUuid()->toString()]])
             ->assertSuccessful()
             ->assertJsonMatches('totalItems', count($context->landMemberInvitations))
-            ->assertJsonMatches('member[0].ulid', $context->landMemberInvitations[0]->getUlid()->toString())
+            ->assertJsonMatches('member[0].uuid', $context->landMemberInvitations[0]->getUuid()->toString())
             ->assertJsonMatches('member[0].email', $context->landMemberInvitations[0]->getEmail())
             ->assertJsonMatches('member[0].state', $context->landMemberInvitations[0]->getState())
-            ->assertJsonMatches('member[1].ulid', $context->landMemberInvitations[1]->getUlid()->toString())
+            ->assertJsonMatches('member[1].uuid', $context->landMemberInvitations[1]->getUuid()->toString())
             ->assertJsonMatches('member[1].email', $context->landMemberInvitations[1]->getEmail())
             ->assertJsonMatches('member[1].state', $context->landMemberInvitations[1]->getState());
 
@@ -111,13 +111,13 @@ class LandMemberInvitationTest extends AbstractApiTestCase
 
         $this->browser()->actingAs($context->landMembers[0]->getPerson())
             ->get('/api/land_member_invitations',
-                ['query' => ['land' => $context->land->getUlid()->toString()]])
+                ['query' => ['land' => $context->land->getUuid()->toString()]])
             ->assertSuccessful()
             ->assertJsonMatches('totalItems', count($context->landMemberInvitations))
-            ->assertJsonMatches('member[0].ulid', $context->landMemberInvitations[0]->getUlid()->toString())
+            ->assertJsonMatches('member[0].uuid', $context->landMemberInvitations[0]->getUuid()->toString())
             ->assertJsonMatches('member[0].email', $context->landMemberInvitations[0]->getEmail())
             ->assertJsonMatches('member[0].state', $context->landMemberInvitations[0]->getState())
-            ->assertJsonMatches('member[1].ulid', $context->landMemberInvitations[1]->getUlid()->toString())
+            ->assertJsonMatches('member[1].uuid', $context->landMemberInvitations[1]->getUuid()->toString())
             ->assertJsonMatches('member[1].email', $context->landMemberInvitations[1]->getEmail())
             ->assertJsonMatches('member[1].state', $context->landMemberInvitations[1]->getState());
     }
@@ -129,7 +129,7 @@ class LandMemberInvitationTest extends AbstractApiTestCase
 
         $this->browser()->actingAs($context->owner)
             ->get('/api/land_member_invitations',
-                ['query' => ['land' => $context->land->getUlid()->toString(), 'itemsPerPage' => 10, 'page' => 2]])
+                ['query' => ['land' => $context->land->getUuid()->toString(), 'itemsPerPage' => 10, 'page' => 2]])
             ->assertSuccessful()
             ->assertJsonMatches('totalItems', 25)
             ->use(function (Json $json) {
@@ -175,13 +175,13 @@ class LandMemberInvitationTest extends AbstractApiTestCase
             'land' => $context->land]);
 
         $this->assertNotNull($landMember);
-        $roleUlids = static fn (array $roles): array => array_map(
-            static fn ($role): string => $role->getUlid()->toString(),
+        $roleUuids = static fn (array $roles): array => array_map(
+            static fn ($role): string => $role->getUuid()->toString(),
             $roles
         );
         $this->assertEqualsCanonicalizing(
-            $roleUlids($landMember->getLandRoles()->toArray()),
-            $roleUlids($context->landMemberInvitations[0]->getLandRoles()->toArray())
+            $roleUuids($landMember->getLandRoles()->toArray()),
+            $roleUuids($context->landMemberInvitations[0]->getLandRoles()->toArray())
         );
 
         $landMemberInvitationRepository = static::getContainer()->get(LandMemberInvitationRepository::class);
@@ -260,7 +260,7 @@ class LandMemberInvitationTest extends AbstractApiTestCase
             ->get('/api/land_member_invitations/check_email_unicity',
                 ['query' => [
                     'email' => $email,
-                    'land' => $context->land->getUlid()->toString(),
+                    'land' => $context->land->getUuid()->toString(),
                 ]])
             ->assertSuccessful()
             ->assertJsonMatches('isUnique', false);
@@ -280,12 +280,12 @@ class LandMemberInvitationTest extends AbstractApiTestCase
             ->get('/api/land_member_invitations/by_email', ['query' => ['email' => $context2->owner->getEmail()]])
             ->assertSuccessful()
             ->assertJsonMatches('totalItems', 2)
-            ->assertJsonMatches('member[0].ulid', $context1->landMemberInvitations[0]->getUlid()->toString())
-            ->assertJsonMatches('member[0].land.name', $context1->landMemberInvitations[0]->getLand()->getName())
+            ->assertJsonMatches('member[0].uuid', $context1->landMemberInvitations[0]->getUuid()->toString())
+            ->assertJsonMatches('member[0].landName', $context1->landMemberInvitations[0]->getLand()->getName())
             ->use(function (Json $json) {
                 $json->assertThat('member[0].createdAt', fn (Json $json) => $json->isNotNull());
                 $json->assertThat('member[0].landRoles', fn (Json $json) => $json->hasCount(1));
             })
-            ->assertJsonMatches('member[0].landRoles[0].name', $context1->landRoles[0]->getName());
+            ->assertJsonMatches('member[0].landRoleNames[0]', $context1->landRoles[0]->getName());
     }
 }

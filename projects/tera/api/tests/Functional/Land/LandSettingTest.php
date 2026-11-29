@@ -16,7 +16,7 @@ class LandSettingTest extends AbstractApiTestCase
         $this->browser()->actingAs($context->owner)
             ->get($this->getIriFromResource($landSetting))
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $landSetting->getUlid()->toString())
+            ->assertJsonMatches('uuid', $landSetting->getUuid()->toString())
             ->assertJsonMatches('lookingForMember', $landSetting->isLookingForMember());
 
         // Member with permissions
@@ -26,7 +26,7 @@ class LandSettingTest extends AbstractApiTestCase
         $this->browser()->actingAs($context->landMembers[0]->getPerson())
             ->get($this->getIriFromResource($landSetting))
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $landSetting->getUlid()->toString())
+            ->assertJsonMatches('uuid', $landSetting->getUuid()->toString())
             ->assertJsonMatches('lookingForMember', $landSetting->isLookingForMember());
     }
 
@@ -41,7 +41,7 @@ class LandSettingTest extends AbstractApiTestCase
                 'lookingForMember' => true,
             ]])
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $landSetting->getUlid()->toString())
+            ->assertJsonMatches('uuid', $landSetting->getUuid()->toString())
             ->assertJsonMatches('lookingForMember', true);
 
         // Member with permissions
@@ -53,7 +53,7 @@ class LandSettingTest extends AbstractApiTestCase
                 'lookingForMember' => false,
             ]])
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $landSetting->getUlid()->toString())
+            ->assertJsonMatches('uuid', $landSetting->getUuid()->toString())
             ->assertJsonMatches('lookingForMember', false);
     }
 }

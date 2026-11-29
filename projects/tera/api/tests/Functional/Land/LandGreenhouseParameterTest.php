@@ -17,7 +17,7 @@ class LandGreenhouseParameterTest extends AbstractApiTestCase
         $this->browser()->actingAs($context->owner)
             ->get($this->getIriFromResource($landGreenhouseParameter))
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $landGreenhouseParameter->getUlid()->toString());
+            ->assertJsonMatches('uuid', $landGreenhouseParameter->getUuid()->toString());
 
         // Member with permissions
         $landRole = $this->createLandRole($context->land, [LandGreenhouseParameterVoter::GET]);
@@ -26,7 +26,7 @@ class LandGreenhouseParameterTest extends AbstractApiTestCase
         $this->browser()->actingAs($context->landMembers[0]->getPerson())
             ->get($this->getIriFromResource($landGreenhouseParameter))
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $landGreenhouseParameter->getUlid()->toString());
+            ->assertJsonMatches('uuid', $landGreenhouseParameter->getUuid()->toString());
     }
 
     public function testPatch(): void
@@ -41,7 +41,7 @@ class LandGreenhouseParameterTest extends AbstractApiTestCase
             ->patch($this->getIriFromResource($landGreenhouseParameter), ['json' => [
             ]])
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $landGreenhouseParameter->getUlid()->toString());
+            ->assertJsonMatches('uuid', $landGreenhouseParameter->getUuid()->toString());
 
         // Member with permissions
         $landRole = $this->createLandRole($context->land, [LandGreenhouseParameterVoter::PATCH]);
@@ -51,6 +51,6 @@ class LandGreenhouseParameterTest extends AbstractApiTestCase
             ->patch($this->getIriFromResource($landGreenhouseParameter), ['json' => [
             ]])
             ->assertSuccessful()
-            ->assertJsonMatches('ulid', $landGreenhouseParameter->getUlid()->toString());
+            ->assertJsonMatches('uuid', $landGreenhouseParameter->getUuid()->toString());
     }
 }

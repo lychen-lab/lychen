@@ -3,7 +3,6 @@
 namespace App\Event\Outgoing;
 
 use Symfony\Component\Messenger\Attribute\AsMessage;
-use Symfony\Component\Uid\Ulid;
 use Symfony\Component\Uid\Uuid;
 
 /**
@@ -15,8 +14,8 @@ use Symfony\Component\Uid\Uuid;
 final readonly class SeedStockEntryAdded
 {
     public function __construct(
-        public Ulid $seedStockEntry,
-        public Ulid $seedStock,
+        public Uuid $seedStockEntry,
+        public Uuid $seedStock,
         /**
          * The Zitadel user id of the stock's owner.
          */

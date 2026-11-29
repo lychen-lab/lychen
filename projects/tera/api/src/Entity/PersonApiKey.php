@@ -2,45 +2,18 @@
 
 namespace App\Entity;
 
-use ApiPlatform\Metadata\ApiResource;
-use ApiPlatform\Metadata\Delete;
-use ApiPlatform\Metadata\Get;
-use ApiPlatform\Metadata\GetCollection;
-use ApiPlatform\Metadata\Post;
 use App\Repository\PersonApiKeyRepository;
-use App\Security\Constant\PersonPermission;
 use App\Security\Interface\PermissionHolder;
 use App\Security\JWT\JWTPayloadable;
-use App\Security\Voter\PersonApiKeyVoter;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
-use Lychen\UtilModel\Abstract\AbstractIdOrmAndUlidApiIdentified;
+use Lychen\UtilModel\Abstract\AbstractIdOrmAndUuidApiIdentified;
 use Lychen\UtilModel\Trait\CreatedAtTrait;
 use Symfony\Component\Security\Core\User\UserInterface;
-use Symfony\Component\Serializer\Attribute\Groups;
-use Symfony\Component\Uid\Ulid;
-use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: PersonApiKeyRepository::class)]
-#[ApiResource]
-#[Post(
-    normalizationContext  : ['groups' => ['person_api_key:post', 'person_api_key:post:output']],
-    denormalizationContext: ['groups' => ['person_api_key:post', 'person_api_key:post:input']],
-    security              : "is_granted('".PersonApiKeyVoter::POST."')"
-)]
-#[Delete(
-    security: "is_granted('".PersonApiKeyVoter::DELETE."', object)"
-)]
-#[Get(
-    normalizationContext: ['groups' => ['person_api_key:get']],
-    security            : "is_granted('".PersonApiKeyVoter::GET."', object)"
-)]
-#[GetCollection(
-    normalizationContext: ['groups' => ['person_api_key:collection']],
-    security            : "is_granted('".PersonApiKeyVoter::COLLECTION."')"
-)]
 #[ORM\HasLifecycleCallbacks]
-class PersonApiKey extends AbstractIdOrmAndUlidApiIdentified implements PermissionHolder, UserInterface, JWTPayloadable
+class PersonApiKey extends AbstractIdOrmAndUuidApiIdentified implements PermissionHolder, UserInterface, JWTPayloadable
 {
     use CreatedAtTrait;
 
@@ -50,8 +23,6 @@ class PersonApiKey extends AbstractIdOrmAndUlidApiIdentified implements Permissi
      * @phpstan-var array<string>|null
      */
     #[ORM\Column(nullable: true, options: ['jsonb' => true])]
-    #[Assert\Choice(choices: PersonPermission::ALL, multiple: true)]
-    #[Groups(['person_api_key:post', 'person_api_key:get'])]
     private ?array $permissions = [];
 
     #[ORM\ManyToOne(inversedBy: 'personApiKeys')]
@@ -59,11 +30,9 @@ class PersonApiKey extends AbstractIdOrmAndUlidApiIdentified implements Permissi
     private Person $person;
 
     #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
-    #[Groups(['person_api_key:get'])]
     private ?\DateTimeInterface $lastUsedDate = null;
 
     #[ORM\Column(length: 255)]
-    #[Groups(['person_api_key:post', 'person_api_key:get'])]
     private string $name;
 
     #[ORM\Column(length: 255)]
@@ -72,14 +41,7 @@ class PersonApiKey extends AbstractIdOrmAndUlidApiIdentified implements Permissi
     private ?string $token = null;
 
     #[ORM\Column(nullable: true)]
-    #[Groups(['person_api_key:post:output', 'person_api_key:get'])]
     private ?\DateTimeImmutable $expirationDate = null;
-
-    #[Groups(['person_api_key:post:output', 'person_api_key:get'])]
-    public function getUlid(): Ulid
-    {
-        return parent::getUlid();
-    }
 
     public function getPerson(): ?Person
     {
@@ -156,7 +118,7 @@ class PersonApiKey extends AbstractIdOrmAndUlidApiIdentified implements Permissi
 
     public function getUserIdentifier(): string
     {
-        return $this->ulid->toString();
+        return $this->uuid->toRfc4122();
     }
 
     public function getPermissions(): array
@@ -186,13 +148,13 @@ class PersonApiKey extends AbstractIdOrmAndUlidApiIdentified implements Permissi
         return $this;
     }
 
-    #[Groups(['person_api_key:post:output'])]
-    public function getToken(): string
+    /**
+     * The key itself, prefixed: known only to the request creating it (the encoded JWT is never
+     * stored, JWTPayloadableGenerateListener sets it on persist), null once read again.
+     */
+    public function getToken(): ?string
     {
-        $token = $this->token;
-        $this->setToken(null);
-
-        return self::PREFIX.$token;
+        return null === $this->token ? null : self::PREFIX.$this->token;
     }
 
     public function setToken(?string $token): static

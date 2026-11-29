@@ -2,100 +2,43 @@
 
 namespace App\Entity;
 
-use ApiPlatform\Metadata\ApiResource;
-use ApiPlatform\Metadata\Delete;
-use ApiPlatform\Metadata\Get;
-use ApiPlatform\Metadata\GetCollection;
-use ApiPlatform\Metadata\Patch;
-use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\QueryParameter;
-use App\Filter\LandFilter;
 use App\Repository\LandGreenhouseRepository;
 use App\Security\Interface\LandAwareInterface;
-use App\Security\Voter\LandGreenhouseVoter;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
-use Lychen\UtilModel\Abstract\AbstractIdOrmAndUlidApiIdentified;
+use Lychen\UtilModel\Abstract\AbstractIdOrmAndUuidApiIdentified;
 use Lychen\UtilModel\Trait\CreatedAtTrait;
 use Lychen\UtilModel\Trait\UpdatedAtTrait;
-use Symfony\Component\Serializer\Attribute\Groups;
-use Symfony\Component\Uid\Ulid;
-use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: LandGreenhouseRepository::class)]
-#[ApiResource]
-#[Post(
-    normalizationContext   : ['groups' => ['land_greenhouse:post', 'land_greenhouse:post:output']],
-    denormalizationContext : ['groups' => ['land_greenhouse:post', 'land_greenhouse:post:input']],
-    securityPostDenormalize: "is_granted('".LandGreenhouseVoter::POST."', object)")]
-#[Patch(
-    normalizationContext  : ['groups' => ['land_greenhouse:patch', 'land_greenhouse:patch:output']],
-    denormalizationContext: ['groups' => ['land_greenhouse:patch', 'land_greenhouse:patch:input']],
-    security              : "is_granted('".LandGreenhouseVoter::PATCH."', previous_object)")]
-#[Delete(
-    security: "is_granted('".LandGreenhouseVoter::DELETE."', object)"
-)]
-#[Get(
-    normalizationContext: ['groups' => ['land_greenhouse:get']],
-    security            : "is_granted('".LandGreenhouseVoter::GET."', object)"
-)]
-#[GetCollection(
-    normalizationContext: ['groups' => ['land_greenhouse:collection']],
-    security            : "is_granted('".LandGreenhouseVoter::COLLECTION."')",
-    parameters          : [
-        'land' => new QueryParameter(
-            key   : 'land',
-            filter: LandFilter::class,
-        ),
-    ]
-)]
 #[ORM\HasLifecycleCallbacks]
-class LandGreenhouse extends AbstractIdOrmAndUlidApiIdentified implements LandAwareInterface
+class LandGreenhouse extends AbstractIdOrmAndUuidApiIdentified implements LandAwareInterface
 {
     use CreatedAtTrait;
     use UpdatedAtTrait;
 
     #[ORM\Column(length: 255)]
-    #[Groups(['land_greenhouse:collection',
-        'land_greenhouse:get',
-        'land_greenhouse:patch',
-        'land_greenhouse:post'])]
-    #[Assert\NotBlank()]
     private string $name;
 
     #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
-    #[Groups(['land_greenhouse:collection',
-        'land_greenhouse:get',
-        'land_greenhouse:patch',
-        'land_greenhouse:post'])]
     private ?\DateTimeInterface $constructionDate = null;
 
     /**
      * @var Collection<int, LandArea>
      */
     #[ORM\OneToMany(targetEntity: LandArea::class, mappedBy: 'landGreenhouse')]
-    #[Groups(['land_greenhouse:collection', 'land_greenhouse:get'])]
     private Collection $landAreas;
 
     #[ORM\ManyToOne(inversedBy: 'landGreenhouses')]
     #[ORM\JoinColumn(nullable: false)]
-    #[Groups(['land_greenhouse:get', 'land_greenhouse:post', 'land_greenhouse:patch:output'])]
     private Land $land;
 
     #[ORM\OneToOne(mappedBy: 'landGreenhouse', cascade: ['persist', 'remove'])]
-    #[Groups(['land_greenhouse:collection',
-        'land_greenhouse:get',
-        'land_greenhouse:post:output',
-        'land_greenhouse:patch:output'])]
     private ?LandGreenhouseParameter $landGreenhouseParameter = null;
 
     #[ORM\OneToOne(mappedBy: 'landGreenhouse', cascade: ['persist', 'remove'])]
-    #[Groups(['land_greenhouse:collection',
-        'land_greenhouse:get',
-        'land_greenhouse:post:output',
-        'land_greenhouse:patch:output'])]
     private ?LandGreenhouseSetting $landGreenhouseSetting = null;
 
     public function __construct()
@@ -104,33 +47,6 @@ class LandGreenhouse extends AbstractIdOrmAndUlidApiIdentified implements LandAw
         $this->landAreas = new ArrayCollection();
         $this->setLandGreenhouseSetting(new LandGreenhouseSetting());
         $this->setLandGreenhouseParameter(new LandGreenhouseParameter());
-    }
-
-    #[Groups(['land_greenhouse:collection',
-        'land_greenhouse:get',
-        'land_greenhouse:patch:output',
-        'land_greenhouse:post:output'])]
-    public function getUlid(): Ulid
-    {
-        return parent::getUlid();
-    }
-
-    #[Groups(['land_greenhouse:collection',
-        'land_greenhouse:get',
-        'land_greenhouse:patch:output',
-        'land_greenhouse:post:output'])]
-    public function getCreatedAt(): \DateTimeImmutable
-    {
-        return $this->createdAt;
-    }
-
-    #[Groups(['land_greenhouse:collection',
-        'land_greenhouse:get',
-        'land_greenhouse:patch:output',
-        'land_greenhouse:post:output'])]
-    public function getUpdatedAt(): \DateTimeInterface
-    {
-        return $this->updatedAt;
     }
 
     public function getName(): ?string

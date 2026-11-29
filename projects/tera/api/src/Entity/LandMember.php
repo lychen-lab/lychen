@@ -2,113 +2,49 @@
 
 namespace App\Entity;
 
-use ApiPlatform\Metadata\ApiResource;
-use ApiPlatform\Metadata\Delete;
-use ApiPlatform\Metadata\Get;
-use ApiPlatform\Metadata\GetCollection;
-use ApiPlatform\Metadata\Patch;
-use ApiPlatform\Metadata\QueryParameter;
-use App\Filter\LandFilter;
-use App\Provider\LandMembersMeProvider;
 use App\Repository\LandMemberRepository;
 use App\Security\Interface\LandAwareInterface;
 use App\Security\Interface\PermissionHolder;
-use App\Security\Voter\LandMemberVoter;
 use App\Validator\LandRolesBelongToLand;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
-use Lychen\UtilModel\Abstract\AbstractIdOrmAndUlidApiIdentified;
-use Symfony\Component\Serializer\Attribute\Groups;
-use Symfony\Component\Uid\Ulid;
-use Symfony\Component\Validator\Constraints as Assert;
+use Lychen\UtilModel\Abstract\AbstractIdOrmAndUuidApiIdentified;
+use Symfony\Component\Uid\Uuid;
 
 #[ORM\Entity(repositoryClass: LandMemberRepository::class)]
-#[ApiResource()]
-#[Patch(
-    normalizationContext  : ['groups' => ['land_member:patch', 'land_member:patch:output']],
-    denormalizationContext: ['groups' => ['land_member:patch', 'land_member:patch:input']],
-    security              : "is_granted('".LandMemberVoter::PATCH."', previous_object)")]
-#[Delete(security: "is_granted('".LandMemberVoter::DELETE."', object)")]
-#[Get(
-    uriTemplate         : '/land_members/{ulid}',
-    requirements        : ['ulid' => '[0-9A-HJKMNP-TV-Z]{26}'],
-    normalizationContext: ['groups' => ['land_member:get']],
-    security            : "is_granted('".LandMemberVoter::GET."', object)"
-)]
-#[GetCollection(
-    normalizationContext: ['groups' => ['land_member:collection']],
-    security            : "is_granted('".LandMemberVoter::COLLECTION."')",
-    parameters          : [
-        'land' => new QueryParameter(
-            key   : 'land',
-            filter: LandFilter::class,
-        ),
-    ])]
-#[Get(
-    uriTemplate         : '/land_members/me',
-    normalizationContext: ['groups' => ['land_member:me']],
-    security            : "is_granted('".LandMemberVoter::ME."')",
-    priority            : 10,
-    name                : 'land-member_me',
-    provider            : LandMembersMeProvider::class,
-    parameters          : [
-        'land' => new QueryParameter(
-            key   : 'land',
-            filter: LandFilter::class,
-        ),
-    ])]
 #[ORM\HasLifecycleCallbacks]
 #[LandRolesBelongToLand]
-class LandMember extends AbstractIdOrmAndUlidApiIdentified implements LandAwareInterface, PermissionHolder
+class LandMember extends AbstractIdOrmAndUuidApiIdentified implements LandAwareInterface, PermissionHolder
 {
     #[ORM\Column]
-    #[Groups(['land_member:collection', 'land_member:get', 'land_member:patch:output'])]
     private \DateTimeImmutable $joinedAt;
 
     #[ORM\Column]
-    #[Groups(['land_member:collection', 'land_member:get', 'land_member:me', 'land_member:patch:output'])]
     private bool $owner = false;
 
     #[ORM\ManyToOne(inversedBy: 'landMembers')]
     #[ORM\JoinColumn(nullable: false)]
-    #[Groups(['land_member:me', 'land_member:patch:output'])]
     private Land $land;
 
     #[ORM\ManyToOne(inversedBy: 'landMembers')]
     #[ORM\JoinColumn(nullable: false)]
-    #[Groups(['land_member:collection', 'land_member:get', 'land_member:patch:output'])]
     private Person $person;
 
     #[ORM\OneToOne(mappedBy: 'landMember', cascade: ['persist', 'remove'])]
-    #[Groups(['land_member:collection', 'land_member:get', 'land_member:patch:output'])]
     private ?LandMemberSetting $landMemberSetting = null;
 
     /**
      * @var Collection<int, LandRole>
      */
     #[ORM\ManyToMany(targetEntity: LandRole::class, inversedBy: 'landMembers')]
-    #[Groups(['land_member:collection',
-        'land_member:get',
-        'land_member:patch',
-        'land_member:me'])]
-    #[Assert\Valid()]
     private Collection $landRoles;
 
-    public function __construct(?Ulid $ulid = null)
+    public function __construct(?Uuid $uuid = null)
     {
-        parent::__construct($ulid);
+        parent::__construct($uuid);
         $this->setLandMemberSetting(new LandMemberSetting());
         $this->landRoles = new ArrayCollection();
-    }
-
-    #[Groups(['land_member:collection',
-        'land_member:get',
-        'land_member:patch:output',
-        'land_member:me'])]
-    public function getUlid(): Ulid
-    {
-        return parent::getUlid();
     }
 
     public function getJoinedAt(): ?\DateTimeImmutable
@@ -209,7 +145,7 @@ class LandMember extends AbstractIdOrmAndUlidApiIdentified implements LandAwareI
             }
         }
 
-        return array_unique($effectiveRights);
+        return array_values(array_unique($effectiveRights));
     }
 
     /**

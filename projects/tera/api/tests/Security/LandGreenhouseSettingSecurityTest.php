@@ -109,13 +109,13 @@ class LandGreenhouseSettingSecurityTest extends AbstractApiTestCase
 
         // User cannot patch a LandGreenhouseSetting with a LandGreenhouse they are not a member of (landGreenhouse property should be ignored)
         $this->browser()->actingAs($context1->owner)
-            ->patch($this->getIriFromResource($context1->landGreenhouses[0]->getLandGreenhouseSetting()), ['json' => ['landGreenhouse' => $this->getIriFromResource($context2->landGreenhouses[0])]])
+            ->patch($this->getIriFromResource($context1->landGreenhouses[0]->getLandGreenhouseSetting()), ['json' => ['landGreenhouse' => $this->uuidOf($context2->landGreenhouses[0])]])
             ->assertSuccessful();
 
         $this->browser()->actingAs($context1->owner)
             ->get($this->getIriFromResource($context1->landGreenhouses[0]->getLandGreenhouseSetting()))
             ->assertSuccessful()
-            ->assertJsonMatches('landGreenhouse', $this->findIriBy(LandGreenhouse::class, ['id' => $context1->landGreenhouses[0]->getId()]));
+            ->assertJsonMatches('landGreenhouse', $this->uuidOf($context1->landGreenhouses[0]));
 
         $this->browser()->actingAs($context2->owner)
             ->get($this->getIriFromResource($context1->landGreenhouses[0]->getLandGreenhouseSetting()))
