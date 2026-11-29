@@ -10,7 +10,7 @@ Lychen is an environmental and agricultural symbiosis platform connecting food p
 
 Toolchain versions are enforced via [proto](https://moonrepo.dev/proto) (`.prototools`):
 
-- Node 24.21.0, Yarn 4.18.0, Moon 2.5.4
+- Node 26.13.1, Yarn 4.19.0, Moon 2.6.6
 - No PHP on the host: the APIs run in their containers, php-cs-fixer runs from its official
   image and PHPStan from the monorepo's own (`tools/phpstan/Dockerfile`, built on first use by
   `.moon/scripts/phpstan.sh`, the editor's runner).
