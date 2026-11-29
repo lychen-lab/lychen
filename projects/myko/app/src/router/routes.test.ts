@@ -10,6 +10,10 @@ import { PROVISIONAL_ROUTES } from '@/views/provisional';
 import { ROUTE_NAME } from './routeNames';
 import { createRoutes } from './routes';
 
+// The home screen reads the zones through the API client, which takes its token from vue-zitadel:
+// a module that needs a browser (`window`) as soon as it is imported, and these tests run in Node.
+vi.mock('@lychen/vue-zitadel/getAccessToken', () => ({ getAccessToken: () => undefined }));
+
 function createTestAuth(isSignedIn = true): Auth {
   return {
     isConfigured: true,
