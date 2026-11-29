@@ -3,6 +3,7 @@
 namespace App\Story;
 
 use App\Entity\MushroomLog;
+use App\Entity\Person;
 use App\Factory\FungusSpeciesFactory;
 use App\Factory\HarvestFactory;
 use App\Factory\InoculationFactory;
@@ -16,6 +17,8 @@ use App\Workflow\MushroomLog\MushroomLogWorkflow;
 use Lychen\UtilZitadelBundle\Fixtures\TestAccounts;
 use Zenstruck\Foundry\Attribute\AsFixture;
 use Zenstruck\Foundry\Story;
+
+use function Zenstruck\Foundry\Persistence\flush_after;
 
 /**
  * Demo data for local development and screenshots, never for production: two zones, four strains,
@@ -63,6 +66,13 @@ final class DemoStory extends Story
             return;
         }
 
+        // Written all at once, at the end: a load that fails half way writes nothing, and the next
+        // one starts over instead of finding empty zones.
+        flush_after(fn () => $this->fill($person));
+    }
+
+    private function fill(Person $person): void
+    {
         $zones = [
             ZoneFactory::createOne(['owner' => $person, 'name' => 'Sous-bois', 'description' => 'Au nord du jardin, à l’ombre des chênes.']),
             ZoneFactory::createOne(['owner' => $person, 'name' => 'Cave', 'description' => 'Fraîche et humide, pour la production d’automne.']),

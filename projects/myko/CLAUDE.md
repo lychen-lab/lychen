@@ -27,6 +27,7 @@ server `5820` (Flora, Tera and Espace already use 8080, 8081, 8089, 21432, 22432
 
 Demo data, for local runs only, from `projects/myko/api`:
 `docker compose -p myko-api run --rm api bin/console foundry:load-fixtures demo --append`.
+It belongs to the shared test account `person-1` when a Zitadel is configured, to a fictional `demo` person otherwise.
 
 ## What to copy
 

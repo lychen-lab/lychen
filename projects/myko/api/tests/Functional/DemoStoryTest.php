@@ -25,7 +25,9 @@ class DemoStoryTest extends AbstractApiTestCase
 
         DemoStory::load();
 
-        self::assertSame(2, ZoneFactory::count());
+        // Without a Zitadel, everything belongs to the fictional person.
+        self::assertSame(1, PersonFactory::count());
+        self::assertSame(2, ZoneFactory::count(['owner' => PersonFactory::find(['authId' => DemoStory::AUTH_ID])]));
         self::assertSame(4, StrainFactory::count());
         self::assertCount(3, array_unique(array_map(static fn (Strain $strain): string => $strain->getFungusSpecies()->getCode(), StrainFactory::all())));
         self::assertSame(40, MushroomLogFactory::count());
