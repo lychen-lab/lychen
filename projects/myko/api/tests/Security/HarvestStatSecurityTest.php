@@ -23,7 +23,7 @@ class HarvestStatSecurityTest extends AbstractApiTestCase
         $alice = PersonFactory::createOne();
         $bob = PersonFactory::createOne();
         foreach ([[$alice, 700], [$bob, 150]] as [$person, $weight]) {
-            $log = MushroomLogFactory::createOne(['zone' => ZoneFactory::createOne(['owner' => $person]), 'state' => 'fruiting']);
+            $log = MushroomLogFactory::createOne(['zone' => ZoneFactory::createOne(['owner' => $person])]);
             InoculationFactory::createOne(['mushroomLog' => $log, 'strain' => StrainFactory::createOne(['owner' => $person])]);
             HarvestFactory::createOne(['mushroomLog' => $log, 'weightGrams' => $weight]);
         }

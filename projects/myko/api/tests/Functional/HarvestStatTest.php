@@ -24,21 +24,22 @@ class HarvestStatTest extends AbstractApiTestCase
         $strain = StrainFactory::createOne(['owner' => $person, 'fungusSpecies' => $shiitake, 'name' => 'M3782']);
 
         // An inoculated oak log, and a log with neither a strain nor a wood species.
-        $inoculated = MushroomLogFactory::createOne(['zone' => $undergrowth, 'label' => 'B-001', 'woodSpecies' => $oak, 'state' => 'fruiting']);
+        $inoculated = MushroomLogFactory::createOne(['zone' => $undergrowth, 'label' => 'B-001', 'woodSpecies' => $oak]);
         InoculationFactory::createOne(['mushroomLog' => $inoculated, 'strain' => $strain]);
-        $bare = MushroomLogFactory::createOne(['zone' => $cellar, 'label' => 'B-002', 'state' => 'fruiting']);
-        HarvestFactory::createOne(['mushroomLog' => $inoculated, 'harvestedAt' => new \DateTimeImmutable('2026-03-10'), 'weightGrams' => 200]);
+        $bare = MushroomLogFactory::createOne(['zone' => $cellar, 'label' => 'B-002']);
+        HarvestFactory::createOne(['mushroomLog' => $inoculated, 'harvestedAt' => new \DateTimeImmutable('2026-03-10'), 'weightGrams' => 100]);
         HarvestFactory::createOne(['mushroomLog' => $inoculated, 'harvestedAt' => new \DateTimeImmutable('2026-04-02'), 'weightGrams' => 300]);
-        HarvestFactory::createOne(['mushroomLog' => $bare, 'harvestedAt' => new \DateTimeImmutable('2026-03-20'), 'weightGrams' => 100]);
+        HarvestFactory::createOne(['mushroomLog' => $bare, 'harvestedAt' => new \DateTimeImmutable('2026-04-20'), 'weightGrams' => 500]);
 
+        // The bare log, created last, is the biggest: the order comes from the totals, not from the
+        // keys. March comes before April although April is the biggest month: months go by date.
         foreach ([
-            'mushroomLog' => [[(string) $inoculated->getUuid(), 'B-001', 500, 2], [(string) $bare->getUuid(), 'B-002', 100, 1]],
-            'strain' => [[(string) $strain->getUuid(), 'M3782', 500, 2], [null, null, 100, 1]],
-            'fungusSpecies' => [[(string) $shiitake->getUuid(), 'shiitake', 500, 2], [null, null, 100, 1]],
-            'woodSpecies' => [[(string) $oak->getUuid(), 'oak', 500, 2], [null, null, 100, 1]],
-            'zone' => [[(string) $undergrowth->getUuid(), 'Sous-bois', 500, 2], [(string) $cellar->getUuid(), 'Cave', 100, 1]],
-            // Months in calendar order, whatever their totals.
-            'month' => [['2026-03', '2026-03', 300, 2], ['2026-04', '2026-04', 300, 1]],
+            'mushroomLog' => [[(string) $bare->getUuid(), 'B-002', 500, 1], [(string) $inoculated->getUuid(), 'B-001', 400, 2]],
+            'strain' => [[null, null, 500, 1], [(string) $strain->getUuid(), 'M3782', 400, 2]],
+            'fungusSpecies' => [[null, null, 500, 1], [(string) $shiitake->getUuid(), 'shiitake', 400, 2]],
+            'woodSpecies' => [[null, null, 500, 1], [(string) $oak->getUuid(), 'oak', 400, 2]],
+            'zone' => [[(string) $cellar->getUuid(), 'Cave', 500, 1], [(string) $undergrowth->getUuid(), 'Sous-bois', 400, 2]],
+            'month' => [['2026-03', '2026-03', 100, 1], ['2026-04', '2026-04', 800, 2]],
         ] as $groupBy => $stats) {
             $this->browser()
                 ->actingAs($person)
@@ -51,7 +52,7 @@ class HarvestStatTest extends AbstractApiTestCase
     public function testFromAndToBoundTheHarvestDayInclusively(): void
     {
         $person = PersonFactory::createOne();
-        $log = MushroomLogFactory::createOne(['zone' => ZoneFactory::createOne(['owner' => $person]), 'state' => 'fruiting']);
+        $log = MushroomLogFactory::createOne(['zone' => ZoneFactory::createOne(['owner' => $person])]);
         foreach (['2026-03-01' => 100, '2026-03-10' => 200, '2026-03-20' => 400] as $day => $weight) {
             HarvestFactory::createOne(['mushroomLog' => $log, 'harvestedAt' => new \DateTimeImmutable($day), 'weightGrams' => $weight]);
         }
