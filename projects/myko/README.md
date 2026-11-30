@@ -18,20 +18,21 @@ moon myko-api:test            # whole PHPUnit suite
 deployment. None of them is needed by the tests (`.env.test`, `actingAs()`). The examples are
 staging values, with the hosts suggested in "Deploying to staging" below.
 
-| Variable                                     | What for                                                                                                                                                                                  | Example (staging)                                                |
-| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| `APP_ENV`, `APP_SECRET`                      | Symfony environment and secret.                                                                                                                                                           | `prod`, 32 random hex characters (`openssl rand -hex 16`)        |
-| `DATABASE_URL`                               | PostgreSQL. Built by `compose.yml` from `POSTGRES_*` below.                                                                                                                               | —                                                                |
-| `REDIS_URL`                                  | Cache. Set by `compose.yml` (its own `redis` service).                                                                                                                                    | —                                                                |
-| `MESSENGER_TRANSPORT_DSN`                    | Central RabbitMQ (`projects/common/rabbitmq`), as the `myko` user: queue `myko.events`, routing keys `myko.*`. Defaults to `amqp://myko:myko@rabbitmq:5672/lychen` in `compose.yml`.      | `amqp://myko:<RABBITMQ_MYKO_PASSWORD>@<broker host>:5672/lychen` |
-| `CORS_ALLOW_ORIGIN`                          | Origins allowed to call the API (the Myko app), a regular expression.                                                                                                                     | `^https://staging\.myko\.lychen\.org$`                           |
-| `MAILER_DSN`                                 | Outgoing mail (mailpit locally). Myko sends none yet.                                                                                                                                     | `null://null`                                                    |
-| `SENTRY_DSN`                                 | Error reporting, production only.                                                                                                                                                         | empty on staging                                                 |
-| `ZITADEL_DOMAIN`                             | Zitadel instance that issues the users' tokens, without a trailing slash.                                                                                                                 | `https://staging.account.lychen.org`                             |
-| `ZITADEL_CLIENT_ID`, `ZITADEL_CLIENT_SECRET` | The API's Zitadel application (token introspection, HTTP Basic).                                                                                                                          | `<client id from Zitadel>`, the secret Zitadel shows once        |
-| `ZITADEL_MTOM_PAT`                           | Dev and tests only: personal access token of a machine user (Org Owner) that creates the shared test accounts (`TestAccountFixtures`, skipped when empty). A deployed API never reads it. | empty on staging                                                 |
+| Variable                                     | What for                                                                                                                                                                             | Example (staging)                                                |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| `APP_ENV`, `APP_SECRET`                      | Symfony environment and secret.                                                                                                                                                      | `prod`, 32 random hex characters (`openssl rand -hex 16`)        |
+| `DATABASE_URL`                               | PostgreSQL. Built by `compose.yml` from `POSTGRES_*` below.                                                                                                                          | —                                                                |
+| `REDIS_URL`                                  | Cache. Set by `compose.yml` (its own `redis` service).                                                                                                                               | —                                                                |
+| `MESSENGER_TRANSPORT_DSN`                    | Central RabbitMQ (`projects/common/rabbitmq`), as the `myko` user: queue `myko.events`, routing keys `myko.*`. Defaults to `amqp://myko:myko@rabbitmq:5672/lychen` in `compose.yml`. | `amqp://myko:<RABBITMQ_MYKO_PASSWORD>@<broker host>:5672/lychen` |
+| `CORS_ALLOW_ORIGIN`                          | Origins allowed to call the API (the Myko app), a regular expression.                                                                                                                | `^https://staging\.myko\.lychen\.org$`                           |
+| `MAILER_DSN`                                 | Outgoing mail (mailpit locally). Myko sends none yet.                                                                                                                                | `null://null`                                                    |
+| `SENTRY_DSN`                                 | Error reporting, production only.                                                                                                                                                    | empty on staging                                                 |
+| `ZITADEL_DOMAIN`                             | Zitadel instance that issues the users' tokens, without a trailing slash.                                                                                                            | `https://staging.account.lychen.org`                             |
+| `ZITADEL_CLIENT_ID`, `ZITADEL_CLIENT_SECRET` | The API's Zitadel application (token introspection, HTTP Basic).                                                                                                                     | `<client id from Zitadel>`, the secret Zitadel shows once        |
+| `ZITADEL_MTOM_PAT`                           | Dev only: personal access token of a machine user (Org Owner) that creates the shared test accounts (`TestAccountFixtures`, skipped when empty).                                     | empty on staging                                                 |
 
-Read by `compose.yml` itself (interpolated, never seen by Symfony as such):
+To set in Dokploy, read by `compose.yml` itself (interpolated, never seen by Symfony as such; the
+few others it reads, `TRUSTED_*` and `POSTGRES_VERSION`/`POSTGRES_CHARSET`, keep their defaults):
 
 | Variable                                            | What for                                                                                                                 | Example (staging)                                               |
 | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------- |
@@ -103,7 +104,7 @@ The PWA icons live in `libs/assets/myko/content/icons` (`myko.svg` and what
 
 Myko is not deployed yet: neither `myko-api` nor `myko-app` has the `dokploy` tag or a Dokploy id
 (M35 adds them). Everything else is in the repository: what Nathan creates below fills in values,
-apart from the API's variables flagged in step 3.
+apart from forwarding the API's Symfony variables (end of step 3).
 
 ### Ready in the repository
 
@@ -120,8 +121,8 @@ apart from the API's variables flagged in step 3.
 
 1. **Zitadel**, in the Lychen project (its resource id is `ZITADEL_PROJECT_RESOURCE_ID`):
    - **The app's application**: type "User Agent", authentication PKCE (response type Code, grant
-     types Authorization Code and Refresh Token: the app renews its tokens). Redirect URIs, which follow
-     `libs/vue/zitadel` (`@zitadel/vue`, `vue-oidc-client`): `<app origin>/auth/signinwin/zitadel`,
+     types Authorization Code and Refresh Token: the app renews its tokens). Redirect URIs, which
+     follow `libs/vue/zitadel` (`@zitadel/vue`, `vue-oidc-client`): `<app origin>/auth/signinwin/zitadel`,
      `<app origin>/auth/signinsilent/zitadel` and `<app origin>/auth/signinpop/zitadel`.
      Post-logout URIs: `<app origin>/` and `<app origin>/auth/signoutpop/zitadel`. One set for
      `https://localhost:5820` and one per deployed origin
@@ -135,7 +136,7 @@ apart from the API's variables flagged in step 3.
 2. **RabbitMQ**, on the deployed central broker (`common-rabbitmq`): add `myko` to its
    `RABBITMQ_SERVICES` and set `RABBITMQ_MYKO_PASSWORD` (`docs/deployment.md`, "Central RabbitMQ"):
    that creates the `myko` user and the `myko.events` queue. Attach the `myko-api` compose to the
-   broker's Docker network too, and put the broker's host on that network in the DSN.
+   broker's Docker network too.
 3. **Dokploy**, two Compose services, as Tera's:
 
    | Service    | Compose file                    | Domain (a suggestion)                     | Environment                                                                                                                                                     |
@@ -147,10 +148,10 @@ apart from the API's variables flagged in step 3.
    `MESSENGER_TRANSPORT_DSN`, `ZITADEL_CLIENT_SECRET`.
 
    The API's `compose.yml` is Tera's as is: it hands the containers only `DATABASE_URL`,
-   `MESSENGER_TRANSPORT_DSN`, `REDIS_URL` and `SERVER_NAME`, and the image bakes in empty values
-   for the other Symfony variables. So `APP_SECRET`, `CORS_ALLOW_ORIGIN` and `ZITADEL_*` set in
-   Dokploy reach the API only if something forwards them. M35 settles it: unless Tera's setup
-   already does it, it adds them to the compose's `api-environment`, taking care that an empty
+   `MESSENGER_TRANSPORT_DSN`, `REDIS_URL`, `SERVER_NAME` and `TRUSTED_*` (nothing in Myko reads the
+   last ones), and the image bakes in empty values for the other Symfony variables. So the other
+   variables of the first table (`APP_SECRET`, `CORS_ALLOW_ORIGIN`, `ZITADEL_*`…) set in Dokploy do
+   not reach the API. M35 adds them to the compose's `api-environment`, taking care that an empty
    default does not override a developer's `.env.local`.
 
 4. **GitHub**, in the `staging` environment: the composes' ids as the secrets `MYKO_API_DOKPLOY_ID`
