@@ -1,24 +1,34 @@
 <?php
 
-namespace App\Api\Workflow;
+namespace Lychen\Api\State;
 
+use ApiPlatform\Metadata\HttpOperation;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Lychen\Api\Output\WorkflowDiagram;
 use Symfony\Component\Workflow\Debug\TraceableWorkflow;
 use Symfony\Component\Workflow\Dumper\MermaidDumper;
 use Symfony\Component\Workflow\Registry;
 use Symfony\Component\Workflow\StateMachine;
 
 /**
- * Serves the `/workflow` operation of a resource: loads its entity like the resource's
- * own Get does, so AreaVisibilityExtension applies and what the user may not read
- * answers 404, then dumps the entity's workflow with Symfony's MermaidDumper — the one
- * behind the profiler's Workflow panel and `workflow:dump` — passing its marking so
- * the current places stand out.
+ * Serves the `/workflow_mermaid` operation of a resource: the Mermaid diagram of the
+ * workflow its entity goes through, with the current places outlined.
  *
- * The operation must set `map: false`: the diagram is not a mapped representation of
- * the entity.
+ *     #[Get(
+ *         uriTemplate: '/seed_lots/{uuid}/workflow_mermaid',
+ *         output: WorkflowDiagram::class,
+ *         provider: WorkflowDiagramProvider::class,
+ *         map: false,
+ *     )]
+ *
+ * - The entity is loaded like the resource's own Get does (Doctrine's item provider), so
+ *   the API's query extensions apply: what the user may not read answers 404.
+ * - The diagram is Symfony's MermaidDumper, the one behind the profiler's Workflow panel
+ *   and `workflow:dump`, given the entity's marking.
+ * - map: false: the diagram is not a mapped representation of the entity.
+ * - options: `workflow` names the workflow, for an entity that supports several.
+ * - Declare it after the resource's plain Get, which IRIs are generated from.
  *
  * @implements ProviderInterface<WorkflowDiagram>
  */
@@ -28,20 +38,25 @@ final readonly class WorkflowDiagramProvider implements ProviderInterface
      * @param ProviderInterface<object> $itemProvider
      */
     public function __construct(
-        #[Autowire(service: 'api_platform.doctrine.orm.state.item_provider')]
         private ProviderInterface $itemProvider,
-        private Registry $workflows,
+        private ?Registry $workflows,
     ) {
     }
 
     public function provide(Operation $operation, array $uriVariables = [], array $context = []): ?WorkflowDiagram
     {
+        if (null === $this->workflows) {
+            throw new \LogicException(\sprintf('%s needs Symfony workflows: configure at least one under framework.workflows.', self::class));
+        }
+
         $subject = $this->itemProvider->provide($operation, $uriVariables, $context);
         if (!\is_object($subject)) {
             return null;
         }
 
-        $workflow = $this->workflows->get($subject);
+        $options = $operation instanceof HttpOperation ? $operation->getOptions() ?? [] : [];
+        $workflowName = $options['workflow'] ?? null;
+        $workflow = $this->workflows->get($subject, \is_string($workflowName) ? $workflowName : null);
 
         // Same choice as `workflow:dump`: a state machine labels its arrows with the
         // transitions, a workflow draws them as nodes. In debug, the registry hands out

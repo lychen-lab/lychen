@@ -23,11 +23,11 @@ use App\Api\Trait\CreatedAtTrait;
 use App\Api\Trait\PlaceTrait;
 use App\Api\Trait\UuidIdentifierTrait;
 use App\Api\Transform\PersonName;
-use App\Api\Workflow\WorkflowDiagram;
-use App\Api\Workflow\WorkflowDiagramProvider;
 use App\Doctrine\Filter\MineFilter;
 use App\Entity\AreaProposal as AreaProposalEntity;
 use App\Workflow\AreaProposal\AreaProposalWorkflow;
+use Lychen\Api\Output\WorkflowDiagram;
+use Lychen\Api\State\WorkflowDiagramProvider;
 use Lychen\Api\State\WorkflowTransitionProcessor;
 use Symfony\Component\ObjectMapper\Attribute\Map;
 
@@ -42,7 +42,7 @@ use Symfony\Component\ObjectMapper\Attribute\Map;
 #[Get]
 // Keep it after the plain Get, which IRIs are generated from.
 #[Get(
-    uriTemplate: '/area_proposals/{uuid}/workflow',
+    uriTemplate: '/area_proposals/{uuid}/workflow_mermaid',
     openapi: new OpenApiOperation(summary: 'Retrieves the Mermaid diagram of the AreaProposal workflow, current place outlined.'),
     output: WorkflowDiagram::class,
     provider: WorkflowDiagramProvider::class,
