@@ -1,11 +1,12 @@
 name: 'OpenAPI | SDK sync'
 
-# Reports the drift between an API and its committed OpenAPI spec and
-# TypeScript SDK (libs/typescript/<api>-api-sdk), without ever failing: SDK
-# generation is intentionally MANUAL and decoupled from API changes. An API
-# change must NOT force a SDK regeneration (and the resulting frontend
-# redeploy) in the same PR. Regenerate when you decide to: committing the
-# result is what lets the frontends pick up the new contract.
+# Reports the drift between an API and its committed OpenAPI spec and SDKs,
+# TypeScript (libs/typescript/<api>-api-sdk, for the frontends) and PHP
+# (libs/php/<api>-api-sdk, for the APIs that call it), without ever failing:
+# SDK generation is intentionally MANUAL and decoupled from API changes. An API
+# change must NOT force a SDK regeneration (and the resulting redeploy of the
+# frontends and APIs that use it) in the same PR. Regenerate when you decide
+# to: committing the result is what lets them pick up the new contract.
 # See docs/decouple-apis-from-frontends.md.
 #
 # Called by openapi-sdk-sync-<api>.yml, one per API SDK, which hold the paths
@@ -21,13 +22,13 @@ on:
   workflow_call:
     inputs:
       api:
-        description: 'The API name (tera): project <api>-api, SDK typescript-<api>-api-sdk.'
+        description: 'The API name (tera): project <api>-api, SDKs typescript-<api>-api-sdk and lychen-php-<api>-api-sdk.'
         required: true
         type: string
 
 jobs:
   check-sdk-sync:
-    name: '${{ inputs.api }}-api | Check OpenAPI spec & generated SDK sync'
+    name: '${{ inputs.api }}-api | Check OpenAPI spec & generated SDKs sync'
     runs-on: ubuntu-latest
     steps:
       - uses: 'actions/checkout@v4'
@@ -59,27 +60,33 @@ jobs:
       - name: Install node dependencies
         run: yarn install
 
-      # The SDK's generate-api task (.moon/tasks/tag-api-sdk.yml), as a developer
-      # runs it: <api>-api:export-openapi first, then @hey-api/openapi-ts with
-      # the SDK's openapi-ts.config.ts. Under CI, export-openapi first builds
-      # the test image and creates its database (symfony-ci.yml). Read-only
-      # token: the test image's cache export fails without stopping the build
-      # (ignore-error), the QG workflow keeps that cache warm.
-      - name: Export the OpenAPI spec and regenerate the TypeScript SDK
-        run: moon run typescript-${{ inputs.api }}-api-sdk:generate-api
+      # The SDKs' generate-api tasks, as a developer runs them, in one moon run
+      # so that their common dep, <api>-api:export-openapi, runs once: then
+      # @hey-api/openapi-ts with the TypeScript SDK's openapi-ts.config.ts
+      # (.moon/tasks/tag-api-sdk.yml), and JanePHP, from its image, with the PHP
+      # SDK's jane-openapi.php (.moon/tasks/php-api-sdk.yml). Under CI,
+      # export-openapi first builds the test image and creates its database
+      # (symfony-ci.yml). Read-only token: the test image's cache export fails
+      # without stopping the build (ignore-error), the QG workflow keeps that
+      # cache warm.
+      - name: Export the OpenAPI spec and regenerate the SDKs
+        run: moon run typescript-${{ inputs.api }}-api-sdk:generate-api lychen-php-${{ inputs.api }}-api-sdk:generate-api
 
       - name: Report committed spec & SDK drift (non-blocking)
         env:
           API: ${{ inputs.api }}
         run: |
-          if ! git diff --exit-code -- "projects/$API/api/openapi_docs.json" "libs/typescript/$API-api-sdk/generated/"; then
+          # generated/ is rewritten as a whole: a new file is untracked, which
+          # git diff alone does not show.
+          git add --intent-to-add -- "libs/typescript/$API-api-sdk/generated/" "libs/php/$API-api-sdk/generated/"
+          if ! git diff --exit-code -- "projects/$API/api/openapi_docs.json" "libs/typescript/$API-api-sdk/generated/" "libs/php/$API-api-sdk/generated/"; then
             echo ""
-            echo "The committed OpenAPI spec and/or generated TypeScript SDK are out of sync with the $API API."
+            echo "The committed OpenAPI spec and/or generated SDKs are out of sync with the $API API."
             echo "This is not a failure — SDK generation is manual. Regenerate when ready and commit the result:"
             echo ""
-            echo "  moon run typescript-$API-api-sdk:generate-api"
+            echo "  moon run typescript-$API-api-sdk:generate-api lychen-php-$API-api-sdk:generate-api"
             echo ""
-            echo "::warning::$API API spec/SDK drift detected. SDK generation is manual; run 'moon run typescript-$API-api-sdk:generate-api' and commit when you want the frontends to adopt the new contract."
+            echo "::warning::$API API spec/SDK drift detected. SDK generation is manual; run 'moon run typescript-$API-api-sdk:generate-api lychen-php-$API-api-sdk:generate-api' and commit when you want the frontends and the APIs that call it to adopt the new contract."
           else
-            echo "Committed spec & SDK are in sync with the $API API."
+            echo "Committed spec & SDKs are in sync with the $API API."
           fi

@@ -2,3 +2,5 @@
 /.yarn/releases/*    binary
 /.yarn/plugins/**/*  binary
 /.pnp.*              binary linguist-generated
+# The PHP SDKs JanePHP generates (libs/php/api-sdk-config): folded in diffs.
+/libs/php/*-api-sdk/generated/** linguist-generated

@@ -19,9 +19,10 @@ $finder = (new PhpCsFixer\Finder())
         __DIR__.'/projects/*/api',
     ])
     // Matched by name at any depth, as vendor/ is by default: the APIs' QA
-    // tools and their vendor/, and Symfony's cache. Never add `packages` here,
-    // it would also drop config/packages/.
-    ->exclude(['tools', 'var'])
+    // tools and their vendor/, Symfony's cache, and the PHP SDKs' generated/
+    // (libs/php/<api>-api-sdk), which JanePHP rewrites as a whole. Never add
+    // `packages` here, it would also drop config/packages/.
+    ->exclude(['generated', 'tools', 'var'])
     // Relative to each directory above: an API's packages/, a copy of libs/php
     // (copy-packages), and its secrets vault (secrets:set), where the prod
     // decryption key lives.

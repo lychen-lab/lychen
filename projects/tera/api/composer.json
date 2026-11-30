@@ -24,6 +24,7 @@
     "lychen/api": "*",
     "lychen/core": "*",
     "lychen/event-bus": "*",
+    "lychen/flora-api-sdk": "*",
     "lychen/model": "*",
     "lychen/tiptap": "*",
     "lychen/zitadel": "*",
@@ -98,7 +99,8 @@
           "lychen/zitadel": "0.0.0",
           "lychen/tiptap": "0.0.0",
           "lychen/core": "0.0.0",
-          "lychen/event-bus": "0.0.0"
+          "lychen/event-bus": "0.0.0",
+          "lychen/flora-api-sdk": "0.0.0"
         }
       }
     }

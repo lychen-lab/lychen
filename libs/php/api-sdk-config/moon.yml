@@ -1,0 +1,11 @@
+# The JanePHP configuration shared by the PHP SDKs (tag `api-sdk`, see
+# .moon/tasks/php-api-sdk.yml): defineApiSdkConfig.php, and the image the
+# generator runs from (Dockerfile, composer.json and composer.lock, which pin
+# it exactly: the generated code changes with it). Required by no project.
+#
+# The SDKs do not list it in their dependsOn, as the TypeScript SDKs list
+# typescript-api-sdk-config: moon's composer toolchain would write it into their
+# composer.json. Their generate tasks take it as an input instead.
+id: lychen-php-api-sdk-config
+language: php
+layer: configuration
