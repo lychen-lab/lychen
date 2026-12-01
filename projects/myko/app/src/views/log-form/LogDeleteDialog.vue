@@ -56,8 +56,6 @@ import {
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { useDeleteMushroomLog } from '@lychen/vue-myko-api/endpoint/mushroom-log/delete-mushroom-log';
 
-import { readApiStatus } from '@/api/readApiStatus';
-
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
 
 defineProps<{ log: WithRequired<MushroomLog, 'id' | 'label'> }>();
@@ -68,13 +66,5 @@ const { t } = useI18nExtended({ messages: MESSAGES, rootKey: TRANSLATION_KEY, pr
 
 const deletion = useDeleteMushroomLog();
 
-// Should the API refuse to delete a log (409 or 422, for data tied to it), the dialog stays open
-// and says why; any other failure is worth another try.
-const errorMessage = computed(() => {
-  if (!deletion.error.value) {
-    return undefined;
-  }
-  const status = readApiStatus(deletion.error.value);
-  return status === 409 || status === 422 ? t('delete_refused') : t('delete_error');
-});
+const errorMessage = computed(() => (deletion.error.value ? t('delete_error') : undefined));
 </script>

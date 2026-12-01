@@ -12,6 +12,5 @@ export default {
   title_delete: 'Supprimer « {label} » ?',
   description_delete:
     'La bûche sera supprimée définitivement, avec son inoculation, son journal et ses récoltes.',
-  delete_refused: 'Cette bûche ne peut pas être supprimée : d’autres données en dépendent.',
   delete_error: 'La bûche n’a pas pu être supprimée. Réessayez.',
 };

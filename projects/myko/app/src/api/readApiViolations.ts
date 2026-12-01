@@ -1,5 +1,5 @@
 /** A rule of the API a request broke: on which field (`label`), in the API's words. */
-export interface ApiViolation {
+interface ApiViolation {
   propertyPath: string;
   message: string;
   /** Which rule, the same in every language (`NOT_UNIQUE_CODE`). */

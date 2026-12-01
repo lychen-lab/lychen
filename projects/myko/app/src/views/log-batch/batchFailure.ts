@@ -3,7 +3,7 @@ import type { MushroomLogBatchItem } from '@lychen/vue-myko-api/composables/use-
 import { NOT_UNIQUE_CODE, readApiViolations } from '@/api/readApiViolations';
 
 /** Why a log of a batch failed, as the key of its message in the view's i18n. */
-export const BATCH_FAILURE = {
+const BATCH_FAILURE = {
   /** Not created: the person already has a log with this label. */
   LabelTaken: 'label_taken',
   /** Not created: the API refused it, `detail` says why. */
@@ -14,7 +14,7 @@ export const BATCH_FAILURE = {
   Failed: 'failed',
 } as const;
 
-export interface BatchFailure {
+interface BatchFailure {
   reason: (typeof BATCH_FAILURE)[keyof typeof BATCH_FAILURE];
   /** The API's own words, when it gave some. */
   detail?: string;

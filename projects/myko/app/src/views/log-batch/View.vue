@@ -11,7 +11,7 @@
         role="status"
         class="text-lg font-medium"
       >
-        {{ t('created', { count: succeeded }, succeeded) }}
+        {{ t('created', { count: created }, created) }}
       </p>
       <template v-if="failures.length > 0">
         <p
@@ -34,14 +34,17 @@
       <div class="flex flex-col gap-3">
         <RouterLink
           :to="{ name: ROUTE_NAME.Logs }"
-          :class="[SIZE_VALUES.default, VARIANT_VALUES.default, 'flex items-center justify-center']"
+          class="block"
         >
-          {{ t('see_logs') }}
+          <Button
+            class="w-full"
+            :label="t('see_logs')"
+          />
         </RouterLink>
         <Button
           variant="outline"
           :label="t('again')"
-          @click="batch.mutation.reset()"
+          @click="mutation.reset()"
         />
       </div>
     </div>
@@ -62,17 +65,15 @@
         :zones="zones.data.value.member"
         :wood-species="woodSpecies.data.value.member"
         :strains="strainOptions"
-        :submitting="batch.mutation.isPending.value"
-        @submit="batch.mutation.mutate"
+        :submitting="mutation.isPending.value"
+        @submit="mutation.mutate"
       />
       <div
-        v-if="progress && batch.mutation.isPending.value"
+        v-if="progress && mutation.isPending.value"
         class="flex flex-col gap-2"
       >
-        <Progress
-          :model-value="progress.done"
-          :max="progress.total"
-        />
+        <!-- The shared Progress takes a percentage. -->
+        <Progress :model-value="(progress.done / progress.total) * 100" />
         <p
           role="status"
           class="text-sm text-on-surface/70"
@@ -91,7 +92,7 @@ import { useTitle } from '@vueuse/core';
 
 import { BULK_ITEM_STATUS } from '@lychen/typescript-myko/bulk/runBulk';
 import { TITLE_TEMPLATE } from '@lychen/typescript-myko/constants/App';
-import { Button, SIZE_VALUES, VARIANT_VALUES } from '@lychen/vue-components-core/button';
+import { Button } from '@lychen/vue-components-core/button';
 import { Progress } from '@lychen/vue-components-core/progress';
 import { Skeleton } from '@lychen/vue-components-core/skeleton';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
@@ -137,12 +138,12 @@ const strainOptions = computed(() => {
 });
 
 // One log after the other, each inoculated before the next: a refused log never stops the others.
-const batch = useCreateMushroomLogBatch();
-const progress = batch.progress;
-const results = computed(() => batch.mutation.data.value);
+const { mutation, progress } = useCreateMushroomLogBatch();
+const results = computed(() => mutation.data.value);
 
-const succeeded = computed(
-  () => results.value?.filter((result) => result.status === BULK_ITEM_STATUS.Succeeded).length ?? 0,
+// A log whose inoculation failed exists: it counts here, and shows in the failures below.
+const created = computed(
+  () => results.value?.filter((result) => result.item.mushroomLogId).length ?? 0,
 );
 
 const failures = computed(() =>

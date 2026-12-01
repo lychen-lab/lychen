@@ -14,6 +14,5 @@ export default {
   title_delete: 'Delete “{label}”?',
   description_delete:
     'The log will be deleted for good, with its inoculation, its journal and its harvests.',
-  delete_refused: 'This log cannot be deleted: other data depends on it.',
   delete_error: 'The log could not be deleted. Try again.',
 } satisfies typeof frFr;
