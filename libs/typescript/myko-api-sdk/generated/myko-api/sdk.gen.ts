@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { ApiFungusSpeciesGetCollectionData, ApiFungusSpeciesGetCollectionResponses, ApiFungusSpeciesUuidGetData, ApiFungusSpeciesUuidGetErrors, ApiFungusSpeciesUuidGetResponses, ApiStrainsGetCollectionData, ApiStrainsGetCollectionResponses, ApiStrainsPostData, ApiStrainsPostErrors, ApiStrainsPostResponses, ApiStrainsUuidDeleteData, ApiStrainsUuidDeleteErrors, ApiStrainsUuidDeleteResponses, ApiStrainsUuidGetData, ApiStrainsUuidGetErrors, ApiStrainsUuidGetResponses, ApiStrainsUuidPatchData, ApiStrainsUuidPatchErrors, ApiStrainsUuidPatchResponses, ApiWoodSpeciesGetCollectionData, ApiWoodSpeciesGetCollectionResponses, ApiWoodSpeciesUuidGetData, ApiWoodSpeciesUuidGetErrors, ApiWoodSpeciesUuidGetResponses, ApiZonesGetCollectionData, ApiZonesGetCollectionResponses, ApiZonesPostData, ApiZonesPostErrors, ApiZonesPostResponses, ApiZonesUuidDeleteData, ApiZonesUuidDeleteErrors, ApiZonesUuidDeleteResponses, ApiZonesUuidGetData, ApiZonesUuidGetErrors, ApiZonesUuidGetResponses, ApiZonesUuidPatchData, ApiZonesUuidPatchErrors, ApiZonesUuidPatchResponses } from './types.gen';
+import type { ApiFungusSpeciesGetCollectionData, ApiFungusSpeciesGetCollectionResponses, ApiFungusSpeciesUuidGetData, ApiFungusSpeciesUuidGetErrors, ApiFungusSpeciesUuidGetResponses, ApiHarvestsGetCollectionData, ApiHarvestsGetCollectionResponses, ApiHarvestsPostData, ApiHarvestsPostErrors, ApiHarvestsPostResponses, ApiHarvestStatsGetCollectionData, ApiHarvestStatsGetCollectionResponses, ApiHarvestsUuidDeleteData, ApiHarvestsUuidDeleteErrors, ApiHarvestsUuidDeleteResponses, ApiHarvestsUuidGetData, ApiHarvestsUuidGetErrors, ApiHarvestsUuidGetResponses, ApiHarvestsUuidPatchData, ApiHarvestsUuidPatchErrors, ApiHarvestsUuidPatchResponses, ApiInoculationsGetCollectionData, ApiInoculationsGetCollectionResponses, ApiInoculationsPostData, ApiInoculationsPostErrors, ApiInoculationsPostResponses, ApiInoculationsUuidDeleteData, ApiInoculationsUuidDeleteErrors, ApiInoculationsUuidDeleteResponses, ApiInoculationsUuidGetData, ApiInoculationsUuidGetErrors, ApiInoculationsUuidGetResponses, ApiInoculationsUuidPatchData, ApiInoculationsUuidPatchErrors, ApiInoculationsUuidPatchResponses, ApiJournalEntriesGetCollectionData, ApiJournalEntriesGetCollectionResponses, ApiJournalEntriesPostData, ApiJournalEntriesPostErrors, ApiJournalEntriesPostResponses, ApiJournalEntriesUuidDeleteData, ApiJournalEntriesUuidDeleteErrors, ApiJournalEntriesUuidDeleteResponses, ApiJournalEntriesUuidGetData, ApiJournalEntriesUuidGetErrors, ApiJournalEntriesUuidGetResponses, ApiJournalEntriesUuidPatchData, ApiJournalEntriesUuidPatchErrors, ApiJournalEntriesUuidPatchResponses, ApiMushroomLogsGetCollectionData, ApiMushroomLogsGetCollectionResponses, ApiMushroomLogsPostData, ApiMushroomLogsPostErrors, ApiMushroomLogsPostResponses, ApiMushroomLogsUuidDeleteData, ApiMushroomLogsUuidDeleteErrors, ApiMushroomLogsUuidDeleteResponses, ApiMushroomLogsUuidGetData, ApiMushroomLogsUuidGetErrors, ApiMushroomLogsUuidGetResponses, ApiMushroomLogsUuidPatchData, ApiMushroomLogsUuidPatchErrors, ApiMushroomLogsUuidPatchResponses, ApiMushroomLogsUuidretirePatchData, ApiMushroomLogsUuidretirePatchErrors, ApiMushroomLogsUuidretirePatchResponses, ApiMushroomLogsUuidstartFruitingPatchData, ApiMushroomLogsUuidstartFruitingPatchErrors, ApiMushroomLogsUuidstartFruitingPatchResponses, ApiStrainsGetCollectionData, ApiStrainsGetCollectionResponses, ApiStrainsPostData, ApiStrainsPostErrors, ApiStrainsPostResponses, ApiStrainsUuidDeleteData, ApiStrainsUuidDeleteErrors, ApiStrainsUuidDeleteResponses, ApiStrainsUuidGetData, ApiStrainsUuidGetErrors, ApiStrainsUuidGetResponses, ApiStrainsUuidPatchData, ApiStrainsUuidPatchErrors, ApiStrainsUuidPatchResponses, ApiWoodSpeciesGetCollectionData, ApiWoodSpeciesGetCollectionResponses, ApiWoodSpeciesUuidGetData, ApiWoodSpeciesUuidGetErrors, ApiWoodSpeciesUuidGetResponses, ApiZonesGetCollectionData, ApiZonesGetCollectionResponses, ApiZonesPostData, ApiZonesPostErrors, ApiZonesPostResponses, ApiZonesUuidDeleteData, ApiZonesUuidDeleteErrors, ApiZonesUuidDeleteResponses, ApiZonesUuidGetData, ApiZonesUuidGetErrors, ApiZonesUuidGetResponses, ApiZonesUuidPatchData, ApiZonesUuidPatchErrors, ApiZonesUuidPatchResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -79,6 +79,337 @@ export class MykoApi extends HeyApiClient {
         return (options.client ?? this.client).get<ApiFungusSpeciesUuidGetResponses, ApiFungusSpeciesUuidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
             url: '/api/fungus_species/{uuid}',
+            ...options
+        });
+    }
+    
+    /**
+     * Retrieves the collection of Harvest resources.
+     *
+     * Retrieves the collection of Harvest resources.
+     */
+    public apiHarvestsGetCollection<ThrowOnError extends boolean = false>(options?: Options<ApiHarvestsGetCollectionData, ThrowOnError>): RequestResult<ApiHarvestsGetCollectionResponses, unknown, ThrowOnError> {
+        return (options?.client ?? this.client).get<ApiHarvestsGetCollectionResponses, unknown, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/harvests',
+            ...options
+        });
+    }
+    
+    /**
+     * Creates a Harvest resource.
+     *
+     * Creates a Harvest resource.
+     */
+    public apiHarvestsPost<ThrowOnError extends boolean = false>(options: Options<ApiHarvestsPostData, ThrowOnError>): RequestResult<ApiHarvestsPostResponses, ApiHarvestsPostErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<ApiHarvestsPostResponses, ApiHarvestsPostErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/harvests',
+            ...options,
+            headers: {
+                'Content-Type': 'application/ld+json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Removes the Harvest resource.
+     *
+     * Removes the Harvest resource.
+     */
+    public apiHarvestsUuidDelete<ThrowOnError extends boolean = false>(options: Options<ApiHarvestsUuidDeleteData, ThrowOnError>): RequestResult<ApiHarvestsUuidDeleteResponses, ApiHarvestsUuidDeleteErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<ApiHarvestsUuidDeleteResponses, ApiHarvestsUuidDeleteErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/harvests/{uuid}',
+            ...options
+        });
+    }
+    
+    /**
+     * Retrieves a Harvest resource.
+     *
+     * Retrieves a Harvest resource.
+     */
+    public apiHarvestsUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiHarvestsUuidGetData, ThrowOnError>): RequestResult<ApiHarvestsUuidGetResponses, ApiHarvestsUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiHarvestsUuidGetResponses, ApiHarvestsUuidGetErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/harvests/{uuid}',
+            ...options
+        });
+    }
+    
+    /**
+     * Updates the Harvest resource.
+     *
+     * Updates the Harvest resource.
+     */
+    public apiHarvestsUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiHarvestsUuidPatchData, ThrowOnError>): RequestResult<ApiHarvestsUuidPatchResponses, ApiHarvestsUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiHarvestsUuidPatchResponses, ApiHarvestsUuidPatchErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/harvests/{uuid}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/merge-patch+json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Retrieves the collection of HarvestStat resources.
+     *
+     * Retrieves the collection of HarvestStat resources.
+     */
+    public apiHarvestStatsGetCollection<ThrowOnError extends boolean = false>(options: Options<ApiHarvestStatsGetCollectionData, ThrowOnError>): RequestResult<ApiHarvestStatsGetCollectionResponses, unknown, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiHarvestStatsGetCollectionResponses, unknown, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/harvest_stats',
+            ...options
+        });
+    }
+    
+    /**
+     * Retrieves the collection of Inoculation resources.
+     *
+     * Retrieves the collection of Inoculation resources.
+     */
+    public apiInoculationsGetCollection<ThrowOnError extends boolean = false>(options?: Options<ApiInoculationsGetCollectionData, ThrowOnError>): RequestResult<ApiInoculationsGetCollectionResponses, unknown, ThrowOnError> {
+        return (options?.client ?? this.client).get<ApiInoculationsGetCollectionResponses, unknown, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/inoculations',
+            ...options
+        });
+    }
+    
+    /**
+     * Creates a Inoculation resource.
+     *
+     * Creates a Inoculation resource.
+     */
+    public apiInoculationsPost<ThrowOnError extends boolean = false>(options: Options<ApiInoculationsPostData, ThrowOnError>): RequestResult<ApiInoculationsPostResponses, ApiInoculationsPostErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<ApiInoculationsPostResponses, ApiInoculationsPostErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/inoculations',
+            ...options,
+            headers: {
+                'Content-Type': 'application/ld+json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Removes the Inoculation resource.
+     *
+     * Removes the Inoculation resource.
+     */
+    public apiInoculationsUuidDelete<ThrowOnError extends boolean = false>(options: Options<ApiInoculationsUuidDeleteData, ThrowOnError>): RequestResult<ApiInoculationsUuidDeleteResponses, ApiInoculationsUuidDeleteErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<ApiInoculationsUuidDeleteResponses, ApiInoculationsUuidDeleteErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/inoculations/{uuid}',
+            ...options
+        });
+    }
+    
+    /**
+     * Retrieves a Inoculation resource.
+     *
+     * Retrieves a Inoculation resource.
+     */
+    public apiInoculationsUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiInoculationsUuidGetData, ThrowOnError>): RequestResult<ApiInoculationsUuidGetResponses, ApiInoculationsUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiInoculationsUuidGetResponses, ApiInoculationsUuidGetErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/inoculations/{uuid}',
+            ...options
+        });
+    }
+    
+    /**
+     * Updates the Inoculation resource.
+     *
+     * Updates the Inoculation resource.
+     */
+    public apiInoculationsUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiInoculationsUuidPatchData, ThrowOnError>): RequestResult<ApiInoculationsUuidPatchResponses, ApiInoculationsUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiInoculationsUuidPatchResponses, ApiInoculationsUuidPatchErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/inoculations/{uuid}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/merge-patch+json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Retrieves the collection of JournalEntry resources.
+     *
+     * Retrieves the collection of JournalEntry resources.
+     */
+    public apiJournalEntriesGetCollection<ThrowOnError extends boolean = false>(options?: Options<ApiJournalEntriesGetCollectionData, ThrowOnError>): RequestResult<ApiJournalEntriesGetCollectionResponses, unknown, ThrowOnError> {
+        return (options?.client ?? this.client).get<ApiJournalEntriesGetCollectionResponses, unknown, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/journal_entries',
+            ...options
+        });
+    }
+    
+    /**
+     * Creates a JournalEntry resource.
+     *
+     * Creates a JournalEntry resource.
+     */
+    public apiJournalEntriesPost<ThrowOnError extends boolean = false>(options: Options<ApiJournalEntriesPostData, ThrowOnError>): RequestResult<ApiJournalEntriesPostResponses, ApiJournalEntriesPostErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<ApiJournalEntriesPostResponses, ApiJournalEntriesPostErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/journal_entries',
+            ...options,
+            headers: {
+                'Content-Type': 'application/ld+json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Removes the JournalEntry resource.
+     *
+     * Removes the JournalEntry resource.
+     */
+    public apiJournalEntriesUuidDelete<ThrowOnError extends boolean = false>(options: Options<ApiJournalEntriesUuidDeleteData, ThrowOnError>): RequestResult<ApiJournalEntriesUuidDeleteResponses, ApiJournalEntriesUuidDeleteErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<ApiJournalEntriesUuidDeleteResponses, ApiJournalEntriesUuidDeleteErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/journal_entries/{uuid}',
+            ...options
+        });
+    }
+    
+    /**
+     * Retrieves a JournalEntry resource.
+     *
+     * Retrieves a JournalEntry resource.
+     */
+    public apiJournalEntriesUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiJournalEntriesUuidGetData, ThrowOnError>): RequestResult<ApiJournalEntriesUuidGetResponses, ApiJournalEntriesUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiJournalEntriesUuidGetResponses, ApiJournalEntriesUuidGetErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/journal_entries/{uuid}',
+            ...options
+        });
+    }
+    
+    /**
+     * Updates the JournalEntry resource.
+     *
+     * Updates the JournalEntry resource.
+     */
+    public apiJournalEntriesUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiJournalEntriesUuidPatchData, ThrowOnError>): RequestResult<ApiJournalEntriesUuidPatchResponses, ApiJournalEntriesUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiJournalEntriesUuidPatchResponses, ApiJournalEntriesUuidPatchErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/journal_entries/{uuid}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/merge-patch+json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Retrieves the collection of MushroomLog resources.
+     *
+     * Retrieves the collection of MushroomLog resources.
+     */
+    public apiMushroomLogsGetCollection<ThrowOnError extends boolean = false>(options?: Options<ApiMushroomLogsGetCollectionData, ThrowOnError>): RequestResult<ApiMushroomLogsGetCollectionResponses, unknown, ThrowOnError> {
+        return (options?.client ?? this.client).get<ApiMushroomLogsGetCollectionResponses, unknown, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/mushroom_logs',
+            ...options
+        });
+    }
+    
+    /**
+     * Creates a MushroomLog resource.
+     *
+     * Creates a MushroomLog resource.
+     */
+    public apiMushroomLogsPost<ThrowOnError extends boolean = false>(options: Options<ApiMushroomLogsPostData, ThrowOnError>): RequestResult<ApiMushroomLogsPostResponses, ApiMushroomLogsPostErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<ApiMushroomLogsPostResponses, ApiMushroomLogsPostErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/mushroom_logs',
+            ...options,
+            headers: {
+                'Content-Type': 'application/ld+json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Removes the MushroomLog resource.
+     *
+     * Removes the MushroomLog resource.
+     */
+    public apiMushroomLogsUuidDelete<ThrowOnError extends boolean = false>(options: Options<ApiMushroomLogsUuidDeleteData, ThrowOnError>): RequestResult<ApiMushroomLogsUuidDeleteResponses, ApiMushroomLogsUuidDeleteErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<ApiMushroomLogsUuidDeleteResponses, ApiMushroomLogsUuidDeleteErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/mushroom_logs/{uuid}',
+            ...options
+        });
+    }
+    
+    /**
+     * Retrieves a MushroomLog resource.
+     *
+     * Retrieves a MushroomLog resource.
+     */
+    public apiMushroomLogsUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiMushroomLogsUuidGetData, ThrowOnError>): RequestResult<ApiMushroomLogsUuidGetResponses, ApiMushroomLogsUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiMushroomLogsUuidGetResponses, ApiMushroomLogsUuidGetErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/mushroom_logs/{uuid}',
+            ...options
+        });
+    }
+    
+    /**
+     * Updates the MushroomLog resource.
+     *
+     * Updates the MushroomLog resource.
+     */
+    public apiMushroomLogsUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiMushroomLogsUuidPatchData, ThrowOnError>): RequestResult<ApiMushroomLogsUuidPatchResponses, ApiMushroomLogsUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiMushroomLogsUuidPatchResponses, ApiMushroomLogsUuidPatchErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/mushroom_logs/{uuid}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/merge-patch+json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Updates the MushroomLog resource.
+     *
+     * Updates the MushroomLog resource.
+     */
+    public apiMushroomLogsUuidretirePatch<ThrowOnError extends boolean = false>(options: Options<ApiMushroomLogsUuidretirePatchData, ThrowOnError>): RequestResult<ApiMushroomLogsUuidretirePatchResponses, ApiMushroomLogsUuidretirePatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiMushroomLogsUuidretirePatchResponses, ApiMushroomLogsUuidretirePatchErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/mushroom_logs/{uuid}/retire',
+            ...options
+        });
+    }
+    
+    /**
+     * Updates the MushroomLog resource.
+     *
+     * Updates the MushroomLog resource.
+     */
+    public apiMushroomLogsUuidstartFruitingPatch<ThrowOnError extends boolean = false>(options: Options<ApiMushroomLogsUuidstartFruitingPatchData, ThrowOnError>): RequestResult<ApiMushroomLogsUuidstartFruitingPatchResponses, ApiMushroomLogsUuidstartFruitingPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiMushroomLogsUuidstartFruitingPatchResponses, ApiMushroomLogsUuidstartFruitingPatchErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/mushroom_logs/{uuid}/start_fruiting',
             ...options
         });
     }
