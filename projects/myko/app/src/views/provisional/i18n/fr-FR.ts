@@ -1,10 +1,7 @@
 import type { RouteName } from '@/router/routeNames';
 
 const titles: Partial<Record<RouteName, string>> = {
-  log_new: 'Nouvelle bûche',
-  log_new_batch: 'Création en série',
   log_detail: 'Fiche bûche',
-  log_edit: 'Modifier la bûche',
   labels: 'Étiquettes',
   scan: 'Scanner',
   stats: 'Statistiques',

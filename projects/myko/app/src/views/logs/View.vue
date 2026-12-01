@@ -1,6 +1,23 @@
 <template>
   <section class="flex flex-col gap-4">
-    <h1 class="font-lexend text-2xl font-bold">{{ t('title') }}</h1>
+    <div class="flex items-center justify-between gap-2">
+      <h1 class="font-lexend text-2xl font-bold">{{ t('title') }}</h1>
+      <div class="flex gap-2">
+        <RouterLink :to="{ name: ROUTE_NAME.LogNewBatch }">
+          <Button
+            variant="outline"
+            size="sm"
+            :label="t('new_batch')"
+          />
+        </RouterLink>
+        <RouterLink :to="{ name: ROUTE_NAME.LogNew }">
+          <Button
+            size="sm"
+            :label="t('new')"
+          />
+        </RouterLink>
+      </div>
+    </div>
 
     <div class="flex gap-2">
       <Input

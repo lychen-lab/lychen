@@ -2,6 +2,8 @@ import type frFr from './fr-FR';
 
 export default {
   title: 'Logs',
+  new: 'New log',
+  new_batch: 'In series',
   search: 'Search a label',
   filters: 'Filters',
   filters_count: 'Filters ({count})',
