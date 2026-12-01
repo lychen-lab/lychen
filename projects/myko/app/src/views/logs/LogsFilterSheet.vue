@@ -86,7 +86,7 @@ import {
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { useMushroomLabels } from '@lychen/vue-myko/composables/use-mushroom-labels/useMushroomLabels';
 
-import type { LogFilters, SHEET_FILTER_KEYS } from './filters';
+import { SHEET_FILTER_KEYS, type LogFilters } from './filters';
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
 
 interface Option {
@@ -100,8 +100,6 @@ interface Option {
  */
 const props = defineProps<{
   filters: LogFilters;
-  /** How many of the sheet's filters are set. */
-  activeCount: number;
   zones: Option[];
   woodSpecies: Option[];
   fungusSpecies: Option[];
@@ -114,6 +112,11 @@ const emit = defineEmits<{
 
 const { t } = useI18nExtended({ messages: MESSAGES, rootKey: TRANSLATION_KEY, prefixed: true });
 const { mushroomLogStateLabel } = useMushroomLabels();
+
+// How many of the sheet's filters are set.
+const activeCount = computed(
+  () => SHEET_FILTER_KEYS.filter((key) => props.filters[key] !== undefined).length,
+);
 
 // A select has no empty item: "all" stands for it.
 const ALL = 'all';

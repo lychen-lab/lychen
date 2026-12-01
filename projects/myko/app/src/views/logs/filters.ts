@@ -1,18 +1,15 @@
 import type { LocationQuery } from 'vue-router';
 
+import type { MushroomLogFilters } from '@lychen/vue-myko-api/endpoint/mushroom-log/get-mushroom-logs';
+
 /**
  * What narrows the list of logs, named as the API names its filters (`GET /api/mushroom_logs`),
- * so that the URL carries them as they are.
+ * so that the URL carries them as they are. The SDK's own query type checks the names.
  */
-export interface LogFilters {
-  /** Part of the label. */
-  label?: string;
-  zone?: string;
-  state?: string;
-  woodSpecies?: string;
-  /** The species of the fungus of the log's strain. */
-  'inoculation.strain.fungusSpecies'?: string;
-}
+export type LogFilters = Pick<
+  NonNullable<MushroomLogFilters>,
+  'label' | 'zone' | 'state' | 'woodSpecies' | 'inoculation.strain.fungusSpecies'
+>;
 
 export type LogFilterKey = keyof LogFilters;
 
@@ -24,7 +21,7 @@ export const SHEET_FILTER_KEYS = [
   'inoculation.strain.fungusSpecies',
 ] as const satisfies readonly LogFilterKey[];
 
-export const LOG_FILTER_KEYS = ['label', ...SHEET_FILTER_KEYS] as const;
+const LOG_FILTER_KEYS = ['label', ...SHEET_FILTER_KEYS] as const;
 
 /** The filters in a URL's query: a missing, empty or repeated parameter is no filter. */
 export function readLogFilters(query: LocationQuery): LogFilters {

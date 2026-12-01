@@ -21,6 +21,6 @@ export default {
   load_error: 'The logs could not be loaded.',
   select: 'Select',
   select_all: 'Select all',
-  selected: '{count} selected | {count} selected',
+  selected: '{count} selected',
   cancel: 'Cancel',
 } satisfies typeof frFr;

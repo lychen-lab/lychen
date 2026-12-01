@@ -12,7 +12,6 @@
       />
       <LogsFilterSheet
         :filters="filters"
-        :active-count="activeFilterCount"
         :zones="zoneOptions"
         :wood-species="woodSpeciesOptions"
         :fungus-species="fungusSpeciesOptions"
@@ -97,7 +96,7 @@
           <RouterLink
             :to="{ name: ROUTE_NAME.LogDetail, params: { uuid: row.id } }"
             class="flex min-h-16 min-w-0 flex-1 flex-col justify-center gap-0.5 px-4 py-2"
-            @click="onRowClick($event, row.id)"
+            @click.capture="onRowClick($event, row.id)"
           >
             <span class="flex items-center justify-between gap-2">
               <span class="font-medium">{{ row.label }}</span>
@@ -141,7 +140,7 @@ import { useGetZones } from '@lychen/vue-myko-api/endpoint/zone/get-zones';
 
 import { ROUTE_NAME } from '@/router/routeNames';
 
-import { readLogFilters, SHEET_FILTER_KEYS, type LogFilterKey } from './filters';
+import { readLogFilters, type LogFilterKey } from './filters';
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
 import LogsFilterSheet from './LogsFilterSheet.vue';
 
@@ -155,9 +154,6 @@ const router = useRouter();
 
 // The filters live in the URL: a refresh, the back button or a shared link give the same list.
 const filters = computed(() => readLogFilters(route.query));
-const activeFilterCount = computed(
-  () => SHEET_FILTER_KEYS.filter((key) => filters.value[key] !== undefined).length,
-);
 
 function setFilter(key: LogFilterKey, value: string | undefined) {
   router.replace({ query: { ...filters.value, [key]: value || undefined } });
@@ -173,7 +169,11 @@ watchDebounced(search, (value) => setFilter('label', value.trim()), { debounce: 
 watch(
   () => filters.value.label,
   (label) => {
-    search.value = label ?? '';
+    // Not when it is what was typed: the URL holds it trimmed, and a trailing space comes before
+    // the next word.
+    if ((label ?? '') !== search.value.trim()) {
+      search.value = label ?? '';
+    }
   },
 );
 
@@ -250,7 +250,8 @@ function stopSelecting() {
   clear();
 }
 
-// While selecting, a row selects instead of opening the log.
+// While selecting, a row selects instead of opening the log. Captured: the link navigates on a
+// plain click, before a bubbling handler could cancel it.
 function onRowClick(event: MouseEvent, id: string) {
   if (selecting.value) {
     event.preventDefault();
