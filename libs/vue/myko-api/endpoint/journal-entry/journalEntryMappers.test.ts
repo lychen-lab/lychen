@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { mapToModel as mapCreated } from './create-journal-entry/mapToModel';
+import { mapToRequest as toCreateRequest } from './create-journal-entry/mapToRequest';
 import { mapToModel as mapPage } from './get-journal-entries/mapToModel';
 
 const uuid = '0190a1b2-0000-7000-8000-0000000000a1';
@@ -38,5 +40,43 @@ describe('journal entry responses', () => {
       'journal entry date',
     );
     expect(mapPage({ member: [{ ...item, kind: 'pruning' }] }).member[0]?.kind).toBeUndefined();
+  });
+});
+
+describe('created journal entry', () => {
+  it('is the front entry, its log given by id', () => {
+    expect(mapCreated(item)).toStrictEqual({
+      id: uuid,
+      mushroomLog: { id: logUuid },
+      occurredAt: new Date('2026-05-02T07:30:00Z'),
+      kind: 'soaking',
+      text: undefined,
+      createdAt: new Date('2026-05-02T07:31:00Z'),
+    });
+    expect(() => mapCreated({ ...item, occurredAt: null })).toThrow('journal entry date');
+  });
+
+  it('is sent with its log, and without the moment or the text when they are blank', () => {
+    expect(toCreateRequest({ mushroomLogId: logUuid, input: { kind: 'soaking' } })).toStrictEqual({
+      body: { mushroomLog: logUuid, kind: 'soaking' },
+    });
+  });
+
+  it('sends the moment as the same instant, whatever the time zone', () => {
+    expect(
+      toCreateRequest({
+        mushroomLogId: logUuid,
+        input: {
+          kind: 'note',
+          text: 'Mycélium visible',
+          occurredAt: new Date('2026-05-02T07:30:00Z'),
+        },
+      }).body,
+    ).toStrictEqual({
+      mushroomLog: logUuid,
+      kind: 'note',
+      text: 'Mycélium visible',
+      occurredAt: '2026-05-02T07:30:00.000Z',
+    });
   });
 });
