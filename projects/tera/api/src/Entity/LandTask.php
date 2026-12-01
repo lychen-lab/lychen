@@ -18,7 +18,6 @@ use Symfony\Component\Validator\Constraints as Assert;
  * Loggable keeps every change of its versioned fields, its deletion included (LogEntry).
  */
 #[ORM\Entity(repositoryClass: LandTaskRepository::class)]
-#[ORM\HasLifecycleCallbacks]
 #[Gedmo\Loggable(logEntryClass: LogEntry::class)]
 class LandTask extends AbstractIdOrmAndUuidApiIdentified implements LandAwareInterface
 {
@@ -67,7 +66,7 @@ class LandTask extends AbstractIdOrmAndUuidApiIdentified implements LandAwareInt
     #[Gedmo\Blameable(on: 'create')]
     private ?Person $createdBy = null;
 
-    // Set on creation too, unlike updatedAt.
+    // Set on creation too, like updatedAt.
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(onDelete: 'SET NULL')]
     #[Gedmo\Blameable(on: 'update')]

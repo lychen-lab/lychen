@@ -12,7 +12,6 @@ use Lychen\UtilModel\Trait\CreatedAtTrait;
 use Lychen\UtilModel\Trait\UpdatedAtTrait;
 
 #[ORM\Entity(repositoryClass: LandCultivationPlanRepository::class)]
-#[ORM\HasLifecycleCallbacks]
 class LandCultivationPlan extends AbstractIdOrmAndUuidApiIdentified implements LandAwareInterface
 {
     use CreatedAtTrait;
