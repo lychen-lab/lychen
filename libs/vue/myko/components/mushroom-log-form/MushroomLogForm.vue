@@ -61,7 +61,7 @@
 
 <script lang="ts" setup>
 import { useForm } from '@tanstack/vue-form';
-import { computed } from 'vue';
+import { computed, watch } from 'vue';
 
 import type {
   MushroomLog,
@@ -87,9 +87,9 @@ import { mushroomLogFormSchema } from './mushroomLogFormSchema';
 /**
  * The form to create or edit a log: the label (`B-012`) and the zone, required, then the wood
  * species, the cutting day, the diameter, the length and notes. It emits the `MushroomLogInput` to
- * send: the screen owns the request (`submitting`, `errorMessage`, such as a label already used).
- * To edit, give the log as `initialValues` and `mode="edit"`; for a new log they carry the
- * suggested label and the zone last used.
+ * send: the screen owns the request (`submitting`, `errorMessage`) and gives what the API refused
+ * field by field (`fieldErrors`, such as a label already used). To edit, give the log as
+ * `initialValues` and `mode="edit"`.
  */
 const props = defineProps<{
   zones: WithRequired<Zone, 'id' | 'name'>[];
@@ -104,6 +104,10 @@ const props = defineProps<{
   submitting?: boolean;
   /** What the API answered when it refused, already worded for the person. */
   errorMessage?: string;
+  /**
+   * What the API refused, by field, already worded: each shows on its field until the next change.
+   */
+  fieldErrors?: Partial<Record<keyof MushroomLogInput, string>>;
 }>();
 
 const emit = defineEmits<{ submit: [input: MushroomLogInput] }>();
@@ -138,5 +142,18 @@ const woodSpeciesOptions = computed(() => [
     .sort((first, second) => first.label.localeCompare(second.label)),
 ]);
 
-defineExpose({ reset: () => form.reset() });
+// Where TanStack Form keeps a server's errors (`onServer`), as coming from the form: its next
+// check, on any change, clears them.
+watch(
+  () => props.fieldErrors,
+  (errors = {}) => {
+    for (const name of Object.keys(defaultValues) as (keyof typeof defaultValues)[]) {
+      form.setFieldMeta(name, (meta) => ({
+        ...meta,
+        errorMap: { ...meta.errorMap, onServer: errors[name] },
+        errorSourceMap: { ...meta.errorSourceMap, onServer: 'form' },
+      }));
+    }
+  },
+);
 </script>

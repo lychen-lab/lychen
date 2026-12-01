@@ -77,14 +77,6 @@
       name-prefix="inoculation."
     />
 
-    <p
-      v-if="errorMessage"
-      role="alert"
-      class="text-sm text-negative"
-    >
-      {{ errorMessage }}
-    </p>
-
     <Button
       type="submit"
       class="w-full"
@@ -133,23 +125,15 @@ import { mushroomLogBatchFormSchema } from './mushroomLogBatchFormSchema';
  * The form to create logs in a series ("créer B-001 à B-040 dans la zone Sous-bois"): the numbering
  * of the labels, with the labels it will make shown once a number is entered (on leaving its
  * field); the zone, required; the wood species and an inoculation for the whole series, optional.
- * It emits the `MushroomLogBatchInput`: the screen owns the requests (`submitting`,
- * `errorMessage`) and calls `reset()` once the series is created. `initialValues` carry the prefix
- * and the first number the screen suggests, and the zone last used.
+ * It emits the `MushroomLogBatchInput`: the screen owns the requests (`submitting`) and what each
+ * of them gives.
  */
 const props = defineProps<{
   zones: WithRequired<Zone, 'id' | 'name'>[];
   woodSpecies: WithRequired<WoodSpecies, 'id'>[];
   strains: WithRequired<Strain, 'id' | 'name'>[];
-  initialValues?: Partial<
-    Pick<MushroomLogBatchInput, 'prefix' | 'startNumber' | 'digits' | 'zone' | 'woodSpecies'>
-  >;
-  /** A strain already chosen when the inoculation is turned on, by its id. */
-  initialStrainId?: string;
   /** The requests are running: the button waits. */
   submitting?: boolean;
-  /** What the API answered when it refused, already worded for the person. */
-  errorMessage?: string;
 }>();
 
 const emit = defineEmits<{ submit: [input: MushroomLogBatchInput] }>();
@@ -166,23 +150,19 @@ const inoculateId = useId();
 
 const schema = mushroomLogBatchFormSchema(t, inoculationFormSchema(inoculationT));
 
-function startValues(): FormValues<typeof schema> {
-  const initial = props.initialValues;
-
-  return {
-    prefix: initial?.prefix ?? '',
-    startNumber: initial?.startNumber ?? 1,
-    count: undefined,
-    // `B-001`: enough for a thousand logs.
-    digits: initial?.digits ?? 3,
-    zone: initial?.zone?.id ?? '',
-    woodSpecies: initial?.woodSpecies?.id ?? null,
-    inoculation: undefined,
-  };
-}
+const defaultValues: FormValues<typeof schema> = {
+  // The labels of the spec, `B-001`: three digits are enough for a thousand logs.
+  prefix: 'B-',
+  startNumber: 1,
+  count: undefined,
+  digits: 3,
+  zone: '',
+  woodSpecies: null,
+  inoculation: undefined,
+};
 
 const form = useForm({
-  defaultValues: startValues(),
+  defaultValues,
   validators: { onChange: schema },
   onSubmit: ({ value }) => emit('submit', schema.parse(value)),
 });
@@ -209,11 +189,6 @@ const woodSpeciesOptions = computed(() => [
 
 // Most batches are not inoculated yet: the inoculation is only there while the switch is on.
 function onInoculateChange(on: boolean): void {
-  form.setFieldValue(
-    'inoculation',
-    on ? inoculationFormInitialValues(props.initialStrainId) : undefined,
-  );
+  form.setFieldValue('inoculation', on ? inoculationFormInitialValues() : undefined);
 }
-
-defineExpose({ reset: () => form.reset(startValues()) });
 </script>
