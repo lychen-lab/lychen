@@ -2,6 +2,7 @@ import { INOCULATION_METHOD } from '@lychen/typescript-front-model-business/mush
 import { describe, expect, it } from 'vitest';
 import { mapToModel as mapCreated } from './create-inoculation/mapToModel';
 import { mapToRequest as toCreateRequest } from './create-inoculation/mapToRequest';
+import { mapToModel as mapOne } from './get-inoculation/mapToModel';
 import { mapToModel as mapUpdated } from './update-inoculation/mapToModel';
 import { mapToRequest as toUpdateRequest } from './update-inoculation/mapToRequest';
 
@@ -24,6 +25,7 @@ const item = {
 
 describe('inoculation responses', () => {
   it.each([
+    ['read', mapOne],
     ['created', mapCreated],
     ['changed', mapUpdated],
   ])('a %s inoculation is the front inoculation, its relations given by id', (_, mapToModel) => {

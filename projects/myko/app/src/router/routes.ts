@@ -3,6 +3,7 @@ import type { RouteRecordRaw } from 'vue-router';
 import type { Auth } from '@/auth';
 import { ROUTE_HOME } from '@/views/home';
 import { ROUTE_LOG_NEW_BATCH } from '@/views/log-batch';
+import { ROUTE_LOG_DETAIL } from '@/views/log-detail';
 import { ROUTE_LOG_EDIT, ROUTE_LOG_NEW } from '@/views/log-form';
 import { ROUTE_LOGS } from '@/views/logs';
 import { ROUTE_MORE } from '@/views/more';
@@ -30,6 +31,7 @@ export function createRoutes(auth: Auth): RouteRecordRaw[] {
         ROUTE_LOGS,
         ROUTE_LOG_NEW,
         ROUTE_LOG_NEW_BATCH,
+        ROUTE_LOG_DETAIL,
         ROUTE_LOG_EDIT,
         ROUTE_MORE,
         ROUTE_ZONES,
