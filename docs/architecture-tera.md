@@ -63,6 +63,32 @@ a person (`UniqueStatePerPerson`) or proposal of a land (`LandProposalOnlyOneSta
 the workflow transitions included, validates the entity before it is flushed (422, and a
 transition is rolled back).
 
+## Who changed what: Blameable and Loggable
+
+`LandTask` is the example of both [Gedmo extensions](https://github.com/doctrine-extensions/DoctrineExtensions).
+Neither is exposed by the API.
+
+- **Blameable** keeps the last state on the row itself: `createdBy` and `updatedBy`, relations
+  to `Person` that can be joined and filtered on. `BlameableActorProvider` gives the person the
+  user acts for; they are null for a land's API key, a command or a message handler (which
+  empties `updatedBy`), and once the person is deleted (`onDelete: 'SET NULL'`). They have no
+  setter and are in no input DTO, so a client cannot forge them.
+- **Loggable** keeps every change, the deletion included, as a `LogEntry`: the action, the
+  version, the date, the identifier of the user (a person's Zitadel id, an API key's uuid) and
+  the new value of each `#[Gedmo\Versioned]` field that changed. `LogEntryRepository` reads them
+  (`getLogEntries($entity)`) and puts a version back (`revert($entity, $version)`, then flush).
+  Version only the fields worth their history: not `content`, which each change would copy whole.
+
+Both see only what goes through Doctrine's unit of work: a DQL `UPDATE` or plain SQL changes
+neither. The log is never purged, and its identifiers are personal data that outlive the person:
+an entity that becomes loggable needs a retention rule.
+
+To make another entity loggable: `#[Gedmo\Loggable(logEntryClass: LogEntry::class)]` on the class
+(Gedmo's own entry does not work with DBAL 4) and `#[Gedmo\Versioned]` on its fields, with no
+migration. A blameable field is a nullable relation to `Person` with
+`#[Gedmo\Blameable(on: 'create')]` or `(on: 'update')`, and needs one. Any other Gedmo extension
+does nothing until its listener is registered (`config/services.php`).
+
 ## Not exposed, or not secured yet
 
 - `LandDeal` has no endpoint: its resource had no field and no security (anyone could apply its
