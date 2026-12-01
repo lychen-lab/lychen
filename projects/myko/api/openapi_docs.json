@@ -153,6 +153,2122 @@
                 ]
             }
         },
+        "/api/harvests": {
+            "get": {
+                "operationId": "api_harvests_get_collection",
+                "tags": [
+                    "Harvest"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Harvest collection",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "type": "object",
+                                    "description": "Harvest.jsonld collection.",
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/HydraCollectionBaseSchema"
+                                        },
+                                        {
+                                            "type": "object",
+                                            "required": [
+                                                "member"
+                                            ],
+                                            "properties": {
+                                                "member": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/Harvest.jsonld"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "summary": "Retrieves the collection of Harvest resources.",
+                "description": "Retrieves the collection of Harvest resources.",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "The collection page number",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "itemsPerPage",
+                        "in": "query",
+                        "description": "The number of items per page",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 30,
+                            "minimum": 0,
+                            "maximum": 30
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "pagination",
+                        "in": "query",
+                        "description": "Enable or disable pagination",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "boolean"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "mushroomLog",
+                        "in": "query",
+                        "description": "Filter by mushroom log uuid",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "mushroomLog[]",
+                        "in": "query",
+                        "description": "Filter by mushroom log uuid",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "style": "deepObject",
+                        "explode": true
+                    },
+                    {
+                        "name": "harvestedAt[after]",
+                        "in": "query",
+                        "description": "Filter by harvest day",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "harvestedAt[before]",
+                        "in": "query",
+                        "description": "Filter by harvest day",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "harvestedAt[strictly_after]",
+                        "in": "query",
+                        "description": "Filter by harvest day",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "harvestedAt[strictly_before]",
+                        "in": "query",
+                        "description": "Filter by harvest day",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        },
+                        "style": "form",
+                        "explode": true
+                    }
+                ]
+            },
+            "post": {
+                "operationId": "api_harvests_post",
+                "tags": [
+                    "Harvest"
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Harvest resource created",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Harvest.jsonld"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Creates a Harvest resource.",
+                "description": "Creates a Harvest resource.",
+                "parameters": [],
+                "requestBody": {
+                    "description": "The new Harvest resource",
+                    "content": {
+                        "application/ld+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Harvest.HarvestPost"
+                            }
+                        }
+                    },
+                    "required": true
+                }
+            }
+        },
+        "/api/harvests/{uuid}": {
+            "get": {
+                "operationId": "api_harvests_uuid_get",
+                "tags": [
+                    "Harvest"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Harvest resource",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Harvest.jsonld"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Retrieves a Harvest resource.",
+                "description": "Retrieves a Harvest resource.",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "description": "Harvest identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            },
+            "delete": {
+                "operationId": "api_harvests_uuid_delete",
+                "tags": [
+                    "Harvest"
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Harvest resource deleted"
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Removes the Harvest resource.",
+                "description": "Removes the Harvest resource.",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "description": "Harvest identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            },
+            "patch": {
+                "operationId": "api_harvests_uuid_patch",
+                "tags": [
+                    "Harvest"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Harvest resource updated",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Harvest.jsonld"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Updates the Harvest resource.",
+                "description": "Updates the Harvest resource.",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "description": "Harvest identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ],
+                "requestBody": {
+                    "description": "The updated Harvest resource",
+                    "content": {
+                        "application/merge-patch+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Harvest.HarvestPatch.jsonMergePatch"
+                            }
+                        }
+                    },
+                    "required": true
+                }
+            }
+        },
+        "/api/harvest_stats": {
+            "get": {
+                "operationId": "api_harvest_stats_get_collection",
+                "tags": [
+                    "HarvestStat"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "HarvestStat collection",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "type": "object",
+                                    "description": "HarvestStat.jsonld collection.",
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/HydraCollectionBaseSchemaNoPagination"
+                                        },
+                                        {
+                                            "type": "object",
+                                            "required": [
+                                                "member"
+                                            ],
+                                            "properties": {
+                                                "member": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/HarvestStat.jsonld"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "summary": "Retrieves the collection of HarvestStat resources.",
+                "description": "Retrieves the collection of HarvestStat resources.",
+                "parameters": [
+                    {
+                        "name": "pagination",
+                        "in": "query",
+                        "description": "Enable or disable pagination",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "boolean"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "groupBy",
+                        "in": "query",
+                        "description": "What the harvests are totalled by",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "mushroomLog",
+                                "strain",
+                                "fungusSpecies",
+                                "woodSpecies",
+                                "zone",
+                                "month"
+                            ]
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "from",
+                        "in": "query",
+                        "description": "First harvest day, inclusive (YYYY-MM-DD)",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "to",
+                        "in": "query",
+                        "description": "Last harvest day, inclusive (YYYY-MM-DD)",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        },
+                        "style": "form",
+                        "explode": true
+                    }
+                ]
+            }
+        },
+        "/api/inoculations": {
+            "get": {
+                "operationId": "api_inoculations_get_collection",
+                "tags": [
+                    "Inoculation"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Inoculation collection",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "type": "object",
+                                    "description": "Inoculation.jsonld collection.",
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/HydraCollectionBaseSchema"
+                                        },
+                                        {
+                                            "type": "object",
+                                            "required": [
+                                                "member"
+                                            ],
+                                            "properties": {
+                                                "member": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/Inoculation.jsonld"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "summary": "Retrieves the collection of Inoculation resources.",
+                "description": "Retrieves the collection of Inoculation resources.",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "The collection page number",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "itemsPerPage",
+                        "in": "query",
+                        "description": "The number of items per page",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 30,
+                            "minimum": 0,
+                            "maximum": 30
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "pagination",
+                        "in": "query",
+                        "description": "Enable or disable pagination",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "boolean"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "mushroomLog",
+                        "in": "query",
+                        "description": "Filter by mushroom log uuid",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "mushroomLog[]",
+                        "in": "query",
+                        "description": "Filter by mushroom log uuid",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "style": "deepObject",
+                        "explode": true
+                    }
+                ]
+            },
+            "post": {
+                "operationId": "api_inoculations_post",
+                "tags": [
+                    "Inoculation"
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Inoculation resource created",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Inoculation.jsonld"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Creates a Inoculation resource.",
+                "description": "Creates a Inoculation resource.",
+                "parameters": [],
+                "requestBody": {
+                    "description": "The new Inoculation resource",
+                    "content": {
+                        "application/ld+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Inoculation.InoculationPost"
+                            }
+                        }
+                    },
+                    "required": true
+                }
+            }
+        },
+        "/api/inoculations/{uuid}": {
+            "get": {
+                "operationId": "api_inoculations_uuid_get",
+                "tags": [
+                    "Inoculation"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Inoculation resource",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Inoculation.jsonld"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Retrieves a Inoculation resource.",
+                "description": "Retrieves a Inoculation resource.",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "description": "Inoculation identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            },
+            "delete": {
+                "operationId": "api_inoculations_uuid_delete",
+                "tags": [
+                    "Inoculation"
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Inoculation resource deleted"
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Removes the Inoculation resource.",
+                "description": "Removes the Inoculation resource.",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "description": "Inoculation identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            },
+            "patch": {
+                "operationId": "api_inoculations_uuid_patch",
+                "tags": [
+                    "Inoculation"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Inoculation resource updated",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Inoculation.jsonld"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Updates the Inoculation resource.",
+                "description": "Updates the Inoculation resource.",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "description": "Inoculation identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ],
+                "requestBody": {
+                    "description": "The updated Inoculation resource",
+                    "content": {
+                        "application/merge-patch+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Inoculation.InoculationPatch.jsonMergePatch"
+                            }
+                        }
+                    },
+                    "required": true
+                }
+            }
+        },
+        "/api/journal_entries": {
+            "get": {
+                "operationId": "api_journal_entries_get_collection",
+                "tags": [
+                    "JournalEntry"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "JournalEntry collection",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "type": "object",
+                                    "description": "JournalEntry.jsonld collection.",
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/HydraCollectionBaseSchema"
+                                        },
+                                        {
+                                            "type": "object",
+                                            "required": [
+                                                "member"
+                                            ],
+                                            "properties": {
+                                                "member": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/JournalEntry.jsonld"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "summary": "Retrieves the collection of JournalEntry resources.",
+                "description": "Retrieves the collection of JournalEntry resources.",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "The collection page number",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "itemsPerPage",
+                        "in": "query",
+                        "description": "The number of items per page",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 30,
+                            "minimum": 0,
+                            "maximum": 30
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "pagination",
+                        "in": "query",
+                        "description": "Enable or disable pagination",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "boolean"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "mushroomLog",
+                        "in": "query",
+                        "description": "Filter by mushroom log uuid",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "mushroomLog[]",
+                        "in": "query",
+                        "description": "Filter by mushroom log uuid",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "style": "deepObject",
+                        "explode": true
+                    },
+                    {
+                        "name": "kind",
+                        "in": "query",
+                        "description": "Filter by kind",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "kind[]",
+                        "in": "query",
+                        "description": "Filter by kind",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "style": "deepObject",
+                        "explode": true
+                    }
+                ]
+            },
+            "post": {
+                "operationId": "api_journal_entries_post",
+                "tags": [
+                    "JournalEntry"
+                ],
+                "responses": {
+                    "201": {
+                        "description": "JournalEntry resource created",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/JournalEntry.jsonld"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Creates a JournalEntry resource.",
+                "description": "Creates a JournalEntry resource.",
+                "parameters": [],
+                "requestBody": {
+                    "description": "The new JournalEntry resource",
+                    "content": {
+                        "application/ld+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/JournalEntry.JournalEntryPost"
+                            }
+                        }
+                    },
+                    "required": true
+                }
+            }
+        },
+        "/api/journal_entries/{uuid}": {
+            "get": {
+                "operationId": "api_journal_entries_uuid_get",
+                "tags": [
+                    "JournalEntry"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "JournalEntry resource",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/JournalEntry.jsonld"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Retrieves a JournalEntry resource.",
+                "description": "Retrieves a JournalEntry resource.",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "description": "JournalEntry identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            },
+            "delete": {
+                "operationId": "api_journal_entries_uuid_delete",
+                "tags": [
+                    "JournalEntry"
+                ],
+                "responses": {
+                    "204": {
+                        "description": "JournalEntry resource deleted"
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Removes the JournalEntry resource.",
+                "description": "Removes the JournalEntry resource.",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "description": "JournalEntry identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            },
+            "patch": {
+                "operationId": "api_journal_entries_uuid_patch",
+                "tags": [
+                    "JournalEntry"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "JournalEntry resource updated",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/JournalEntry.jsonld"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Updates the JournalEntry resource.",
+                "description": "Updates the JournalEntry resource.",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "description": "JournalEntry identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ],
+                "requestBody": {
+                    "description": "The updated JournalEntry resource",
+                    "content": {
+                        "application/merge-patch+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/JournalEntry.JournalEntryPatch.jsonMergePatch"
+                            }
+                        }
+                    },
+                    "required": true
+                }
+            }
+        },
+        "/api/mushroom_logs": {
+            "get": {
+                "operationId": "api_mushroom_logs_get_collection",
+                "tags": [
+                    "MushroomLog"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "MushroomLog collection",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "type": "object",
+                                    "description": "MushroomLog.jsonld collection.",
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/HydraCollectionBaseSchema"
+                                        },
+                                        {
+                                            "type": "object",
+                                            "required": [
+                                                "member"
+                                            ],
+                                            "properties": {
+                                                "member": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/MushroomLog.jsonld"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "summary": "Retrieves the collection of MushroomLog resources.",
+                "description": "Retrieves the collection of MushroomLog resources.",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "The collection page number",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "itemsPerPage",
+                        "in": "query",
+                        "description": "The number of items per page",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 30,
+                            "minimum": 0,
+                            "maximum": 30
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "pagination",
+                        "in": "query",
+                        "description": "Enable or disable pagination",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "boolean"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "zone",
+                        "in": "query",
+                        "description": "Filter by zone uuid",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "zone[]",
+                        "in": "query",
+                        "description": "Filter by zone uuid",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "style": "deepObject",
+                        "explode": true
+                    },
+                    {
+                        "name": "woodSpecies",
+                        "in": "query",
+                        "description": "Filter by wood species uuid",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "woodSpecies[]",
+                        "in": "query",
+                        "description": "Filter by wood species uuid",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "style": "deepObject",
+                        "explode": true
+                    },
+                    {
+                        "name": "inoculation.strain",
+                        "in": "query",
+                        "description": "Filter by the strain uuid of the inoculation",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "inoculation.strain[]",
+                        "in": "query",
+                        "description": "Filter by the strain uuid of the inoculation",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "style": "deepObject",
+                        "explode": true
+                    },
+                    {
+                        "name": "inoculation.strain.fungusSpecies",
+                        "in": "query",
+                        "description": "Filter by the fungus species uuid of the inoculation's strain",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "inoculation.strain.fungusSpecies[]",
+                        "in": "query",
+                        "description": "Filter by the fungus species uuid of the inoculation's strain",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "style": "deepObject",
+                        "explode": true
+                    },
+                    {
+                        "name": "state",
+                        "in": "query",
+                        "description": "Filter by state",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "state[]",
+                        "in": "query",
+                        "description": "Filter by state",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "style": "deepObject",
+                        "explode": true
+                    },
+                    {
+                        "name": "label",
+                        "in": "query",
+                        "description": "Search in the label",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "label[]",
+                        "in": "query",
+                        "description": "Search in the label",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "style": "deepObject",
+                        "explode": true
+                    }
+                ]
+            },
+            "post": {
+                "operationId": "api_mushroom_logs_post",
+                "tags": [
+                    "MushroomLog"
+                ],
+                "responses": {
+                    "201": {
+                        "description": "MushroomLog resource created",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MushroomLog.jsonld"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Creates a MushroomLog resource.",
+                "description": "Creates a MushroomLog resource.",
+                "parameters": [],
+                "requestBody": {
+                    "description": "The new MushroomLog resource",
+                    "content": {
+                        "application/ld+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MushroomLog.MushroomLogPost"
+                            }
+                        }
+                    },
+                    "required": true
+                }
+            }
+        },
+        "/api/mushroom_logs/{uuid}": {
+            "get": {
+                "operationId": "api_mushroom_logs_uuid_get",
+                "tags": [
+                    "MushroomLog"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "MushroomLog resource",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MushroomLog.jsonld"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Retrieves a MushroomLog resource.",
+                "description": "Retrieves a MushroomLog resource.",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "description": "MushroomLog identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            },
+            "delete": {
+                "operationId": "api_mushroom_logs_uuid_delete",
+                "tags": [
+                    "MushroomLog"
+                ],
+                "responses": {
+                    "204": {
+                        "description": "MushroomLog resource deleted"
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Removes the MushroomLog resource.",
+                "description": "Removes the MushroomLog resource.",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "description": "MushroomLog identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            },
+            "patch": {
+                "operationId": "api_mushroom_logs_uuid_patch",
+                "tags": [
+                    "MushroomLog"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "MushroomLog resource updated",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MushroomLog.jsonld"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Updates the MushroomLog resource.",
+                "description": "Updates the MushroomLog resource.",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "description": "MushroomLog identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ],
+                "requestBody": {
+                    "description": "The updated MushroomLog resource",
+                    "content": {
+                        "application/merge-patch+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MushroomLog.MushroomLogPatch.jsonMergePatch"
+                            }
+                        }
+                    },
+                    "required": true
+                }
+            }
+        },
+        "/api/mushroom_logs/{uuid}/retire": {
+            "patch": {
+                "operationId": "api_mushroom_logs_uuidretire_patch",
+                "tags": [
+                    "MushroomLog"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "MushroomLog resource updated",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MushroomLog.jsonld"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Updates the MushroomLog resource.",
+                "description": "Updates the MushroomLog resource.",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "description": "MushroomLog identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            }
+        },
+        "/api/mushroom_logs/{uuid}/start_fruiting": {
+            "patch": {
+                "operationId": "api_mushroom_logs_uuidstart_fruiting_patch",
+                "tags": [
+                    "MushroomLog"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "MushroomLog resource updated",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MushroomLog.jsonld"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Updates the MushroomLog resource.",
+                "description": "Updates the MushroomLog resource.",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "description": "MushroomLog identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            }
+        },
         "/api/strains": {
             "get": {
                 "operationId": "api_strains_get_collection",
@@ -1347,6 +3463,145 @@
                 ],
                 "description": "The API representation of a FungusSpecies entity: reference data, read-only."
             },
+            "Harvest.HarvestPatch.jsonMergePatch": {
+                "type": "object",
+                "description": "The API representation of a Harvest entity.\n\nA harvest belongs to the owner of its log's zone: a person only reaches the harvests of their\nown logs (MushroomLogChildOwnerExtension), another person's answers 404. The log is exposed and\nwritten by uuid, and cannot be changed once the harvest is created. Creating one is refused\n(422) on a prepared or retired log, and moves an incubating log to fruiting\n(HarvestPostProcessor); a harvest can be edited and deleted whatever the log's state.",
+                "properties": {
+                    "harvestedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "weightGrams": {
+                        "type": "integer"
+                    },
+                    "notes": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                }
+            },
+            "Harvest.HarvestPost": {
+                "type": "object",
+                "description": "The API representation of a Harvest entity.\n\nA harvest belongs to the owner of its log's zone: a person only reaches the harvests of their\nown logs (MushroomLogChildOwnerExtension), another person's answers 404. The log is exposed and\nwritten by uuid, and cannot be changed once the harvest is created. Creating one is refused\n(422) on a prepared or retired log, and moves an incubating log to fruiting\n(HarvestPostProcessor); a harvest can be edited and deleted whatever the log's state.",
+                "required": [
+                    "mushroomLog",
+                    "harvestedAt",
+                    "weightGrams"
+                ],
+                "properties": {
+                    "mushroomLog": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "harvestedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "weightGrams": {
+                        "type": "integer"
+                    },
+                    "notes": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                }
+            },
+            "Harvest.jsonld": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/HydraItemBaseSchema"
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "mushroomLog": {
+                                "description": "ManyToOne: the uuid of the harvested mushroom log.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "uuid"
+                            },
+                            "harvestedAt": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "date-time"
+                            },
+                            "weightGrams": {
+                                "type": [
+                                    "integer",
+                                    "null"
+                                ]
+                            },
+                            "notes": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "uuid": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "uuid"
+                            },
+                            "createdAt": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "date-time"
+                            },
+                            "updatedAt": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "date-time"
+                            }
+                        }
+                    }
+                ],
+                "description": "The API representation of a Harvest entity.\n\nA harvest belongs to the owner of its log's zone: a person only reaches the harvests of their\nown logs (MushroomLogChildOwnerExtension), another person's answers 404. The log is exposed and\nwritten by uuid, and cannot be changed once the harvest is created. Creating one is refused\n(422) on a prepared or retired log, and moves an incubating log to fruiting\n(HarvestPostProcessor); a harvest can be edited and deleted whatever the log's state."
+            },
+            "HarvestStat.jsonld": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/HydraItemBaseSchema"
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "key": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "label": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "totalGrams": {
+                                "type": "integer"
+                            },
+                            "harvestCount": {
+                                "type": "integer"
+                            }
+                        }
+                    }
+                ],
+                "description": "The current person's harvests, totalled by one group (HarvestStatProvider): computed on each\nrequest, never stored. `groupBy` is required; `from` and `to` are days (YYYY-MM-DD), both\ninclusive, on the harvest day.\n\n`key` is the uuid of the log, strain, fungus species, wood species or zone, or the month\n(YYYY-MM). `label` is what the app shows: the log's label, the strain's or the zone's name, the\nspecies' code (the app translates it), or the month again. The harvests of a log without a strain\n(not inoculated) or without a wood species add up in one group whose key and label are null.\n\nSorted by totalGrams descending, by month ascending for `month`. Not paginated: there is one\ngroup per log at most."
+            },
             "HydraCollectionBaseSchema": {
                 "allOf": [
                     {
@@ -1494,9 +3749,480 @@
                     "@type"
                 ]
             },
+            "Inoculation.InoculationPatch.jsonMergePatch": {
+                "type": "object",
+                "description": "The API representation of an Inoculation entity.\n\nAn inoculation belongs to the owner of its log's zone: a person only reaches the inoculations\nof their own logs (MushroomLogChildOwnerExtension), another person's answers 404. The log and the\nstrain are exposed and written by uuid; the log cannot be changed once the inoculation is\ncreated. Creating one moves its log from prepared to incubating, deleting it moves the log\nback (InoculationPostProcessor, InoculationDeleteProcessor): 422 when the log's state does\nnot allow it.",
+                "properties": {
+                    "strain": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "inoculatedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "method": {
+                        "type": "string"
+                    },
+                    "quantity": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "notes": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                }
+            },
+            "Inoculation.InoculationPost": {
+                "type": "object",
+                "description": "The API representation of an Inoculation entity.\n\nAn inoculation belongs to the owner of its log's zone: a person only reaches the inoculations\nof their own logs (MushroomLogChildOwnerExtension), another person's answers 404. The log and the\nstrain are exposed and written by uuid; the log cannot be changed once the inoculation is\ncreated. Creating one moves its log from prepared to incubating, deleting it moves the log\nback (InoculationPostProcessor, InoculationDeleteProcessor): 422 when the log's state does\nnot allow it.",
+                "required": [
+                    "mushroomLog",
+                    "strain",
+                    "inoculatedAt",
+                    "method"
+                ],
+                "properties": {
+                    "mushroomLog": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "strain": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "inoculatedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "method": {
+                        "type": "string"
+                    },
+                    "quantity": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "notes": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                }
+            },
+            "Inoculation.jsonld": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/HydraItemBaseSchema"
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "mushroomLog": {
+                                "description": "OneToOne: the uuid of the inoculated mushroom log.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "uuid"
+                            },
+                            "strain": {
+                                "description": "ManyToOne: the uuid of the strain.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "uuid"
+                            },
+                            "inoculatedAt": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "date-time"
+                            },
+                            "method": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "quantity": {
+                                "type": [
+                                    "integer",
+                                    "null"
+                                ]
+                            },
+                            "notes": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "uuid": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "uuid"
+                            },
+                            "createdAt": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "date-time"
+                            },
+                            "updatedAt": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "date-time"
+                            }
+                        }
+                    }
+                ],
+                "description": "The API representation of an Inoculation entity.\n\nAn inoculation belongs to the owner of its log's zone: a person only reaches the inoculations\nof their own logs (MushroomLogChildOwnerExtension), another person's answers 404. The log and the\nstrain are exposed and written by uuid; the log cannot be changed once the inoculation is\ncreated. Creating one moves its log from prepared to incubating, deleting it moves the log\nback (InoculationPostProcessor, InoculationDeleteProcessor): 422 when the log's state does\nnot allow it."
+            },
+            "JournalEntry.JournalEntryPatch.jsonMergePatch": {
+                "type": "object",
+                "description": "The API representation of a JournalEntry entity.\n\nAn entry belongs to the owner of its log's zone: a person only reaches the entries of their\nown logs (MushroomLogChildOwnerExtension), another person's entry answers 404. The log is\nexposed and written by uuid, and neither it nor the kind can be changed once the entry is\ncreated. A `state_change` entry is read-only: it can be neither created, changed nor deleted\n(JournalEntryDeleteProcessor for the deletion).",
+                "properties": {
+                    "occurredAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "text": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "kind": {
+                        "description": "Never accepted: the kind of an entry cannot be changed (422).",
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                }
+            },
+            "JournalEntry.JournalEntryPost": {
+                "type": "object",
+                "description": "The API representation of a JournalEntry entity.\n\nAn entry belongs to the owner of its log's zone: a person only reaches the entries of their\nown logs (MushroomLogChildOwnerExtension), another person's entry answers 404. The log is\nexposed and written by uuid, and neither it nor the kind can be changed once the entry is\ncreated. A `state_change` entry is read-only: it can be neither created, changed nor deleted\n(JournalEntryDeleteProcessor for the deletion).",
+                "required": [
+                    "mushroomLog",
+                    "kind"
+                ],
+                "properties": {
+                    "mushroomLog": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "occurredAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "kind": {
+                        "type": "string"
+                    },
+                    "text": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                }
+            },
+            "JournalEntry.jsonld": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/HydraItemBaseSchema"
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "mushroomLog": {
+                                "description": "ManyToOne: the uuid of the entry's mushroom log.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "uuid"
+                            },
+                            "occurredAt": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "date-time"
+                            },
+                            "kind": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "text": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "uuid": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "uuid"
+                            },
+                            "createdAt": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "date-time"
+                            },
+                            "updatedAt": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "date-time"
+                            }
+                        }
+                    }
+                ],
+                "description": "The API representation of a JournalEntry entity.\n\nAn entry belongs to the owner of its log's zone: a person only reaches the entries of their\nown logs (MushroomLogChildOwnerExtension), another person's entry answers 404. The log is\nexposed and written by uuid, and neither it nor the kind can be changed once the entry is\ncreated. A `state_change` entry is read-only: it can be neither created, changed nor deleted\n(JournalEntryDeleteProcessor for the deletion)."
+            },
+            "MushroomLog.MushroomLogPatch.jsonMergePatch": {
+                "type": "object",
+                "description": "The API representation of a MushroomLog entity.\n\nA log belongs to the owner of its zone: a person only reaches the logs of their own zones\n(MushroomLogOwnerExtension), another person's log answers 404. The zone and the wood species\nare exposed and written by uuid. Its inoculation and that inoculation's strain are exposed by\nuuid, read-only: POST and DELETE /api/inoculations create and delete the inoculation.\n\nThe state is read-only: MushroomLogWorkflow moves it. Its exposed transitions are one PATCH\neach, with no body (/api/mushroom_logs/{uuid}/start_fruiting, /retire), handled by lychen/api's\nWorkflowTransitionProcessor: 200 with the log, or 409 when its state does not allow it.\n\ntotalHarvestedGrams and harvestCount are read-only, computed on each read from the log's\nharvests (MushroomLogProvider, the provider of every operation that reads a log): 0 and 0\nwithout harvests.",
+                "properties": {
+                    "zone": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "label": {
+                        "maxLength": 255,
+                        "type": "string"
+                    },
+                    "woodSpecies": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "uuid"
+                    },
+                    "cutAt": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    },
+                    "diameterCm": {
+                        "minimum": 1,
+                        "maximum": 10000,
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "lengthCm": {
+                        "minimum": 1,
+                        "maximum": 10000,
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "notes": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                }
+            },
+            "MushroomLog.MushroomLogPost": {
+                "type": "object",
+                "description": "The API representation of a MushroomLog entity.\n\nA log belongs to the owner of its zone: a person only reaches the logs of their own zones\n(MushroomLogOwnerExtension), another person's log answers 404. The zone and the wood species\nare exposed and written by uuid. Its inoculation and that inoculation's strain are exposed by\nuuid, read-only: POST and DELETE /api/inoculations create and delete the inoculation.\n\nThe state is read-only: MushroomLogWorkflow moves it. Its exposed transitions are one PATCH\neach, with no body (/api/mushroom_logs/{uuid}/start_fruiting, /retire), handled by lychen/api's\nWorkflowTransitionProcessor: 200 with the log, or 409 when its state does not allow it.\n\ntotalHarvestedGrams and harvestCount are read-only, computed on each read from the log's\nharvests (MushroomLogProvider, the provider of every operation that reads a log): 0 and 0\nwithout harvests.",
+                "required": [
+                    "zone",
+                    "label"
+                ],
+                "properties": {
+                    "zone": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "label": {
+                        "maxLength": 255,
+                        "type": "string"
+                    },
+                    "woodSpecies": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "uuid"
+                    },
+                    "cutAt": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    },
+                    "diameterCm": {
+                        "minimum": 1,
+                        "maximum": 10000,
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "lengthCm": {
+                        "minimum": 1,
+                        "maximum": 10000,
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "notes": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                }
+            },
+            "MushroomLog.jsonld": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/HydraItemBaseSchema"
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "label": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "cutAt": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "date-time"
+                            },
+                            "diameterCm": {
+                                "type": [
+                                    "integer",
+                                    "null"
+                                ]
+                            },
+                            "lengthCm": {
+                                "type": [
+                                    "integer",
+                                    "null"
+                                ]
+                            },
+                            "notes": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "state": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "zone": {
+                                "description": "ManyToOne: the uuid of the log's zone.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "uuid"
+                            },
+                            "woodSpecies": {
+                                "description": "ManyToOne: the uuid of the log's wood species, if known.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "uuid"
+                            },
+                            "inoculation": {
+                                "description": "OneToOne: the uuid of the log's inoculation, null until it is inoculated. Read-only:\nPOST /api/inoculations creates it.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "uuid"
+                            },
+                            "strain": {
+                                "description": "The uuid of the strain of the log's inoculation, null until it is inoculated. Read-only.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "uuid"
+                            },
+                            "totalHarvestedGrams": {
+                                "description": "The sum of the weights of the log's harvests, in grams. Read-only.",
+                                "default": 0,
+                                "type": "integer"
+                            },
+                            "harvestCount": {
+                                "description": "The number of the log's harvests. Read-only.",
+                                "default": 0,
+                                "type": "integer"
+                            },
+                            "uuid": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "uuid"
+                            },
+                            "createdAt": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "date-time"
+                            },
+                            "updatedAt": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "date-time"
+                            }
+                        }
+                    }
+                ],
+                "description": "The API representation of a MushroomLog entity.\n\nA log belongs to the owner of its zone: a person only reaches the logs of their own zones\n(MushroomLogOwnerExtension), another person's log answers 404. The zone and the wood species\nare exposed and written by uuid. Its inoculation and that inoculation's strain are exposed by\nuuid, read-only: POST and DELETE /api/inoculations create and delete the inoculation.\n\nThe state is read-only: MushroomLogWorkflow moves it. Its exposed transitions are one PATCH\neach, with no body (/api/mushroom_logs/{uuid}/start_fruiting, /retire), handled by lychen/api's\nWorkflowTransitionProcessor: 200 with the log, or 409 when its state does not allow it.\n\ntotalHarvestedGrams and harvestCount are read-only, computed on each read from the log's\nharvests (MushroomLogProvider, the provider of every operation that reads a log): 0 and 0\nwithout harvests."
+            },
             "Strain.StrainPatch.jsonMergePatch": {
                 "type": "object",
-                "description": "The API representation of a Strain entity.\n\nA person only reaches their own strains (StrainOwnerExtension): another person's answers\n404. The owner is the person who creates the strain (StrainLinkOwnerListener), never part\nof an input. The fungus species is exposed and written by uuid, as Flora's relations.",
+                "description": "The API representation of a Strain entity.\n\nA person only reaches their own strains (StrainOwnerExtension): another person's answers\n404. The owner is the person who creates the strain (StrainLinkOwnerListener), never part\nof an input. The fungus species is exposed and written by uuid, as Flora's relations. A strain\nthat an inoculation uses cannot be deleted (StrainDeleteProcessor).",
                 "properties": {
                     "fungusSpecies": {
                         "type": "string",
@@ -1523,7 +4249,7 @@
             },
             "Strain.StrainPost": {
                 "type": "object",
-                "description": "The API representation of a Strain entity.\n\nA person only reaches their own strains (StrainOwnerExtension): another person's answers\n404. The owner is the person who creates the strain (StrainLinkOwnerListener), never part\nof an input. The fungus species is exposed and written by uuid, as Flora's relations.",
+                "description": "The API representation of a Strain entity.\n\nA person only reaches their own strains (StrainOwnerExtension): another person's answers\n404. The owner is the person who creates the strain (StrainLinkOwnerListener), never part\nof an input. The fungus species is exposed and written by uuid, as Flora's relations. A strain\nthat an inoculation uses cannot be deleted (StrainDeleteProcessor).",
                 "required": [
                     "fungusSpecies",
                     "name"
@@ -1610,7 +4336,7 @@
                         }
                     }
                 ],
-                "description": "The API representation of a Strain entity.\n\nA person only reaches their own strains (StrainOwnerExtension): another person's answers\n404. The owner is the person who creates the strain (StrainLinkOwnerListener), never part\nof an input. The fungus species is exposed and written by uuid, as Flora's relations."
+                "description": "The API representation of a Strain entity.\n\nA person only reaches their own strains (StrainOwnerExtension): another person's answers\n404. The owner is the person who creates the strain (StrainLinkOwnerListener), never part\nof an input. The fungus species is exposed and written by uuid, as Flora's relations. A strain\nthat an inoculation uses cannot be deleted (StrainDeleteProcessor)."
             },
             "WoodSpecies.jsonld": {
                 "allOf": [
@@ -1646,7 +4372,7 @@
             },
             "Zone.ZonePatch.jsonMergePatch": {
                 "type": "object",
-                "description": "The API representation of a Zone entity.\n\nA person only reaches their own zones (ZoneOwnerExtension): another person's answers\n404. The owner is the person who creates the zone (ZoneLinkOwnerListener), never part\nof an input.",
+                "description": "The API representation of a Zone entity.\n\nA person only reaches their own zones (ZoneOwnerExtension): another person's answers\n404. The owner is the person who creates the zone (ZoneLinkOwnerListener), never part\nof an input. A zone that still holds mushroom logs cannot be deleted (ZoneDeleteProcessor).",
                 "properties": {
                     "name": {
                         "maxLength": 255,
@@ -1662,7 +4388,7 @@
             },
             "Zone.ZonePost": {
                 "type": "object",
-                "description": "The API representation of a Zone entity.\n\nA person only reaches their own zones (ZoneOwnerExtension): another person's answers\n404. The owner is the person who creates the zone (ZoneLinkOwnerListener), never part\nof an input.",
+                "description": "The API representation of a Zone entity.\n\nA person only reaches their own zones (ZoneOwnerExtension): another person's answers\n404. The owner is the person who creates the zone (ZoneLinkOwnerListener), never part\nof an input. A zone that still holds mushroom logs cannot be deleted (ZoneDeleteProcessor).",
                 "required": [
                     "name"
                 ],
@@ -1723,7 +4449,7 @@
                         }
                     }
                 ],
-                "description": "The API representation of a Zone entity.\n\nA person only reaches their own zones (ZoneOwnerExtension): another person's answers\n404. The owner is the person who creates the zone (ZoneLinkOwnerListener), never part\nof an input."
+                "description": "The API representation of a Zone entity.\n\nA person only reaches their own zones (ZoneOwnerExtension): another person's answers\n404. The owner is the person who creates the zone (ZoneLinkOwnerListener), never part\nof an input. A zone that still holds mushroom logs cannot be deleted (ZoneDeleteProcessor)."
             }
         },
         "responses": {},
@@ -1751,8 +4477,28 @@
             "description": "The API representation of a FungusSpecies entity: reference data, read-only."
         },
         {
+            "name": "Harvest",
+            "description": "The API representation of a Harvest entity.\n\nA harvest belongs to the owner of its log's zone: a person only reaches the harvests of their\nown logs (MushroomLogChildOwnerExtension), another person's answers 404. The log is exposed and\nwritten by uuid, and cannot be changed once the harvest is created. Creating one is refused\n(422) on a prepared or retired log, and moves an incubating log to fruiting\n(HarvestPostProcessor); a harvest can be edited and deleted whatever the log's state."
+        },
+        {
+            "name": "HarvestStat",
+            "description": "The current person's harvests, totalled by one group (HarvestStatProvider): computed on each\nrequest, never stored. `groupBy` is required; `from` and `to` are days (YYYY-MM-DD), both\ninclusive, on the harvest day.\n\n`key` is the uuid of the log, strain, fungus species, wood species or zone, or the month\n(YYYY-MM). `label` is what the app shows: the log's label, the strain's or the zone's name, the\nspecies' code (the app translates it), or the month again. The harvests of a log without a strain\n(not inoculated) or without a wood species add up in one group whose key and label are null.\n\nSorted by totalGrams descending, by month ascending for `month`. Not paginated: there is one\ngroup per log at most."
+        },
+        {
+            "name": "Inoculation",
+            "description": "The API representation of an Inoculation entity.\n\nAn inoculation belongs to the owner of its log's zone: a person only reaches the inoculations\nof their own logs (MushroomLogChildOwnerExtension), another person's answers 404. The log and the\nstrain are exposed and written by uuid; the log cannot be changed once the inoculation is\ncreated. Creating one moves its log from prepared to incubating, deleting it moves the log\nback (InoculationPostProcessor, InoculationDeleteProcessor): 422 when the log's state does\nnot allow it."
+        },
+        {
+            "name": "JournalEntry",
+            "description": "The API representation of a JournalEntry entity.\n\nAn entry belongs to the owner of its log's zone: a person only reaches the entries of their\nown logs (MushroomLogChildOwnerExtension), another person's entry answers 404. The log is\nexposed and written by uuid, and neither it nor the kind can be changed once the entry is\ncreated. A `state_change` entry is read-only: it can be neither created, changed nor deleted\n(JournalEntryDeleteProcessor for the deletion)."
+        },
+        {
+            "name": "MushroomLog",
+            "description": "The API representation of a MushroomLog entity.\n\nA log belongs to the owner of its zone: a person only reaches the logs of their own zones\n(MushroomLogOwnerExtension), another person's log answers 404. The zone and the wood species\nare exposed and written by uuid. Its inoculation and that inoculation's strain are exposed by\nuuid, read-only: POST and DELETE /api/inoculations create and delete the inoculation.\n\nThe state is read-only: MushroomLogWorkflow moves it. Its exposed transitions are one PATCH\neach, with no body (/api/mushroom_logs/{uuid}/start_fruiting, /retire), handled by lychen/api's\nWorkflowTransitionProcessor: 200 with the log, or 409 when its state does not allow it.\n\ntotalHarvestedGrams and harvestCount are read-only, computed on each read from the log's\nharvests (MushroomLogProvider, the provider of every operation that reads a log): 0 and 0\nwithout harvests."
+        },
+        {
             "name": "Strain",
-            "description": "The API representation of a Strain entity.\n\nA person only reaches their own strains (StrainOwnerExtension): another person's answers\n404. The owner is the person who creates the strain (StrainLinkOwnerListener), never part\nof an input. The fungus species is exposed and written by uuid, as Flora's relations."
+            "description": "The API representation of a Strain entity.\n\nA person only reaches their own strains (StrainOwnerExtension): another person's answers\n404. The owner is the person who creates the strain (StrainLinkOwnerListener), never part\nof an input. The fungus species is exposed and written by uuid, as Flora's relations. A strain\nthat an inoculation uses cannot be deleted (StrainDeleteProcessor)."
         },
         {
             "name": "WoodSpecies",
@@ -1760,7 +4506,7 @@
         },
         {
             "name": "Zone",
-            "description": "The API representation of a Zone entity.\n\nA person only reaches their own zones (ZoneOwnerExtension): another person's answers\n404. The owner is the person who creates the zone (ZoneLinkOwnerListener), never part\nof an input."
+            "description": "The API representation of a Zone entity.\n\nA person only reaches their own zones (ZoneOwnerExtension): another person's answers\n404. The owner is the person who creates the zone (ZoneLinkOwnerListener), never part\nof an input. A zone that still holds mushroom logs cannot be deleted (ZoneDeleteProcessor)."
         }
     ],
     "webhooks": {}

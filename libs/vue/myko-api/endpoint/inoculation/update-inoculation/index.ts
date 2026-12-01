@@ -1,0 +1,1 @@
+export { useUpdateInoculation } from './useUpdateInoculation';

@@ -35,6 +35,9 @@ export interface MushroomLog {
   /** Undefined for a state this front does not know yet. */
   state?: MushroomLogState;
   inoculation?: Inoculation;
+  /** What its harvests weigh together, in grams. */
+  totalHarvestedGrams?: number;
+  harvestCount?: number;
   createdAt?: Date;
   updatedAt?: Date;
 }

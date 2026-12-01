@@ -15,6 +15,9 @@
       "path": "../../typescript/front-model-business"
     },
     {
+      "path": "../../typescript/myko"
+    },
+    {
       "path": "../api-query"
     },
     {

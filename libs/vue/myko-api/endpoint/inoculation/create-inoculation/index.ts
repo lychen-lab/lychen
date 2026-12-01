@@ -1,0 +1,1 @@
+export { useCreateInoculation } from './useCreateInoculation';
