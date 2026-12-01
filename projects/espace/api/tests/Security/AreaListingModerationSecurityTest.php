@@ -80,7 +80,7 @@ class AreaListingModerationSecurityTest extends AbstractApiTestCase
             $uri = $case->uri($owner, $case->pending);
 
             $this->browser()->actingAs($moderator)->get($uri)->assertStatus(200);
-            $this->browser()->actingAs($moderator)->get($uri.'/workflow')->assertStatus(200);
+            $this->browser()->actingAs($moderator)->get($uri.'/workflow_mermaid')->assertStatus(200);
             $this->browser()
                 ->actingAs($moderator)
                 ->patch($uri.'/'.$transition, AreaListingCase::body($transition))

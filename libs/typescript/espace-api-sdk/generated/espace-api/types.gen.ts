@@ -946,7 +946,7 @@ export type ApiAreaProposalsUuidsubmitPatchResponses = {
 
 export type ApiAreaProposalsUuidsubmitPatchResponse = ApiAreaProposalsUuidsubmitPatchResponses[keyof ApiAreaProposalsUuidsubmitPatchResponses];
 
-export type ApiAreaProposalsUuidworkflowGetData = {
+export type ApiAreaProposalsUuidworkflowMermaidGetData = {
     body?: never;
     path: {
         /**
@@ -955,26 +955,26 @@ export type ApiAreaProposalsUuidworkflowGetData = {
         uuid: string;
     };
     query?: never;
-    url: '/api/area_proposals/{uuid}/workflow';
+    url: '/api/area_proposals/{uuid}/workflow_mermaid';
 };
 
-export type ApiAreaProposalsUuidworkflowGetErrors = {
+export type ApiAreaProposalsUuidworkflowMermaidGetErrors = {
     /**
      * Not found
      */
     404: ErrorJsonld;
 };
 
-export type ApiAreaProposalsUuidworkflowGetError = ApiAreaProposalsUuidworkflowGetErrors[keyof ApiAreaProposalsUuidworkflowGetErrors];
+export type ApiAreaProposalsUuidworkflowMermaidGetError = ApiAreaProposalsUuidworkflowMermaidGetErrors[keyof ApiAreaProposalsUuidworkflowMermaidGetErrors];
 
-export type ApiAreaProposalsUuidworkflowGetResponses = {
+export type ApiAreaProposalsUuidworkflowMermaidGetResponses = {
     /**
      * AreaProposal resource
      */
     200: AreaProposalWorkflowDiagramJsonld;
 };
 
-export type ApiAreaProposalsUuidworkflowGetResponse = ApiAreaProposalsUuidworkflowGetResponses[keyof ApiAreaProposalsUuidworkflowGetResponses];
+export type ApiAreaProposalsUuidworkflowMermaidGetResponse = ApiAreaProposalsUuidworkflowMermaidGetResponses[keyof ApiAreaProposalsUuidworkflowMermaidGetResponses];
 
 export type ApiAreaRequestsGetCollectionData = {
     body?: never;
@@ -1331,7 +1331,7 @@ export type ApiAreaRequestsUuidsubmitPatchResponses = {
 
 export type ApiAreaRequestsUuidsubmitPatchResponse = ApiAreaRequestsUuidsubmitPatchResponses[keyof ApiAreaRequestsUuidsubmitPatchResponses];
 
-export type ApiAreaRequestsUuidworkflowGetData = {
+export type ApiAreaRequestsUuidworkflowMermaidGetData = {
     body?: never;
     path: {
         /**
@@ -1340,26 +1340,26 @@ export type ApiAreaRequestsUuidworkflowGetData = {
         uuid: string;
     };
     query?: never;
-    url: '/api/area_requests/{uuid}/workflow';
+    url: '/api/area_requests/{uuid}/workflow_mermaid';
 };
 
-export type ApiAreaRequestsUuidworkflowGetErrors = {
+export type ApiAreaRequestsUuidworkflowMermaidGetErrors = {
     /**
      * Not found
      */
     404: ErrorJsonld;
 };
 
-export type ApiAreaRequestsUuidworkflowGetError = ApiAreaRequestsUuidworkflowGetErrors[keyof ApiAreaRequestsUuidworkflowGetErrors];
+export type ApiAreaRequestsUuidworkflowMermaidGetError = ApiAreaRequestsUuidworkflowMermaidGetErrors[keyof ApiAreaRequestsUuidworkflowMermaidGetErrors];
 
-export type ApiAreaRequestsUuidworkflowGetResponses = {
+export type ApiAreaRequestsUuidworkflowMermaidGetResponses = {
     /**
      * AreaRequest resource
      */
     200: AreaRequestWorkflowDiagramJsonld;
 };
 
-export type ApiAreaRequestsUuidworkflowGetResponse = ApiAreaRequestsUuidworkflowGetResponses[keyof ApiAreaRequestsUuidworkflowGetResponses];
+export type ApiAreaRequestsUuidworkflowMermaidGetResponse = ApiAreaRequestsUuidworkflowMermaidGetResponses[keyof ApiAreaRequestsUuidworkflowMermaidGetResponses];
 
 export type ApiMercureSubscriptionGetData = {
     body?: never;

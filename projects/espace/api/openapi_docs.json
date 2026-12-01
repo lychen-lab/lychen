@@ -1313,9 +1313,9 @@
                 ]
             }
         },
-        "/api/area_proposals/{uuid}/workflow": {
+        "/api/area_proposals/{uuid}/workflow_mermaid": {
             "get": {
-                "operationId": "api_area_proposals_uuidworkflow_get",
+                "operationId": "api_area_proposals_uuidworkflow_mermaid_get",
                 "tags": [
                     "AreaProposal"
                 ],
@@ -2298,9 +2298,9 @@
                 ]
             }
         },
-        "/api/area_requests/{uuid}/workflow": {
+        "/api/area_requests/{uuid}/workflow_mermaid": {
             "get": {
-                "operationId": "api_area_requests_uuidworkflow_get",
+                "operationId": "api_area_requests_uuidworkflow_mermaid_get",
                 "tags": [
                     "AreaRequest"
                 ],

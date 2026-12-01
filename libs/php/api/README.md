@@ -26,6 +26,7 @@ are.
 | `Doctrine\MappedAssociationResolver` | Finds the entity a DTO property refers to, from the `#[Map]` and Doctrine mappings. |
 | `Doctrine\UuidEntityFinder` | Loads entities by uuid, one query per call. |
 | `State\WorkflowTransitionProcessor` | Applies a workflow transition to the entity behind a resource, in one transaction on the entity locked with `SELECT ... FOR UPDATE`, persists it, answers with the mapped resource (409 when the state does not allow it). |
+| `State\WorkflowDiagramProvider` | Serves a resource's `/workflow_mermaid` operation: the Mermaid diagram of its entity's workflow, current places outlined (`Output\WorkflowDiagram`), the entity loaded like the resource's Get. |
 | `Trait\*` | Common properties of a resource class: `uuid` (identifier), `createdAt`, `updatedAt`, `code`, `state`. |
 | `Interface\UuidIdentifiedInterface` | The contract of an entity identified by uuid. |
 | `UuidContract` | Checks that contract by its shape (`isFulfilledBy()`), reads an entity's uuid (`uuidOf()`). |
@@ -124,6 +125,38 @@ the lock, and then sees the outcome of the first: two requests cannot both pass 
 workflow's listeners persist commits with the new state or not at all, which is how an
 event recorded in lychen/event-bus's outbox from a `completed` listener is published if,
 and only if, the transition happened (see flora-api's `SeedLotWorkflowSubscriber`).
+
+## Workflow diagrams
+
+`GET .../{uuid}/workflow_mermaid` answers the workflow the entity behind a resource goes
+through, as the Mermaid flowchart of the profiler's Workflow panel, with the places it is
+currently in outlined, for a front to render with mermaid.js:
+
+```php
+#[Get]
+// Keep it after the plain Get, which IRIs are generated from.
+#[Get(
+    uriTemplate: '/seed_lots/{uuid}/workflow_mermaid',
+    output: WorkflowDiagram::class,
+    provider: WorkflowDiagramProvider::class,
+    map: false,
+    // options: ['workflow' => '...'] if the entity has several
+)]
+```
+
+```json
+{
+  "name": "seed_lot",
+  "mermaid": "graph LR\nplace0([\"available\"])\n..."
+}
+```
+
+`WorkflowDiagramProvider` loads the entity with API Platform's Doctrine item provider, as the
+resource's own Get does, so the API's query extensions apply (what the user may not read
+answers 404), then dumps the workflow with Symfony's `MermaidDumper`, the one of
+`workflow:dump`, given the entity's marking: a state machine labels its arrows with the
+transitions, a workflow draws them as nodes. `map: false`, since the diagram is not a mapped
+representation of the entity. espace-api's `AreaProposal` and `AreaRequest` are the example.
 
 ## Wiring an API
 
