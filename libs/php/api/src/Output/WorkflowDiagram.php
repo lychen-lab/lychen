@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Api\Workflow;
+namespace Lychen\Api\Output;
 
 /**
  * The workflow a resource goes through, as a Mermaid flowchart a front renders with
  * mermaid.js: the diagram the profiler's Workflow panel draws, with the places the
- * resource is currently in outlined.
+ * resource is currently in outlined. The output of `State\WorkflowDiagramProvider`.
  */
 final class WorkflowDiagram
 {

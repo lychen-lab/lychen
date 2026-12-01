@@ -335,9 +335,15 @@ endpoint/area-activity/get-area-activities/   endpoint/area-activity/create-area
   mutation's cache upkeep is its default `onSuccess`, which refetches what the change makes stale
   (`detail(id)`, `lists()`, other resources a transition touches); a caller that only reacts
   to a success passes its callback to `mutate(variables, { onSuccess })` and keeps the upkeep.
+- A list loaded page after page is a second composable in its endpoint's folder, with the same
+  `mapToModel` (espace's `useGetInfiniteAreaProposals`): `useInfiniteQuery`, options typed
+  `ApiInfiniteQueryOptions<Collection<Member>>`, the next page being `page + 1` while the API
+  gives `view.next`. Its `queryFn` passes its `signal` to the SDK: a refetch asks for the pages
+  one by one, and must stop when the filters change.
 - Keys: `createResourceQueryKeys<Filters>(api, resource)` gives `all`, `lists()`, `list(filters)`,
-  `details()` and `detail(id)`: every resource identifies its items by one string id. A read of
-  an item's own goes under its key (`[...detail(id), 'workflow']`).
+  `infiniteList(filters)` (its cached data has another shape than `list`'s), `details()` and
+  `detail(id)`: every resource identifies its items by one string id. A read of an item's own
+  goes under its key (`[...detail(id), 'workflow']`).
 - Mappers build on `libs/typescript/api-mapping`: `optional`, `required`, `toDate`,
   `oneOf(AREA_PROPOSAL_STATE, data.place)` (one of the constants, undefined for any other),
   `withoutUndefined`, `toArray` (a list, each item mapped, empty when the API sends none) and

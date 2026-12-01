@@ -20,9 +20,15 @@ export function createResourceQueryKeys<TFilters>(api: string, resource: string)
     lists: () => [...all, 'list'] as const,
     /** The page these filters select. */
     list: (filters: TFilters) => [...all, 'list', filters] as const,
+    /** The pages these filters select, loaded one after the other (`useInfiniteQuery`). */
+    infiniteList: (filters: InfiniteFilters<TFilters>) =>
+      [...all, 'list', 'infinite', filters] as const,
     /** Every item of the resource. */
     details: () => [...all, 'detail'] as const,
     /** The item with this id, and whatever is read of it. */
     detail: (id: string) => [...all, 'detail', id] as const,
   };
 }
+
+/** A list's filters without its paging, which an infinite query drives itself. */
+export type InfiniteFilters<TFilters> = Omit<NonNullable<TFilters>, 'page' | 'pagination'>;

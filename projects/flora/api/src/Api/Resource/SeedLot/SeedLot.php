@@ -9,10 +9,13 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
+use ApiPlatform\OpenApi\Model\Operation as OpenApiOperation;
 use App\Api\Resource\SeedLot\Dto\SeedLotPatch;
 use App\Api\Resource\SeedLot\Dto\SeedLotPost;
 use App\Entity\SeedLot as SeedLotEntity;
 use App\Workflow\SeedLot\SeedLotWorkflow;
+use Lychen\Api\Output\WorkflowDefinition;
+use Lychen\Api\State\WorkflowDefinitionProvider;
 use Lychen\Api\State\WorkflowTransitionProcessor;
 use Lychen\Api\Trait\CreatedAtTrait;
 use Lychen\Api\Trait\StateTrait;
@@ -39,11 +42,21 @@ use Symfony\Component\Uid\Uuid;
  * Its state follows SeedLotWorkflow, changed through one PATCH per transition
  * (/api/seed_lots/{uuid}/reserve, /release, /give) handled by lychen/api's
  * WorkflowTransitionProcessor: 200 with the lot, or 409 when its state does not allow it.
+ * /api/seed_lots/workflow gives the places and transitions, the same for every lot.
  */
 #[ApiResource(
     stateOptions: new Options(entityClass: SeedLotEntity::class),
 )]
 #[Get]
+// Keep it after the plain Get, which IRIs are generated from.
+#[Get(
+    uriTemplate: '/seed_lots/workflow',
+    routePriority: 1, // Before /seed_lots/{uuid}.
+    openapi: new OpenApiOperation(summary: 'Retrieves the places and transitions of the SeedLot workflow.'),
+    output: WorkflowDefinition::class,
+    map: false,
+    provider: WorkflowDefinitionProvider::class,
+)]
 #[GetCollection]
 #[Post(input: SeedLotPost::class, collectDenormalizationErrors: true)]
 #[Patch(input: SeedLotPatch::class, collectDenormalizationErrors: true)]

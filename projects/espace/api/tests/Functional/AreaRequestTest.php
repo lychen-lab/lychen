@@ -55,7 +55,7 @@ class AreaRequestTest extends AbstractApiTestCase
 
         $diagram = $this->browser()
             ->actingAs($requester)
-            ->get('/api/area_requests/'.$areaRequest->getUuid().'/workflow')
+            ->get('/api/area_requests/'.$areaRequest->getUuid().'/workflow_mermaid')
             ->assertStatus(200)
             ->json()->decoded();
 

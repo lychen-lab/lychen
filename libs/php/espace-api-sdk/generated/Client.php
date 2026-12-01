@@ -220,14 +220,14 @@ class Client extends \Lychen\EspaceApiSdk\Generated\Runtime\Client\Client
      * Retrieves the Mermaid diagram of the AreaProposal workflow, current place outlined.
      * @param string $uuid AreaProposal identifier
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
-     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidworkflowGetNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidworkflowMermaidGetNotFoundException
      * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
      *
      * @return \Lychen\EspaceApiSdk\Generated\Model\AreaProposalWorkflowDiagramJsonld
      */
-    public function apiAreaProposalsUuidworkflowGet(string $uuid, array $accept = [])
+    public function apiAreaProposalsUuidworkflowMermaidGet(string $uuid, array $accept = [])
     {
-        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaProposalsUuidworkflowGet($uuid, $accept));
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaProposalsUuidworkflowMermaidGet($uuid, $accept));
     }
     /**
      * Retrieves the collection of AreaRequest resources.
@@ -374,14 +374,14 @@ class Client extends \Lychen\EspaceApiSdk\Generated\Runtime\Client\Client
      * Retrieves the Mermaid diagram of the AreaRequest workflow, current place outlined.
      * @param string $uuid AreaRequest identifier
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
-     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaRequestsUuidworkflowGetNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaRequestsUuidworkflowMermaidGetNotFoundException
      * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
      *
      * @return \Lychen\EspaceApiSdk\Generated\Model\AreaRequestWorkflowDiagramJsonld
      */
-    public function apiAreaRequestsUuidworkflowGet(string $uuid, array $accept = [])
+    public function apiAreaRequestsUuidworkflowMermaidGet(string $uuid, array $accept = [])
     {
-        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaRequestsUuidworkflowGet($uuid, $accept));
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaRequestsUuidworkflowMermaidGet($uuid, $accept));
     }
     /**
      * Retrieves a MercureSubscription resource.

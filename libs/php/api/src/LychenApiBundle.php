@@ -5,6 +5,8 @@ namespace Lychen\Api;
 use Lychen\Api\Doctrine\MappedAssociationResolver;
 use Lychen\Api\Doctrine\UuidEntityFinder;
 use Lychen\Api\Serializer\WorkflowTransitionContextBuilder;
+use Lychen\Api\State\WorkflowDefinitionProvider;
+use Lychen\Api\State\WorkflowDiagramProvider;
 use Lychen\Api\State\WorkflowTransitionProcessor;
 use Lychen\Api\Transform\RelationToUuid;
 use Lychen\Api\Transform\UuidToEntity;
@@ -24,7 +26,8 @@ use function Symfony\Component\DependencyInjection\Loader\Configurator\service;
  * and the object mapper only finds a transform service through
  * `object_mapper.transform_callable` (otherwise '"...RelationToUuid" is not a valid
  * callable'). The workflow transition processor is an API Platform state processor
- * (`api_platform.state_processor`).
+ * (`api_platform.state_processor`), the workflow definition and diagram providers are state
+ * providers (`api_platform.state_provider`).
  */
 final class LychenApiBundle extends AbstractBundle
 {
@@ -58,6 +61,17 @@ final class LychenApiBundle extends AbstractBundle
                 service('doctrine'),
             ])
             ->tag('api_platform.state_processor', ['key' => WorkflowTransitionProcessor::class]);
+
+        $services->set(WorkflowDefinitionProvider::class)
+            ->args([service('workflow.registry')->nullOnInvalid()])
+            ->tag('api_platform.state_provider', ['key' => WorkflowDefinitionProvider::class]);
+
+        $services->set(WorkflowDiagramProvider::class)
+            ->args([
+                service('api_platform.doctrine.orm.state.item_provider'),
+                service('workflow.registry')->nullOnInvalid(),
+            ])
+            ->tag('api_platform.state_provider', ['key' => WorkflowDiagramProvider::class]);
 
         // Gives a transition's answer the canonical IRI of its resource, not the transition's URI.
         $services->set(WorkflowTransitionContextBuilder::class)

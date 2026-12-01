@@ -51,7 +51,7 @@ class AreaProposalTest extends AbstractApiTestCase
 
         $diagram = $this->browser()
             ->actingAs(PersonFactory::createOne())
-            ->get('/api/area_proposals/'.$proposal->getUuid().'/workflow')
+            ->get('/api/area_proposals/'.$proposal->getUuid().'/workflow_mermaid')
             ->assertStatus(200)
             ->json()->decoded();
 
