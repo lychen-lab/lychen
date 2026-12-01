@@ -13,7 +13,6 @@ use Lychen\UtilModel\Trait\UpdatedAtTrait;
 #[ORM\Entity(repositoryClass: SeedStockRepository::class)]
 // To its person alone: no permission gives an API key access to seed stocks (SeedStockCustomExtension
 // scopes the collection the same way). The getter, as ExpressionLanguage cannot read a private property.
-#[ORM\HasLifecycleCallbacks]
 class SeedStock extends AbstractIdOrmAndUuidApiIdentified
 {
     use CreatedAtTrait;

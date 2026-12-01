@@ -32,7 +32,6 @@ use Symfony\Component\Serializer\Attribute\Groups;
 #[GetCollection(
     normalizationContext: ['groups' => ['species:collection']],
 )]
-#[ORM\HasLifecycleCallbacks]
 class Species extends AbstractIdOrmAndUlidApiIdentified
 {
     use CreatedAtTrait;

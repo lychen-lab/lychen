@@ -32,7 +32,6 @@ use Symfony\Component\Serializer\Attribute\Groups;
 #[GetCollection(
     normalizationContext: ['groups' => ['exposure:collection']],
 )]
-#[ORM\HasLifecycleCallbacks]
 class Exposure extends AbstractIdOrmAndUlidApiIdentified
 {
     use CreatedAtTrait;

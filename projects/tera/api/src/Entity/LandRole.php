@@ -14,7 +14,6 @@ use Lychen\UtilModel\Trait\PositionTrait;
 use Lychen\UtilModel\Trait\UpdatedAtTrait;
 
 #[ORM\Entity(repositoryClass: LandRoleRepository::class)]
-#[ORM\HasLifecycleCallbacks]
 class LandRole extends AbstractIdOrmAndUuidApiIdentified implements LandAwareInterface
 {
     use CreatedAtTrait;

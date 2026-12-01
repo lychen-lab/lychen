@@ -32,7 +32,6 @@ use Symfony\Component\Serializer\Attribute\Groups;
 #[GetCollection(
     normalizationContext: ['groups' => ['soil_type:collection']],
 )]
-#[ORM\HasLifecycleCallbacks]
 class SoilType extends AbstractIdOrmAndUlidApiIdentified
 {
     use CreatedAtTrait;
