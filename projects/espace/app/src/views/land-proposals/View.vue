@@ -3,8 +3,8 @@
     <div class="flex flex-col gap-1">
       <h2 class="text-2xl font-bold">Espaces proposés</h2>
       <p class="text-sm text-on-surface/60">
-        {{ proposals.length }} terrain{{ proposals.length !== 1 ? 's' : '' }} disponible{{
-          proposals.length !== 1 ? 's' : ''
+        {{ totalItems }} terrain{{ totalItems !== 1 ? 's' : '' }} disponible{{
+          totalItems !== 1 ? 's' : ''
         }}
       </p>
     </div>
@@ -16,7 +16,7 @@
       Chargement des terrains…
     </p>
     <p
-      v-else-if="isError"
+      v-else-if="isLoadingError"
       class="text-sm text-red-700"
     >
       Impossible de charger les terrains.
@@ -48,14 +48,35 @@
         />
       </RouterLink>
     </div>
+
+    <Button
+      v-if="isFetchNextPageError"
+      class="self-center"
+      @click="fetchNextPage()"
+    >
+      Réessayer
+    </Button>
+    <div
+      v-else-if="hasNextPage && !isFetching"
+      ref="sentinel"
+      class="h-px"
+    />
+    <p
+      v-if="isFetchingNextPage"
+      class="text-center text-sm text-on-surface/60"
+    >
+      Chargement…
+    </p>
   </section>
 </template>
 
 <script lang="ts" setup>
-import { computed, ref } from 'vue';
+import { useIntersectionObserver } from '@vueuse/core';
+import { computed, ref, useTemplateRef } from 'vue';
 import { RouterLink } from 'vue-router';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import { useGetAreaProposals } from '@lychen/vue-espace-api/endpoint/area-proposal/get-area-proposals';
+import { useGetInfiniteAreaProposals } from '@lychen/vue-espace-api/endpoint/area-proposal/get-area-proposals';
+import { Button } from '@lychen/vue-components-core/button';
 import { Card } from '@lychen/vue-components-business/land-proposal/card';
 import type { LandProposal } from '@lychen/vue-components-business/land-proposal/card';
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
@@ -66,20 +87,46 @@ const PLACEHOLDER_IMAGE = 'https://images.pexels.com/photos/59321/pexels-photo-5
 
 useI18nExtended({ messages: MESSAGES, rootKey: TRANSLATION_KEY, prefixed: true });
 
-// Live: any proposal created, edited or deleted, by anyone, refetches the list.
-const { data, isPending, isError } = useGetAreaProposals({}, { live: true });
+// Live: any proposal created, edited or deleted, by anyone, refetches every loaded page.
+const {
+  data,
+  isPending,
+  isLoadingError,
+  isFetching,
+  isFetchingNextPage,
+  isFetchNextPageError,
+  hasNextPage,
+  fetchNextPage,
+} = useGetInfiniteAreaProposals({}, { live: true });
+
+const totalItems = computed(() => data.value?.pages.at(-1)?.totalItems ?? 0);
+
+// The sentinel is only there while a next page can be loaded, so it is observed anew after
+// each one: pages too short to push it off the screen load the next one. It is gone after an
+// error, or the same request would be sent again and again.
+useIntersectionObserver(
+  useTemplateRef<HTMLElement>('sentinel'),
+  ([entry]) => {
+    if (entry?.isIntersecting) {
+      void fetchNextPage();
+    }
+  },
+  { rootMargin: '400px' },
+);
 
 const proposals = computed<LandProposal[]>(
   () =>
-    data.value?.member.map((proposal) => ({
-      uuid: proposal.id,
-      title: proposal.title,
-      description: proposal.description,
-      surface: proposal.surfaceToShare ?? 0,
-      altitude: proposal.altitude ?? 0,
-      city: proposal.city,
-      image: PLACEHOLDER_IMAGE,
-    })) ?? [],
+    data.value?.pages.flatMap((page) =>
+      page.member.map((proposal) => ({
+        uuid: proposal.id,
+        title: proposal.title,
+        description: proposal.description,
+        surface: proposal.surfaceToShare ?? 0,
+        altitude: proposal.altitude ?? 0,
+        city: proposal.city,
+        image: PLACEHOLDER_IMAGE,
+      })),
+    ) ?? [],
 );
 
 const favorites = ref(new Set<string>());

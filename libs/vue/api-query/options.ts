@@ -1,5 +1,11 @@
-import type { MutationObserverOptions, QueryKey, UseQueryOptions } from '@tanstack/vue-query';
-import type { MaybeRefOrGetter } from 'vue';
+import type {
+  InfiniteData,
+  MutationObserverOptions,
+  QueryKey,
+  UseInfiniteQueryOptions,
+  UseQueryOptions,
+} from '@tanstack/vue-query';
+import type { MaybeRefOrGetter, Ref } from 'vue';
 
 /**
  * vue-query's options object, without the refs `UseQueryOptions` also accepts for the
@@ -34,3 +40,26 @@ export type ApiMutationOptions<TData, TVariables> = Omit<
   MutationObserverOptions<TData, Error, TVariables>,
   'mutationFn'
 >;
+
+/** As `QueryOptionsObject`, for `useInfiniteQuery`. */
+type InfiniteQueryOptionsObject<TPage> = Exclude<
+  UseInfiniteQueryOptions<TPage, Error, InfiniteData<TPage, number>, QueryKey, number>,
+  Ref
+>;
+
+/**
+ * As `ApiQueryOptions`, for an endpoint composable that loads a list page after page. How to
+ * go from a page to the next belongs to the endpoint, as its URL does.
+ */
+export type ApiInfiniteQueryOptions<TPage> = Omit<
+  InfiniteQueryOptionsObject<TPage>,
+  | 'queryFn'
+  | 'queryKey'
+  | 'enabled'
+  | 'initialPageParam'
+  | 'getNextPageParam'
+  | 'getPreviousPageParam'
+> & {
+  queryKey?: InfiniteQueryOptionsObject<TPage>['queryKey'];
+  enabled?: MaybeRefOrGetter<boolean>;
+};
