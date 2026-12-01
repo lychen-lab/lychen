@@ -1,0 +1,52 @@
+$schema: https://moonrepo.dev/schemas/tasks.json
+# The PHP SDKs of the APIs, for the calls of one API to another:
+# libs/php/<api>-api-sdk, project lychen-php-<api>-api-sdk, package
+# lychen/<api>-api-sdk, tag `api-sdk`, the same tasks as the TypeScript SDKs
+# (tag-api-sdk.yml). JanePHP generates each of them in generated/ from the one
+# configuration of libs/php/api-sdk-config: a SDK's jane-openapi.php only names
+# its API and its spec. It runs from its own image (.moon/scripts/jane-openapi.sh),
+# so neither PHP nor the API's container is needed. `moon generate api-sdk`
+# scaffolds both SDKs of an API.
+#
+# Generation is manual, as for the TypeScript SDKs: an API change does not
+# regenerate its SDK, and committing a regenerated SDK is what makes the APIs
+# that call it adopt the new contract (docs/decouple-apis-from-frontends.md).
+inheritedBy:
+  tag: api-sdk
+  language: php
+tasks:
+  generate-api:
+    # From the input of jane-openapi.php. The SDK of a monorepo API adds that
+    # API's export-openapi to these deps, in its own moon.yml, so that the spec
+    # is exported first.
+    command: &jane-openapi $workspaceRoot/.moon/scripts/jane-openapi.sh
+    args:
+      - generate
+      - --config-file=jane-openapi.php
+    # The configuration shared by every SDK, in place of a dependsOn (see
+    # libs/php/api-sdk-config/moon.yml).
+    inputs: &inputs
+      - jane-openapi.php
+      - /libs/php/api-sdk-config/**/*
+      - /.moon/scripts/jane-openapi.sh
+    options: &generate
+      # It rewrites generated/ in the repository: a cache hit would replay the
+      # logs and write nothing.
+      cache: false
+  generate-api-from-url:
+    # The same generation from the spec a running API serves, without
+    # exporting it (no deps): staging, a local stack, an API outside the
+    # monorepo...
+    #   moon run lychen-php-tera-api-sdk:generate-api-from-url -- https://<host>/api/docs.jsonopenapi
+    # jane-openapi.sh fetches it and generates from it in place of the
+    # configured input, with the rest of the configuration.
+    command: *jane-openapi
+    args:
+      - generate
+      - --config-file=jane-openapi.php
+      - --input
+    inputs: *inputs
+    options:
+      <<: *generate
+      # Needs a URL on the command line.
+      runInCI: false

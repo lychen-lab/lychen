@@ -1,0 +1,38 @@
+<?php
+
+namespace Lychen\FloraApiSdk\Generated\Model;
+
+use Lychen\FloraApiSdk\Generated\Runtime\AdditionalAndPatternProperties;
+use Lychen\FloraApiSdk\Generated\Runtime\AdditionalPropertiesInterface;
+class SoilTypeJsonldSoilTypeGet implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    /**
+     * @var mixed
+     */
+    public $context;
+    /**
+     * @var string
+     */
+    public string $id;
+    /**
+     * @var string
+     */
+    public string $type;
+    /**
+     * @var string
+     */
+    public string $code;
+    /**
+     * @var \DateTime
+     */
+    public \DateTime $createdAt;
+    /**
+     * @var \DateTime|null
+     */
+    public ?\DateTime $updatedAt;
+    public function definedProperties(): array
+    {
+        return ['context' => '@context', 'id' => '@id', 'type' => '@type', 'code' => 'code', 'createdAt' => 'createdAt', 'updatedAt' => 'updatedAt'];
+    }
+}
