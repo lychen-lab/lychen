@@ -7,12 +7,15 @@ import { useMykoApi } from '../../../client/useMykoApi';
 import { mushroomLogKeys } from '../queryKeys';
 import { mapToModel, type Member } from './mapToModel';
 
+/** The API's own filters of the list. */
+export type MushroomLogFilters = ApiMushroomLogsGetCollectionData['query'];
+
 /**
  * A page of the mushroom logs, `GET /api/mushroom_logs`, with the API's own filters. The query
  * fetches again whenever they change.
  */
 export function useGetMushroomLogs(
-  filters: MaybeRefOrGetter<ApiMushroomLogsGetCollectionData['query']> = {},
+  filters: MaybeRefOrGetter<MushroomLogFilters> = {},
   options: ApiQueryOptions<Collection<Member>> = {},
 ) {
   const { api } = useMykoApi();

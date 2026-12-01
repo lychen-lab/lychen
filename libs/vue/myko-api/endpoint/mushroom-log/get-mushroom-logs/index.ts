@@ -1,1 +1,1 @@
-export { useGetMushroomLogs } from './useGetMushroomLogs';
+export { useGetMushroomLogs, type MushroomLogFilters } from './useGetMushroomLogs';
