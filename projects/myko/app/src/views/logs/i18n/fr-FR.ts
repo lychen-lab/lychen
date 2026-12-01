@@ -1,5 +1,7 @@
 export default {
   title: 'Bûches',
+  new: 'Nouvelle bûche',
+  new_batch: 'En série',
   search: 'Rechercher une étiquette',
   filters: 'Filtres',
   filters_count: 'Filtres ({count})',

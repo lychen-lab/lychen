@@ -1,6 +1,23 @@
 <template>
   <section class="flex flex-col gap-4">
-    <h1 class="font-lexend text-2xl font-bold">{{ t('title') }}</h1>
+    <div class="flex items-center justify-between gap-2">
+      <h1 class="font-lexend text-2xl font-bold">{{ t('title') }}</h1>
+      <!-- Links styled as the buttons they look like: a button inside a link is not valid. -->
+      <div class="flex gap-2">
+        <RouterLink
+          :to="{ name: ROUTE_NAME.LogNewBatch }"
+          :class="[SIZE_VALUES.sm, VARIANT_VALUES.outline, 'inline-flex items-center']"
+        >
+          {{ t('new_batch') }}
+        </RouterLink>
+        <RouterLink
+          :to="{ name: ROUTE_NAME.LogNew }"
+          :class="[SIZE_VALUES.sm, VARIANT_VALUES.default, 'inline-flex items-center']"
+        >
+          {{ t('new') }}
+        </RouterLink>
+      </div>
+    </div>
 
     <div class="flex gap-2">
       <Input
@@ -124,7 +141,7 @@ import { keepPreviousData } from '@tanstack/vue-query';
 import { useTitle, watchDebounced } from '@vueuse/core';
 
 import { TITLE_TEMPLATE } from '@lychen/typescript-myko/constants/App';
-import { Button } from '@lychen/vue-components-core/button';
+import { Button, SIZE_VALUES, VARIANT_VALUES } from '@lychen/vue-components-core/button';
 import { Checkbox } from '@lychen/vue-components-core/checkbox';
 import { Input } from '@lychen/vue-components-core/input';
 import { Skeleton } from '@lychen/vue-components-core/skeleton';
