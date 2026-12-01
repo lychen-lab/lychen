@@ -1,0 +1,86 @@
+<?php
+
+namespace Lychen\TeraApiSdk\Generated\Normalizer;
+
+use Jane\Component\JsonSchemaRuntime\Reference;
+use Lychen\TeraApiSdk\Generated\Runtime\Normalizer\CheckArray;
+use Lychen\TeraApiSdk\Generated\Runtime\Normalizer\ValidatorTrait;
+use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
+use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;
+use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
+use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
+use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
+use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
+class LandMemberInvitationLandMemberInvitationPostNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+{
+    use DenormalizerAwareTrait;
+    use NormalizerAwareTrait;
+    use CheckArray;
+    use ValidatorTrait;
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
+    {
+        return $type === \Lychen\TeraApiSdk\Generated\Model\LandMemberInvitationLandMemberInvitationPost::class;
+    }
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
+    {
+        return is_object($data) && get_class($data) === \Lychen\TeraApiSdk\Generated\Model\LandMemberInvitationLandMemberInvitationPost::class;
+    }
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
+    {
+        $object = new \Lychen\TeraApiSdk\Generated\Model\LandMemberInvitationLandMemberInvitationPost();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+            return new Reference($data['$ref'], $context['document-origin']);
+        }
+        if (isset($data['$recursiveRef'])) {
+            return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (\array_key_exists('land', $data)) {
+            $object->land = $data['land'];
+            unset($data['land']);
+        }
+        if (\array_key_exists('email', $data)) {
+            $object->email = $data['email'];
+            unset($data['email']);
+        }
+        if (\array_key_exists('landRoles', $data)) {
+            $values = [];
+            foreach ($data['landRoles'] as $value) {
+                $values[] = $value;
+            }
+            $object->landRoles = $values;
+            unset($data['landRoles']);
+        }
+        foreach ($data as $key => $value_1) {
+            if (preg_match('/.*/', (string) $key)) {
+                $object[$key] = $value_1;
+            }
+        }
+        return $object;
+    }
+    public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
+    {
+        $dataArray = [];
+        $dataArray['land'] = $data->land;
+        $dataArray['email'] = $data->email;
+        if (array_key_exists('landRoles', get_object_vars($data)) && null !== ($data->landRoles ?? null)) {
+            $values = [];
+            foreach ($data->landRoles as $value) {
+                $values[] = $value;
+            }
+            $dataArray['landRoles'] = $values;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
+            if (preg_match('/.*/', (string) $key)) {
+                $dataArray[$key] = $value_1;
+            }
+        }
+        return $dataArray;
+    }
+    public function getSupportedTypes(?string $format = null): array
+    {
+        return [\Lychen\TeraApiSdk\Generated\Model\LandMemberInvitationLandMemberInvitationPost::class => false];
+    }
+}

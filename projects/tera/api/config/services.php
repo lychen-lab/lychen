@@ -5,8 +5,11 @@ declare(strict_types=1);
 use App\Security\JWT\JWTDecoder;
 use App\Security\JWT\JWTEncoder;
 use Aws\S3\S3Client;
+use Lychen\FloraApiSdk\Generated\Client as FloraClient;
 use Stripe\StripeClient;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
+
+use function Symfony\Component\DependencyInjection\Loader\Configurator\service;
 
 return static function (ContainerConfigurator $containerConfigurator): void {
     $parameters = $containerConfigurator->parameters();
@@ -46,6 +49,12 @@ return static function (ContainerConfigurator $containerConfigurator): void {
                 'version' => '2006-03-01',
             ],
         ]);
+
+    // Flora's PHP SDK (lychen/flora-api-sdk), on the `flora.client` scoped client
+    // (framework.php): its base URI is FLORA_API_URL.
+    $services->set(FloraClient::class)
+        ->factory([FloraClient::class, 'create'])
+        ->args([service('flora.client')]);
 
     $services->set(StripeClient::class)
         ->args([

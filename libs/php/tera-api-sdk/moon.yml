@@ -1,0 +1,12 @@
+# The PHP SDK of tera-api, for the APIs that call it: tasks from
+# .moon/tasks/php-api-sdk.yml.
+id: lychen-php-tera-api-sdk
+language: php
+layer: library
+tags:
+  - api-sdk
+  - composer
+tasks:
+  generate-api:
+    deps:
+      - tera-api:export-openapi

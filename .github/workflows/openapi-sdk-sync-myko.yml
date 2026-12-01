@@ -1,17 +1,21 @@
 name: 'OpenAPI | SDK sync (myko)'
 
 # Reports, without failing, the drift between myko-api and its committed spec
-# and SDK (libs/typescript/myko-api-sdk): see openapi-sdk-sync.yml.
+# and SDKs (libs/typescript/myko-api-sdk, libs/php/myko-api-sdk): see
+# openapi-sdk-sync.yml.
 
 on:
   pull_request:
     paths:
       - 'projects/myko/api/**'
       - 'libs/php/**'
-      # The SDK and the generator's configuration.
+      # The SDKs and their generators' configuration (the PHP ones under
+      # libs/php/** above: libs/php/myko-api-sdk, libs/php/api-sdk-config).
       - 'libs/typescript/myko-api-sdk/**'
       - 'libs/typescript/api-sdk-config/**'
       - '.moon/tasks/tag-api-sdk.yml'
+      - '.moon/tasks/php-api-sdk.yml'
+      - '.moon/scripts/jane-openapi.sh'
   workflow_dispatch: {}
 
 permissions:

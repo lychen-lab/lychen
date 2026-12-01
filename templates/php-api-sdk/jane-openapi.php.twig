@@ -1,0 +1,16 @@
+<?php
+
+use function Lychen\ApiSdkConfig\defineApiSdkConfig;
+
+require_once __DIR__.'/../api-sdk-config/defineApiSdkConfig.php';
+
+return defineApiSdkConfig(
+    api: '{{ api }}',
+{%- if url %}
+    // Fetched by jane-openapi.sh (generate-api's --input, moon.yml).
+    input: '{{ url }}',
+{%- else %}
+    // The spec {{ api }}-api:export-openapi writes.
+    input: '../../../projects/{{ api }}/api/openapi_docs.json',
+{%- endif %}
+);

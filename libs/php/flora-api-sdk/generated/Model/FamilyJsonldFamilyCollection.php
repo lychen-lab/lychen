@@ -1,0 +1,26 @@
+<?php
+
+namespace Lychen\FloraApiSdk\Generated\Model;
+
+use Lychen\FloraApiSdk\Generated\Runtime\AdditionalAndPatternProperties;
+use Lychen\FloraApiSdk\Generated\Runtime\AdditionalPropertiesInterface;
+class FamilyJsonldFamilyCollection implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    /**
+     * @var mixed
+     */
+    public $context;
+    /**
+     * @var string
+     */
+    public string $id;
+    /**
+     * @var string
+     */
+    public string $type;
+    public function definedProperties(): array
+    {
+        return ['context' => '@context', 'id' => '@id', 'type' => '@type'];
+    }
+}

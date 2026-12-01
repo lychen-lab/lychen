@@ -3,21 +3,25 @@
 namespace App\Service\Flora;
 
 use App\Api\Resource\Plant\Plant;
-use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
-use Symfony\Contracts\HttpClient\HttpClientInterface;
+use Lychen\FloraApiSdk\Generated\Client as Flora;
+use Lychen\FloraApiSdk\Generated\Exception\ApiException;
+use Lychen\FloraApiSdk\Generated\Exception\NotFoundException;
+use Lychen\FloraApiSdk\Generated\Runtime\Normalizer\InvalidDateException;
+use Symfony\Component\Serializer\Exception\ExceptionInterface as SerializerException;
+use Symfony\Contracts\HttpClient\Exception\ExceptionInterface as HttpClientException;
 
 /**
- * The only class that talks to Flora's plants: the seam the tests replace with a mock,
- * so that they test tera's API and never call Flora.
+ * The only class that talks to Flora's plants, through Flora's PHP SDK (lychen/flora-api-sdk):
+ * the seam the tests replace with a mock, so that they test tera's API and never call Flora.
  *
  * Not final: PHPUnit cannot double a final class.
  */
 readonly class FloraPlantClient
 {
     /**
-     * @param HttpClientInterface $floraClient the `flora.client` scoped client (framework.php)
+     * @param Flora $flora on the `flora.client` scoped client (services.php, framework.php)
      */
-    public function __construct(private HttpClientInterface $floraClient)
+    public function __construct(private Flora $flora)
     {
     }
 
@@ -29,26 +33,27 @@ readonly class FloraPlantClient
     public function find(string $uuid): ?Plant
     {
         try {
-            $response = $this->floraClient->request('GET', '/api/plants/'.rawurlencode($uuid));
-
-            if (404 === $response->getStatusCode()) {
-                return null;
-            }
-
-            $data = $response->toArray();
-        } catch (ExceptionInterface $e) {
+            $plant = $this->flora->apiPlantsUlidGet($uuid);
+        } catch (NotFoundException) {
+            return null;
+        } catch (ApiException|HttpClientException|SerializerException|InvalidDateException|\TypeError $e) { // @phpstan-ignore catch.neverThrown, catch.neverThrown
+            // Any other status, no answer, or a body that is not the plant the SDK describes. What
+            // its models throw then (a date they cannot read, a field of another type) is missing
+            // from the SDK's @throws, hence the ignore.
             throw new FloraUnavailableException(\sprintf('Flora did not give plant %s.', $uuid), previous: $e);
         }
 
-        if (!\is_string($data['name'] ?? null)) {
+        // A property Flora leaves out stays uninitialized in the SDK's model.
+        $name = $plant->name ?? null;
+        if (null === $name) {
             throw new FloraUnavailableException(\sprintf('Flora gave plant %s without a name.', $uuid));
         }
 
         return new Plant(
             uuid: $uuid,
-            name: $data['name'],
-            melliferous: true === ($data['melliferous'] ?? false),
-            medicinal: true === ($data['medicinal'] ?? false),
+            name: $name,
+            melliferous: $plant->melliferous,
+            medicinal: $plant->medicinal,
         );
     }
 }
