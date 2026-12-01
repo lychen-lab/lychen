@@ -33,7 +33,7 @@
             <h1 class="truncate font-lexend text-2xl font-bold">{{ log.data.value.label }}</h1>
             <MushroomLogStateBadge :state="log.data.value.state" />
           </div>
-          <RouterLink :to="{ name: ROUTE_NAME.LogEdit, params: { uuid } }">
+          <RouterLink :to="{ name: ROUTE_NAME.LogEdit, params: { uuid: log.data.value.id } }">
             <Button
               variant="outline"
               size="sm"
@@ -140,10 +140,11 @@ const { t, d, n, locale } = useI18nExtended({
 const { fungusSpeciesLabel, woodSpeciesLabel } = useSpeciesLabels();
 
 const route = useRoute();
-const uuid = computed(() => String(route.params.uuid));
+const uuid = computed(() =>
+  typeof route.params.uuid === 'string' ? route.params.uuid : undefined,
+);
 
 // No retries on the log, as on its edit screen: an unknown one (404) is not worth waiting for.
-// Asked before the timeline, which reads it too: the first to ask sets how it is fetched.
 const log = useGetMushroomLog(uuid, { retry: false });
 const timeline = useMushroomLogTimeline(uuid);
 

@@ -37,14 +37,6 @@
 import { computed } from 'vue';
 
 import {
-  MUSHROOM_LOG_STATE,
-  type MushroomLogState,
-} from '@lychen/typescript-front-model-business/mushroom/MushroomLog';
-import {
-  JOURNAL_ENTRY_KIND,
-  type JournalEntry,
-} from '@lychen/typescript-front-model-business/mushroom/JournalEntry';
-import {
   MUSHROOM_LOG_TIMELINE_ITEM_TYPE,
   type MushroomLogTimelineItem,
 } from '@lychen/typescript-front-model-business/mushroom/MushroomLogTimeline';
@@ -55,6 +47,7 @@ import MushroomLogTimelineIcon from '@lychen/vue-myko/components/mushroom-log-ti
 import { useMushroomLabels } from '@lychen/vue-myko/composables/use-mushroom-labels/useMushroomLabels';
 
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
+import { journalEntryText } from './journalEntryText';
 import { formatRelativeDay } from './relativeDay';
 
 /** A log's timeline, the most recent first, as `useMushroomLogTimeline` gives it. */
@@ -67,19 +60,6 @@ const { t, d, n, locale } = useI18nExtended({
 });
 const { mushroomLogStateLabel, journalEntryKindLabel, inoculationMethodLabel } =
   useMushroomLabels();
-
-const STATES: MushroomLogState[] = Object.values(MUSHROOM_LOG_STATE);
-
-// The API writes a change of state as "incubating → fruiting": each state it knows is translated.
-function journalEntryText({ kind, text }: JournalEntry): string | undefined {
-  if (kind !== JOURNAL_ENTRY_KIND.StateChange || !text) {
-    return text;
-  }
-  return text
-    .split(' → ')
-    .map((part) => mushroomLogStateLabel(STATES.find((state) => state === part)) || part)
-    .join(' → ');
-}
 
 function describeItem(item: MushroomLogTimelineItem): {
   title: string;
@@ -97,7 +77,7 @@ function describeItem(item: MushroomLogTimelineItem): {
     case MUSHROOM_LOG_TIMELINE_ITEM_TYPE.JournalEntry:
       return {
         title: journalEntryKindLabel(item.journalEntry.kind) || t('journal_entry'),
-        texts: [journalEntryText(item.journalEntry)],
+        texts: [journalEntryText(item.journalEntry, mushroomLogStateLabel)],
       };
     case MUSHROOM_LOG_TIMELINE_ITEM_TYPE.Harvest:
       return {
@@ -119,8 +99,11 @@ const lines = computed(() => {
       key: item.key,
       item,
       title,
-      // "il y a 3 jours · 17 mai 2026"
-      when: `${formatRelativeDay(item.date, now, locale.value)} · ${d(item.date, 'short')}`,
+      // "il y a 3 jours · 17 mai 2026", with the time for a journal entry, which has one.
+      when: `${formatRelativeDay(item.date, now, locale.value)} · ${d(
+        item.date,
+        item.type === MUSHROOM_LOG_TIMELINE_ITEM_TYPE.JournalEntry ? 'long' : 'short',
+      )}`,
       day: toDayInputValue(item.date),
       texts: texts.filter((text): text is string => Boolean(text)),
     };

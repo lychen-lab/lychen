@@ -9,13 +9,14 @@
   />
   <JournalEntryKindIcon
     v-else
-    :kind="item.journalEntry.kind"
+    :kind="item.journalEntry.kind ?? JOURNAL_ENTRY_KIND.Other"
   />
 </template>
 
 <script lang="ts" setup>
 import { Syringe, Weight } from '@lucide/vue';
 
+import { JOURNAL_ENTRY_KIND } from '@lychen/typescript-front-model-business/mushroom/JournalEntry';
 import {
   MUSHROOM_LOG_TIMELINE_ITEM_TYPE,
   type MushroomLogTimelineItem,

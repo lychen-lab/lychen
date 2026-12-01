@@ -21,8 +21,9 @@ export function useMushroomLogTimeline(id: MaybeRefOrGetter<string | undefined>)
     return { mushroomLog: toValue(id), pagination: false };
   }
 
-  // The log says which inoculation it has, if any.
-  const log = useGetMushroomLog(id);
+  // The log says which inoculation it has, if any. No retries: an unknown log (404) is not worth
+  // waiting for.
+  const log = useGetMushroomLog(id, { retry: false });
   const inoculationId = computed(() => log.data.value?.inoculation?.id);
   const inoculation = useGetInoculation(inoculationId);
   const journalEntries = useGetJournalEntries(filters, { enabled });

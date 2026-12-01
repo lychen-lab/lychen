@@ -107,8 +107,13 @@ const errorMessage = computed(() => {
 });
 
 function save(input: MushroomLogInput) {
+  // An edit goes back to the log's page, a new log to the list.
   function onSuccess() {
-    router.push({ name: ROUTE_NAME.Logs });
+    router.push(
+      uuid.value
+        ? { name: ROUTE_NAME.LogDetail, params: { uuid: uuid.value } }
+        : { name: ROUTE_NAME.Logs },
+    );
   }
   if (uuid.value) {
     update.mutate({ id: uuid.value, input }, { onSuccess });
