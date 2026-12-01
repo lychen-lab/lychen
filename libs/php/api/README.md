@@ -26,6 +26,7 @@ are.
 | `Doctrine\MappedAssociationResolver` | Finds the entity a DTO property refers to, from the `#[Map]` and Doctrine mappings. |
 | `Doctrine\UuidEntityFinder` | Loads entities by uuid, one query per call. |
 | `State\WorkflowTransitionProcessor` | Applies a workflow transition to the entity behind a resource, in one transaction on the entity locked with `SELECT ... FOR UPDATE`, persists it, answers with the mapped resource (409 when the state does not allow it). |
+| `State\WorkflowDefinitionProvider` | Exposes the places and transitions of the workflow of the entity behind a resource, the same for every item, as an `Output\WorkflowDefinition`. |
 | `State\WorkflowDiagramProvider` | Serves a resource's `/workflow_mermaid` operation: the Mermaid diagram of its entity's workflow, current places outlined (`Output\WorkflowDiagram`), the entity loaded like the resource's Get. |
 | `Trait\*` | Common properties of a resource class: `uuid` (identifier), `createdAt`, `updatedAt`, `code`, `state`. |
 | `Interface\UuidIdentifiedInterface` | The contract of an entity identified by uuid. |
@@ -125,6 +126,47 @@ the lock, and then sees the outcome of the first: two requests cannot both pass 
 workflow's listeners persist commits with the new state or not at all, which is how an
 event recorded in lychen/event-bus's outbox from a `completed` listener is published if,
 and only if, the transition happened (see flora-api's `SeedLotWorkflowSubscriber`).
+
+## Workflow definition
+
+`WorkflowDefinitionProvider` exposes the places and transitions of a resource's workflow, so
+that a client does not copy them. They belong to the entity's class, not to an item, whose
+own place is already in its resource:
+
+```php
+// After the plain #[Get], which IRIs are generated from.
+#[Get(
+    uriTemplate: '/seed_lots/workflow',
+    routePriority: 1, // Before /seed_lots/{uuid}.
+    // and options: ['workflow' => '...'] if the entity has several
+    output: WorkflowDefinition::class,
+    map: false,
+    provider: WorkflowDefinitionProvider::class,
+)]
+```
+
+```json
+{
+  "places": ["available", "reserved", "given"],
+  "transitions": [
+    { "name": "reserve", "from": ["available"], "to": ["reserved"] },
+    { "name": "release", "from": ["reserved"], "to": ["available"] },
+    { "name": "give", "from": ["reserved"], "to": ["given"] }
+  ]
+}
+```
+
+- `routePriority` is what makes the router try this route before `/seed_lots/{uuid}`:
+  `priority` only orders the operations of the resource.
+- A transition leaves all its `from` places at once. A state machine is only ever in one, so
+  its transitions have a single `from`, and one that can leave several places is listed once
+  per place.
+- All the transitions are there, whatever the guards, who may apply them and whether the API
+  exposes them: each transition's operation still decides.
+- The entity is the resource's `stateOptions` one. No item is read: a `security` expression
+  has no entity to check.
+
+flora-api's `SeedLot` is the example.
 
 ## Workflow diagrams
 

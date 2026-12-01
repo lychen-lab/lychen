@@ -5,15 +5,17 @@ namespace App\Tests\Functional;
 use App\Factory\SeedLibraryFactory;
 use App\Factory\SeedLotFactory;
 use App\Workflow\SeedLot\SeedLotWorkflow;
+use Lychen\Api\State\WorkflowDefinitionProvider;
 use Lychen\Api\State\WorkflowTransitionProcessor;
 use Lychen\Test\AbstractApiTestCase;
 use Symfony\Component\Uid\Uuid;
 
 /**
  * SeedLot's workflow transitions, one PATCH each, handled by WorkflowTransitionProcessor
- * on the entity behind the mapped resource.
+ * on the entity behind the mapped resource, and the places and transitions of its workflow.
  *
  * @see WorkflowTransitionProcessor
+ * @see WorkflowDefinitionProvider
  */
 class SeedLotWorkflowTest extends AbstractApiTestCase
 {
@@ -90,5 +92,30 @@ class SeedLotWorkflowTest extends AbstractApiTestCase
         $this->browser()
             ->patch('/api/seed_lots/'.Uuid::v7().'/'.SeedLotWorkflow::TRANSITION_RESERVE)
             ->assertStatus(404);
+    }
+
+    public function testTheWorkflowGivesItsPlacesAndTransitionsWithoutAnyLot(): void
+    {
+        $workflow = $this->browser()
+            ->get('/api/seed_lots/workflow')
+            ->assertStatus(200)
+            ->json()->decoded();
+
+        self::assertSame(SeedLotWorkflow::PLACES, $workflow['places']);
+        self::assertSame([
+            ['@type' => 'WorkflowTransition', 'name' => SeedLotWorkflow::TRANSITION_RESERVE, 'from' => [SeedLotWorkflow::PLACE_AVAILABLE], 'to' => [SeedLotWorkflow::PLACE_RESERVED]],
+            ['@type' => 'WorkflowTransition', 'name' => SeedLotWorkflow::TRANSITION_RELEASE, 'from' => [SeedLotWorkflow::PLACE_RESERVED], 'to' => [SeedLotWorkflow::PLACE_AVAILABLE]],
+            ['@type' => 'WorkflowTransition', 'name' => SeedLotWorkflow::TRANSITION_GIVE, 'from' => [SeedLotWorkflow::PLACE_RESERVED], 'to' => [SeedLotWorkflow::PLACE_GIVEN]],
+        ], $workflow['transitions']);
+    }
+
+    public function testTheWorkflowRouteLeavesTheLotItsRouteAndIri(): void
+    {
+        $uri = '/api/seed_lots/'.SeedLotFactory::createOne()->getUuid();
+
+        $this->browser()
+            ->get($uri)
+            ->assertStatus(200)
+            ->assertJsonMatches('"@id"', $uri);
     }
 }
