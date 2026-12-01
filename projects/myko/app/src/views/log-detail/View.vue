@@ -49,6 +49,8 @@
         </p>
       </header>
 
+      <LogActions :log="log.data.value" />
+
       <dl class="grid grid-cols-2 gap-3">
         <div class="flex flex-col rounded-xl bg-surface-container px-4 py-3">
           <dt class="text-sm text-on-surface/70">{{ t('total_harvested') }}</dt>
@@ -130,6 +132,7 @@ import { useGetZones } from '@lychen/vue-myko-api/endpoint/zone/get-zones';
 import { ROUTE_NAME } from '@/router/routeNames';
 
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
+import LogActions from './LogActions.vue';
 import LogTimeline from './LogTimeline.vue';
 
 const { t, d, n, locale } = useI18nExtended({

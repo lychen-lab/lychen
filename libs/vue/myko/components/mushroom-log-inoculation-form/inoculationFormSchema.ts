@@ -26,12 +26,10 @@ export function inoculationFormSchema(t: Translate) {
   });
 }
 
-/** Where the fields start: the strain given (the last one used, say), dowels and today. */
-export function inoculationFormInitialValues(
-  strainId?: string,
-): z.input<ReturnType<typeof inoculationFormSchema>> {
+/** Where the fields start: no strain, dowels and today. */
+export function inoculationFormInitialValues(): z.input<ReturnType<typeof inoculationFormSchema>> {
   return {
-    strain: strainId ?? '',
+    strain: '',
     method: INOCULATION_METHOD.Dowels,
     inoculatedAt: toDayInputValue(new Date()),
     quantity: undefined,

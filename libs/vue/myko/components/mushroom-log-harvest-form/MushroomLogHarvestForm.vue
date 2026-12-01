@@ -52,8 +52,8 @@ import { TRANSLATION_KEY, messages } from './i18n';
 
 /**
  * The form to weigh a harvest: the weight in grams, the day (today by default, never after today)
- * and optional notes. It emits the `HarvestInput`; the screen adds the log, owns the request
- * (`submitting`, `errorMessage`) and calls `reset()` once the harvest is saved.
+ * and optional notes. It emits the `HarvestInput`; the screen adds the log and owns the request
+ * (`submitting`, `errorMessage`).
  */
 defineProps<{
   /** A request is running: the button waits. */
@@ -68,16 +68,15 @@ const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: tr
 
 const schema = harvestFormSchema(t);
 
-// Today, computed again on reset: the sheet may open the next day.
-function startValues(): FormValues<typeof schema> {
-  return { weightGrams: undefined, harvestedAt: toDayInputValue(new Date()), notes: '' };
-}
+const defaultValues: FormValues<typeof schema> = {
+  weightGrams: undefined,
+  harvestedAt: toDayInputValue(new Date()),
+  notes: '',
+};
 
 const form = useForm({
-  defaultValues: startValues(),
+  defaultValues,
   validators: { onChange: schema },
   onSubmit: ({ value }) => emit('submit', schema.parse(value)),
 });
-
-defineExpose({ reset: () => form.reset(startValues()) });
 </script>
