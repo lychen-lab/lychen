@@ -2359,6 +2359,7 @@ __metadata:
     "@tailwindcss/vite": "npm:^4.3.5"
     "@tanstack/vue-query": "npm:^5.108.4"
     "@vite-pwa/assets-generator": "npm:^2.0.0"
+    "@vueuse/core": "npm:^15.1.0"
     tailwindcss: "npm:^4.3.5"
     vite: "npm:^8.4.0"
     vite-plugin-env-runtime: "npm:^0.3.7"
