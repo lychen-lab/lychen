@@ -3034,6 +3034,7 @@ __metadata:
     "@lychen/typescript-api-client": "workspace:*"
     "@lychen/typescript-api-mapping": "workspace:*"
     "@lychen/typescript-front-model-business": "workspace:*"
+    "@lychen/typescript-myko": "workspace:*"
     "@lychen/typescript-myko-api-sdk": "workspace:*"
     "@lychen/vue-api-query": "workspace:*"
     "@lychen/vue-zitadel": "workspace:*"

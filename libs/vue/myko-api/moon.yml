@@ -5,6 +5,7 @@ dependsOn:
   - typescript-api-client
   - typescript-api-mapping
   - typescript-front-model-business
+  - typescript-myko
   - typescript-myko-api-sdk
   - vue-api-query
   - vue-zitadel
