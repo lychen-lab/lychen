@@ -3,7 +3,6 @@ import type { RouteName } from '@/router/routeNames';
 import type frFr from './fr-FR';
 
 const titles: Partial<Record<RouteName, string>> = {
-  logs: 'Logs',
   log_new: 'New log',
   log_new_batch: 'Batch creation',
   log_detail: 'Log details',

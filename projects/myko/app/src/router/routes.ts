@@ -2,6 +2,7 @@ import type { RouteRecordRaw } from 'vue-router';
 
 import type { Auth } from '@/auth';
 import { ROUTE_HOME } from '@/views/home';
+import { ROUTE_LOGS } from '@/views/logs';
 import { ROUTE_MORE } from '@/views/more';
 import { ROUTES_PROVISIONAL } from '@/views/provisional';
 import { ROUTE_SIGN_IN } from '@/views/sign-in';
@@ -24,6 +25,7 @@ export function createRoutes(auth: Auth): RouteRecordRaw[] {
       meta: auth.protectedRouteMeta,
       children: [
         ROUTE_HOME,
+        ROUTE_LOGS,
         ROUTE_MORE,
         ROUTE_ZONES,
         ROUTE_ZONE_NEW,

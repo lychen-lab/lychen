@@ -1,0 +1,26 @@
+import type frFr from './fr-FR';
+
+export default {
+  title: 'Logs',
+  search: 'Search a label',
+  filters: 'Filters',
+  filters_count: 'Filters ({count})',
+  filters_title: 'Filter the logs',
+  filters_description: 'The logs shown follow the chosen filters.',
+  zone: 'Zone',
+  state: 'State',
+  wood_species: 'Wood',
+  fungus_species: 'Species',
+  all: 'All',
+  reset: 'Reset',
+  done: 'Done',
+  count: '{count} log | {count} logs',
+  harvested: 'Harvested: {weight} g',
+  empty: 'You have no log yet.',
+  empty_filtered: 'No log matches these filters.',
+  load_error: 'The logs could not be loaded.',
+  select: 'Select',
+  select_all: 'Select all',
+  selected: '{count} selected | {count} selected',
+  cancel: 'Cancel',
+} satisfies typeof frFr;
