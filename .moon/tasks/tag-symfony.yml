@@ -51,11 +51,13 @@ tasks:
       - common-mercure:up
       - common-rabbitmq:up
   export-openapi:
-    # Export the default OpenAPI version (3.1). Do not pass --spec-version=3.0.0:
-    # API Platform's 3.0 compatibility path drops the operations' serializer
-    # groups, so every operation of a resource collapses into a single schema
-    # and the generated TypeScript SDKs lose fields (e.g. a collection's `state`).
-    command: docker compose -p $project run --rm api bin/console api:openapi:export --output=openapi_docs.json
+    # Writes the spec to openapi_docs.json, which the SDKs' generate-api tasks
+    # read. The script copies it out of the container, so that it reaches the
+    # checkout whether or not the container mounts the sources.
+    command: bash $workspaceRoot/.moon/scripts/export-openapi.sh $project
+    options:
+      # As generate-api: a cache hit would replay the logs and write nothing.
+      cache: false
   install-tools:
     command: docker compose -p $project run --rm api composer install --no-interaction --working-dir=tools/
   lint:
