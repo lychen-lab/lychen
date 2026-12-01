@@ -163,7 +163,8 @@ function resetFilters() {
   router.replace({ query: { label: filters.value.label } });
 }
 
-// Typing searches a moment after the last key, and the field follows the URL (back button).
+// Typing searches a moment after the last key, and the field follows the URL (a link to the list
+// without filters empties it).
 const search = ref(filters.value.label ?? '');
 watchDebounced(search, (value) => setFilter('label', value.trim()), { debounce: 300 });
 watch(

@@ -11,7 +11,7 @@ export default {
   state: 'State',
   wood_species: 'Wood',
   fungus_species: 'Species',
-  all: 'All',
+  all: 'No filter',
   reset: 'Reset',
   done: 'Done',
   count: '{count} log | {count} logs',
