@@ -3,7 +3,7 @@
 namespace Lychen\Api\Output;
 
 /**
- * A transition of a workflow (see WorkflowDefinition).
+ * A transition of a workflow, given once whatever its places (see WorkflowDefinition).
  */
 final readonly class WorkflowTransition
 {
@@ -11,14 +11,13 @@ final readonly class WorkflowTransition
         /** Name of the transition, e.g. `reserve`. */
         public string $name,
         /**
-         * The places it leaves, all at once: a single one for a state machine, where a
-         * transition that can leave several places is listed once per place.
+         * Every place it leaves.
          *
          * @var list<string>
          */
         public array $from,
         /**
-         * The places it leads to: a single one for a state machine.
+         * Every place it leads to.
          *
          * @var list<string>
          */

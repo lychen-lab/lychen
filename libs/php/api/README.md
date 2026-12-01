@@ -158,9 +158,10 @@ own place is already in its resource:
 
 - `routePriority` is what makes the router try this route before `/seed_lots/{uuid}`:
   `priority` only orders the operations of the resource.
-- A transition leaves all its `from` places at once. A state machine is only ever in one, so
-  its transitions have a single `from`, and one that can leave several places is listed once
-  per place.
+- Each transition is given once, with every place it leaves (`from`) and leads to (`to`).
+  Symfony splits a state machine's transition into one per pair of places: the provider
+  merges those of the same name. The two lists do not say which `from` leads to which `to`,
+  nor, for a `workflow` type, whether it leaves its `from` places together.
 - All the transitions are there, whatever the guards, who may apply them and whether the API
   exposes them: each transition's operation still decides.
 - The entity is the resource's `stateOptions` one. No item is read: a `security` expression

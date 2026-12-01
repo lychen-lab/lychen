@@ -13,7 +13,8 @@ use Symfony\Component\Workflow\Transition;
 
 /**
  * Exposes the places and transitions of the workflow of the entity behind an API resource.
- * They belong to the entity's class: no item is read.
+ * They belong to the entity's class: no item is read. Each transition is given once, with
+ * every place it leaves and leads to.
  *
  *     // After the plain #[Get], which IRIs are generated from.
  *     #[Get(
@@ -55,16 +56,30 @@ final readonly class WorkflowDefinitionProvider implements ProviderInterface
         $workflowName = $operation instanceof HttpOperation ? $operation->getOptions()['workflow'] ?? null : null;
         $definition = $this->workflows->get($subject, \is_string($workflowName) ? $workflowName : null)->getDefinition();
 
+        // Symfony splits a state machine's transition into one per pair of from and to places.
+        $transitions = [];
+        foreach ($definition->getTransitions() as $transition) {
+            $transitions[$transition->getName()][] = $transition;
+        }
+
         return new WorkflowDefinition(
             places: array_values($definition->getPlaces()),
-            transitions: array_map(
-                static fn (Transition $transition): WorkflowTransition => new WorkflowTransition(
-                    name: $transition->getName(),
-                    from: $transition->getFroms(),
-                    to: $transition->getTos(),
-                ),
-                array_values($definition->getTransitions()),
-            ),
+            transitions: array_values(array_map(self::merge(...), $transitions)),
+        );
+    }
+
+    /**
+     * @param non-empty-list<Transition> $transitions of the same name
+     */
+    private static function merge(array $transitions): WorkflowTransition
+    {
+        $froms = array_map(static fn (Transition $transition): array => $transition->getFroms(), $transitions);
+        $tos = array_map(static fn (Transition $transition): array => $transition->getTos(), $transitions);
+
+        return new WorkflowTransition(
+            name: $transitions[0]->getName(),
+            from: array_values(array_unique(array_merge(...$froms))),
+            to: array_values(array_unique(array_merge(...$tos))),
         );
     }
 }
