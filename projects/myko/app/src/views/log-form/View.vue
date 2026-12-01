@@ -107,9 +107,10 @@ const errorMessage = computed(() => {
 });
 
 function save(input: MushroomLogInput) {
-  // An edit goes back to the log's page, a new log to the list.
+  // An edit goes back to the log's page, a new log to the list. The form leaves the history, so
+  // that going back does not reopen it.
   function onSuccess() {
-    router.push(
+    router.replace(
       uuid.value
         ? { name: ROUTE_NAME.LogDetail, params: { uuid: uuid.value } }
         : { name: ROUTE_NAME.Logs },
