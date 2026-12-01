@@ -2,7 +2,7 @@ export default {
   prefix_label: 'Début de l’étiquette',
   prefix_placeholder: 'Par exemple B-',
   start_label: 'Premier numéro',
-  count_label: 'Nombre de bûches',
+  count_label: 'Nombre',
   digits_label: 'Chiffres',
   start_invalid: 'Le premier numéro est un nombre entier, à partir de 0.',
   count_required: 'Indiquez combien de bûches créer.',

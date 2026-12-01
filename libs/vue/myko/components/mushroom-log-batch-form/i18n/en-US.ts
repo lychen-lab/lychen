@@ -4,7 +4,7 @@ export default {
   prefix_label: 'Start of the label',
   prefix_placeholder: 'For example B-',
   start_label: 'First number',
-  count_label: 'Number of logs',
+  count_label: 'How many',
   digits_label: 'Digits',
   start_invalid: 'The first number is a whole number, from 0.',
   count_required: 'Say how many logs to create.',
