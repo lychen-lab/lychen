@@ -33,7 +33,8 @@ export default {
     'Retiring {label} is final: no more harvests can be weighed on it. Its history stays available.',
   cancel: 'Cancel',
   confirm_retire: 'Retire the log',
-  save_error: 'It could not be saved. Try again.',
+  save_error:
+    'It could not be saved. Check your connection, or reload the page: the log may have changed.',
   journal_saved: 'Entry added to the journal.',
   harvest_saved: 'Harvest saved.',
   inoculation_saved: 'Inoculation saved.',

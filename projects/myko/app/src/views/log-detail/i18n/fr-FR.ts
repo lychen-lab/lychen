@@ -31,7 +31,8 @@ export default {
     'Retirer {label} est définitif : on ne pourra plus y peser de récolte. Son historique reste consultable.',
   cancel: 'Annuler',
   confirm_retire: 'Retirer la bûche',
-  save_error: 'L’enregistrement a échoué. Réessayez.',
+  save_error:
+    'L’enregistrement a échoué. Vérifiez la connexion, ou rechargez la page : la bûche a peut-être changé.',
   journal_saved: 'Entrée ajoutée au journal.',
   harvest_saved: 'Récolte enregistrée.',
   inoculation_saved: 'Inoculation enregistrée.',

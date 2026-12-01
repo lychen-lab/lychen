@@ -108,8 +108,6 @@ import { useRetireMushroomLog } from '@lychen/vue-myko-api/endpoint/mushroom-log
 import { useStartFruitingMushroomLog } from '@lychen/vue-myko-api/endpoint/mushroom-log/start-fruiting-mushroom-log';
 import { useGetStrains } from '@lychen/vue-myko-api/endpoint/strain/get-strains';
 
-import { readApiViolations } from '@/api/readApiViolations';
-
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
 import { LOG_ACTION, logActionsFor, type LogAction } from './logActions';
 
@@ -146,22 +144,21 @@ const mutations = {
 };
 const current = computed(() => (sheet.value ? mutations[sheet.value] : undefined));
 const submitting = computed(() => current.value?.isPending.value ?? false);
-// What the API refused (the log was retired from another device, say) is said in its words: trying
-// again would not change it. Any other failure is worth another try.
-const errorMessage = computed(() => {
-  const error = current.value?.error.value;
-  return error ? (readApiViolations(error)[0]?.message ?? t('save_error')) : undefined;
-});
+const errorMessage = computed(() => (current.value?.isError.value ? t('save_error') : undefined));
 
 function choose(action: LogAction) {
-  startFruiting.reset();
   if (action === LOG_ACTION.StartFruiting) {
     startFruiting.mutate(props.log.id, {
       onSuccess: () => toast({ title: t('started_fruiting'), variant: 'positive' }),
     });
     return;
   }
-  mutations[action].reset();
+  // Clear what a failed try left behind, never a request still running: it would lose its toast.
+  for (const mutation of [startFruiting, mutations[action]]) {
+    if (mutation.isError.value) {
+      mutation.reset();
+    }
+  }
   sheet.value = action;
   open.value = true;
 }
