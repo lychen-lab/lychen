@@ -31,7 +31,6 @@
         {{ t('sheet_description', { label: log.label }) }}
       </SheetDescription>
 
-      <!-- The sheet's content is gone once it is closed: each form opens empty. -->
       <MushroomLogHarvestForm
         v-if="sheet === LOG_ACTION.Harvest"
         :submitting="submitting"
@@ -109,6 +108,8 @@ import { useRetireMushroomLog } from '@lychen/vue-myko-api/endpoint/mushroom-log
 import { useStartFruitingMushroomLog } from '@lychen/vue-myko-api/endpoint/mushroom-log/start-fruiting-mushroom-log';
 import { useGetStrains } from '@lychen/vue-myko-api/endpoint/strain/get-strains';
 
+import { readApiViolations } from '@/api/readApiViolations';
+
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
 import { LOG_ACTION, logActionsFor, type LogAction } from './logActions';
 
@@ -132,8 +133,8 @@ const inoculation = useCreateInoculation();
 const retire = useRetireMushroomLog();
 const startFruiting = useStartFruitingMushroomLog();
 
-// The sheet keeps its content after it closes, which is gone from the page by then: the title does
-// not blank out while it slides away.
+// `sheet` stays set after the sheet closes, so that the title does not blank out while it slides
+// away. Its content is unmounted, though: every form opens empty.
 const open = ref(false);
 const sheet = ref<Exclude<LogAction, typeof LOG_ACTION.StartFruiting>>();
 
@@ -145,17 +146,22 @@ const mutations = {
 };
 const current = computed(() => (sheet.value ? mutations[sheet.value] : undefined));
 const submitting = computed(() => current.value?.isPending.value ?? false);
-// The API has refused, or could not be reached: the person tries again from the same sheet.
-const errorMessage = computed(() => (current.value?.isError.value ? t('save_error') : undefined));
+// What the API refused (the log was retired from another device, say) is said in its words: trying
+// again would not change it. Any other failure is worth another try.
+const errorMessage = computed(() => {
+  const error = current.value?.error.value;
+  return error ? (readApiViolations(error)[0]?.message ?? t('save_error')) : undefined;
+});
 
 function choose(action: LogAction) {
+  startFruiting.reset();
   if (action === LOG_ACTION.StartFruiting) {
     startFruiting.mutate(props.log.id, {
       onSuccess: () => toast({ title: t('started_fruiting'), variant: 'positive' }),
     });
     return;
   }
-  Object.values(mutations).forEach((mutation) => mutation.reset());
+  mutations[action].reset();
   sheet.value = action;
   open.value = true;
 }

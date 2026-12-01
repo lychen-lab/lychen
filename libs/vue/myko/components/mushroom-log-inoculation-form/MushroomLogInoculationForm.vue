@@ -37,13 +37,11 @@ import { TRANSLATION_KEY, messages } from './i18n';
 import { inoculationFormInitialValues, inoculationFormSchema } from './inoculationFormSchema';
 
 /**
- * The form to inoculate a `prepared` log. It emits the `InoculationInput`; the screen adds the log,
- * owns the request (`submitting`, `errorMessage`) and calls `reset()` once the inoculation is saved.
+ * The form to inoculate a `prepared` log. It emits the `InoculationInput`; the screen adds the log
+ * and owns the request (`submitting`, `errorMessage`).
  */
-const props = defineProps<{
+defineProps<{
   strains: WithRequired<Strain, 'id' | 'name'>[];
-  /** A strain already chosen when the form opens, by its id. */
-  initialStrainId?: string;
   /** A request is running: the button waits. */
   submitting?: boolean;
   /** What the API answered when it refused, already worded for the person. */
@@ -57,10 +55,8 @@ const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: tr
 const schema = inoculationFormSchema(t);
 
 const form = useForm({
-  defaultValues: inoculationFormInitialValues(props.initialStrainId),
+  defaultValues: inoculationFormInitialValues(),
   validators: { onChange: schema },
   onSubmit: ({ value }) => emit('submit', schema.parse(value)),
 });
-
-defineExpose({ reset: () => form.reset(inoculationFormInitialValues(props.initialStrainId)) });
 </script>

@@ -91,12 +91,10 @@ import {
 /**
  * The form to write a journal entry: the kind as chips (a soaking is two taps: the chip, then the
  * button), a text (required for a note and an observation) and the moment (now by default). It
- * emits the `JournalEntryInput`; the screen adds the log, owns the request (`submitting`,
- * `errorMessage`) and calls `reset()` once the entry is saved.
+ * emits the `JournalEntryInput`; the screen adds the log and owns the request (`submitting`,
+ * `errorMessage`).
  */
-const props = defineProps<{
-  /** A kind already chosen when the form opens. */
-  initialKind?: JournalEntryInput['kind'];
+defineProps<{
   /** A request is running: the button waits. */
   submitting?: boolean;
   /** What the API answered when it refused, already worded for the person. */
@@ -110,17 +108,17 @@ const { journalEntryKindLabel } = useMushroomLabels();
 
 const schema = journalEntryFormSchema(t);
 
-function startValues(): FormValues<typeof schema> {
-  return { kind: props.initialKind, text: '', occurredAt: toDateTimeInputValue(new Date()) };
-}
+const defaultValues: FormValues<typeof schema> = {
+  kind: undefined,
+  text: '',
+  occurredAt: toDateTimeInputValue(new Date()),
+};
 
 const form = useForm({
-  defaultValues: startValues(),
+  defaultValues,
   validators: { onChange: schema },
   onSubmit: ({ value }) => emit('submit', schema.parse(value)),
 });
 
 const selectedKind = form.useSelector((state) => state.values.kind);
-
-defineExpose({ reset: () => form.reset(startValues()) });
 </script>
