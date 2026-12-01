@@ -54,38 +54,43 @@
     </div>
     <template v-else>
       <!-- Sticky: with a long list, the selection stays at hand. -->
-      <div
-        class="sticky top-0 z-10 -mx-4 flex min-h-12 items-center justify-between gap-3 bg-surface px-4 py-2 text-sm"
-      >
-        <template v-if="selecting">
-          <label class="flex items-center gap-3">
-            <Checkbox
-              :model-value="allSelected ? true : someSelected ? 'indeterminate' : false"
-              :aria-label="t('select_all')"
-              :disabled="rows.length === 0"
-              @update:model-value="toggleAll"
+      <div class="sticky top-0 z-10 -mx-4 flex flex-col gap-2 bg-surface px-4 py-2 text-sm">
+        <div class="flex min-h-8 items-center justify-between gap-3">
+          <template v-if="selecting">
+            <label class="flex items-center gap-3">
+              <Checkbox
+                :model-value="allSelected ? true : someSelected ? 'indeterminate' : false"
+                :aria-label="t('select_all')"
+                :disabled="rows.length === 0"
+                @update:model-value="toggleAll"
+              />
+              {{ t('selected', { count: selectedIds.length }, selectedIds.length) }}
+            </label>
+            <Button
+              variant="ghost"
+              size="sm"
+              :label="t('cancel')"
+              @click="stopSelecting"
             />
-            {{ t('selected', { count: selectedIds.length }, selectedIds.length) }}
-          </label>
-          <Button
-            variant="ghost"
-            size="sm"
-            :label="t('cancel')"
-            @click="stopSelecting"
-          />
-        </template>
-        <template v-else>
-          <span class="text-on-surface/70">{{
-            t('count', { count: rows.length }, rows.length)
-          }}</span>
-          <Button
-            variant="ghost"
-            size="sm"
-            :label="t('select')"
-            :disabled="rows.length === 0"
-            @click="selecting = true"
-          />
-        </template>
+          </template>
+          <template v-else>
+            <span class="text-on-surface/70">{{
+              t('count', { count: rows.length }, rows.length)
+            }}</span>
+            <Button
+              variant="ghost"
+              size="sm"
+              :label="t('select')"
+              :disabled="rows.length === 0"
+              @click="selecting = true"
+            />
+          </template>
+        </div>
+        <LogsBulkActions
+          v-if="selecting"
+          :logs="selectedRows"
+          @done="stopSelecting"
+        />
       </div>
 
       <p
@@ -159,6 +164,7 @@ import { ROUTE_NAME } from '@/router/routeNames';
 
 import { readLogFilters, type LogFilterKey } from './filters';
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
+import LogsBulkActions from './LogsBulkActions.vue';
 import LogsFilterSheet from './LogsFilterSheet.vue';
 
 const { t, n } = useI18nExtended({ messages: MESSAGES, rootKey: TRANSLATION_KEY, prefixed: true });
@@ -258,10 +264,11 @@ const rows = computed(() =>
   }),
 );
 
-// What a bulk entry or the labels will apply to (M25, M26): the logs the list shows now.
+// What a bulk entry or the labels will apply to (M26): the logs the list shows now.
 const { selectedIds, allSelected, someSelected, isSelected, toggle, toggleAll, clear } =
   useItemSelection(() => rows.value.map((row) => row.id));
 const selecting = ref(false);
+const selectedRows = computed(() => rows.value.filter((row) => selectedIds.value.includes(row.id)));
 
 function stopSelecting() {
   selecting.value = false;
