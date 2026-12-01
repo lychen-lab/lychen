@@ -55,7 +55,7 @@
             role="status"
             class="text-sm text-on-surface/70"
           >
-            {{ t('bulk_progress', { done: progress?.done ?? 0, total: targets.length }) }}
+            {{ t('bulk_progress', { done: progress?.done ?? 0, total: progress?.total ?? 0 }) }}
           </p>
         </div>
         <template v-else>
@@ -87,7 +87,7 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, ref } from 'vue';
+import { computed, ref, shallowRef } from 'vue';
 
 import type { MushroomLog } from '@lychen/typescript-front-model-business/mushroom/MushroomLog';
 import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
@@ -109,14 +109,14 @@ import { useGetStrains } from '@lychen/vue-myko-api/endpoint/strain/get-strains'
 import { BULK_ACTION, bulkTargets, type BulkAction } from './bulkTargets';
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
 
+type Log = WithRequired<MushroomLog, 'id' | 'label'>;
+
 /**
  * The same entry on every selected log, from a sheet that rises from the bottom: a journal entry,
  * or an inoculation of the prepared ones. It shows the progress, then what was written, what was
  * left out and each log that failed; closing that recap says the entry is done.
  */
-const props = defineProps<{
-  logs: WithRequired<MushroomLog, 'id' | 'label'>[];
-}>();
+const props = defineProps<{ logs: Log[] }>();
 
 const emit = defineEmits<{ done: [] }>();
 
@@ -138,9 +138,9 @@ const current = computed(() => (action.value ? mutations[action.value] : undefin
 const running = computed(() => current.value?.isPending.value ?? false);
 const results = computed(() => current.value?.data.value);
 
-const reach = computed(() =>
-  action.value ? bulkTargets(action.value, props.logs) : { targets: [], ignored: [] },
-);
+// Fixed when the sheet opens: the entry changes the logs, and the list is refetched before the
+// recap shows, so the logs it inoculated would read as left out.
+const reach = shallowRef<{ targets: Log[]; ignored: Log[] }>({ targets: [], ignored: [] });
 const targets = computed(() => reach.value.targets);
 const ignored = computed(() => reach.value.ignored);
 const ignoredText = computed(() =>
@@ -158,6 +158,7 @@ const failures = computed(() =>
 
 function choose(chosen: BulkAction) {
   mutations[chosen].reset();
+  reach.value = bulkTargets(chosen, props.logs);
   action.value = chosen;
   open.value = true;
 }
