@@ -25,4 +25,18 @@ export default {
   select_all: 'Select all',
   selected: '{count} selected',
   cancel: 'Cancel',
+  bulk_journal: 'Journal',
+  bulk_inoculate: 'Inoculate',
+  bulk_title_journal: 'Add to the journal',
+  bulk_title_inoculate: 'Inoculate the selection',
+  bulk_description: 'Bulk entry on the selected logs.',
+  bulk_scope_journal:
+    'This entry will be added to {count} log. | This entry will be added to {count} log. | This entry will be added to {count} logs.',
+  bulk_scope_inoculate:
+    'The inoculation will be saved on {count} prepared log. | The inoculation will be saved on {count} prepared log. | The inoculation will be saved on {count} prepared logs.',
+  bulk_inoculate_none: 'No prepared log in the selection: only those can be inoculated.',
+  bulk_ignored: 'Left out, as they are not prepared: {labels}.',
+  bulk_progress: '{done} of {total}',
+  bulk_succeeded: 'No log updated. | {count} log updated. | {count} logs updated.',
+  bulk_failed: 'Failed, refused by the API or connection lost: {labels}.',
 } satisfies typeof frFr;
