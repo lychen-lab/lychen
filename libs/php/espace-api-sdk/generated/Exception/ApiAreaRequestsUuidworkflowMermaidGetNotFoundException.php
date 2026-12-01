@@ -2,7 +2,7 @@
 
 namespace Lychen\EspaceApiSdk\Generated\Exception;
 
-class ApiAreaRequestsUuidworkflowGetNotFoundException extends NotFoundException
+class ApiAreaRequestsUuidworkflowMermaidGetNotFoundException extends NotFoundException
 {
     public function __construct(
         /**

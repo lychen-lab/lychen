@@ -2,13 +2,13 @@
 
 namespace Lychen\EspaceApiSdk\Generated\Endpoint;
 
-class ApiAreaRequestsUuidworkflowGet extends \Lychen\EspaceApiSdk\Generated\Runtime\Client\BaseEndpoint implements \Lychen\EspaceApiSdk\Generated\Runtime\Client\Endpoint
+class ApiAreaProposalsUuidworkflowMermaidGet extends \Lychen\EspaceApiSdk\Generated\Runtime\Client\BaseEndpoint implements \Lychen\EspaceApiSdk\Generated\Runtime\Client\Endpoint
 {
     protected $uuid;
     protected $accept;
     /**
-     * Retrieves the Mermaid diagram of the AreaRequest workflow, current place outlined.
-     * @param string $uuid AreaRequest identifier
+     * Retrieves the Mermaid diagram of the AreaProposal workflow, current place outlined.
+     * @param string $uuid AreaProposal identifier
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
      */
     public function __construct(string $uuid, array $accept = [])
@@ -23,7 +23,7 @@ class ApiAreaRequestsUuidworkflowGet extends \Lychen\EspaceApiSdk\Generated\Runt
     }
     public function getUri(): string
     {
-        return str_replace(['{uuid}'], [rawurlencode($this->uuid)], '/api/area_requests/{uuid}/workflow');
+        return str_replace(['{uuid}'], [rawurlencode($this->uuid)], '/api/area_proposals/{uuid}/workflow_mermaid');
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
@@ -39,27 +39,27 @@ class ApiAreaRequestsUuidworkflowGet extends \Lychen\EspaceApiSdk\Generated\Runt
     /**
      * {@inheritdoc}
      *
-     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaRequestsUuidworkflowGetNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidworkflowMermaidGetNotFoundException
      * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
      *
-     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaRequestWorkflowDiagramJsonld
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaProposalWorkflowDiagramJsonld
      */
     protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/ld+json') !== false)) {
-            return $serializer->deserialize($body, 'Lychen\EspaceApiSdk\Generated\Model\AreaRequestWorkflowDiagramJsonld', 'json');
+            return $serializer->deserialize($body, 'Lychen\EspaceApiSdk\Generated\Model\AreaProposalWorkflowDiagramJsonld', 'json');
         }
         if (404 === $status) {
             if (stripos(strtolower((string) $contentType), 'application/ld+json') !== false) {
-                throw new \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaRequestsUuidworkflowGetNotFoundException($serializer->deserialize($body, 'Lychen\EspaceApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
+                throw new \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidworkflowMermaidGetNotFoundException($serializer->deserialize($body, 'Lychen\EspaceApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
-                throw new \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaRequestsUuidworkflowGetNotFoundException($serializer->deserialize($body, 'Lychen\EspaceApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidworkflowMermaidGetNotFoundException($serializer->deserialize($body, 'Lychen\EspaceApiSdk\Generated\Model\Error', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaRequestsUuidworkflowGetNotFoundException($serializer->deserialize($body, 'Lychen\EspaceApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidworkflowMermaidGetNotFoundException($serializer->deserialize($body, 'Lychen\EspaceApiSdk\Generated\Model\Error', 'json'), $response);
             }
         }
         throw new \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException($status, $body, $response);
@@ -74,6 +74,6 @@ class ApiAreaRequestsUuidworkflowGet extends \Lychen\EspaceApiSdk\Generated\Runt
     }
     public function getTargetClass(): ?string
     {
-        return \Lychen\EspaceApiSdk\Generated\Model\AreaRequestWorkflowDiagramJsonld::class;
+        return \Lychen\EspaceApiSdk\Generated\Model\AreaProposalWorkflowDiagramJsonld::class;
     }
 }
