@@ -13,11 +13,11 @@
         <DialogDescription>{{ t('description_delete') }}</DialogDescription>
       </DialogHeader>
       <p
-        v-if="errorMessage"
+        v-if="deletion.isError.value"
         role="alert"
         class="text-sm text-negative"
       >
-        {{ errorMessage }}
+        {{ t('delete_error') }}
       </p>
       <DialogFooter class="flex-row justify-end gap-3">
         <DialogClose as-child>
@@ -38,8 +38,6 @@
 </template>
 
 <script lang="ts" setup>
-import { computed } from 'vue';
-
 import type { MushroomLog } from '@lychen/typescript-front-model-business/mushroom/MushroomLog';
 import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 import { Button } from '@lychen/vue-components-core/button';
@@ -65,6 +63,4 @@ const emit = defineEmits<{ deleted: [] }>();
 const { t } = useI18nExtended({ messages: MESSAGES, rootKey: TRANSLATION_KEY, prefixed: true });
 
 const deletion = useDeleteMushroomLog();
-
-const errorMessage = computed(() => (deletion.error.value ? t('delete_error') : undefined));
 </script>
