@@ -30,6 +30,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: 'actions/checkout@v4'
+        with:
+          # moon compares with the base branch, as in qg.yml.
+          fetch-depth: 0
 
       - name: Restore the Yarn cache
         uses: ./.github/actions/yarn-cache
