@@ -55,7 +55,7 @@
     <template v-else>
       <!-- Sticky: with a long list, the selection stays at hand. -->
       <div class="sticky top-0 z-10 -mx-4 flex flex-col gap-2 bg-surface px-4 py-2 text-sm">
-        <div class="flex min-h-8 items-center justify-between gap-3">
+        <div class="flex items-center justify-between gap-3">
           <template v-if="selecting">
             <label class="flex min-h-11 items-center gap-3">
               <Checkbox

@@ -1,10 +1,13 @@
 /*
  * Touch targets of 44 px at least. The design system's controls are 36 to 40 px high
- * (`h-9`, `h-10`, `min-h-10`), a little small for a thumb in a garden: this raises them for Myko only.
- * Unlayered on purpose, so that it wins over the utilities of those components.
+ * (`h-9`, `h-10`, `min-h-10`, a select's options 32 px), a little small for a thumb in a garden:
+ * this raises them for Myko only. Unlayered on purpose, so that it wins over the utilities of
+ * those components. `.lychen-button` is the class `Button.vue` of components-core puts on every
+ * button: if it is ever renamed there, rename it here.
  */
 .lychen-button,
 input:not([type='checkbox'], [type='radio']),
-[role='combobox'] {
+[role='combobox'],
+[role='option'] {
   min-height: 2.75rem;
 }

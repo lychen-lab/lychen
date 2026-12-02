@@ -65,7 +65,7 @@
     <div class="flex items-center justify-between gap-3">
       <Label
         :for="inoculateId"
-        class="flex-1 py-3"
+        class="flex min-h-11 flex-1 items-center"
         >{{ t('inoculate_label') }}</Label
       >
       <Switch

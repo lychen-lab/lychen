@@ -3,7 +3,7 @@ import type frFr from './fr-FR';
 export default {
   title: 'Log details',
   edit: 'Edit',
-  load_error: 'The log could not be loaded. Try again, or go back to the list.',
+  load_error: 'The log could not be loaded. Go back to the list.',
   back: 'Back to logs',
   cut_at: 'Cut on',
   diameter: 'Diameter',

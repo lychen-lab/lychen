@@ -17,6 +17,7 @@
         <ToggleGroup
           type="single"
           variant="outline"
+          size="lg"
           class="flex-wrap justify-start gap-2"
           :aria-label="t('method_label')"
           :model-value="field.state.value"
@@ -26,7 +27,6 @@
             v-for="method in METHODS"
             :key="method"
             :value="method"
-            class="min-h-11"
           >
             {{ inoculationMethodLabel(method) }}
           </ToggleGroupItem>

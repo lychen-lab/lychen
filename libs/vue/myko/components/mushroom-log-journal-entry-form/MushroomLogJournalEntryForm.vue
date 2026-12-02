@@ -13,6 +13,7 @@
           <ToggleGroup
             type="single"
             variant="outline"
+            size="lg"
             class="flex-wrap justify-start gap-2"
             :aria-label="t('kind_label')"
             :model-value="field.state.value"
@@ -22,7 +23,6 @@
               v-for="kind in JOURNAL_ENTRY_FORM_KINDS"
               :key="kind"
               :value="kind"
-              class="min-h-11"
             >
               <JournalEntryKindIcon :kind="kind" />
               {{ journalEntryKindLabel(kind) }}
