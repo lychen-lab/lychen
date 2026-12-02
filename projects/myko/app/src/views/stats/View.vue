@@ -114,7 +114,9 @@
         >
           <div class="flex items-baseline justify-between gap-3">
             <span class="min-w-0 truncate font-medium">{{ row.label }}</span>
-            <span class="shrink-0 font-medium">{{ formatHarvestWeight(row.grams, locale) }}</span>
+            <span class="shrink-0 font-medium">{{
+              formatHarvestWeight(row.totalGrams, locale)
+            }}</span>
           </div>
           <Progress
             :model-value="row.percent"
@@ -122,7 +124,7 @@
             aria-hidden="true"
           />
           <span class="text-sm text-on-surface/70">
-            {{ t('harvest_count', { count: row.harvests }, row.harvests) }}
+            {{ t('harvest_count', { count: row.harvestCount }, row.harvestCount) }}
           </span>
         </li>
       </ul>
@@ -216,17 +218,15 @@ const rows = computed(() => {
   const heaviest = Math.max(...groups.map((group) => group.totalGrams));
 
   return groups.map((group) => ({
-    id: group.id,
+    ...group,
     label: groupLabel(group.label),
-    grams: group.totalGrams,
-    harvests: group.harvestCount,
     // The bars are relative to the heaviest group.
     percent: (group.totalGrams / heaviest) * 100,
   }));
 });
 
 const total = computed(() => ({
-  grams: rows.value.reduce((sum, row) => sum + row.grams, 0),
-  harvests: rows.value.reduce((sum, row) => sum + row.harvests, 0),
+  grams: rows.value.reduce((sum, row) => sum + row.totalGrams, 0),
+  harvests: rows.value.reduce((sum, row) => sum + row.harvestCount, 0),
 }));
 </script>

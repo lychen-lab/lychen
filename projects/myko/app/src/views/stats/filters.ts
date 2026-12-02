@@ -1,21 +1,19 @@
 import type { LocationQuery } from 'vue-router';
 
 import { oneOf } from '@lychen/typescript-api-mapping/mapping';
-import {
-  HARVEST_STAT_GROUP_BY,
-  type HarvestStatGroupBy,
-} from '@lychen/typescript-front-model-business/mushroom/HarvestStat';
+import { HARVEST_STAT_GROUP_BY } from '@lychen/typescript-front-model-business/mushroom/HarvestStat';
 import { fromDayInputValue } from '@lychen/typescript-myko/form/dayInput';
 import { HARVEST_PERIOD, type HarvestPeriod } from '@lychen/typescript-myko/harvest/harvestPeriod';
+import type { HarvestStatFilters } from '@lychen/vue-myko-api/endpoint/harvest-stat/get-harvest-stats';
 
-/** What the statistics are grouped by and the period they cover: all of it lives in the URL. */
-export interface StatsFilters {
-  groupBy: HarvestStatGroupBy;
+/**
+ * What the statistics are grouped by and the period they cover: all of it lives in the URL.
+ * `from` and `to` are the first and last days (`YYYY-MM-DD`) of a custom period. The SDK's own
+ * query type checks the names the API takes.
+ */
+export type StatsFilters = Pick<HarvestStatFilters, 'groupBy' | 'from' | 'to'> & {
   period: HarvestPeriod;
-  /** The first and last days (`YYYY-MM-DD`) of a custom period. */
-  from?: string;
-  to?: string;
-}
+};
 
 function text(value: LocationQuery[string] | undefined): string | undefined {
   return typeof value === 'string' ? value : undefined;
