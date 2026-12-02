@@ -13,6 +13,7 @@
           <ToggleGroup
             type="single"
             variant="outline"
+            size="lg"
             class="flex-wrap justify-start gap-2"
             :aria-label="t('kind_label')"
             :model-value="field.state.value"

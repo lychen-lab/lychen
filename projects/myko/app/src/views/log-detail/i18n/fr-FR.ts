@@ -1,7 +1,7 @@
 export default {
   title: 'Fiche bûche',
   edit: 'Modifier',
-  load_error: 'Impossible de charger la bûche. Réessayez, ou revenez à la liste.',
+  load_error: 'Impossible de charger la bûche. Revenez à la liste.',
   back: 'Retour aux bûches',
   cut_at: 'Abattue le',
   diameter: 'Diamètre',

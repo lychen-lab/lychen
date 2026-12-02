@@ -1,7 +1,7 @@
 export default {
   new_title: 'Nouvelle bûche',
   edit_title: 'Modifier la bûche',
-  load_error: 'Impossible de charger le formulaire. Réessayez, ou revenez à la liste.',
+  load_error: 'Impossible de charger le formulaire. Revenez à la liste.',
   back: 'Retour aux bûches',
   label_taken: 'Vous avez déjà une bûche avec cette étiquette.',
   error_fields: 'La bûche n’a pas été enregistrée : vérifiez les champs signalés.',
