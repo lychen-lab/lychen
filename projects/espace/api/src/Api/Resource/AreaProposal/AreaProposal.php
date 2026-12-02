@@ -26,7 +26,9 @@ use App\Api\Transform\PersonName;
 use App\Doctrine\Filter\MineFilter;
 use App\Entity\AreaProposal as AreaProposalEntity;
 use App\Workflow\AreaProposal\AreaProposalWorkflow;
+use Lychen\Api\Output\Counts;
 use Lychen\Api\Output\WorkflowDiagram;
+use Lychen\Api\State\CountByProvider;
 use Lychen\Api\State\WorkflowDiagramProvider;
 use Lychen\Api\State\WorkflowTransitionProcessor;
 use Symfony\Component\ObjectMapper\Attribute\Map;
@@ -47,6 +49,35 @@ use Symfony\Component\ObjectMapper\Attribute\Map;
     output: WorkflowDiagram::class,
     provider: WorkflowDiagramProvider::class,
     map: false,
+)]
+// The subtotals of the collection, by place: its filters but `place` (every place is
+// counted, for the tabs of a list) and the sort. Keep them in step with the GetCollection's.
+#[Get(
+    uriTemplate: '/area_proposals/place_counts',
+    routePriority: 1,
+    openapi: new OpenApiOperation(summary: 'Counts the AreaProposals the user may see by workflow place, under the filters of the collection.'),
+    options: ['countBy' => 'place'],
+    parameters: [
+        'mine' => new QueryParameter(
+            schema: ['type' => 'boolean'],
+            filter: MineFilter::class,
+            property: 'proposer',
+            description: 'true: only the current user\'s own, whatever their place',
+        ),
+        'activity' => new QueryParameter(
+            filter: new ExactFilter(),
+            property: 'activities.code',
+            description: 'Filter by activity code',
+        ),
+        'city' => new QueryParameter(
+            filter: new PartialSearchFilter(),
+            property: 'city',
+            description: 'Filter by city (partial, case-insensitive)',
+        ),
+    ],
+    output: Counts::class,
+    map: false,
+    provider: CountByProvider::class,
 )]
 #[GetCollection(
     parameters: [

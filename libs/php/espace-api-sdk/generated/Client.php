@@ -114,6 +114,25 @@ class Client extends \Lychen\EspaceApiSdk\Generated\Runtime\Client\Client
         return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaProposalsPost($requestBody, $accept));
     }
     /**
+     * Counts the AreaProposals the user may see by workflow place, under the filters of the collection.
+     * @param array{
+     *    "mine"?: bool, //true: only the current user's own, whatever their place
+     *    "activity"?: string, //Filter by activity code
+     *    "activity[]"?: array, //Filter by activity code
+     *    "city"?: string, //Filter by city (partial, case-insensitive)
+     *    "city[]"?: array, //Filter by city (partial, case-insensitive)
+     * } $queryParameters
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsplaceCountsGetNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaProposalCountsJsonld
+     */
+    public function apiAreaProposalsplaceCountsGet(array $queryParameters = [], array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaProposalsplaceCountsGet($queryParameters, $accept));
+    }
+    /**
      * Removes the AreaProposal resource.
      * @param string $uuid AreaProposal identifier
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
