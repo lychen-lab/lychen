@@ -1,0 +1,64 @@
+name: 'Myko | E2E'
+
+# Myko's main journey (projects/myko/tests-e2e), from a new zone to the statistics of a weighed
+# harvest: the app's dev server with the fake login, the API answered in memory by the test
+# (fakeApi.ts). Neither the API nor a Zitadel runs here.
+
+on:
+  pull_request:
+    paths:
+      - 'projects/myko/**'
+      - 'libs/vue/myko/**'
+      - 'libs/vue/myko-api/**'
+      - 'libs/typescript/myko/**'
+      - 'libs/typescript/myko-api-sdk/**'
+      - 'libs/typescript/front-model-business/mushroom/**'
+      - '.github/workflows/myko-e2e.yml'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  main-journey:
+    name: 'Myko | E2E main journey'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: projects/myko/tests-e2e
+    steps:
+      - uses: 'actions/checkout@v4'
+
+      - name: Restore the Yarn cache
+        uses: ./.github/actions/yarn-cache
+
+      - name: Set up Moon Toolchain
+        uses: 'moonrepo/setup-toolchain@v0'
+
+      - name: Install proto tools
+        run: proto install
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Install the dependencies
+        run: yarn install
+
+      - name: Install Chromium
+        run: npx --no-install playwright install --with-deps chromium
+
+      - name: Run the main journey
+        run: npx --no-install playwright test
+
+      - name: Upload the report
+        if: ${{ failure() }}
+        uses: 'actions/upload-artifact@v4'
+        with:
+          name: myko-e2e-report
+          path: projects/myko/tests-e2e/playwright-report/
+          retention-days: 7
