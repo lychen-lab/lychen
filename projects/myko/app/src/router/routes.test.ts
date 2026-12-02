@@ -58,7 +58,9 @@ describe('routes', () => {
     expect(createTestRouter().resolve(path).name).toBe(name);
   });
 
-  it('forwards a label QR code, /l/<uuid>, to the log page', async () => {
+  // The navigation loads the log page and all it imports, cold: about 4.5 s on a busy CI runner,
+  // so the default 5 s is not enough.
+  it('forwards a label QR code, /l/<uuid>, to the log page', { timeout: 20_000 }, async () => {
     const router = createTestRouter();
 
     await router.push('/l/6a1c-qr');
