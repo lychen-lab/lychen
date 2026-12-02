@@ -7,4 +7,13 @@ export default {
   first_zone_hint:
     'Start by creating your first zone, the place where your logs grow: undergrowth, cellar, greenhouse…',
   first_zone_action: 'Create my first zone',
+  scan: 'Scan',
+  new_log: 'New log',
+  new_batch: 'In bulk',
+  load_error: 'Could not load the home screen.',
+  season_total: 'Harvested this season',
+  recent_harvests: 'Latest harvests',
+  no_harvest: 'No harvest yet.',
+  recent_journal: 'Latest journal entries',
+  no_journal: 'No journal entry yet.',
 } satisfies typeof frFr;
