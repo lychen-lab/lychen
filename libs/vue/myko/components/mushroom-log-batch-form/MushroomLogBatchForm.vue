@@ -63,7 +63,11 @@
     />
 
     <div class="flex items-center justify-between gap-3">
-      <Label :for="inoculateId">{{ t('inoculate_label') }}</Label>
+      <Label
+        :for="inoculateId"
+        class="flex-1 py-3"
+        >{{ t('inoculate_label') }}</Label
+      >
       <Switch
         :id="inoculateId"
         :model-value="inoculated"

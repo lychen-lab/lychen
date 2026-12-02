@@ -1,7 +1,7 @@
 <template>
   <nav
     :aria-label="t('navigation')"
-    class="box-content flex h-16 w-full flex-row bg-surface-container px-2 pb-[env(safe-area-inset-bottom)]"
+    class="box-content flex h-16 flex-row bg-surface-container px-2 pb-[env(safe-area-inset-bottom)]"
   >
     <LayoutNavigationItem
       v-for="item in items"

@@ -1,4 +1,5 @@
 import '@lychen/css-core/all.css';
+import './touch.css';
 
 import { createApp } from 'vue';
 

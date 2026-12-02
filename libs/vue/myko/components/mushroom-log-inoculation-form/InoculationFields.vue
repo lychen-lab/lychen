@@ -26,6 +26,7 @@
             v-for="method in METHODS"
             :key="method"
             :value="method"
+            class="min-h-11"
           >
             {{ inoculationMethodLabel(method) }}
           </ToggleGroupItem>

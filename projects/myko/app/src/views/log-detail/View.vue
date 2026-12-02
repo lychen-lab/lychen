@@ -13,7 +13,7 @@
       </p>
       <RouterLink
         :to="{ name: ROUTE_NAME.Logs }"
-        class="underline"
+        class="inline-flex min-h-11 items-center underline"
       >
         {{ t('back') }}
       </RouterLink>
