@@ -17,9 +17,10 @@ projects/myko/api                   Symfony + API Platform + PostgreSQL: resourc
 
 ## Running it locally, with the demo data
 
-1. Set the Zitadel variables of both sides. The API's `ZITADEL_*` and `CORS_ALLOW_ORIGIN` go in
-   `projects/myko/api/.env.local`, the app's variables in `projects/myko/app/.env.development.local`
-   (tables below). The API checks a Zitadel token on every endpoint but `/api/docs`, so the app
+1. Set the Zitadel variables of both sides. The API's `ZITADEL_*` and `CORS_ALLOW_ORIGIN` (locally
+   `^https://localhost:5820$`) go in `projects/myko/api/.env.local`, the app's `VITE_*` variables in
+   `projects/myko/app/.env.development.local` (tables below), with the two Zitadel applications of
+   "To create, in this order" (step 1, `https://localhost:5820` URIs). The API checks a Zitadel token on every endpoint but `/api/docs`, so the app
    shows data only for a real sign-in: the fake login ("Signing in without Zitadel") sends no token
    and the API answers 401.
 2. `moon myko-api:dev` starts the API (address and ports below).
@@ -35,9 +36,6 @@ projects/myko/api                   Symfony + API Platform + PostgreSQL: resourc
    (`libs/php/zitadel`). Without them it goes to a fictional `demo` person nobody can sign in as.
 
 4. `moon myko-app:dev` starts the app (address below).
-
-Without a Zitadel, the demo data cannot be seen in the app; the API's tests
-(`moon myko-api:test`) need none.
 
 ## API (`projects/myko/api`, `myko-api`)
 
