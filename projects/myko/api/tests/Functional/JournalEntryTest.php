@@ -64,9 +64,12 @@ class JournalEntryTest extends AbstractApiTestCase
         JournalEntryFactory::createOne(['mushroomLog' => $first, 'kind' => 'note', 'text' => 'one', 'occurredAt' => new \DateTimeImmutable('2026-03-03T08:00:00+00:00')]);
         JournalEntryFactory::createOne(['mushroomLog' => $first, 'kind' => 'soaking', 'text' => 'two', 'occurredAt' => new \DateTimeImmutable('2026-03-02T08:00:00+00:00')]);
         JournalEntryFactory::createOne(['mushroomLog' => $second, 'kind' => 'soaking', 'text' => 'three', 'occurredAt' => new \DateTimeImmutable('2026-03-01T08:00:00+00:00')]);
+        // Written by the API on a transition: the newest, so that it would come first if it were not left out.
+        JournalEntryFactory::createOne(['mushroomLog' => $second, 'kind' => 'state_change', 'text' => 'four', 'occurredAt' => new \DateTimeImmutable('2026-03-04T08:00:00+00:00')]);
 
         $this->assertTextsOf('/api/journal_entries?mushroomLog='.$first->getUuid(), $person, ['one', 'two']);
         $this->assertTextsOf('/api/journal_entries?kind=soaking', $person, ['two', 'three']);
+        $this->assertTextsOf('/api/journal_entries?kind[]=note&kind[]=soaking', $person, ['one', 'two', 'three']);
         $this->assertTextsOf('/api/journal_entries?kind=soaking&mushroomLog='.$second->getUuid(), $person, ['three']);
     }
 

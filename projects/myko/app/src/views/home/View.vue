@@ -22,7 +22,7 @@
       </RouterLink>
     </div>
 
-    <template v-else>
+    <template v-else-if="zones.isFetchedAfterMount.value">
       <div class="grid grid-cols-2 gap-2">
         <RouterLink
           :to="{ name: ROUTE_NAME.Scan }"
@@ -72,7 +72,7 @@
             :to="{ name: ROUTE_NAME.Logs, query: { state } }"
             class="flex flex-col rounded-xl bg-surface-container px-4 py-3"
           >
-            <span class="font-lexend text-2xl font-bold">{{ logCounts[state] }}</span>
+            <span class="font-lexend text-2xl font-bold">{{ countLogs(state) }}</span>
             <span class="text-sm text-on-surface/70">{{ mushroomLogStateLabel(state) }}</span>
           </RouterLink>
         </div>
@@ -108,7 +108,7 @@
                 class="flex min-h-14 items-center justify-between gap-3 px-4 py-2"
               >
                 <span class="flex min-w-0 flex-col">
-                  <span class="font-medium">{{ logLabel(harvest.mushroomLog.id) }}</span>
+                  <span class="truncate font-medium">{{ logLabel(harvest.mushroomLog.id) }}</span>
                   <span class="text-sm text-on-surface/70">{{
                     d(harvest.harvestedAt, 'short')
                   }}</span>
@@ -172,11 +172,15 @@ import { computed } from 'vue';
 
 import { useTitle } from '@vueuse/core';
 
+import { HARVEST_STAT_GROUP_BY } from '@lychen/typescript-front-model-business/mushroom/HarvestStat';
 import {
   JOURNAL_ENTRY_KIND,
   type JournalEntryKind,
 } from '@lychen/typescript-front-model-business/mushroom/JournalEntry';
-import { MUSHROOM_LOG_STATE } from '@lychen/typescript-front-model-business/mushroom/MushroomLog';
+import {
+  MUSHROOM_LOG_STATE,
+  type MushroomLogState,
+} from '@lychen/typescript-front-model-business/mushroom/MushroomLog';
 import { TITLE_TEMPLATE } from '@lychen/typescript-myko/constants/App';
 import { formatHarvestWeight } from '@lychen/typescript-myko/harvest/formatHarvestWeight';
 import {
@@ -196,7 +200,6 @@ import { useGetZones } from '@lychen/vue-myko-api/endpoint/zone/get-zones';
 
 import { ROUTE_NAME } from '@/router/routeNames';
 
-import { countByState } from './countByState';
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
 
 const { t, d, locale } = useI18nExtended({
@@ -219,7 +222,10 @@ const hasNoZone = computed(
 // Every log in one page, as the list does: a person has a few dozen. They give the counts by
 // state, and the label of the logs the harvests and journal entries name by uuid only.
 const logs = useGetMushroomLogs({ pagination: false });
-const logCounts = computed(() => countByState(logs.data.value?.member ?? []));
+
+function countLogs(state: MushroomLogState): number {
+  return logs.data.value?.member.filter((log) => log.state === state).length ?? 0;
+}
 
 function logLabel(id: string): string {
   return logs.data.value?.member.find((log) => log.id === id)?.label ?? '';
@@ -227,7 +233,7 @@ function logLabel(id: string): string {
 
 // The season's harvests added up, by zone: the fewest groups.
 const seasonStats = useGetHarvestStats(() => ({
-  groupBy: 'zone',
+  groupBy: HARVEST_STAT_GROUP_BY.Zone,
   ...getHarvestPeriodRange(HARVEST_PERIOD.Season, new Date()),
 }));
 const seasonGrams = computed(() =>
