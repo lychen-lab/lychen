@@ -25,6 +25,7 @@ export default {
   cancel: 'Annuler',
   bulk_journal: 'Journal',
   bulk_inoculate: 'Inoculer',
+  bulk_labels: 'Étiquettes',
   bulk_title_journal: 'Ajouter au journal',
   bulk_title_inoculate: 'Inoculer la sélection',
   bulk_description: 'Saisie groupée sur les bûches sélectionnées.',

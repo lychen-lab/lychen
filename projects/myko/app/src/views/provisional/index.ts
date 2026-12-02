@@ -7,7 +7,6 @@ import { ROUTE_NAME } from '@/router/routeNames';
  * ticket that builds a screen moves its route out of this list, into its own `views/<name>/`.
  */
 export const PROVISIONAL_ROUTES = [
-  { path: '/labels', name: ROUTE_NAME.Labels },
   { path: '/scan', name: ROUTE_NAME.Scan },
   { path: '/stats', name: ROUTE_NAME.Stats },
 ] as const;

@@ -78,6 +78,15 @@
         </div>
       </dl>
 
+      <!-- Paper is white and ink is black, whatever the theme: a scanner reads it so. -->
+      <MushroomLogQrCode
+        v-if="qrOrigin"
+        class="size-40 self-center rounded-lg bg-white text-black"
+        :app-origin="qrOrigin"
+        :log-uuid="log.data.value.id"
+        :title="t('qr_title', { label: log.data.value.label })"
+      />
+
       <section class="flex flex-col gap-3">
         <h2 class="font-lexend text-lg font-bold">{{ t('timeline') }}</h2>
         <p
@@ -120,6 +129,7 @@ import { formatHarvestWeight } from '@lychen/typescript-myko/harvest/formatHarve
 import { Button } from '@lychen/vue-components-core/button';
 import { Skeleton } from '@lychen/vue-components-core/skeleton';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
+import MushroomLogQrCode from '@lychen/vue-myko/components/mushroom-log-qr-code/MushroomLogQrCode.vue';
 import MushroomLogStateBadge from '@lychen/vue-myko/components/mushroom-log-state-badge/MushroomLogStateBadge.vue';
 import { useSpeciesLabels } from '@lychen/vue-myko/composables/use-species-labels/useSpeciesLabels';
 import { useMushroomLogTimeline } from '@lychen/vue-myko-api/composables/use-mushroom-log-timeline/useMushroomLogTimeline';
@@ -129,6 +139,7 @@ import { useGetStrains } from '@lychen/vue-myko-api/endpoint/strain/get-strains'
 import { useGetWoodSpecies } from '@lychen/vue-myko-api/endpoint/wood-species/get-wood-species';
 import { useGetZones } from '@lychen/vue-myko-api/endpoint/zone/get-zones';
 
+import { getMushroomLogQrOrigin } from '@/config/mushroomLogQrOrigin';
 import { ROUTE_NAME } from '@/router/routeNames';
 
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
@@ -152,6 +163,10 @@ const log = useGetMushroomLog(uuid, { retry: false });
 const timeline = useMushroomLogTimeline(uuid);
 
 useTitle(() => log.data.value?.label ?? t('title'), { titleTemplate: TITLE_TEMPLATE });
+
+// Undefined without an origin to write in it (a production build without `VITE_MYKO_APP_URL`): no
+// QR code is better than one that opens nothing.
+const qrOrigin = getMushroomLogQrOrigin();
 
 // A log only gives the uuids of its zone, wood and strain, and a strain the uuid of its species:
 // the names come from their own lists, short and asked whole, as on the list of logs.

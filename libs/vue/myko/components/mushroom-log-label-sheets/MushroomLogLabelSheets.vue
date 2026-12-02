@@ -65,8 +65,9 @@ import MushroomLogQrCode from '../mushroom-log-qr-code/MushroomLogQrCode.vue';
  * `labelSheetLayout` and cut into sheets by `paginateLabels`. Everything is placed in millimetres
  * from what those functions say; this component computes no geometry. In v0 the labels are printed
  * on plain white A4 paper and cut out by hand: on screen as on paper, each label has its cut lines.
- * The sheets print on pages of their own (the named `@page` `mushroom-log-labels`) without a margin
- * of the browser's, as the sheet's margin is part of its layout.
+ * The sheets print on pages of their own. The page (A4, without a margin of the browser's, as the
+ * sheet's margin is part of its layout) is the labels screen's to set with an `@page`, for as long
+ * as it is open.
  *
  * The page around it (title, size choice, print button, the app's navigation) is the labels
  * screen's: it hides what must not print. `qrTitle` and `sheetTitle` are what a screen reader says,
@@ -136,7 +137,6 @@ const pages = computed(() => paginateLabels(props.logs, layout.value));
   }
 
   .label-sheet {
-    page: mushroom-log-labels;
     box-shadow: none;
     break-after: page;
     page-break-after: always;
@@ -145,19 +145,6 @@ const pages = computed(() => paginateLabels(props.logs, layout.value));
   .label-sheet:last-child {
     break-after: auto;
     page-break-after: auto;
-  }
-}
-</style>
-
-<style>
-/*
- * The pages of the label sheets only: A4 with no margin of the browser's own, as the margin of the
- * sheet is part of its layout. The rest of the app prints with the browser's usual margins.
- */
-@media print {
-  @page mushroom-log-labels {
-    size: A4 portrait;
-    margin: 0;
   }
 }
 </style>

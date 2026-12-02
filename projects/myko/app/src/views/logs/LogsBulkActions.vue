@@ -10,6 +10,14 @@
       :disabled="logs.length === 0"
       @click="choose(bulkAction)"
     />
+    <Button
+      variant="outline"
+      size="sm"
+      class="flex-1"
+      :label="t('bulk_labels')"
+      :disabled="logs.length === 0"
+      @click="printLabels"
+    />
 
     <Sheet
       :open="open"
@@ -88,6 +96,7 @@
 
 <script lang="ts" setup>
 import { computed, ref, shallowRef } from 'vue';
+import { useRouter } from 'vue-router';
 
 import type { MushroomLog } from '@lychen/typescript-front-model-business/mushroom/MushroomLog';
 import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
@@ -106,6 +115,8 @@ import MushroomLogJournalEntryForm from '@lychen/vue-myko/components/mushroom-lo
 import { useBulkMushroomLogEntry } from '@lychen/vue-myko-api/composables/use-bulk-mushroom-log-entry/useBulkMushroomLogEntry';
 import { useGetStrains } from '@lychen/vue-myko-api/endpoint/strain/get-strains';
 
+import { ROUTE_NAME } from '@/router/routeNames';
+
 import { BULK_ACTION, bulkTargets, type BulkAction } from './bulkTargets';
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
 
@@ -114,13 +125,16 @@ type Log = WithRequired<MushroomLog, 'id' | 'label'>;
 /**
  * The same entry on every selected log, from a sheet that rises from the bottom: a journal entry,
  * or an inoculation of the prepared ones. It shows the progress, then what was written, what was
- * left out and each log that failed; closing that recap says the entry is done.
+ * left out and each log that failed; closing that recap says the entry is done. A third button
+ * sends the selection to the labels screen.
  */
 const props = defineProps<{ logs: Log[] }>();
 
 const emit = defineEmits<{ done: [] }>();
 
 const { t } = useI18nExtended({ messages: MESSAGES, rootKey: TRANSLATION_KEY, prefixed: true });
+
+const router = useRouter();
 
 const BULK_ACTIONS = Object.values(BULK_ACTION);
 
@@ -161,6 +175,14 @@ function choose(chosen: BulkAction) {
   reach.value = bulkTargets(chosen, props.logs);
   action.value = chosen;
   open.value = true;
+}
+
+// The labels screen takes the selection from the URL and prints it.
+function printLabels() {
+  router.push({
+    name: ROUTE_NAME.Labels,
+    query: { logs: props.logs.map((log) => log.id).join(',') },
+  });
 }
 
 // Not while it runs: the entry goes on in the background, and its recap would be lost.
