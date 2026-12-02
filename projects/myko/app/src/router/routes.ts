@@ -8,9 +8,9 @@ import { ROUTE_LOG_DETAIL } from '@/views/log-detail';
 import { ROUTE_LOG_EDIT, ROUTE_LOG_NEW } from '@/views/log-form';
 import { ROUTE_LOGS } from '@/views/logs';
 import { ROUTE_MORE } from '@/views/more';
-import { ROUTES_PROVISIONAL } from '@/views/provisional';
 import { ROUTE_SCAN } from '@/views/scan';
 import { ROUTE_SIGN_IN } from '@/views/sign-in';
+import { ROUTE_STATS } from '@/views/stats';
 import { ROUTE_STRAIN_EDIT, ROUTE_STRAIN_NEW } from '@/views/strain-form';
 import { ROUTE_STRAINS } from '@/views/strains';
 import { ROUTE_ZONE_EDIT, ROUTE_ZONE_NEW } from '@/views/zone-form';
@@ -37,6 +37,7 @@ export function createRoutes(auth: Auth): RouteRecordRaw[] {
         ROUTE_LOG_EDIT,
         ROUTE_LABELS,
         ROUTE_SCAN,
+        ROUTE_STATS,
         ROUTE_MORE,
         ROUTE_ZONES,
         ROUTE_ZONE_NEW,
@@ -44,7 +45,6 @@ export function createRoutes(auth: Auth): RouteRecordRaw[] {
         ROUTE_STRAINS,
         ROUTE_STRAIN_NEW,
         ROUTE_STRAIN_EDIT,
-        ...ROUTES_PROVISIONAL,
       ],
     },
     ROUTE_SIGN_IN,

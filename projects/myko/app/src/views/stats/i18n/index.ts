@@ -7,4 +7,4 @@ export const MESSAGES = {
   'en-GB': enUs,
 } as const;
 
-export const TRANSLATION_KEY = 'view_provisional';
+export const TRANSLATION_KEY = 'view_stats';
