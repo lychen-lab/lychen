@@ -22,7 +22,7 @@
       </RouterLink>
     </div>
 
-    <template v-else-if="zones.isFetchedAfterMount.value">
+    <template v-else-if="hasZone">
       <div class="grid grid-cols-2 gap-2">
         <RouterLink
           :to="{ name: ROUTE_NAME.Scan }"
@@ -211,13 +211,17 @@ const { mushroomLogStateLabel, journalEntryKindLabel } = useMushroomLabels();
 
 useTitle(() => t('page_title'), { titleTemplate: TITLE_TEMPLATE });
 
-// A first launch is a person with no zone: one is enough to know. While the answer is awaited, or
-// if it fails, the screen stays as it is. The answer kept from before is not trusted until it is
-// fetched again: after the first zone is created, it still says there is none.
+// A first launch is a person with no zone: one is enough to know. The answer kept from before is
+// not trusted for that until it is fetched again: after the first zone is created, it still says
+// there is none.
 const zones = useGetZones({ itemsPerPage: 1 });
 const hasNoZone = computed(
   () => zones.isFetchedAfterMount.value && zones.data.value?.member.length === 0,
 );
+// The dashboard shows once a zone is known (the answer of an earlier visit will do, so that a
+// return to the home is not blank), or if the zones fail: the dashboard then says what fails.
+// Until then only the header is there, and a first launch never sees the dashboard.
+const hasZone = computed(() => zones.isError.value || (zones.data.value?.member.length ?? 0) > 0);
 
 // Every log in one page, as the list does: a person has a few dozen. They give the counts by
 // state, and the label of the logs the harvests and journal entries name by uuid only.
