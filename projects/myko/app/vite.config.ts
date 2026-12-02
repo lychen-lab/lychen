@@ -7,9 +7,13 @@ import { VitePWA } from 'vite-plugin-pwa';
 import tailwindcss from '@tailwindcss/vite';
 import EnvRuntime from 'vite-plugin-env-runtime';
 
+// mkcert downloads and executes a shared binary; concurrent vitest/CI workers race on it (ETXTBSY)
+// and dev certs are pointless there. Without its certificate, the dev server speaks plain HTTP.
+const withCertificate = !process.env.VITEST && !process.env.CI;
+
 const config: UserConfig = {
   server: {
-    https: {},
+    https: withCertificate ? {} : undefined,
     port: 5820,
   },
   plugins: [
@@ -17,9 +21,7 @@ const config: UserConfig = {
     // The fake login's switch is resolved at build time, never at runtime: a production build
     // replaces it with undefined, so neither the variable nor the fake login reach the bundle.
     EnvRuntime({ exclude: ['VITE_MYKO_FAKE_AUTH'] }),
-    // mkcert downloads and executes a shared binary; concurrent vitest/CI workers race on it (ETXTBSY) and dev certs are pointless there
-    !process.env.VITEST &&
-      !process.env.CI &&
+    withCertificate &&
       mkcert({
         hosts: ['app.myko.lychen.local'],
       }),
