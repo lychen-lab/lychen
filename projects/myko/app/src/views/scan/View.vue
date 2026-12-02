@@ -105,7 +105,10 @@ const { state, problem, start } = useQrScanner({
       router.push({ name: ROUTE_NAME.LogDetail, params: { uuid: result.uuid } });
     } else {
       // A code can hold thousands of characters: the message shows the start of it.
-      notMyko.value = result.content.slice(0, MAX_NOT_MYKO_LENGTH);
+      notMyko.value =
+        result.content.length > MAX_NOT_MYKO_LENGTH
+          ? `${result.content.slice(0, MAX_NOT_MYKO_LENGTH)}…`
+          : result.content;
     }
   },
 });
