@@ -64,7 +64,7 @@ describe('MushroomLogJournalEntryForm', () => {
   });
 
   it('offers the kinds a person writes, not the change of state, which only the API writes', () => {
-    const chips = [...renderForm().querySelectorAll('button')].map((button) =>
+    const chips = [...renderForm().querySelectorAll('button:not([type=submit])')].map((button) =>
       button.textContent?.trim(),
     );
 
@@ -76,7 +76,6 @@ describe('MushroomLogJournalEntryForm', () => {
       'Observation',
       'Note',
       'Autre',
-      'Ajouter au journal',
     ]);
   });
 

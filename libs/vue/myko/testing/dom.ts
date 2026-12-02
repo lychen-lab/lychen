@@ -74,9 +74,9 @@ export function fieldByLabel(root: ParentNode, label: string) {
 
 /** Entering a number is typing it and leaving the field. */
 export async function enterNumber(root: ParentNode, label: string, value: string) {
-  const input = fieldByLabel(root, label);
+  const input = found(fieldByLabel(root, label), `The field ${label}`);
   await setValue(input, value);
-  input?.dispatchEvent(new FocusEvent('blur'));
+  input.dispatchEvent(new FocusEvent('blur'));
   await flushPromises();
 }
 
@@ -88,7 +88,7 @@ export async function chooseOption(root: ParentNode, label: string, option: stri
     unobserve() {}
     disconnect() {}
   };
-  Element.prototype.scrollIntoView = () => {};
+  Element.prototype.scrollIntoView ??= () => {};
 
   found(fieldByLabel(root, label), `The select ${label}`).dispatchEvent(
     new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }),

@@ -131,4 +131,19 @@ describe('MushroomLogBatchForm', () => {
       method: 'dowels',
     });
   });
+
+  it('does not inoculate the series when the switch is turned back off', async () => {
+    const onSubmit = vi.fn();
+    const form = renderForm(onSubmit);
+
+    await enterNumber(form, 'Nombre', '5');
+    await chooseOption(form, 'Zone', 'Sous-bois');
+    await click(form.querySelector('button[role=switch]'));
+    await chooseOption(form, 'Souche', 'M3782');
+    await click(form.querySelector('button[role=switch]'));
+    await submitForm(form);
+
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+    expect(onSubmit.mock.calls[0]?.[0].inoculation).toBeUndefined();
+  });
 });

@@ -17,13 +17,19 @@ import LogActions from './LogActions.vue';
 
 // The endpoints are the library's and have their own tests: here they only record what the page
 // asks of them.
-const endpoints = vi.hoisted(() => {
+const endpoints = await vi.hoisted(async () => {
+  const { ref } = await import('vue');
+
   function mutation() {
+    const isError = ref(false);
     return {
       mutate: vi.fn(),
-      reset: vi.fn(),
+      // As the real one: it forgets the failure.
+      reset: vi.fn(() => {
+        isError.value = false;
+      }),
       isPending: { value: false },
-      isError: { value: false },
+      isError,
     };
   }
   return {
@@ -133,7 +139,7 @@ describe('LogActions', () => {
     renderActions('incubating');
 
     await click(buttonByText(document.body, 'Journal'));
-    await click(buttonByText(dialog() ?? document.body, 'Trempage'));
+    await click(buttonByText(dialog()!, 'Trempage'));
     await submitForm(document.body);
 
     expect(endpoints.journalEntry.mutate).toHaveBeenCalledWith(
@@ -155,13 +161,23 @@ describe('LogActions', () => {
     );
   });
 
-  it('clears the last failure when a sheet opens again, and says when a save fails', async () => {
+  it('clears the last failure when a sheet opens again', async () => {
     endpoints.harvest.isError.value = true;
     renderActions('incubating');
 
     await click(buttonByText(document.body, 'Peser une récolte'));
 
     expect(endpoints.harvest.reset).toHaveBeenCalledTimes(1);
+    expect(dialog()?.querySelector('[role=alert]')).toBeNull();
+  });
+
+  it('says when a save fails', async () => {
+    renderActions('incubating');
+    await click(buttonByText(document.body, 'Peser une récolte'));
+
+    endpoints.harvest.isError.value = true;
+    await flushPromises();
+
     expect(dialog()?.querySelector('[role=alert]')?.textContent).toContain(
       'L’enregistrement a échoué.',
     );

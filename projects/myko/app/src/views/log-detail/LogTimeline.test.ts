@@ -49,7 +49,7 @@ function texts(line?: Element) {
 }
 
 describe('LogTimeline', () => {
-  it('shows one line per item, the most recent first', () => {
+  it('shows one line per item, in the order it is given', () => {
     const lines = renderLines('fr-FR');
 
     expect(lines.map(title)).toEqual([
