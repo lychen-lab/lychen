@@ -27,6 +27,7 @@ export default {
   cancel: 'Cancel',
   bulk_journal: 'Journal',
   bulk_inoculate: 'Inoculate',
+  bulk_labels: 'Labels',
   bulk_title_journal: 'Add to the journal',
   bulk_title_inoculate: 'Inoculate the selection',
   bulk_description: 'Bulk entry on the selected logs.',

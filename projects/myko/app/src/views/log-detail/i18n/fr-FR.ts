@@ -10,6 +10,7 @@ export default {
   notes: 'Notes',
   total_harvested: 'Total récolté',
   harvest_count: 'Récoltes',
+  qr_title: 'QR code de la bûche {label}',
   timeline: 'Chronologie',
   timeline_error: 'Impossible de charger la chronologie.',
   timeline_empty: 'Rien n’est encore arrivé à cette bûche.',

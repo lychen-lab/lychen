@@ -12,6 +12,7 @@ export default {
   notes: 'Notes',
   total_harvested: 'Total harvested',
   harvest_count: 'Harvests',
+  qr_title: 'QR code of the log {label}',
   timeline: 'Timeline',
   timeline_error: 'The timeline could not be loaded.',
   timeline_empty: 'Nothing has happened to this log yet.',
