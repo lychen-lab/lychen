@@ -2,6 +2,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
+  chooseOption,
   click,
   enterNumber,
   fieldByLabel,
@@ -89,10 +90,45 @@ describe('MushroomLogBatchForm', () => {
     const form = renderForm();
     expect(form.textContent).not.toContain('Souche');
 
-    await click(form.querySelector('button[role=switch]') ?? undefined);
+    await click(form.querySelector('button[role=switch]'));
     expect(form.textContent).toContain('Souche');
 
-    await click(form.querySelector('button[role=switch]') ?? undefined);
+    await click(form.querySelector('button[role=switch]'));
     expect(form.textContent).not.toContain('Souche');
+  });
+
+  it('submits the series: its numbering and its zone, without inoculation', async () => {
+    const onSubmit = vi.fn();
+    const form = renderForm(onSubmit);
+
+    await enterNumber(form, 'Nombre', '5');
+    await chooseOption(form, 'Zone', 'Sous-bois');
+    await submitForm(form);
+
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+    expect(onSubmit.mock.calls[0]?.[0]).toMatchObject({
+      prefix: 'B-',
+      startNumber: 1,
+      count: 5,
+      digits: 3,
+      zone: { id: 'zone-1' },
+    });
+    expect(onSubmit.mock.calls[0]?.[0].inoculation).toBeUndefined();
+  });
+
+  it('inoculates the whole series once the switch is on and a strain is chosen', async () => {
+    const onSubmit = vi.fn();
+    const form = renderForm(onSubmit);
+
+    await enterNumber(form, 'Nombre', '5');
+    await chooseOption(form, 'Zone', 'Sous-bois');
+    await click(form.querySelector('button[role=switch]'));
+    await chooseOption(form, 'Souche', 'M3782');
+    await submitForm(form);
+
+    expect(onSubmit.mock.calls[0]?.[0].inoculation).toMatchObject({
+      strain: { id: 'strain-1' },
+      method: 'dowels',
+    });
   });
 });

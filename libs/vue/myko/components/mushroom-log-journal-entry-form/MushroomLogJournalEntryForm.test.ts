@@ -63,8 +63,21 @@ describe('MushroomLogJournalEntryForm', () => {
     });
   });
 
-  it('does not offer the change of state: only the API writes it', () => {
-    expect(renderForm().textContent).not.toContain('Changement d’état');
+  it('offers the kinds a person writes, not the change of state, which only the API writes', () => {
+    const chips = [...renderForm().querySelectorAll('button')].map((button) =>
+      button.textContent?.trim(),
+    );
+
+    expect(chips).toEqual([
+      'Trempage',
+      'Arrosage',
+      'Déplacement',
+      'Traitement',
+      'Observation',
+      'Note',
+      'Autre',
+      'Ajouter au journal',
+    ]);
   });
 
   it('shows what the API answered when it refused', () => {

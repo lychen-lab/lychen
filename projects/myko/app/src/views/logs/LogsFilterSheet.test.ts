@@ -1,18 +1,10 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { buttonByText, click, flushPromises, mountComponent } from '@lychen/vue-myko/testing/dom';
+import { buttonByText, chooseOption, click, mountComponent } from '@lychen/vue-myko/testing/dom';
 
 import type { LogFilters } from './filters';
 import LogsFilterSheet from './LogsFilterSheet.vue';
-
-// jsdom has no layout: Reka's select measures and scrolls its list.
-globalThis.ResizeObserver ??= class {
-  observe() {}
-  unobserve() {}
-  disconnect() {}
-};
-Element.prototype.scrollIntoView = () => {};
 
 let mounted: ReturnType<typeof mountComponent> | undefined;
 
@@ -73,14 +65,7 @@ describe('LogsFilterSheet', () => {
     renderSheet({}, { onChange });
     await click(trigger());
 
-    document.body
-      .querySelector('#logs-filter-zone')
-      ?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
-    await flushPromises();
-    const option = [...document.body.querySelectorAll('[role=option]')].find(
-      (element) => element.textContent?.trim() === 'Sous-bois',
-    );
-    await click(option);
+    await chooseOption(document.body, 'Zone', 'Sous-bois');
 
     expect(onChange).toHaveBeenCalledWith('zone', 'zone-1');
   });

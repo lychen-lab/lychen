@@ -1,13 +1,15 @@
 // @vitest-environment jsdom
+// Tests `LogActions.vue`, under another name: `logActions.test.ts` is the other file's, and two
+// names that differ only by case clash on some file systems.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
   buttonByText,
+  chooseOption,
   click,
-  fieldByLabel,
+  enterNumber,
   flushPromises,
   mountComponent,
-  setValue,
   submitForm,
 } from '@lychen/vue-myko/testing/dom';
 
@@ -55,7 +57,12 @@ vi.mock('@lychen/vue-components-core/toast/use-toast', () => ({ toast }));
 
 let mounted: ReturnType<typeof mountComponent> | undefined;
 
-beforeEach(() => vi.clearAllMocks());
+beforeEach(() => {
+  vi.clearAllMocks();
+  for (const endpoint of Object.values(endpoints)) {
+    endpoint.isError.value = false;
+  }
+});
 afterEach(() => mounted?.unmount());
 
 function renderActions(state: 'prepared' | 'incubating' | 'fruiting' | 'retired') {
@@ -71,15 +78,10 @@ function dialog() {
 }
 
 describe('LogActions', () => {
-  it.each([
-    ['prepared', ['Inoculer', 'Journal', 'Retirer']],
-    ['incubating', ['Peser une récolte', 'Journal', 'Elle fructifie', 'Retirer']],
-    ['fruiting', ['Peser une récolte', 'Journal', 'Retirer']],
-    ['retired', ['Journal']],
-  ] as const)('offers a %s log what its lifecycle allows', (state, labels) => {
-    renderActions(state);
+  it('offers an incubating log its actions, in order', () => {
+    renderActions('incubating');
 
-    expect(buttonLabels()).toEqual(labels);
+    expect(buttonLabels()).toEqual(['Peser une récolte', 'Journal', 'Elle fructifie', 'Retirer']);
   });
 
   it('starts fruiting in one tap, without a sheet', async () => {
@@ -103,9 +105,7 @@ describe('LogActions', () => {
     await click(buttonByText(document.body, 'Peser une récolte'));
     expect(dialog()?.textContent).toContain('Saisie rapide pour la bûche B-012.');
 
-    const weight = fieldByLabel(document.body, 'Poids (g)');
-    await setValue(weight, '350');
-    weight?.dispatchEvent(new FocusEvent('blur'));
+    await enterNumber(document.body, 'Poids (g)', '350');
     await submitForm(document.body);
 
     const [variables, options] = endpoints.harvest.mutate.mock.calls[0] ?? [];
@@ -127,5 +127,43 @@ describe('LogActions', () => {
     await click(buttonByText(document.body, 'Retirer la bûche'));
 
     expect(endpoints.retire.mutate).toHaveBeenCalledWith('log-1', expect.any(Object));
+  });
+
+  it('writes a journal entry from a sheet', async () => {
+    renderActions('incubating');
+
+    await click(buttonByText(document.body, 'Journal'));
+    await click(buttonByText(dialog() ?? document.body, 'Trempage'));
+    await submitForm(document.body);
+
+    expect(endpoints.journalEntry.mutate).toHaveBeenCalledWith(
+      { mushroomLogId: 'log-1', input: expect.objectContaining({ kind: 'soaking' }) },
+      expect.any(Object),
+    );
+  });
+
+  it('inoculates a prepared log from a sheet', async () => {
+    renderActions('prepared');
+
+    await click(buttonByText(document.body, 'Inoculer'));
+    await chooseOption(document.body, 'Souche', 'M3782');
+    await submitForm(document.body);
+
+    expect(endpoints.inoculation.mutate).toHaveBeenCalledWith(
+      { mushroomLogId: 'log-1', input: expect.objectContaining({ strain: { id: 'strain-1' } }) },
+      expect.any(Object),
+    );
+  });
+
+  it('clears the last failure when a sheet opens again, and says when a save fails', async () => {
+    endpoints.harvest.isError.value = true;
+    renderActions('incubating');
+
+    await click(buttonByText(document.body, 'Peser une récolte'));
+
+    expect(endpoints.harvest.reset).toHaveBeenCalledTimes(1);
+    expect(dialog()?.querySelector('[role=alert]')?.textContent).toContain(
+      'L’enregistrement a échoué.',
+    );
   });
 });

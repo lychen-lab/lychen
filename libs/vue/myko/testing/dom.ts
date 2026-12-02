@@ -35,20 +35,29 @@ export function flushPromises(): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve));
 }
 
-export async function click(element: Element | undefined) {
-  (element as HTMLElement | undefined)?.click();
+/** A gesture on an element that is not there is a failing test, not a gesture that does nothing. */
+function found<T extends Element>(element: T | null | undefined, what: string): T {
+  if (!element) {
+    throw new Error(`${what} not found`);
+  }
+  return element;
+}
+
+export async function click(element: Element | null | undefined) {
+  found(element, 'The element to click').dispatchEvent(new MouseEvent('click', { bubbles: true }));
   await flushPromises();
 }
 
-export async function setValue(element: Element | null, value: string) {
-  (element as HTMLInputElement).value = value;
-  element?.dispatchEvent(new Event('input', { bubbles: true }));
+export async function setValue(element: Element | null | undefined, value: string) {
+  const input = found(element, 'The field to fill') as HTMLInputElement;
+  input.value = value;
+  input.dispatchEvent(new Event('input', { bubbles: true }));
   await flushPromises();
 }
 
+/** Submits a form as a person does: with its button. */
 export async function submitForm(root: ParentNode) {
-  root.querySelector('form')?.dispatchEvent(new Event('submit', { cancelable: true }));
-  await flushPromises();
+  await click(root.querySelector('button[type=submit]'));
 }
 
 export function buttonByText(root: ParentNode, text: string) {
@@ -69,4 +78,22 @@ export async function enterNumber(root: ParentNode, label: string, value: string
   await setValue(input, value);
   input?.dispatchEvent(new FocusEvent('blur'));
   await flushPromises();
+}
+
+/** Opens the select of the field with this label, and picks an option by its text. */
+export async function chooseOption(root: ParentNode, label: string, option: string) {
+  // jsdom has no layout: Reka's select measures and scrolls its list.
+  globalThis.ResizeObserver ??= class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  };
+  Element.prototype.scrollIntoView = () => {};
+
+  found(fieldByLabel(root, label), `The select ${label}`).dispatchEvent(
+    new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }),
+  );
+  await flushPromises();
+  const options = [...document.body.querySelectorAll('[role=option]')];
+  await click(options.find((element) => element.textContent?.trim() === option));
 }

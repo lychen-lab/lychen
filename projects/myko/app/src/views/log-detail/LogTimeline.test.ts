@@ -41,7 +41,7 @@ function renderLines(locale: string) {
 }
 
 function title(line?: Element) {
-  return line?.querySelector('span.font-medium')?.textContent?.trim();
+  return line?.querySelector('div > span')?.textContent?.trim();
 }
 
 function texts(line?: Element) {
@@ -49,7 +49,7 @@ function texts(line?: Element) {
 }
 
 describe('LogTimeline', () => {
-  it('shows one line per item, in the order it is given', () => {
+  it('shows one line per item, the most recent first', () => {
     const lines = renderLines('fr-FR');
 
     expect(lines.map(title)).toEqual([
