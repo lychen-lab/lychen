@@ -6,10 +6,7 @@ import { ROUTE_NAME } from '@/router/routeNames';
  * The screens that are not built yet, each with the path `projects/myko/CLAUDE.md` gives it. A
  * ticket that builds a screen moves its route out of this list, into its own `views/<name>/`.
  */
-export const PROVISIONAL_ROUTES = [
-  { path: '/scan', name: ROUTE_NAME.Scan },
-  { path: '/stats', name: ROUTE_NAME.Stats },
-] as const;
+export const PROVISIONAL_ROUTES = [{ path: '/stats', name: ROUTE_NAME.Stats }] as const;
 
 export const ROUTES_PROVISIONAL: RouteRecordRaw[] = PROVISIONAL_ROUTES.map((route) => ({
   ...route,
