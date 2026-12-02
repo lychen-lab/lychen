@@ -6,36 +6,38 @@ How it is built: [`CLAUDE.md`](CLAUDE.md).
 ## In brief
 
 ```
-projects/myko/app            Vue 3 PWA: the screens (views/), routes, sign-in
-  libs/vue/myko                domain components: forms, QR code, label sheets
-  libs/vue/myko-api            one composable per endpoint (queries, mutations, mappers)
-    libs/typescript/myko-api-sdk   the API's generated TypeScript SDK (never edited)
-      │  HTTPS, Zitadel token
-projects/myko/api            Symfony + API Platform + PostgreSQL: resources in src/Api/Resource/,
-                             the log lifecycle in src/Workflow/
+projects/myko/app                   Vue 3 PWA: the screens (views/), routes, sign-in
+  ├─ libs/vue/myko                  domain components: forms, QR code, label sheets
+  └─ libs/vue/myko-api              one composable per endpoint (queries, mutations, mappers)
+       └─ libs/typescript/myko-api-sdk   the API's generated TypeScript SDK (never edited)
+            │  the Zitadel token
+projects/myko/api                   Symfony + API Platform + PostgreSQL: resources in
+                                    src/Api/Resource/, the log lifecycle in src/Workflow/
 ```
 
-The app never calls the SDK: it goes through the endpoint composables, which speak the front's own
-concepts (`libs/typescript/front-model-business/mushroom`). A person only ever sees their own
-data. The reference data (fungus and wood species) is seeded by the API and read-only.
+## Running it locally, with the demo data
 
-### Running it locally, with the demo data
-
-1. `moon myko-api:dev` starts the API on http://localhost:8082 with its PostgreSQL.
-2. From `projects/myko/api`, load the demo data (two zones, four strains, forty logs with their
-   journal and two seasons of harvests; local runs only, loading it again changes nothing):
+1. Set the Zitadel variables of both sides. The API's `ZITADEL_*` and `CORS_ALLOW_ORIGIN` go in
+   `projects/myko/api/.env.local`, the app's variables in `projects/myko/app/.env.development.local`
+   (tables below). The API checks a Zitadel token on every endpoint but `/api/docs`, so the app
+   shows data only for a real sign-in: the fake login ("Signing in without Zitadel") sends no token
+   and the API answers 401.
+2. `moon myko-api:dev` starts the API (address and ports below).
+3. From `projects/myko/api`, load the demo data (`src/Story/DemoStory.php`; local runs only,
+   loading it again changes nothing):
 
    ```bash
    docker compose -p myko-api run --rm api bin/console foundry:load-fixtures demo --append
    ```
 
-   It belongs to the shared test account `person-1` when the API has a Zitadel
-   (`ZITADEL_DOMAIN`, `ZITADEL_MTOM_PAT`), to a fictional `demo` person otherwise.
+   With `ZITADEL_DOMAIN` and `ZITADEL_MTOM_PAT` set, it belongs to the shared test account
+   `person-1`: sign in as `person-1@fake.lychen.org`, whose password is `TestAccounts::PASSWORD`
+   (`libs/php/zitadel`). Without them it goes to a fictional `demo` person nobody can sign in as.
 
-3. `moon myko-app:dev` starts the app on https://localhost:5820. The API checks a Zitadel token on
-   every request, so seeing the demo data takes a real sign-in (the app's variables below). The
-   fake login ("Signing in without Zitadel") sends no token: with it the app opens, but the API
-   answers 401. Without any Zitadel, what runs is the API's test suite (`moon myko-api:test`).
+4. `moon myko-app:dev` starts the app (address below).
+
+Without a Zitadel, the demo data cannot be seen in the app; the API's tests
+(`moon myko-api:test`) need none.
 
 ## API (`projects/myko/api`, `myko-api`)
 
