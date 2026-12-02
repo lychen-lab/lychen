@@ -16,6 +16,5 @@ export default {
   retry: 'Try again',
   search: 'Find a log by its label',
   search_placeholder: 'B-012',
-  search_error: 'Could not search the logs.',
-  search_empty: 'No log has this label.',
+  search_submit: 'Search',
 } satisfies typeof frFr;

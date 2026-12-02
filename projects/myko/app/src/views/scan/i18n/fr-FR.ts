@@ -15,6 +15,5 @@ export default {
   retry: 'Réessayer',
   search: 'Chercher une bûche par son étiquette',
   search_placeholder: 'B-012',
-  search_error: 'Impossible de chercher les bûches.',
-  search_empty: 'Aucune bûche ne porte cette étiquette.',
+  search_submit: 'Chercher',
 };
