@@ -18,7 +18,7 @@
           </SelectTrigger>
           <SelectContent>
             <SelectItem
-              v-for="zone in zones.data.value?.member ?? []"
+              v-for="zone in zoneOptions"
               :key="zone.id"
               :value="zone.id"
             >
@@ -118,7 +118,7 @@
 import { computed } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
-import { useTitle } from '@vueuse/core';
+import { useStyleTag, useTitle } from '@vueuse/core';
 
 import { TITLE_TEMPLATE } from '@lychen/typescript-myko/constants/App';
 import {
@@ -143,11 +143,15 @@ import { useGetZones } from '@lychen/vue-myko-api/endpoint/zone/get-zones';
 import { getMushroomLogQrOrigin } from '@/config/mushroomLogQrOrigin';
 
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
-import { labelsPageState, readLabelsQuery } from './labelsPage';
+import { hasLabelsTarget, labelsPageState, readLabelsQuery } from './labelsPage';
 
 const { t } = useI18nExtended({ messages: MESSAGES, rootKey: TRANSLATION_KEY, prefixed: true });
 
 useTitle(() => t('title'), { titleTemplate: TITLE_TEMPLATE });
+
+// The sheets carry their own margin: the page has none of the browser's. Only while this screen is
+// open (the style is removed with it), the rest of the app prints with the usual margins.
+useStyleTag('@page { size: A4 portrait; margin: 0; }');
 
 const route = useRoute();
 const router = useRouter();
@@ -164,23 +168,27 @@ function setSize(size: string) {
   router.replace({ query: { ...route.query, size } });
 }
 
-const sizes = Object.values(LABEL_SHEET_SIZE).map((size) => ({
-  value: size,
-  label: t(`size_${size}`, { count: labelSheetLayout(size).labelsPerSheet }),
-}));
+const sizes = computed(() =>
+  Object.values(LABEL_SHEET_SIZE).map((size) => ({
+    value: size,
+    label: t(`size_${size}`, { count: labelSheetLayout(size).labelsPerSheet }),
+  })),
+);
 
 // Not read again once loaded: the origin is the deployment's, not the screen's.
 const origin = getMushroomLogQrOrigin();
 
 // Every log of the zone, or every log to pick from: a person has a few dozen, asked whole.
 // Nothing is asked before there is something to print, nor without an origin to print.
-const hasTarget = computed(
-  () => query.value.zone !== undefined || query.value.logIds !== undefined,
-);
 const logs = useGetMushroomLogs(() => ({ zone: query.value.zone, pagination: false }), {
-  enabled: computed(() => origin !== undefined && hasTarget.value),
+  enabled: computed(() => origin !== undefined && hasLabelsTarget(query.value)),
 });
 const zones = useGetZones({ pagination: false });
+const zoneOptions = computed(() =>
+  [...(zones.data.value?.member ?? [])].sort((first, second) =>
+    first.name.localeCompare(second.name),
+  ),
+);
 
 const loadFailed = computed(() => logs.isError.value && !logs.data.value);
 const loading = computed(() => logs.isPending.value && logs.fetchStatus.value !== 'idle');

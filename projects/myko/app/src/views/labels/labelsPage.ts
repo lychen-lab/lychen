@@ -26,6 +26,10 @@ export function readLabelsQuery(query: LocationQuery): LabelsQuery {
   };
 }
 
+export function hasLabelsTarget(query: Pick<LabelsQuery, 'zone' | 'logIds'>): boolean {
+  return query.zone !== undefined || query.logIds !== undefined;
+}
+
 type LabelLog = { uuid: string; label: string };
 
 export type LabelsPageState =
@@ -48,7 +52,7 @@ export function labelsPageState(
     return { kind: 'no_origin' };
   }
 
-  if (query.zone === undefined && query.logIds === undefined) {
+  if (!hasLabelsTarget(query)) {
     return { kind: 'choose' };
   }
 
