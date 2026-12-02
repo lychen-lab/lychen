@@ -3,6 +3,40 @@
 Lychen's mushroom cultivation product. What it does: [`docs/myko/spec.fr.md`](../../docs/myko/spec.fr.md).
 How it is built: [`CLAUDE.md`](CLAUDE.md).
 
+## In brief
+
+```
+projects/myko/app                   Vue 3 PWA: the screens (views/), routes, sign-in
+  ├─ libs/vue/myko                  domain components: forms, QR code, label sheets
+  └─ libs/vue/myko-api              one composable per endpoint (queries, mutations, mappers)
+       └─ libs/typescript/myko-api-sdk   the API's generated TypeScript SDK (never edited)
+            │  the Zitadel token
+projects/myko/api                   Symfony + API Platform + PostgreSQL: resources in
+                                    src/Api/Resource/, the log lifecycle in src/Workflow/
+```
+
+## Running it locally, with the demo data
+
+1. Set the Zitadel variables of both sides. The API's `ZITADEL_*` and `CORS_ALLOW_ORIGIN` (locally
+   `^https://localhost:5820$`) go in `projects/myko/api/.env.local`, the app's `VITE_*` variables in
+   `projects/myko/app/.env.development.local` (tables below), with the two Zitadel applications of
+   "To create, in this order" (step 1, `https://localhost:5820` URIs). The API checks a Zitadel token on every endpoint but `/api/docs`, so the app
+   shows data only for a real sign-in: the fake login ("Signing in without Zitadel") sends no token
+   and the API answers 401.
+2. `moon myko-api:dev` starts the API (address and ports below).
+3. From `projects/myko/api`, load the demo data (`src/Story/DemoStory.php`; local runs only,
+   loading it again changes nothing):
+
+   ```bash
+   docker compose -p myko-api run --rm api bin/console foundry:load-fixtures demo --append
+   ```
+
+   With `ZITADEL_DOMAIN` and `ZITADEL_MTOM_PAT` set, it belongs to the shared test account
+   `person-1`: sign in as `person-1@fake.lychen.org`, whose password is `TestAccounts::PASSWORD`
+   (`libs/php/zitadel`). Without them it goes to a fictional `demo` person nobody can sign in as.
+
+4. `moon myko-app:dev` starts the app (address below).
+
 ## API (`projects/myko/api`, `myko-api`)
 
 ```bash
