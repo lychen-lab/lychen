@@ -28,6 +28,8 @@
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "@vite-pwa/assets-generator": "^2.0.0",
+    "@vue/test-utils": "^2.6.0",
+    "jsdom": "^28.0.0",
     "tailwindcss": "^4.3.5",
     "vite": "^8.4.0",
     "vite-plugin-env-runtime": "^0.3.7",
