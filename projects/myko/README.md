@@ -86,7 +86,8 @@ moon myko-tests-e2e:run   # the main journey (Playwright), on http://localhost:5
 
 The main journey (`projects/myko/tests-e2e`, also run by the `Myko | E2E` workflow) starts the app's
 dev server itself, with the fake login, and answers the API in memory: it needs neither the API nor
-a Zitadel. From `projects/myko/tests-e2e`, `npx playwright test` does the same.
+a Zitadel. From `projects/myko/tests-e2e`, `npx playwright test` does the same (the first time,
+`npx playwright install chromium`).
 
 ### Environment variables
 

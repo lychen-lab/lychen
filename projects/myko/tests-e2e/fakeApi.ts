@@ -86,29 +86,18 @@ function created(resource: string, item: Item, store: Record<string, Item[]>): v
   }
   if (resource === 'inoculations') {
     Object.assign(log, { inoculation: item.uuid, strain: item.strain });
-    changeState(log, 'incubating', store);
+    log.state = 'incubating';
   }
   if (resource === 'harvests') {
     log.totalHarvestedGrams = Number(log.totalHarvestedGrams) + Number(item.weightGrams);
     log.harvestCount = Number(log.harvestCount) + 1;
     if (log.state === 'incubating') {
-      changeState(log, 'fruiting', store);
+      log.state = 'fruiting';
     }
   }
 }
 
-function changeState(log: Item, state: string, store: Record<string, Item[]>): void {
-  store.journal_entries?.push({
-    uuid: crypto.randomUUID(),
-    mushroomLog: log.uuid,
-    kind: 'state_change',
-    text: `${log.state} → ${state}`,
-    occurredAt: new Date().toISOString(),
-  });
-  log.state = state;
-}
-
-/** The statistics' default grouping, the only one the journey shows. */
+/** The statistics' default grouping, by strain, the only one the journey shows: `groupBy`, `from` and `to` are ignored. */
 function harvestStatsByStrain(store: Record<string, Item[]>): Item[] {
   const groups = (store.strains ?? []).map((strain) => {
     const harvests = (store.harvests ?? []).filter((harvest) =>
