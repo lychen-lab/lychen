@@ -1,63 +1,63 @@
 // @vitest-environment jsdom
-import { flushPromises, mount } from '@vue/test-utils';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { toDayInputValue } from '@lychen/typescript-myko/form/dayInput';
-import { configDefault } from '@lychen/vue-i18n/configs/ConfigDefault';
-import { createI18n } from '@lychen/vue-i18n/configs/createI18n';
 
-import { enterNumber, fieldByLabel } from '../form-field/formTestHelpers';
+import { enterNumber, fieldByLabel, mountComponent, setValue, submitForm } from '../../testing/dom';
 import MushroomLogHarvestForm from './MushroomLogHarvestForm.vue';
 
-function renderForm(props: { errorMessage?: string } = {}) {
-  return mount(MushroomLogHarvestForm, {
-    props,
-    global: { plugins: [createI18n({ ...configDefault(), locale: 'fr-FR' })] },
-  });
-}
+let mounted: ReturnType<typeof mountComponent> | undefined;
 
-async function submit(wrapper: ReturnType<typeof renderForm>) {
-  await wrapper.get('form').trigger('submit');
-  await flushPromises();
+afterEach(() => mounted?.unmount());
+
+function renderForm(props: Record<string, unknown> = {}) {
+  mounted = mountComponent(MushroomLogHarvestForm, props);
+  return mounted.element;
 }
 
 describe('MushroomLogHarvestForm', () => {
   it('weighs a harvest in two steps: the weight, then the button, for today', async () => {
-    const wrapper = renderForm();
+    const onSubmit = vi.fn();
+    const form = renderForm({ onSubmit });
 
-    await enterNumber(wrapper, 'Poids (g)', '350');
-    await submit(wrapper);
+    await enterNumber(form, 'Poids (g)', '350');
+    await submitForm(form);
 
-    const input = wrapper.emitted<[{ weightGrams: number; harvestedAt: Date }]>('submit')?.[0]?.[0];
-    expect(input?.weightGrams).toBe(350);
-    expect(input && toDayInputValue(input.harvestedAt)).toBe(toDayInputValue(new Date()));
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+    const input = onSubmit.mock.calls[0]?.[0];
+    expect(input.weightGrams).toBe(350);
+    expect(toDayInputValue(input.harvestedAt)).toBe(toDayInputValue(new Date()));
   });
 
   it('does not submit without a weight, and says so', async () => {
-    const wrapper = renderForm();
+    const onSubmit = vi.fn();
+    const form = renderForm({ onSubmit });
 
-    await submit(wrapper);
+    await submitForm(form);
 
-    expect(wrapper.emitted('submit')).toBeUndefined();
-    expect(wrapper.text()).toContain('Indiquez le poids en grammes.');
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(form.textContent).toContain('Indiquez le poids en grammes.');
   });
 
   it('refuses a day in the future', async () => {
-    const wrapper = renderForm();
+    const onSubmit = vi.fn();
+    const form = renderForm({ onSubmit });
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
 
-    await enterNumber(wrapper, 'Poids (g)', '350');
-    await fieldByLabel(wrapper, 'Jour de la récolte').setValue(toDayInputValue(tomorrow));
-    await submit(wrapper);
+    await enterNumber(form, 'Poids (g)', '350');
+    await setValue(fieldByLabel(form, 'Jour de la récolte'), toDayInputValue(tomorrow));
+    await submitForm(form);
 
-    expect(wrapper.emitted('submit')).toBeUndefined();
-    expect(wrapper.text()).toContain('Le jour ne peut pas être dans le futur.');
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(form.textContent).toContain('Le jour ne peut pas être dans le futur.');
   });
 
   it('shows what the API answered when it refused', () => {
-    const wrapper = renderForm({ errorMessage: 'Cette bûche est retirée.' });
+    const form = renderForm({ errorMessage: 'Cette bûche est retirée.' });
 
-    expect(wrapper.get('[role=alert]').text()).toBe('Cette bûche est retirée.');
+    expect(form.querySelector('[role=alert]')?.textContent?.trim()).toBe(
+      'Cette bûche est retirée.',
+    );
   });
 });

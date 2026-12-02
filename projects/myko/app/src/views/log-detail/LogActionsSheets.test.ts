@@ -1,9 +1,15 @@
 // @vitest-environment jsdom
-import { flushPromises, mount, type VueWrapper } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { configDefault } from '@lychen/vue-i18n/configs/ConfigDefault';
-import { createI18n } from '@lychen/vue-i18n/configs/createI18n';
+import {
+  buttonByText,
+  click,
+  fieldByLabel,
+  flushPromises,
+  mountComponent,
+  setValue,
+  submitForm,
+} from '@lychen/vue-myko/testing/dom';
 
 import LogActions from './LogActions.vue';
 
@@ -47,33 +53,21 @@ vi.mock('@lychen/vue-myko-api/endpoint/strain/get-strains', () => ({
 const toast = vi.hoisted(() => vi.fn());
 vi.mock('@lychen/vue-components-core/toast/use-toast', () => ({ toast }));
 
-let wrapper: VueWrapper | undefined;
+let mounted: ReturnType<typeof mountComponent> | undefined;
 
 beforeEach(() => vi.clearAllMocks());
-afterEach(() => wrapper?.unmount());
+afterEach(() => mounted?.unmount());
 
 function renderActions(state: 'prepared' | 'incubating' | 'fruiting' | 'retired') {
-  wrapper = mount(LogActions, {
-    // The sheet rises in a portal, in the page: the wrapper must be in it too.
-    attachTo: document.body,
-    props: { log: { id: 'log-1', label: 'B-012', state } },
-    global: { plugins: [createI18n({ ...configDefault(), locale: 'fr-FR' })] },
-  });
-}
-
-function buttons() {
-  return [...document.body.querySelectorAll('button')];
+  mounted = mountComponent(LogActions, { log: { id: 'log-1', label: 'B-012', state } });
 }
 
 function buttonLabels() {
-  return buttons().map((button) => button.textContent?.trim());
+  return [...document.body.querySelectorAll('button')].map((button) => button.textContent?.trim());
 }
 
-async function press(label: string) {
-  buttons()
-    .find((button) => button.textContent?.trim() === label)
-    ?.click();
-  await flushPromises();
+function dialog() {
+  return document.body.querySelector('[role=dialog]');
 }
 
 describe('LogActions', () => {
@@ -91,10 +85,10 @@ describe('LogActions', () => {
   it('starts fruiting in one tap, without a sheet', async () => {
     renderActions('incubating');
 
-    await press('Elle fructifie');
+    await click(buttonByText(document.body, 'Elle fructifie'));
 
     expect(endpoints.startFruiting.mutate).toHaveBeenCalledWith('log-1', expect.any(Object));
-    expect(document.body.querySelector('[role=dialog]')).toBeNull();
+    expect(dialog()).toBeNull();
 
     endpoints.startFruiting.mutate.mock.calls[0]?.[1].onSuccess();
     expect(toast).toHaveBeenCalledWith({
@@ -106,17 +100,13 @@ describe('LogActions', () => {
   it('weighs a harvest from a sheet, which closes with a toast once it is saved', async () => {
     renderActions('incubating');
 
-    await press('Peser une récolte');
-    const dialog = document.body.querySelector('[role=dialog]')!;
-    expect(dialog.textContent).toContain('Saisie rapide pour la bûche B-012.');
+    await click(buttonByText(document.body, 'Peser une récolte'));
+    expect(dialog()?.textContent).toContain('Saisie rapide pour la bûche B-012.');
 
-    const weight = dialog.querySelector<HTMLInputElement>('input')!;
-    weight.value = '350';
-    weight.dispatchEvent(new Event('input', { bubbles: true }));
-    weight.dispatchEvent(new Event('blur', { bubbles: true }));
-    await flushPromises();
-    dialog.querySelector('form')!.dispatchEvent(new Event('submit', { cancelable: true }));
-    await flushPromises();
+    const weight = fieldByLabel(document.body, 'Poids (g)');
+    await setValue(weight, '350');
+    weight?.dispatchEvent(new FocusEvent('blur'));
+    await submitForm(document.body);
 
     const [variables, options] = endpoints.harvest.mutate.mock.calls[0] ?? [];
     expect(variables).toMatchObject({ mushroomLogId: 'log-1', input: { weightGrams: 350 } });
@@ -124,17 +114,17 @@ describe('LogActions', () => {
     options?.onSuccess();
     await flushPromises();
     expect(toast).toHaveBeenCalledWith({ title: 'Récolte enregistrée.', variant: 'positive' });
-    expect(document.body.querySelector('[role=dialog]')).toBeNull();
+    expect(dialog()).toBeNull();
   });
 
   it('asks before it retires a log, and retires it once it is confirmed', async () => {
     renderActions('fruiting');
 
-    await press('Retirer');
+    await click(buttonByText(document.body, 'Retirer'));
     expect(endpoints.retire.mutate).not.toHaveBeenCalled();
-    expect(document.body.querySelector('[role=dialog]')?.textContent).toContain('B-012');
+    expect(dialog()?.textContent).toContain('B-012');
 
-    await press('Retirer la bûche');
+    await click(buttonByText(document.body, 'Retirer la bûche'));
 
     expect(endpoints.retire.mutate).toHaveBeenCalledWith('log-1', expect.any(Object));
   });

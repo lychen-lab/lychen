@@ -1,10 +1,8 @@
 // @vitest-environment jsdom
-import { mount } from '@vue/test-utils';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 
 import { buildMushroomLogTimeline } from '@lychen/typescript-front-model-business/mushroom/MushroomLogTimeline';
-import { configDefault } from '@lychen/vue-i18n/configs/ConfigDefault';
-import { createI18n } from '@lychen/vue-i18n/configs/createI18n';
+import { mountComponent } from '@lychen/vue-myko/testing/dom';
 
 import LogTimeline from './LogTimeline.vue';
 
@@ -33,19 +31,28 @@ const items = buildMushroomLogTimeline({
   harvests: [{ id: 'harvest-1', harvestedAt: new Date(2026, 4, 9), weightGrams: 350 }],
 });
 
-function renderTimeline(locale: string) {
-  return mount(LogTimeline, {
-    props: { items },
-    global: { plugins: [createI18n({ ...configDefault(), locale })] },
-  });
+let mounted: ReturnType<typeof mountComponent> | undefined;
+
+afterEach(() => mounted?.unmount());
+
+function renderLines(locale: string) {
+  mounted = mountComponent(LogTimeline, { items }, locale);
+  return [...mounted.element.querySelectorAll('li')];
+}
+
+function title(line?: Element) {
+  return line?.querySelector('span.font-medium')?.textContent?.trim();
+}
+
+function texts(line?: Element) {
+  return [...(line?.querySelectorAll('p') ?? [])].map((text) => text.textContent?.trim());
 }
 
 describe('LogTimeline', () => {
   it('shows one line per item, in the order it is given', () => {
-    const lines = renderTimeline('fr-FR').findAll('li');
+    const lines = renderLines('fr-FR');
 
-    expect(lines).toHaveLength(4);
-    expect(lines.map((line) => line.find('span.font-medium').text())).toEqual([
+    expect(lines.map(title)).toEqual([
       'Récolte de 350 g',
       'Trempage',
       'Changement d’état',
@@ -54,36 +61,29 @@ describe('LogTimeline', () => {
   });
 
   it('gives the method and the quantity of an inoculation, then its notes', () => {
-    const inoculation = renderTimeline('fr-FR').findAll('li')[3];
-
-    expect(inoculation?.findAll('p').map((text) => text.text())).toEqual([
-      'Chevilles · Quantité : 40',
-      'Souche M3782',
-    ]);
+    expect(texts(renderLines('fr-FR')[3])).toEqual(['Chevilles · Quantité : 40', 'Souche M3782']);
   });
 
   it('translates the states of a change of state', () => {
-    const stateChange = renderTimeline('fr-FR').findAll('li')[2];
-
-    expect(stateChange?.find('p').text()).toBe('Préparée → En incubation');
+    expect(texts(renderLines('fr-FR')[2])).toEqual(['Préparée → En incubation']);
   });
 
   it('has no text for an entry without one', () => {
-    expect(renderTimeline('fr-FR').findAll('li')[1]?.findAll('p')).toHaveLength(0);
+    expect(texts(renderLines('fr-FR')[1])).toEqual([]);
   });
 
   it('dates each line with its local day', () => {
-    const days = renderTimeline('fr-FR')
-      .findAll('time')
-      .map((time) => time.attributes('datetime'));
+    const days = renderLines('fr-FR').map((line) =>
+      line.querySelector('time')?.getAttribute('datetime'),
+    );
 
     expect(days).toEqual(['2026-05-09', '2026-04-20', '2026-04-02', '2026-03-12']);
   });
 
   it('speaks the current language', () => {
-    const lines = renderTimeline('en-US').findAll('li');
+    const lines = renderLines('en-US');
 
-    expect(lines[0]?.find('span.font-medium').text()).toBe('Harvest of 350 g');
-    expect(lines[2]?.find('p').text()).toBe('Prepared → Incubating');
+    expect(title(lines[0])).toBe('Harvest of 350 g');
+    expect(texts(lines[2])).toEqual(['Prepared → Incubating']);
   });
 });

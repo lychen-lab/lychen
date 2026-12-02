@@ -1,86 +1,98 @@
 // @vitest-environment jsdom
-import { flushPromises, mount } from '@vue/test-utils';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { configDefault } from '@lychen/vue-i18n/configs/ConfigDefault';
-import { createI18n } from '@lychen/vue-i18n/configs/createI18n';
-
-import { enterNumber, fieldByLabel } from '../form-field/formTestHelpers';
+import {
+  click,
+  enterNumber,
+  fieldByLabel,
+  mountComponent,
+  setValue,
+  submitForm,
+} from '../../testing/dom';
 import MushroomLogBatchForm from './MushroomLogBatchForm.vue';
 
-function renderForm() {
-  return mount(MushroomLogBatchForm, {
-    props: {
-      zones: [{ id: 'zone-1', name: 'Sous-bois' }],
-      woodSpecies: [{ id: 'wood-1', code: 'oak' }],
-      strains: [{ id: 'strain-1', name: 'M3782' }],
-    },
-    global: { plugins: [createI18n({ ...configDefault(), locale: 'fr-FR' })] },
+let mounted: ReturnType<typeof mountComponent> | undefined;
+
+afterEach(() => mounted?.unmount());
+
+function renderForm(onSubmit = vi.fn()) {
+  mounted = mountComponent(MushroomLogBatchForm, {
+    zones: [{ id: 'zone-1', name: 'Sous-bois' }],
+    woodSpecies: [{ id: 'wood-1', code: 'oak' }],
+    strains: [{ id: 'strain-1', name: 'M3782' }],
+    onSubmit,
   });
+  return mounted.element;
+}
+
+function preview(form: HTMLElement) {
+  return form.querySelector('[aria-live]')?.textContent ?? '';
+}
+
+function submitButton(form: HTMLElement) {
+  return form.querySelector('button[type=submit]')?.textContent?.trim();
 }
 
 describe('MushroomLogBatchForm', () => {
   it('asks for a count before it shows any label', () => {
-    const wrapper = renderForm();
+    const form = renderForm();
 
-    expect(wrapper.get('[aria-live]').text()).toBe(
-      'Indiquez le nombre de bûches pour voir leurs étiquettes.',
-    );
-    expect(wrapper.get('button[type=submit]').text()).toBe('Créer la série');
+    expect(preview(form)).toBe('Indiquez le nombre de bûches pour voir leurs étiquettes.');
+    expect(submitButton(form)).toBe('Créer la série');
   });
 
   it('shows the first and the last label it will make, and how many', async () => {
-    const wrapper = renderForm();
+    const form = renderForm();
 
-    await enterNumber(wrapper, 'Nombre', '40');
+    await enterNumber(form, 'Nombre', '40');
 
-    expect(wrapper.get('[aria-live]').text()).toContain('B-001');
-    expect(wrapper.get('[aria-live]').text()).toContain('B-040');
-    expect(wrapper.get('button[type=submit]').text()).toBe('Créer 40 bûches');
+    expect(preview(form)).toContain('B-001');
+    expect(preview(form)).toContain('B-040');
+    expect(submitButton(form)).toBe('Créer 40 bûches');
   });
 
   it('follows the numbering: its prefix, its first number and its digits', async () => {
-    const wrapper = renderForm();
+    const form = renderForm();
 
-    await fieldByLabel(wrapper, 'Début de l’étiquette').setValue('T');
-    await enterNumber(wrapper, 'Premier numéro', '12');
-    await enterNumber(wrapper, 'Chiffres', '2');
-    await enterNumber(wrapper, 'Nombre', '3');
+    await setValue(fieldByLabel(form, 'Début de l’étiquette'), 'T');
+    await enterNumber(form, 'Premier numéro', '12');
+    await enterNumber(form, 'Chiffres', '2');
+    await enterNumber(form, 'Nombre', '3');
 
-    expect(wrapper.get('[aria-live]').text()).toContain('T12');
-    expect(wrapper.get('[aria-live]').text()).toContain('T14');
-    expect(wrapper.get('button[type=submit]').text()).toBe('Créer 3 bûches');
+    expect(preview(form)).toContain('T12');
+    expect(preview(form)).toContain('T14');
+    expect(submitButton(form)).toBe('Créer 3 bûches');
   });
 
   it('says a single log in the singular, with its one label', async () => {
-    const wrapper = renderForm();
+    const form = renderForm();
 
-    await enterNumber(wrapper, 'Nombre', '1');
+    await enterNumber(form, 'Nombre', '1');
 
-    expect(wrapper.get('[aria-live]').text()).toContain('B-001');
-    expect(wrapper.get('[aria-live]').text()).not.toContain('→');
-    expect(wrapper.get('button[type=submit]').text()).toBe('Créer 1 bûche');
+    expect(preview(form)).toContain('B-001');
+    expect(preview(form)).not.toContain('→');
+    expect(submitButton(form)).toBe('Créer 1 bûche');
   });
 
   it('does not submit without a zone, and says so', async () => {
-    const wrapper = renderForm();
+    const onSubmit = vi.fn();
+    const form = renderForm(onSubmit);
 
-    await enterNumber(wrapper, 'Nombre', '5');
-    await wrapper.get('form').trigger('submit');
-    await flushPromises();
+    await enterNumber(form, 'Nombre', '5');
+    await submitForm(form);
 
-    expect(wrapper.emitted('submit')).toBeUndefined();
-    expect(wrapper.text()).toContain('Choisissez une zone.');
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(form.textContent).toContain('Choisissez une zone.');
   });
 
   it('only asks for an inoculation while the switch is on', async () => {
-    const wrapper = renderForm();
-    expect(wrapper.text()).not.toContain('Souche');
+    const form = renderForm();
+    expect(form.textContent).not.toContain('Souche');
 
-    await wrapper.get('button[role=switch]').trigger('click');
-    expect(wrapper.text()).toContain('Souche');
+    await click(form.querySelector('button[role=switch]') ?? undefined);
+    expect(form.textContent).toContain('Souche');
 
-    await wrapper.get('button[role=switch]').trigger('click');
-    expect(wrapper.text()).not.toContain('Souche');
+    await click(form.querySelector('button[role=switch]') ?? undefined);
+    expect(form.textContent).not.toContain('Souche');
   });
 });
