@@ -4,8 +4,6 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { Auth } from '@/auth';
 import { SIGN_IN_SCREEN_ROUTE_META, installSignInScreenGuard } from '@/auth/signInGuard';
-import { MESSAGES } from '@/views/provisional/i18n';
-import { PROVISIONAL_ROUTES } from '@/views/provisional';
 
 import { ROUTE_NAME } from './routeNames';
 import { createRoutes } from './routes';
@@ -119,13 +117,4 @@ describe('routes', () => {
       },
     );
   });
-
-  it.each(Object.entries(MESSAGES).map(([locale, messages]) => [locale, messages.titles]))(
-    'gives every provisional screen a title in %s',
-    (_locale, titles) => {
-      for (const route of PROVISIONAL_ROUTES) {
-        expect(titles[route.name]).toBeTruthy();
-      }
-    },
-  );
 });

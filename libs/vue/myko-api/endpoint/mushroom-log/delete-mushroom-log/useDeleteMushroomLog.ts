@@ -1,13 +1,14 @@
 import type { ApiMutationOptions } from '@lychen/vue-api-query/options';
 import { useMutation, useQueryClient } from '@tanstack/vue-query';
 import { useMykoApi } from '../../../client/useMykoApi';
+import { harvestStatKeys } from '../../harvest-stat/queryKeys';
 import { journalEntryKeys } from '../../journal-entry/queryKeys';
 import { mushroomLogKeys } from '../queryKeys';
 
 /**
  * Deletes a mushroom log, `DELETE /api/mushroom_logs/{uuid}`, given its id. The API deletes its
  * inoculation, journal and harvests with it: by default, it then drops the log from the cache and
- * refetches the lists of logs and the journal.
+ * refetches the lists of logs, the journal and the harvest statistics.
  */
 export function useDeleteMushroomLog(options: ApiMutationOptions<void, string> = {}) {
   const { api } = useMykoApi();
@@ -20,6 +21,7 @@ export function useDeleteMushroomLog(options: ApiMutationOptions<void, string> =
       return Promise.all([
         queryClient.invalidateQueries({ queryKey: mushroomLogKeys.lists() }),
         queryClient.invalidateQueries({ queryKey: journalEntryKeys.lists() }),
+        queryClient.invalidateQueries({ queryKey: harvestStatKeys.lists() }),
       ]);
     },
     ...options,
