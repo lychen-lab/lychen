@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "df01455ef4c1ac73ae19c7ae8aa1b12c",
+    "content-hash": "0bd1fe4ce9e5b03a98b461501b2ccb1e",
     "packages": [
         {
             "name": "api-platform/core",
@@ -2713,7 +2713,7 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/api",
-                "reference": "4e881ae60d8fcda3f61b2a17e606e2bdf269f5a8"
+                "reference": "d3bf3f6ebed4686f74dca6083fa462b91f4ef29d"
             },
             "require": {
                 "api-platform/core": "^5.0",
@@ -2758,7 +2758,7 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/core",
-                "reference": "abd29a166aa4ce0a1dec7f4cb1055e34815d101b"
+                "reference": "f772f7fe4ccacb6068fb0b5cc41d87364c8e30ac"
             },
             "require": {
                 "php": "^8.4"
@@ -2791,7 +2791,7 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/event-bus",
-                "reference": "1b802341fed5e18006c6f275caf7cfa7ba77abde"
+                "reference": "873d07cc0b63df1f38ad3414c7cf4f7eed349840"
             },
             "require": {
                 "doctrine/dbal": "^4.1",
@@ -2840,7 +2840,7 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/flora-api-sdk",
-                "reference": "ceda09581e0ce3eb7fc26f07e71dc56c285af5e7"
+                "reference": "5654241bad14f6e02876b3f7378891e6c0f0ee35"
             },
             "require": {
                 "jane-php/json-schema-runtime": "^8.1",
@@ -2879,7 +2879,7 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/model",
-                "reference": "f2fdc8d872c9455de545ab48c479a093c5961000"
+                "reference": "6327d1d8e40fcfc4fe097504f4861b395d64d2f4"
             },
             "require": {
                 "api-platform/core": "^4.1 || ^5.0",
@@ -2915,7 +2915,7 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/tiptap",
-                "reference": "0b9b39e1d70a98d4add5e72ad50d1dc6fdf4f8ff"
+                "reference": "4e7180186d6702461162b2055c795ad4b448750d"
             },
             "require": {
                 "ueberdosis/tiptap-php": "^2.2"
@@ -2951,7 +2951,7 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/zitadel",
-                "reference": "7e0696ceda5a7e894ba2fdd18a60d9d083f300b6"
+                "reference": "c2891af9e1dcd658b0c8f3c6f3169cfe4ff075aa"
             },
             "require": {
                 "symfony/dependency-injection": "^7.4 || ^8.0",
@@ -11736,12 +11736,46 @@
             "time": "2026-09-30T07:42:28+00:00"
         },
         {
+            "name": "lychen/fixtures",
+            "version": "0.0.0",
+            "dist": {
+                "type": "path",
+                "url": "../packages/fixtures",
+                "reference": "1b4e8c67c47871be253b5cf6e8ec74066781225b"
+            },
+            "require": {
+                "php": "^8.4"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Lychen\\Fixtures\\": "src/"
+                }
+            },
+            "archive": {
+                "exclude": [
+                    "/moon.yml"
+                ]
+            },
+            "authors": [
+                {
+                    "name": "Lychen",
+                    "email": "bonjour@lychen.org"
+                }
+            ],
+            "description": "The frozen ids of the Lychen APIs' fixtures, through which an API's fixtures refer to another API's",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
             "name": "lychen/test",
             "version": "0.0.0",
             "dist": {
                 "type": "path",
                 "url": "../packages/test",
-                "reference": "bc341c39c9ce87b177f6129b214e48c3c518be90"
+                "reference": "49cf6ae4300fc8119ff3333c6a0b982d3a072dfb"
             },
             "require": {
                 "api-platform/core": "^5.0",
