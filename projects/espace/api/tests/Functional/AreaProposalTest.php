@@ -139,6 +139,73 @@ class AreaProposalTest extends AbstractApiTestCase
             ->assertJsonMatches('member[0].city', 'Grenoble');
     }
 
+    public function testPlaceCountsGroupTheCollectionByPlace(): void
+    {
+        $user = PersonFactory::createOne();
+        AreaProposalFactory::createMany(2, ['proposer' => $user, 'place' => AreaProposalWorkflow::PLACE_DRAFT]);
+        AreaProposalFactory::createOne(['proposer' => $user, 'place' => AreaProposalWorkflow::PLACE_ARCHIVED]);
+        AreaProposalFactory::createMany(3, ['proposer' => PersonFactory::createOne(), 'place' => AreaProposalWorkflow::PLACE_PUBLISHED]);
+
+        $this->browser()
+            ->actingAs($user)
+            ->get('/api/area_proposals/place_counts')
+            ->assertStatus(200)
+            ->assertJsonMatches('counts', ['draft' => 2, 'archived' => 1, 'published' => 3])
+            ->assertJsonMatches('total', 6);
+    }
+
+    public function testPlaceCountsApplyTheCollectionFilters(): void
+    {
+        $user = PersonFactory::createOne();
+        $beehives = AreaActivityFactory::createOne(['code' => 'beehives']);
+        $gardening = AreaActivityFactory::createOne(['code' => 'gardening']);
+        AreaProposalFactory::createOne(['proposer' => $user, 'place' => AreaProposalWorkflow::PLACE_DRAFT, 'city' => 'Grenoble', 'activities' => [$beehives, $gardening]]);
+        AreaProposalFactory::createOne(['proposer' => $user, 'place' => AreaProposalWorkflow::PLACE_PUBLISHED, 'city' => 'Lyon', 'activities' => [$gardening]]);
+        AreaProposalFactory::createOne(['proposer' => PersonFactory::createOne(), 'place' => AreaProposalWorkflow::PLACE_PUBLISHED, 'city' => 'Grenoble', 'activities' => [$beehives]]);
+        // Matches no filter: it is counted only when none applies.
+        AreaProposalFactory::createOne(['proposer' => PersonFactory::createOne(), 'place' => AreaProposalWorkflow::PLACE_PUBLISHED, 'city' => 'Annecy', 'activities' => [AreaActivityFactory::createOne(['code' => 'compost'])]]);
+
+        $expectations = [
+            '' => ['draft' => 1, 'published' => 3],
+            'city=GRENO' => ['draft' => 1, 'published' => 1],
+            'mine=true' => ['draft' => 1, 'published' => 1],
+            'activity=gardening' => ['draft' => 1, 'published' => 1],
+            // Two matching activities join the first proposal twice: it is still counted once.
+            'activity[]=beehives&activity[]=gardening' => ['draft' => 1, 'published' => 2],
+            'mine=true&city=lyon' => ['published' => 1],
+        ];
+
+        foreach ($expectations as $query => $counts) {
+            $total = $this->browser()
+                ->actingAs($user)
+                ->get('/api/area_proposals?'.$query)
+                ->assertStatus(200)
+                ->json()->decoded()['totalItems'];
+
+            $this->browser()
+                ->actingAs($user)
+                ->get('/api/area_proposals/place_counts?'.$query)
+                ->assertStatus(200)
+                ->assertJsonMatches('counts', $counts)
+                // The subtotals add up to what the collection lists with the same filters.
+                ->assertJsonMatches('total', $total);
+        }
+    }
+
+    public function testPlaceCountsCountEveryPlaceWhateverThePlaceFilter(): void
+    {
+        $user = PersonFactory::createOne();
+        AreaProposalFactory::createOne(['proposer' => $user, 'place' => AreaProposalWorkflow::PLACE_DRAFT]);
+        AreaProposalFactory::createOne(['proposer' => $user, 'place' => AreaProposalWorkflow::PLACE_PUBLISHED]);
+
+        $this->browser()
+            ->actingAs($user)
+            ->get('/api/area_proposals/place_counts?place=draft&order[createdAt]=desc')
+            ->assertStatus(200)
+            ->assertJsonMatches('counts', ['draft' => 1, 'published' => 1])
+            ->assertJsonMatches('total', 2);
+    }
+
     public function testPostCreatesDraftForCurrentUser(): void
     {
         $user = PersonFactory::createOne(['givenName' => 'Ada', 'familyName' => 'Lovelace']);

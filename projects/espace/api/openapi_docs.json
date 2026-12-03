@@ -688,6 +688,117 @@
                 }
             }
         },
+        "/api/area_proposals/place_counts": {
+            "get": {
+                "operationId": "api_area_proposalsplace_counts_get",
+                "tags": [
+                    "AreaProposal"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "AreaProposal resource",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AreaProposal.Counts.jsonld"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Counts the AreaProposals the user may see by workflow place, under the filters of the collection.",
+                "description": "Counts the AreaProposals the user may see by workflow place, under the filters of the collection.",
+                "parameters": [
+                    {
+                        "name": "mine",
+                        "in": "query",
+                        "description": "true: only the current user's own, whatever their place",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "boolean"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "activity",
+                        "in": "query",
+                        "description": "Filter by activity code",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "activity[]",
+                        "in": "query",
+                        "description": "Filter by activity code",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "style": "deepObject",
+                        "explode": true
+                    },
+                    {
+                        "name": "city",
+                        "in": "query",
+                        "description": "Filter by city (partial, case-insensitive)",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "city[]",
+                        "in": "query",
+                        "description": "Filter by city (partial, case-insensitive)",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "style": "deepObject",
+                        "explode": true
+                    }
+                ]
+            }
+        },
         "/api/area_proposals/{uuid}": {
             "get": {
                 "operationId": "api_area_proposals_uuid_get",
@@ -2588,6 +2699,30 @@
                         "type": "string"
                     }
                 }
+            },
+            "AreaProposal.Counts.jsonld": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/HydraItemBaseSchema"
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "counts": {
+                                "description": "The number of items per value of the field. A value no item holds is absent.",
+                                "type": "object",
+                                "additionalProperties": {
+                                    "type": "integer"
+                                }
+                            },
+                            "total": {
+                                "description": "The number of items, whatever their value: the sum of the counts.",
+                                "type": "integer"
+                            }
+                        }
+                    }
+                ],
+                "description": "Keep this the only class mapped from the AreaProposal entity: Symfony registers a\nsingle reverse mapping per source class, so property-level #[Map] attributes of a\nsecond DTO would be ignored. Visibility is enforced by AreaVisibilityExtension."
             },
             "AreaProposal.WorkflowDiagram.jsonld": {
                 "allOf": [

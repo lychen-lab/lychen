@@ -4,6 +4,7 @@ namespace App\Tests\Security;
 
 use App\Factory\AreaProposalFactory;
 use App\Factory\PersonFactory;
+use App\Security\Role;
 use App\Workflow\AreaProposal\AreaProposalWorkflow;
 use Lychen\Test\AbstractApiTestCase;
 
@@ -17,6 +18,10 @@ class AreaProposalSecurityTest extends AbstractApiTestCase
 
         $this->browser()
             ->get('/api/area_proposals/'.AreaProposalFactory::createOne()->getUuid().'/workflow_mermaid')
+            ->assertStatus(401);
+
+        $this->browser()
+            ->get('/api/area_proposals/place_counts')
             ->assertStatus(401);
     }
 
@@ -35,6 +40,32 @@ class AreaProposalSecurityTest extends AbstractApiTestCase
             ->get('/api/area_proposals')
             ->assertStatus(200)
             ->assertJsonMatches('totalItems', 2);
+    }
+
+    public function testPlaceCountsOnlyCountWhatTheCollectionLists(): void
+    {
+        $user = PersonFactory::createOne();
+        $other = PersonFactory::createOne();
+        AreaProposalFactory::createOne(['proposer' => $user, 'place' => AreaProposalWorkflow::PLACE_DRAFT]);
+        AreaProposalFactory::createOne(['proposer' => $other, 'place' => AreaProposalWorkflow::PLACE_PUBLISHED]);
+        AreaProposalFactory::createOne(['proposer' => $other, 'place' => AreaProposalWorkflow::PLACE_DRAFT]);
+        AreaProposalFactory::createOne(['proposer' => $other, 'place' => AreaProposalWorkflow::PLACE_VERIFICATION]);
+        AreaProposalFactory::createOne(['proposer' => $other, 'place' => AreaProposalWorkflow::PLACE_ARCHIVED]);
+
+        $this->browser()
+            ->actingAs($user)
+            ->get('/api/area_proposals/place_counts')
+            ->assertStatus(200)
+            ->assertJsonMatches('counts', ['draft' => 1, 'published' => 1])
+            ->assertJsonMatches('total', 2);
+
+        // A moderator also sees what waits for moderation, never the drafts of others.
+        $this->browser()
+            ->actingAs(PersonFactory::createOne(['roles' => [Role::MODERATOR]]))
+            ->get('/api/area_proposals/place_counts')
+            ->assertStatus(200)
+            ->assertJsonMatches('counts', ['published' => 1, 'verification' => 1])
+            ->assertJsonMatches('total', 2);
     }
 
     public function testUnpublishedProposalOfAnotherUserIsNotReachable(): void

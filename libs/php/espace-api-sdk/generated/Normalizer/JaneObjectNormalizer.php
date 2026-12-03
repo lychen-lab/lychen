@@ -32,6 +32,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \Lychen\EspaceApiSdk\Generated\Model\AreaProposalAreaProposalRejectJsonMergePatch::class => \Lychen\EspaceApiSdk\Generated\Normalizer\AreaProposalAreaProposalRejectJsonMergePatchNormalizer::class,
         
+        \Lychen\EspaceApiSdk\Generated\Model\AreaProposalCountsJsonld::class => \Lychen\EspaceApiSdk\Generated\Normalizer\AreaProposalCountsJsonldNormalizer::class,
+        
         \Lychen\EspaceApiSdk\Generated\Model\AreaProposalWorkflowDiagramJsonld::class => \Lychen\EspaceApiSdk\Generated\Normalizer\AreaProposalWorkflowDiagramJsonldNormalizer::class,
         
         \Lychen\EspaceApiSdk\Generated\Model\AreaProposalJsonld::class => \Lychen\EspaceApiSdk\Generated\Normalizer\AreaProposalJsonldNormalizer::class,
@@ -114,6 +116,7 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \Lychen\EspaceApiSdk\Generated\Normalizer\AreaProposalAreaProposalPatchJsonMergePatchNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\AreaProposalAreaProposalPatchJsonMergePatchNormalizer(),
             \Lychen\EspaceApiSdk\Generated\Normalizer\AreaProposalAreaProposalPostNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\AreaProposalAreaProposalPostNormalizer(),
             \Lychen\EspaceApiSdk\Generated\Normalizer\AreaProposalAreaProposalRejectJsonMergePatchNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\AreaProposalAreaProposalRejectJsonMergePatchNormalizer(),
+            \Lychen\EspaceApiSdk\Generated\Normalizer\AreaProposalCountsJsonldNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\AreaProposalCountsJsonldNormalizer(),
             \Lychen\EspaceApiSdk\Generated\Normalizer\AreaProposalWorkflowDiagramJsonldNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\AreaProposalWorkflowDiagramJsonldNormalizer(),
             \Lychen\EspaceApiSdk\Generated\Normalizer\AreaProposalJsonldNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\AreaProposalJsonldNormalizer(),
             \Lychen\EspaceApiSdk\Generated\Normalizer\AreaRequestAreaRequestPatchJsonMergePatchNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\AreaRequestAreaRequestPatchJsonMergePatchNormalizer(),

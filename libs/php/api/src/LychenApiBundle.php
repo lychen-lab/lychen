@@ -5,6 +5,7 @@ namespace Lychen\Api;
 use Lychen\Api\Doctrine\MappedAssociationResolver;
 use Lychen\Api\Doctrine\UuidEntityFinder;
 use Lychen\Api\Serializer\WorkflowTransitionContextBuilder;
+use Lychen\Api\State\CountByProvider;
 use Lychen\Api\State\WorkflowDefinitionProvider;
 use Lychen\Api\State\WorkflowDiagramProvider;
 use Lychen\Api\State\WorkflowTransitionProcessor;
@@ -16,6 +17,7 @@ use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigura
 use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
 
 use function Symfony\Component\DependencyInjection\Loader\Configurator\service;
+use function Symfony\Component\DependencyInjection\Loader\Configurator\tagged_iterator;
 
 /**
  * Registers the services of lychen/api, whatever the API's own service configuration.
@@ -26,8 +28,8 @@ use function Symfony\Component\DependencyInjection\Loader\Configurator\service;
  * and the object mapper only finds a transform service through
  * `object_mapper.transform_callable` (otherwise '"...RelationToUuid" is not a valid
  * callable'). The workflow transition processor is an API Platform state processor
- * (`api_platform.state_processor`), the workflow definition and diagram providers are state
- * providers (`api_platform.state_provider`).
+ * (`api_platform.state_processor`), the workflow definition and diagram providers and the
+ * count provider are state providers (`api_platform.state_provider`).
  */
 final class LychenApiBundle extends AbstractBundle
 {
@@ -72,6 +74,14 @@ final class LychenApiBundle extends AbstractBundle
                 service('workflow.registry')->nullOnInvalid(),
             ])
             ->tag('api_platform.state_provider', ['key' => WorkflowDiagramProvider::class]);
+
+        // The collection extensions of API Platform's Doctrine collection provider, in its order.
+        $services->set(CountByProvider::class)
+            ->args([
+                service('doctrine'),
+                tagged_iterator('api_platform.doctrine.orm.query_extension.collection'),
+            ])
+            ->tag('api_platform.state_provider', ['key' => CountByProvider::class]);
 
         // Gives a transition's answer the canonical IRI of its resource, not the transition's URI.
         $services->set(WorkflowTransitionContextBuilder::class)
