@@ -8,6 +8,6 @@ class DefaultSecurityTest extends AbstractApiTestCase
 {
     public function testOne(): void
     {
-        $this->markTestIncomplete();
+        self::markTestIncomplete();
     }
 }

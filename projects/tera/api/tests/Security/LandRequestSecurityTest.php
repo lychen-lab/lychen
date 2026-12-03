@@ -64,7 +64,7 @@ class LandRequestSecurityTest extends AbstractApiTestCase
 
         $landRequest = $landRequestRepository->findOneBy(['person' => $person2]);
 
-        $this->assertNull($landRequest);
+        self::assertNull($landRequest);
 
         // API Key
         $person = $this->createPerson();
@@ -234,9 +234,9 @@ class LandRequestSecurityTest extends AbstractApiTestCase
         // The key's id is the other person's: it must stand for its own person, not for that id
         $this->giveNextRowTheIdOf(PersonApiKey::class, $otherPerson);
         $personApiKey = $this->createPersonApiKey($person, ['permissions' => PersonPermission::ALL]);
-        $this->assertSame($otherPerson->getId(), $personApiKey->getId());
+        self::assertSame($otherPerson->getId(), $personApiKey->getId());
 
-        $this->assertEqualsCanonicalizing(
+        self::assertEqualsCanonicalizing(
             [$this->getIriFromResource($landRequest)],
             $this->listIris($personApiKey, '/api/land_requests'),
         );
@@ -252,14 +252,14 @@ class LandRequestSecurityTest extends AbstractApiTestCase
 
         $this->giveNextRowTheIdOf(PersonApiKey::class, $otherPerson);
         $personApiKey = $this->createPersonApiKey($person, ['permissions' => PersonPermission::ALL]);
-        $this->assertSame($otherPerson->getId(), $personApiKey->getId());
+        self::assertSame($otherPerson->getId(), $personApiKey->getId());
 
         // Same list as its person's: the others' published requests, not its person's own
-        $this->assertEqualsCanonicalizing(
+        self::assertEqualsCanonicalizing(
             [$this->getIriFromResource($otherLandRequest)],
             $this->listIris($person, '/api/land_requests/public'),
         );
-        $this->assertEqualsCanonicalizing(
+        self::assertEqualsCanonicalizing(
             [$this->getIriFromResource($otherLandRequest)],
             $this->listIris($personApiKey, '/api/land_requests/public'),
         );
@@ -292,10 +292,10 @@ class LandRequestSecurityTest extends AbstractApiTestCase
         $landApiKey = $this->createLandApiKey($this->createLandContext()->land, [
             'permissions' => [LandRequestVoter::COLLECTION, LandRequestVoter::COLLECTION_PUBLIC],
         ]);
-        $this->assertSame($person->getId(), $landApiKey->getId());
+        self::assertSame($person->getId(), $landApiKey->getId());
 
-        $this->assertSame([], $this->listIris($landApiKey, '/api/land_requests'));
-        $this->assertSame([], $this->listIris($landApiKey, '/api/land_requests/public'));
+        self::assertSame([], $this->listIris($landApiKey, '/api/land_requests'));
+        self::assertSame([], $this->listIris($landApiKey, '/api/land_requests/public'));
     }
 
     public function testPublish(): void
