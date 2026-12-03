@@ -42,7 +42,7 @@ class PlantTest extends AbstractApiTestCase
     public function testGetUnknownPlant(): void
     {
         // A stub: only gives Flora's answer, no expectation on the call.
-        $floraPlantClient = $this->createStub(FloraPlantClient::class);
+        $floraPlantClient = self::createStub(FloraPlantClient::class);
         $floraPlantClient->method('find')->willReturn(null);
 
         $this->browser()
@@ -54,7 +54,7 @@ class PlantTest extends AbstractApiTestCase
 
     public function testGetWhileFloraIsDown(): void
     {
-        $floraPlantClient = $this->createStub(FloraPlantClient::class);
+        $floraPlantClient = self::createStub(FloraPlantClient::class);
         $floraPlantClient->method('find')->willThrowException(new FloraUnavailableException('Flora is down.'));
 
         $this->browser()

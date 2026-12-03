@@ -235,7 +235,7 @@ class LandTest extends AbstractApiTestCase
         $owner = $this->createPerson();
         $land = LandFactory::new()->create(['owner' => $owner, 'uuid' => $legacy]);
         $member = static::getContainer()->get(LandMemberRepository::class)->findOneBy(['land' => $land, 'person' => $owner]);
-        $this->assertNotNull($member);
+        self::assertNotNull($member);
 
         $this->browser()->actingAs($owner)
             ->get('/api/lands/'.$legacy->toRfc4122())
