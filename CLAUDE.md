@@ -200,6 +200,9 @@ make phpunit c="--group e2e"                         # Run by group
   type as routing key, handled once per service behind an inbox (`worker` and
   `outbox-relay` compose services). A service's queue receives its own `<domain>.internal.#`
   work and the event types listed for it in `projects/common/rabbitmq/subscriptions.conf`
+- Fixtures that refer to another API's data (tera's harvests of flora's plants) use the frozen
+  ids of `libs/php/fixtures` (lychen/fixtures, a development dependency): the owner's fixtures
+  create the entity with its id, the other API's store it. See its README before adding one.
 - Real-time updates via Mercure (SSE) — one **central** hub
   (`projects/common/mercure`) shared by every API, each on its own path prefix
   with its own JWT keys

@@ -1,0 +1,25 @@
+{
+  "name": "lychen/fixtures",
+  "description": "The frozen ids of the Lychen APIs' fixtures, through which an API's fixtures refer to another API's",
+  "type": "library",
+  "autoload": {
+    "psr-4": {
+      "Lychen\\Fixtures\\": "src/"
+    }
+  },
+  "authors": [
+    {
+      "name": "Lychen",
+      "email": "bonjour@lychen.org"
+    }
+  ],
+  "minimum-stability": "stable",
+  "require": {
+    "php": "^8.4"
+  },
+  "archive": {
+    "exclude": [
+      "/moon.yml"
+    ]
+  }
+}
