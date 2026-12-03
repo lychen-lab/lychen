@@ -10,7 +10,7 @@ class SeedStockTest extends AbstractApiTestCase
 {
     public function testPut(): void
     {
-        $this->markTestIncomplete('TODO');
+        self::markTestIncomplete('TODO');
     }
 
     public function testPostBelongsToTheCurrentPerson(): void
@@ -29,10 +29,10 @@ class SeedStockTest extends AbstractApiTestCase
             ->json()->decoded()['uuid'];
 
         $seedStock = static::getContainer()->get(SeedStockRepository::class)->findOneBy(['uuid' => $uuid]);
-        $this->assertSame($person->getId(), $seedStock?->getPerson()?->getId());
+        self::assertSame($person->getId(), $seedStock?->getPerson()?->getId());
 
-        $this->assertSame([$this->getIriFromResource($seedStock)], $this->listIris($person, '/api/seed_stocks'));
-        $this->assertSame([], $this->listIris($this->createPerson(), '/api/seed_stocks'));
+        self::assertSame([$this->getIriFromResource($seedStock)], $this->listIris($person, '/api/seed_stocks'));
+        self::assertSame([], $this->listIris($this->createPerson(), '/api/seed_stocks'));
     }
 
     public function testPostNeedsAName(): void

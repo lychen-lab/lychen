@@ -173,10 +173,10 @@ class LandSecurityTest extends AbstractApiTestCase
         // The key's id is the other owner's: it must stand for its own person, not for that id
         $this->giveNextRowTheIdOf(PersonApiKey::class, $otherContext->owner);
         $personApiKey = $this->createPersonApiKey($context->owner, ['permissions' => PersonPermission::ALL]);
-        $this->assertSame($otherContext->owner->getId(), $personApiKey->getId());
+        self::assertSame($otherContext->owner->getId(), $personApiKey->getId());
 
-        $this->assertSame([$this->getIriFromResource($context->land)], $this->listIris($context->owner, '/api/lands'));
-        $this->assertSame([$this->getIriFromResource($context->land)], $this->listIris($personApiKey, '/api/lands'));
+        self::assertSame([$this->getIriFromResource($context->land)], $this->listIris($context->owner, '/api/lands'));
+        self::assertSame([$this->getIriFromResource($context->land)], $this->listIris($personApiKey, '/api/lands'));
     }
 
     public function testCollectionWithLandApiKey(): void
@@ -188,9 +188,9 @@ class LandSecurityTest extends AbstractApiTestCase
         // through the API), it stands for a land, not a person: not for the person whose id it has
         $this->giveNextRowTheIdOf(LandApiKey::class, $otherContext->owner);
         $landApiKey = $this->createLandApiKey($land, ['permissions' => [LandVoter::COLLECTION]]);
-        $this->assertSame($otherContext->owner->getId(), $landApiKey->getId());
+        self::assertSame($otherContext->owner->getId(), $landApiKey->getId());
 
-        $this->assertSame([], $this->listIris($landApiKey, '/api/lands'));
+        self::assertSame([], $this->listIris($landApiKey, '/api/lands'));
 
         // It cannot be given that permission through the API
         $this->browser()->actingAs($this->createLandApiKey($land, ['permissions' => LandMemberPermission::ALL]))

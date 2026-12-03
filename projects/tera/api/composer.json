@@ -71,6 +71,7 @@
     "dama/doctrine-test-bundle": "8.7.*",
     "doctrine/doctrine-fixtures-bundle": "4.3.*",
     "justinrainbow/json-schema": "6.13.*",
+    "lychen/fixtures": "*",
     "lychen/test": "*",
     "mtdowling/jmespath.php": "2.9.*",
     "phpstan/phpstan-doctrine": "2.0.*",
@@ -100,7 +101,8 @@
           "lychen/tiptap": "0.0.0",
           "lychen/core": "0.0.0",
           "lychen/event-bus": "0.0.0",
-          "lychen/flora-api-sdk": "0.0.0"
+          "lychen/flora-api-sdk": "0.0.0",
+          "lychen/fixtures": "0.0.0"
         }
       }
     }

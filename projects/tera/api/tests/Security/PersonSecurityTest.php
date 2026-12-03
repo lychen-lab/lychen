@@ -8,6 +8,6 @@ class PersonSecurityTest extends AbstractApiTestCase
 {
     public function testPut(): void
     {
-        $this->markTestIncomplete('TODO');
+        self::markTestIncomplete('TODO');
     }
 }

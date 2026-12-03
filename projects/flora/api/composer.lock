@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1a770c58314f162d650d6b9191794e15",
+    "content-hash": "4ba653a6a8a925e6809d8b5a6654cf80",
     "packages": [
         {
             "name": "api-platform/core",
@@ -1975,7 +1975,7 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/api",
-                "reference": "e8413353fd80b54334848c3769ac93395acdb3cf"
+                "reference": "63d1d994038b8d9a922efd6f7112022d5d4daa25"
             },
             "require": {
                 "api-platform/core": "^5.0",
@@ -2020,7 +2020,7 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/core",
-                "reference": "ded635f46a6fa1f58bff76ab81f5475ef01de5a8"
+                "reference": "8ccb1a399d2e062e69be25f82ea5103d3939b58f"
             },
             "require": {
                 "php": "^8.4"
@@ -2053,7 +2053,7 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/event-bus",
-                "reference": "6134de04077d16d82b325b13bb2f64ec8e5d449b"
+                "reference": "bd14e07baf8bbdbfcd3b154635d0fadabe843631"
             },
             "require": {
                 "doctrine/dbal": "^4.1",
@@ -2102,7 +2102,7 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/model",
-                "reference": "94f1f52dae555028669b571db51c85d473ab673d"
+                "reference": "7e2539a4e4bcef8a04e5e9b339f0497f1ba8d8b2"
             },
             "require": {
                 "api-platform/core": "^4.1 || ^5.0",
@@ -2138,7 +2138,7 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/zitadel",
-                "reference": "550cec2ac24eb544802c277e9a0eab7a52287151"
+                "reference": "e5a5ff72c1398c56ab6b90efb359b1bfaa733c0e"
             },
             "require": {
                 "symfony/dependency-injection": "^7.4 || ^8.0",
@@ -10475,12 +10475,46 @@
             "time": "2026-09-30T07:42:28+00:00"
         },
         {
+            "name": "lychen/fixtures",
+            "version": "0.0.0",
+            "dist": {
+                "type": "path",
+                "url": "../packages/fixtures",
+                "reference": "26cbd29d64086dd2e80abb7974b1546e8a165221"
+            },
+            "require": {
+                "php": "^8.4"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Lychen\\Fixtures\\": "src/"
+                }
+            },
+            "archive": {
+                "exclude": [
+                    "/moon.yml"
+                ]
+            },
+            "authors": [
+                {
+                    "name": "Lychen",
+                    "email": "bonjour@lychen.org"
+                }
+            ],
+            "description": "The frozen ids of the Lychen APIs' fixtures, through which an API's fixtures refer to another API's",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
             "name": "lychen/test",
             "version": "0.0.0",
             "dist": {
                 "type": "path",
                 "url": "../packages/test",
-                "reference": "5be074704eb67a36742b65f2a9c52d1410d44e67"
+                "reference": "7421329f94a283b18c36a8c1ab5437e9c0ed7342"
             },
             "require": {
                 "api-platform/core": "^5.0",

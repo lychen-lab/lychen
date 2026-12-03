@@ -174,12 +174,12 @@ class LandMemberInvitationTest extends AbstractApiTestCase
         $landMember = $landMemberRepository->findOneBy(['person' => $invited,
             'land' => $context->land]);
 
-        $this->assertNotNull($landMember);
+        self::assertNotNull($landMember);
         $roleUuids = static fn (array $roles): array => array_map(
             static fn ($role): string => $role->getUuid()->toString(),
             $roles
         );
-        $this->assertEqualsCanonicalizing(
+        self::assertEqualsCanonicalizing(
             $roleUuids($landMember->getLandRoles()->toArray()),
             $roleUuids($context->landMemberInvitations[0]->getLandRoles()->toArray())
         );
@@ -189,9 +189,9 @@ class LandMemberInvitationTest extends AbstractApiTestCase
             'land' => $context->land,
             'state' => LandMemberInvitationWorkflowPlace::ACCEPTED]);
 
-        $this->assertNotNull($landMemberInvitation);
-        $this->assertNotNull($landMemberInvitation->getAcceptedAt());
-        $this->assertNull($landMemberInvitation->getRefusedAt());
+        self::assertNotNull($landMemberInvitation);
+        self::assertNotNull($landMemberInvitation->getAcceptedAt());
+        self::assertNull($landMemberInvitation->getRefusedAt());
     }
 
     public function testAutoLink(): void
@@ -206,7 +206,7 @@ class LandMemberInvitationTest extends AbstractApiTestCase
             'land' => $context->land,
             'state' => LandMemberInvitationWorkflowPlace::PENDING]);
 
-        $this->assertNotNull($landMemberInvitation);
+        self::assertNotNull($landMemberInvitation);
 
         $email = faker()->email();
         $this->addOneLandMemberInvitation($context, [$context->landRoles[0]], $email);
@@ -214,13 +214,13 @@ class LandMemberInvitationTest extends AbstractApiTestCase
         $landMemberInvitation = $landMemberInvitationRepository->findOneBy(['land' => $context->land,
             'state' => LandMemberInvitationWorkflowPlace::PENDING,
             'person' => null]);
-        $this->assertNotNull($landMemberInvitation);
+        self::assertNotNull($landMemberInvitation);
 
         $invited = $this->createPerson(['email' => $email]);
         $landMemberInvitation = $landMemberInvitationRepository->findOneBy(['land' => $context->land,
             'state' => LandMemberInvitationWorkflowPlace::PENDING,
             'person' => $invited]);
-        $this->assertNotNull($landMemberInvitation);
+        self::assertNotNull($landMemberInvitation);
     }
 
     public function testRefuse(): void
@@ -239,16 +239,16 @@ class LandMemberInvitationTest extends AbstractApiTestCase
         $landMember = $landMemberRepository->findOneBy(['person' => $invited,
             'land' => $context->land]);
 
-        $this->assertNull($landMember);
+        self::assertNull($landMember);
 
         $landMemberInvitationRepository = static::getContainer()->get(LandMemberInvitationRepository::class);
         $landMemberInvitation = $landMemberInvitationRepository->findOneBy(['id' => $context->landMemberInvitations[0]->getId(),
             'land' => $context->land,
             'state' => LandMemberInvitationWorkflowPlace::REFUSED]);
 
-        $this->assertNotNull($landMemberInvitation);
-        $this->assertNotNull($landMemberInvitation->getRefusedAt());
-        $this->assertNull($landMemberInvitation->getAcceptedAt());
+        self::assertNotNull($landMemberInvitation);
+        self::assertNotNull($landMemberInvitation->getRefusedAt());
+        self::assertNull($landMemberInvitation->getAcceptedAt());
     }
 
     public function testCheckUnicity(): void

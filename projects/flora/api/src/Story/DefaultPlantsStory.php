@@ -5,8 +5,14 @@ namespace App\Story;
 use App\Factory\CultivationFactory;
 use App\Factory\PlantFactory;
 use App\Factory\PlantPartFactory;
+use Lychen\Fixtures\Flora\Plants;
+use Symfony\Component\Uid\Ulid;
 use Zenstruck\Foundry\Story;
 
+/**
+ * Flora's default plants, each created with its id in lychen/fixtures (Plants), through which
+ * other APIs' fixtures refer to it.
+ */
 final class DefaultPlantsStory extends Story
 {
     public const string PLANT_1 = 'plant_1';
@@ -22,6 +28,7 @@ final class DefaultPlantsStory extends Story
         $this->createPlant(
             self::PLANT_1,
             [
+                'ulid' => Ulid::fromString(Plants::PLANT_1),
                 'name' => 'Concombre du Kenya Kiwano',
                 'perennial' => false,
                 'species' => DefaultSpeciesStory::get(DefaultSpeciesStory::CUCUMIS_METULIFERUS),
@@ -58,6 +65,7 @@ final class DefaultPlantsStory extends Story
         $this->createPlant(
             self::PLANT_2,
             [
+                'ulid' => Ulid::fromString(Plants::PLANT_2),
                 'name' => 'Laitue Feuille de Chêne Blonde',
                 'perennial' => false,
                 'species' => DefaultSpeciesStory::get(DefaultSpeciesStory::LACTUCA_SATIVA),
@@ -93,6 +101,7 @@ final class DefaultPlantsStory extends Story
 
         $this->createPlant(self::PLANT_3,
             [
+                'ulid' => Ulid::fromString(Plants::PLANT_3),
                 'name' => 'Artichaut Imperial Star',
                 'perennial' => true,
                 'species' => DefaultSpeciesStory::get(DefaultSpeciesStory::CYNARA_CARDUNCIUS),
@@ -128,6 +137,7 @@ final class DefaultPlantsStory extends Story
 
         $this->createPlant(self::PLANT_4,
             [
+                'ulid' => Ulid::fromString(Plants::PLANT_4),
                 'name' => 'Carotte violette Gniff',
                 'perennial' => false,
                 'species' => DefaultSpeciesStory::get(DefaultSpeciesStory::DAUCUS_CAROTA),
@@ -171,6 +181,7 @@ final class DefaultPlantsStory extends Story
 
         $this->createPlant(self::PLANT_5,
             [
+                'ulid' => Ulid::fromString(Plants::PLANT_5),
                 'name' => 'Haricot à rames mangetout à cosses violettes',
                 'perennial' => false,
                 'species' => DefaultSpeciesStory::get(DefaultSpeciesStory::PHASEOLUS_VULGARIS),
@@ -206,6 +217,7 @@ final class DefaultPlantsStory extends Story
 
         $this->createPlant(self::PLANT_6,
             [
+                'ulid' => Ulid::fromString(Plants::PLANT_6),
                 'name' => 'Basilic Grand vert',
                 'perennial' => false,
                 'species' => DefaultSpeciesStory::get(DefaultSpeciesStory::OCIMUM_BASILICUM),
@@ -261,6 +273,7 @@ final class DefaultPlantsStory extends Story
 
         $this->createPlant(self::PLANT_7,
             [
+                'ulid' => Ulid::fromString(Plants::PLANT_7),
                 'name' => 'Bleuet bleu',
                 'perennial' => false,
                 'species' => DefaultSpeciesStory::get(DefaultSpeciesStory::CENTAUREA_CYANUS),

@@ -4,6 +4,8 @@ dependsOn:
   - lychen-php-api
   - lychen-php-core
   - lychen-php-event-bus
+  - id: lychen-php-fixtures
+    scope: development
   - lychen-php-model
   - id: lychen-php-test
     scope: development

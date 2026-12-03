@@ -66,9 +66,11 @@ jobs:
       # (.moon/tasks/tag-api-sdk.yml), and JanePHP, from its image, with the PHP
       # SDK's jane-openapi.php (.moon/tasks/php-api-sdk.yml). Under CI,
       # export-openapi first builds the test image and creates its database
-      # (symfony-ci.yml). Read-only token: the test image's cache export fails
-      # without stopping the build (ignore-error), the QG workflow keeps that
-      # cache warm.
+      # (symfony-ci.yml). It exports as it does locally: it copies the spec out
+      # of its container, as compose.yml does not mount the checkout, for the
+      # next step to see the drift (.moon/scripts/export-openapi.sh). Read-only
+      # token: the test image's cache export fails without stopping the build
+      # (ignore-error), the QG workflow keeps that cache warm.
       - name: Export the OpenAPI spec and regenerate the SDKs
         run: moon run typescript-${{ inputs.api }}-api-sdk:generate-api lychen-php-${{ inputs.api }}-api-sdk:generate-api
 

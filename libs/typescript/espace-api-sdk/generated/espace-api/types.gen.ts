@@ -69,6 +69,24 @@ export type AreaProposalAreaProposalRejectJsonMergePatch = {
  * single reverse mapping per source class, so property-level #[Map] attributes of a
  * second DTO would be ignored. Visibility is enforced by AreaVisibilityExtension.
  */
+export type AreaProposalCountsJsonld = HydraItemBaseSchema & {
+    /**
+     * The number of items per value of the field. A value no item holds is absent.
+     */
+    counts?: {
+        [key: string]: number;
+    };
+    /**
+     * The number of items, whatever their value: the sum of the counts.
+     */
+    total?: number;
+};
+
+/**
+ * Keep this the only class mapped from the AreaProposal entity: Symfony registers a
+ * single reverse mapping per source class, so property-level #[Map] attributes of a
+ * second DTO would be ignored. Visibility is enforced by AreaVisibilityExtension.
+ */
 export type AreaProposalWorkflowDiagramJsonld = HydraItemBaseSchema & {
     /**
      * Name of the Symfony workflow, e.g. `area_request_validation`.
@@ -689,6 +707,52 @@ export type ApiAreaProposalsPostResponses = {
 };
 
 export type ApiAreaProposalsPostResponse = ApiAreaProposalsPostResponses[keyof ApiAreaProposalsPostResponses];
+
+export type ApiAreaProposalsplaceCountsGetData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * true: only the current user's own, whatever their place
+         */
+        mine?: boolean;
+        /**
+         * Filter by activity code
+         */
+        activity?: string;
+        /**
+         * Filter by activity code
+         */
+        'activity[]'?: Array<string>;
+        /**
+         * Filter by city (partial, case-insensitive)
+         */
+        city?: string;
+        /**
+         * Filter by city (partial, case-insensitive)
+         */
+        'city[]'?: Array<string>;
+    };
+    url: '/api/area_proposals/place_counts';
+};
+
+export type ApiAreaProposalsplaceCountsGetErrors = {
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+};
+
+export type ApiAreaProposalsplaceCountsGetError = ApiAreaProposalsplaceCountsGetErrors[keyof ApiAreaProposalsplaceCountsGetErrors];
+
+export type ApiAreaProposalsplaceCountsGetResponses = {
+    /**
+     * AreaProposal resource
+     */
+    200: AreaProposalCountsJsonld;
+};
+
+export type ApiAreaProposalsplaceCountsGetResponse = ApiAreaProposalsplaceCountsGetResponses[keyof ApiAreaProposalsplaceCountsGetResponses];
 
 export type ApiAreaProposalsUuidDeleteData = {
     body?: never;

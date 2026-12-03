@@ -15,6 +15,7 @@ on:
       - 'libs/typescript/api-sdk-config/**'
       - '.moon/tasks/tag-api-sdk.yml'
       - '.moon/tasks/php-api-sdk.yml'
+      - '.moon/scripts/export-openapi.sh'
       - '.moon/scripts/jane-openapi.sh'
   workflow_dispatch: {}
 

@@ -274,7 +274,7 @@ class LandTaskTest extends AbstractApiTestCase
             ->assertSuccessful();
         $landTask = $landTaskRepository->findOneBy(['land' => $context->land,
             'state' => LandTaskWorkflowPlace::DONE]);
-        $this->assertNotNull($landTask);
+        self::assertNotNull($landTask);
     }
 
     public function testMarkAsInProgress(): void
@@ -292,7 +292,7 @@ class LandTaskTest extends AbstractApiTestCase
             ->assertSuccessful();
         $landTask = $landTaskRepository->findOneBy(['land' => $context->land,
             'state' => LandTaskWorkflowPlace::IN_PROGRESS]);
-        $this->assertNotNull($landTask);
+        self::assertNotNull($landTask);
 
         $uri = $this->getIriFromResource($landTask).'/'.LandTaskWorkflowTransition::MARK_AS_DONE;
         $this->browser()->actingAs($context->owner)
@@ -302,7 +302,7 @@ class LandTaskTest extends AbstractApiTestCase
             ->assertSuccessful();
         $landTask = $landTaskRepository->findOneBy(['land' => $context->land,
             'state' => LandTaskWorkflowPlace::DONE]);
-        $this->assertNotNull($landTask);
+        self::assertNotNull($landTask);
     }
 
     public function testTransitionNotAllowedIsAConflict(): void
