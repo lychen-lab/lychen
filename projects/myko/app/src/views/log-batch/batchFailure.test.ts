@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { NOT_UNIQUE_CODE } from '@/api/readApiViolations';
+import { NOT_UNIQUE_CODE } from '@lychen/typescript-api-client/readApiViolations';
 
 import { batchFailure } from './batchFailure';
 
