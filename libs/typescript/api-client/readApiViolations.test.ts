@@ -25,14 +25,21 @@ describe('readApiViolations', () => {
 });
 
 describe('readApiFieldErrors', () => {
-  it('gives the first message of each field, a label taken in the person’s words', () => {
-    const error = refused([
-      { propertyPath: 'label', message: 'You already have this label.', code: NOT_UNIQUE_CODE },
-      { propertyPath: 'diameterCm', message: 'Trop grand.' },
-      { propertyPath: 'diameterCm', message: 'Encore.' },
-    ]);
+  const error = refused([
+    { propertyPath: 'label', message: 'You already have this label.', code: NOT_UNIQUE_CODE },
+    { propertyPath: 'diameterCm', message: 'Trop grand.', code: 'too-high' },
+    { propertyPath: 'diameterCm', message: 'Encore.' },
+  ]);
 
-    expect(readApiFieldErrors(error, 'Étiquette déjà prise.')).toEqual({
+  it('gives the first message of each field, in the API’s words', () => {
+    expect(readApiFieldErrors(error)).toEqual({
+      label: 'You already have this label.',
+      diameterCm: 'Trop grand.',
+    });
+  });
+
+  it('words the rules it is given by code in the person’s language', () => {
+    expect(readApiFieldErrors(error, { [NOT_UNIQUE_CODE]: 'Étiquette déjà prise.' })).toEqual({
       label: 'Étiquette déjà prise.',
       diameterCm: 'Trop grand.',
     });
