@@ -19,6 +19,8 @@ Une personne, connectée avec son compte Lychen (Zitadel). Elle possède une ou 
 chacune avec une ou plusieurs bûches. Pas de membres ni de partage en v0 : personne d'autre ne voit
 ses données.
 
+Sans session ouverte, l'application renvoie à un écran de connexion : aucun écran n'est public.
+
 ## Concepts
 
 **Zone.** Un lieu de culture, pas forcément en extérieur : sous-bois, cave, serre, cour. Un nom et
@@ -26,7 +28,9 @@ une description.
 
 **Bûche.** Toujours dans une zone. Une étiquette lisible (par exemple `B-012`, unique pour la
 personne), l'essence du bois, la date d'abattage, le diamètre et la longueur en centimètres, des
-notes. Un état (voir le cycle de vie). Un QR code qui ouvre sa fiche.
+notes. Un état (voir le cycle de vie). Un QR code qui ouvre sa fiche. La supprimer (depuis son
+écran de modification, après confirmation) supprime aussi son inoculation, son journal et ses
+récoltes.
 
 **Espèce de champignon.** Référentiel commun en lecture seule : shiitake, pleurote en huître,
 pholiote du peuplier, hydne hérisson, strophaire, nameko, collybie à pied velouté, reishi, etc.
@@ -45,7 +49,7 @@ on saisit aussi des bûches inoculées il y a des mois.
 arrosage, déplacement, traitement, autre. Les changements d'état de la bûche s'inscrivent
 automatiquement au journal (type « changement d'état », non modifiable).
 
-**Récolte.** Une date, un poids en grammes, des notes.
+**Récolte.** Une date, un poids en grammes (de 1 g à 1 000 kg), des notes.
 
 ## Cycle de vie d'une bûche
 
@@ -65,33 +69,54 @@ préparée ──inoculation──▶ en incubation ──première récolte ou 
 ## Écrans
 
 Mobile d'abord (390 px de large), utilisables à une main. Navigation du bas : Accueil, Bûches,
-Scanner, Stats, Plus (zones, souches, étiquettes).
+Scanner, Stats, Plus (zones, souches, étiquettes, déconnexion).
 
-1. **Accueil.** Nombre de bûches par état, total récolté sur la saison, dernières récoltes,
-   dernières entrées de journal, raccourcis « scanner » et « nouvelle bûche ». Un premier lancement
-   sans zone guide vers la création de la première zone.
-2. **Zones.** Liste avec le nombre de bûches, création, édition, suppression (refusée si la zone
-   contient des bûches).
+1. **Accueil.** Nombre de bûches par état (chaque carte ouvre la liste filtrée sur cet état, et les
+   bûches retirées comptent), total récolté sur la saison, dernières récoltes, dernières entrées de
+   journal, raccourcis « scanner », « nouvelle bûche » et « en série ». Un premier lancement sans
+   zone guide vers la création de la première zone.
+2. **Zones.** Liste (nom et description), création, édition, suppression (refusée si la zone
+   contient des bûches). Le nombre de bûches de chaque zone n'y figure pas.
 3. **Bûches.** Liste filtrable par zone, état, espèce et essence, recherche par étiquette, tri par
    étiquette. Sélection multiple pour la saisie groupée et l'impression d'étiquettes.
 4. **Nouvelle bûche** et **création en série** : « créer B-001 à B-040 dans la zone Sous-bois, en
    chêne, inoculées le 12 mars avec la souche M3782 ». C'est l'écran qui permet de saisir les
-   bûches existantes en quelques minutes.
-5. **Fiche bûche.** Infos, état, inoculation, total récolté, chronologie (inoculation, journal,
-   récoltes, changements d'état, du plus récent au plus ancien), actions rapides.
+   bûches existantes en quelques minutes. Jusqu'à 200 bûches à la fois ; l'étiquette est `B-` et un
+   numéro sur trois chiffres, à partir de 1, tant qu'on n'a rien changé. La même quantité est
+   inoculée dans chaque bûche. Si certaines sont refusées, le récapitulatif les nomme avec la
+   raison ; on les crée ensuite une à une. Une bûche créée mais pas inoculée y est signalée aussi :
+   on l'inocule depuis sa fiche.
+5. **Fiche bûche.** Infos, état, QR code, inoculation, total récolté, chronologie (inoculation,
+   journal, récoltes, changements d'état, du plus récent au plus ancien, avec le jour, et l'heure
+   pour une entrée de journal), actions rapides. En v0, l'application ne modifie ni ne supprime une
+   entrée de journal, une récolte ou une inoculation (l'API le permet, dans les limites du cycle de
+   vie).
 6. **Saisies rapides** depuis la fiche, en feuille qui monte du bas : ajouter une entrée de
    journal, peser une récolte, inoculer, « elle fructifie », retirer. Trois touches au plus pour
-   une saisie courante.
+   une saisie courante. Seul « retirer » demande une confirmation. Après l'enregistrement, la
+   feuille se ferme et un message le confirme.
 7. **Saisie groupée** depuis la liste : la même entrée de journal (par exemple un trempage) ou la
-   même inoculation sur toutes les bûches sélectionnées.
-8. **Souches.** Catalogue personnel : liste, création, édition.
-9. **Étiquettes.** Impression d'une planche A4 de QR codes avec l'étiquette de chaque bûche
-   sélectionnée. Le QR code contient l'adresse `<adresse de l'app>/l/<uuid de la bûche>`, qui ne
-   changera jamais (les étiquettes seront un jour gravées sur acier).
+   même inoculation sur les bûches préparées de la sélection (les autres sont ignorées et nommées).
+   Les boutons sont dans la barre de sélection, en haut de la liste. Le récapitulatif nomme les
+   bûches refusées, sans la raison ; le fermer vide la sélection.
+8. **Souches.** Catalogue personnel : liste, création, édition, suppression (refusée si une
+   inoculation utilise la souche).
+9. **Étiquettes.** Impression d'une planche A4 de QR codes avec l'étiquette de chaque bûche,
+   choisie dans la liste ou toute une zone à la fois (choisir une zone remplace la sélection).
+   Papier A4 ordinaire à découper : les traits de coupe s'impriment. Deux tailles : standard
+   (45,7 × 25,4 mm, 40 par planche) et compact (35 × 20 mm, 60 par planche). Dans une version de
+   production, rien ne s'imprime tant que l'adresse de l'application n'est pas configurée. Le QR
+   code contient l'adresse `<adresse de l'app>/l/<uuid de la bûche>`, qui ne changera jamais (les
+   étiquettes seront un jour gravées sur acier).
 10. **Scanner.** Lecture d'un QR code avec la caméra, ouverture de la fiche. L'appareil photo du
-    téléphone ouvre aussi la fiche directement, sans passer par l'app.
+    téléphone ouvre aussi la fiche directement, sans passer par l'app. Quand la caméra ne peut pas
+    servir (accès refusé, aucune caméra, caméra occupée, page non sécurisée, navigateur sans accès à
+    la caméra), l'écran le dit et propose de chercher la bûche par son étiquette.
 11. **Statistiques.** Poids récolté et nombre de récoltes par bûche, souche, espèce, essence, zone
-    et mois, sur une période choisie (par défaut la saison en cours).
+    et mois, sur une période choisie : par défaut la saison en cours, groupée par souche. La saison
+    va du 1er mars à fin février ; on peut aussi choisir l'année civile, tout, ou une période de
+    deux dates dont chacune est facultative. Une récolte dont la bûche n'a pas de souche, d'espèce
+    ou d'essence tombe dans « Non renseigné ».
 
 ## Données de démo
 
@@ -103,7 +128,8 @@ en production.
 
 À venir, dans cet ordre probable : hors ligne avec synchronisation, photos, export CSV, totems (une
 section de totem devient une bûche dont l'inoculation a été faite en totem), membres et permissions
-par zone, ballots et autres substrats, connecteurs vers les autres produits Lychen.
+par zone, ballots et autres substrats, connecteurs vers les autres produits Lychen. Rien de cette
+liste n'est fait en v0.
 
 ## Définition de « v0 terminée »
 
