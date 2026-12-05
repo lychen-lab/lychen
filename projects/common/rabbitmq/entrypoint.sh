@@ -60,7 +60,7 @@ set -f
 
 VHOST="${RABBITMQ_VHOST:-lychen}"
 EXCHANGE="${RABBITMQ_EXCHANGE:-lychen.events}"
-SERVICES="${RABBITMQ_SERVICES:-tera espace flora}"
+SERVICES="${RABBITMQ_SERVICES:-tera espace flora myko}"
 ADMIN_USER="${RABBITMQ_ADMIN_USER:-admin}"
 ADMIN_PASSWORD="${RABBITMQ_ADMIN_PASSWORD:-admin}"
 # Redeliveries a message gets before RabbitMQ dead-letters it, which also caps

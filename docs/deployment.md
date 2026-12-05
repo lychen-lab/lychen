@@ -285,7 +285,7 @@ variables:
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `RABBITMQ_SERVICES` | `tera espace flora` | Space-separated services to provision. Each gets a user, a queue, a dead-letter queue and its bindings. |
+| `RABBITMQ_SERVICES` | `tera espace flora myko` | Space-separated services to provision. Each gets a user, a queue, a dead-letter queue and its bindings. |
 | `RABBITMQ_<SERVICE>_PASSWORD` | the service name | Password for that service's user, e.g. `RABBITMQ_TERA_PASSWORD`. |
 | `RABBITMQ_<SERVICE>_BINDING_KEYS` | `<service>.#` | Space-separated routing keys its queue subscribes to. Widen it to consume another domain's events. |
 | `RABBITMQ_VHOST` / `RABBITMQ_EXCHANGE` | `lychen` / `lychen.events` | Names of the shared vhost and bus. Changing either means changing `config/packages/messenger.php` in every API. |
