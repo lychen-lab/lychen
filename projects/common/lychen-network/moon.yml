@@ -5,3 +5,6 @@ stack: backend
 tasks:
   create-network:
     script: docker network create lychen-network >/dev/null 2>&1 || docker network inspect lychen-network
+    options:
+      # The network lives in Docker: a cache hit would not recreate a deleted one.
+      cache: false
