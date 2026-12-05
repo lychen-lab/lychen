@@ -50,6 +50,10 @@ import { useRoute, useRouter } from 'vue-router';
 
 import { useTitle } from '@vueuse/core';
 
+import {
+  NOT_UNIQUE_CODE,
+  readApiFieldErrors,
+} from '@lychen/typescript-api-client/readApiViolations';
 import type { MushroomLogInput } from '@lychen/typescript-front-model-business/mushroom/MushroomLog';
 import { TITLE_TEMPLATE } from '@lychen/typescript-myko/constants/App';
 import { Skeleton } from '@lychen/vue-components-core/skeleton';
@@ -61,7 +65,6 @@ import { useUpdateMushroomLog } from '@lychen/vue-myko-api/endpoint/mushroom-log
 import { useGetWoodSpecies } from '@lychen/vue-myko-api/endpoint/wood-species/get-wood-species';
 import { useGetZones } from '@lychen/vue-myko-api/endpoint/zone/get-zones';
 
-import { readApiFieldErrors } from '@/api/readApiViolations';
 import { ROUTE_NAME } from '@/router/routeNames';
 
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
@@ -98,7 +101,9 @@ const saveError = computed(() => create.error.value ?? update.error.value);
 
 // What the API refused shows on its fields (a label already used, say), and a sentence above the
 // button says so: the person may not see the field from there.
-const fieldErrors = computed(() => readApiFieldErrors(saveError.value, t('label_taken')));
+const fieldErrors = computed(() =>
+  readApiFieldErrors(saveError.value, { [NOT_UNIQUE_CODE]: t('label_taken') }),
+);
 const errorMessage = computed(() => {
   if (!saveError.value) {
     return undefined;

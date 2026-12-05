@@ -1,6 +1,8 @@
+import {
+  NOT_UNIQUE_CODE,
+  readApiViolations,
+} from '@lychen/typescript-api-client/readApiViolations';
 import type { MushroomLogBatchItem } from '@lychen/vue-myko-api/composables/use-create-mushroom-log-batch/useCreateMushroomLogBatch';
-
-import { NOT_UNIQUE_CODE, readApiViolations } from '@/api/readApiViolations';
 
 /** Why a log of a batch failed, as the key of its message in the view's i18n. */
 const BATCH_FAILURE = {
