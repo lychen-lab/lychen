@@ -23,7 +23,11 @@ projects/myko/api                   Symfony + API Platform + PostgreSQL: resourc
    "To create, in this order" (step 1, `https://localhost:5820` URIs). The API checks a Zitadel token on every endpoint but `/api/docs`, so the app
    shows data only for a real sign-in: the fake login ("Signing in without Zitadel") sends no token
    and the API answers 401.
-2. `moon myko-api:dev` starts the API (address and ports below).
+2. `moon myko-api:dev` starts the API (address and ports below). It answers at
+   `https://api.myko.lychen.local:32443` only (its `SERVER_NAME`; `localhost` is refused), the
+   address the app calls in development (`.env.development`), so `/etc/hosts` needs
+   `127.0.0.1 api.myko.lychen.local`. Its certificate comes from the container's own Caddy
+   authority: open `https://api.myko.lychen.local:32443/api/docs` once in the browser and accept it.
 3. From `projects/myko/api`, load the demo data (`src/Story/DemoStory.php`; local runs only,
    loading it again changes nothing):
 
@@ -40,7 +44,7 @@ projects/myko/api                   Symfony + API Platform + PostgreSQL: resourc
 ## API (`projects/myko/api`, `myko-api`)
 
 ```bash
-moon myko-api:dev             # http://localhost:8082, PostgreSQL on localhost:23432
+moon myko-api:dev             # https://api.myko.lychen.local:32443, PostgreSQL on localhost:23432
 moon myko-api:lint            # Doctrine schema validation, then PHPStan
 moon myko-api:format          # php-cs-fixer (root config)
 moon myko-api:test            # whole PHPUnit suite
@@ -102,7 +106,7 @@ sign-in is not configured.
 | Variable (container)          | In the app                         | What it is for                                                                    | Example (staging)                     |
 | ----------------------------- | ---------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------- |
 | `APP_ID`                      | `VITE_APP_ID`                      | The application's id in the Lychen ecosystem.                                     | `myko-app`                            |
-| `MYKO_API_HOST`               | `VITE_MYKO_API_HOST`               | Base URL of the Myko API (`projects/myko/api`), e.g. `https://localhost:8082`.    | `https://staging.api.myko.lychen.org` |
+| `MYKO_API_HOST`               | `VITE_MYKO_API_HOST`               | Base URL of the Myko API (`projects/myko/api`), in `.env.development` locally.    | `https://staging.api.myko.lychen.org` |
 | `MYKO_APP_URL`                | `VITE_MYKO_APP_URL`                | Origin of the QR codes' address. Required in production. See below.               | unset (production only)               |
 | `ZITADEL_ISSUER`              | `VITE_ZITADEL_ISSUER`              | URL of the Zitadel instance (OIDC issuer).                                        | `https://staging.account.lychen.org`  |
 | `ZITADEL_CLIENT_ID`           | `VITE_ZITADEL_CLIENT_ID`           | Client id of Myko's Zitadel application (PKCE, user agent).                       | `<client id from Zitadel>`            |
