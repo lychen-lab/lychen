@@ -40,6 +40,7 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
 
+import { readApiStatus } from '@lychen/typescript-api-client/readApiStatus';
 import type { Strain } from '@lychen/typescript-front-model-business/mushroom/Strain';
 import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 import { Button } from '@lychen/vue-components-core/button';
@@ -55,8 +56,6 @@ import {
 } from '@lychen/vue-components-core/dialog';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { useDeleteStrain } from '@lychen/vue-myko-api/endpoint/strain/delete-strain';
-
-import { readApiStatus } from '@/api/readApiStatus';
 
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
 

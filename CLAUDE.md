@@ -227,7 +227,9 @@ Every API's TypeScript SDK follows one norm, so that they all expose the same cl
   client with `createApiClient(createClient, { baseUrl, bearerToken? })` (`libs/typescript/api-client`).
   Every API's client therefore rejects on non-2xx responses and runs the same default
   interceptors (`defaultInterceptors()`): the JSON-LD / Merge Patch `Content-Type` of a write
-  without one, and an `Error` naming the URL and status.
+  without one, and an `Error` naming the URL and status, the response's body as its `cause`. A
+  caller reads that body with `readApiStatus(error)` and `readApiViolations(error)` /
+  `readApiFieldErrors(error, byCode)` (a 422's violations) from the same lib, never from the message.
 - The bearer token is opt-in and knows no identity provider: `bearerToken` takes any function
   that gives the token, or undefined to send none, and adds `Authorization: Bearer <token>`
   (`bearerToken.ts`). The apps pass `getAccessToken` from `libs/vue/zitadel`.
