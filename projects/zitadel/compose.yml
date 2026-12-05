@@ -8,6 +8,14 @@ services:
   # No bundled Traefik or routing labels here (unlike the upstream example):
   # Dokploy provides the reverse proxy. Configure the two routes in its UI —
   # `/ui/v2/login` -> login:3000 and everything else -> zitadel:8080.
+  #
+  # The services call each other by aliases that exist only on this stack's own
+  # network (`zitadel-core`, `zitadel-db`), never by their service names. Dokploy
+  # also joins them to its shared dokploy-network, where the `zitadel` and `db` of
+  # every Zitadel on the same server answer to one name: dev's login reached
+  # staging's core there ("Instance not found ... ExternalDomain is
+  # account.staging.lychen.org"). Each service lists `default` explicitly so that
+  # Dokploy adding dokploy-network never takes it off this stack's network.
   zitadel:
     image: ghcr.io/zitadel/zitadel:${ZITADEL_VERSION:-latest}
     command: 'start-from-init --masterkeyFromEnv'
@@ -20,7 +28,7 @@ services:
       ZITADEL_PORT: 8080
       ZITADEL_TLS_ENABLED: false
       # --- Bundled Postgres (cf. monorepo convention: a service owns its DB) ---
-      ZITADEL_DATABASE_POSTGRES_HOST: db
+      ZITADEL_DATABASE_POSTGRES_HOST: zitadel-db
       ZITADEL_DATABASE_POSTGRES_PORT: 5432
       ZITADEL_DATABASE_POSTGRES_DATABASE: ${ZITADEL_DATABASE_POSTGRES_DB:-zitadel}
       ZITADEL_DATABASE_POSTGRES_USER_USERNAME: ${ZITADEL_DATABASE_POSTGRES_USER_USERNAME:-zitadel}
@@ -57,6 +65,10 @@ services:
       start_period: 20s
     expose:
       - '8080'
+    networks:
+      default:
+        aliases:
+          - zitadel-core
     volumes:
       - zitadel_bootstrap:/zitadel/bootstrap:rw
 
@@ -71,7 +83,7 @@ services:
       zitadel:
         condition: service_healthy
     environment:
-      ZITADEL_API_URL: http://zitadel:8080
+      ZITADEL_API_URL: http://zitadel-core:8080
       ZITADEL_SERVICE_USER_TOKEN_FILE: /zitadel/bootstrap/login-client.pat
       NEXT_PUBLIC_BASE_PATH: /ui/v2/login
       CUSTOM_REQUEST_HEADERS: Host:${ZITADEL_EXTERNALDOMAIN:-localhost},X-Forwarded-Proto:${ZITADEL_PUBLIC_SCHEME:-https}
@@ -83,6 +95,8 @@ services:
       start_period: 20s
     expose:
       - '3000'
+    networks:
+      default:
     volumes:
       - zitadel_bootstrap:/zitadel/bootstrap:ro
 
@@ -99,6 +113,10 @@ services:
       timeout: 60s
       retries: 5
       start_period: 10s
+    networks:
+      default:
+        aliases:
+          - zitadel-db
     volumes:
       # Renamed from zitadel_data on purpose: forces a brand-new, clean data dir
       # (Postgres only honours POSTGRES_USER/PASSWORD on first init). Delete the
