@@ -3,8 +3,6 @@ import { describe, expect, it } from 'vitest';
 import { mapToModel as mapCreated } from './create-inoculation/mapToModel';
 import { mapToRequest as toCreateRequest } from './create-inoculation/mapToRequest';
 import { mapToModel as mapOne } from './get-inoculation/mapToModel';
-import { mapToModel as mapUpdated } from './update-inoculation/mapToModel';
-import { mapToRequest as toUpdateRequest } from './update-inoculation/mapToRequest';
 
 const uuid = '0190a1b2-0000-7000-8000-0000000000a1';
 const logUuid = '0190a1b2-0000-7000-8000-0000000000b2';
@@ -27,7 +25,6 @@ describe('inoculation responses', () => {
   it.each([
     ['read', mapOne],
     ['created', mapCreated],
-    ['changed', mapUpdated],
   ])('a %s inoculation is the front inoculation, its relations given by id', (_, mapToModel) => {
     expect(mapToModel(item)).toStrictEqual({
       id: uuid,
@@ -61,13 +58,6 @@ describe('inoculation requests', () => {
   it('sends the log, the strain and the day, and leaves blank fields out of a creation', () => {
     expect(toCreateRequest({ mushroomLogId: logUuid, input })).toStrictEqual({
       body: { mushroomLog: logUuid, ...body },
-    });
-  });
-
-  it('keeps its log on an edit, and clears the blank fields', () => {
-    expect(toUpdateRequest({ id: uuid, input })).toStrictEqual({
-      path: { uuid },
-      body: { ...body, quantity: null, notes: null },
     });
   });
 });
