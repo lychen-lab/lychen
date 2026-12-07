@@ -1,1 +1,0 @@
-export { useDeleteInoculation } from './useDeleteInoculation';
