@@ -53,11 +53,15 @@ describe('inoculation requests', () => {
     inoculatedAt: new Date(2026, 2, 12, 23, 30),
     method: INOCULATION_METHOD.Dowels,
   };
-  const body = { strain: strainUuid, inoculatedAt: '2026-03-12', method: 'dowels' };
 
   it('sends the log, the strain and the day, and leaves blank fields out of a creation', () => {
     expect(toCreateRequest({ mushroomLogId: logUuid, input })).toStrictEqual({
-      body: { mushroomLog: logUuid, ...body },
+      body: {
+        mushroomLog: logUuid,
+        strain: strainUuid,
+        inoculatedAt: '2026-03-12',
+        method: 'dowels',
+      },
     });
   });
 });
