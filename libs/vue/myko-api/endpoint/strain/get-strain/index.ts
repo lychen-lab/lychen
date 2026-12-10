@@ -1,0 +1,1 @@
+export { useGetStrain } from './useGetStrain';

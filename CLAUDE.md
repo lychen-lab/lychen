@@ -148,7 +148,7 @@ make phpunit c="--group e2e"                         # Run by group
   /css/core        # Tailwind design tokens
   /typescript/     # 20 TypeScript libraries, incl. the API SDKs (<api>-api-sdk), their client (api-client), the front's business model (front-model-business) and api-mapping
   /vue/            # 30 Vue component/composable libraries, incl. each API's front lib (<api>-api) and api-query
-  /php/            # 8 PHP/Symfony bundle libraries
+  /php/            # 8 PHP/Symfony bundle libraries, the APIs' PHP SDKs (<api>-api-sdk) and their generator's configuration (api-sdk-config)
   /i18n/           # Translation files (per domain, e.g. tera)
   /assets/         # Shared brand/content assets per domain (fonts, logos, icons)
   /drawio/         # Architecture diagrams (.drawio) per domain
@@ -156,13 +156,13 @@ make phpunit c="--group e2e"                         # Run by group
   /caddy/          # Shared Caddyfiles (pwa, ssg, symfony), see its README
   /docker/         # Shared Dockerfiles (frontend image, Symfony APIs' image)
 
-/templates         # `moon generate` templates (api-sdk, typescript-lib, vue-lib, php-api)
+/templates         # `moon generate` templates (api-sdk, php-api-sdk, typescript-lib, vue-lib, php-api)
 
 /.moon             # Moonrepo configuration
   workspace.yml    # Workspace constraints, VCS hooks
   toolchains.yml   # Node, Yarn, TypeScript, Composer settings
   hooks/           # Pre-commit hook scripts
-  tasks/           # Shared task definitions (all.yml, frontend.yml, frontend-docker.yml, php.yml, php-library.yml, symfony-ci.yml, symfony-docker.yml, tag-*.yml)
+  tasks/           # Shared task definitions (all.yml, frontend.yml, frontend-docker.yml, php.yml, php-api-sdk.yml, php-library.yml, symfony-ci.yml, symfony-docker.yml, tag-*.yml)
 ```
 
 ## Architecture
@@ -189,7 +189,8 @@ make phpunit c="--group e2e"                         # Run by group
 
 - API Platform auto-generates REST APIs from Doctrine entities
 - Each API's OpenAPI spec generates its TypeScript SDK (`libs/typescript/<api>-api-sdk`, see
-  API SDKs below)
+  API SDKs below) and its PHP SDK (`libs/php/<api>-api-sdk`), through which another API calls
+  it (see PHP API SDKs below)
 - State management via Symfony Workflow; messaging via RabbitMQ — one **central**
   broker (`projects/common/rabbitmq`) shared by every API: a single durable topic
   exchange (`lychen.events`), one queue per service, routing keys shaped
@@ -199,6 +200,9 @@ make phpunit c="--group e2e"                         # Run by group
   type as routing key, handled once per service behind an inbox (`worker` and
   `outbox-relay` compose services). A service's queue receives its own `<domain>.internal.#`
   work and the event types listed for it in `projects/common/rabbitmq/subscriptions.conf`
+- Fixtures that refer to another API's data (tera's harvests of flora's plants) use the frozen
+  ids of `libs/php/fixtures` (lychen/fixtures, a development dependency): the owner's fixtures
+  create the entity with its id, the other API's store it. See its README before adding one.
 - Real-time updates via Mercure (SSE) — one **central** hub
   (`projects/common/mercure`) shared by every API, each on its own path prefix
   with its own JWT keys
@@ -223,7 +227,9 @@ Every API's TypeScript SDK follows one norm, so that they all expose the same cl
   client with `createApiClient(createClient, { baseUrl, bearerToken? })` (`libs/typescript/api-client`).
   Every API's client therefore rejects on non-2xx responses and runs the same default
   interceptors (`defaultInterceptors()`): the JSON-LD / Merge Patch `Content-Type` of a write
-  without one, and an `Error` naming the URL and status.
+  without one, and an `Error` naming the URL and status, the response's body as its `cause`. A
+  caller reads that body with `readApiStatus(error)` and `readApiViolations(error)` /
+  `readApiFieldErrors(error, byCode)` (a 422's violations) from the same lib, never from the message.
 - The bearer token is opt-in and knows no identity provider: `bearerToken` takes any function
   that gives the token, or undefined to send none, and adds `Authorization: Bearer <token>`
   (`bearerToken.ts`). The apps pass `getAccessToken` from `libs/vue/zitadel`.
@@ -241,8 +247,49 @@ moon generate api-sdk -- --api <name> --url <spec URL>               # New SDK o
 
 After `moon generate api-sdk`, `moon run typescript-<api>-api-sdk:generate-api` installs the new
 workspace and generates the SDK. Add a `.github/workflows/openapi-sdk-sync-<api>.yml` caller for a
-monorepo API. Generation stays manual (`docs/decouple-apis-from-frontends.md`): commit the
-regenerated SDK when the frontends should adopt the new contract.
+monorepo API, and scaffold its PHP SDK too (below): the caller checks both. Generation stays
+manual (`docs/decouple-apis-from-frontends.md`): commit the regenerated SDK when the frontends
+should adopt the new contract.
+
+### PHP API SDKs
+
+An API calls another through that API's PHP SDK, never by hand-written HTTP, with the norm of the
+TypeScript SDKs:
+
+- `libs/php/<api>-api-sdk`, project `lychen-php-<api>-api-sdk`, package `lychen/<api>-api-sdk`,
+  tag `api-sdk` (tasks in `.moon/tasks/php-api-sdk.yml`: `generate-api`, `generate-api-from-url`).
+- JanePHP generates it in `generated/` (never edit it), namespace `Lychen\<Api>ApiSdk\Generated`:
+  one `Client` holding every operation, named as in the TypeScript SDK (`apiPlantsUlidGet()`),
+  the models of the schemas with their Symfony Serializer normalizers, and the exceptions. A
+  hand-written addition sits in `src/`, under `Lychen\<Api>ApiSdk\` (add it to the autoload).
+- Its `jane-openapi.php` only calls `defineApiSdkConfig(api: …, input: …)` from
+  `libs/php/api-sdk-config`: the one configuration of every PHP SDK (options, spec patches) and the
+  only place JanePHP is pinned, in the image it runs from (`Dockerfile`, `composer.lock`,
+  `.moon/scripts/jane-openapi.sh`: Docker, no PHP on the host). Change the generator there, never
+  in one SDK. Its spec patches are the PHP side's: OpenAPI 3.2 read as 3.1, array filters written
+  `city[0]=a&city[1]=b`, no documented default sent.
+- Every call answers or throws, at the call: a documented error status throws its own exception
+  (`ApiPlantsUlidGetNotFoundException`, a `NotFoundException`), any other non-2xx a
+  `BadResponseException`, all an `ApiException` holding the response. Writes send the
+  `Content-Type` of their spec (JSON-LD, Merge Patch). A property a response leaves out stays
+  uninitialized: read it with `??` or `isset()`.
+- The calling API gives the SDK its Symfony HttpClient: a scoped client (`framework.php`:
+  `base_uri` from an env var, headers, a fixed `auth_bearer`), and the `Client` as a service on it,
+  `->factory([Client::class, 'create'])->args([service('flora.client')])` (tera-api's
+  `services.php`). `create()` takes decorators of that client as its second argument.
+- One class of the calling API wraps the SDK and maps its models to its own, as the frontends'
+  endpoint composables do: tera-api's `Service/Flora/FloraPlantClient`, the seam its tests mock.
+  The API declares the SDK in its `moon.yml` `dependsOn`, as any PHP library (Monorepo Wiring).
+
+```bash
+moon run lychen-php-tera-api-sdk:generate-api                        # From the monorepo API (export-openapi first)
+moon run lychen-php-tera-api-sdk:generate-api-from-url -- <spec URL> # From a running API, the URL fetched on the host
+moon generate php-api-sdk -- --api flora                             # New PHP SDK of the monorepo project flora-api
+moon generate php-api-sdk -- --api <name> --url <spec URL>           # New PHP SDK of an API outside the monorepo
+```
+
+An SDK's change marks the APIs that depend on it affected: committing a regenerated SDK is what
+makes them adopt the new contract (and redeploy), as for the frontends.
 
 ### API front libs
 
@@ -293,9 +340,15 @@ endpoint/area-activity/get-area-activities/   endpoint/area-activity/create-area
   mutation's cache upkeep is its default `onSuccess`, which refetches what the change makes stale
   (`detail(id)`, `lists()`, other resources a transition touches); a caller that only reacts
   to a success passes its callback to `mutate(variables, { onSuccess })` and keeps the upkeep.
+- A list loaded page after page is a second composable in its endpoint's folder, with the same
+  `mapToModel` (espace's `useGetInfiniteAreaProposals`): `useInfiniteQuery`, options typed
+  `ApiInfiniteQueryOptions<Collection<Member>>`, the next page being `page + 1` while the API
+  gives `view.next`. Its `queryFn` passes its `signal` to the SDK: a refetch asks for the pages
+  one by one, and must stop when the filters change.
 - Keys: `createResourceQueryKeys<Filters>(api, resource)` gives `all`, `lists()`, `list(filters)`,
-  `details()` and `detail(id)`: every resource identifies its items by one string id. A read of
-  an item's own goes under its key (`[...detail(id), 'workflow']`).
+  `infiniteList(filters)` (its cached data has another shape than `list`'s), `details()` and
+  `detail(id)`: every resource identifies its items by one string id. A read of an item's own
+  goes under its key (`[...detail(id), 'workflow']`).
 - Mappers build on `libs/typescript/api-mapping`: `optional`, `required`, `toDate`,
   `oneOf(AREA_PROPOSAL_STATE, data.place)` (one of the constants, undefined for any other),
   `withoutUndefined`, `toArray` (a list, each item mapped, empty when the API sends none) and

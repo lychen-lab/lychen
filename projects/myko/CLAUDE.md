@@ -20,10 +20,14 @@ the source of truth for what the app does. This file is the source of truth for 
 | Domain components | `libs/vue/myko` (exists) | `vue-myko` | `@lychen/vue-myko` |
 | Constants | `libs/typescript/myko` (exists) | `typescript-myko` | `@lychen/typescript-myko` |
 | Brand assets | `libs/assets/myko` (exists) | `assets-myko` | |
+| End-to-end tests (Playwright, fake login, mocked API) | `projects/myko/tests-e2e` | `myko-tests-e2e` | |
 
 Local ports: API HTTP `8082` (HTTPS `32443`, HTTP/3 `42443`), API PostgreSQL `23432`, app dev
 server `5820` (Flora, Tera and Espace already use 8080, 8081, 8089, 21432, 22432, 19432, 5800 and
 5810).
+
+Demo data, for local runs only, from `projects/myko/api`:
+`docker compose -p myko-api run --rm api bin/console foundry:load-fixtures demo --append`.
 
 ## What to copy
 
@@ -64,30 +68,34 @@ logging everywhere.
 
 - `Person`: the Zitadel user.
 - `Zone`: `name` (required, max 255), `description` (nullable text), `owner` (Person, set by the
-  listener, never part of an input). Deleting a zone that holds logs is rejected (409 or 422).
-- `WoodSpecies`, `FungusSpecies`: reference data, seeded by a story, read-only through the API.
-  `code` (unique slug, e.g. `oak`, `shiitake`) and `scientificName` (e.g. `Quercus`,
-  `Lentinula edodes`). No translated names in the database: the app translates `code` with i18n.
-  The seeded codes and scientific names are listed once, in `libs/typescript/myko/constants/`
-  (`FungusSpecies.ts`, `WoodSpecies.ts`): the API's story seeds exactly those, and
-  `useSpeciesLabels` (`libs/vue/myko`) translates them to fr-FR and en-US. A species the story does
-  not know has no translation: the app falls back to its scientific name, then to its code.
-  Adding a species means adding it to the constants, to the story and to both locale files.
+  listener, never part of an input). Deleting a zone that holds logs is rejected (409).
+- `WoodSpecies`, `FungusSpecies`: reference data, seeded by a migration (the stories seed the same
+  rows for tests and the demo), read-only through the API. `code` (unique slug, e.g. `oak`,
+  `shiitake`) and `scientificName` (e.g. `Quercus`, `Lentinula edodes`). No translated names in the
+  database: the app translates `code` with i18n. The seeded codes and scientific names are listed
+  once, in `libs/typescript/myko/constants/` (`FungusSpecies.ts`, `WoodSpecies.ts`): the API's story
+  seeds exactly those, and `useSpeciesLabels` (`libs/vue/myko`) translates them to fr-FR and en-US.
+  A species the story does not know has no translation: the app falls back to its scientific name,
+  then to its code. Adding a species means adding it to the constants, to the story, to both locale
+  files and to a new migration, which is what production runs.
 - `Strain`: `fungusSpecies` (required), `name` (required, e.g. `M3782`), `supplier` (nullable),
-  `notes` (nullable), `owner`.
+  `notes` (nullable), `owner`. Deleting a strain that an inoculation uses is rejected (409).
 - `MushroomLog`: `zone` (required, owned by the same person), `label` (required, unique per owner,
-  e.g. `B-012`), `woodSpecies` (nullable), `cutAt` (date, nullable), `diameterCm` and `lengthCm`
-  (nullable positive ints), `notes` (nullable), `state` (workflow marking). A log belongs to the
-  owner of its zone: no separate owner column, filter through the zone.
+  e.g. `B-012`; an exact match, so `b-012` is another label), `woodSpecies` (nullable), `cutAt`
+  (date, nullable), `diameterCm` and `lengthCm` (nullable positive ints), `notes` (nullable),
+  `state` (workflow marking). A log belongs to the owner of its zone: no separate owner column,
+  filter through the zone. Deleting a log deletes its inoculation, journal entries and harvests.
 - `Inoculation`: `mushroomLog` (unique: one per log in v0), `strain` (required, same owner),
   `inoculatedAt` (date, required, not in the future), `method` (`dowels` | `sawdust` | `other`),
   `quantity` (nullable positive int), `notes` (nullable).
-- `JournalEntry`: `mushroomLog`, `occurredAt` (datetime, defaults to now), `kind` (`note` |
-  `observation` | `soaking` | `watering` | `moving` | `treatment` | `other` | `state_change`),
-  `text` (required for `note` and `observation`, optional otherwise). `state_change` entries are
-  written by the API only, on every workflow transition, and are read-only.
+- `JournalEntry`: `mushroomLog`, `occurredAt` (datetime, an instant: the offset a client sends
+  places it and is not kept; defaults to now), `kind` (`note` | `observation` | `soaking` |
+  `watering` | `moving` | `treatment` | `other` | `state_change`), `text` (required for `note` and
+  `observation`, optional otherwise). `state_change` entries are written by the API only, on every
+  workflow transition, and are read-only (a PATCH or a DELETE on one is a 422). An entry stays in
+  its log and keeps its kind: a non-null `kind` in a PATCH is a 422.
 - `Harvest`: `mushroomLog`, `harvestedAt` (date, required, not in the future), `weightGrams` (int,
-  greater than 0), `notes` (nullable).
+  1 to 1 000 000), `notes` (nullable).
 
 ## Log lifecycle
 
@@ -102,14 +110,17 @@ Symfony Workflow `mushroom_log_lifecycle`, a state machine on `MushroomLog::$sta
 
 A Harvest on a `prepared` or `retired` log is rejected (422). Deleting the Inoculation of a
 `fruiting` or `retired` log is rejected. Every applied transition records a `state_change`
-JournalEntry (`from → to` in its text).
+JournalEntry (`from → to` in its text, with the English state codes: the app translates them).
+`start_fruiting` and `retire` are `PATCH /api/mushroom_logs/{uuid}/<transition>` with no body, as
+in Flora.
 
 ## Security
 
 - Every endpoint requires an authenticated user, except `/api/docs`.
 - A person only sees and changes their own data. Another person's item answers 404, never 403, so
   that its existence does not leak. Relations are checked too: a log cannot be put in someone
-  else's zone, an inoculation cannot use someone else's strain.
+  else's zone, an inoculation cannot use someone else's strain (a 422 on that field, never a 404).
+  An `owner` in a request body is ignored.
 - Reference data is readable by any authenticated user and never writable through the API.
 - Every resource ships with tests in `tests/Security` that prove the isolation between two persons.
 
@@ -122,7 +133,9 @@ JournalEntry (`from → to` in its text).
   `harvestedAt` descending.
 - `GET /api/harvest_stats?groupBy=mushroomLog|strain|fungusSpecies|woodSpecies|zone|month&from=&to=`
   gives `[{ key, label, totalGrams, harvestCount }]`, from an API Platform provider, scoped to the
-  current person.
+  current person. A harvest whose log has no strain, species or wood species (as grouped) falls in
+  the group `key: null`, `label: null` (the app writes "Non renseigné"); a species' label is its
+  `code`.
 - A log's timeline is not an endpoint: the app merges its inoculation, journal entries and
   harvests (`useMushroomLogTimeline` in `vue-myko-api`), with the pure
   `buildMushroomLogTimeline` (`front-model-business/mushroom/MushroomLogTimeline.ts`).
@@ -134,7 +147,7 @@ JournalEntry (`from → to` in its text).
 - Routes: `/`, `/logs`, `/logs/new`, `/logs/new-batch`, `/logs/:uuid`, `/logs/:uuid/edit`,
   `/l/:uuid` (QR entry point, redirects to `/logs/:uuid`), `/zones`, `/zones/new`,
   `/zones/:uuid/edit`, `/strains`, `/strains/new`, `/strains/:uuid/edit`, `/labels`, `/scan`,
-  `/stats`, `/sign-in`. Every route needs a signed-in user, except `/sign-in`.
+  `/stats`, `/more`, `/sign-in`. Every route needs a signed-in user, except `/sign-in`.
 - **The QR code content is `<app origin>/l/<log uuid>` and must never change**: labels are printed,
   and will later be engraved on steel. One function writes it, one reads it, a test pins it. In a
   production build the origin comes from `VITE_MYKO_APP_URL` only, never from wherever the app
@@ -146,7 +159,8 @@ JournalEntry (`from → to` in its text).
   errors. The API has the last word.
 - Days are read and written in local time (`YYYY-MM-DD`), never through `toISOString()`.
 - A list keeps its filters in the URL, typed with the SDK's query type.
-- Every screen titles the page.
+- Every screen titles the page, as `<screen> · Myko`.
+- Touch targets are 44 px high at least (`touch.css`) and text meets WCAG AA contrast.
 - Every string in `fr-FR` (default) and `en-US`, in the view's `i18n/` folder, as in Espace. Each
   `en-US` file is typed from its `fr-FR` (`satisfies typeof frFr`), so a missing key fails the
   type check.
@@ -176,6 +190,8 @@ M01, M02…), mostly by a night agent that merges its own PRs. To keep that safe
 - This file and `docs/myko/spec.fr.md` are Nathan's. A feature PR may add or correct a factual line
   here (a port, a command, a path) when its issue asks for it; any other change to them goes in a
   PR of its own, left open for his review. Never describe the code here: it says it itself.
+- `Myko | E2E` (`.github/workflows/myko-e2e.yml`) is not part of `QG | Gate`: read its result
+  before merging a PR that touches the app or its libraries.
 - Every PR gets a cold review by two larger models before it is merged (see "Keep it simple" for
   what they look for).
 

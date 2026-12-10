@@ -45,7 +45,10 @@ describe('mushroomLogBatchFormSchema', () => {
   });
 
   it('gives the inoculation every log gets, without any log', () => {
-    const input = schema.parse({ ...VALUES, inoculation: inoculationFormInitialValues('s1') });
+    const input = schema.parse({
+      ...VALUES,
+      inoculation: { ...inoculationFormInitialValues(), strain: 's1' },
+    });
 
     expect(input.inoculation).toStrictEqual({
       strain: { id: 's1' },

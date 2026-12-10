@@ -1,0 +1,20 @@
+# The PHP SDK of {% if url %}the API at {{ url }}{% else %}{{ api }}-api{% endif %}, for the APIs that call it: tasks from
+# .moon/tasks/php-api-sdk.yml.
+id: lychen-php-{{ api }}-api-sdk
+language: php
+layer: library
+tags:
+  - api-sdk
+  - composer
+tasks:
+  generate-api:
+{%- if url %}
+    # The generator has no network: jane-openapi.sh fetches the spec, on the
+    # host, and generates from it in place of jane-openapi.php's input.
+    args:
+      - --input
+      - '{{ url }}'
+{%- else %}
+    deps:
+      - {{ api }}-api:export-openapi
+{%- endif %}

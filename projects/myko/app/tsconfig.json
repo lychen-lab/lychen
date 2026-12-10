@@ -3,6 +3,12 @@
   "include": ["**/*"],
   "references": [
     {
+      "path": "../../../libs/typescript/api-client"
+    },
+    {
+      "path": "../../../libs/typescript/front-model-business"
+    },
+    {
       "path": "../../../libs/typescript/myko"
     },
     {
@@ -16,6 +22,9 @@
     },
     {
       "path": "../../../libs/vue/icons"
+    },
+    {
+      "path": "../../../libs/vue/myko"
     },
     {
       "path": "../../../libs/vue/myko-api"

@@ -6,7 +6,19 @@
       "path": "../../typescript/api-client"
     },
     {
+      "path": "../../typescript/api-mapping"
+    },
+    {
       "path": "../../typescript/myko-api-sdk"
+    },
+    {
+      "path": "../../typescript/front-model-business"
+    },
+    {
+      "path": "../../typescript/myko"
+    },
+    {
+      "path": "../api-query"
     },
     {
       "path": "../zitadel"

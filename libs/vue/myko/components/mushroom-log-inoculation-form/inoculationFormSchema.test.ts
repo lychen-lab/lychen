@@ -24,7 +24,7 @@ describe('inoculationFormSchema', () => {
   });
 
   it('gives the strain by its id, the local day, and none for a blank quantity or notes', () => {
-    expect(schema.parse(inoculationFormInitialValues('s1'))).toStrictEqual({
+    expect(schema.parse({ ...inoculationFormInitialValues(), strain: 's1' })).toStrictEqual({
       strain: { id: 's1' },
       method: 'dowels',
       inoculatedAt: new Date(2026, 2, 12),
@@ -34,7 +34,7 @@ describe('inoculationFormSchema', () => {
   });
 
   it('takes a day long ago, not one after today, and a quantity of 1 or more', () => {
-    const values = { ...inoculationFormInitialValues('s1'), quantity: 40 };
+    const values = { ...inoculationFormInitialValues(), strain: 's1', quantity: 40 };
 
     expect(schema.safeParse({ ...values, inoculatedAt: '2025-03-12' }).success).toBe(true);
     expect(

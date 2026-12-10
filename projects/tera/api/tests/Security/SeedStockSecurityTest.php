@@ -15,7 +15,7 @@ class SeedStockSecurityTest extends AbstractApiTestCase
 {
     public function testPut(): void
     {
-        $this->markTestIncomplete('TODO');
+        self::markTestIncomplete('TODO');
     }
 
     public function testGet(): void
@@ -104,7 +104,7 @@ class SeedStockSecurityTest extends AbstractApiTestCase
         $otherPerson = $this->createPerson();
         $this->createSeedStock($otherPerson);
 
-        $this->assertSame([$this->getIriFromResource($seedStock)], $this->listIris($person, '/api/seed_stocks'));
+        self::assertSame([$this->getIriFromResource($seedStock)], $this->listIris($person, '/api/seed_stocks'));
     }
 
     public function testCollectionWithPersonApiKeyListsNothing(): void
@@ -118,9 +118,9 @@ class SeedStockSecurityTest extends AbstractApiTestCase
         // it sees neither its own person's nor those of the person whose id it has
         $this->giveNextRowTheIdOf(PersonApiKey::class, $otherPerson);
         $personApiKey = $this->createPersonApiKey($person, ['permissions' => PersonPermission::ALL]);
-        $this->assertSame($otherPerson->getId(), $personApiKey->getId());
+        self::assertSame($otherPerson->getId(), $personApiKey->getId());
 
-        $this->assertSame([], $this->listIris($personApiKey, '/api/seed_stocks'));
+        self::assertSame([], $this->listIris($personApiKey, '/api/seed_stocks'));
     }
 
     public function testCollectionWithLandApiKeyListsNothing(): void
@@ -131,9 +131,9 @@ class SeedStockSecurityTest extends AbstractApiTestCase
         // A land API key stands for a land, not for the person whose id it has
         $this->giveNextRowTheIdOf(LandApiKey::class, $person);
         $landApiKey = $this->createLandApiKey($this->createLandContext()->land, ['permissions' => LandMemberPermission::ALL]);
-        $this->assertSame($person->getId(), $landApiKey->getId());
+        self::assertSame($person->getId(), $landApiKey->getId());
 
-        $this->assertSame([], $this->listIris($landApiKey, '/api/seed_stocks'));
+        self::assertSame([], $this->listIris($landApiKey, '/api/seed_stocks'));
     }
 
     private function createSeedStock(Person $person): SeedStock

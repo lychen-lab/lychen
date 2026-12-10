@@ -131,6 +131,79 @@ export type FungusSpeciesJsonld = HydraItemBaseSchema & {
     code?: string | null;
 };
 
+/**
+ * The API representation of a Harvest entity.
+ *
+ * A harvest belongs to the owner of its log's zone: a person only reaches the harvests of their
+ * own logs (MushroomLogChildOwnerExtension), another person's answers 404. The log is exposed and
+ * written by uuid, and cannot be changed once the harvest is created. Creating one is refused
+ * (422) on a prepared or retired log, and moves an incubating log to fruiting
+ * (HarvestPostProcessor); a harvest can be edited and deleted whatever the log's state.
+ */
+export type HarvestHarvestPatchJsonMergePatch = {
+    harvestedAt?: string;
+    weightGrams?: number;
+    notes?: string | null;
+};
+
+/**
+ * The API representation of a Harvest entity.
+ *
+ * A harvest belongs to the owner of its log's zone: a person only reaches the harvests of their
+ * own logs (MushroomLogChildOwnerExtension), another person's answers 404. The log is exposed and
+ * written by uuid, and cannot be changed once the harvest is created. Creating one is refused
+ * (422) on a prepared or retired log, and moves an incubating log to fruiting
+ * (HarvestPostProcessor); a harvest can be edited and deleted whatever the log's state.
+ */
+export type HarvestHarvestPost = {
+    mushroomLog: string;
+    harvestedAt: string;
+    weightGrams: number;
+    notes?: string | null;
+};
+
+/**
+ * The API representation of a Harvest entity.
+ *
+ * A harvest belongs to the owner of its log's zone: a person only reaches the harvests of their
+ * own logs (MushroomLogChildOwnerExtension), another person's answers 404. The log is exposed and
+ * written by uuid, and cannot be changed once the harvest is created. Creating one is refused
+ * (422) on a prepared or retired log, and moves an incubating log to fruiting
+ * (HarvestPostProcessor); a harvest can be edited and deleted whatever the log's state.
+ */
+export type HarvestJsonld = HydraItemBaseSchema & {
+    /**
+     * ManyToOne: the uuid of the harvested mushroom log.
+     */
+    mushroomLog?: string | null;
+    harvestedAt?: string | null;
+    weightGrams?: number | null;
+    notes?: string | null;
+    uuid?: string | null;
+    createdAt?: string | null;
+    updatedAt?: string | null;
+};
+
+/**
+ * The current person's harvests, totalled by one group (HarvestStatProvider): computed on each
+ * request, never stored. `groupBy` is required; `from` and `to` are days (YYYY-MM-DD), both
+ * inclusive, on the harvest day.
+ *
+ * `key` is the uuid of the log, strain, fungus species, wood species or zone, or the month
+ * (YYYY-MM). `label` is what the app shows: the log's label, the strain's or the zone's name, the
+ * species' code (the app translates it), or the month again. The harvests of a log without a strain
+ * (not inoculated) or without a wood species add up in one group whose key and label are null.
+ *
+ * Sorted by totalGrams descending, by month ascending for `month`. Not paginated: there is one
+ * group per log at most.
+ */
+export type HarvestStatJsonld = HydraItemBaseSchema & {
+    key?: string | null;
+    label?: string | null;
+    totalGrams?: number;
+    harvestCount?: number;
+};
+
 export type HydraCollectionBaseSchema = HydraCollectionBaseSchemaNoPagination & {
     view?: {
         '@id'?: string;
@@ -168,11 +241,238 @@ export type HydraItemBaseSchema = {
 };
 
 /**
+ * The API representation of an Inoculation entity.
+ *
+ * An inoculation belongs to the owner of its log's zone: a person only reaches the inoculations
+ * of their own logs (MushroomLogChildOwnerExtension), another person's answers 404. The log and the
+ * strain are exposed and written by uuid; the log cannot be changed once the inoculation is
+ * created. Creating one moves its log from prepared to incubating, deleting it moves the log
+ * back (InoculationPostProcessor, InoculationDeleteProcessor): 422 when the log's state does
+ * not allow it.
+ */
+export type InoculationInoculationPatchJsonMergePatch = {
+    strain?: string;
+    inoculatedAt?: string;
+    method?: string;
+    quantity?: number | null;
+    notes?: string | null;
+};
+
+/**
+ * The API representation of an Inoculation entity.
+ *
+ * An inoculation belongs to the owner of its log's zone: a person only reaches the inoculations
+ * of their own logs (MushroomLogChildOwnerExtension), another person's answers 404. The log and the
+ * strain are exposed and written by uuid; the log cannot be changed once the inoculation is
+ * created. Creating one moves its log from prepared to incubating, deleting it moves the log
+ * back (InoculationPostProcessor, InoculationDeleteProcessor): 422 when the log's state does
+ * not allow it.
+ */
+export type InoculationInoculationPost = {
+    mushroomLog: string;
+    strain: string;
+    inoculatedAt: string;
+    method: string;
+    quantity?: number | null;
+    notes?: string | null;
+};
+
+/**
+ * The API representation of an Inoculation entity.
+ *
+ * An inoculation belongs to the owner of its log's zone: a person only reaches the inoculations
+ * of their own logs (MushroomLogChildOwnerExtension), another person's answers 404. The log and the
+ * strain are exposed and written by uuid; the log cannot be changed once the inoculation is
+ * created. Creating one moves its log from prepared to incubating, deleting it moves the log
+ * back (InoculationPostProcessor, InoculationDeleteProcessor): 422 when the log's state does
+ * not allow it.
+ */
+export type InoculationJsonld = HydraItemBaseSchema & {
+    /**
+     * OneToOne: the uuid of the inoculated mushroom log.
+     */
+    mushroomLog?: string | null;
+    /**
+     * ManyToOne: the uuid of the strain.
+     */
+    strain?: string | null;
+    inoculatedAt?: string | null;
+    method?: string | null;
+    quantity?: number | null;
+    notes?: string | null;
+    uuid?: string | null;
+    createdAt?: string | null;
+    updatedAt?: string | null;
+};
+
+/**
+ * The API representation of a JournalEntry entity.
+ *
+ * An entry belongs to the owner of its log's zone: a person only reaches the entries of their
+ * own logs (MushroomLogChildOwnerExtension), another person's entry answers 404. The log is
+ * exposed and written by uuid, and neither it nor the kind can be changed once the entry is
+ * created. A `state_change` entry is read-only: it can be neither created, changed nor deleted
+ * (JournalEntryDeleteProcessor for the deletion).
+ */
+export type JournalEntryJournalEntryPatchJsonMergePatch = {
+    occurredAt?: string;
+    text?: string | null;
+    /**
+     * Never accepted: the kind of an entry cannot be changed (422).
+     */
+    kind?: string | null;
+};
+
+/**
+ * The API representation of a JournalEntry entity.
+ *
+ * An entry belongs to the owner of its log's zone: a person only reaches the entries of their
+ * own logs (MushroomLogChildOwnerExtension), another person's entry answers 404. The log is
+ * exposed and written by uuid, and neither it nor the kind can be changed once the entry is
+ * created. A `state_change` entry is read-only: it can be neither created, changed nor deleted
+ * (JournalEntryDeleteProcessor for the deletion).
+ */
+export type JournalEntryJournalEntryPost = {
+    mushroomLog: string;
+    occurredAt?: string;
+    kind: string;
+    text?: string | null;
+};
+
+/**
+ * The API representation of a JournalEntry entity.
+ *
+ * An entry belongs to the owner of its log's zone: a person only reaches the entries of their
+ * own logs (MushroomLogChildOwnerExtension), another person's entry answers 404. The log is
+ * exposed and written by uuid, and neither it nor the kind can be changed once the entry is
+ * created. A `state_change` entry is read-only: it can be neither created, changed nor deleted
+ * (JournalEntryDeleteProcessor for the deletion).
+ */
+export type JournalEntryJsonld = HydraItemBaseSchema & {
+    /**
+     * ManyToOne: the uuid of the entry's mushroom log.
+     */
+    mushroomLog?: string | null;
+    occurredAt?: string | null;
+    kind?: string | null;
+    text?: string | null;
+    uuid?: string | null;
+    createdAt?: string | null;
+    updatedAt?: string | null;
+};
+
+/**
+ * The API representation of a MushroomLog entity.
+ *
+ * A log belongs to the owner of its zone: a person only reaches the logs of their own zones
+ * (MushroomLogOwnerExtension), another person's log answers 404. The zone and the wood species
+ * are exposed and written by uuid. Its inoculation and that inoculation's strain are exposed by
+ * uuid, read-only: POST and DELETE /api/inoculations create and delete the inoculation.
+ *
+ * The state is read-only: MushroomLogWorkflow moves it. Its exposed transitions are one PATCH
+ * each, with no body (/api/mushroom_logs/{uuid}/start_fruiting, /retire), handled by lychen/api's
+ * WorkflowTransitionProcessor: 200 with the log, or 409 when its state does not allow it.
+ *
+ * totalHarvestedGrams and harvestCount are read-only, computed on each read from the log's
+ * harvests (MushroomLogProvider, the provider of every operation that reads a log): 0 and 0
+ * without harvests.
+ */
+export type MushroomLogMushroomLogPatchJsonMergePatch = {
+    zone?: string;
+    label?: string;
+    woodSpecies?: string | null;
+    cutAt?: string | null;
+    diameterCm?: number | null;
+    lengthCm?: number | null;
+    notes?: string | null;
+};
+
+/**
+ * The API representation of a MushroomLog entity.
+ *
+ * A log belongs to the owner of its zone: a person only reaches the logs of their own zones
+ * (MushroomLogOwnerExtension), another person's log answers 404. The zone and the wood species
+ * are exposed and written by uuid. Its inoculation and that inoculation's strain are exposed by
+ * uuid, read-only: POST and DELETE /api/inoculations create and delete the inoculation.
+ *
+ * The state is read-only: MushroomLogWorkflow moves it. Its exposed transitions are one PATCH
+ * each, with no body (/api/mushroom_logs/{uuid}/start_fruiting, /retire), handled by lychen/api's
+ * WorkflowTransitionProcessor: 200 with the log, or 409 when its state does not allow it.
+ *
+ * totalHarvestedGrams and harvestCount are read-only, computed on each read from the log's
+ * harvests (MushroomLogProvider, the provider of every operation that reads a log): 0 and 0
+ * without harvests.
+ */
+export type MushroomLogMushroomLogPost = {
+    zone: string;
+    label: string;
+    woodSpecies?: string | null;
+    cutAt?: string | null;
+    diameterCm?: number | null;
+    lengthCm?: number | null;
+    notes?: string | null;
+};
+
+/**
+ * The API representation of a MushroomLog entity.
+ *
+ * A log belongs to the owner of its zone: a person only reaches the logs of their own zones
+ * (MushroomLogOwnerExtension), another person's log answers 404. The zone and the wood species
+ * are exposed and written by uuid. Its inoculation and that inoculation's strain are exposed by
+ * uuid, read-only: POST and DELETE /api/inoculations create and delete the inoculation.
+ *
+ * The state is read-only: MushroomLogWorkflow moves it. Its exposed transitions are one PATCH
+ * each, with no body (/api/mushroom_logs/{uuid}/start_fruiting, /retire), handled by lychen/api's
+ * WorkflowTransitionProcessor: 200 with the log, or 409 when its state does not allow it.
+ *
+ * totalHarvestedGrams and harvestCount are read-only, computed on each read from the log's
+ * harvests (MushroomLogProvider, the provider of every operation that reads a log): 0 and 0
+ * without harvests.
+ */
+export type MushroomLogJsonld = HydraItemBaseSchema & {
+    label?: string | null;
+    cutAt?: string | null;
+    diameterCm?: number | null;
+    lengthCm?: number | null;
+    notes?: string | null;
+    state?: string | null;
+    /**
+     * ManyToOne: the uuid of the log's zone.
+     */
+    zone?: string | null;
+    /**
+     * ManyToOne: the uuid of the log's wood species, if known.
+     */
+    woodSpecies?: string | null;
+    /**
+     * OneToOne: the uuid of the log's inoculation, null until it is inoculated. Read-only:
+     * POST /api/inoculations creates it.
+     */
+    inoculation?: string | null;
+    /**
+     * The uuid of the strain of the log's inoculation, null until it is inoculated. Read-only.
+     */
+    strain?: string | null;
+    /**
+     * The sum of the weights of the log's harvests, in grams. Read-only.
+     */
+    totalHarvestedGrams?: number;
+    /**
+     * The number of the log's harvests. Read-only.
+     */
+    harvestCount?: number;
+    uuid?: string | null;
+    createdAt?: string | null;
+    updatedAt?: string | null;
+};
+
+/**
  * The API representation of a Strain entity.
  *
  * A person only reaches their own strains (StrainOwnerExtension): another person's answers
  * 404. The owner is the person who creates the strain (StrainLinkOwnerListener), never part
- * of an input. The fungus species is exposed and written by uuid, as Flora's relations.
+ * of an input. The fungus species is exposed and written by uuid, as Flora's relations. A strain
+ * that an inoculation uses cannot be deleted (StrainDeleteProcessor).
  */
 export type StrainStrainPatchJsonMergePatch = {
     fungusSpecies?: string;
@@ -186,7 +486,8 @@ export type StrainStrainPatchJsonMergePatch = {
  *
  * A person only reaches their own strains (StrainOwnerExtension): another person's answers
  * 404. The owner is the person who creates the strain (StrainLinkOwnerListener), never part
- * of an input. The fungus species is exposed and written by uuid, as Flora's relations.
+ * of an input. The fungus species is exposed and written by uuid, as Flora's relations. A strain
+ * that an inoculation uses cannot be deleted (StrainDeleteProcessor).
  */
 export type StrainStrainPost = {
     fungusSpecies: string;
@@ -200,7 +501,8 @@ export type StrainStrainPost = {
  *
  * A person only reaches their own strains (StrainOwnerExtension): another person's answers
  * 404. The owner is the person who creates the strain (StrainLinkOwnerListener), never part
- * of an input. The fungus species is exposed and written by uuid, as Flora's relations.
+ * of an input. The fungus species is exposed and written by uuid, as Flora's relations. A strain
+ * that an inoculation uses cannot be deleted (StrainDeleteProcessor).
  */
 export type StrainJsonld = HydraItemBaseSchema & {
     name?: string | null;
@@ -229,7 +531,7 @@ export type WoodSpeciesJsonld = HydraItemBaseSchema & {
  *
  * A person only reaches their own zones (ZoneOwnerExtension): another person's answers
  * 404. The owner is the person who creates the zone (ZoneLinkOwnerListener), never part
- * of an input.
+ * of an input. A zone that still holds mushroom logs cannot be deleted (ZoneDeleteProcessor).
  */
 export type ZoneZonePatchJsonMergePatch = {
     name?: string;
@@ -241,7 +543,7 @@ export type ZoneZonePatchJsonMergePatch = {
  *
  * A person only reaches their own zones (ZoneOwnerExtension): another person's answers
  * 404. The owner is the person who creates the zone (ZoneLinkOwnerListener), never part
- * of an input.
+ * of an input. A zone that still holds mushroom logs cannot be deleted (ZoneDeleteProcessor).
  */
 export type ZoneZonePost = {
     name: string;
@@ -253,7 +555,7 @@ export type ZoneZonePost = {
  *
  * A person only reaches their own zones (ZoneOwnerExtension): another person's answers
  * 404. The owner is the person who creates the zone (ZoneLinkOwnerListener), never part
- * of an input.
+ * of an input. A zone that still holds mushroom logs cannot be deleted (ZoneDeleteProcessor).
  */
 export type ZoneJsonld = HydraItemBaseSchema & {
     name?: string | null;
@@ -399,6 +701,869 @@ export type ApiFungusSpeciesUuidGetResponses = {
 };
 
 export type ApiFungusSpeciesUuidGetResponse = ApiFungusSpeciesUuidGetResponses[keyof ApiFungusSpeciesUuidGetResponses];
+
+export type ApiHarvestsGetCollectionData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * The collection page number
+         */
+        page?: number;
+        /**
+         * The number of items per page
+         */
+        itemsPerPage?: number;
+        /**
+         * Enable or disable pagination
+         */
+        pagination?: boolean;
+        /**
+         * Filter by mushroom log uuid
+         */
+        mushroomLog?: string;
+        /**
+         * Filter by mushroom log uuid
+         */
+        'mushroomLog[]'?: Array<string>;
+        /**
+         * Filter by harvest day
+         */
+        'harvestedAt[after]'?: string;
+        /**
+         * Filter by harvest day
+         */
+        'harvestedAt[before]'?: string;
+        /**
+         * Filter by harvest day
+         */
+        'harvestedAt[strictly_after]'?: string;
+        /**
+         * Filter by harvest day
+         */
+        'harvestedAt[strictly_before]'?: string;
+    };
+    url: '/api/harvests';
+};
+
+export type ApiHarvestsGetCollectionResponses = {
+    /**
+     * Harvest.jsonld collection.
+     */
+    200: HydraCollectionBaseSchema & {
+        member: Array<HarvestJsonld>;
+    };
+};
+
+export type ApiHarvestsGetCollectionResponse = ApiHarvestsGetCollectionResponses[keyof ApiHarvestsGetCollectionResponses];
+
+export type ApiHarvestsPostData = {
+    /**
+     * The new Harvest resource
+     */
+    body: HarvestHarvestPost;
+    path?: never;
+    query?: never;
+    url: '/api/harvests';
+};
+
+export type ApiHarvestsPostErrors = {
+    /**
+     * Invalid input
+     */
+    400: ErrorJsonld;
+    /**
+     * An error occurred
+     */
+    422: ConstraintViolationJsonld;
+};
+
+export type ApiHarvestsPostError = ApiHarvestsPostErrors[keyof ApiHarvestsPostErrors];
+
+export type ApiHarvestsPostResponses = {
+    /**
+     * Harvest resource created
+     */
+    201: HarvestJsonld;
+};
+
+export type ApiHarvestsPostResponse = ApiHarvestsPostResponses[keyof ApiHarvestsPostResponses];
+
+export type ApiHarvestsUuidDeleteData = {
+    body?: never;
+    path: {
+        /**
+         * Harvest identifier
+         */
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/harvests/{uuid}';
+};
+
+export type ApiHarvestsUuidDeleteErrors = {
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+};
+
+export type ApiHarvestsUuidDeleteError = ApiHarvestsUuidDeleteErrors[keyof ApiHarvestsUuidDeleteErrors];
+
+export type ApiHarvestsUuidDeleteResponses = {
+    /**
+     * Harvest resource deleted
+     */
+    204: void;
+};
+
+export type ApiHarvestsUuidDeleteResponse = ApiHarvestsUuidDeleteResponses[keyof ApiHarvestsUuidDeleteResponses];
+
+export type ApiHarvestsUuidGetData = {
+    body?: never;
+    path: {
+        /**
+         * Harvest identifier
+         */
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/harvests/{uuid}';
+};
+
+export type ApiHarvestsUuidGetErrors = {
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+};
+
+export type ApiHarvestsUuidGetError = ApiHarvestsUuidGetErrors[keyof ApiHarvestsUuidGetErrors];
+
+export type ApiHarvestsUuidGetResponses = {
+    /**
+     * Harvest resource
+     */
+    200: HarvestJsonld;
+};
+
+export type ApiHarvestsUuidGetResponse = ApiHarvestsUuidGetResponses[keyof ApiHarvestsUuidGetResponses];
+
+export type ApiHarvestsUuidPatchData = {
+    /**
+     * The updated Harvest resource
+     */
+    body: HarvestHarvestPatchJsonMergePatch;
+    path: {
+        /**
+         * Harvest identifier
+         */
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/harvests/{uuid}';
+};
+
+export type ApiHarvestsUuidPatchErrors = {
+    /**
+     * Invalid input
+     */
+    400: ErrorJsonld;
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+    /**
+     * An error occurred
+     */
+    422: ConstraintViolationJsonld;
+};
+
+export type ApiHarvestsUuidPatchError = ApiHarvestsUuidPatchErrors[keyof ApiHarvestsUuidPatchErrors];
+
+export type ApiHarvestsUuidPatchResponses = {
+    /**
+     * Harvest resource updated
+     */
+    200: HarvestJsonld;
+};
+
+export type ApiHarvestsUuidPatchResponse = ApiHarvestsUuidPatchResponses[keyof ApiHarvestsUuidPatchResponses];
+
+export type ApiHarvestStatsGetCollectionData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * Enable or disable pagination
+         */
+        pagination?: boolean;
+        /**
+         * What the harvests are totalled by
+         */
+        groupBy: 'mushroomLog' | 'strain' | 'fungusSpecies' | 'woodSpecies' | 'zone' | 'month';
+        /**
+         * First harvest day, inclusive (YYYY-MM-DD)
+         */
+        from?: string;
+        /**
+         * Last harvest day, inclusive (YYYY-MM-DD)
+         */
+        to?: string;
+    };
+    url: '/api/harvest_stats';
+};
+
+export type ApiHarvestStatsGetCollectionResponses = {
+    /**
+     * HarvestStat.jsonld collection.
+     */
+    200: HydraCollectionBaseSchemaNoPagination & {
+        member: Array<HarvestStatJsonld>;
+    };
+};
+
+export type ApiHarvestStatsGetCollectionResponse = ApiHarvestStatsGetCollectionResponses[keyof ApiHarvestStatsGetCollectionResponses];
+
+export type ApiInoculationsGetCollectionData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * The collection page number
+         */
+        page?: number;
+        /**
+         * The number of items per page
+         */
+        itemsPerPage?: number;
+        /**
+         * Enable or disable pagination
+         */
+        pagination?: boolean;
+        /**
+         * Filter by mushroom log uuid
+         */
+        mushroomLog?: string;
+        /**
+         * Filter by mushroom log uuid
+         */
+        'mushroomLog[]'?: Array<string>;
+    };
+    url: '/api/inoculations';
+};
+
+export type ApiInoculationsGetCollectionResponses = {
+    /**
+     * Inoculation.jsonld collection.
+     */
+    200: HydraCollectionBaseSchema & {
+        member: Array<InoculationJsonld>;
+    };
+};
+
+export type ApiInoculationsGetCollectionResponse = ApiInoculationsGetCollectionResponses[keyof ApiInoculationsGetCollectionResponses];
+
+export type ApiInoculationsPostData = {
+    /**
+     * The new Inoculation resource
+     */
+    body: InoculationInoculationPost;
+    path?: never;
+    query?: never;
+    url: '/api/inoculations';
+};
+
+export type ApiInoculationsPostErrors = {
+    /**
+     * Invalid input
+     */
+    400: ErrorJsonld;
+    /**
+     * An error occurred
+     */
+    422: ConstraintViolationJsonld;
+};
+
+export type ApiInoculationsPostError = ApiInoculationsPostErrors[keyof ApiInoculationsPostErrors];
+
+export type ApiInoculationsPostResponses = {
+    /**
+     * Inoculation resource created
+     */
+    201: InoculationJsonld;
+};
+
+export type ApiInoculationsPostResponse = ApiInoculationsPostResponses[keyof ApiInoculationsPostResponses];
+
+export type ApiInoculationsUuidDeleteData = {
+    body?: never;
+    path: {
+        /**
+         * Inoculation identifier
+         */
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/inoculations/{uuid}';
+};
+
+export type ApiInoculationsUuidDeleteErrors = {
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+};
+
+export type ApiInoculationsUuidDeleteError = ApiInoculationsUuidDeleteErrors[keyof ApiInoculationsUuidDeleteErrors];
+
+export type ApiInoculationsUuidDeleteResponses = {
+    /**
+     * Inoculation resource deleted
+     */
+    204: void;
+};
+
+export type ApiInoculationsUuidDeleteResponse = ApiInoculationsUuidDeleteResponses[keyof ApiInoculationsUuidDeleteResponses];
+
+export type ApiInoculationsUuidGetData = {
+    body?: never;
+    path: {
+        /**
+         * Inoculation identifier
+         */
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/inoculations/{uuid}';
+};
+
+export type ApiInoculationsUuidGetErrors = {
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+};
+
+export type ApiInoculationsUuidGetError = ApiInoculationsUuidGetErrors[keyof ApiInoculationsUuidGetErrors];
+
+export type ApiInoculationsUuidGetResponses = {
+    /**
+     * Inoculation resource
+     */
+    200: InoculationJsonld;
+};
+
+export type ApiInoculationsUuidGetResponse = ApiInoculationsUuidGetResponses[keyof ApiInoculationsUuidGetResponses];
+
+export type ApiInoculationsUuidPatchData = {
+    /**
+     * The updated Inoculation resource
+     */
+    body: InoculationInoculationPatchJsonMergePatch;
+    path: {
+        /**
+         * Inoculation identifier
+         */
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/inoculations/{uuid}';
+};
+
+export type ApiInoculationsUuidPatchErrors = {
+    /**
+     * Invalid input
+     */
+    400: ErrorJsonld;
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+    /**
+     * An error occurred
+     */
+    422: ConstraintViolationJsonld;
+};
+
+export type ApiInoculationsUuidPatchError = ApiInoculationsUuidPatchErrors[keyof ApiInoculationsUuidPatchErrors];
+
+export type ApiInoculationsUuidPatchResponses = {
+    /**
+     * Inoculation resource updated
+     */
+    200: InoculationJsonld;
+};
+
+export type ApiInoculationsUuidPatchResponse = ApiInoculationsUuidPatchResponses[keyof ApiInoculationsUuidPatchResponses];
+
+export type ApiJournalEntriesGetCollectionData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * The collection page number
+         */
+        page?: number;
+        /**
+         * The number of items per page
+         */
+        itemsPerPage?: number;
+        /**
+         * Enable or disable pagination
+         */
+        pagination?: boolean;
+        /**
+         * Filter by mushroom log uuid
+         */
+        mushroomLog?: string;
+        /**
+         * Filter by mushroom log uuid
+         */
+        'mushroomLog[]'?: Array<string>;
+        /**
+         * Filter by kind
+         */
+        kind?: string;
+        /**
+         * Filter by kind
+         */
+        'kind[]'?: Array<string>;
+    };
+    url: '/api/journal_entries';
+};
+
+export type ApiJournalEntriesGetCollectionResponses = {
+    /**
+     * JournalEntry.jsonld collection.
+     */
+    200: HydraCollectionBaseSchema & {
+        member: Array<JournalEntryJsonld>;
+    };
+};
+
+export type ApiJournalEntriesGetCollectionResponse = ApiJournalEntriesGetCollectionResponses[keyof ApiJournalEntriesGetCollectionResponses];
+
+export type ApiJournalEntriesPostData = {
+    /**
+     * The new JournalEntry resource
+     */
+    body: JournalEntryJournalEntryPost;
+    path?: never;
+    query?: never;
+    url: '/api/journal_entries';
+};
+
+export type ApiJournalEntriesPostErrors = {
+    /**
+     * Invalid input
+     */
+    400: ErrorJsonld;
+    /**
+     * An error occurred
+     */
+    422: ConstraintViolationJsonld;
+};
+
+export type ApiJournalEntriesPostError = ApiJournalEntriesPostErrors[keyof ApiJournalEntriesPostErrors];
+
+export type ApiJournalEntriesPostResponses = {
+    /**
+     * JournalEntry resource created
+     */
+    201: JournalEntryJsonld;
+};
+
+export type ApiJournalEntriesPostResponse = ApiJournalEntriesPostResponses[keyof ApiJournalEntriesPostResponses];
+
+export type ApiJournalEntriesUuidDeleteData = {
+    body?: never;
+    path: {
+        /**
+         * JournalEntry identifier
+         */
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/journal_entries/{uuid}';
+};
+
+export type ApiJournalEntriesUuidDeleteErrors = {
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+};
+
+export type ApiJournalEntriesUuidDeleteError = ApiJournalEntriesUuidDeleteErrors[keyof ApiJournalEntriesUuidDeleteErrors];
+
+export type ApiJournalEntriesUuidDeleteResponses = {
+    /**
+     * JournalEntry resource deleted
+     */
+    204: void;
+};
+
+export type ApiJournalEntriesUuidDeleteResponse = ApiJournalEntriesUuidDeleteResponses[keyof ApiJournalEntriesUuidDeleteResponses];
+
+export type ApiJournalEntriesUuidGetData = {
+    body?: never;
+    path: {
+        /**
+         * JournalEntry identifier
+         */
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/journal_entries/{uuid}';
+};
+
+export type ApiJournalEntriesUuidGetErrors = {
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+};
+
+export type ApiJournalEntriesUuidGetError = ApiJournalEntriesUuidGetErrors[keyof ApiJournalEntriesUuidGetErrors];
+
+export type ApiJournalEntriesUuidGetResponses = {
+    /**
+     * JournalEntry resource
+     */
+    200: JournalEntryJsonld;
+};
+
+export type ApiJournalEntriesUuidGetResponse = ApiJournalEntriesUuidGetResponses[keyof ApiJournalEntriesUuidGetResponses];
+
+export type ApiJournalEntriesUuidPatchData = {
+    /**
+     * The updated JournalEntry resource
+     */
+    body: JournalEntryJournalEntryPatchJsonMergePatch;
+    path: {
+        /**
+         * JournalEntry identifier
+         */
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/journal_entries/{uuid}';
+};
+
+export type ApiJournalEntriesUuidPatchErrors = {
+    /**
+     * Invalid input
+     */
+    400: ErrorJsonld;
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+    /**
+     * An error occurred
+     */
+    422: ConstraintViolationJsonld;
+};
+
+export type ApiJournalEntriesUuidPatchError = ApiJournalEntriesUuidPatchErrors[keyof ApiJournalEntriesUuidPatchErrors];
+
+export type ApiJournalEntriesUuidPatchResponses = {
+    /**
+     * JournalEntry resource updated
+     */
+    200: JournalEntryJsonld;
+};
+
+export type ApiJournalEntriesUuidPatchResponse = ApiJournalEntriesUuidPatchResponses[keyof ApiJournalEntriesUuidPatchResponses];
+
+export type ApiMushroomLogsGetCollectionData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * The collection page number
+         */
+        page?: number;
+        /**
+         * The number of items per page
+         */
+        itemsPerPage?: number;
+        /**
+         * Enable or disable pagination
+         */
+        pagination?: boolean;
+        /**
+         * Filter by zone uuid
+         */
+        zone?: string;
+        /**
+         * Filter by zone uuid
+         */
+        'zone[]'?: Array<string>;
+        /**
+         * Filter by wood species uuid
+         */
+        woodSpecies?: string;
+        /**
+         * Filter by wood species uuid
+         */
+        'woodSpecies[]'?: Array<string>;
+        /**
+         * Filter by the strain uuid of the inoculation
+         */
+        'inoculation.strain'?: string;
+        /**
+         * Filter by the strain uuid of the inoculation
+         */
+        'inoculation.strain[]'?: Array<string>;
+        /**
+         * Filter by the fungus species uuid of the inoculation's strain
+         */
+        'inoculation.strain.fungusSpecies'?: string;
+        /**
+         * Filter by the fungus species uuid of the inoculation's strain
+         */
+        'inoculation.strain.fungusSpecies[]'?: Array<string>;
+        /**
+         * Filter by state
+         */
+        state?: string;
+        /**
+         * Filter by state
+         */
+        'state[]'?: Array<string>;
+        /**
+         * Search in the label
+         */
+        label?: string;
+        /**
+         * Search in the label
+         */
+        'label[]'?: Array<string>;
+    };
+    url: '/api/mushroom_logs';
+};
+
+export type ApiMushroomLogsGetCollectionResponses = {
+    /**
+     * MushroomLog.jsonld collection.
+     */
+    200: HydraCollectionBaseSchema & {
+        member: Array<MushroomLogJsonld>;
+    };
+};
+
+export type ApiMushroomLogsGetCollectionResponse = ApiMushroomLogsGetCollectionResponses[keyof ApiMushroomLogsGetCollectionResponses];
+
+export type ApiMushroomLogsPostData = {
+    /**
+     * The new MushroomLog resource
+     */
+    body: MushroomLogMushroomLogPost;
+    path?: never;
+    query?: never;
+    url: '/api/mushroom_logs';
+};
+
+export type ApiMushroomLogsPostErrors = {
+    /**
+     * Invalid input
+     */
+    400: ErrorJsonld;
+    /**
+     * An error occurred
+     */
+    422: ConstraintViolationJsonld;
+};
+
+export type ApiMushroomLogsPostError = ApiMushroomLogsPostErrors[keyof ApiMushroomLogsPostErrors];
+
+export type ApiMushroomLogsPostResponses = {
+    /**
+     * MushroomLog resource created
+     */
+    201: MushroomLogJsonld;
+};
+
+export type ApiMushroomLogsPostResponse = ApiMushroomLogsPostResponses[keyof ApiMushroomLogsPostResponses];
+
+export type ApiMushroomLogsUuidDeleteData = {
+    body?: never;
+    path: {
+        /**
+         * MushroomLog identifier
+         */
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/mushroom_logs/{uuid}';
+};
+
+export type ApiMushroomLogsUuidDeleteErrors = {
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+};
+
+export type ApiMushroomLogsUuidDeleteError = ApiMushroomLogsUuidDeleteErrors[keyof ApiMushroomLogsUuidDeleteErrors];
+
+export type ApiMushroomLogsUuidDeleteResponses = {
+    /**
+     * MushroomLog resource deleted
+     */
+    204: void;
+};
+
+export type ApiMushroomLogsUuidDeleteResponse = ApiMushroomLogsUuidDeleteResponses[keyof ApiMushroomLogsUuidDeleteResponses];
+
+export type ApiMushroomLogsUuidGetData = {
+    body?: never;
+    path: {
+        /**
+         * MushroomLog identifier
+         */
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/mushroom_logs/{uuid}';
+};
+
+export type ApiMushroomLogsUuidGetErrors = {
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+};
+
+export type ApiMushroomLogsUuidGetError = ApiMushroomLogsUuidGetErrors[keyof ApiMushroomLogsUuidGetErrors];
+
+export type ApiMushroomLogsUuidGetResponses = {
+    /**
+     * MushroomLog resource
+     */
+    200: MushroomLogJsonld;
+};
+
+export type ApiMushroomLogsUuidGetResponse = ApiMushroomLogsUuidGetResponses[keyof ApiMushroomLogsUuidGetResponses];
+
+export type ApiMushroomLogsUuidPatchData = {
+    /**
+     * The updated MushroomLog resource
+     */
+    body: MushroomLogMushroomLogPatchJsonMergePatch;
+    path: {
+        /**
+         * MushroomLog identifier
+         */
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/mushroom_logs/{uuid}';
+};
+
+export type ApiMushroomLogsUuidPatchErrors = {
+    /**
+     * Invalid input
+     */
+    400: ErrorJsonld;
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+    /**
+     * An error occurred
+     */
+    422: ConstraintViolationJsonld;
+};
+
+export type ApiMushroomLogsUuidPatchError = ApiMushroomLogsUuidPatchErrors[keyof ApiMushroomLogsUuidPatchErrors];
+
+export type ApiMushroomLogsUuidPatchResponses = {
+    /**
+     * MushroomLog resource updated
+     */
+    200: MushroomLogJsonld;
+};
+
+export type ApiMushroomLogsUuidPatchResponse = ApiMushroomLogsUuidPatchResponses[keyof ApiMushroomLogsUuidPatchResponses];
+
+export type ApiMushroomLogsUuidretirePatchData = {
+    body?: never;
+    path: {
+        /**
+         * MushroomLog identifier
+         */
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/mushroom_logs/{uuid}/retire';
+};
+
+export type ApiMushroomLogsUuidretirePatchErrors = {
+    /**
+     * Invalid input
+     */
+    400: ErrorJsonld;
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+    /**
+     * An error occurred
+     */
+    422: ConstraintViolationJsonld;
+};
+
+export type ApiMushroomLogsUuidretirePatchError = ApiMushroomLogsUuidretirePatchErrors[keyof ApiMushroomLogsUuidretirePatchErrors];
+
+export type ApiMushroomLogsUuidretirePatchResponses = {
+    /**
+     * MushroomLog resource updated
+     */
+    200: MushroomLogJsonld;
+};
+
+export type ApiMushroomLogsUuidretirePatchResponse = ApiMushroomLogsUuidretirePatchResponses[keyof ApiMushroomLogsUuidretirePatchResponses];
+
+export type ApiMushroomLogsUuidstartFruitingPatchData = {
+    body?: never;
+    path: {
+        /**
+         * MushroomLog identifier
+         */
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/mushroom_logs/{uuid}/start_fruiting';
+};
+
+export type ApiMushroomLogsUuidstartFruitingPatchErrors = {
+    /**
+     * Invalid input
+     */
+    400: ErrorJsonld;
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+    /**
+     * An error occurred
+     */
+    422: ConstraintViolationJsonld;
+};
+
+export type ApiMushroomLogsUuidstartFruitingPatchError = ApiMushroomLogsUuidstartFruitingPatchErrors[keyof ApiMushroomLogsUuidstartFruitingPatchErrors];
+
+export type ApiMushroomLogsUuidstartFruitingPatchResponses = {
+    /**
+     * MushroomLog resource updated
+     */
+    200: MushroomLogJsonld;
+};
+
+export type ApiMushroomLogsUuidstartFruitingPatchResponse = ApiMushroomLogsUuidstartFruitingPatchResponses[keyof ApiMushroomLogsUuidstartFruitingPatchResponses];
 
 export type ApiStrainsGetCollectionData = {
     body?: never;

@@ -3,7 +3,11 @@
 # between the SDK's types and the front's models (libs/typescript/front-model-business).
 dependsOn:
   - typescript-api-client
+  - typescript-api-mapping
+  - typescript-front-model-business
+  - typescript-myko
   - typescript-myko-api-sdk
+  - vue-api-query
   - vue-zitadel
 id: vue-myko-api
 language: typescript

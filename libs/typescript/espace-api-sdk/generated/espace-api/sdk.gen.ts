@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { ApiAreaActivitiesGetCollectionData, ApiAreaActivitiesGetCollectionResponses, ApiAreaActivitiesPostData, ApiAreaActivitiesPostErrors, ApiAreaActivitiesPostResponses, ApiAreaActivitiesUuidDeleteData, ApiAreaActivitiesUuidDeleteErrors, ApiAreaActivitiesUuidDeleteResponses, ApiAreaActivitiesUuidGetData, ApiAreaActivitiesUuidGetErrors, ApiAreaActivitiesUuidGetResponses, ApiAreaActivitiesUuidPatchData, ApiAreaActivitiesUuidPatchErrors, ApiAreaActivitiesUuidPatchResponses, ApiAreaProposalsGetCollectionData, ApiAreaProposalsGetCollectionResponses, ApiAreaProposalsPostData, ApiAreaProposalsPostErrors, ApiAreaProposalsPostResponses, ApiAreaProposalsUuidarchivePatchData, ApiAreaProposalsUuidarchivePatchErrors, ApiAreaProposalsUuidarchivePatchResponses, ApiAreaProposalsUuidDeleteData, ApiAreaProposalsUuidDeleteErrors, ApiAreaProposalsUuidDeleteResponses, ApiAreaProposalsUuidGetData, ApiAreaProposalsUuidGetErrors, ApiAreaProposalsUuidGetResponses, ApiAreaProposalsUuidPatchData, ApiAreaProposalsUuidPatchErrors, ApiAreaProposalsUuidPatchResponses, ApiAreaProposalsUuidpublishPatchData, ApiAreaProposalsUuidpublishPatchErrors, ApiAreaProposalsUuidpublishPatchResponses, ApiAreaProposalsUuidrejectPatchData, ApiAreaProposalsUuidrejectPatchErrors, ApiAreaProposalsUuidrejectPatchResponses, ApiAreaProposalsUuidsubmitPatchData, ApiAreaProposalsUuidsubmitPatchErrors, ApiAreaProposalsUuidsubmitPatchResponses, ApiAreaProposalsUuidworkflowGetData, ApiAreaProposalsUuidworkflowGetErrors, ApiAreaProposalsUuidworkflowGetResponses, ApiAreaRequestsGetCollectionData, ApiAreaRequestsGetCollectionResponses, ApiAreaRequestsPostData, ApiAreaRequestsPostErrors, ApiAreaRequestsPostResponses, ApiAreaRequestsUuidapprovePatchData, ApiAreaRequestsUuidapprovePatchErrors, ApiAreaRequestsUuidapprovePatchResponses, ApiAreaRequestsUuidarchivePatchData, ApiAreaRequestsUuidarchivePatchErrors, ApiAreaRequestsUuidarchivePatchResponses, ApiAreaRequestsUuidDeleteData, ApiAreaRequestsUuidDeleteErrors, ApiAreaRequestsUuidDeleteResponses, ApiAreaRequestsUuidGetData, ApiAreaRequestsUuidGetErrors, ApiAreaRequestsUuidGetResponses, ApiAreaRequestsUuidPatchData, ApiAreaRequestsUuidPatchErrors, ApiAreaRequestsUuidPatchResponses, ApiAreaRequestsUuidrejectPatchData, ApiAreaRequestsUuidrejectPatchErrors, ApiAreaRequestsUuidrejectPatchResponses, ApiAreaRequestsUuidsubmitPatchData, ApiAreaRequestsUuidsubmitPatchErrors, ApiAreaRequestsUuidsubmitPatchResponses, ApiAreaRequestsUuidworkflowGetData, ApiAreaRequestsUuidworkflowGetErrors, ApiAreaRequestsUuidworkflowGetResponses, ApiMercureSubscriptionGetData, ApiMercureSubscriptionGetErrors, ApiMercureSubscriptionGetResponses } from './types.gen';
+import type { ApiAreaActivitiesGetCollectionData, ApiAreaActivitiesGetCollectionResponses, ApiAreaActivitiesPostData, ApiAreaActivitiesPostErrors, ApiAreaActivitiesPostResponses, ApiAreaActivitiesUuidDeleteData, ApiAreaActivitiesUuidDeleteErrors, ApiAreaActivitiesUuidDeleteResponses, ApiAreaActivitiesUuidGetData, ApiAreaActivitiesUuidGetErrors, ApiAreaActivitiesUuidGetResponses, ApiAreaActivitiesUuidPatchData, ApiAreaActivitiesUuidPatchErrors, ApiAreaActivitiesUuidPatchResponses, ApiAreaProposalsGetCollectionData, ApiAreaProposalsGetCollectionResponses, ApiAreaProposalsplaceCountsGetData, ApiAreaProposalsplaceCountsGetErrors, ApiAreaProposalsplaceCountsGetResponses, ApiAreaProposalsPostData, ApiAreaProposalsPostErrors, ApiAreaProposalsPostResponses, ApiAreaProposalsUuidarchivePatchData, ApiAreaProposalsUuidarchivePatchErrors, ApiAreaProposalsUuidarchivePatchResponses, ApiAreaProposalsUuidDeleteData, ApiAreaProposalsUuidDeleteErrors, ApiAreaProposalsUuidDeleteResponses, ApiAreaProposalsUuidGetData, ApiAreaProposalsUuidGetErrors, ApiAreaProposalsUuidGetResponses, ApiAreaProposalsUuidPatchData, ApiAreaProposalsUuidPatchErrors, ApiAreaProposalsUuidPatchResponses, ApiAreaProposalsUuidpublishPatchData, ApiAreaProposalsUuidpublishPatchErrors, ApiAreaProposalsUuidpublishPatchResponses, ApiAreaProposalsUuidrejectPatchData, ApiAreaProposalsUuidrejectPatchErrors, ApiAreaProposalsUuidrejectPatchResponses, ApiAreaProposalsUuidsubmitPatchData, ApiAreaProposalsUuidsubmitPatchErrors, ApiAreaProposalsUuidsubmitPatchResponses, ApiAreaProposalsUuidworkflowMermaidGetData, ApiAreaProposalsUuidworkflowMermaidGetErrors, ApiAreaProposalsUuidworkflowMermaidGetResponses, ApiAreaRequestsGetCollectionData, ApiAreaRequestsGetCollectionResponses, ApiAreaRequestsPostData, ApiAreaRequestsPostErrors, ApiAreaRequestsPostResponses, ApiAreaRequestsUuidapprovePatchData, ApiAreaRequestsUuidapprovePatchErrors, ApiAreaRequestsUuidapprovePatchResponses, ApiAreaRequestsUuidarchivePatchData, ApiAreaRequestsUuidarchivePatchErrors, ApiAreaRequestsUuidarchivePatchResponses, ApiAreaRequestsUuidDeleteData, ApiAreaRequestsUuidDeleteErrors, ApiAreaRequestsUuidDeleteResponses, ApiAreaRequestsUuidGetData, ApiAreaRequestsUuidGetErrors, ApiAreaRequestsUuidGetResponses, ApiAreaRequestsUuidPatchData, ApiAreaRequestsUuidPatchErrors, ApiAreaRequestsUuidPatchResponses, ApiAreaRequestsUuidrejectPatchData, ApiAreaRequestsUuidrejectPatchErrors, ApiAreaRequestsUuidrejectPatchResponses, ApiAreaRequestsUuidsubmitPatchData, ApiAreaRequestsUuidsubmitPatchErrors, ApiAreaRequestsUuidsubmitPatchResponses, ApiAreaRequestsUuidworkflowMermaidGetData, ApiAreaRequestsUuidworkflowMermaidGetErrors, ApiAreaRequestsUuidworkflowMermaidGetResponses, ApiMercureSubscriptionGetData, ApiMercureSubscriptionGetErrors, ApiMercureSubscriptionGetResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -161,6 +161,19 @@ export class EspaceApi extends HeyApiClient {
     }
     
     /**
+     * Counts the AreaProposals the user may see by workflow place, under the filters of the collection.
+     *
+     * Counts the AreaProposals the user may see by workflow place, under the filters of the collection.
+     */
+    public apiAreaProposalsplaceCountsGet<ThrowOnError extends boolean = false>(options?: Options<ApiAreaProposalsplaceCountsGetData, ThrowOnError>): RequestResult<ApiAreaProposalsplaceCountsGetResponses, ApiAreaProposalsplaceCountsGetErrors, ThrowOnError> {
+        return (options?.client ?? this.client).get<ApiAreaProposalsplaceCountsGetResponses, ApiAreaProposalsplaceCountsGetErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/area_proposals/place_counts',
+            ...options
+        });
+    }
+    
+    /**
      * Removes the AreaProposal resource.
      *
      * Removes the AreaProposal resource.
@@ -264,10 +277,10 @@ export class EspaceApi extends HeyApiClient {
      *
      * Retrieves the Mermaid diagram of the AreaProposal workflow, current place outlined.
      */
-    public apiAreaProposalsUuidworkflowGet<ThrowOnError extends boolean = false>(options: Options<ApiAreaProposalsUuidworkflowGetData, ThrowOnError>): RequestResult<ApiAreaProposalsUuidworkflowGetResponses, ApiAreaProposalsUuidworkflowGetErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<ApiAreaProposalsUuidworkflowGetResponses, ApiAreaProposalsUuidworkflowGetErrors, ThrowOnError>({
+    public apiAreaProposalsUuidworkflowMermaidGet<ThrowOnError extends boolean = false>(options: Options<ApiAreaProposalsUuidworkflowMermaidGetData, ThrowOnError>): RequestResult<ApiAreaProposalsUuidworkflowMermaidGetResponses, ApiAreaProposalsUuidworkflowMermaidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiAreaProposalsUuidworkflowMermaidGetResponses, ApiAreaProposalsUuidworkflowMermaidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/area_proposals/{uuid}/workflow',
+            url: '/api/area_proposals/{uuid}/workflow_mermaid',
             ...options
         });
     }
@@ -406,10 +419,10 @@ export class EspaceApi extends HeyApiClient {
      *
      * Retrieves the Mermaid diagram of the AreaRequest workflow, current place outlined.
      */
-    public apiAreaRequestsUuidworkflowGet<ThrowOnError extends boolean = false>(options: Options<ApiAreaRequestsUuidworkflowGetData, ThrowOnError>): RequestResult<ApiAreaRequestsUuidworkflowGetResponses, ApiAreaRequestsUuidworkflowGetErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<ApiAreaRequestsUuidworkflowGetResponses, ApiAreaRequestsUuidworkflowGetErrors, ThrowOnError>({
+    public apiAreaRequestsUuidworkflowMermaidGet<ThrowOnError extends boolean = false>(options: Options<ApiAreaRequestsUuidworkflowMermaidGetData, ThrowOnError>): RequestResult<ApiAreaRequestsUuidworkflowMermaidGetResponses, ApiAreaRequestsUuidworkflowMermaidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiAreaRequestsUuidworkflowMermaidGetResponses, ApiAreaRequestsUuidworkflowMermaidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/area_requests/{uuid}/workflow',
+            url: '/api/area_requests/{uuid}/workflow_mermaid',
             ...options
         });
     }

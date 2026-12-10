@@ -4,11 +4,13 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { Auth } from '@/auth';
 import { SIGN_IN_SCREEN_ROUTE_META, installSignInScreenGuard } from '@/auth/signInGuard';
-import { MESSAGES } from '@/views/provisional/i18n';
-import { PROVISIONAL_ROUTES } from '@/views/provisional';
 
 import { ROUTE_NAME } from './routeNames';
 import { createRoutes } from './routes';
+
+// The home screen reads the zones through the API client, which takes its token from vue-zitadel:
+// a module that needs a browser (`window`) as soon as it is imported, and these tests run in Node.
+vi.mock('@lychen/vue-zitadel/getAccessToken', () => ({ getAccessToken: () => undefined }));
 
 function createTestAuth(isSignedIn = true): Auth {
   return {
@@ -56,7 +58,9 @@ describe('routes', () => {
     expect(createTestRouter().resolve(path).name).toBe(name);
   });
 
-  it('forwards a label QR code, /l/<uuid>, to the log page', async () => {
+  // The navigation loads the log page and all it imports, cold: about 4.5 s on a busy CI runner,
+  // so the default 5 s is not enough.
+  it('forwards a label QR code, /l/<uuid>, to the log page', { timeout: 20_000 }, async () => {
     const router = createTestRouter();
 
     await router.push('/l/6a1c-qr');
@@ -115,13 +119,4 @@ describe('routes', () => {
       },
     );
   });
-
-  it.each(Object.entries(MESSAGES).map(([locale, messages]) => [locale, messages.titles]))(
-    'gives every provisional screen a title in %s',
-    (_locale, titles) => {
-      for (const route of PROVISIONAL_ROUTES) {
-        expect(titles[route.name]).toBeTruthy();
-      }
-    },
-  );
 });

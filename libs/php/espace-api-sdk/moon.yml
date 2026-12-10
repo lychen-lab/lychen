@@ -1,0 +1,12 @@
+# The PHP SDK of espace-api, for the APIs that call it: tasks from
+# .moon/tasks/php-api-sdk.yml.
+id: lychen-php-espace-api-sdk
+language: php
+layer: library
+tags:
+  - api-sdk
+  - composer
+tasks:
+  generate-api:
+    deps:
+      - espace-api:export-openapi

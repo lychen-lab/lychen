@@ -19,17 +19,25 @@ $finder = (new PhpCsFixer\Finder())
         __DIR__.'/projects/*/api',
     ])
     // Matched by name at any depth, as vendor/ is by default: the APIs' QA
-    // tools and their vendor/, and Symfony's cache. Never add `packages` here,
-    // it would also drop config/packages/.
-    ->exclude(['tools', 'var'])
+    // tools and their vendor/, Symfony's cache, and the PHP SDKs' generated/
+    // (libs/php/<api>-api-sdk), which JanePHP rewrites as a whole. Never add
+    // `packages` here, it would also drop config/packages/.
+    ->exclude(['generated', 'tools', 'var'])
     // Relative to each directory above: an API's packages/, a copy of libs/php
     // (copy-packages), and its secrets vault (secrets:set), where the prod
     // decryption key lives.
     ->notPath(['#^packages/#', '#^config/secrets/#']);
 
+// Risky rules run only when named below: allowing them adds none of @Symfony:risky.
 return (new PhpCsFixer\Config())
+    ->setRiskyAllowed(true)
     ->setRules([
         '@Symfony' => true,
+        // PHPUnit's static methods (assertions, createStub()) are called with self::, the
+        // others with $this->. `newest` follows the APIs' PHPUnit (13), where the matchers
+        // (once(), never()…) are instance methods, which the default target (10.0) would
+        // still turn into self::.
+        'php_unit_test_case_static_method_calls' => ['call_type' => 'self', 'target' => 'newest'],
     ])
     ->setFinder($finder)
     ->setParallelConfig(PhpCsFixer\Runner\Parallel\ParallelConfigFactory::detect());

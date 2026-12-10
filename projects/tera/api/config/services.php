@@ -4,9 +4,17 @@ declare(strict_types=1);
 
 use App\Security\JWT\JWTDecoder;
 use App\Security\JWT\JWTEncoder;
+use App\Security\Service\BlameableActorProvider;
 use Aws\S3\S3Client;
+use Doctrine\ORM\Events;
+use Gedmo\Blameable\BlameableListener;
+use Gedmo\Mapping\Driver\AttributeReader;
+use Lychen\FloraApiSdk\Generated\Client as FloraClient;
 use Stripe\StripeClient;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
+
+use function Symfony\Component\DependencyInjection\Loader\Configurator\inline_service;
+use function Symfony\Component\DependencyInjection\Loader\Configurator\service;
 
 return static function (ContainerConfigurator $containerConfigurator): void {
     $parameters = $containerConfigurator->parameters();
@@ -46,6 +54,21 @@ return static function (ContainerConfigurator $containerConfigurator): void {
                 'version' => '2006-03-01',
             ],
         ]);
+
+    // Gedmo's extensions do nothing until their listener is registered. Blameable's is Gedmo's
+    // own, Loggable's is App\Doctrine\Listener\LoggableListener.
+    $services->set(BlameableListener::class)
+        ->call('setAnnotationReader', [inline_service(AttributeReader::class)])
+        ->call('setActorProvider', [service(BlameableActorProvider::class)])
+        ->tag('doctrine.event_listener', ['event' => Events::loadClassMetadata])
+        ->tag('doctrine.event_listener', ['event' => Events::prePersist])
+        ->tag('doctrine.event_listener', ['event' => Events::onFlush]);
+
+    // Flora's PHP SDK (lychen/flora-api-sdk), on the `flora.client` scoped client
+    // (framework.php): its base URI is FLORA_API_URL.
+    $services->set(FloraClient::class)
+        ->factory([FloraClient::class, 'create'])
+        ->args([service('flora.client')]);
 
     $services->set(StripeClient::class)
         ->args([

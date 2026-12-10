@@ -8,8 +8,12 @@ $schema: https://moonrepo.dev/schemas/tasks.json
 # Generation is manual: an API change does not regenerate its SDK, and
 # committing a regenerated SDK is what makes the frontends adopt the new
 # contract (docs/decouple-apis-from-frontends.md).
+#
+# The PHP SDKs (libs/php/<api>-api-sdk), for the calls between APIs, carry the
+# same tag and the same tasks, with JanePHP: php-api-sdk.yml.
 inheritedBy:
   tag: api-sdk
+  language: typescript
 tasks:
   generate-api:
     # From the input of openapi-ts.config.ts. The SDK of a monorepo API adds

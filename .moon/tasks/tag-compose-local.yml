@@ -10,9 +10,15 @@ tasks:
     # Shortcut to `up`, so `moon <project>:dev` works for local compose stacks.
     deps:
     - up
+  # Neither task may be cached: its effect lives in Docker, not in the files moon
+  # hashes, so a cache hit replays the last run's logs and starts or stops nothing.
   down:
     command: docker compose -p $project down
+    options:
+      cache: false
   up:
     command: docker compose -p $project up -d
     deps:
     - common-network:create-network
+    options:
+      cache: false

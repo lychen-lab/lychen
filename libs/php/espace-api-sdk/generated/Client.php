@@ -1,0 +1,440 @@
+<?php
+
+namespace Lychen\EspaceApiSdk\Generated;
+
+class Client extends \Lychen\EspaceApiSdk\Generated\Runtime\Client\Client
+{
+    /**
+     * Retrieves the collection of AreaActivity resources.
+     * @param array{
+     *    "page"?: int, //The collection page number
+     *    "itemsPerPage"?: int, //The number of items per page
+     *    "pagination"?: bool, //Enable or disable pagination
+     * } $queryParameters
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\ApiAreaActivitiesGetResponse200
+     */
+    public function apiAreaActivitiesGetCollection(array $queryParameters = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaActivitiesGetCollection($queryParameters));
+    }
+    /**
+     * Creates a AreaActivity resource.
+     * @param \Lychen\EspaceApiSdk\Generated\Model\AreaActivityAreaActivityPost $requestBody
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaActivitiesPostBadRequestException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaActivitiesPostUnprocessableEntityException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaActivityJsonld
+     */
+    public function apiAreaActivitiesPost(\Lychen\EspaceApiSdk\Generated\Model\AreaActivityAreaActivityPost $requestBody, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaActivitiesPost($requestBody, $accept));
+    }
+    /**
+     * Removes the AreaActivity resource.
+     * @param string $uuid AreaActivity identifier
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaActivitiesUuidDeleteNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return null
+     */
+    public function apiAreaActivitiesUuidDelete(string $uuid, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaActivitiesUuidDelete($uuid, $accept));
+    }
+    /**
+     * Retrieves a AreaActivity resource.
+     * @param string $uuid AreaActivity identifier
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaActivitiesUuidGetNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaActivityJsonld
+     */
+    public function apiAreaActivitiesUuidGet(string $uuid, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaActivitiesUuidGet($uuid, $accept));
+    }
+    /**
+     * Updates the AreaActivity resource.
+     * @param string $uuid AreaActivity identifier
+     * @param \Lychen\EspaceApiSdk\Generated\Model\AreaActivityAreaActivityPatchJsonMergePatch $requestBody
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaActivitiesUuidPatchBadRequestException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaActivitiesUuidPatchUnprocessableEntityException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaActivitiesUuidPatchNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaActivityJsonld
+     */
+    public function apiAreaActivitiesUuidPatch(string $uuid, \Lychen\EspaceApiSdk\Generated\Model\AreaActivityAreaActivityPatchJsonMergePatch $requestBody, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaActivitiesUuidPatch($uuid, $requestBody, $accept));
+    }
+    /**
+     * Retrieves the collection of AreaProposal resources.
+     * @param array{
+     *    "page"?: int, //The collection page number
+     *    "itemsPerPage"?: int, //The number of items per page
+     *    "pagination"?: bool, //Enable or disable pagination
+     *    "place"?: string, //Filter by workflow place
+     *    "place[]"?: array, //Filter by workflow place
+     *    "mine"?: bool, //true: only the current user's own, whatever their place
+     *    "activity"?: string, //Filter by activity code
+     *    "activity[]"?: array, //Filter by activity code
+     *    "city"?: string, //Filter by city (partial, case-insensitive)
+     *    "city[]"?: array, //Filter by city (partial, case-insensitive)
+     *    "order[createdAt]"?: string, //AreaProposal order[createdAt]
+     *    "order[createdAt][]"?: array, //AreaProposal order[createdAt]
+     * } $queryParameters
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\ApiAreaProposalsGetResponse200
+     */
+    public function apiAreaProposalsGetCollection(array $queryParameters = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaProposalsGetCollection($queryParameters));
+    }
+    /**
+     * Creates a AreaProposal resource.
+     * @param \Lychen\EspaceApiSdk\Generated\Model\AreaProposalAreaProposalPost $requestBody
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsPostBadRequestException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsPostUnprocessableEntityException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaProposalJsonld
+     */
+    public function apiAreaProposalsPost(\Lychen\EspaceApiSdk\Generated\Model\AreaProposalAreaProposalPost $requestBody, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaProposalsPost($requestBody, $accept));
+    }
+    /**
+     * Counts the AreaProposals the user may see by workflow place, under the filters of the collection.
+     * @param array{
+     *    "mine"?: bool, //true: only the current user's own, whatever their place
+     *    "activity"?: string, //Filter by activity code
+     *    "activity[]"?: array, //Filter by activity code
+     *    "city"?: string, //Filter by city (partial, case-insensitive)
+     *    "city[]"?: array, //Filter by city (partial, case-insensitive)
+     * } $queryParameters
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsplaceCountsGetNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaProposalCountsJsonld
+     */
+    public function apiAreaProposalsplaceCountsGet(array $queryParameters = [], array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaProposalsplaceCountsGet($queryParameters, $accept));
+    }
+    /**
+     * Removes the AreaProposal resource.
+     * @param string $uuid AreaProposal identifier
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidDeleteNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return null
+     */
+    public function apiAreaProposalsUuidDelete(string $uuid, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaProposalsUuidDelete($uuid, $accept));
+    }
+    /**
+     * Retrieves a AreaProposal resource.
+     * @param string $uuid AreaProposal identifier
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidGetNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaProposalJsonld
+     */
+    public function apiAreaProposalsUuidGet(string $uuid, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaProposalsUuidGet($uuid, $accept));
+    }
+    /**
+     * Updates the AreaProposal resource.
+     * @param string $uuid AreaProposal identifier
+     * @param \Lychen\EspaceApiSdk\Generated\Model\AreaProposalAreaProposalPatchJsonMergePatch $requestBody
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidPatchBadRequestException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidPatchUnprocessableEntityException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidPatchNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaProposalJsonld
+     */
+    public function apiAreaProposalsUuidPatch(string $uuid, \Lychen\EspaceApiSdk\Generated\Model\AreaProposalAreaProposalPatchJsonMergePatch $requestBody, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaProposalsUuidPatch($uuid, $requestBody, $accept));
+    }
+    /**
+     * Archives the AreaProposal (owner only).
+     * @param string $uuid AreaProposal identifier
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidarchivePatchBadRequestException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidarchivePatchUnprocessableEntityException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidarchivePatchNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaProposalJsonld
+     */
+    public function apiAreaProposalsUuidarchivePatch(string $uuid, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaProposalsUuidarchivePatch($uuid, $accept));
+    }
+    /**
+     * Publishes the AreaProposal waiting for verification (moderators only).
+     * @param string $uuid AreaProposal identifier
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidpublishPatchBadRequestException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidpublishPatchUnprocessableEntityException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidpublishPatchNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaProposalJsonld
+     */
+    public function apiAreaProposalsUuidpublishPatch(string $uuid, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaProposalsUuidpublishPatch($uuid, $accept));
+    }
+    /**
+     * Sends the AreaProposal back to its owner as a draft, with the reason (moderators only).
+     * @param string $uuid AreaProposal identifier
+     * @param \Lychen\EspaceApiSdk\Generated\Model\AreaProposalAreaProposalRejectJsonMergePatch $requestBody
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidrejectPatchBadRequestException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidrejectPatchUnprocessableEntityException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidrejectPatchNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaProposalJsonld
+     */
+    public function apiAreaProposalsUuidrejectPatch(string $uuid, \Lychen\EspaceApiSdk\Generated\Model\AreaProposalAreaProposalRejectJsonMergePatch $requestBody, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaProposalsUuidrejectPatch($uuid, $requestBody, $accept));
+    }
+    /**
+     * Submits the draft AreaProposal to moderation (owner only).
+     * @param string $uuid AreaProposal identifier
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidsubmitPatchBadRequestException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidsubmitPatchUnprocessableEntityException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidsubmitPatchNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaProposalJsonld
+     */
+    public function apiAreaProposalsUuidsubmitPatch(string $uuid, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaProposalsUuidsubmitPatch($uuid, $accept));
+    }
+    /**
+     * Retrieves the Mermaid diagram of the AreaProposal workflow, current place outlined.
+     * @param string $uuid AreaProposal identifier
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidworkflowMermaidGetNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaProposalWorkflowDiagramJsonld
+     */
+    public function apiAreaProposalsUuidworkflowMermaidGet(string $uuid, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaProposalsUuidworkflowMermaidGet($uuid, $accept));
+    }
+    /**
+     * Retrieves the collection of AreaRequest resources.
+     * @param array{
+     *    "page"?: int, //The collection page number
+     *    "itemsPerPage"?: int, //The number of items per page
+     *    "pagination"?: bool, //Enable or disable pagination
+     *    "place"?: string, //Filter by workflow place
+     *    "place[]"?: array, //Filter by workflow place
+     *    "mine"?: bool, //true: only the current user's own, whatever their place
+     *    "activity"?: string, //Filter by activity code
+     *    "activity[]"?: array, //Filter by activity code
+     *    "city"?: string, //Filter by city (partial, case-insensitive)
+     *    "city[]"?: array, //Filter by city (partial, case-insensitive)
+     *    "order[createdAt]"?: string, //AreaRequest order[createdAt]
+     *    "order[createdAt][]"?: array, //AreaRequest order[createdAt]
+     * } $queryParameters
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\ApiAreaRequestsGetResponse200
+     */
+    public function apiAreaRequestsGetCollection(array $queryParameters = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaRequestsGetCollection($queryParameters));
+    }
+    /**
+     * Creates a AreaRequest resource.
+     * @param \Lychen\EspaceApiSdk\Generated\Model\AreaRequestAreaRequestPost $requestBody
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaRequestsPostBadRequestException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaRequestsPostUnprocessableEntityException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaRequestJsonld
+     */
+    public function apiAreaRequestsPost(\Lychen\EspaceApiSdk\Generated\Model\AreaRequestAreaRequestPost $requestBody, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaRequestsPost($requestBody, $accept));
+    }
+    /**
+     * Removes the AreaRequest resource.
+     * @param string $uuid AreaRequest identifier
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaRequestsUuidDeleteNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return null
+     */
+    public function apiAreaRequestsUuidDelete(string $uuid, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaRequestsUuidDelete($uuid, $accept));
+    }
+    /**
+     * Retrieves a AreaRequest resource.
+     * @param string $uuid AreaRequest identifier
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaRequestsUuidGetNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaRequestJsonld
+     */
+    public function apiAreaRequestsUuidGet(string $uuid, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaRequestsUuidGet($uuid, $accept));
+    }
+    /**
+     * Updates the AreaRequest resource.
+     * @param string $uuid AreaRequest identifier
+     * @param \Lychen\EspaceApiSdk\Generated\Model\AreaRequestAreaRequestPatchJsonMergePatch $requestBody
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaRequestsUuidPatchBadRequestException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaRequestsUuidPatchUnprocessableEntityException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaRequestsUuidPatchNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaRequestJsonld
+     */
+    public function apiAreaRequestsUuidPatch(string $uuid, \Lychen\EspaceApiSdk\Generated\Model\AreaRequestAreaRequestPatchJsonMergePatch $requestBody, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaRequestsUuidPatch($uuid, $requestBody, $accept));
+    }
+    /**
+     * Activates the AreaRequest waiting for validation (moderators only).
+     * @param string $uuid AreaRequest identifier
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaRequestsUuidapprovePatchBadRequestException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaRequestsUuidapprovePatchUnprocessableEntityException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaRequestsUuidapprovePatchNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaRequestJsonld
+     */
+    public function apiAreaRequestsUuidapprovePatch(string $uuid, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaRequestsUuidapprovePatch($uuid, $accept));
+    }
+    /**
+     * Archives the AreaRequest (owner only).
+     * @param string $uuid AreaRequest identifier
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaRequestsUuidarchivePatchBadRequestException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaRequestsUuidarchivePatchUnprocessableEntityException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaRequestsUuidarchivePatchNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaRequestJsonld
+     */
+    public function apiAreaRequestsUuidarchivePatch(string $uuid, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaRequestsUuidarchivePatch($uuid, $accept));
+    }
+    /**
+     * Sends the AreaRequest back to its owner as a draft, with the reason (moderators only).
+     * @param string $uuid AreaRequest identifier
+     * @param \Lychen\EspaceApiSdk\Generated\Model\AreaRequestAreaRequestRejectJsonMergePatch $requestBody
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaRequestsUuidrejectPatchBadRequestException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaRequestsUuidrejectPatchUnprocessableEntityException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaRequestsUuidrejectPatchNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaRequestJsonld
+     */
+    public function apiAreaRequestsUuidrejectPatch(string $uuid, \Lychen\EspaceApiSdk\Generated\Model\AreaRequestAreaRequestRejectJsonMergePatch $requestBody, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaRequestsUuidrejectPatch($uuid, $requestBody, $accept));
+    }
+    /**
+     * Submits the draft AreaRequest to moderation (owner only).
+     * @param string $uuid AreaRequest identifier
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaRequestsUuidsubmitPatchBadRequestException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaRequestsUuidsubmitPatchUnprocessableEntityException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaRequestsUuidsubmitPatchNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaRequestJsonld
+     */
+    public function apiAreaRequestsUuidsubmitPatch(string $uuid, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaRequestsUuidsubmitPatch($uuid, $accept));
+    }
+    /**
+     * Retrieves the Mermaid diagram of the AreaRequest workflow, current place outlined.
+     * @param string $uuid AreaRequest identifier
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaRequestsUuidworkflowMermaidGetNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaRequestWorkflowDiagramJsonld
+     */
+    public function apiAreaRequestsUuidworkflowMermaidGet(string $uuid, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaRequestsUuidworkflowMermaidGet($uuid, $accept));
+    }
+    /**
+     * Retrieves a MercureSubscription resource.
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiMercureSubscriptionGetNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\MercureSubscriptionJsonld
+     */
+    public function apiMercureSubscriptionGet(array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiMercureSubscriptionGet($accept));
+    }
+    /**
+     * @param list<callable(\Symfony\Contracts\HttpClient\HttpClientInterface): \Symfony\Contracts\HttpClient\HttpClientInterface> $additionalPlugins HttpClientInterface decorator factories, applied left-to-right after the server URL decorator
+     * @param list<\Symfony\Component\Serializer\Normalizer\NormalizerInterface|\Symfony\Component\Serializer\Normalizer\DenormalizerInterface> $additionalNormalizers
+     */
+    public static function create(?\Symfony\Contracts\HttpClient\HttpClientInterface $httpClient = null, array $additionalPlugins = [], array $additionalNormalizers = [])
+    {
+        if (null === $httpClient) {
+            $httpClient = \Symfony\Component\HttpClient\HttpClient::create();
+        }
+        $plugins = [];
+        if (count($additionalPlugins) > 0) {
+            $plugins = array_merge($plugins, $additionalPlugins);
+        }
+        foreach ($plugins as $plugin) {
+            $httpClient = $plugin($httpClient);
+        }
+        $normalizers = [new \Symfony\Component\Serializer\Normalizer\ArrayDenormalizer(), new \Lychen\EspaceApiSdk\Generated\Normalizer\JaneObjectNormalizer()];
+        if (count($additionalNormalizers) > 0) {
+            $normalizers = array_merge($normalizers, $additionalNormalizers);
+        }
+        $serializer = new \Symfony\Component\Serializer\Serializer($normalizers, [new \Symfony\Component\Serializer\Encoder\JsonEncoder(new \Symfony\Component\Serializer\Encoder\JsonEncode(), new \Symfony\Component\Serializer\Encoder\JsonDecode(['json_decode_associative' => true])), new \Lychen\EspaceApiSdk\Generated\Runtime\Client\FormEncoder()]);
+        return new static($httpClient, $serializer);
+    }
+}

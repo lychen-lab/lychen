@@ -19,7 +19,7 @@
 
     <QueryState
       :is-pending="isPending"
-      :is-error="isError"
+      :is-error="isLoadingError"
       :is-empty="proposals.length === 0"
       :empty-text="hasActiveFilters ? t('empty_filtered') : t('empty')"
       :error-text="t('error')"
@@ -46,53 +46,97 @@
           />
         </RouterLink>
       </div>
-      <CollectionPagination
-        :page="filters.page"
-        :total-items="totalItems"
-        @update:page="goToPage"
+
+      <Button
+        v-if="isFetchNextPageError"
+        class="self-center"
+        @click="fetchNextPage()"
+      >
+        {{ appT('state.retry') }}
+      </Button>
+      <div
+        v-else-if="hasNextPage && !isFetching"
+        ref="sentinel"
+        class="h-px"
       />
+      <p
+        v-if="isFetchingNextPage"
+        class="text-center text-sm text-on-surface/60"
+        role="status"
+      >
+        {{ appT('state.loading') }}
+      </p>
     </QueryState>
   </section>
 </template>
 
 <script lang="ts" setup>
-import { computed } from 'vue';
+import { useIntersectionObserver } from '@vueuse/core';
+import { computed, useTemplateRef } from 'vue';
 import { RouterLink } from 'vue-router';
 import { keepPreviousData } from '@tanstack/vue-query';
 import { AREA_PROPOSAL_STATE } from '@lychen/typescript-front-model-business/area/AreaProposal';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import { useGetAreaProposals } from '@lychen/vue-espace-api/endpoint/area-proposal/get-area-proposals';
+import { useGetInfiniteAreaProposals } from '@lychen/vue-espace-api/endpoint/area-proposal/get-area-proposals';
+import { Button } from '@lychen/vue-components-core/button';
 import { Card } from '@lychen/vue-components-business/land-proposal/card';
 import CollectionFilters from '@/components/CollectionFilters.vue';
-import CollectionPagination from '@/components/CollectionPagination.vue';
 import QueryState from '@/components/QueryState.vue';
 import { useCollectionFilters } from '@/composables/useCollectionFilters';
 import { useFavorites } from '@/composables/useFavorites';
 import { toLandProposalCard } from '@/helpers/cards';
+import { useAppI18n } from '@/i18n';
 import { ROUTE_LAND_PROPOSAL } from '@/views/land-proposal';
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
 
 const { t } = useI18nExtended({ messages: MESSAGES, rootKey: TRANSLATION_KEY, prefixed: true });
+const { t: appT } = useAppI18n();
 
 const { filters, hasActiveFilters, apiQuery, update, reset } = useCollectionFilters();
 const { isFavorite, toggleFavorite } = useFavorites();
 
 // The collection also returns the user's own drafts: this screen is the public listing.
-// Live: any proposal created, edited or deleted, by anyone, refetches the list.
-const { data, isPending, isError, isPlaceholderData, refetch } = useGetAreaProposals(
-  () => ({ ...apiQuery.value, place: AREA_PROPOSAL_STATE.Published }),
+// The pages load one after the other, so the filters go without theirs: changing them starts
+// over from the first page.
+// Live: any proposal created, edited or deleted, by anyone, refetches every loaded page.
+const {
+  data,
+  isPending,
+  isLoadingError,
+  isPlaceholderData,
+  isFetching,
+  isFetchingNextPage,
+  isFetchNextPageError,
+  hasNextPage,
+  fetchNextPage,
+  refetch,
+} = useGetInfiniteAreaProposals(
+  () => {
+    const { page: _page, ...query } = apiQuery.value;
+    return { ...query, place: AREA_PROPOSAL_STATE.Published };
+  },
   {
     live: true,
-    // Keep the current page on screen while the next one, or a new search, loads.
+    // Keep the current list on screen while a new search loads.
     placeholderData: keepPreviousData,
   },
 );
 
-const proposals = computed(() => data.value?.member.map(toLandProposalCard) ?? []);
-const totalItems = computed(() => data.value?.totalItems ?? 0);
+const proposals = computed(
+  () => data.value?.pages.flatMap((page) => page.member.map(toLandProposalCard)) ?? [],
+);
+const totalItems = computed(() => data.value?.pages.at(-1)?.totalItems ?? 0);
 
-async function goToPage(page: number) {
-  await update({ page });
-  window.scrollTo({ top: 0 });
-}
+// The sentinel is only there while a next page can be loaded, so it is observed anew after
+// each one: pages too short to push it off the screen load the next one. It is gone after an
+// error, or the same request would be sent again and again.
+useIntersectionObserver(
+  useTemplateRef<HTMLElement>('sentinel'),
+  ([entry]) => {
+    if (entry?.isIntersecting) {
+      void fetchNextPage();
+    }
+  },
+  { rootMargin: '400px' },
+);
 </script>

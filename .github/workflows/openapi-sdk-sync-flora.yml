@@ -1,17 +1,22 @@
 name: 'OpenAPI | SDK sync (flora)'
 
 # Reports, without failing, the drift between flora-api and its committed spec
-# and SDK (libs/typescript/flora-api-sdk): see openapi-sdk-sync.yml.
+# and SDKs (libs/typescript/flora-api-sdk, libs/php/flora-api-sdk): see
+# openapi-sdk-sync.yml.
 
 on:
   pull_request:
     paths:
       - 'projects/flora/api/**'
       - 'libs/php/**'
-      # The SDK and the generator's configuration.
+      # The SDKs and their generators' configuration (the PHP ones under
+      # libs/php/** above: libs/php/flora-api-sdk, libs/php/api-sdk-config).
       - 'libs/typescript/flora-api-sdk/**'
       - 'libs/typescript/api-sdk-config/**'
       - '.moon/tasks/tag-api-sdk.yml'
+      - '.moon/tasks/php-api-sdk.yml'
+      - '.moon/scripts/export-openapi.sh'
+      - '.moon/scripts/jane-openapi.sh'
   workflow_dispatch: {}
 
 permissions:

@@ -1,17 +1,22 @@
 name: 'OpenAPI | SDK sync (espace)'
 
 # Reports, without failing, the drift between espace-api and its committed spec
-# and SDK (libs/typescript/espace-api-sdk): see openapi-sdk-sync.yml.
+# and SDKs (libs/typescript/espace-api-sdk, libs/php/espace-api-sdk): see
+# openapi-sdk-sync.yml.
 
 on:
   pull_request:
     paths:
       - 'projects/espace/api/**'
       - 'libs/php/**'
-      # The SDK and the generator's configuration.
+      # The SDKs and their generators' configuration (the PHP ones under
+      # libs/php/** above: libs/php/espace-api-sdk, libs/php/api-sdk-config).
       - 'libs/typescript/espace-api-sdk/**'
       - 'libs/typescript/api-sdk-config/**'
       - '.moon/tasks/tag-api-sdk.yml'
+      - '.moon/tasks/php-api-sdk.yml'
+      - '.moon/scripts/export-openapi.sh'
+      - '.moon/scripts/jane-openapi.sh'
   workflow_dispatch: {}
 
 permissions:

@@ -1,17 +1,22 @@
 name: 'OpenAPI | SDK sync (tera)'
 
 # Reports, without failing, the drift between tera-api and its committed spec
-# and SDK (libs/typescript/tera-api-sdk): see openapi-sdk-sync.yml.
+# and SDKs (libs/typescript/tera-api-sdk, libs/php/tera-api-sdk): see
+# openapi-sdk-sync.yml.
 
 on:
   pull_request:
     paths:
       - 'projects/tera/api/**'
       - 'libs/php/**'
-      # The SDK and the generator's configuration.
+      # The SDKs and their generators' configuration (the PHP ones under
+      # libs/php/** above: libs/php/tera-api-sdk, libs/php/api-sdk-config).
       - 'libs/typescript/tera-api-sdk/**'
       - 'libs/typescript/api-sdk-config/**'
       - '.moon/tasks/tag-api-sdk.yml'
+      - '.moon/tasks/php-api-sdk.yml'
+      - '.moon/scripts/export-openapi.sh'
+      - '.moon/scripts/jane-openapi.sh'
   workflow_dispatch: {}
 
 permissions:

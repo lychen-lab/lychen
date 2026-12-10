@@ -1,0 +1,16 @@
+id: myko-tests-e2e
+layer: automation
+tags:
+  - playwright
+tasks:
+  open:
+    command: npx --no-install playwright test --ui
+    options:
+      cache: false
+      persistent: true
+  # The main journey, against the app's dev server with the fake login and an in-memory API
+  # (playwright.config.ts): neither the API nor a Zitadel is needed.
+  run:
+    command: npx --no-install playwright test
+    options:
+      cache: false

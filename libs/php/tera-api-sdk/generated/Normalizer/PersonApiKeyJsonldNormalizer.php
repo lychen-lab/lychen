@@ -1,0 +1,208 @@
+<?php
+
+namespace Lychen\TeraApiSdk\Generated\Normalizer;
+
+use Jane\Component\JsonSchemaRuntime\Reference;
+use Lychen\TeraApiSdk\Generated\Runtime\Normalizer\CheckArray;
+use Lychen\TeraApiSdk\Generated\Runtime\Normalizer\ValidatorTrait;
+use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
+use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;
+use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
+use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
+use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
+use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
+class PersonApiKeyJsonldNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+{
+    use DenormalizerAwareTrait;
+    use NormalizerAwareTrait;
+    use CheckArray;
+    use ValidatorTrait;
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
+    {
+        return $type === \Lychen\TeraApiSdk\Generated\Model\PersonApiKeyJsonld::class;
+    }
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
+    {
+        return is_object($data) && get_class($data) === \Lychen\TeraApiSdk\Generated\Model\PersonApiKeyJsonld::class;
+    }
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
+    {
+        $object = new \Lychen\TeraApiSdk\Generated\Model\PersonApiKeyJsonld();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+            return new Reference($data['$ref'], $context['document-origin']);
+        }
+        if (isset($data['$recursiveRef'])) {
+            return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (\array_key_exists('@context', $data)) {
+            $object->context = $data['@context'];
+            unset($data['@context']);
+        }
+        if (\array_key_exists('@id', $data)) {
+            $object->id = $data['@id'];
+            unset($data['@id']);
+        }
+        if (\array_key_exists('@type', $data)) {
+            $object->type = $data['@type'];
+            unset($data['@type']);
+        }
+        if (\array_key_exists('name', $data) && $data['name'] !== null) {
+            $value = $data['name'];
+            if (is_string($data['name'])) {
+                $value = $data['name'];
+            } elseif (is_null($data['name'])) {
+                $value = $data['name'];
+            }
+            $object->name = $value;
+            unset($data['name']);
+        }
+        elseif (\array_key_exists('name', $data)) {
+            $object->name = null;
+            unset($data['name']);
+        }
+        if (\array_key_exists('permissions', $data)) {
+            $values = [];
+            foreach ($data['permissions'] as $value_1) {
+                $values[] = $value_1;
+            }
+            $object->permissions = $values;
+            unset($data['permissions']);
+        }
+        if (\array_key_exists('lastUsedDate', $data) && $data['lastUsedDate'] !== null) {
+            $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['lastUsedDate']);
+            if (false === $date) {
+                if (is_string($data['lastUsedDate']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['lastUsedDate'])) {
+                    try {
+                        $date = new \DateTime($data['lastUsedDate']);
+                    } catch (\Exception) {
+                        throw new \Lychen\TeraApiSdk\Generated\Runtime\Normalizer\InvalidDateException($data['lastUsedDate'], 'Y-m-d\TH:i:sP');
+                    }
+                } else {
+                    throw new \Lychen\TeraApiSdk\Generated\Runtime\Normalizer\InvalidDateException($data['lastUsedDate'], 'Y-m-d\TH:i:sP');
+                }
+            }
+            $object->lastUsedDate = $date;
+            unset($data['lastUsedDate']);
+        }
+        elseif (\array_key_exists('lastUsedDate', $data)) {
+            $object->lastUsedDate = null;
+            unset($data['lastUsedDate']);
+        }
+        if (\array_key_exists('expirationDate', $data) && $data['expirationDate'] !== null) {
+            $date_1 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['expirationDate']);
+            if (false === $date_1) {
+                if (is_string($data['expirationDate']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['expirationDate'])) {
+                    try {
+                        $date_1 = new \DateTime($data['expirationDate']);
+                    } catch (\Exception) {
+                        throw new \Lychen\TeraApiSdk\Generated\Runtime\Normalizer\InvalidDateException($data['expirationDate'], 'Y-m-d\TH:i:sP');
+                    }
+                } else {
+                    throw new \Lychen\TeraApiSdk\Generated\Runtime\Normalizer\InvalidDateException($data['expirationDate'], 'Y-m-d\TH:i:sP');
+                }
+            }
+            $object->expirationDate = $date_1;
+            unset($data['expirationDate']);
+        }
+        elseif (\array_key_exists('expirationDate', $data)) {
+            $object->expirationDate = null;
+            unset($data['expirationDate']);
+        }
+        if (\array_key_exists('token', $data) && $data['token'] !== null) {
+            $value_2 = $data['token'];
+            if (is_string($data['token'])) {
+                $value_2 = $data['token'];
+            } elseif (is_null($data['token'])) {
+                $value_2 = $data['token'];
+            }
+            $object->token = $value_2;
+            unset($data['token']);
+        }
+        elseif (\array_key_exists('token', $data)) {
+            $object->token = null;
+            unset($data['token']);
+        }
+        if (\array_key_exists('uuid', $data) && $data['uuid'] !== null) {
+            $value_3 = $data['uuid'];
+            if (is_string($data['uuid'])) {
+                $value_3 = $data['uuid'];
+            } elseif (is_null($data['uuid'])) {
+                $value_3 = $data['uuid'];
+            }
+            $object->uuid = $value_3;
+            unset($data['uuid']);
+        }
+        elseif (\array_key_exists('uuid', $data)) {
+            $object->uuid = null;
+            unset($data['uuid']);
+        }
+        foreach ($data as $key => $value_4) {
+            if (preg_match('/.*/', (string) $key)) {
+                $object[$key] = $value_4;
+            }
+        }
+        return $object;
+    }
+    public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
+    {
+        $dataArray = [];
+        if (array_key_exists('context', get_object_vars($data)) && null !== ($data->context ?? null)) {
+            $dataArray['@context'] = $data->context;
+        }
+        $dataArray['@id'] = $data->id;
+        $dataArray['@type'] = $data->type;
+        if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
+            $value = $data->name;
+            if (is_string($data->name)) {
+                $value = $data->name;
+            } elseif (is_null($data->name)) {
+                $value = $data->name;
+            }
+            $dataArray['name'] = $value;
+        }
+        if (array_key_exists('permissions', get_object_vars($data)) && null !== ($data->permissions ?? null)) {
+            $values = [];
+            foreach ($data->permissions as $value_1) {
+                $values[] = $value_1;
+            }
+            $dataArray['permissions'] = $values;
+        }
+        if (array_key_exists('lastUsedDate', get_object_vars($data)) && null !== ($data->lastUsedDate ?? null)) {
+            $dataArray['lastUsedDate'] = $data->lastUsedDate?->format('Y-m-d\TH:i:sP');
+        }
+        if (array_key_exists('expirationDate', get_object_vars($data)) && null !== ($data->expirationDate ?? null)) {
+            $dataArray['expirationDate'] = $data->expirationDate?->format('Y-m-d\TH:i:sP');
+        }
+        if (array_key_exists('token', get_object_vars($data)) && null !== ($data->token ?? null)) {
+            $value_2 = $data->token;
+            if (is_string($data->token)) {
+                $value_2 = $data->token;
+            } elseif (is_null($data->token)) {
+                $value_2 = $data->token;
+            }
+            $dataArray['token'] = $value_2;
+        }
+        if (array_key_exists('uuid', get_object_vars($data)) && null !== ($data->uuid ?? null)) {
+            $value_3 = $data->uuid;
+            if (is_string($data->uuid)) {
+                $value_3 = $data->uuid;
+            } elseif (is_null($data->uuid)) {
+                $value_3 = $data->uuid;
+            }
+            $dataArray['uuid'] = $value_3;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value_4) {
+            if (preg_match('/.*/', (string) $key)) {
+                $dataArray[$key] = $value_4;
+            }
+        }
+        return $dataArray;
+    }
+    public function getSupportedTypes(?string $format = null): array
+    {
+        return [\Lychen\TeraApiSdk\Generated\Model\PersonApiKeyJsonld::class => false];
+    }
+}

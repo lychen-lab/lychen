@@ -1,0 +1,1 @@
+export { useDeleteZone } from './useDeleteZone';
