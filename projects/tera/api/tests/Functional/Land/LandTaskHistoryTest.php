@@ -31,14 +31,14 @@ class LandTaskHistoryTest extends AbstractApiTestCase
         $uuid = $this->postTask($context->owner, $this->uuidOf($context->land));
 
         $task = $this->getTask($uuid);
-        $this->assertSame($context->owner->getId(), $task->getCreatedBy()?->getId());
-        $this->assertSame($context->owner->getId(), $task->getUpdatedBy()?->getId());
+        self::assertSame($context->owner->getId(), $task->getCreatedBy()?->getId());
+        self::assertSame($context->owner->getId(), $task->getUpdatedBy()?->getId());
 
         $this->patchTask($member, $uuid, ['title' => 'Mulch the tomatoes']);
 
         $task = $this->getTask($uuid);
-        $this->assertSame($context->owner->getId(), $task->getCreatedBy()?->getId());
-        $this->assertSame($member->getId(), $task->getUpdatedBy()?->getId());
+        self::assertSame($context->owner->getId(), $task->getCreatedBy()?->getId());
+        self::assertSame($member->getId(), $task->getUpdatedBy()?->getId());
     }
 
     public function testBlameableIgnoresWhatTheClientSends(): void
@@ -48,7 +48,7 @@ class LandTaskHistoryTest extends AbstractApiTestCase
 
         $uuid = $this->postTask($context->owner, $this->uuidOf($context->land), ['createdBy' => $other->getId()]);
 
-        $this->assertSame($context->owner->getId(), $this->getTask($uuid)->getCreatedBy()?->getId());
+        self::assertSame($context->owner->getId(), $this->getTask($uuid)->getCreatedBy()?->getId());
     }
 
     public function testALandApiKeyIsNoPersonButIsNamedInTheLog(): void
@@ -60,9 +60,9 @@ class LandTaskHistoryTest extends AbstractApiTestCase
         $this->patchTask($landApiKey, $uuid, ['title' => 'Mulch the tomatoes']);
 
         $task = $this->getTask($uuid);
-        $this->assertSame($context->owner->getId(), $task->getCreatedBy()?->getId());
-        $this->assertNull($task->getUpdatedBy());
-        $this->assertSame($landApiKey->getUserIdentifier(), $this->getLogEntries($task)[0]->getUsername());
+        self::assertSame($context->owner->getId(), $task->getCreatedBy()?->getId());
+        self::assertNull($task->getUpdatedBy());
+        self::assertSame($landApiKey->getUserIdentifier(), $this->getLogEntries($task)[0]->getUsername());
     }
 
     public function testLoggableKeepsEveryChangeAndTheDeletion(): void
@@ -92,7 +92,7 @@ class LandTaskHistoryTest extends AbstractApiTestCase
             ['version' => 'ASC'],
         );
 
-        $this->assertSame(
+        self::assertSame(
             [
                 [1, LogEntryInterface::ACTION_CREATE, $context->owner->getUserIdentifier()],
                 [2, LogEntryInterface::ACTION_UPDATE, $member->getUserIdentifier()],
@@ -103,10 +103,10 @@ class LandTaskHistoryTest extends AbstractApiTestCase
         );
 
         // The first entry has every versioned field, the next ones only those they changed
-        $this->assertEqualsCanonicalizing(['title', 'dueDate', 'startDate', 'landArea', 'state'], array_keys($entries[0]->getData() ?? []));
-        $this->assertSame(['dueDate' => '2026-06-30 00:00:00'], $entries[1]->getData());
-        $this->assertSame(['state' => LandTaskWorkflowPlace::DONE], $entries[2]->getData());
-        $this->assertNull($entries[3]->getData());
+        self::assertEqualsCanonicalizing(['title', 'dueDate', 'startDate', 'landArea', 'state'], array_keys($entries[0]->getData() ?? []));
+        self::assertSame(['dueDate' => '2026-06-30 00:00:00'], $entries[1]->getData());
+        self::assertSame(['state' => LandTaskWorkflowPlace::DONE], $entries[2]->getData());
+        self::assertNull($entries[3]->getData());
     }
 
     public function testRevertPutsAVersionBack(): void
@@ -126,19 +126,19 @@ class LandTaskHistoryTest extends AbstractApiTestCase
         ]);
 
         $task = $this->getTask($uuid);
-        $this->assertNull($task->getLandArea());
+        self::assertNull($task->getLandArea());
 
         $this->logEntryRepository()->revert($task, 1);
         $this->entityManager()->flush();
 
         $task = $this->getTask($uuid);
-        $this->assertSame('Water the tomatoes', $task->getTitle());
-        $this->assertSame('2026-06-20', $task->getDueDate()?->format('Y-m-d'));
-        $this->assertNull($task->getStartDate());
-        $this->assertSame($landArea->getId(), $task->getLandArea()?->getId());
+        self::assertSame('Water the tomatoes', $task->getTitle());
+        self::assertSame('2026-06-20', $task->getDueDate()?->format('Y-m-d'));
+        self::assertNull($task->getStartDate());
+        self::assertSame($landArea->getId(), $task->getLandArea()?->getId());
 
         // Reverting erases nothing: it is one more change
-        $this->assertSame([3, 2, 1], array_map(static fn (LogEntryInterface $entry): ?int => $entry->getVersion(), $this->getLogEntries($task)));
+        self::assertSame([3, 2, 1], array_map(static fn (LogEntryInterface $entry): ?int => $entry->getVersion(), $this->getLogEntries($task)));
     }
 
     /**
@@ -154,16 +154,16 @@ class LandTaskHistoryTest extends AbstractApiTestCase
 
         try {
             $this->entityManager()->flush();
-            $this->fail('A task without a land was saved.');
+            self::fail('A task without a land was saved.');
         } catch (NotNullConstraintViolationException) {
         }
 
-        $this->assertCount(1, $pending->getValue($listener));
+        self::assertCount(1, $pending->getValue($listener));
 
         // What Symfony does between two requests
         static::getContainer()->get('services_resetter')->reset();
 
-        $this->assertSame([], $pending->getValue($listener));
+        self::assertSame([], $pending->getValue($listener));
     }
 
     /**
@@ -176,7 +176,7 @@ class LandTaskHistoryTest extends AbstractApiTestCase
             ->assertStatus(201)
             ->json()->decoded()['uuid'];
 
-        $this->assertIsString($uuid);
+        self::assertIsString($uuid);
 
         return $uuid;
     }
@@ -197,7 +197,7 @@ class LandTaskHistoryTest extends AbstractApiTestCase
     private function getTask(string $uuid): LandTask
     {
         $task = static::getContainer()->get(LandTaskRepository::class)->findOneBy(['uuid' => $uuid]);
-        $this->assertInstanceOf(LandTask::class, $task);
+        self::assertInstanceOf(LandTask::class, $task);
         $this->entityManager()->refresh($task);
 
         return $task;
