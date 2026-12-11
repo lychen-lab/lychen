@@ -1,1 +1,5 @@
+---
+# Only a domain library (typescript-<domain>) names its domain.
+skip: {% if domain %}false{% else %}true{% endif %}
+---
 export const APP_ALIAS = '{{ name }}';

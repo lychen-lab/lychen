@@ -36,8 +36,7 @@ Demo data, for local runs only, from `projects/myko/api`:
   `src/Api/Resource/<Name>/` with its input DTOs (`Dto/<Name>Post`, `Dto/<Name>Patch`) and the
   object mapper; uuids in URLs, the int id never leaves the database; Foundry factories and stories;
   functional tests on `Lychen\Test\AbstractApiTestCase`; workflows in `src/Workflow/<Name>/` and
-  `config/packages/workflow/`. Scaffold with `moon generate php-api` (name `myko`), then align on
-  Flora where the template lags behind.
+  `config/packages/workflow/`.
 - **Current user**: a `Person` entity extending `AbstractZitadelUser`, as
   `projects/espace/api/src/Entity/Person.php`.
 - **Ownership**: as Tera's `Land`. A Doctrine listener sets the owner on creation

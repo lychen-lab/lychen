@@ -5,8 +5,20 @@ description: 'Scaffolds the initial structure for a TypeScript library'
 destination: 'libs/typescript/[name]'
 title: 'TypeScript Library'
 variables:
+  description:
+    default: ''
+    order: 2
+    prompt: 'What is it for? (one line, the comment at the top of its moon.yml)'
+    required: true
+    type: 'string'
+  domain:
+    default: false
+    order: 3
+    prompt: 'Is it a domain library (typescript-<domain>), with its APP_ALIAS in constants/App.ts?'
+    type: 'boolean'
   name:
     default: ''
+    order: 1
     prompt: 'Library name ? (without typescript-)'
     required: true
     type: 'string'

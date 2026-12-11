@@ -69,4 +69,4 @@ moon generate typescript-lib
 moon generate vue-lib
 ```
 
-You will be prompted for the library name (without the `typescript-` / `vue-` prefix). The library is created in `libs/typescript/<name>` or `libs/vue/<name>` with the standard `package.json`, `moon.yml` and `tsconfig.json`. TypeScript project references are synced automatically by Moon.
+You will be prompted for the library name (without the `typescript-` / `vue-` prefix) and a one-line description, the comment at the top of its `moon.yml`; `typescript-lib` also asks whether it is a domain library (`typescript-<domain>`, with its `APP_ALIAS` in `constants/App.ts`). The library is created in `libs/typescript/<name>` or `libs/vue/<name>` with the standard `package.json`, `moon.yml` and `tsconfig.json`, in the frontend stack (`stack: frontend`), so it gets the `lint`, `format`, `typecheck` and `test` tasks of `.moon/tasks/frontend.yml`. TypeScript project references are synced automatically by Moon: the first Moon task adds the library to the root `tsconfig.json` and installs it, which adds it to `yarn.lock`. Commit both with the library, since CI installs with an immutable lockfile.

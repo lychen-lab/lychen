@@ -12,10 +12,9 @@ const SELF = 'tools/workspace-checks/checks/blob-size.mjs';
 // that matches no tracked file is an error too, so that no exemption outlives
 // the files it was written for.
 const ALLOWED = [
-  // The Symfony security checker's binary (6 MB), one per API and one in the
-  // API template, until they are deleted.
+  // The Symfony security checker's binary (6 MB), one per API, until they are
+  // deleted.
   'projects/*/api/local-php-security-checker',
-  'templates/php-api/local-php-security-checker',
   // The OpenAPI spec each API exports (export-openapi), committed on purpose:
   // the SDKs are generated from it. tera's was up to 1.2 MiB in 2025-2026.
   'projects/*/api/openapi_docs.json',
