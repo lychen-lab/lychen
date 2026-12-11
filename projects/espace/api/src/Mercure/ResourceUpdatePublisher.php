@@ -56,13 +56,14 @@ final readonly class ResourceUpdatePublisher
     }
 
     /**
-     * Publishes the deletion of a resource which, by API Platform's convention, carries
-     * nothing but its `@id`.
+     * Publishes nothing but a resource's `@id`: its deletion, by API Platform's convention,
+     * or a change not every subscriber of its topic may read. Either way, subscribers
+     * refetch it, and the GET answers each of them what they may see — a 404 included.
      *
      * @param class-string         $resourceClass
      * @param array<string, mixed> $uriVariables
      */
-    public function publishDeletion(string $resourceClass, array $uriVariables): void
+    public function publishIri(string $resourceClass, array $uriVariables): void
     {
         $iri = $this->iriConverter->getIriFromResource(
             $resourceClass,

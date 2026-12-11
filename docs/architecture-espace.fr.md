@@ -156,10 +156,16 @@ du monorepo, sur le tenant `espace` — voir [deployment.md](deployment.md#centr
 - **Front :** `useEspaceMercure(matchers, onUpdate)` dans `libs/vue/espace-api`, derrière les
   composables d'endpoint : `useGetAreaProposal(uuid, { live: true })` et
   `useGetAreaProposals(filters, { live: true })` tiennent leur cache à jour avec lui.
-- **Le motif de refus n'est jamais publié** : tout utilisateur connecté peut s'abonner aux
-  topics des propositions, donc une mise à jour porte la proposition sans son
-  `rejectionReason`. Un écran qui voit sa propre proposition revenir en `draft` lit le motif
-  par un `GET`.
+- **Une mise à jour n'en dit jamais plus qu'un GET, à qui que ce soit.** Le token de tout
+  utilisateur connecté autorise les topics de toutes les propositions, donc seule une
+  proposition `published` part entière (sans son `rejectionReason`, réservé au proposeur).
+  Toute autre — brouillon, en vérification, archivée — part réduite à son IRI,
+  `{"@id": …}`, comme une suppression : un signal « modifiée, recharger ». Les écrans de son
+  propriétaire et des modérateurs la rechargent, et le GET applique les règles de visibilité
+  (`AreaVisibilityExtension`) ; les autres apprennent seulement qu'un id qu'ils ne peuvent pas
+  lire a changé. Des topics ou tokens par utilisateur n'ont pas été retenus : les annonces
+  qu'un modérateur peut lire changent à chaque soumission, quand un token vit une heure, et
+  les règles de visibilité seraient écrites deux fois.
 - **Pas un canal de notification.** Mercure reflète les données sur les écrans ouverts ;
   notifier un utilisateur passe toujours par les activités et Novu, comme ci-dessus.
 

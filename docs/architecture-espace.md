@@ -150,9 +150,15 @@ on the `espace` tenant — see [deployment.md](deployment.md#central-mercure-hub
 - **Front:** `useEspaceMercure(matchers, onUpdate)` in `libs/vue/espace-api`, behind the
   endpoint composables: `useGetAreaProposal(uuid, { live: true })` and
   `useGetAreaProposals(filters, { live: true })` keep their cache in step with it.
-- **The rejection reason is never published**: every signed-in user may subscribe to the
-  proposals' topics, so an update carries the proposal without its `rejectionReason`. A
-  screen that sees its own proposal come back to `draft` reads the reason with a `GET`.
+- **An update never tells more than a GET would, to anyone.** Every signed-in user's
+  token allows every proposal's topic, so only a `published` proposal goes out whole
+  (without its `rejectionReason`, the proposer's alone). Any other — a draft, one in
+  verification, an archived one — goes out as its IRI alone, `{"@id": …}`, as a deletion
+  does: a "changed, refetch" signal. Its owner's and the moderators' screens refetch it,
+  and the GET applies the visibility rules (`AreaVisibilityExtension`); anyone else learns
+  only that an id they cannot read changed. Per-user topics or tokens were not chosen: the
+  set of listings a moderator may read changes with every submission, while a token lives
+  an hour, and the visibility rules would have to be written twice.
 - **Not a notification channel.** Mercure mirrors data to screens that are open; notifying
   a user still happens from activities, through Novu, as above.
 
