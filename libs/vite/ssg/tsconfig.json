@@ -10,6 +10,7 @@
     }
   ],
   "compilerOptions": {
+    "allowImportingTsExtensions": true,
     "outDir": "../../../.moon/cache/types/libs/vite/ssg"
   }
 }

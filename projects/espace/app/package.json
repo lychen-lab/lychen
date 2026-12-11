@@ -12,6 +12,7 @@
   "dependencies": {
     "@lychen/css-core": "workspace:*",
     "@lychen/typescript-front-model-business": "workspace:*",
+    "@lychen/vite-pwa": "workspace:*",
     "@lychen/vue-color-scheme": "workspace:*",
     "@lychen/vue-components-business": "workspace:*",
     "@lychen/vue-components-core": "workspace:*",
@@ -25,14 +26,9 @@
     "vue-router": "^5.6.1"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.3.5",
     "@vite-pwa/assets-generator": "^2.0.0",
     "@vitejs/plugin-vue": "^6.1.1",
     "tailwindcss": "^4.3.5",
-    "vite": "^8.4.2",
-    "vite-plugin-env-runtime": "^0.3.7",
-    "vite-plugin-mkcert": "^2.1.0",
-    "vite-plugin-pwa": "^2.0.0",
-    "vite-plugin-vue-devtools": "^8.2.1"
+    "vite": "^8.4.2"
   }
 }

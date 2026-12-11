@@ -15,6 +15,9 @@
       "path": "../../../libs/typescript/myko"
     },
     {
+      "path": "../../../libs/vite/pwa"
+    },
+    {
       "path": "../../../libs/vue/color-scheme"
     },
     {
