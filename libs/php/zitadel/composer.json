@@ -1,5 +1,6 @@
 {
   "name": "lychen/zitadel",
+  "description": "Zitadel for the Lychen APIs: the token authenticator, the user provider and its base user entity, and clients of Zitadel's APIs",
   "type": "library",
   "autoload": {
     "psr-4": {
@@ -14,6 +15,8 @@
   ],
   "minimum-stability": "stable",
   "require": {
+    "php": "^8.4",
+    "doctrine/orm": "^3.0",
     "symfony/http-kernel": "^7.4 || ^8.0",
     "symfony/security-bundle": "^7.4 || ^8.0",
     "symfony/http-foundation": "^7.4 || ^8.0",

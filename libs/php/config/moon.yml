@@ -1,3 +1,10 @@
+# config/packages/security.php authenticates with lychen/zitadel's classes, so a
+# change to lychen/zitadel affects this library too. The composer toolchain
+# writes the edge into composer.json as a `require`, not a `suggest` like the
+# third-party bundles the other files configure: an API that installs
+# lychen/config installs lychen/zitadel too (every API uses both today).
+dependsOn:
+  - lychen-php-zitadel
 id: lychen-php-config
 language: php
 layer: library
