@@ -1,15 +1,27 @@
 # The Dockerfile of every Symfony API (FrankenPHP): its dev, test and production
 # images. An API without a Dockerfile of its own is built from this one, with its
-# own directory as the build context: what differs from one API to another
-# (frankenphp/: conf.d, entrypoint, additions to the Caddyfile) is copied from
-# there. An API that needs something else puts its own Dockerfile at its root,
-# which then replaces this one everywhere: .moon/scripts/docker-buildx.sh for the
-# moon tasks, and its compose.override.yml (drop `dockerfile` and the
-# `docker-symfony` additional context) for the dev container.
+# own directory as the build context. An API that needs something else puts its
+# own Dockerfile at its root, which then replaces this one everywhere:
+# .moon/scripts/docker-buildx.sh for the moon tasks, and its compose.override.yml
+# (drop `dockerfile`, and the additional contexts its own Dockerfile does not
+# copy from) for the dev container.
 #
-# The Caddyfiles come from the `caddy-config` build context: libs/caddy/symfony,
-# passed by docker-buildx.sh (SHARED_CADDY_CONFIG) and by the API's compose files
-# (additional_contexts). See libs/caddy/README.md.
+# What every API shares comes from named build contexts, passed by
+# docker-buildx.sh (set in .moon/tasks/tag-symfony.yml) and by the API's compose
+# files (additional_contexts). PHP's settings, the entrypoint and the Caddyfiles
+# are defaults, which an API adds to or replaces from its own frankenphp/, never
+# copies:
+# - docker-symfony (this directory): PHP's settings (conf.d/) and the entrypoint.
+#   An API adds settings in frankenphp/conf.d/ (30-<name>.ini: they load after
+#   these, in every image), or replaces the entrypoint with its own
+#   frankenphp/docker-entrypoint.sh.
+# - caddy-config (libs/caddy/symfony): the Caddyfiles, see libs/caddy/README.md.
+# - packages (libs/php): the lychen/* bundles, which composer.json's path
+#   repository (../packages/*) installs from /packages. The test and production
+#   images bake them in; the dev container mounts libs/php there.
+# - phpstan-tools (tools/phpstan): PHPStan and its extensions, the APIs' lint, in
+#   the dev and test images. The editor runs the same ones from their own image
+#   (.moon/scripts/phpstan.sh).
 
 FROM dunglas/frankenphp:1.13-php8.5 AS frankenphp_upstream
 
@@ -58,8 +70,14 @@ RUN set -eux; \
 
 ENV PHP_INI_SCAN_DIR=":$PHP_INI_DIR/app.conf.d"
 
-COPY --link frankenphp/conf.d/10-app.ini $PHP_INI_DIR/app.conf.d/
-COPY --link --chmod=755 frankenphp/docker-entrypoint.sh /usr/local/bin/docker-entrypoint
+# The shared PHP settings and entrypoint, then the API's own settings and
+# entrypoint, which replaces the shared one. The bracket globs make both
+# optional: a COPY whose sources match nothing copies nothing. The folder's too
+# (frankenph[p]): a plain frankenphp/ fails the build of an API that has none.
+COPY --link --from=docker-symfony conf.d/10-app.ini $PHP_INI_DIR/app.conf.d/
+COPY --link frankenph[p]/conf.[d] $PHP_INI_DIR/app.conf.d/
+COPY --link --chmod=755 --from=docker-symfony docker-entrypoint.sh /usr/local/bin/docker-entrypoint
+COPY --link --chmod=755 frankenph[p]/docker-entrypoint.s[h] /usr/local/bin/docker-entrypoint
 # The shared Caddyfile, then what the API adds to it (frankenphp/Caddyfile.d/) or
 # its own Caddyfile, which replaces it. The bracket globs make both optional: a
 # COPY whose sources match nothing copies nothing. The empty fragments spare
@@ -70,13 +88,27 @@ RUN set -eux; \
 		touch /etc/caddy/Caddyfile.d/$point/.empty.Caddyfile; \
 	done
 COPY --link --from=caddy-config Caddyfile /etc/caddy/Caddyfile
-COPY --link frankenphp/Caddyfile.[d] /etc/caddy/Caddyfile.d/
-COPY --link frankenphp/Caddyfil[e] /etc/caddy/
+COPY --link frankenph[p]/Caddyfile.[d] /etc/caddy/Caddyfile.d/
+COPY --link frankenph[p]/Caddyfil[e] /etc/caddy/
 
 ENTRYPOINT ["docker-entrypoint"]
 
 HEALTHCHECK --start-period=60s CMD curl -f http://localhost:2019/metrics || exit 1
 CMD [ "frankenphp", "run", "--config", "/etc/caddy/Caddyfile" ]
+
+# PHPStan and its extensions (the phpstan-tools build context: tools/phpstan),
+# which the APIs' lint runs in their container: copied into the dev and test
+# images, in /opt/phpstan, out of /app, which the dev container mounts the
+# sources over. PHPStan loads the analysed API's vendor/autoload.php from its
+# working directory. Installed with Composer's own image (the version the
+# monorepo's other tool images pin), not from the base stage: only its
+# composer files key the layer, so one cached install serves every API and
+# survives any change to their base.
+FROM composer:2.11.2 AS phpstan
+
+COPY --link --from=phpstan-tools composer.json composer.lock /opt/phpstan/
+RUN set -eux; \
+	composer install --no-cache --prefer-dist --no-progress --no-interaction --working-dir=/opt/phpstan
 
 # Dev FrankenPHP image
 FROM frankenphp_base AS frankenphp_dev
@@ -92,7 +124,8 @@ RUN set -eux; \
 		xdebug \
 	;
 
-COPY --link frankenphp/conf.d/20-app.dev.ini $PHP_INI_DIR/app.conf.d/
+COPY --link --from=docker-symfony conf.d/20-app.dev.ini $PHP_INI_DIR/app.conf.d/
+COPY --link --from=phpstan /opt/phpstan /opt/phpstan
 
 CMD [ "frankenphp", "run", "--config", "/etc/caddy/Caddyfile", "--watch" ]
 
@@ -103,9 +136,10 @@ ENV APP_ENV=test XDEBUG_MODE=off
 
 RUN mv "$PHP_INI_DIR/php.ini-development" "$PHP_INI_DIR/php.ini"
 
-# Local path packages (lychen/* bundles) referenced by composer.json (../packages/*)
-COPY --link packages /packages
-COPY --link frankenphp/conf.d/20-app.dev.ini $PHP_INI_DIR/app.conf.d/
+# The lychen/* bundles, from the packages build context (libs/php), where
+# composer.json's path repository (../packages/*) finds them.
+COPY --link --from=packages . /packages
+COPY --link --from=docker-symfony conf.d/20-app.dev.ini $PHP_INI_DIR/app.conf.d/
 
 # Bake the vendors into the image (dev dependencies included, the test suite needs
 # them) so the CI no longer has to run `composer install` at runtime. Installing
@@ -115,13 +149,9 @@ COPY --link composer.* symfony.* ./
 RUN set -eux; \
 	composer install --no-cache --prefer-dist --no-autoloader --no-scripts --no-progress
 
-# The QA tools (PHPStan, Rector) have their own composer project in
-# tools/. Bake them as well: the CI runs each command in a fresh
-# `docker compose run --rm` container, so tools installed by one were gone for the
-# next.
-COPY --link tools/composer.* tools/
-RUN set -eux; \
-	composer install --no-cache --prefer-dist --no-progress --working-dir=tools
+# PHPStan, for the lint: the CI runs each command in a fresh `docker compose run
+# --rm` container of this image.
+COPY --link --from=phpstan /opt/phpstan /opt/phpstan
 
 # copy sources (tests, phpunit config and .env.test are required to run the suite)
 COPY --link . ./
@@ -141,11 +171,11 @@ ENV FRANKENPHP_CONFIG="import worker.Caddyfile"
 
 RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 
-COPY --link packages /packages
-COPY --link frankenphp/conf.d/20-app.prod.ini $PHP_INI_DIR/app.conf.d/
+COPY --link --from=packages . /packages
+COPY --link --from=docker-symfony conf.d/20-app.prod.ini $PHP_INI_DIR/app.conf.d/
 # The shared worker configuration, unless the API has its own.
 COPY --link --from=caddy-config worker.Caddyfile /etc/caddy/worker.Caddyfile
-COPY --link frankenphp/worker.Caddyfil[e] /etc/caddy/
+COPY --link frankenph[p]/worker.Caddyfil[e] /etc/caddy/
 
 # prevent the reinstallation of vendors at every changes in the source code
 COPY --link composer.* symfony.* ./
@@ -154,7 +184,7 @@ RUN set -eux; \
 
 # copy sources
 COPY --link . ./
-RUN rm -Rf frankenphp/ docker/ fixtures/ tests/ tools/ config/jwt/ cron/ packages/ .env.test phpunit.xml.dist
+RUN rm -Rf frankenphp/ docker/ fixtures/ tests/ config/jwt/ cron/ .env.test phpunit.xml.dist
 
 RUN set -eux; \
 	mkdir -p var/cache var/log; \

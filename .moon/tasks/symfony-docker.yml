@@ -1,8 +1,8 @@
 $schema: https://moonrepo.dev/schemas/tasks.json
 # The Symfony APIs' side of tag-docker.yml: their image is the production stage
 # of their Dockerfile (libs/docker/symfony/Dockerfile, unless the API has its
-# own), and its build context needs the lychen/* bundles
-# (copy-packages, from tag-symfony.yml).
+# own). Its build contexts other than the API's directory (the lychen/* bundles,
+# the Caddyfiles…) come from tag-symfony.yml's env.
 inheritedBy:
   # Merged after tag-docker.yml (500, the default of a tag condition, then by
   # file name), so that these args come after its command.
@@ -16,8 +16,5 @@ tasks:
     args: &prod-stage
     - --target
     - frankenphp_prod
-    deps: &image-deps
-    - copy-packages
   docker-push:
     args: *prod-stage
-    deps: *image-deps
