@@ -14,7 +14,7 @@ variables:
   domain:
     default: false
     order: 3
-    prompt: 'Is it a domain library (typescript-<domain>), with its APP_ALIAS in constants/App.ts?'
+    prompt: 'Is it a domain library (typescript-<domain>, with projects/<domain>), its APP_ALIAS read from the applications catalog?'
     type: 'boolean'
   name:
     default: ''

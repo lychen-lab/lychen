@@ -33,28 +33,10 @@
       "path": "./libs/typescript/front-model-business"
     },
     {
-      "path": "./libs/typescript/humu"
-    },
-    {
-      "path": "./libs/typescript/kiro"
-    },
-    {
-      "path": "./libs/typescript/kolo"
-    },
-    {
-      "path": "./libs/typescript/meli"
-    },
-    {
       "path": "./libs/typescript/myko"
     },
     {
       "path": "./libs/typescript/myko-api-sdk"
-    },
-    {
-      "path": "./libs/typescript/novi"
-    },
-    {
-      "path": "./libs/typescript/robust"
     },
     {
       "path": "./libs/typescript/tera/core"
@@ -64,9 +46,6 @@
     },
     {
       "path": "./libs/typescript/utils"
-    },
-    {
-      "path": "./libs/typescript/vara"
     },
     {
       "path": "./libs/vite/ssg"
@@ -96,9 +75,6 @@
       "path": "./libs/vue/components-website"
     },
     {
-      "path": "./libs/vue/composables"
-    },
-    {
       "path": "./libs/vue/drawio/components"
     },
     {
@@ -114,34 +90,19 @@
       "path": "./libs/vue/flora-api"
     },
     {
-      "path": "./libs/vue/humu"
-    },
-    {
       "path": "./libs/vue/i18n"
     },
     {
       "path": "./libs/vue/icons"
     },
     {
-      "path": "./libs/vue/kiro"
-    },
-    {
-      "path": "./libs/vue/kolo"
-    },
-    {
       "path": "./libs/vue/layouts"
-    },
-    {
-      "path": "./libs/vue/meli"
     },
     {
       "path": "./libs/vue/myko"
     },
     {
       "path": "./libs/vue/myko-api"
-    },
-    {
-      "path": "./libs/vue/novi"
     },
     {
       "path": "./libs/vue/router/configs"
@@ -157,9 +118,6 @@
     },
     {
       "path": "./libs/vue/unhead/composables"
-    },
-    {
-      "path": "./libs/vue/vara"
     },
     {
       "path": "./libs/vue/zitadel"

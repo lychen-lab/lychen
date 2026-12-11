@@ -1,6 +1,9 @@
 dependsOn:
+- typescript-applications
 - typescript-constants
+- typescript-utils
 - vue-applications
+- vue-color-scheme
 - vue-components-app
 - vue-components-core
 - vue-components-extra

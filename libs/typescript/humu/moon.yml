@@ -1,5 +1,0 @@
-dependsOn:
-- typescript-utils
-id: typescript-humu
-language: typescript
-layer: library

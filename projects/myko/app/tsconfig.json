@@ -6,6 +6,9 @@
       "path": "../../../libs/typescript/api-client"
     },
     {
+      "path": "../../../libs/typescript/api-mapping"
+    },
+    {
       "path": "../../../libs/typescript/front-model-business"
     },
     {

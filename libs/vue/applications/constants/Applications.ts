@@ -17,5 +17,8 @@ export const APPLICATIONS: Record<ApplicationAlias, { state: ApplicationState; u
   [APPLICATION_ALIAS.Vara]: { state: APPLICATION_STATE.Funding },
   [APPLICATION_ALIAS.Novi]: { state: APPLICATION_STATE.Funding },
   [APPLICATION_ALIAS.Robust]: { state: APPLICATION_STATE.Funding },
-  [APPLICATION_ALIAS.Espace]: { state: APPLICATION_STATE.Development, url: 'https://espace.lychen.org' },
+  [APPLICATION_ALIAS.Espace]: {
+    state: APPLICATION_STATE.Development,
+    url: 'https://espace.lychen.org',
+  },
 };

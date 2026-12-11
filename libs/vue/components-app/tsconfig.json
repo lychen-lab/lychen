@@ -12,7 +12,10 @@
       "path": "../components-core"
     },
     {
-      "path": "../components-extra"
+      "path": "../i18n"
+    },
+    {
+      "path": "../icons"
     }
   ],
   "compilerOptions": {

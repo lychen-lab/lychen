@@ -1,13 +1,7 @@
 {
   "extends": "../../../tsconfig.options.json",
-  "include": [
-    "**/*"
-  ],
-  "references": [
-    {
-      "path": "../utils"
-    }
-  ],
+  "include": ["**/*"],
+  "references": [],
   "compilerOptions": {
     "outDir": "../../../.moon/cache/types/libs/typescript/espace"
   }

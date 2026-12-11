@@ -8,7 +8,7 @@ import {
 import {
   useGenericApplicationsFeatures,
   type UseGenericApplicationsFeatures,
-} from '@lychen/vue-composables/useGenericApplicationsFeatures';
+} from '@lychen/vue-applications/composables/useGenericApplicationsFeatures';
 import { TRANSLATION_KEY, messages } from './i18n';
 
 export function useFeatures(): UseGenericApplicationsFeatures<FeatureGroup> {

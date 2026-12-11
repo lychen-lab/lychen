@@ -1,9 +1,15 @@
+# The applications catalog's UI (cards, titles, states) and data. features/<alias>.ts and
+# i18n/features/<alias>/ hold the feature lists that no frontend shows yet (the planned
+# applications' and myko's), as data only: a page shows one through
+# useGenericApplicationsFeatures, as vue-tera's useFeatures does tera's.
 dependsOn:
-- typescript-applications
-- typescript-utils
-- vue-components-core
-- vue-components-extra
-- vue-i18n
+  - typescript-applications
+  - typescript-utils
+  - vue-components-core
+  - vue-components-extra
+  - vue-i18n
 id: vue-applications
 language: typescript
 layer: library
+# Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
+stack: frontend

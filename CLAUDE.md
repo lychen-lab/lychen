@@ -183,11 +183,11 @@ on a task that runs PHPUnit in CI outside the QG's test matrix.
 
 /libs              # Reusable libraries
   /css/core        # Tailwind design tokens, and the fonts (emitted by each frontend's Vite build)
-  /typescript/     # TypeScript libraries, incl. the API SDKs (<api>-api-sdk), their client (api-client), the front's business model (front-model-business) and api-mapping
-  /vue/            # Vue component/composable libraries, incl. each API's front lib (<api>-api) and api-query
+  /typescript/     # TypeScript libraries, incl. the API SDKs (<api>-api-sdk), their client (api-client), the front's business model (front-model-business), api-mapping and the applications catalog (applications: every application's alias and the catalog's types)
+  /vue/            # Vue component/composable libraries, incl. each API's front lib (<api>-api), api-query and the catalog's UI (applications, with the feature lists no frontend shows yet)
   /php/            # PHP/Symfony bundles and libraries, the APIs' PHP SDKs (<api>-api-sdk) and their generator's configuration (api-sdk-config)
   /i18n/           # Translation files (per domain, e.g. tera)
-  /assets/         # Shared brand/content assets per domain (logos, icons, covers), linked into the public/ of `asset` frontends by assets-sync (.moon/tasks/tag-asset.yml)
+  /assets/         # Shared brand/content assets per domain (logos, icons) and the catalog's covers (applications), linked into the public/ of `asset` frontends by assets-sync (.moon/tasks/tag-asset.yml)
   /drawio/         # Architecture diagrams (.drawio) per domain
   /vite/           # Shared Vite plugins/config (e.g. SSG scaffold)
   /caddy/          # Shared Caddyfiles (pwa, ssg, symfony), see its README
@@ -406,7 +406,14 @@ endpoint/area-activity/get-area-activities/   endpoint/area-activity/create-area
 
 ### Monorepo Wiring
 
-- Workspace dependencies use `@lychen/<lib-name>` with `workspace:*` protocol
+- Workspace dependencies use `@lychen/<lib-name>` with `workspace:*` protocol. A TypeScript or Vue
+  project declares each `@lychen/*` it imports (sources, CSS, Vite and Vitest configs) in its
+  `moon.yml` `dependsOn` and in its `package.json`, and nothing else: `moon sync projects` writes
+  the tsconfig references from `dependsOn` (moon 2.6 does not write `package.json`). The
+  `lib-deps` workspace check fails on any drift; a dependency that is no import (a Dockerfile,
+  the app an E2E suite tests) is allowlisted there with its reason. A third-party import goes in
+  the importer's `package.json` too, except the root's tools (eslint, prettier, vitest, vue-tsc and
+  their plugins)
 - Each project/lib has a `moon.yml` declaring `dependsOn` and `tasks`
 - In a PHP project, the `lychen/*` packages of `composer.json` are written by moon from `dependsOn`
   (the `composer` toolchain, on `moon sync projects` and before any task): `require`, `require-dev`
@@ -427,4 +434,11 @@ endpoint/area-activity/get-area-activities/   endpoint/area-activity/create-area
 - **Prettier**: 100-char line width, single quotes, trailing commas
 - **Vue SFC order**: `<template>` → `<script>` → `<style>`
 - **Props/emits**: `defineProps<T>()` and `defineEmits<E>()` with full TypeScript types
-- **Library naming**: domain-driven (`tera`, `espace`, `flora`, `humu`, `kiro`, `kolo`, `meli`, `myko`, `novi`, `vara`, `robust`)
+- **Library naming**: domain-driven (`tera`, `espace`, `flora`, `humu`, `kiro`, `kolo`, `meli`, `myko`, `novi`, `vara`, `robust`).
+  `libs/{typescript,vue,assets}/<domain>` arrive with `projects/<domain>`: until then a planned
+  application lives in the catalog only (its alias in `libs/typescript/applications`, its feature
+  list and texts in `libs/vue/applications`, its cover in `libs/assets/applications`). A domain
+  library reads its alias from the catalog, never the reverse. The feature lists stay out of
+  `libs/typescript/applications`, which every domain library depends on (editing one would mark
+  every app affected); `libs/vue/applications` also keeps, as data, those of the live
+  applications that do not show theirs (myko's)

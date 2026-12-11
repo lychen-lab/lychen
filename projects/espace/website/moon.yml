@@ -2,16 +2,14 @@ dependsOn:
   - caddy-ssg
   - css-core
   - docker-frontend
-  - typescript-constants
   - typescript-espace
   - vite-ssg
   - vue-color-scheme
-  - vue-components-business
   - vue-components-core
   - vue-components-website
   - vue-i18n
+  - vue-icons
   - vue-layouts
-  - vue-router-configs
   - vue-unhead-composables
 id: espace-website
 language: typescript

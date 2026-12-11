@@ -3,8 +3,9 @@ dependsOn:
 - typescript-tera-api-sdk
 - typescript-tera-core
 - typescript-utils
+- vue-applications
+- vue-components-app
 - vue-components-core
-- vue-composables
 - vue-i18n
 - vue-icons
 - vue-tera-api

@@ -1,8 +1,9 @@
 {
   "name": "@lychen/vue-components-business",
   "dependencies": {
-    "@lychen/typescript-utils": "workspace:*",
     "@lychen/vue-components-core": "workspace:*",
+    "@lychen/vue-i18n": "workspace:*",
+    "@lychen/vue-icons": "workspace:*",
     "@vueuse/core": "^15.1.0",
     "class-variance-authority": "^0.7.1",
     "reka-ui": "^2.12.0",

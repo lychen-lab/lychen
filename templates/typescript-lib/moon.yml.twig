@@ -1,6 +1,11 @@
 {% if description -%}
 # {{ description }}
 {% endif -%}
+{% if domain -%}
+# Its APP_ALIAS (constants/App.ts) comes from the applications catalog.
+dependsOn:
+  - typescript-applications
+{% endif -%}
 id: typescript-{{ name }}
 language: typescript
 layer: library

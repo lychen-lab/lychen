@@ -3,10 +3,13 @@
   "include": ["**/*"],
   "references": [
     {
-      "path": "../../typescript/utils"
+      "path": "../components-core"
     },
     {
-      "path": "../components-core"
+      "path": "../i18n"
+    },
+    {
+      "path": "../icons"
     }
   ],
   "compilerOptions": {

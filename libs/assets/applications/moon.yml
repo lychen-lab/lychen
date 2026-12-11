@@ -1,0 +1,7 @@
+# The applications catalog's images: one cover per application, content/covers/<alias>.webp
+# (vue-applications' ApplicationCard), for the planned applications too. Espace has none yet.
+# A frontend that shows the catalog links content/ into its public/applications (website's
+# assets-sync).
+id: assets-applications
+language: assets
+layer: library

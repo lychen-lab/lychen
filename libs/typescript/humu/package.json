@@ -1,6 +1,0 @@
-{
-  "name": "@lychen/typescript-humu",
-  "dependencies": {
-    "@lychen/typescript-utils": "workspace:*"
-  }
-}

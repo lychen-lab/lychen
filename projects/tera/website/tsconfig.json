@@ -3,10 +3,7 @@
   "include": ["**/*"],
   "references": [
     {
-      "path": "../../../libs/typescript/constants"
-    },
-    {
-      "path": "../../../libs/typescript/tera/core"
+      "path": "../../../libs/typescript/applications"
     },
     {
       "path": "../../../libs/vite/ssg"
@@ -21,10 +18,10 @@
       "path": "../../../libs/vue/components-core"
     },
     {
-      "path": "../../../libs/vue/components-website"
+      "path": "../../../libs/vue/components-extra"
     },
     {
-      "path": "../../../libs/vue/drawio/components"
+      "path": "../../../libs/vue/components-website"
     },
     {
       "path": "../../../libs/vue/drawio/tera"
@@ -33,10 +30,10 @@
       "path": "../../../libs/vue/i18n"
     },
     {
-      "path": "../../../libs/vue/layouts"
+      "path": "../../../libs/vue/icons"
     },
     {
-      "path": "../../../libs/vue/router/configs"
+      "path": "../../../libs/vue/layouts"
     },
     {
       "path": "../../../libs/vue/tera"

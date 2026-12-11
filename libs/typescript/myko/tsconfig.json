@@ -3,6 +3,9 @@
   "include": ["**/*"],
   "references": [
     {
+      "path": "../applications"
+    },
+    {
       "path": "../utils"
     }
   ],
