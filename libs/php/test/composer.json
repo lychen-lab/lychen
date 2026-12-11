@@ -1,6 +1,6 @@
 {
   "name": "lychen/test",
-  "description": "Shared PHPUnit base classes of the Lychen APIs' functional and security tests",
+  "description": "Shared test tooling of the Lychen APIs: PHPUnit base classes and Foundry data helpers",
   "type": "library",
   "autoload": {
     "psr-4": {

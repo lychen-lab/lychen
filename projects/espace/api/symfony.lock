@@ -79,9 +79,6 @@
     "lychen/config": {
         "version": "0.0.0"
     },
-    "lychen/core": {
-        "version": "0.0.0"
-    },
     "lychen/zitadel": {
         "version": "0.0.0"
     },

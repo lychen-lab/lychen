@@ -2,7 +2,6 @@ dependsOn:
   - caddy-symfony
   - docker-symfony
   - lychen-php-api
-  - lychen-php-core
   - lychen-php-model
   - lychen-php-config
   - id: lychen-php-test

@@ -7,7 +7,7 @@ use App\Security\Voter\LandHarvestEntryVoter;
 use App\Service\PlantVerifier;
 use App\Tests\Utils\Abstract\AbstractApiTestCase;
 use App\Tests\Utils\Mock\PlantVerifierMockTrait;
-use Lychen\UtilTiptap\Service\TipTapFaker;
+use Lychen\Test\TipTapFaker;
 use Symfony\Component\Uid\Uuid;
 use Zenstruck\Browser\Json;
 
