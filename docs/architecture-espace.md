@@ -124,6 +124,13 @@ own Symfony workflow, with the same shape:
 - **The two screens are plain collection queries**: "my listings" is `?mine=true` (optionally
   with `&place=`), the moderation queue is `?place=verification` (`?place=pending_validation`
   for requests) as a moderator.
+- **Front:** espace-app's `/moderation` screen (`views/moderation`, `views/moderation-listing`)
+  shows both queues and applies the transitions through `usePublishAreaProposal`,
+  `useRejectAreaProposal`, `useApproveAreaRequest` and `useRejectAreaRequest`
+  (`libs/vue/espace-api`). The app reads the role from the token's
+  `urn:zitadel:iam:org:project:roles` claim (`hasRole` in `libs/vue/zitadel`) only to show the
+  entry and guard the route. A transition on a listing another moderator handled first is a 409
+  (or a 404 once it is a draft again): `isAlreadyModerated` reads both.
 - **The rules live in the domain, not in the API**: `AreaLifecycleSubscriber` binds them to the
   workflows' events (a rejection needs a reason, submitting clears it, archiving dates the
   listing), so they hold whoever applies a transition. `AreaLifecycle`

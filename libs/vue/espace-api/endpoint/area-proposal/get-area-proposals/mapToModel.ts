@@ -1,6 +1,12 @@
 import type { ApiAreaProposalsGetCollectionResponse } from '@lychen/typescript-espace-api-sdk/generated/espace-api';
 import type { Collection } from '@lychen/typescript-api-mapping/Collection';
-import { oneOf, optional, required, toCollection } from '@lychen/typescript-api-mapping/mapping';
+import {
+  oneOf,
+  optional,
+  required,
+  toCollection,
+  toDate,
+} from '@lychen/typescript-api-mapping/mapping';
 import {
   AREA_PROPOSAL_STATE,
   type AreaProposal,
@@ -28,5 +34,6 @@ function mapToMember(data: ApiAreaProposalsGetCollectionResponse['member'][numbe
     state: oneOf(AREA_PROPOSAL_STATE, data.place),
     activityCodes: data.activities ?? [],
     proposer: toPersonName(data.proposerFirstName, data.proposerLastName),
+    createdAt: toDate(data.createdAt),
   };
 }

@@ -5,6 +5,8 @@ import { ROUTE_LAND_REQUESTS } from '@/views/land-requests';
 import { ROUTE_FAVORITES } from '@/views/favorites';
 import { ROUTE_LAND_PROPOSAL } from '@/views/land-proposal';
 import { ROUTE_LAND_REQUEST } from '@/views/land-request';
+import { ROUTE_MODERATION } from '@/views/moderation';
+import { ROUTE_MODERATION_LISTING } from '@/views/moderation-listing';
 import zitadelAuth from '@lychen/vue-zitadel/ZitadelAuth';
 
 const routes: RouteRecordRaw[] = [
@@ -25,6 +27,8 @@ const routes: RouteRecordRaw[] = [
       ROUTE_FAVORITES,
       ROUTE_LAND_PROPOSAL,
       ROUTE_LAND_REQUEST,
+      ROUTE_MODERATION,
+      ROUTE_MODERATION_LISTING,
     ],
   },
   {
