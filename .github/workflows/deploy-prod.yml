@@ -34,8 +34,11 @@ jobs:
         uses: 'moonrepo/setup-toolchain@v0'
       - id: resolve-version
         name: 'Resolve version'
+        # Through env, not `${{ }}` in the script: the input is typed by whoever
+        # runs the workflow, and must never become shell code.
+        env:
+          VERSION: ${{ inputs.version }}
         run: |
-          VERSION="${{ inputs.version }}"
           if [[ -z "$VERSION" ]]; then
             VERSION="$(git describe --tags --match 'v*' --abbrev=0)"
           fi
@@ -69,14 +72,32 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      # Every project's compose id is named literally, never read from the whole
+      # secrets context nor looked up by a computed name: GitHub then sends the runner
+      # only the secrets this workflow names, not every secret of the repository and
+      # the environment, and does not block the run as possibly malicious. A new
+      # `dokploy` project adds its `<PROJECT>_DOKPLOY_ID` here and in deploy.yml.
       - name: 'Resolve Dokploy compose id'
         id: dokploy
         env:
-          DOKPLOY_SECRETS: ${{ toJSON(secrets) }}
+          COMMON_MERCURE_DOKPLOY_ID: ${{ secrets.COMMON_MERCURE_DOKPLOY_ID }}
+          COMMON_RABBITMQ_DOKPLOY_ID: ${{ secrets.COMMON_RABBITMQ_DOKPLOY_ID }}
+          ESPACE_API_DOKPLOY_ID: ${{ secrets.ESPACE_API_DOKPLOY_ID }}
+          ESPACE_APP_DOKPLOY_ID: ${{ secrets.ESPACE_APP_DOKPLOY_ID }}
+          ESPACE_WEBSITE_DOKPLOY_ID: ${{ secrets.ESPACE_WEBSITE_DOKPLOY_ID }}
+          FLORA_API_DOKPLOY_ID: ${{ secrets.FLORA_API_DOKPLOY_ID }}
+          TERA_API_DOKPLOY_ID: ${{ secrets.TERA_API_DOKPLOY_ID }}
+          WEBSITE_DOKPLOY_ID: ${{ secrets.WEBSITE_DOKPLOY_ID }}
+          ZITADEL_DOKPLOY_ID: ${{ secrets.ZITADEL_DOKPLOY_ID }}
+          PROJECT: ${{ matrix.projects }}
         run: |
-          PROJECT_ID_UPPERCASE=$(echo "${{ matrix.projects }}" | tr '[:lower:]-' '[:upper:]_')
-          SECRET_NAME="${PROJECT_ID_UPPERCASE}_DOKPLOY_ID"
-          echo "compose_id=$(echo "$DOKPLOY_SECRETS" | jq -r --arg key "$SECRET_NAME" '.[$key]')" >> "$GITHUB_OUTPUT"
+          SECRET_NAME="$(echo "$PROJECT" | tr '[:lower:]-' '[:upper:]_')_DOKPLOY_ID"
+          COMPOSE_ID="${!SECRET_NAME:-}"
+          if [[ -z "$COMPOSE_ID" ]]; then
+            echo "::error title=Missing secret::$SECRET_NAME is not set in the production environment, or not listed in the env of this step."
+            exit 1
+          fi
+          echo "compose_id=$COMPOSE_ID" >> "$GITHUB_OUTPUT"
       # Skip no-op redeploys. With build-once-promote-many, an unchanged project's
       # `:vX.Y.Z` tag points at the same digest as what is already running —
       # redeploying it just restarts the container (a brief blip) for an identical
