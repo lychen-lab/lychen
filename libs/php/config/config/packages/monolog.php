@@ -111,23 +111,17 @@ return static function (ContainerConfigurator $containerConfigurator): void {
         ]);
     }
     if ('test' === $containerConfigurator->env()) {
+        // Everything, as in dev, and not only the requests that log an error:
+        // a test that fails on an assertion, over a response the API gave
+        // without an error, needs its log too.
         $containerConfigurator->extension('monolog', [
             'handlers' => [
                 'main' => [
-                    'action_level' => 'error',
                     'channels' => [
                         '!event',
                         '!command',
                         '!worker',
                     ],
-                    'excluded_http_codes' => [
-                        404,
-                        405,
-                    ],
-                    'handler' => 'nested',
-                    'type' => 'fingers_crossed',
-                ],
-                'nested' => [
                     'level' => 'debug',
                     'path' => '%kernel.logs_dir%/%kernel.environment%.log',
                     'type' => 'stream',

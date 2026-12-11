@@ -76,6 +76,17 @@ secrets — e.g. `ESPACE_APP_URL=https://<espace-app staging host>`,
 `TERA_API_URL=https://staging.api.tera.lychen.org`. A project without one is
 deployed but not verified, and the run says so with a warning.
 
+**Give a project its compose id:** a `<PROJECT>_DOKPLOY_ID` secret in the `staging`
+(and `production`) GitHub Environment, its moon id in upper case with `_` for `-`
+(`ESPACE_APP_DOKPLOY_ID`), **and** the same name in the `env` of the deploy step of
+[deploy.yml](../.github/workflows/deploy.yml) and of the compose id step of
+[deploy-prod.yml](../.github/workflows/deploy-prod.yml). A project missing from
+either fails its deploy job. The workflows name every secret they read, never
+`toJSON(secrets)` or `secrets[<expression>]`: these make GitHub send the runner
+every secret of the repository and the environment, and it blocks such a workflow
+as possibly malicious until someone approves the run (every run of
+**Deploy | Staging** waited from 12 November to 11 December 2026).
+
 Runs never cancel each other, since a deploy may be mid-flight: a newer push
 waits, and as it computes its affected projects from the last delivered commit,
 it covers every commit it supersedes. The flip side: while a run stays red, every
@@ -318,8 +329,8 @@ with `docker compose -p common-rabbitmq down -v` before `moon common-rabbitmq:up
 1. Create the Compose service in Dokploy from `projects/common/rabbitmq`, and set
    the passwords above in its env.
 2. Add its compose id as the `COMMON_RABBITMQ_DOKPLOY_ID` secret in the `staging`
-   and `production` GitHub Environments — the deploy workflows derive the secret
-   name from the project id. Without it the deploy job fails.
+   and `production` GitHub Environments — the deploy workflows already name it (see
+   [Staging](#staging-continuous)). Without it the deploy job fails.
 3. Attach the API composes to the same Docker network as the broker, and set
    `MESSENGER_TRANSPORT_DSN` on each of them (see below).
 
@@ -435,8 +446,8 @@ sets `MERCURE_PUBLIC_ORIGIN`. The Mercure debugger is at
    `MERCURE_<TENANT>_EXTRA_DIRECTIVES` naming that app's origin, e.g.
    `cors_origins https://app.tera.lychen.org`.
 2. Add its compose id as the `COMMON_MERCURE_DOKPLOY_ID` secret in the `staging`
-   and `production` GitHub Environments — the deploy workflows derive the secret
-   name from the project id. Without it the deploy job fails.
+   and `production` GitHub Environments — the deploy workflows already name it (see
+   [Staging](#staging-continuous)). Without it the deploy job fails.
 3. Attach the API composes to the same Docker network as the hub, and route a
    domain to the hub container's port `80` so browsers can reach it.
 

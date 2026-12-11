@@ -77,7 +77,7 @@
             :key="code"
             class="rounded-full bg-lime-50 px-3 py-1 text-xs font-medium text-lime-800"
           >
-            {{ code }}
+            {{ activityLabel(code) }}
           </span>
         </div>
       </div>
@@ -156,6 +156,7 @@ import { useGetAreaProposal } from '@lychen/vue-espace-api/endpoint/area-proposa
 import { useSubmitAreaProposal } from '@lychen/vue-espace-api/endpoint/area-proposal/submit-area-proposal';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import IconArrowLeft from '@lychen/vue-icons/IconArrowLeft.vue';
+import { useActivities } from '@/composables/useActivities';
 import { ROUTE_LAND_PROPOSAL } from '@/views/land-proposal';
 import { ROUTE_LAND_PROPOSAL_EDIT } from '@/views/land-proposal-form';
 import { ROUTE_MY_LAND_PROPOSALS } from '@/views/my-land-proposals';
@@ -168,6 +169,8 @@ const { t, n } = useI18nExtended({
   rootKey: TRANSLATION_KEY,
   prefixed: true,
 });
+
+const { activityLabel } = useActivities();
 
 const route = useRoute();
 const router = useRouter();
