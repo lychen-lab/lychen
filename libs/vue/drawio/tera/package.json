@@ -1,6 +1,0 @@
-{
-  "name": "@lychen/vue-drawio-tera",
-  "dependencies": {
-    "@lychen/vue-drawio-components": "workspace:*"
-  }
-}

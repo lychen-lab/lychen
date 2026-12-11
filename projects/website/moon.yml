@@ -11,7 +11,7 @@ dependsOn:
   - vue-components-core
   - vue-components-extra
   - vue-components-website
-  - vue-drawio-core
+  - vue-drawio
   - vue-i18n
   - vue-icons
   - vue-layouts

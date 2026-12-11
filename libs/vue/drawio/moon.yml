@@ -1,0 +1,13 @@
+# The diagrams of the sites, rendered by the diagrams.net viewer from their
+# sources: diagrams/*.drawio, edited with draw.io. One component per rendered
+# diagram imports its source (Vite's ?raw), so the file you edit is the one
+# that ships: LychenEcosystem, on the website's applications page. A source that
+# no page renders (the two Tera sharing diagrams) has no component: add one when
+# a page shows it, as LychenEcosystem.vue does.
+dependsOn:
+  - vue-i18n
+id: vue-drawio
+language: typescript
+layer: library
+# Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
+stack: frontend

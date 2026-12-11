@@ -20,7 +20,6 @@ tasks:
     - tsconfig.json
     - vite.config.ts
     - /libs/css/**/*
-    - /libs/drawio/**/*
     - /libs/i18n/**/*
     - /libs/typescript/**/*
     - /libs/vite/**/*

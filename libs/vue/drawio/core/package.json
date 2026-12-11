@@ -1,6 +1,0 @@
-{
-  "name": "@lychen/vue-drawio-core",
-  "dependencies": {
-    "@lychen/vue-drawio-components": "workspace:*"
-  }
-}
