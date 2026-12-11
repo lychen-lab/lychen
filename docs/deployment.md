@@ -406,8 +406,8 @@ variables:
 | --- | --- | --- |
 | `MERCURE_PUBLIC_ORIGIN` | — (dev: `http://localhost:8800`) | **Required.** Where browsers reach the hub, e.g. `https://mercure.lychen.org`. Each tenant's resource identifier is built from it, so it must agree with the APIs' `MERCURE_PUBLIC_URL`. |
 | `MERCURE_TENANTS` | `tera espace flora` | Space-separated hubs to provision. One per API, `[a-z0-9-]`. |
-| `MERCURE_<TENANT>_PUBLISHER_JWT_KEY` | a dev key | HMAC key validating that tenant's *publisher* tokens, e.g. `MERCURE_TERA_PUBLISHER_JWT_KEY`. |
-| `MERCURE_<TENANT>_SUBSCRIBER_JWT_KEY` | a dev key | Same, for *subscriber* tokens. |
+| `MERCURE_<TENANT>_PUBLISHER_JWT_KEY` | a dev key (`http` origin only) | HMAC key validating that tenant's *publisher* tokens, e.g. `MERCURE_TERA_PUBLISHER_JWT_KEY`. |
+| `MERCURE_<TENANT>_SUBSCRIBER_JWT_KEY` | a dev key (`http` origin only) | Same, for *subscriber* tokens. |
 | `MERCURE_EXTRA_DIRECTIVES` | — | Extra `mercure` directives applied to every hub. The 1.x hub refuses unknown directives instead of ignoring them. |
 | `MERCURE_<TENANT>_EXTRA_DIRECTIVES` | — | Extra directives for that hub alone — this is where production `cors_origins` goes. |
 | `MERCURE_JWT_ALG` | `HS256` | Signing algorithm for every key. |
@@ -415,21 +415,30 @@ variables:
 
 The rendered Caddyfile holds **no secrets** — it references keys as
 `{env.MERCURE_TERA_PUBLISHER_JWT_KEY}`, which Caddy resolves at runtime. When a
-key is left empty the hub falls back to an in-repo development key and says so
-loudly at boot:
+key is left empty the hub falls back to an in-repo development key. Those keys are
+public, and anyone holding one can publish to, and subscribe to, everything on
+that hub, so they only ever serve an `http` origin (local dev), where the hub says
+so loudly at boot:
 
 ```
 lychen: WARNING using built-in development JWT keys for: tera/publisher …
 ```
 
-**Treat that warning as a deploy failure anywhere but local dev** — those keys are
-public, and anyone holding one can publish to, and subscribe to, everything on
-that hub.
+Behind an `https` `MERCURE_PUBLIC_ORIGIN` the hub **refuses to start** instead: it
+names each tenant and variable still on a development key (left empty, or set to
+the in-repo value) and exits rather than serving them. Nothing else reports it:
+the deploy job only queues the Dokploy deploy and checks nothing afterwards for a
+service running an upstream image, so the deploy looks done while the container
+exits and restarts in a loop (`restart: unless-stopped`). **Read the hub's logs
+after changing its env.** One process serves every tenant, so a single tenant
+left on a dev key stops live updates for all of them.
 
-Adding a tenant takes two edits: append it to `MERCURE_TENANTS`, and declare its
-two key variables in
-[`compose.yml`](../projects/common/mercure/compose.yml) — Compose only forwards
-the variables it is told about.
+The compose hands its whole environment to the container (`env_file: .env`,
+which Dokploy writes from the compose env), as `common-rabbitmq`'s does, so
+adding a tenant needs no change to `compose.yml`: append it to `MERCURE_TENANTS`
+and set its two keys, in the environment. Locally, put overrides in
+`projects/common/mercure/.env`; the dev values of `compose.override.yml`
+(`MERCURE_PUBLIC_ORIGIN`, `MERCURE_EXTRA_DIRECTIVES`) win over it.
 
 ### Dev
 
@@ -446,7 +455,9 @@ sets `MERCURE_PUBLIC_ORIGIN`. The Mercure debugger is at
    `MERCURE_PUBLIC_ORIGIN` to the hub's public origin (step 3), a **fresh random key**
    for every `MERCURE_<TENANT>_{PUBLISHER,SUBSCRIBER}_JWT_KEY` in its env, and a
    `MERCURE_<TENANT>_EXTRA_DIRECTIVES` naming that app's origin, e.g.
-   `cors_origins https://app.tera.lychen.org`.
+   `cors_origins https://app.tera.lychen.org`. Every tenant of `MERCURE_TENANTS`
+   (`tera espace flora` when unset) needs both keys, or the hub refuses to start:
+   narrow it to the APIs that use the hub, only `espace` today.
 2. Add its compose id as the `COMMON_MERCURE_DOKPLOY_ID` secret in the `staging`
    and `production` GitHub Environments — the deploy workflows already name it (see
    [Staging](#staging-continuous)). Without it the deploy job fails.

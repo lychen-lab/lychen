@@ -94,6 +94,9 @@ projects/**/public/*
 
 # Env files
 projects/**/*.local
+# The shared services' local overrides (mercure, rabbitmq): they hold keys and
+# passwords. Dokploy writes its own on the server.
+projects/common/*/.env
 ###< Project ###
 
 ###> System files ###
