@@ -2,6 +2,7 @@ dependsOn:
   - caddy-symfony
   - docker-symfony
   - lychen-php-api
+  - lychen-php-config
   - lychen-php-event-bus
   - id: lychen-php-fixtures
     scope: development

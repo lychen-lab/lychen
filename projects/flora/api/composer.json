@@ -20,6 +20,7 @@
     "doctrine/orm": "3.7.*",
     "gedmo/doctrine-extensions": "3.22.*",
     "lychen/api": "*",
+    "lychen/config": "*",
     "lychen/event-bus": "*",
     "lychen/model": "*",
     "lychen/zitadel": "*",
@@ -89,6 +90,7 @@
         "symlink": true,
         "versions": {
           "lychen/api": "0.0.0",
+          "lychen/config": "0.0.0",
           "lychen/model": "0.0.0",
           "lychen/test": "0.0.0",
           "lychen/zitadel": "0.0.0",
