@@ -30,8 +30,9 @@ export interface ModerationQueue {
   refetch: () => unknown;
 }
 
-// The oldest first: a queue is handled in the order the listings were submitted.
-const OLDEST_FIRST = { 'order[createdAt]': 'asc' } as const;
+// The oldest first: a queue is handled in the order the listings were submitted. Without the
+// moderator's own listings, which they may not decide on (the API answers 404).
+const QUEUE = { 'order[createdAt]': 'asc', mine: false } as const;
 
 // Requests are not published on Mercure yet: their queue checks for changes every minute
 // instead, on top of the refetch whenever the window gets the focus again.
@@ -63,13 +64,13 @@ function toQueue<Member>(
 
 /**
  * The two moderation queues: the proposals waiting for verification, kept live, and the
- * requests pending validation. The API only gives them to moderators; anyone else would get
+ * requests pending validation, others' only. The API only gives them to moderators; anyone else would get
  * their own listings in these places.
  */
 export function useModerationQueues() {
   const proposals = toQueue(
     useGetInfiniteAreaProposals(
-      { ...OLDEST_FIRST, place: AREA_PROPOSAL_STATE.Verification },
+      { ...QUEUE, place: AREA_PROPOSAL_STATE.Verification },
       // Live: a proposal submitted, or handled by another moderator, joins or leaves the queue.
       { live: true },
     ),
@@ -84,7 +85,7 @@ export function useModerationQueues() {
 
   const requests = toQueue(
     useGetInfiniteAreaRequests(
-      { ...OLDEST_FIRST, place: AREA_REQUEST_STATE.PendingValidation },
+      { ...QUEUE, place: AREA_REQUEST_STATE.PendingValidation },
       { refetchInterval: REQUESTS_REFETCH_INTERVAL },
     ),
     (request) => ({
