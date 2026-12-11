@@ -1,8 +1,6 @@
 # LF in the repository and in every checkout, whatever core.autocrlf says: the
 # scripts, entrypoints and Caddyfiles run on Linux, in the images.
 * text=auto eol=lf
-# Windows only.
-*.ps1 eol=crlf
 
 # Fonts and images: no line-ending conversion, no text diff or merge.
 *.ttf   binary

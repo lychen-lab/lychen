@@ -188,9 +188,9 @@ jobs:
             exit 1
           fi
 
-      # Calls the script directly rather than `moon ci <project>:dokploy-compose-deploy`:
-      # for a frontend, moon would first set up node and run a full `yarn install`
-      # just to run this curl script.
+      # Calls the script directly rather than through a moon task: for a frontend,
+      # moon would first set up node and run a full `yarn install` just to run this
+      # curl script.
       #
       # Every project's compose id is named literally, never read from the whole
       # secrets context nor looked up by a computed name: GitHub then sends the runner

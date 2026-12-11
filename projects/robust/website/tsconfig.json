@@ -30,9 +30,6 @@
       "path": "../../../libs/vue/layouts"
     },
     {
-      "path": "../../../libs/vue/robust"
-    },
-    {
       "path": "../../../libs/vue/router/configs"
     },
     {
