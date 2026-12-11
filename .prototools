@@ -1,5 +1,5 @@
-moon = "2.6.6"
-node = "26.13.1"
+moon = "2.6.9"
+node = "26.15.0"
 yarn = "4.19.0"
 npm = "12.2.3"
 # No PHP: the APIs run in their containers, php-cs-fixer and PHPStan from Docker
