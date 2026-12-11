@@ -1,0 +1,1 @@
+export { useSubmitAreaProposal } from './useSubmitAreaProposal';
