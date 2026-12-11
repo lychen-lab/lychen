@@ -32,9 +32,10 @@
           </p>
         </header>
 
-        <!-- Handled while on screen: by another moderator, the live proposal tells. -->
+        <!-- Handled while on screen by another moderator: the live proposal tells. Not while
+             this screen's own decision is under way, which changes the state just the same. -->
         <p
-          v-if="!listing.isPending"
+          v-if="!listing.isPending && !isActing && !isDecidedHere"
           class="rounded-2xl bg-warning p-4 text-sm text-on-warning"
           role="status"
         >
@@ -244,6 +245,9 @@ const isRejectPending = computed(
 );
 const isActing = computed(() => isAccepting.value || isRejectPending.value);
 const isRejecting = ref(false);
+// Set once this screen's decision went through: the cache holds the new state before the
+// screen leaves, and it must not read as someone else's.
+const isDecidedHere = ref(false);
 
 function backToQueue() {
   void router.replace({ name: ROUTE_MODERATION.name, query: { tab: tab.value } });
@@ -251,6 +255,7 @@ function backToQueue() {
 
 /** The listing leaves the queue: the mutation refetched it, the screen goes back to it. */
 function done(message: string) {
+  isDecidedHere.value = true;
   isRejecting.value = false;
   toast({ title: message, variant: 'positive' });
   backToQueue();
