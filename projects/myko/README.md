@@ -203,7 +203,8 @@ apart from forwarding the API's Symfony variables (end of step 3).
    which the pipeline's version check reads (not the app container's `MYKO_APP_URL`). See
    `docs/deployment.md`.
 5. **Hand over** the two compose ids and the hosts chosen: M35 then adds the `dokploy` tag (and
-   `version` for the releases) and checks the first deploy.
+   `version` for the releases), names the two secrets in both deploy workflows (see
+   `docs/deployment.md`) and checks the first deploy.
 
 Before printing labels for good, set the app container's `MYKO_APP_URL` to the production origin: a
 QR code never changes once printed ("Origin of the QR codes").
