@@ -3,10 +3,19 @@
   "include": ["**/*"],
   "references": [
     {
+      "path": "../../typescript/front-model-business"
+    },
+    {
       "path": "../../typescript/utils"
     },
     {
       "path": "../components-core"
+    },
+    {
+      "path": "../i18n"
+    },
+    {
+      "path": "../icons"
     }
   ],
   "compilerOptions": {
