@@ -13,13 +13,15 @@ dependsOn:
   - vue-tera
   - vue-tera-api
   - vue-zitadel
-env:
-  PRODUCTION_DOKPLOY_COMPOSE_ID: 1yP_nHkip2nMiN-xuHAiR
-  STAGING_DOKPLOY_COMPOSE_ID: f0fzklLF69wpejz9f89ir
 id: tera-app
 language: typescript
 layer: application
 stack: frontend
+# Parked, not deployed (docs/deployment.md, "Not deployed"). Shipping it takes
+# the `docker`, `dokploy` and `version` tags, caddy-pwa in dependsOn, its
+# configuration read at runtime like espace-app's (vite-plugin-env-runtime and
+# placeholders in .env) instead of baked into the build, and a Dokploy compose
+# whose TERA_APP_DOKPLOY_ID secret deploy.yml and deploy-prod.yml name.
 tags:
   - pwa
   - asset

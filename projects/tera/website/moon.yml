@@ -13,13 +13,14 @@ dependsOn:
   - vue-router-configs
   - vue-tera
   - vue-unhead-composables
-env:
-  PRODUCTION_DOKPLOY_COMPOSE_ID: LulVMVE94GbMfcW4RLo7s
-  STAGING_DOKPLOY_COMPOSE_ID: 1XUUxxSsvm8GRr2g7W3ic
 id: tera-website
 language: typescript
 layer: application
 stack: frontend
+# Parked, not deployed (docs/deployment.md, "Not deployed"). Shipping it takes
+# the `docker`, `dokploy` and `version` tags, caddy-ssg in dependsOn, and a
+# Dokploy compose whose TERA_WEBSITE_DOKPLOY_ID secret deploy.yml and
+# deploy-prod.yml name.
 tags:
   - ssg
   - asset

@@ -1,5 +1,17 @@
-# Vue 3 + TypeScript + Vite
+# Storybook
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+The component workshop of the Vue libraries (`libs/vue/components-*`): each component rendered
+on its own, side by side in the light and dark themes, with its controls, its generated
+documentation (autodocs) and an accessibility check (`@storybook/addon-a11y`). It runs locally
+only and is not deployed (`docs/deployment.md`, "Not deployed").
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+```bash
+moon run storybook:dev     # The workshop, on port 6006
+moon run storybook:build   # A static build, in storybook-static/
+```
+
+Stories live in `src/stories/`, one folder per library (`business/` for
+`vue-components-business`), as `<Component>.stories.ts`. `.storybook/main.ts` only looks under
+`src/`: a story next to its component in `libs/` is not picked up.
+`.storybook/preview.ts` sets up what every story gets: vue-i18n, the light/dark decorator and the
+`css-core` surface backgrounds.

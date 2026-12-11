@@ -16,6 +16,8 @@ id: myko-app
 language: typescript
 layer: application
 stack: frontend
+# No `dokploy` (nor `version`, which promotes released images) until Myko is
+# deployed (M35, projects/myko/README.md "Deploying to staging"), as myko-api.
 tags:
   - pwa
   - asset

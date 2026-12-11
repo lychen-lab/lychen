@@ -11,13 +11,14 @@ dependsOn:
   - vue-layouts
   - vue-router-configs
   - vue-unhead-composables
-env:
-  PRODUCTION_DOKPLOY_COMPOSE_ID: 3rKOlYtb1unLJ4SyZ9FxD
-  STAGING_DOKPLOY_COMPOSE_ID: 9Y63cSyEdXcqY7jJHCunV
 id: robust-website
 language: typescript
 layer: application
 stack: frontend
+# Parked, not deployed (docs/deployment.md, "Not deployed"). Shipping it takes
+# the `docker`, `dokploy` and `version` tags, caddy-ssg in dependsOn, and a
+# Dokploy compose whose ROBUST_WEBSITE_DOKPLOY_ID secret deploy.yml and
+# deploy-prod.yml name.
 tags:
   - ssg
   - asset
