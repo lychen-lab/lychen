@@ -134,7 +134,9 @@ PHPStan debt is frozen in each API's `phpstan-baseline.neon`: new code must pass
 clean, fixing an error means deleting its baseline entry, and CI rejects a PR whose
 baseline grows. A PR needs the `QG | Gate` check green: the QG workflow runs the static
 checks (`lint`, `format`, `audit`, `build` + `docker-build`), then the tests (`test`,
-`test-functional`, `test-security`, `test-e2e`), each with `moon ci`.
+`test-functional`, `test-security`, `test-e2e`), each with `moon ci`. Its `Scope | Myko agent`
+job fails a PR from a `myko/` branch, the prefix of Myko's night agent (never use it for other
+work), that changes a file outside `projects/myko/agent-scope.json`.
 
 A PHP library (`libs/php/*`) has no PHPStan config of its own: one API analyses it, under its
 level and baseline, its `phpstan.dist.neon` listing the library's code through

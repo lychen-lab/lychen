@@ -15,6 +15,7 @@ the source of truth for what the app does. This file is the source of truth for 
 | API (Symfony + API Platform) | `projects/myko/api` | `myko-api` | |
 | App (Vue 3 PWA) | `projects/myko/app` | `myko-app` | `@lychen/myko-app` |
 | API SDK (generated) | `libs/typescript/myko-api-sdk` | `typescript-myko-api-sdk` | `@lychen/typescript-myko-api-sdk` |
+| PHP API SDK (generated, for the APIs that call Myko) | `libs/php/myko-api-sdk` | `lychen-php-myko-api-sdk` | `lychen/myko-api-sdk` |
 | API front lib (endpoint composables) | `libs/vue/myko-api` | `vue-myko-api` | `@lychen/vue-myko-api` |
 | Front concepts | `libs/typescript/front-model-business/mushroom/` | `typescript-front-model-business` | |
 | Domain components | `libs/vue/myko` (exists) | `vue-myko` | `@lychen/vue-myko` |
@@ -173,13 +174,20 @@ in Flora.
 Myko is built from the GitHub issues labelled `myko` (milestone "Myko v0", one issue per ticket
 M01, M02…), mostly by a night agent that merges its own PRs. To keep that safe:
 
-- Change only `projects/myko/**`, the Myko libraries above, `libs/typescript/front-model-business/mushroom/**`,
-  `docs/myko/**` and Myko's own workflow files (`.github/workflows/*myko*`).
-- Pure additions to shared registration files are fine: a reference in the root `tsconfig.json`,
-  `yarn.lock` changes coming only from new Myko workspaces or new dependencies, a Myko line in
-  `projects/common/rabbitmq/subscriptions.conf` or in the root `CLAUDE.md`.
+- Open every PR from a `myko/<ticket>` branch: QG's `Scope | Myko agent` job only checks the PRs
+  of that prefix.
+- Change only what [`agent-scope.json`](agent-scope.json) allows, as on the base branch (it lists
+  the exact globs). Its `paths` are Myko's own files: this project, the Myko libraries above and
+  `docs/myko/`, plus `yarn.lock`. Its `additionsOnly` take added lines only, even under `paths`:
+  the shared registration files (the root `tsconfig.json` and `CLAUDE.md`, RabbitMQ's
+  `subscriptions.conf`) and the spec. Check before pushing:
+  `node .github/scripts/agent-scope.mjs projects/myko/agent-scope.json origin/main`.
+- The check sees paths and removed lines, not what a line says: a `yarn.lock` change still comes
+  only from new Myko workspaces or new dependencies, and a line added to a shared file is a Myko
+  line (a reference, a subscription).
 - Any other change to existing shared code (components-core, api-client, PHP libraries, other
-  products, CI) is left as an open PR for Nathan's review.
+  products, CI) or to `agent-scope.json` is left as an open PR for Nathan's review: never merge a
+  PR whose scope check fails.
 - Myko is not deployed: never add the `dokploy` tag or Dokploy ids, a dedicated ticket does it.
 - PR titles are Conventional Commits, scoped by project: `feat(myko-api): …`,
   `feat(myko-app): …`, `feat(vue-myko-api): …`, `docs(myko): …`. A PR body says `Closes #<issue>`,
@@ -188,7 +196,8 @@ M01, M02…), mostly by a night agent that merges its own PRs. To keep that safe
   No code for a screen or an endpoint that does not exist yet.
 - This file and `docs/myko/spec.fr.md` are Nathan's. A feature PR may add or correct a factual line
   here (a port, a command, a path) when its issue asks for it; any other change to them goes in a
-  PR of its own, left open for his review. Never describe the code here: it says it itself.
+  PR of its own, left open for his review (the scope check fails a change to a line of the spec).
+  Never describe the code here: it says it itself.
 - Every PR gets a cold review by two larger models before it is merged (see "Keep it simple" for
   what they look for).
 
