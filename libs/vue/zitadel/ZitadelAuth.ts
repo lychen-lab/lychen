@@ -1,5 +1,4 @@
 import { createZITADELAuth } from '@zitadel/vue';
-import { User } from 'oidc-client';
 import type { OidcAuth } from 'vue-oidc-client/vue3';
 
 const zitadelAuth: { oidcAuth: OidcAuth; hasRole: (role: string) => unknown } = createZITADELAuth({
@@ -8,40 +7,9 @@ const zitadelAuth: { oidcAuth: OidcAuth; hasRole: (role: string) => unknown } = 
   issuer: import.meta.env.VITE_ZITADEL_ISSUER,
 });
 
-// handle events
-zitadelAuth.oidcAuth.events.addAccessTokenExpiring(function () {
-  // eslint-disable-next-line no-console
-  console.log('access token expiring');
-});
-
-zitadelAuth.oidcAuth.events.addAccessTokenExpired(function () {
-  // eslint-disable-next-line no-console
-  console.log('access token expired');
-});
-
-zitadelAuth.oidcAuth.events.addSilentRenewError(function (err: Error) {
-  // eslint-disable-next-line no-console
-  console.error('silent renew error', err);
-});
-
-zitadelAuth.oidcAuth.events.addUserLoaded(function (user: User) {
-  // eslint-disable-next-line no-console
-  console.log('user loaded', user);
-});
-
-zitadelAuth.oidcAuth.events.addUserUnloaded(function () {
-  // eslint-disable-next-line no-console
-  console.log('user unloaded');
-});
-
-zitadelAuth.oidcAuth.events.addUserSignedOut(function () {
-  // eslint-disable-next-line no-console
-  console.log('user signed out');
-});
-
-zitadelAuth.oidcAuth.events.addUserSessionChanged(function () {
-  // eslint-disable-next-line no-console
-  console.log('user session changed');
-});
+// No listener of our own on `oidcAuth.events`: vue-oidc-client already handles them (a failed
+// silent renew is retried, or sends to sign-in; an expired token or a sign-out clears the user),
+// and oidc-client reports its own errors. Never log the user: it holds the access, ID and
+// refresh tokens.
 
 export default zitadelAuth;
