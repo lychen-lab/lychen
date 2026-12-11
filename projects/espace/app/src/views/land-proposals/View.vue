@@ -1,7 +1,12 @@
 <template>
   <section class="flex flex-col gap-6">
     <div class="flex flex-col gap-1">
-      <h2 class="text-2xl font-bold">Espaces proposés</h2>
+      <div class="flex flex-row items-center justify-between gap-4">
+        <h2 class="text-2xl font-bold">Espaces proposés</h2>
+        <RouterLink :to="{ name: ROUTE_LAND_PROPOSAL_NEW.name }">
+          <Button size="sm">Proposer un espace</Button>
+        </RouterLink>
+      </div>
       <p class="text-sm text-on-surface/60">
         {{ totalItems }} terrain{{ totalItems !== 1 ? 's' : '' }} disponible{{
           totalItems !== 1 ? 's' : ''
@@ -81,6 +86,7 @@ import { Card } from '@lychen/vue-components-business/land-proposal/card';
 import type { LandProposal } from '@lychen/vue-components-business/land-proposal/card';
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
 import { ROUTE_LAND_PROPOSAL } from '@/views/land-proposal';
+import { ROUTE_LAND_PROPOSAL_NEW } from '@/views/land-proposal-form';
 
 // Image de remplacement en attendant la modélisation des médias côté API (lot 2).
 const PLACEHOLDER_IMAGE = 'https://images.pexels.com/photos/59321/pexels-photo-59321.jpeg';

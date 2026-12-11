@@ -2,7 +2,7 @@
   <section class="flex flex-col gap-6">
     <div class="flex flex-col gap-1">
       <h2 class="text-2xl font-bold">Favoris</h2>
-      <p class="text-on-surface/60 text-sm">
+      <p class="text-sm text-on-surface/60">
         {{ favoritedProposals.length }} terrain{{
           favoritedProposals.length !== 1 ? 's' : ''
         }}
@@ -33,12 +33,12 @@
       v-else
       class="flex flex-col items-center gap-4 py-16 text-center"
     >
-      <div class="bg-surface-container flex size-16 items-center justify-center rounded-full">
-        <IconHeart class="text-on-surface/40 size-8" />
+      <div class="flex size-16 items-center justify-center rounded-full bg-surface-container">
+        <IconHeart class="size-8 text-on-surface/40" />
       </div>
       <div class="flex flex-col gap-1">
         <p class="font-semibold">Aucun favori pour l'instant</p>
-        <p class="text-on-surface/60 text-sm">Explorez les terrains et ajoutez-en à vos favoris.</p>
+        <p class="text-sm text-on-surface/60">Explorez les terrains et ajoutez-en à vos favoris.</p>
       </div>
       <RouterLink :to="{ name: ROUTE_LAND_PROPOSALS.name }">
         <Button>Découvrir les terrains</Button>

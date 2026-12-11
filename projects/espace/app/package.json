@@ -11,6 +11,8 @@
   },
   "dependencies": {
     "@lychen/css-core": "workspace:*",
+    "@lychen/typescript-api-client": "workspace:*",
+    "@lychen/typescript-front-model-business": "workspace:*",
     "@lychen/vue-color-scheme": "workspace:*",
     "@lychen/vue-components-app": "workspace:*",
     "@lychen/vue-components-business": "workspace:*",
