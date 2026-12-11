@@ -118,10 +118,12 @@ ou renvoyées par la modération. Chacune a son workflow Symfony, de même forme
   (`App\Security\Role::MODERATOR` ; les clés de rôle Zitadel sont copiées telles quelles
   dans `Person::$roles`). `AreaVisibilityExtension` leur laisse lire les annonces en attente
   de modération (`verification`, `pending_validation`) en plus de ce que tout le monde lit,
-  et appliquer les transitions de modération à ce qu'ils peuvent lire — rien d'autre : ni
-  modification, ni suppression, ni transition du propriétaire sur l'annonce d'un autre. Pour
-  tous les autres, une transition de modération répond 404, y compris sur leurs propres
-  annonces.
+  et appliquer les transitions de modération à ce qu'ils peuvent lire, sauf à leurs propres
+  annonces — rien d'autre : ni modification, ni suppression, ni transition du propriétaire sur
+  l'annonce d'un autre. Personne ne statue sur sa propre annonce : une transition de modération
+  y répond 404, à un modérateur comme à quiconque, pour que chaque annonce soit vérifiée par
+  quelqu'un d'autre que son auteur. Pour tous ceux qui ne sont pas modérateurs, une transition
+  de modération répond 404, y compris sur leurs propres annonces.
 - **404, 409, jamais 403** : ce que l'utilisateur ne peut pas atteindre répond 404 (la
   restriction est dans la requête SQL) ; ce qu'il atteint mais dont l'état n'autorise pas
   l'opération répond 409.

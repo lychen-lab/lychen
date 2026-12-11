@@ -26,8 +26,9 @@ use Symfony\Bundle\SecurityBundle\Security;
  * - Writes — content, deletion, and the owner's transitions (submit, archive) — only
  *   reach the user's own.
  * - Moderation transitions (the workflow's MODERATION_TRANSITIONS) reach nothing for
- *   whoever is not a moderator, and what a moderator may read otherwise: a listing they
- *   see but whose place does not allow the transition is then a 409, not a 404.
+ *   whoever is not a moderator, and what a moderator may read otherwise, their own
+ *   listings excepted: a listing they see but whose place does not allow the transition
+ *   is then a 409, not a 404.
  */
 final readonly class AreaVisibilityExtension implements QueryCollectionExtensionInterface, QueryItemExtensionInterface
 {
@@ -98,6 +99,12 @@ final readonly class AreaVisibilityExtension implements QueryCollectionExtension
             $queryBuilder->andWhere($isOwner);
 
             return;
+        }
+
+        if ($isModeration) {
+            // Nobody decides on their own listing, a moderator included: it needs another
+            // pair of eyes.
+            $queryBuilder->andWhere(\sprintf('%s.%s != :%s', $alias, $rule['owner'], $ownerParameter));
         }
 
         $placesParameter = $queryNameGenerator->generateParameterName('places');

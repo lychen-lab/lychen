@@ -70,6 +70,25 @@ class AreaListingModerationSecurityTest extends AbstractApiTestCase
         $this->assertPlace($case, $owner, $uri, $case->pending);
     }
 
+    /**
+     * A moderator reads their own pending listing like any owner, but cannot decide on it.
+     */
+    #[DataProviderExternal(AreaListingCase::class, 'all')]
+    public function testModeratorCannotModerateTheirOwnListing(AreaListingCase $case): void
+    {
+        $moderator = self::moderator();
+        $uri = $case->uri($moderator, $case->pending);
+
+        foreach ([$case->accept, AreaListingCase::REJECT] as $transition) {
+            $this->browser()
+                ->actingAs($moderator)
+                ->patch($uri.'/'.$transition, AreaListingCase::body($transition))
+                ->assertStatus(404);
+        }
+
+        $this->assertPlace($case, $moderator, $uri, $case->pending);
+    }
+
     #[DataProviderExternal(AreaListingCase::class, 'all')]
     public function testModeratorReadsAndDecidesOnPendingListingsOfOthers(AreaListingCase $case): void
     {

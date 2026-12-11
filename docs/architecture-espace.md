@@ -116,9 +116,11 @@ own Symfony workflow, with the same shape:
   (`App\Security\Role::MODERATOR`; Zitadel role keys are copied as they are onto
   `Person::$roles`). `AreaVisibilityExtension` lets them read the listings waiting for
   moderation (`verification`, `pending_validation`) on top of what everyone reads, and apply
-  the moderation transitions to what they can read — nothing else: no edit, no deletion, none
-  of the owner's transitions on someone else's listing. For anyone else, a moderation
-  transition answers 404, their own listings included.
+  the moderation transitions to what they can read, except their own listings — nothing else:
+  no edit, no deletion, none of the owner's transitions on someone else's listing. Nobody
+  decides on their own listing: a moderation transition on it answers 404, to a moderator as
+  to anyone else, so that every listing is checked by someone other than its owner. For anyone
+  who is not a moderator, a moderation transition answers 404, their own listings included.
 - **404, 409, never 403**: what the user may not reach is a 404 (the restriction is in the
   SQL query); what they reach but whose place does not allow the operation is a 409.
 - **The two screens are plain collection queries**: "my listings" is `?mine=true` (optionally

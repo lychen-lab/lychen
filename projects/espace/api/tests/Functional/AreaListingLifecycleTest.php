@@ -123,26 +123,36 @@ class AreaListingLifecycleTest extends AbstractApiTestCase
     }
 
     /**
-     * Every transition from every place, by a moderator on their own listing, the one
-     * person all four transitions reach: 200 where the workflow allows it, 409 elsewhere.
+     * Every transition from every place, each by whom it is for: the owner's (submit,
+     * archive) by the owner, moderation's (accept, reject) by a moderator on someone
+     * else's listing, nobody deciding on their own. 200 where the workflow allows it, 409
+     * elsewhere; a moderator cannot read a draft or an archived listing, so moderation
+     * gets a 404 there (AreaListingModerationSecurityTest).
      */
     #[DataProviderExternal(AreaListingCase::class, 'all')]
     public function testTransitionThePlaceDoesNotAllowIsAConflict(AreaListingCase $case): void
     {
+        $owner = PersonFactory::createOne();
         $moderator = self::moderator();
 
         foreach ($case->places as $place) {
             foreach ($case->transitions as $transition => ['from' => $from, 'to' => $to]) {
-                $uri = $case->uri($moderator, $place);
+                $uri = $case->uri($owner, $place);
                 $allowed = \in_array($place, $from, true);
+                $isModeration = \in_array($transition, [$case->accept, AreaListingCase::REJECT], true);
+                $readable = !$isModeration || \in_array($place, [$case->pending, $case->public], true);
 
                 $this->browser()
-                    ->actingAs($moderator)
+                    ->actingAs($isModeration ? $moderator : $owner)
                     ->patch($uri.'/'.$transition, AreaListingCase::body($transition))
-                    ->assertStatus($allowed ? 200 : 409);
+                    ->assertStatus(match (true) {
+                        !$readable => 404,
+                        $allowed => 200,
+                        default => 409,
+                    });
 
                 $listing = $this->browser()
-                    ->actingAs($moderator)
+                    ->actingAs($owner)
                     ->get($uri)
                     ->assertStatus(200)
                     ->assertJsonMatches('place', $allowed ? $to : $place)
