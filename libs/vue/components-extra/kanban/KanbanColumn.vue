@@ -1,6 +1,6 @@
 <template>
-  <div class="bg-surface-container flex flex-col gap-2 rounded-md p-4">
-    <div class="flex min-h-[40px] flex-row items-center justify-between">
+  <div class="flex flex-col gap-2 rounded-md bg-surface-container p-4">
+    <div class="flex min-h-10 flex-row items-center justify-between">
       <div class="flex flex-row items-center gap-2">
         <slot name="state">
           <Badge>{{ state }}</Badge>

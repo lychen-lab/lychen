@@ -1,6 +1,6 @@
 <template>
   <div :class="cn('flex flex-row items-center justify-start gap-1', props.class)">
-    <LogoLychenIconOnly :class="cn('h-[1lh]', iconClass)" />
+    <LogoLychenIconOnly :class="cn('h-lh', iconClass)" />
     <LogoLychenTextOnly :class="textClass" />
   </div>
 </template>

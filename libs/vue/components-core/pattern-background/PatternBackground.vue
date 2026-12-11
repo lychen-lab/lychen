@@ -14,7 +14,7 @@
     <div
       :class="
         cn(
-          'absolute pointer-events-none inset-0 flex items-center justify-center',
+          'pointer-events-none absolute inset-0 flex items-center justify-center',
           patternBackgroundMaskVariants({
             mask,
           }),

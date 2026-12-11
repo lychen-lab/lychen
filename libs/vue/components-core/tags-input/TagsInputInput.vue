@@ -1,7 +1,7 @@
 <template>
   <TagsInputInput
     v-bind="forwardedProps"
-    :class="cn('text-sm min-h-6 flex-1 px-1 bg-transparent', props.class)"
+    :class="cn('min-h-6 flex-1 bg-transparent px-1 text-sm', props.class)"
   />
 </template>
 

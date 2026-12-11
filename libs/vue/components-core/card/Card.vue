@@ -3,8 +3,8 @@
     :as="as"
     :class="
       cn(
-        'flex flex-col rounded-3xl p-6 bg-surface-container-low text-on-surface-container duration-300 ease-in-out',
-        hoverable ? 'hover:shadow-md hover:shadow-on-surface/10 cursor-pointer' : '',
+        'text-on-surface-container flex flex-col rounded-3xl bg-surface-container-low p-6 duration-300 ease-in-out',
+        hoverable ? 'cursor-pointer hover:shadow-md hover:shadow-on-surface/10' : '',
         props.class,
       )
     "

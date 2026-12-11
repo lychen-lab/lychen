@@ -5,13 +5,13 @@ export { default as AvatarFallback } from './AvatarFallback.vue';
 export { default as AvatarImage } from './AvatarImage.vue';
 
 export const avatarVariant = cva(
-  'text-on-surface-container-highest bg-surface-container-highest inline-flex shrink-0 items-center justify-center overflow-hidden font-normal select-none',
+  'text-on-surface-container-highest inline-flex shrink-0 items-center justify-center overflow-hidden bg-surface-container-highest font-normal select-none',
   {
     variants: {
       size: {
-        sm: 'h-10 w-10 text-xs',
-        base: 'h-16 w-16 text-2xl',
-        lg: 'h-32 w-32 text-5xl',
+        sm: 'size-10 text-xs',
+        base: 'size-16 text-2xl',
+        lg: 'size-32 text-5xl',
       },
       shape: {
         circle: 'rounded-full',

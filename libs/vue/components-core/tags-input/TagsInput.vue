@@ -2,7 +2,7 @@
   <TagsInputRoot
     v-bind="forwarded"
     :class="
-      cn('flex flex-wrap gap-2 items-center px-3 py-2 text-sm', PRESETS.InputField, props.class)
+      cn('flex flex-wrap items-center gap-2 px-3 py-2 text-sm', PRESETS.InputField, props.class)
     "
   >
     <slot />
