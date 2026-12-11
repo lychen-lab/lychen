@@ -179,7 +179,7 @@ on a task that runs PHPUnit in CI outside the QG's test matrix.
   /storybook       # Component workshop (Storybook 10)
   /website         # Main Lychen website (SSG)
   /zitadel         # Self-hosted Zitadel identity provider (Dokploy-deployed)
-  /common          # Shared infra: central RabbitMQ, central Mercure hub, mailpit, lychen-network
+  /common          # Shared infra: central RabbitMQ, central Mercure hub, mailpit, MCO, lychen-network (README.md: deployed or local only)
 
 /libs              # Reusable libraries
   /css/core        # Tailwind design tokens, and the fonts (emitted by each frontend's Vite build)
