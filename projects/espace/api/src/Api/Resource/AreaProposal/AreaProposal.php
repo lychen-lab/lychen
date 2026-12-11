@@ -62,7 +62,7 @@ use Symfony\Component\ObjectMapper\Attribute\Map;
             schema: ['type' => 'boolean'],
             filter: MineFilter::class,
             property: 'proposer',
-            description: 'true: only the current user\'s own, whatever their place',
+            description: 'true: only the current user\'s own, whatever their place; false: all but theirs',
         ),
         'activity' => new QueryParameter(
             filter: new ExactFilter(),
@@ -91,7 +91,7 @@ use Symfony\Component\ObjectMapper\Attribute\Map;
             schema: ['type' => 'boolean'],
             filter: MineFilter::class,
             property: 'proposer',
-            description: 'true: only the current user\'s own, whatever their place',
+            description: 'true: only the current user\'s own, whatever their place; false: all but theirs',
         ),
         'activity' => new QueryParameter(
             filter: new ExactFilter(),

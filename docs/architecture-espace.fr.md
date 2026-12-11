@@ -87,7 +87,7 @@ Les ressources API sont des DTO, pas des entités Doctrine : les entités (`src/
 - **La validation est portée par les DTO d'entrée** : API Platform valide le DTO désérialisé, pas l'entité, donc les contraintes déclarées sur les entités ne sont pas appliquées par l'API.
 - **Relations et champs calculés via des transforms** : `#[Map(source: 'relation', transform: …)]`. Les chemins pointés (`relation.champ`) donnent `null` avec le mapping inverse. Les transforms qui ont besoin de services (ex. codes d'activité → `AreaActivity`) implémentent `TransformCallableInterface`.
 - **La visibilité est appliquée en SQL** par `AreaVisibilityExtension` : les lectures renvoient les éléments publics (propositions publiées, demandes actives) plus ceux de l'utilisateur, les écritures n'atteignent que les siens ; tout le reste répond 404. Les modérateurs voient davantage, voir [Cycle de vie des annonces et modération](#cycle-de-vie-des-annonces-et-modération).
-- **Les filtres** se déclarent avec `QueryParameter` et les filtres d'API Platform (`ExactFilter`, `PartialSearchFilter`, `SortFilter`) ; les propriétés imbriquées comme `activities.code` sont résolues sur l'entité. `?mine=true` (`MineFilter`, la `property` du paramètre nommant l'association vers le propriétaire) ne garde que les éléments de l'utilisateur courant.
+- **Les filtres** se déclarent avec `QueryParameter` et les filtres d'API Platform (`ExactFilter`, `PartialSearchFilter`, `SortFilter`) ; les propriétés imbriquées comme `activities.code` sont résolues sur l'entité. `?mine=true` (`MineFilter`, la `property` du paramètre nommant l'association vers le propriétaire) ne garde que les éléments de l'utilisateur courant, `?mine=false` les écarte.
 - **Les diagrammes de workflow** : une ressource dont l'entité a un workflow Symfony expose `GET /api/<ressources>/{uuid}/workflow_mermaid` (le `WorkflowDiagramProvider` de lychen/api, voir [son README](../libs/php/api/README.md#workflow-diagrams)), le flowchart Mermaid du panneau Workflow du profiler avec la place courante de l'élément mise en évidence, qu'un front affiche avec mermaid.js. L'entité est chargée comme par le Get de la ressource, donc les règles de visibilité ci-dessus s'appliquent. Déclarer l'opération après le `#[Get]` simple (les IRI sont générées à partir du premier) avec `map: false`.
 
 ## Cycle de vie des annonces et modération
@@ -118,16 +118,29 @@ ou renvoyées par la modération. Chacune a son workflow Symfony, de même forme
   (`App\Security\Role::MODERATOR` ; les clés de rôle Zitadel sont copiées telles quelles
   dans `Person::$roles`). `AreaVisibilityExtension` leur laisse lire les annonces en attente
   de modération (`verification`, `pending_validation`) en plus de ce que tout le monde lit,
-  et appliquer les transitions de modération à ce qu'ils peuvent lire — rien d'autre : ni
-  modification, ni suppression, ni transition du propriétaire sur l'annonce d'un autre. Pour
-  tous les autres, une transition de modération répond 404, y compris sur leurs propres
-  annonces.
+  et appliquer les transitions de modération à ce qu'ils peuvent lire, sauf à leurs propres
+  annonces — rien d'autre : ni modification, ni suppression, ni transition du propriétaire sur
+  l'annonce d'un autre. Personne ne statue sur sa propre annonce : une transition de modération
+  y répond 404, à un modérateur comme à quiconque, pour que chaque annonce soit vérifiée par
+  quelqu'un d'autre que son auteur. Pour tous ceux qui ne sont pas modérateurs, une transition
+  de modération répond 404, y compris sur leurs propres annonces.
 - **404, 409, jamais 403** : ce que l'utilisateur ne peut pas atteindre répond 404 (la
   restriction est dans la requête SQL) ; ce qu'il atteint mais dont l'état n'autorise pas
   l'opération répond 409.
 - **Les deux écrans sont de simples requêtes de collection** : « mes annonces » est
-  `?mine=true` (avec `&place=` au besoin), la file de modération est `?place=verification`
-  (`?place=pending_validation` pour les demandes) en tant que modérateur.
+  `?mine=true` (avec `&place=` au besoin), la file de modération est
+  `?place=verification&mine=false` (`?place=pending_validation&mine=false` pour les demandes)
+  en tant que modérateur : sans ses propres annonces, sur lesquelles il ne peut pas statuer.
+- **Front :** l'écran `/moderation` d'espace-app (`views/moderation`, `views/moderation-listing`)
+  montre les deux files et applique les transitions via `usePublishAreaProposal`,
+  `useRejectAreaProposal`, `useApproveAreaRequest` et `useRejectAreaRequest`
+  (`libs/vue/espace-api`). L'app lit le rôle dans le claim `urn:zitadel:iam:org:project:roles`
+  du profil utilisateur (`hasRole` dans `libs/vue/zitadel`), seulement pour afficher l'entrée et
+  protéger la route. Une transition sur un listing qu'un autre modérateur a déjà traité est un
+  409 (ou un 404 une fois redevenu brouillon) : `isAlreadyModerated` reconnaît les deux.
+  Contrairement aux autres mutations, une transition met sa réponse dans le cache du listing
+  au lieu de le recharger : la réponse est le listing tel qu'un GET le donne désormais, et après
+  un rejet le modérateur ne pourrait plus le recharger (redevenu brouillon, un 404).
 - **Les règles vivent dans le domaine, pas dans l'API** : `AreaLifecycleSubscriber` les
   attache aux événements des workflows (un refus exige un motif, soumettre l'efface, archiver
   date l'annonce), elles valent donc quel que soit l'appelant. `AreaLifecycle`

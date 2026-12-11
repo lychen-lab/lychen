@@ -2349,6 +2349,7 @@ __metadata:
     "@lychen/vue-layouts": "workspace:*"
     "@lychen/vue-zitadel": "workspace:*"
     "@tailwindcss/vite": "npm:^4.3.5"
+    "@tanstack/vue-form": "npm:^1.33.6"
     "@tanstack/vue-query": "npm:^5.108.7"
     "@vite-pwa/assets-generator": "npm:^2.0.0"
     "@vueuse/core": "npm:^15.1.0"
@@ -2360,6 +2361,7 @@ __metadata:
     vite-plugin-vue-devtools: "npm:^8.2.1"
     vue: "npm:^3.5.47"
     vue-router: "npm:^5.6.1"
+    zod: "npm:^4.6.7"
   languageName: unknown
   linkType: soft
 

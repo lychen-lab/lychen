@@ -4,6 +4,7 @@ export default {
     proposals: 'Spaces',
     requests: 'Requests',
     favorites: 'Favorites',
+    moderation: 'Moderation',
   },
   // The codes are those of the API's AreaActivity resource.
   activities: {
