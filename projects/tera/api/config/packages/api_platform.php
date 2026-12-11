@@ -5,53 +5,17 @@ declare(strict_types=1);
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 
 return static function (ContainerConfigurator $containerConfigurator): void {
+    $containerConfigurator->import('@LychenConfig/config/packages/api_platform.php');
+
     $containerConfigurator->extension('api_platform', [
-        'defaults' => [
-            'extra_properties' => [
-                'standard_put' => true,
-            ],
-            'pagination_client_enabled' => true,
-            'pagination_client_items_per_page' => true,
-        ],
-        'description' => ' ',
-        'error_formats' => [
-            'jsonld' => [
-                'mime_types' => [
-                    'application/ld+json',
-                ],
-            ],
-        ],
-        'formats' => [
-            'jsonld' => [
-                'application/ld+json',
-            ],
-        ],
+        // tera's resources are DTOs in src/Api/Resource (docs/architecture-tera.md).
+        // The shared base also maps src/Entity, which holds no resource: a list can
+        // only be appended to.
         'mapping' => [
             'paths' => [
                 '%kernel.project_dir%/src/Api/Resource',
             ],
         ],
-        'patch_formats' => [
-            'json' => [
-                'application/merge-patch+json',
-            ],
-        ],
-        'serializer' => [
-            'hydra_prefix' => false,
-        ],
-        'show_webby' => false,
-        'swagger' => [
-            'api_keys' => [
-                'apiKey' => [
-                    'name' => 'Authorization',
-                    'type' => 'header',
-                ],
-            ],
-            'versions' => [
-                3,
-            ],
-        ],
         'title' => 'Tera',
-        'use_symfony_listeners' => true,
     ]);
 };

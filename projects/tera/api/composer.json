@@ -22,6 +22,7 @@
     "firebase/php-jwt": "^7.1",
     "gedmo/doctrine-extensions": "3.22.*",
     "lychen/api": "*",
+    "lychen/config": "*",
     "lychen/event-bus": "*",
     "lychen/flora-api-sdk": "*",
     "lychen/model": "*",
@@ -98,7 +99,8 @@
           "lychen/zitadel": "0.0.0",
           "lychen/event-bus": "0.0.0",
           "lychen/flora-api-sdk": "0.0.0",
-          "lychen/fixtures": "0.0.0"
+          "lychen/fixtures": "0.0.0",
+          "lychen/config": "0.0.0"
         }
       }
     }
