@@ -20,5 +20,6 @@ return [
     DAMA\DoctrineTestBundle\DAMADoctrineTestBundle::class => ['test' => true],
     Lychen\UtilZitadelBundle\UtilZitadelBundle::class => ['all' => true],
     Lychen\EventBus\LychenEventBusBundle::class => ['all' => true],
+    Lychen\Config\LychenConfig::class => ['all' => true],
     Lychen\Api\LychenApiBundle::class => ['all' => true],
 ];
