@@ -2,9 +2,10 @@ $schema: https://moonrepo.dev/schemas/tasks.json
 # The Symfony APIs' side of the common task interface (lint, audit, dev, test,
 # test-functional, test-security), plus a few API utilities. Every task here
 # runs locally as is, in the dev container (compose.yml +
-# compose.override.yml), and knows nothing about the CI. The QG workflow runs
-# these same tasks: symfony-ci.yml adds what a CI runner lacks (the test image
-# and its database) under them. format and format-fix come from php.yml (no
+# compose.override.yml) or from a tool's image (audit: Composer's), and knows
+# nothing about the CI. The QG workflow runs these same tasks: symfony-ci.yml
+# adds what a CI runner lacks (the test image and its database) under those
+# that run in the container. format and format-fix come from php.yml (no
 # container: the whole monorepo's php-cs-fixer), docker-build and docker-push
 # from tag-docker.yml and symfony-docker.yml.
 inheritedBy:
@@ -25,9 +26,19 @@ implicitInputs:
   - project://^
 tasks:
   audit:
-    # Known vulnerabilities in the locked Composer dependencies (Symfony's
-    # local-php-security-checker). A static check: it reads composer.lock only.
-    command: docker compose -p $project run --rm api ./local-php-security-checker
+    # Known vulnerabilities in the locked Composer dependencies: `composer
+    # audit` from Composer's image (.moon/scripts/composer-audit.sh). A static
+    # check: it reads composer.json and composer.lock only, so it needs neither
+    # the API's container nor, in CI, its test image.
+    command: bash $workspaceRoot/.moon/scripts/composer-audit.sh
+    inputs:
+      - composer.json
+      - composer.lock
+      - /.moon/scripts/composer-audit.sh
+    # Never cached, like the frontends' audit: new advisories are published
+    # without any input changing, and a cache hit would replay an old pass.
+    options:
+      cache: false
   copy-packages:
     # The Docker build context needs the lychen/* path packages next to the
     # sources (composer.json references ../packages/*).

@@ -48,9 +48,6 @@ tasks:
   # The tasks of tag-symfony.yml that run in the API's container: in CI they
   # first need the test image, and those that boot Symfony (bin/console,
   # phpunit) its database too.
-  audit:
-    deps: &image
-      - ci-test-image
   export-openapi:
     deps: &image-and-db
       - ci-test-image
@@ -60,7 +57,8 @@ tasks:
     options:
       runInCI: skip
   lint:
-    deps: *image
+    deps:
+      - ci-test-image
   test-functional:
     deps: *image-and-db
   test-security:
