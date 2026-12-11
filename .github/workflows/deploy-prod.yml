@@ -3,9 +3,10 @@ name: 'Deploy | Production'
 # Manual, release-gated production deploy — the "when I decide" step.
 #
 # Staging deploys continuously per commit (deploy.yml). Production is cut from a
-# release: release.yml re-tags every image with `:vX.Y.Z`, then you run THIS
-# workflow to pin production to that version. Rollback = run it with an older
-# version. The same immutable image built once is promoted, never rebuilt.
+# release: release.yml re-tags the image of every `version` project with
+# `:vX.Y.Z`, then you run THIS workflow to pin production to that version.
+# Rollback = run it with an older version. The same immutable image built once is
+# promoted, never rebuilt.
 
 on:
   workflow_dispatch:
@@ -25,6 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       projects: ${{ steps.gather-projects.outputs.projects }}
+      images: ${{ steps.gather-images.outputs.projects }}
       version: ${{ steps.resolve-version.outputs.version }}
     steps:
       - uses: 'actions/checkout@v4'
@@ -52,6 +54,14 @@ jobs:
           layer: application
           tags: dokploy
           affected: 'false'
+      # The projects that build an image, as in deploy.yml's build matrix: only
+      # they have a `:vX.Y.Z` and serve /version.txt.
+      - id: gather-images
+        uses: ./.github/actions/moon-affected-projects-list
+        with:
+          layer: application
+          tasks: docker-push
+          affected: 'false'
 
   deploy-production:
     name: 'Deploy to production'
@@ -62,6 +72,12 @@ jobs:
       matrix:
         projects: ${{ fromJSON(needs.define-matrix.outputs.projects) }}
     environment: production
+    permissions:
+      contents: read
+      packages: read # the release images, read with GITHUB_TOKEN
+    env:
+      # common-rabbitmq, common-mercure and zitadel run upstream images: nothing to check.
+      BUILDS_IMAGE: ${{ contains(fromJSON(needs.define-matrix.outputs.images), matrix.projects) }}
     steps:
       - uses: 'actions/checkout@v4'
       - name: Set up Docker Buildx
@@ -72,6 +88,33 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      # Production is pinned to `:<version>`, which release.yml promoted only for
+      # the `version` projects of that release. Pinned to a missing tag, Dokploy's
+      # queued pull would fail while this run stays green: stop here instead, before
+      # this project changes. Only this job stops, so that a rollback to a release
+      # older than a project still rolls back the others. Also read the commit the
+      # image was built from, which it serves at /version.txt: BuildKit records the
+      # GIT_SHA build arg in the image's history. An image without one (built before
+      # /version.txt) deploys unverified.
+      - name: 'Check the release image exists'
+        id: image
+        if: ${{ env.BUILDS_IMAGE == 'true' }}
+        env:
+          IMAGE: ghcr.io/lychen-lab/lychen/${{ matrix.projects }}:${{ needs.define-matrix.outputs.version }}
+          PROJECT: ${{ matrix.projects }}
+        run: |
+          if ! CONFIG=$(docker buildx imagetools inspect --format '{{json .Image}}' "$IMAGE"); then
+            echo "::error title=Image not found::$IMAGE does not exist (a release promotes only the projects tagged \`version\`), so $PROJECT stays on its current production version."
+            exit 1
+          fi
+          # Not a longer name ending in GIT_SHA, which a base image may have.
+          COMMIT=$(grep -oE '(^|[^A-Za-z0-9_])GIT_SHA=[0-9a-f]{40,64}' <<< "$CONFIG" | sed -E 's/.*GIT_SHA=//' | sort -u || true)
+          if [[ -z "$COMMIT" || "$COMMIT" == *$'\n'* ]]; then
+            echo "::warning title=Deploy not verified::Cannot tell which commit $IMAGE was built from (no single GIT_SHA build arg in its history), so the deploy will not be verified."
+            exit 0
+          fi
+          echo "$IMAGE was built from $COMMIT"
+          echo "commit=$COMMIT" >> "$GITHUB_OUTPUT"
       # Every project's compose id is named literally, never read from the whole
       # secrets context nor looked up by a computed name: GitHub then sends the runner
       # only the secrets this workflow names, not every secret of the repository and
@@ -115,8 +158,13 @@ jobs:
         run: bash .moon/scripts/dokploy-prod-image-changed.sh
       - name: 'Skip (image unchanged)'
         if: ${{ steps.changed.outputs.changed == 'false' }}
+        # Through env, as in 'Resolve version': the version is typed by whoever
+        # runs the workflow.
+        env:
+          PROJECT: ${{ matrix.projects }}
+          VERSION: ${{ needs.define-matrix.outputs.version }}
         run: |
-          echo "::notice title=Skipped ${{ matrix.projects }}::${{ matrix.projects }}:${{ needs.define-matrix.outputs.version }} is identical to the running image — no redeploy."
+          echo "::notice title=Skipped $PROJECT::$PROJECT:$VERSION is identical to the running image — no redeploy."
       - name: 'Deploy'
         if: ${{ steps.changed.outputs.changed != 'false' }}
         env:
@@ -130,3 +178,15 @@ jobs:
         # The script directly, not through a moon task: for a frontend, moon would
         # first run a full `yarn install` for this curl script.
         run: bash .moon/scripts/dokploy-compose-deploy.sh
+      # Dokploy only queues the deploy, so a green "Deploy" step proves nothing: as
+      # on staging, wait for /version.txt to serve the commit of the release image.
+      # The URL comes from the <PROJECT>_URL variable of the production environment.
+      # Also runs when the deploy was skipped: production must already serve it.
+      - name: 'Verify the new version is live'
+        if: ${{ env.BUILDS_IMAGE == 'true' && steps.image.outputs.commit != '' }}
+        env:
+          VARS: ${{ toJSON(vars) }}
+          ENVIRONMENT: production
+          PROJECT: ${{ matrix.projects }}
+          EXPECTED: ${{ steps.image.outputs.commit }}
+        run: bash .moon/scripts/deploy-verify-live.sh

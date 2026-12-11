@@ -73,10 +73,11 @@ nor failure — silently deployed nothing.
    to 10 minutes and fails if the deployed commit never answers.
 
 **Configure the check per project:** add a `<PROJECT>_URL` *variable* (not a
-secret) to the `staging` GitHub Environment, named like the `<PROJECT>_DOKPLOY_ID`
-secrets — e.g. `ESPACE_APP_URL=https://<espace-app staging host>`,
+secret) to the `staging` (and `production`) GitHub Environment, named like the
+`<PROJECT>_DOKPLOY_ID` secrets — e.g. `ESPACE_APP_URL=https://<espace-app staging host>`,
 `TERA_API_URL=https://staging.api.tera.lychen.org`. A project without one is
-deployed but not verified, and the run says so with a warning.
+deployed but not verified, and the run says so with a warning. Both workflows run
+the same check, [`.moon/scripts/deploy-verify-live.sh`](../.moon/scripts/deploy-verify-live.sh).
 
 **Give a project its compose id:** a `<PROJECT>_DOKPLOY_ID` secret in the `staging`
 (and `production`) GitHub Environment, its moon id in upper case with `_` for `-`
@@ -88,6 +89,16 @@ either fails its deploy job. The workflows name every secret they read, never
 every secret of the repository and the environment, and it blocks such a workflow
 as possibly malicious until someone approves the run (every run of
 **Deploy | Staging** waited from 12 November to 11 December 2026).
+
+The `deploy-tags` workspace check
+([`tools/workspace-checks/checks/deploy-tags.mjs`](../tools/workspace-checks/checks/deploy-tags.mjs),
+run by `moon run workspace-checks:lint` and by the QG's Lint job) fails when a
+`dokploy` project's secret is missing from either workflow, when a workflow names
+one for a project without the tag, when a `docker` + `dokploy` project lacks the
+`version` tag, when a `version` project does not build an image (`docker`), or
+when an image's project does not depend on the shared Dockerfile and Caddyfile it
+is built from (`docker-symfony`, `caddy-pwa`…; a project with its own Dockerfile
+needs them only if it copies from them).
 
 Runs never cancel each other, since a deploy may be mid-flight: a newer push
 waits, and as it computes its affected projects from the last delivered commit,
@@ -113,17 +124,18 @@ Production is a **two-step**, release-gated flow.
 
 Merge the rolling **release-please** PR. This bumps the version, tags `vX.Y.Z`,
 creates the GitHub Release, and runs the `promote-images` job in
-[`release.yml`](../.github/workflows/release.yml): it re-tags **every** dokploy
-project's current `:latest` image as `:vX.Y.Z` (and `:stable`), copying the
-multi-arch manifest registry-side — **no rebuild, no layer transfer**.
+[`release.yml`](../.github/workflows/release.yml): it re-tags the current `:latest`
+image of **every** `version`-tagged project (the `dokploy` projects that build an
+image) as `:vX.Y.Z` (and `:stable`), copying the multi-arch manifest
+registry-side — **no rebuild, no layer transfer**.
 
 `:latest` is the last image that *built*, so it only matches the release when
 `main` was fully delivered. `promote-images` therefore first waits for the last
 **Deploy | Staging** run on `main` and fails if that run did not succeed. Fix the
 delivery, then re-run the job.
 
-All six projects get the version tag, even those unchanged since the last
-release: their `:vX.Y.Z` simply points at the same image (same digest) as the
+Every `version` project gets the version tag, even one unchanged since the last
+release: its `:vX.Y.Z` simply points at the same image (same digest) as the
 previous version. That keeps the version namespace coherent — `vX.Y.Z` is
 deployable for the whole set.
 
@@ -138,9 +150,21 @@ Run the [**Deploy | Production**](../.github/workflows/deploy-prod.yml) workflow
 It pins every production compose to that version and redeploys. Cut a release,
 let it bake on staging, and ship it to production whenever you choose.
 
-**No-op deploys are skipped.** A release re-tags *every* dokploy project as
-`:vX.Y.Z`, so a project unchanged since the previous release gets a `:vX.Y.Z`
-that points at the **same digest** as what is already running — redeploying it
+**Each image is checked, as on staging.** Before anything changes, a project that
+builds an image must have its `:vX.Y.Z`: otherwise its job fails and that project
+keeps its current production version (pinned to a missing tag, only Dokploy's
+queued pull would have failed, with the run green). The other projects still
+deploy, so that a rollback to a release older than a project rolls back the rest.
+After the deploy, the job polls `/version.txt` until it serves the commit
+`:vX.Y.Z` was built from — its `GIT_SHA` build arg, which BuildKit records in the
+image's history; an image without one (built before `/version.txt`) deploys
+unverified, with a warning. It also runs when the deploy was skipped as a no-op
+(below), since production must already serve that commit. Set the `<PROJECT>_URL`
+variables in the `production` environment.
+
+**No-op deploys are skipped.** A release re-tags the image of *every* `version`
+project as `:vX.Y.Z`, so a project unchanged since the previous release gets a
+`:vX.Y.Z` that points at the **same digest** as what is already running — redeploying it
 would just restart the container (a brief blip) for an identical image. Before
 deploying each project, the workflow compares the target tag's multi-arch index
 digest against the tag the project's Dokploy compose is **currently pinned to**
@@ -149,7 +173,7 @@ production skipped a release) and **skips** the deploy when they match. Every
 decision is logged with the digests compared — no silent skips. The check is
 fail-safe: a first deploy (no current tag), an unreachable registry, or any
 unresolvable digest falls through to a normal deploy. The promote step is
-untouched — all six projects still get the `:vX.Y.Z` tag — the optimisation
+untouched — every `version` project still gets the `:vX.Y.Z` tag — the optimisation
 lives only in the deploy. See
 [`.moon/scripts/dokploy-prod-image-changed.sh`](../.moon/scripts/dokploy-prod-image-changed.sh).
 

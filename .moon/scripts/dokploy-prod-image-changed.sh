@@ -3,7 +3,7 @@
 # Decide whether deploying <PROJECT>@<VERSION> to production would actually change
 # the running image, or merely restart the container for an identical one.
 #
-# build-once-promote-many: a release re-tags EVERY dokploy project's image as
+# build-once-promote-many: a release re-tags EVERY `version` project's image as
 # `:vX.Y.Z`, even projects unchanged since the previous release — their `:vX.Y.Z`
 # just points at the same digest as before. Redeploying such a project is a no-op
 # that still restarts the container (a brief production blip) for an identical
