@@ -13,7 +13,9 @@ use Symfony\Component\Uid\Uuid;
  * event's `type` header to it, and its properties read the JSON body. It declares only the
  * fields tera reads: the others (seedLibrary, harvestYear, givenAt), and any field flora adds
  * later, are ignored. tera receives it because its queue is bound to that routing key
- * (projects/common/rabbitmq/subscriptions.conf).
+ * (projects/common/rabbitmq/subscriptions.conf). SeedLotGivenHandlerTest decodes it from flora's
+ * example of the event, libs/events/flora/flora.seed_lot.given.v1.json: a change flora makes to
+ * a field this class reads fails there.
  */
 #[AsMessage(serializedTypeName: 'flora.seed_lot.given.v1')]
 final readonly class SeedLotGiven

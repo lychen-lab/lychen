@@ -1,0 +1,7 @@
+# The events tera publishes on the bus: one example body per event type (see
+# libs/events/README.md). A project with no task of its own: tera-api and the
+# APIs that consume its events list it in their dependsOn, so that a change to an
+# example marks them all affected and reruns their tests.
+id: events-tera
+language: json
+layer: library

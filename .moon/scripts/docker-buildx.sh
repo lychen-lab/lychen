@@ -18,7 +18,8 @@
 # environment variable BUILD_CONTEXT_<NAME>, its directory as the value: the
 # context is named after it, lowercased, `_` read as `-`
 # (BUILD_CONTEXT_PHPSTAN_TOOLS -> phpstan-tools). E.g. the Symfony APIs'
-# packages and phpstan-tools, in .moon/tasks/tag-symfony.yml.
+# packages, phpstan-tools and events (the event examples the test stage copies,
+# libs/events/README.md), in .moon/tasks/tag-symfony.yml.
 #
 # Takes the arguments of `docker buildx build`, the build context first.
 #
