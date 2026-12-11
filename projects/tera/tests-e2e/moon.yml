@@ -5,16 +5,15 @@ id: tera-tests-e2e
 language: typescript
 tags:
 - playwright
+# test-e2e, open and report come from .moon/tasks/tag-playwright.yml.
 tasks:
-  open:
-    command: yarn playwright test --ui
+  # playwright.config.ts also runs Firefox: locally, `npx playwright install chromium firefox`.
+  install-browsers:
+    args:
+    - firefox
+  test-e2e:
     options:
-      cache: false
-      persistent: true
-  report:
-    command: yarn playwright show-report
-  run:
-    command: yarn playwright test
-    options:
-      cache: false
+      # It logs in through a real Zitadel, against a running tera-app and tera-api
+      # (playwright.config.ts): CI has neither.
+      runInCI: false
 layer: automation

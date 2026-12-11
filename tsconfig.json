@@ -27,10 +27,10 @@
       "path": "./libs/typescript/espace-api-sdk"
     },
     {
-      "path": "./libs/typescript/front-model-business"
+      "path": "./libs/typescript/flora-api-sdk"
     },
     {
-      "path": "./libs/typescript/flora-api-sdk"
+      "path": "./libs/typescript/front-model-business"
     },
     {
       "path": "./libs/typescript/humu"
@@ -172,6 +172,9 @@
     },
     {
       "path": "./projects/myko/app"
+    },
+    {
+      "path": "./projects/myko/tests-e2e"
     },
     {
       "path": "./projects/robust/website"

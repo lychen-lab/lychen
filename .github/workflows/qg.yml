@@ -85,6 +85,8 @@ jobs:
           - test
           - test-functional
           - test-security
+          # The Playwright suites (tag-playwright.yml) that run without a live stack.
+          - test-e2e
     steps:
       - uses: 'actions/checkout@v4'
         with:
@@ -95,8 +97,18 @@ jobs:
         with:
           docker: 'true'
 
+      # test-e2e installs its browsers itself (install-browsers), only when a
+      # suite is affected.
       - name: Run ${{ matrix.task }}
         run: moon ci :${{ matrix.task }}
+
+      - name: Upload the Playwright reports
+        if: ${{ failure() && matrix.task == 'test-e2e' }}
+        uses: 'actions/upload-artifact@v4'
+        with:
+          name: playwright-reports
+          path: projects/*/tests-e2e/playwright-report/
+          retention-days: 7
 
   # The one required check of this workflow (branch ruleset). It fails when a job
   # failed, was cancelled or was skipped (the tests are skipped when a static

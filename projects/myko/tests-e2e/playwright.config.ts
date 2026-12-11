@@ -8,9 +8,8 @@ export default defineConfig({
   testDir: './tests',
   outputDir: './test-results',
   forbidOnly: !!process.env.CI,
-  reporter: process.env.CI
-    ? [['list'], ['html', { open: 'never', outputFolder: 'playwright-report' }]]
-    : 'list',
+  // The HTML report is what `moon run myko-tests-e2e:report` opens, and what QG uploads on failure.
+  reporter: [['list'], ['html', { open: 'never', outputFolder: 'playwright-report' }]],
   use: {
     baseURL: APP_URL,
     locale: 'fr-FR',

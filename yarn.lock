@@ -2401,7 +2401,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@lychen/myko-app@workspace:projects/myko/app":
+"@lychen/myko-app@workspace:*, @lychen/myko-app@workspace:projects/myko/app":
   version: 0.0.0-use.local
   resolution: "@lychen/myko-app@workspace:projects/myko/app"
   dependencies:
@@ -2427,6 +2427,15 @@ __metadata:
     vite-plugin-pwa: "npm:^2.0.0"
     vue: "npm:^3.5.47"
     vue-router: "npm:^5.6.1"
+  languageName: unknown
+  linkType: soft
+
+"@lychen/myko-tests-e2e@workspace:projects/myko/tests-e2e":
+  version: 0.0.0-use.local
+  resolution: "@lychen/myko-tests-e2e@workspace:projects/myko/tests-e2e"
+  dependencies:
+    "@lychen/myko-app": "workspace:*"
+    "@playwright/test": "npm:^1.65.2"
   languageName: unknown
   linkType: soft
 
