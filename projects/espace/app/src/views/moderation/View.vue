@@ -16,9 +16,9 @@
           <Badge
             v-if="proposals.total !== undefined"
             :variant="proposals.total > 0 ? 'warning' : 'default'"
-            :aria-label="t('tabs.waiting', proposals.total)"
           >
-            {{ proposals.total }}
+            <span aria-hidden="true">{{ proposals.total }}</span>
+            <span class="sr-only">{{ t('tabs.waiting', proposals.total) }}</span>
           </Badge>
         </TabsTrigger>
         <TabsTrigger :value="MODERATION_TAB.Requests">
@@ -26,9 +26,9 @@
           <Badge
             v-if="requests.total !== undefined"
             :variant="requests.total > 0 ? 'warning' : 'default'"
-            :aria-label="t('tabs.waiting', requests.total)"
           >
-            {{ requests.total }}
+            <span aria-hidden="true">{{ requests.total }}</span>
+            <span class="sr-only">{{ t('tabs.waiting', requests.total) }}</span>
           </Badge>
         </TabsTrigger>
       </TabsList>
