@@ -13,8 +13,8 @@
 
   // ─── Files ───────────────────────────────────────────────────────────────────
   "files.autoSave": "onFocusChange",
-  // Prettier already does this for the files it formats; these cover the others
-  // (Dockerfile, Makefile, .env, neon, shell scripts…).
+  // The root .editorconfig is the source for both editors (with its indentation per kind of
+  // file); these repeat it for a VSCode without the EditorConfig extension.
   "files.eol": "\n",
   "files.insertFinalNewline": true,
   "files.trimFinalNewlines": true,

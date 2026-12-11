@@ -31,9 +31,9 @@ tools/vendor/
 .env.dev
 .env.local.php
 .env.staging
+.idea
 .run
 Capfile
 commands.txt
-Makefile
 postcss.config.js
 README.md
