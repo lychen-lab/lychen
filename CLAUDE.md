@@ -288,10 +288,11 @@ moon generate api-sdk -- --api <name> --url <spec URL>               # New SDK o
 ```
 
 After `moon generate api-sdk`, `moon run typescript-<api>-api-sdk:generate-api` installs the new
-workspace and generates the SDK. Add a `.github/workflows/openapi-sdk-sync-<api>.yml` caller for a
-monorepo API, and scaffold its PHP SDK too (below): the caller checks both. Generation stays
-manual (`docs/decouple-apis-from-frontends.md`): commit the regenerated SDK when the frontends
-should adopt the new contract.
+workspace and generates the SDK. Scaffold its PHP SDK too (below): `OpenAPI | SDK sync`
+(`.github/workflows/openapi-sdk-sync.yml`) reports the drift of both SDKs of every monorepo API a PR
+affects, with nothing to add per API. Generation stays manual
+(`docs/decouple-apis-from-frontends.md`): commit the regenerated SDK when the frontends should adopt
+the new contract.
 
 ### PHP API SDKs
 

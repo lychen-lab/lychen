@@ -32,8 +32,10 @@ jobs:
       - uses: 'actions/checkout@v4'
         with:
           fetch-depth: 0
-      - name: Set up Moon Toolchain
-        uses: 'moonrepo/setup-toolchain@v0'
+      - name: Set up moon
+        uses: ./.github/actions/setup-moon
+        with:
+          toolchain: 'false'
       - id: resolve-version
         name: 'Resolve version'
         # Through env, not `${{ }}` in the script: the input is typed by whoever

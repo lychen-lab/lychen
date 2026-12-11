@@ -19,8 +19,9 @@ spec OpenAPI de l'API correspondante. Pour `tera` :
 
 La chaîne de redéploiement qui en découle :
 
-1. **L'API change** → un PR doit régénérer la spec et le SDK. Le workflow
-   `.github/workflows/openapi-sdk-sync-tera.yml` **échoue tant que le SDK committé
+1. **L'API change** → un PR doit régénérer la spec et le SDK. Le workflow de synchro
+   SDK de tera (alors `.github/workflows/openapi-sdk-sync-tera.yml`, aujourd'hui
+   `openapi-sdk-sync.yml` pour toutes les API) **échoue tant que le SDK committé
    n'est pas régénéré et committé** (`git diff --exit-code` sur
    `openapi_docs.json` et `libs/typescript/tera-api-sdk/generated/`).
 2. **Le fichier généré du SDK change** dans `libs/**`.
@@ -209,8 +210,8 @@ jour que lorsqu'on régénère puis committe le SDK volontairement.
 
 ### Mécanisme
 
-Le forçage venait des workflows de synchro SDK (aujourd'hui `openapi-sdk-sync.yml`, appelé
-par un `openapi-sdk-sync-<api>.yml` par API),
+Le forçage venait des workflows de synchro SDK (aujourd'hui un seul, `openapi-sdk-sync.yml`,
+pour toutes les API),
 qui **échouaient** le PR tant que la spec + le SDK committés n'étaient pas
 régénérés pour coller à l'API. On les rend **non bloquants** : ils régénèrent la
 spec/le SDK et, en cas d'écart, émettent un simple `::warning::` rappelant de
