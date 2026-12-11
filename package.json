@@ -45,7 +45,7 @@
     "vue-tsc": "^3.4.1"
   },
   "engines": {
-    "node": "26.13.1"
+    "node": "26.15.0"
   },
   "workspaces": [
     "projects/**/*",
