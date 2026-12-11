@@ -1,7 +1,15 @@
 <template>
   <section class="flex flex-col gap-6">
     <div class="flex flex-col gap-1">
-      <h1 class="text-2xl font-bold">{{ t('title') }}</h1>
+      <div class="flex flex-row items-center justify-between gap-4">
+        <h1 class="text-2xl font-bold">{{ t('title') }}</h1>
+        <RouterLink :to="{ name: ROUTE_LAND_PROPOSAL_NEW.name }">
+          <Button
+            size="sm"
+            :label="t('propose')"
+          />
+        </RouterLink>
+      </div>
       <p
         v-if="data"
         class="text-sm text-on-surface/60"
@@ -87,6 +95,7 @@ import { useFavorites } from '@/composables/useFavorites';
 import { toLandProposalCard } from '@/helpers/cards';
 import { useAppI18n } from '@/i18n';
 import { ROUTE_LAND_PROPOSAL } from '@/views/land-proposal';
+import { ROUTE_LAND_PROPOSAL_NEW } from '@/views/land-proposal-form';
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
 
 const { t } = useI18nExtended({ messages: MESSAGES, rootKey: TRANSLATION_KEY, prefixed: true });

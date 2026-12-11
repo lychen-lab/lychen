@@ -1,11 +1,17 @@
 {
   "name": "@lychen/vue-components-business",
   "dependencies": {
+    "@lychen/typescript-front-model-business": "workspace:*",
     "@lychen/typescript-utils": "workspace:*",
     "@lychen/vue-components-core": "workspace:*",
+    "@lychen/vue-i18n": "workspace:*",
+    "@lychen/vue-icons": "workspace:*",
+    "@tanstack/vue-form": "^1.33.6",
     "@vueuse/core": "^15.1.0",
     "class-variance-authority": "^0.7.1",
     "reka-ui": "^2.12.0",
-    "vue": "^3.5.47"
+    "vue": "^3.5.47",
+    "vue-i18n": "^11.4.24",
+    "zod": "^4.6.7"
   }
 }

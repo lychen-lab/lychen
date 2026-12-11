@@ -3,6 +3,9 @@
   "include": ["**/*"],
   "references": [
     {
+      "path": "../../../libs/typescript/api-client"
+    },
+    {
       "path": "../../../libs/typescript/front-model-business"
     },
     {

@@ -3,6 +3,7 @@ export default {
     home: 'Home',
     proposals: 'Spaces',
     requests: 'Requests',
+    mine: 'My spaces',
     favorites: 'Favorites',
   },
   // The codes are those of the API's AreaActivity resource.
