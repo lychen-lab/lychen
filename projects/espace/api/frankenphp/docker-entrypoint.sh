@@ -34,8 +34,12 @@ if [ "$1" = 'frankenphp' ] || [ "$1" = 'php' ] || [ "$1" = 'bin/console' ]; then
 		fi
 	fi
 
-	setfacl -R -m u:www-data:rwX -m u:"$(whoami)":rwX var
-	setfacl -dR -m u:www-data:rwX -m u:"$(whoami)":rwX var
+	# var/ is a bind mount in dev: its ACLs also let the owner of the sources (the
+	# host user, on Linux) delete what the container writes there. Docker Desktop
+	# for macOS has no ACLs on a bind mount, hence the `|| true`.
+	APP_UID=$(stat -c %u .)
+	setfacl -R -m u:www-data:rwX -m u:"$(whoami)":rwX -m u:"$APP_UID":rwX var 2>/dev/null || true
+	setfacl -dR -m u:www-data:rwX -m u:"$(whoami)":rwX -m u:"$APP_UID":rwX var 2>/dev/null || true
 
   echo 'Cache warmup'
 	php bin/console cache:warmup
