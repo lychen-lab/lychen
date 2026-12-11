@@ -127,7 +127,7 @@ own Symfony workflow, with the same shape:
 - **Front:** espace-app's `/moderation` screen (`views/moderation`, `views/moderation-listing`)
   shows both queues and applies the transitions through `usePublishAreaProposal`,
   `useRejectAreaProposal`, `useApproveAreaRequest` and `useRejectAreaRequest`
-  (`libs/vue/espace-api`). The app reads the role from the token's
+  (`libs/vue/espace-api`). The app reads the role from the user profile's
   `urn:zitadel:iam:org:project:roles` claim (`hasRole` in `libs/vue/zitadel`) only to show the
   entry and guard the route. A transition on a listing another moderator handled first is a 409
   (or a 404 once it is a draft again): `isAlreadyModerated` reads both.

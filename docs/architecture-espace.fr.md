@@ -128,6 +128,13 @@ ou renvoyées par la modération. Chacune a son workflow Symfony, de même forme
 - **Les deux écrans sont de simples requêtes de collection** : « mes annonces » est
   `?mine=true` (avec `&place=` au besoin), la file de modération est `?place=verification`
   (`?place=pending_validation` pour les demandes) en tant que modérateur.
+- **Front :** l'écran `/moderation` d'espace-app (`views/moderation`, `views/moderation-listing`)
+  montre les deux files et applique les transitions via `usePublishAreaProposal`,
+  `useRejectAreaProposal`, `useApproveAreaRequest` et `useRejectAreaRequest`
+  (`libs/vue/espace-api`). L'app lit le rôle dans le claim `urn:zitadel:iam:org:project:roles`
+  du profil utilisateur (`hasRole` dans `libs/vue/zitadel`), seulement pour afficher l'entrée et
+  protéger la route. Une transition sur un listing qu'un autre modérateur a déjà traité est un
+  409 (ou un 404 une fois redevenu brouillon) : `isAlreadyModerated` reconnaît les deux.
 - **Les règles vivent dans le domaine, pas dans l'API** : `AreaLifecycleSubscriber` les
   attache aux événements des workflows (un refus exige un motif, soumettre l'efface, archiver
   date l'annonce), elles valent donc quel que soit l'appelant. `AreaLifecycle`
