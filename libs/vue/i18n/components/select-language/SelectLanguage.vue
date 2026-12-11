@@ -19,7 +19,7 @@
       <div
         v-for="(localeItem, index) in availableLocales"
         :key="index"
-        class="hover:bg-surface-container-high cursor-pointer rounded-xl p-2 px-4"
+        class="cursor-pointer rounded-xl p-2 px-4 hover:bg-surface-container-high"
         @click="switchLanguage(localeItem.code)"
       >
         {{ localeItem.name }}

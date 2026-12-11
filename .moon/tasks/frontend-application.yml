@@ -1,0 +1,31 @@
+$schema: https://moonrepo.dev/schemas/tasks.json
+# Frontend applications only, on top of frontend.yml. An application's recursive
+# audit covers the libraries it uses, so a library has none: one per library would
+# repeat part of its applications' audits, uncached, on every yarn.lock change.
+# What no application uses is not audited: the E2E suites' own dependencies
+# (layer automation: @playwright/test, @faker-js/faker), a library no application
+# uses, and the root package.json's tools that no application declares too.
+# Merge order is irrelevant here: no other frontend tasks file defines audit.
+inheritedBy:
+  layer: application
+  stack: frontend
+tasks:
+  audit:
+    # Known vulnerabilities in the project's locked npm dependencies, including
+    # the workspace libraries it uses and their own dependencies (--recursive).
+    # A static check: it reads yarn.lock only. Accepted advisories are listed,
+    # with the reason, in .yarnrc.yml (npmAuditIgnoreAdvisories).
+    command:
+    - yarn
+    - npm
+    - audit
+    - --recursive
+    - --no-deprecations
+    inputs:
+    - package.json
+    - /yarn.lock
+    - /.yarnrc.yml
+    # Never cached: new advisories are published without any input changing,
+    # and a cache hit would replay an old pass.
+    options:
+      cache: false

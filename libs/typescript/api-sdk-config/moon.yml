@@ -3,3 +3,5 @@
 id: typescript-api-sdk-config
 language: typescript
 layer: configuration
+# Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
+stack: frontend

@@ -1,10 +1,17 @@
+dependsOn:
+  - myko-app
 id: myko-tests-e2e
 language: typescript
 layer: automation
-tags:
-  - playwright
+# Inherits lint, format and typecheck from .moon/tasks/frontend.yml.
+stack: frontend
 # test-e2e, open and report come from .moon/tasks/tag-playwright.yml. The main journey runs
 # against the app's dev server with the fake login and an in-memory API (playwright.config.ts):
 # neither the API nor a Zitadel is needed, so QG runs it.
-dependsOn:
-  - myko-app
+tags:
+  - playwright
+workspace:
+  inheritedTasks:
+    # Not frontend.yml's vitest `test`: it would pick up the Playwright specs, run by test-e2e.
+    exclude:
+      - test
