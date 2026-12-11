@@ -88,7 +88,7 @@ services:
       start_period: 10s
       test: [ 'CMD', 'redis-cli', 'ping' ]
       timeout: 3s
-    image: redis:alpine
+    image: redis:8.12-alpine
     volumes:
       - redis_data:/data
 

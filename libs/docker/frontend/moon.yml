@@ -1,0 +1,8 @@
+# The Dockerfile of every frontend that builds an image (see its header). A
+# project with no task of its own: those frontends list it in their dependsOn so
+# that a change to it marks them affected, for their checks (project://^ in
+# frontend-docker.yml) and for the deploy workflow, which rebuilds and
+# redeploys the affected projects.
+id: docker-frontend
+language: unknown
+layer: library

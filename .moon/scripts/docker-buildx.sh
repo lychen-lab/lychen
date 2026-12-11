@@ -4,6 +4,11 @@
 # shares (SHARED_DOCKERFILE, e.g. libs/docker/symfony/Dockerfile for the Symfony
 # APIs). A project overrides the shared Dockerfile only by having its own.
 #
+# The shared Dockerfile's directory is passed as the build context named after
+# its moon project (libs/docker/<name> -> `docker-<name>`, e.g. docker-frontend),
+# which it copies its other files from (COPY --from=docker-frontend
+# entrypoint.sh). A project's own Dockerfile may copy them from there too.
+#
 # The Caddy configuration its stack shares (SHARED_CADDY_CONFIG, e.g.
 # libs/caddy/symfony) is passed as the `caddy-config` build context, which the
 # shared Dockerfiles copy from (COPY --from=caddy-config). A project adds to it or
@@ -55,9 +60,15 @@ else
 fi
 
 options=(--file "$dockerfile")
+shared_context=""
+if [[ -n "${SHARED_DOCKERFILE:-}" ]]; then
+  shared_dir="$(dirname "$SHARED_DOCKERFILE")"
+  shared_context="docker-$(basename "$shared_dir")=$shared_dir"
+  options+=(--build-context "$shared_context")
+fi
 if [[ -n "${SHARED_CADDY_CONFIG:-}" ]]; then
   options+=(--build-context "caddy-config=$SHARED_CADDY_CONFIG")
 fi
 
-echo "Dockerfile: $dockerfile${SHARED_CADDY_CONFIG:+, Caddy config: $SHARED_CADDY_CONFIG}" >&2
+echo "Dockerfile: $dockerfile${shared_context:+, shared context: $shared_context}${SHARED_CADDY_CONFIG:+, Caddy config: $SHARED_CADDY_CONFIG}" >&2
 exec docker buildx build "${options[@]}" "$@"
