@@ -5,7 +5,10 @@
     >
       <slot></slot>
 
-      <div class="flex flex-row items-center lg:hidden" v-if="mobileMenu">
+      <div
+        v-if="mobileMenu"
+        class="flex flex-row items-center lg:hidden"
+      >
         <Sheet
           v-model:open="isOpen"
           side="right"
@@ -14,7 +17,7 @@
             <IconMenu class="cursor-pointer" />
           </SheetTrigger>
           <SheetContent
-            class="bg-surface-container/70 text-on-surface-container w-full overflow-y-auto backdrop-blur-lg"
+            class="text-on-surface-container w-full overflow-y-auto bg-surface-container/70 backdrop-blur-lg"
           >
             <template #header><slot name="header"></slot></template>
             <SheetClose class="flex flex-col gap-2 text-left">
@@ -46,7 +49,7 @@ const isOpen = ref<boolean>(false);
 
 provide('mobileMenuIsOpen', isOpen);
 
-defineProps<{mobileMenu?: boolean;}>()
+defineProps<{ mobileMenu?: boolean }>();
 </script>
 
 <style scoped>
