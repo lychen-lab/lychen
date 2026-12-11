@@ -177,6 +177,22 @@ class AreaListingModerationSecurityTest extends AbstractApiTestCase
         $this->browser()->actingAs(PersonFactory::createOne())->get($query)->assertJsonMatches('totalItems', 0);
     }
 
+    /**
+     * A moderator's queue leaves out what they may not decide on: their own listings.
+     */
+    #[DataProviderExternal(AreaListingCase::class, 'all')]
+    public function testModeratorQueueLeavesOutTheirOwnListings(AreaListingCase $case): void
+    {
+        $moderator = self::moderator();
+        $case->create($moderator, $case->pending);
+        $case->create(PersonFactory::createOne(), $case->pending);
+        $query = $case->collection.'?place='.$case->pending;
+
+        $this->browser()->actingAs($moderator)->get($query)->assertJsonMatches('totalItems', 2);
+        $this->browser()->actingAs($moderator)->get($query.'&mine=false')->assertJsonMatches('totalItems', 1);
+        $this->browser()->actingAs($moderator)->get($query.'&mine=true')->assertJsonMatches('totalItems', 1);
+    }
+
     #[DataProviderExternal(AreaListingCase::class, 'all')]
     public function testRejectionReasonIsOnlyReadByTheOwner(AreaListingCase $case): void
     {

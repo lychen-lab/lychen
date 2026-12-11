@@ -207,7 +207,10 @@ class AreaListingLifecycleTest extends AbstractApiTestCase
         self::assertSame(3, $total(''));
         self::assertSame(2, $total('?mine=true'));
         self::assertSame(1, $total('?mine=true&place=draft'));
-        self::assertSame(3, $total('?mine=false'));
+        // false leaves the user's own out: what remains is what they read of others'.
+        self::assertSame(1, $total('?mine=false'));
+        // An empty value filters nothing.
+        self::assertSame(3, $total('?mine='));
     }
 
     #[DataProviderExternal(AreaListingCase::class, 'all')]

@@ -85,7 +85,7 @@ API resources are DTOs, not Doctrine entities: entities (`src/Entity`) only carr
 - **Validation lives on the input DTOs**: API Platform validates the deserialized DTO, not the entity, so constraints declared on entities are not enforced by the API.
 - **Relations and computed fields use transforms**: `#[Map(source: 'relation', transform: …)]`. Dotted source paths (`relation.field`) resolve to `null` under the reverse mapping. Transforms that need services (e.g. activity codes → `AreaActivity`) implement `TransformCallableInterface`.
 - **Visibility is enforced in SQL** by `AreaVisibilityExtension`: reads return the public items (published proposals, active requests) plus the user's own, writes only reach the user's own; anything else answers 404. Moderators get more, see [Listing lifecycle and moderation](#listing-lifecycle-and-moderation).
-- **Filters** are declared with `QueryParameter` and API Platform's filters (`ExactFilter`, `PartialSearchFilter`, `SortFilter`); nested properties such as `activities.code` resolve against the entity. `?mine=true` (`MineFilter`, the parameter's `property` naming the owner association) keeps the current user's own.
+- **Filters** are declared with `QueryParameter` and API Platform's filters (`ExactFilter`, `PartialSearchFilter`, `SortFilter`); nested properties such as `activities.code` resolve against the entity. `?mine=true` (`MineFilter`, the parameter's `property` naming the owner association) keeps the current user's own, `?mine=false` leaves them out.
 - **Workflow diagrams**: a resource whose entity has a Symfony workflow exposes `GET /api/<resources>/{uuid}/workflow_mermaid` (lychen/api's `WorkflowDiagramProvider`, see [its README](../libs/php/api/README.md#workflow-diagrams)), the Mermaid flowchart of the profiler's Workflow panel with the item's current place outlined, for any front to render with mermaid.js. The entity is loaded like the resource's own Get, so the visibility rules above apply. Declare the operation after the plain `#[Get]` (IRIs are generated from the first one) with `map: false`.
 
 ## Listing lifecycle and moderation
@@ -124,8 +124,9 @@ own Symfony workflow, with the same shape:
 - **404, 409, never 403**: what the user may not reach is a 404 (the restriction is in the
   SQL query); what they reach but whose place does not allow the operation is a 409.
 - **The two screens are plain collection queries**: "my listings" is `?mine=true` (optionally
-  with `&place=`), the moderation queue is `?place=verification` (`?place=pending_validation`
-  for requests) as a moderator.
+  with `&place=`), the moderation queue is `?place=verification&mine=false`
+  (`?place=pending_validation&mine=false` for requests) as a moderator: without their own,
+  which they may not decide on.
 - **Front:** espace-app's `/moderation` screen (`views/moderation`, `views/moderation-listing`)
   shows both queues and applies the transitions through `usePublishAreaProposal`,
   `useRejectAreaProposal`, `useApproveAreaRequest` and `useRejectAreaRequest`
