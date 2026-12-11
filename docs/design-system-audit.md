@@ -45,6 +45,8 @@ libs/css/core/                     → published as @lychen/css-core
     container.css    ← container utility
     scrollbar.css    ← scrollbar styling
     icon.css         ← Lucide icon sizing (18×18)
+  fonts/             ← Inter, Lexend, Open Sans: variable WOFF2 + OFL.txt,
+                       emitted by each frontend's Vite build
 
 every website  →  src/stylesheet/main.css  →  @import '@lychen/css-core/all';
 every app      →  src/main.ts              →  import '@lychen/css-core/all.css';
@@ -113,7 +115,7 @@ const APP_NODE_COLOR: Record<string, string> = {
 ```
 
 Beyond that diagram, **every app is visually identical**: same `primary`, same
-surfaces, same single Lychen logo (`libs/assets/lychen/logos/`, no per-app
+surfaces, same single Lychen logo (`libs/assets/lychen/content/logos/`, no per-app
 variants). There is no `[data-brand]` / per-app override layer, so giving an app
 its own primary colour would today mean reassigning shared `--lychen-color-*`
 vars (global) or forking CSS.

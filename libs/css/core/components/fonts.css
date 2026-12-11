@@ -1,16 +1,31 @@
+/*
+ * The fonts ship with css-core (../fonts, each with its licence). Their urls are
+ * relative, so that each frontend's Vite resolves them, fingerprints them and
+ * emits them into its own build: no frontend provides a /fonts folder.
+ * Each face declares the ranges of its variable axes (wght, wdth), so that bold
+ * text uses the font's own weights instead of a synthesized bold, and shows the
+ * fallback font while it loads instead of no text.
+ */
 @font-face {
   font-family: OpenSans;
-  src: url('/fonts/Open_Sans/OpenSans-VariableFont_wdth,wght.ttf') format('truetype');
+  src: url('../fonts/Open_Sans/OpenSans-VariableFont_wdth,wght.woff2') format('woff2');
+  font-weight: 300 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
 }
 
 @font-face {
   font-family: Inter;
-  src: url('/fonts/Inter/Inter-VariableFont_opsz,wght.ttf') format('truetype');
+  src: url('../fonts/Inter/Inter-VariableFont_opsz,wght.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
 }
 
 @font-face {
   font-family: Lexend;
-  src: url('/fonts/Lexend/Lexend-VariableFont_wght.ttf') format('truetype');
+  src: url('../fonts/Lexend/Lexend-VariableFont_wght.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
 }
 
 @theme {

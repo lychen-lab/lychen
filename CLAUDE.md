@@ -174,12 +174,12 @@ on a task that runs PHPUnit in CI outside the QG's test matrix.
   /common          # Shared infra: central RabbitMQ, central Mercure hub, mailpit, lychen-network
 
 /libs              # Reusable libraries
-  /css/core        # Tailwind design tokens
+  /css/core        # Tailwind design tokens, and the fonts (emitted by each frontend's Vite build)
   /typescript/     # TypeScript libraries, incl. the API SDKs (<api>-api-sdk), their client (api-client), the front's business model (front-model-business) and api-mapping
   /vue/            # Vue component/composable libraries, incl. each API's front lib (<api>-api) and api-query
   /php/            # PHP/Symfony bundles and libraries, the APIs' PHP SDKs (<api>-api-sdk) and their generator's configuration (api-sdk-config)
   /i18n/           # Translation files (per domain, e.g. tera)
-  /assets/         # Shared brand/content assets per domain (fonts, logos, icons)
+  /assets/         # Shared brand/content assets per domain (logos, icons, covers), linked into the public/ of `asset` frontends by assets-sync (.moon/tasks/tag-asset.yml)
   /drawio/         # Architecture diagrams (.drawio) per domain
   /vite/           # Shared Vite plugins/config (e.g. SSG scaffold)
   /caddy/          # Shared Caddyfiles (pwa, ssg, symfony), see its README

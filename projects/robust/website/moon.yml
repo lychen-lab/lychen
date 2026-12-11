@@ -21,9 +21,3 @@ stack: frontend
 tags:
   - ssg
   - asset
-tasks:
-  asset-sync:
-    deps:
-      - args:
-          - $projectRoot/public/fonts
-        target: assets-fonts:create-symlink-on-content
