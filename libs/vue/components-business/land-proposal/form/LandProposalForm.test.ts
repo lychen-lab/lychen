@@ -17,9 +17,8 @@ let mounted: ReturnType<typeof mountComponent> | undefined;
 afterEach(() => mounted?.unmount());
 
 const ACTIVITIES = [
-  { id: 'a-1', code: 'gardening' },
-  { id: 'a-2', code: 'beehives' },
-  { id: 'a-3', code: 'stargazing' },
+  { code: 'gardening', label: 'Jardinage' },
+  { code: 'beehives', label: 'Ruches' },
 ];
 
 const PROPOSAL = {
@@ -70,12 +69,12 @@ describe('LandProposalForm', () => {
     });
   });
 
-  it('labels the activities it knows, and shows the code of the others', () => {
+  it('lists the activities it is given, with their labels', () => {
     const form = renderForm();
     const labels = [...form.querySelectorAll('fieldset label')].map((label) =>
       label.textContent?.trim(),
     );
-    expect(labels).toEqual(['Jardinage', 'Ruches', 'stargazing']);
+    expect(labels).toEqual(['Jardinage', 'Ruches']);
   });
 
   it('shows what the API refused under its field, once the screen gives it', async () => {
@@ -96,5 +95,32 @@ describe('LandProposalForm', () => {
     await flushPromises();
 
     expect(fieldMessages(mounted.element)).toEqual(['Cette ville est inconnue.']);
+  });
+
+  it('drops what the API refused once the field is fixed, and submits again', async () => {
+    const onSubmit = vi.fn();
+    const fieldErrors = ref<Record<string, string>>();
+    const Screen = defineComponent(
+      () => () =>
+        h(LandProposalForm, {
+          activities: ACTIVITIES,
+          initialValues: PROPOSAL,
+          fieldErrors: fieldErrors.value,
+          onSubmit,
+        }),
+    );
+    mounted = mountComponent(Screen);
+    fieldErrors.value = { city: 'Cette ville est inconnue.' };
+    await flushPromises();
+
+    // The refused value is still there: the form does not send it again.
+    await submitForm(mounted.element);
+    expect(onSubmit).not.toHaveBeenCalled();
+
+    await fill(fieldByLabel(mounted.element, 'Ville'), 'Roubaix');
+    expect(fieldMessages(mounted.element)).toEqual([]);
+
+    await submitForm(mounted.element);
+    expect(onSubmit).toHaveBeenCalledWith({ ...PROPOSAL, city: 'Roubaix' });
   });
 });

@@ -18,15 +18,6 @@ export default {
   too_long: 'Too long ({max} characters at most).',
   activities_label: 'Possible activities',
   activities_loading: 'Loading the activities…',
-  activity: {
-    general_maintenance: 'General maintenance',
-    gardening: 'Gardening',
-    beehives: 'Beehives',
-    vegetable_sharing: 'Vegetable sharing',
-    fruit_sharing: 'Fruit sharing',
-    flower_planting: 'Flower planting',
-    tree_planting: 'Tree planting',
-  },
   submit_create: 'Create the draft',
   submit_edit: 'Save',
 } satisfies typeof frFr;

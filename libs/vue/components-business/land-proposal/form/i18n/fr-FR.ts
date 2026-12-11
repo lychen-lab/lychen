@@ -16,15 +16,6 @@ export default {
   too_long: 'Trop long ({max} caractères au plus).',
   activities_label: 'Activités possibles',
   activities_loading: 'Chargement des activités…',
-  activity: {
-    general_maintenance: 'Entretien général',
-    gardening: 'Jardinage',
-    beehives: 'Ruches',
-    vegetable_sharing: 'Partage de légumes',
-    fruit_sharing: 'Partage de fruits',
-    flower_planting: 'Plantation de fleurs',
-    tree_planting: 'Plantation d’arbres',
-  },
   submit_create: 'Créer le brouillon',
   submit_edit: 'Enregistrer',
 };

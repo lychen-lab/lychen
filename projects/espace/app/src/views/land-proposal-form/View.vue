@@ -49,7 +49,7 @@
       :mode="uuid ? 'edit' : 'create'"
       :initial-values="proposal.data.value"
       :activities="activities"
-      :activities-loading="activityPage.isPending.value"
+      :activities-loading="activitiesLoading"
       :submitting="create.isPending.value || update.isPending.value"
       :error-message="errorMessage"
       :field-errors="fieldErrors"
@@ -70,11 +70,11 @@ import {
 import { LandProposalForm } from '@lychen/vue-components-business/land-proposal/form';
 import { Button } from '@lychen/vue-components-core/button';
 import { Skeleton } from '@lychen/vue-components-core/skeleton';
-import { useGetAreaActivities } from '@lychen/vue-espace-api/endpoint/area-activity/get-area-activities';
 import { useCreateAreaProposal } from '@lychen/vue-espace-api/endpoint/area-proposal/create-area-proposal';
 import { useGetAreaProposal } from '@lychen/vue-espace-api/endpoint/area-proposal/get-area-proposal';
 import { useUpdateAreaProposal } from '@lychen/vue-espace-api/endpoint/area-proposal/update-area-proposal';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
+import { useActivities } from '@/composables/useActivities';
 import { ROUTE_MY_LAND_PROPOSAL } from '@/views/my-land-proposal';
 import { ROUTE_MY_LAND_PROPOSALS } from '@/views/my-land-proposals';
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
@@ -94,12 +94,8 @@ const uuid = computed(() =>
 // No retries: an unknown proposal (404) is not worth waiting for. Live: if moderation or another
 // tab moves it out of draft, the form gives way to the reason it can no longer be edited.
 const proposal = useGetAreaProposal(uuid, { retry: false, live: true });
-const activityPage = useGetAreaActivities({ pagination: false });
-const activities = computed(() =>
-  (activityPage.data.value?.member ?? []).flatMap((activity) =>
-    activity.code ? [{ id: activity.id, code: activity.code }] : [],
-  ),
-);
+// The activities with their labels in the person's language (`useActivities`).
+const { activities, isPending: activitiesLoading } = useActivities();
 
 const create = useCreateAreaProposal();
 const update = useUpdateAreaProposal();
@@ -124,8 +120,9 @@ function save(input: AreaProposalCreateInput) {
     update.mutate(
       { id, input },
       {
+        // As after a creation, the form leaves the history: back goes where the edit started.
         onSuccess: () =>
-          void router.push({ name: ROUTE_MY_LAND_PROPOSAL.name, params: { uuid: id } }),
+          void router.replace({ name: ROUTE_MY_LAND_PROPOSAL.name, params: { uuid: id } }),
       },
     );
     return;

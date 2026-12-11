@@ -30,5 +30,7 @@ export default {
   delete_confirm: 'Supprimer',
   conflict:
     'Cette annonce a changé d’état entre-temps : elle vient d’être rechargée, vérifiez où elle en est.',
+  not_yours:
+    'Cette annonce n’est pas la vôtre : seul son propriétaire peut la soumettre, l’archiver ou la supprimer.',
   error: 'L’opération a échoué. Réessayez.',
 };

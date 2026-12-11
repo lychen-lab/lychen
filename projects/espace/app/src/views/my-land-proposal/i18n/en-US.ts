@@ -32,5 +32,6 @@ export default {
   delete_confirm: 'Delete',
   conflict:
     'This listing changed state in the meantime: it has just been reloaded, check where it stands.',
+  not_yours: 'This listing is not yours: only its owner can submit, archive or delete it.',
   error: 'The operation failed. Try again.',
 } satisfies typeof frFr;

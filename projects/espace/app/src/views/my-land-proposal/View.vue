@@ -162,7 +162,7 @@ import { ROUTE_LAND_PROPOSAL_EDIT } from '@/views/land-proposal-form';
 import { ROUTE_MY_LAND_PROPOSALS } from '@/views/my-land-proposals';
 import ConfirmDialog from './ConfirmDialog.vue';
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
-import { canArchiveIn, canDeleteIn } from './ownerActions';
+import { actionErrorKey, canArchiveIn, canDeleteIn } from './ownerActions';
 
 const { t, n } = useI18nExtended({
   messages: MESSAGES,
@@ -208,15 +208,11 @@ const details = computed(() => {
   ];
 });
 
-// The last action's failure. A 409 says the proposal moved meanwhile: the composable's upkeep has
-// already refetched it, and the actions on screen follow its new state.
+// The last action's failure, worded by what the API answered (`actionErrorKey`).
 const lastError = ref<unknown>();
-const actionError = computed(() => {
-  if (lastError.value === undefined) {
-    return undefined;
-  }
-  return readApiStatus(lastError.value) === 409 ? t('conflict') : t('error');
-});
+const actionError = computed(() =>
+  lastError.value === undefined ? undefined : t(actionErrorKey(readApiStatus(lastError.value))),
+);
 
 type Transition = ReturnType<typeof useSubmitAreaProposal>;
 

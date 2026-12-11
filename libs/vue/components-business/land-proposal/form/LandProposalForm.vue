@@ -106,7 +106,7 @@
           </p>
           <label
             v-for="activity in activities"
-            :key="activity.id"
+            :key="activity.code"
             class="flex items-center gap-2 text-sm"
           >
             <Checkbox
@@ -119,7 +119,7 @@
                 }
               "
             />
-            {{ activityLabel(activity.code) }}
+            {{ activity.label }}
           </label>
         </fieldset>
         <FormMessage />
@@ -151,7 +151,6 @@ import type {
   AreaProposal,
   AreaProposalCreateInput,
 } from '@lychen/typescript-front-model-business/area/AreaProposal';
-import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 import { Button } from '@lychen/vue-components-core/button';
 import { Checkbox } from '@lychen/vue-components-core/checkbox';
 import {
@@ -177,10 +176,11 @@ import { landProposalFormSchema, type LandProposalFormValues } from './landPropo
  * The form to create or edit a proposal. It emits the `AreaProposalCreateInput` to send: the screen
  * owns the request (`submitting`, `errorMessage`) and gives what the API refused field by field
  * (`fieldErrors`, a 422's violations). To edit, give the proposal as `initialValues` and
- * `mode="edit"`. It knows no API: the activities to choose from are given.
+ * `mode="edit"`. It knows no API: the activities to choose from, and their labels, are given.
  */
 const props = defineProps<{
-  activities: WithRequired<AreaActivity, 'id' | 'code'>[];
+  /** The activities to choose from, each with its label in the person's language. */
+  activities: { code: NonNullable<AreaActivity['code']>; label: string }[];
   /** The activities are still loading. */
   activitiesLoading?: boolean;
   /** `create` unless it says `edit`. */
@@ -251,13 +251,6 @@ function isChosen(codes: string[] | undefined, code: string): boolean {
 function toggle(codes: string[] | undefined, code: string, chosen: boolean): string[] {
   const others = (codes ?? []).filter((other) => other !== code);
   return chosen ? [...others, code] : others;
-}
-
-// An activity the front has no words for yet shows its code.
-function activityLabel(code: string): string {
-  const key = `activity.${code}`;
-  const label = t(key);
-  return label === `${TRANSLATION_KEY}.${key}` ? code : label;
 }
 
 // What the API refused shows on its field, as the schema's own errors do, until the form's next
