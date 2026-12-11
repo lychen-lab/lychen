@@ -1,6 +1,25 @@
-/.yarn/**            linguist-vendored
-/.yarn/releases/*    binary
-/.yarn/plugins/**/*  binary
-/.pnp.*              binary linguist-generated
-# The PHP SDKs JanePHP generates (libs/php/api-sdk-config): folded in diffs.
-/libs/php/*-api-sdk/generated/** linguist-generated
+# LF in the repository and in every checkout, whatever core.autocrlf says: the
+# scripts, entrypoints and Caddyfiles run on Linux, in the images.
+* text=auto eol=lf
+# Windows only.
+*.ps1 eol=crlf
+
+# Fonts and images: no line-ending conversion, no text diff or merge.
+*.ttf   binary
+*.otf   binary
+*.woff  binary
+*.woff2 binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.avif  binary
+*.ico   binary
+
+# Generated from each API's OpenAPI spec: folded in diffs. The TypeScript SDKs
+# (libs/typescript/api-sdk-config), the PHP SDKs JanePHP generates
+# (libs/php/api-sdk-config) and the spec each API exports (export-openapi).
+/libs/typescript/*-api-sdk/generated/** linguist-generated
+/libs/php/*-api-sdk/generated/**        linguist-generated
+/projects/*/api/openapi_docs.json       linguist-generated

@@ -56,6 +56,11 @@ The same tasks run locally and in CI. A Symfony API's tasks (`tag-symfony.yml`) 
 in its dev container locally and know nothing about CI; `symfony-ci.yml` adds the test image
 and the test database under them in CI (`ci-*` helpers, `runInCI: only`).
 
+Repository-wide checks (no file over 1 MiB…) live in `tools/workspace-checks/checks/`, one
+module each, and run as `workspace-checks:lint` in the QG's Lint job, on every PR. To add one,
+add a `checks/<name>.mjs` (interface in `run.mjs`): the task's inputs already cover the whole
+workspace.
+
 A tasks file reaches the projects that match all of its `inheritedBy` conditions (tag, stack,
 layer, language…; moon has no condition on a single task). Stack-specific additions to a shared
 task go in their own file under the same task id, e.g. `tag-docker.yml` builds any image and
@@ -157,6 +162,10 @@ make phpunit c="--group e2e"                         # Run by group
   /docker/         # Shared Dockerfiles (frontend image, Symfony APIs' image)
 
 /templates         # `moon generate` templates (api-sdk, php-api-sdk, typescript-lib, vue-lib, php-api)
+
+/tools             # Repository tooling
+  /workspace-checks # Repository-wide checks (moon project, run by the QG Lint job)
+  /phpstan         # The PHPStan image (.moon/scripts/phpstan.sh)
 
 /.moon             # Moonrepo configuration
   workspace.yml    # Workspace constraints, VCS hooks
