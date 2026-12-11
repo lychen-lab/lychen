@@ -38,6 +38,8 @@ export default {
     approved: 'Demande approuvée.',
     rejected: 'Renvoyé à son auteur avec le motif.',
     already_handled: 'Déjà traité par un autre modérateur.',
+    unavailable:
+      "Ce contenu n'est plus accessible : déjà traité par un autre modérateur, ou vos droits de modération ont changé.",
     error: "L'action n'a pas abouti. Réessayez.",
   },
   reject: {

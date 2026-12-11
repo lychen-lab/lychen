@@ -135,6 +135,9 @@ ou renvoyées par la modération. Chacune a son workflow Symfony, de même forme
   du profil utilisateur (`hasRole` dans `libs/vue/zitadel`), seulement pour afficher l'entrée et
   protéger la route. Une transition sur un listing qu'un autre modérateur a déjà traité est un
   409 (ou un 404 une fois redevenu brouillon) : `isAlreadyModerated` reconnaît les deux.
+  Contrairement aux autres mutations, une transition met sa réponse dans le cache du listing
+  au lieu de le recharger : la réponse est le listing tel qu'un GET le donne désormais, et après
+  un rejet le modérateur ne pourrait plus le recharger (redevenu brouillon, un 404).
 - **Les règles vivent dans le domaine, pas dans l'API** : `AreaLifecycleSubscriber` les
   attache aux événements des workflows (un refus exige un motif, soumettre l'efface, archiver
   date l'annonce), elles valent donc quel que soit l'appelant. `AreaLifecycle`

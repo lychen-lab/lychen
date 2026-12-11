@@ -131,6 +131,9 @@ own Symfony workflow, with the same shape:
   `urn:zitadel:iam:org:project:roles` claim (`hasRole` in `libs/vue/zitadel`) only to show the
   entry and guard the route. A transition on a listing another moderator handled first is a 409
   (or a 404 once it is a draft again): `isAlreadyModerated` reads both.
+  Unlike the other mutations, a transition puts its answer in the listing's cache instead of
+  refetching it: the answer is the listing as a GET now gives it, and after a rejection the
+  moderator could not refetch it (a draft again, a 404).
 - **The rules live in the domain, not in the API**: `AreaLifecycleSubscriber` binds them to the
   workflows' events (a rejection needs a reason, submitting clears it, archiving dates the
   listing), so they hold whoever applies a transition. `AreaLifecycle`

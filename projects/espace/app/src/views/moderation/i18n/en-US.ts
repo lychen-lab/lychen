@@ -38,6 +38,8 @@ export default {
     approved: 'Request approved.',
     rejected: 'Sent back to its author with the reason.',
     already_handled: 'Already handled by another moderator.',
+    unavailable:
+      'This item is no longer available: already handled by another moderator, or your moderation rights changed.',
     error: 'The action did not go through. Please try again.',
   },
   reject: {

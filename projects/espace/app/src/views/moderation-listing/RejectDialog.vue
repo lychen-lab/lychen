@@ -3,7 +3,12 @@
     :open="open"
     @update:open="emit('update:open', $event)"
   >
-    <DialogContent class="max-w-[calc(100%-2rem)] rounded-3xl sm:max-w-lg">
+    <!-- Not closed while the rejection is on its way: on an error, the reason is still there. -->
+    <DialogContent
+      class="max-w-[calc(100%-2rem)] rounded-3xl sm:max-w-lg"
+      @escape-key-down="isPending && $event.preventDefault()"
+      @interact-outside="isPending && $event.preventDefault()"
+    >
       <DialogHeader>
         <DialogTitle>{{ t('reject.title') }}</DialogTitle>
         <DialogDescription>{{ t('reject.description') }}</DialogDescription>
@@ -89,7 +94,7 @@ import { MESSAGES, TRANSLATION_KEY } from '@/views/moderation/i18n';
  * Asks for the reason of a rejection, which the API requires and the owner reads on their
  * draft. It emits the reason, trimmed; the screen closes it once the rejection is through.
  */
-const { open } = defineProps<{
+const { open, isPending } = defineProps<{
   open: boolean;
   isPending: boolean;
 }>();

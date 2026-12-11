@@ -265,7 +265,11 @@ function failed(error: Error) {
   if (isAlreadyModerated(error)) {
     // The mutation refetched the listing and the queues: it is no longer waiting.
     isRejecting.value = false;
-    toast({ title: t('actions.already_handled') });
+    // A 409 is a decision made elsewhere; a 404 may be one too (a draft again), or the API
+    // no longer sees this user as a moderator: it cannot tell which.
+    toast({
+      title: isNotFoundError(error) ? t('actions.unavailable') : t('actions.already_handled'),
+    });
     backToQueue();
     return;
   }
