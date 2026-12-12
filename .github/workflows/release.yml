@@ -89,7 +89,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       # `moon run` (not `moon ci`) forces the task to run for EVERY `version`-
-      # tagged project regardless of affected status — all six get the release
+      # tagged project regardless of affected status — each gets the release
       # tag, so production can pin a coherent version across the board.
       - name: 'Promote images to ${{ needs.release-please.outputs.tag_name }}'
         env:
