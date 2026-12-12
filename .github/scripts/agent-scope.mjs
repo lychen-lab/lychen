@@ -12,6 +12,8 @@
 // The changed files are those of `git diff <base>...HEAD`, a renamed file counting as a deletion
 // and an addition. Node's built-ins only.
 
+/* eslint-disable no-console -- a command line tool: its output is the report */
+
 import { execFileSync } from 'node:child_process';
 import { realpathSync } from 'node:fs';
 import { posix } from 'node:path';

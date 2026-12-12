@@ -1,6 +1,8 @@
 $schema: https://moonrepo.dev/schemas/tasks.json
-# The checks of every frontend project, application or library. The audit is the
-# applications' only (frontend-application.yml).
+# The checks of every TypeScript or JavaScript project: the frontend applications
+# and libraries, and the Node tooling (tools/workspace-checks, .github/scripts),
+# which excludes typecheck and test. The audit is the applications' only
+# (frontend-application.yml).
 tasks:
   format:
     # Without --check, Prettier prints the formatted files and always exits 0.
@@ -23,7 +25,7 @@ tasks:
     # most projects have neither, and a missing file input logs a warning.
     # Keep the list in sync with format-fix's.
     inputs:
-    - '**/*.{vue,ts,js,yaml,yml,json,md,html}'
+    - '**/*.{vue,ts,js,mjs,yaml,yml,json,md,html}'
     - '!**/build/'
     - '!**/dist/'
     - '!**/playwright-report/'
@@ -46,7 +48,7 @@ tasks:
     - --write
     command: *prettier
     inputs:
-    - '**/*.{vue,ts,js,yaml,yml,json,md,html}'
+    - '**/*.{vue,ts,js,mjs,yaml,yml,json,md,html}'
     - '!**/build/'
     - '!**/dist/'
     - '!**/playwright-report/'
@@ -79,7 +81,7 @@ tasks:
     # `moon ci :lint` only runs typecheck when lint itself is affected. Keep
     # the list in sync with lint-fix's.
     inputs:
-    - '**/*.{vue,ts,tsx,js,yaml,yml,json,md}'
+    - '**/*.{vue,ts,tsx,js,mjs,yaml,yml,json,md}'
     - '!**/build/'
     - '!**/dist/'
     - '!**/vendor/'
@@ -104,7 +106,7 @@ tasks:
     - --fix
     command: *eslint
     inputs:
-    - '**/*.{vue,ts,tsx,js,yaml,yml,json,md}'
+    - '**/*.{vue,ts,tsx,js,mjs,yaml,yml,json,md}'
     - '!**/build/'
     - '!**/dist/'
     - '!**/vendor/'

@@ -24,7 +24,9 @@ export default defineConfig([
       '**/.vite-ssg-temp/**',
       '**/.nuxt/**',
       '**/cache/**',
-      '.github',
+      // The workflows, not the scripts they run (the github-scripts project).
+      '.github/*',
+      '!.github/scripts/',
       '**/*.mts',
       '**/generated/**',
       '**/tests-examples/**',

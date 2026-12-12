@@ -17,13 +17,11 @@ const STACK = 'frontend';
 // Project id → why it has no `stack: frontend`. An entry for a project that is
 // gone, is not TypeScript or JavaScript, or now sets the stack is an error too,
 // so that no exception outlives its reason. A project that only needs to drop
-// one inherited task takes the stack and excludes that task instead
-// (`workspace.inheritedTasks.exclude`): a Playwright suite drops Vitest's
-// `test`, which would collect its *.spec.ts.
-const EXCEPTIONS = {
-  'workspace-checks':
-    "Node tooling, not a frontend: its own `lint` runs these checks, and frontend.yml's `lint` (ESLint after vue-tsc) would merge into it",
-};
+// or rename an inherited task takes the stack and does so instead
+// (`workspace.inheritedTasks`): a Playwright suite excludes Vitest's `test`,
+// which would collect its *.spec.ts, and workspace-checks renames frontend.yml's
+// `lint` to `eslint`, since its own `lint` runs these checks.
+const EXCEPTIONS = {};
 
 export default async function check({ root }) {
   // moon 2 prints JSON whatever the terminal: it has no --json flag.

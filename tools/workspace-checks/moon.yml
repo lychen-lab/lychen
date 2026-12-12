@@ -1,13 +1,27 @@
 # Repository-wide structural checks, one file each in checks/ (see run.mjs), run
 # as this project's lint: the QG's Lint job (`moon ci :lint`) runs them with
-# every project's lint. No stack and no tag, so it inherits no other task.
-# Registered by path in .moon/workspace.yml (projects.sources).
+# every project's lint. Registered by path in .moon/workspace.yml
+# (projects.sources), and a Yarn workspace (tools/*), so that moon installs the
+# dependencies before its tasks.
 id: workspace-checks
 language: javascript
 layer: tool
+# Its own code takes format, format-fix and lint-fix from .moon/tasks/frontend.yml,
+# and frontend.yml's lint as `eslint` (see workspace below).
+stack: frontend
 tasks:
   lint:
     command: node run.mjs $workspaceRoot
+    # ESLint on the checks' own code, as typecheck is part of a frontend's lint.
+    # An accepted cost: this lint runs on every PR, so every QG Lint job installs
+    # the JavaScript dependencies (about 15 s with Yarn's cache restored) and
+    # runs ESLint (about 1 s), even for a PR that changes no JavaScript. The
+    # install comes with the Yarn workspace, with or without this dependency.
+    # Selecting `eslint` in QG instead would make QG name a task outside the
+    # common interface. As with a frontend's typecheck, an ESLint error here
+    # stops the checks from running.
+    deps:
+      - eslint
     # The whole workspace, on purpose: blob-size reads every tracked file, so
     # the task is affected by any change (CI only runs affected tasks) and a new
     # check needs no input of its own. Affected detection matches git's changed
@@ -22,3 +36,13 @@ tasks:
       # `git add` changes without changing any file, so a cache hit could replay
       # an old pass. The checks take well under a second.
       cache: false
+workspace:
+  inheritedTasks:
+    # Plain Node scripts: no tsconfig.json for vue-tsc, no Vitest test.
+    exclude:
+      - test
+      - typecheck
+    # frontend.yml's lint (ESLint) would merge into the checks' lint above.
+    # Renamed, it runs as a dependency of it, so `moon ci :lint` runs both.
+    rename:
+      lint: eslint

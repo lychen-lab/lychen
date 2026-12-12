@@ -2369,6 +2369,12 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@lychen/github-scripts@workspace:.github/scripts":
+  version: 0.0.0-use.local
+  resolution: "@lychen/github-scripts@workspace:.github/scripts"
+  languageName: unknown
+  linkType: soft
+
 "@lychen/i18n-tera@workspace:*, @lychen/i18n-tera@workspace:libs/i18n/tera":
   version: 0.0.0-use.local
   resolution: "@lychen/i18n-tera@workspace:libs/i18n/tera"
@@ -3033,6 +3039,12 @@ __metadata:
     vite-ssg: "npm:^28.3.0"
     vue: "npm:^3.5.47"
     vue-router: "npm:^5.6.1"
+  languageName: unknown
+  linkType: soft
+
+"@lychen/workspace-checks@workspace:tools/workspace-checks":
+  version: 0.0.0-use.local
+  resolution: "@lychen/workspace-checks@workspace:tools/workspace-checks"
   languageName: unknown
   linkType: soft
 
