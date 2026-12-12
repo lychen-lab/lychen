@@ -34,8 +34,10 @@ tasks:
     - /tsconfig.options.json
     - /yarn.lock
     - project://^
+    # The pages are rendered at build time, with the VITE_* variables of the
+    # environment or of the .env files, whose `${APP_ID}` and `${HOST}`
+    # placeholders Vite fills in from the environment.
     - $APP_ID
-    - $ESPACE_WEBSITE_HOST
     - $HOST
     - $VITE_*
     outputs:

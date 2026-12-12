@@ -5,32 +5,31 @@ import { ROUTE_LAND_REQUESTS } from '@/views/land-requests';
 import { ROUTE_FAVORITES } from '@/views/favorites';
 import { ROUTE_LAND_PROPOSAL } from '@/views/land-proposal';
 import { ROUTE_LAND_REQUEST } from '@/views/land-request';
-import zitadelAuth from '@lychen/vue-zitadel/ZitadelAuth';
+import type { ZitadelAuth } from '@lychen/vue-zitadel/createZitadelAuth';
 
-const routes: RouteRecordRaw[] = [
-  {
-    path: '',
-    redirect: ROUTE_HOME,
-  },
-  {
-    path: '/',
-    component: () => import('@/layouts/main/LayoutMain.vue'),
-    meta: {
-      authName: zitadelAuth.oidcAuth.authName,
+/** The screens of the layout need a signed-in user: an anonymous visitor goes to sign in first. */
+export function createRoutes(auth: ZitadelAuth): RouteRecordRaw[] {
+  return [
+    {
+      path: '',
+      redirect: ROUTE_HOME,
     },
-    children: [
-      ROUTE_HOME,
-      ROUTE_LAND_PROPOSALS,
-      ROUTE_LAND_REQUESTS,
-      ROUTE_FAVORITES,
-      ROUTE_LAND_PROPOSAL,
-      ROUTE_LAND_REQUEST,
-    ],
-  },
-  {
-    path: '/:pathMatch(.*)*',
-    redirect: ROUTE_HOME,
-  },
-];
-
-export default routes;
+    {
+      path: '/',
+      component: () => import('@/layouts/main/LayoutMain.vue'),
+      meta: auth.protectedRouteMeta,
+      children: [
+        ROUTE_HOME,
+        ROUTE_LAND_PROPOSALS,
+        ROUTE_LAND_REQUESTS,
+        ROUTE_FAVORITES,
+        ROUTE_LAND_PROPOSAL,
+        ROUTE_LAND_REQUEST,
+      ],
+    },
+    {
+      path: '/:pathMatch(.*)*',
+      redirect: ROUTE_HOME,
+    },
+  ];
+}

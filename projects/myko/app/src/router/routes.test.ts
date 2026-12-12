@@ -8,16 +8,13 @@ import { SIGN_IN_SCREEN_ROUTE_META, installSignInScreenGuard } from '@/auth/sign
 import { ROUTE_NAME } from './routeNames';
 import { createRoutes } from './routes';
 
-// The home screen reads the zones through the API client, which takes its token from vue-zitadel:
-// a module that needs a browser (`window`) as soon as it is imported, and these tests run in Node.
-vi.mock('@lychen/vue-zitadel/getAccessToken', () => ({ getAccessToken: () => undefined }));
-
 function createTestAuth(isSignedIn = true): Auth {
   return {
     isConfigured: true,
     isAuthenticated: computed(() => isSignedIn),
     userName: computed(() => (isSignedIn ? 'Test' : undefined)),
     protectedRouteMeta: SIGN_IN_SCREEN_ROUTE_META,
+    getAccessToken: () => undefined,
     signIn: async () => {},
     signOut: async () => {},
     startup: async () => {},

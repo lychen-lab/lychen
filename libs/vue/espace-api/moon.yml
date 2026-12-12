@@ -7,7 +7,6 @@ dependsOn:
   - typescript-espace-api-sdk
   - typescript-front-model-business
   - vue-api-query
-  - vue-zitadel
 id: vue-espace-api
 language: typescript
 layer: library

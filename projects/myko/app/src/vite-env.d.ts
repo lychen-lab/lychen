@@ -2,7 +2,7 @@
 
 interface ImportMetaEnv {
   readonly VITE_APP_ID: string;
-  readonly VITE_MYKO_API_HOST: string;
+  readonly VITE_MYKO_API_URL: string;
   /** Origin of the QR codes of the labels, see src/config/mushroomLogQrOrigin.ts. Optional. */
   readonly VITE_MYKO_APP_URL?: string;
   /** Development only, see src/auth/createAuth.ts: never set in a production build. */

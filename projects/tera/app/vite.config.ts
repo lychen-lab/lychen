@@ -7,7 +7,5 @@ export default definePwaViteConfig({
   name: 'Tera',
   description: 'Tera application from Lychen ecosystem',
   iconsDir: 'logos/tera',
-  // Its configuration is baked into the build until it is deployed (moon.yml).
-  envRuntime: false,
   devTools: true,
 });

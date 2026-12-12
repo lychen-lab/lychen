@@ -3,18 +3,17 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ROUTE_NAME } from '@/router/routeNames';
 
-const oidcAuth = {
-  authName: 'zitadel-test',
-  isAuthenticated: false,
-  userProfile: {},
-  useRouter: vi.fn(),
-  startup: vi.fn(async () => true),
-  signIn: vi.fn(),
-  signOut: vi.fn(),
+const zitadel = {
+  oidcAuth: { isAuthenticated: false, userProfile: {}, signIn: vi.fn(), signOut: vi.fn() },
+  protectedRouteMeta: { authName: 'zitadel-test' },
+  getAccessToken: () => undefined,
+  startup: vi.fn(async () => {}),
 };
 
-// Zitadel itself is not under test, and its library needs a browser.
-vi.mock('@lychen/vue-zitadel/ZitadelAuth', () => ({ default: { oidcAuth } }));
+const createZitadel = vi.fn(() => zitadel);
+
+// Zitadel itself is not under test, and its client needs a browser.
+vi.mock('@lychen/vue-zitadel/createZitadelAuth', () => ({ createZitadelAuth: createZitadel }));
 
 async function load() {
   const { createZitadelAuth } = await import('./createZitadelAuth');
@@ -40,9 +39,11 @@ describe('createZitadelAuth', () => {
       await auth.startup(router);
 
       expect(auth.isConfigured).toBe(true);
+      expect(createZitadel).toHaveBeenCalledWith(
+        expect.objectContaining({ issuer: 'https://zitadel.example', clientId: 'client-1' }),
+      );
       expect(auth.protectedRouteMeta).toEqual({ authName: 'zitadel-test' });
-      expect(oidcAuth.useRouter).toHaveBeenCalledWith(router);
-      expect(oidcAuth.startup).toHaveBeenCalledOnce();
+      expect(zitadel.startup).toHaveBeenCalledWith(router);
     });
   });
 
@@ -59,7 +60,7 @@ describe('createZitadelAuth', () => {
       vi.stubEnv('VITE_ZITADEL_CLIENT_ID', clientId);
     });
 
-    it('never starts the identity provider, and asks for the sign-in screen instead', async () => {
+    it('never creates the identity provider, and asks for the sign-in screen instead', async () => {
       const Empty = { render: () => null };
       const auth = await load();
       const router = createRouter({
@@ -74,7 +75,8 @@ describe('createZitadelAuth', () => {
       await router.push('/');
 
       expect(auth.isConfigured).toBe(false);
-      expect(oidcAuth.startup).not.toHaveBeenCalled();
+      expect(createZitadel).not.toHaveBeenCalled();
+      expect(auth.getAccessToken()).toBeUndefined();
       expect(router.currentRoute.value.name).toBe(ROUTE_NAME.SignIn);
     });
   });

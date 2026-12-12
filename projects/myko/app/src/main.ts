@@ -3,6 +3,7 @@ import './touch.css';
 
 import { createApp } from 'vue';
 
+import { configureApiClients } from '@lychen/typescript-api-client/configureApiClients';
 import { createI18n } from '@lychen/vue-i18n/configs/createI18n';
 
 import { VueQueryPlugin } from '@tanstack/vue-query';
@@ -15,6 +16,7 @@ async function bootstrap(): Promise<void> {
   const app = createApp(App);
 
   const auth = await createAuth();
+  configureApiClients({ bearerToken: auth.getAccessToken });
   const router = createAppRouter(auth);
   app.provide(AUTH_KEY, auth);
   await auth.startup(router);

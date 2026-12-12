@@ -12,7 +12,6 @@
     "@lychen/typescript-myko": "workspace:*",
     "@lychen/typescript-myko-api-sdk": "workspace:*",
     "@lychen/vue-api-query": "workspace:*",
-    "@lychen/vue-zitadel": "workspace:*",
     "@tanstack/vue-query": "^5.108.7",
     "vue": "^3.5.47"
   }
