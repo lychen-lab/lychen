@@ -95,8 +95,9 @@ moon :format-fix         # Auto-fix formatting
 moon tera-api:lint       # PHPStan (and schema validation) for one API
 ```
 
-Pre-commit hooks automatically run `format-fix` and `lint-fix` on affected files, except in PHP
-projects (their fixer needs Docker): run `moon <project>:format-fix` by hand.
+The pre-commit hook (`.moon/scripts/pre-commit-fix.sh`, `vcs.hooks` in `.moon/workspace.yml`) runs
+`format-fix` and `lint-fix` on the affected projects, then restages the files that were staged.
+It skips PHP projects (their fixer needs Docker): run `moon run <project>:format-fix` by hand.
 
 PHP has one code style for the whole monorepo, as ESLint and Prettier do: `/.php-cs-fixer.php`.
 Every PHP project (APIs and `libs/php/*`) inherits `format` / `format-fix` from
@@ -121,21 +122,27 @@ moon tera-tests-e2e:open                              # Open Playwright UI
 moon tera-tests-e2e:run -- tests/some.spec.ts         # Run a single test file
 ```
 
-**PHP (PHPUnit) — run from the API project directory:**
+**PHP (PHPUnit)**, in the API's dev container (`.moon/tasks/tag-symfony.yml`), from anywhere in
+the repository; replace `tera-api` with any API's id:
 
 ```bash
-make phpunit                                          # Run all PHP tests
-make phpunit c="tests/SomeTest.php"                  # Run a single test file
-make phpunit c="--filter testMethodName"             # Run a single test method
-make phpunit c="--group e2e"                         # Run by group
+moon run tera-api:test                                   # Run the whole suite (local only)
+moon run tera-api:test -- tests/Functional/SomeTest.php  # Run a single test file
+moon run tera-api:test -- --filter testMethodName        # Run a single test method
+moon run tera-api:test-functional                        # Run tests/Functional, as the CI does
+moon run tera-api:test-security                          # Run tests/Security, as the CI does
+moon run tera-api:load-fixtures                          # Purge the dev database, load the fixtures
 ```
+
+Arguments after `--` are appended to the phpunit command. `test-functional` and `test-security`
+already pass their folder, so give a single file to `test`.
 
 ## Repository Structure
 
 ```
 /projects          # Applications (the things that run)
   /tera            # Main agricultural platform
-    /api           # Symfony REST API (PHP, ~port 3000). Read docs/architecture-tera.md (DTO resources, voters, uuids) before changing it.
+    /api           # Symfony REST API (PHP, ports in its compose.override.yml). Read docs/architecture-tera.md (DTO resources, voters, uuids) before changing it.
     /app           # Vue 3 SPA (PWA, ~port 5800)
     /website       # Static marketing site (SSG)
     /tests-e2e     # Playwright E2E tests
@@ -151,9 +158,9 @@ make phpunit c="--group e2e"                         # Run by group
 
 /libs              # Reusable libraries
   /css/core        # Tailwind design tokens
-  /typescript/     # 20 TypeScript libraries, incl. the API SDKs (<api>-api-sdk), their client (api-client), the front's business model (front-model-business) and api-mapping
-  /vue/            # 30 Vue component/composable libraries, incl. each API's front lib (<api>-api) and api-query
-  /php/            # 8 PHP/Symfony bundle libraries, the APIs' PHP SDKs (<api>-api-sdk) and their generator's configuration (api-sdk-config)
+  /typescript/     # TypeScript libraries, incl. the API SDKs (<api>-api-sdk), their client (api-client), the front's business model (front-model-business) and api-mapping
+  /vue/            # Vue component/composable libraries, incl. each API's front lib (<api>-api) and api-query
+  /php/            # PHP/Symfony bundles and libraries, the APIs' PHP SDKs (<api>-api-sdk) and their generator's configuration (api-sdk-config)
   /i18n/           # Translation files (per domain, e.g. tera)
   /assets/         # Shared brand/content assets per domain (fonts, logos, icons)
   /drawio/         # Architecture diagrams (.drawio) per domain
@@ -170,7 +177,7 @@ make phpunit c="--group e2e"                         # Run by group
 /.moon             # Moonrepo configuration
   workspace.yml    # Workspace constraints, VCS hooks
   toolchains.yml   # Node, Yarn, TypeScript, Composer settings
-  hooks/           # Pre-commit hook scripts
+  hooks/           # Git hooks moon writes from workspace.yml (never edit them; their scripts sit in scripts/)
   tasks/           # Shared task definitions (all.yml, frontend.yml, frontend-docker.yml, php.yml, php-api-sdk.yml, php-library.yml, symfony-ci.yml, symfony-docker.yml, tag-*.yml)
 ```
 
@@ -194,7 +201,7 @@ make phpunit c="--group e2e"                         # Run by group
 - **Routing** via Vue Router 5; **auth** via Zitadel OIDC
 - **Websites** use Vite-SSG for static generation
 
-### Backend (Symfony 8.1 + API Platform 4.3 + PHP 8.5)
+### Backend (Symfony 8.1 + API Platform 5.0 + PHP 8.5)
 
 - API Platform auto-generates REST APIs from Doctrine entities
 - Each API's OpenAPI spec generates its TypeScript SDK (`libs/typescript/<api>-api-sdk`, see

@@ -260,10 +260,12 @@ below).
 **Restricted network** (the check answers `000`): only GitHub and the npm registry. In practice:
 
 - Yarn: `export COREPACK_NPM_REGISTRY=https://registry.npmjs.org`, then `corepack enable` and
-  `yarn install` (about 30 s). Node is 22 there instead of 24: fine for installs, lint and tests.
-- Moon: `npx -p @moonrepo/cli@2.5.4 moon …` installs, but its toolchain plugins come from ghcr.io,
-  so tasks usually fail. Run the tools directly instead (ESLint, Prettier, vue-tsc, Vitest, as the
-  task commands in `.moon/tasks/*.yml` call them), from the project's folder.
+  `yarn install` (about 30 s). Node is 22 there, not the version `.prototools` pins: fine for
+  installs, lint and tests.
+- Moon: `npx -p @moonrepo/cli@<version> moon …` (`<version>` is the `moon` line of
+  `.prototools`) installs, but its toolchain plugins come from ghcr.io, so tasks usually fail.
+  Run the tools directly instead (ESLint, Prettier, vue-tsc, Vitest, as the task commands in
+  `.moon/tasks/*.yml` call them), from the project's folder.
 - PHP: no Packagist and no Docker images, so nothing PHP runs locally. Write the code with care, then
   let CI judge: the QG workflow takes 3 to 7 minutes. Read a failed job's log through the REST API
   (`gh api repos/lychen-lab/lychen/actions/runs/<run>/jobs`, then
