@@ -3,6 +3,7 @@ dependsOn:
   - css-core
   - docker-frontend
   - typescript-front-model-business
+  - vite-pwa
   - vue-color-scheme
   - vue-components-business
   - vue-components-core

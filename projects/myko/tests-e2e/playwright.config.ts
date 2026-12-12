@@ -25,7 +25,7 @@ export default defineConfig({
       VITE_MYKO_FAKE_AUTH: 'true',
       // The app calls its own origin: the tests answer `/api/` there (fakeApi.ts).
       VITE_MYKO_API_HOST: APP_URL,
-      // No mkcert certificate (vite.config.ts): plain HTTP.
+      // No mkcert certificate (definePwaViteConfig, libs/vite/pwa): plain HTTP.
       CI: 'true',
     },
   },

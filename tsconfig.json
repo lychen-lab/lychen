@@ -48,6 +48,9 @@
       "path": "./libs/typescript/utils"
     },
     {
+      "path": "./libs/vite/pwa"
+    },
+    {
       "path": "./libs/vite/ssg"
     },
     {
