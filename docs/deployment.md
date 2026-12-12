@@ -31,16 +31,18 @@ A deploy is therefore always a specific, reproducible build — never a moving
 
 Projects in the automated pipeline (tagged `dokploy`): `website`, `espace-app`,
 `espace-website`, `tera-api`, `espace-api`, `flora-api`, `common-rabbitmq`,
-`common-mercure`.
+`common-mercure`, `zitadel`.
 
-`common-rabbitmq` and `common-mercure` are the odd ones out: they run upstream
-images rather than ones we build, so they are absent from the build matrix of
-**Deploy | Staging** (it selects on the `docker-push` task) and from the release
-`image-promote` step (tag `version`). They are deployed like the rest — the
-`IMAGE_TAG` a deploy pins is simply ignored by their composes, which pin
-`RABBITMQ_VERSION` and `MERCURE_VERSION` instead. See
+`common-rabbitmq`, `common-mercure` and `zitadel` are the odd ones out: they run
+upstream images rather than ones we build, so they are absent from the build
+matrix of **Deploy | Staging** (it selects on the `docker-push` task) and from the
+release `image-promote` step (tag `version`). They are deployed like the rest —
+the `IMAGE_TAG` a deploy pins is simply ignored by their composes, which pin
+`RABBITMQ_VERSION`, `MERCURE_VERSION` and `ZITADEL_VERSION` instead. See
 [Central RabbitMQ](#central-rabbitmq) and [Central Mercure hub](#central-mercure-hub)
-below.
+below, and [`projects/zitadel/README.md`](../projects/zitadel/README.md).
+[`projects/common/README.md`](../projects/common/README.md) lists which shared
+services are deployed and which only run locally.
 
 ## Staging (continuous)
 

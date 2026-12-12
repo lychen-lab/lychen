@@ -1,4 +1,10 @@
-name: common
+# Local mailbox, shared by every API over the `lychen-network`. Local only: never
+# deployed, so the whole file is dev and there is no compose.override.yml.
+#
+# Pin the compose project name to the Moon id: the Moon tasks pass `-p $project`,
+# and a bare `docker compose` in this directory must land on the same stack and
+# volume, not a second one fighting for port 8025.
+name: common-mailpit
 
 services:
   mailpit:
