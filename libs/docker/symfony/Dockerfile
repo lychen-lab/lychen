@@ -22,6 +22,9 @@
 # - phpstan-tools (tools/phpstan): PHPStan and its extensions, the APIs' lint, in
 #   the dev and test images. The editor runs the same ones from their own image
 #   (.moon/scripts/phpstan.sh).
+# - events (libs/events): the example body of each event on the bus, which the
+#   test stage copies (libs/events/README.md). The other stages do not read it,
+#   so compose builds the dev image without it.
 
 FROM dunglas/frankenphp:1.13-php8.5 AS frankenphp_upstream
 
@@ -159,6 +162,12 @@ COPY --link . ./
 RUN set -eux; \
 	mkdir -p var/cache var/log; \
 	composer dump-autoload
+
+# The example payloads of the events on the bus (libs/events), which the event tests of
+# their producers and consumers read: the `events` build context, passed by
+# docker-buildx.sh (BUILD_CONTEXT_EVENTS). The dev container mounts them at the same place.
+# Last, so that a change to an example rebuilds no other layer.
+COPY --link --from=events . /events/
 
 CMD [ "frankenphp", "run", "--config", "/etc/caddy/Caddyfile" ]
 

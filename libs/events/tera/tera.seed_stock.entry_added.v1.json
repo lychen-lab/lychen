@@ -1,0 +1,9 @@
+{
+  "seedStockEntry": "019a6aa1-7d40-7e55-9c61-0f1e2d3c4b5a",
+  "seedStock": "019a6a10-4e2b-7a98-b7c6-5d4e3f2a1b0c",
+  "owner": "312987654321098765",
+  "variety": "Fève",
+  "quantityInGrams": 120,
+  "receivedFromSeedLot": "019a6aa1-5c3e-7f21-a1b2-3c4d5e6f7a80",
+  "addedAt": "2026-11-08T10:00:02+00:00"
+}

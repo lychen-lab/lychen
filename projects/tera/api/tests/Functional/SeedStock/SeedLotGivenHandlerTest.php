@@ -15,6 +15,7 @@ use Lychen\EventBus\Entity\OutboxEvent;
 use Lychen\EventBus\Entity\ProcessedEvent;
 use Lychen\EventBus\Message\UnknownEvent;
 use Lychen\EventBus\Stamp\IntegrationEventStamp;
+use Lychen\Test\EventExample;
 use Symfony\Component\Messenger\Transport\Serialization\SerializerInterface;
 use Symfony\Component\Uid\Uuid;
 
@@ -25,7 +26,9 @@ use Symfony\Component\Uid\Uuid;
  *
  * Each test hands the async test transport the encoded message as it comes off the queue
  * (body and headers), then runs a real worker on it: the transport serializer decodes it, and
- * the bus's doctrine_transaction and inbox middleware wrap the handler.
+ * the bus's doctrine_transaction and inbox middleware wrap the handler. The body is flora's
+ * example of the event (libs/events/flora), so that a change to flora's format that tera
+ * cannot read fails here.
  *
  * @see SeedLotGivenHandler
  */
@@ -40,11 +43,12 @@ class SeedLotGivenHandlerTest extends AbstractApiTestCase
 
         $this->receive($eventId, $seedLot, 'member-1');
 
+        $given = EventExample::payload('flora.seed_lot.given.v1');
         $entries = $this->entityManager()->getRepository(SeedStockEntry::class)->findAll();
         self::assertCount(1, $entries);
         self::assertSame($stock->getId(), $entries[0]->getSeedStock()?->getId());
-        self::assertSame('Fève', $entries[0]->getVariety());
-        self::assertSame(120, $entries[0]->getQuantityInGram());
+        self::assertSame($given['variety'], $entries[0]->getVariety());
+        self::assertSame($given['quantityInGrams'], $entries[0]->getQuantityInGram());
         self::assertTrue($seedLot->equals($entries[0]->getReceivedFromSeedLot()));
 
         // Recorded as processed by the inbox, in the same transaction.
@@ -56,6 +60,9 @@ class SeedLotGivenHandlerTest extends AbstractApiTestCase
         self::assertCount(1, $outbox);
         self::assertSame('tera.seed_stock.entry_added.v1', $outbox[0]->getType());
         $payload = json_decode($outbox[0]->getPayload(), true, flags: \JSON_THROW_ON_ERROR);
+        self::assertIsArray($payload);
+        // The format tera's own consumers read: the example in libs/events/tera.
+        EventExample::assertMatches('tera.seed_stock.entry_added.v1', $payload);
         self::assertSame((string) $entries[0]->getUuid(), $payload['seedStockEntry']);
         self::assertSame('member-1', $payload['owner']);
         self::assertSame((string) $seedLot, $payload['receivedFromSeedLot']);
@@ -124,15 +131,7 @@ class SeedLotGivenHandlerTest extends AbstractApiTestCase
         // tera's own event, as a binding left over from `tera.#` would route it back to tera:
         // tera declares its class (it publishes it) but handles it nowhere.
         $this->transport('async')->send([
-            'body' => json_encode([
-                'seedStockEntry' => '01M6X60GK6H23GGJAK9HGVB2YH',
-                'seedStock' => '01M6X60GK6H23GGJAK9HGVB2YG',
-                'owner' => 'member-1',
-                'variety' => 'Fève',
-                'quantityInGrams' => 120,
-                'receivedFromSeedLot' => null,
-                'addedAt' => '2026-11-08T10:00:00+00:00',
-            ], \JSON_THROW_ON_ERROR),
+            'body' => EventExample::body('tera.seed_stock.entry_added.v1'),
             'headers' => [
                 'type' => 'tera.seed_stock.entry_added.v1',
                 'event_id' => (string) Uuid::v7(),
@@ -163,7 +162,8 @@ class SeedLotGivenHandlerTest extends AbstractApiTestCase
     }
 
     /**
-     * Has the worker receive the event as flora's relay publishes it.
+     * Has the worker receive the event as flora's relay publishes it: flora's example, for
+     * this lot and this recipient.
      */
     private function receive(Uuid $eventId, Uuid $seedLot, ?string $recipient): void
     {
@@ -178,15 +178,10 @@ class SeedLotGivenHandlerTest extends AbstractApiTestCase
     private function wireMessage(Uuid $eventId, Uuid $seedLot, ?string $recipient): array
     {
         return [
-            'body' => json_encode([
+            'body' => EventExample::body('flora.seed_lot.given.v1', [
                 'seedLot' => (string) $seedLot,
-                'seedLibrary' => (string) Uuid::v7(),
-                'variety' => 'Fève',
-                'harvestYear' => 2025,
-                'quantityInGrams' => 120,
                 'recipient' => $recipient,
-                'givenAt' => '2026-11-08T10:00:00+00:00',
-            ], \JSON_THROW_ON_ERROR),
+            ]),
             'headers' => [
                 'type' => 'flora.seed_lot.given.v1',
                 'event_id' => (string) $eventId,
