@@ -4,6 +4,7 @@ namespace Lychen\UtilZitadelBundle\UserProvider;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
+use Lychen\UtilZitadelBundle\Abstract\AbstractZitadelUser;
 use Lychen\UtilZitadelBundle\Interface\AuthIdIdentifiedInterface;
 use Lychen\UtilZitadelBundle\Interface\HasEmailInterface;
 use Lychen\UtilZitadelBundle\Interface\HasRolesInterface;
@@ -15,13 +16,20 @@ use Symfony\Component\Security\Core\Exception\UserNotFoundException;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Security\Core\User\UserProviderInterface;
 
+/**
+ * @implements UserProviderInterface<AbstractZitadelUser>
+ */
 readonly class ZitadelUserProvider implements UserProviderInterface
 {
     public const ROLES_CLAIM = 'urn:zitadel:iam:org:project:roles';
     public const SCOPES = ['openid', 'profile', 'email', self::ROLES_CLAIM];
 
+    /** @var EntityRepository<AbstractZitadelUser> */
     private EntityRepository $repository;
 
+    /**
+     * @param class-string<AbstractZitadelUser> $userClass the util_zitadel.user.class of the API
+     */
     public function __construct(private LoggerInterface $logger, private OpenIDConnect $openIDConnect, private EntityManagerInterface $entityManager, private string $userClass)
     {
         $this->repository = $this->entityManager->getRepository($this->userClass);
@@ -61,6 +69,9 @@ readonly class ZitadelUserProvider implements UserProviderInterface
         return $user;
     }
 
+    /**
+     * @param array<string, mixed> $userData the user's claims, from Zitadel's userinfo
+     */
     public function ensureUserExists(string $userIdentifier, array $userData): void
     {
         $this->logger->debug('OIDC User Data', [
@@ -81,6 +92,9 @@ readonly class ZitadelUserProvider implements UserProviderInterface
         }
     }
 
+    /**
+     * @param array<string, mixed> $userData
+     */
     private function updateUserEntity(AuthIdIdentifiedInterface&NamedEntityInterface&HasRolesInterface&HasEmailInterface &$user, array $userData): void
     {
         $user->setAuthId($userData['sub']);
@@ -90,12 +104,17 @@ readonly class ZitadelUserProvider implements UserProviderInterface
         $user->setRoles($this->parseZitadelRoles($userData));
     }
 
+    /**
+     * @param array<string, mixed> $userData
+     *
+     * @return list<string>
+     */
     private function parseZitadelRoles(array $userData): array
     {
         $roles = [];
         if (isset($userData[self::ROLES_CLAIM]) && is_array($userData[self::ROLES_CLAIM])) {
             foreach ($userData[self::ROLES_CLAIM] as $roleKey => $orgData) {
-                $roles[] = $roleKey;
+                $roles[] = (string) $roleKey;
             }
         }
 

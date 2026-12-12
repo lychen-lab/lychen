@@ -2044,9 +2044,10 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/config",
-                "reference": "65e06f0ef8f6290863b2124893995cbba6bad9be"
+                "reference": "dfab5045bcbb3ef9d8856671c2f9210e4e866527"
             },
             "require": {
+                "lychen/zitadel": "*",
                 "php": "^8.4",
                 "symfony/dependency-injection": "^7.4 || ^8.0",
                 "symfony/http-kernel": "^7.4 || ^8.0",
@@ -2054,6 +2055,32 @@
             },
             "conflict": {
                 "symfony/mercure-bundle": "<0.6"
+            },
+            "suggest": {
+                "api-platform/core": "To import config/packages/api_platform.php and config/routes/api_platform.php",
+                "dama/doctrine-test-bundle": "To import config/packages/dama_doctrine_test_bundle.php",
+                "doctrine/doctrine-bundle": "To import config/packages/doctrine.php",
+                "doctrine/doctrine-migrations-bundle": "To import config/packages/doctrine_migrations.php",
+                "nelmio/cors-bundle": "To import config/packages/nelmio_cors.php",
+                "scienta/doctrine-json-functions": "To import config/packages/doctrine.php (its JSONB_CONTAINS function)",
+                "sentry/sentry-symfony": "To import config/packages/sentry.php",
+                "snc/redis-bundle": "To import config/packages/snc_redis.php",
+                "symfony/amqp-messenger": "To import config/packages/messenger.php (its async transport's AMQP options)",
+                "symfony/asset": "To import config/packages/assets.php",
+                "symfony/debug-bundle": "To import config/packages/debug.php",
+                "symfony/doctrine-messenger": "To import config/packages/messenger.php (its doctrine:// failure transport)",
+                "symfony/framework-bundle": "To import config/packages/{assets,cache,framework,mailer,messenger,routing,translation,validator}.php and config/routes/framework.php, with the component each of them enables",
+                "symfony/mailer": "To import config/packages/mailer.php",
+                "symfony/mercure-bundle": "To import config/packages/mercure.php",
+                "symfony/messenger": "To import config/packages/messenger.php",
+                "symfony/monolog-bundle": "To import config/packages/monolog.php and config/packages/sentry.php",
+                "symfony/security-bundle": "To import config/packages/security.php and config/routes/security.php",
+                "symfony/translation": "To import config/packages/translation.php",
+                "symfony/twig-bundle": "To import config/packages/twig.php",
+                "symfony/validator": "To import config/packages/framework.php and config/packages/validator.php",
+                "symfony/web-profiler-bundle": "To import config/packages/web_profiler.php and config/routes/web_profiler.php",
+                "zenstruck/foundry": "To import config/packages/zenstruck_foundry.php",
+                "zenstruck/messenger-test": "To import config/packages/messenger.php in the test environment (its test:// transports)"
             },
             "type": "library",
             "autoload": {
@@ -2133,12 +2160,15 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/model",
-                "reference": "d3acb5e37509cd6690327c243312fdc005281ee1"
+                "reference": "85efdfa7f5955ab4493a701ca731055b92b4e5b2"
             },
             "require": {
                 "api-platform/core": "^4.1 || ^5.0",
+                "doctrine/dbal": "^4.0",
+                "doctrine/orm": "^3.0",
                 "gedmo/doctrine-extensions": "^3.17",
                 "php": "^8.4",
+                "symfony/doctrine-bridge": "^7.4 || ^8.0",
                 "symfony/uid": "^7.4 || ^8.0"
             },
             "type": "library",
@@ -2158,6 +2188,7 @@
                     "email": "bonjour@lychen.org"
                 }
             ],
+            "description": "Shared Doctrine building blocks of the Lychen APIs' entities: identifiers, timestamps and position",
             "transport-options": {
                 "symlink": true,
                 "relative": true
@@ -2169,9 +2200,11 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/zitadel",
-                "reference": "ea07aff1d66f7169b23d9511123417a64001aded"
+                "reference": "4838c1e1799bd0c5e01e1858eeed2171ce9c043d"
             },
             "require": {
+                "doctrine/orm": "^3.0",
+                "php": "^8.4",
                 "symfony/dependency-injection": "^7.4 || ^8.0",
                 "symfony/http-client": "^7.4 || ^8.0",
                 "symfony/http-foundation": "^7.4 || ^8.0",
@@ -2195,6 +2228,7 @@
                     "email": "bonjour@lychen.org"
                 }
             ],
+            "description": "Zitadel for the Lychen APIs: the token authenticator, the user provider and its base user entity, and clients of Zitadel's APIs",
             "transport-options": {
                 "symlink": true,
                 "relative": true

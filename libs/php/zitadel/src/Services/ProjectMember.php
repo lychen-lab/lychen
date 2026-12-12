@@ -2,7 +2,6 @@
 
 namespace Lychen\UtilZitadelBundle\Services;
 
-use JetBrains\PhpStorm\Deprecated;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 readonly class ProjectMember
@@ -11,7 +10,12 @@ readonly class ProjectMember
     {
     }
 
-    #[Deprecated('Not working, auth error')]
+    /**
+     * @param array<string, mixed> $attributes
+     *
+     * @return array<string, mixed>
+     */
+    #[\Deprecated('Not working, auth error')]
     public function update(string $projectId, string $userId, array $attributes): array
     {
         $response = $this->client->request(

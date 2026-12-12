@@ -130,6 +130,15 @@ baseline grows. A PR needs the `QG | Gate` check green: the QG workflow runs the
 checks (`lint`, `format`, `audit`, `build` + `docker-build`), then the tests (`test`,
 `test-functional`, `test-security`, `test-e2e`), each with `moon ci`.
 
+A PHP library (`libs/php/*`) has no PHPStan config of its own: one API analyses it, under its
+level and baseline, its `phpstan.dist.neon` listing the library's code through
+`vendor/lychen/<lib>/` (lychen/config: espace-api, lychen/model: tera-api, the other libraries:
+flora-api; the SDKs' `generated/` code: none). A new library goes in the `paths` of one API that
+depends on it, one that uses its traits if it has any (PHPStan analyses a trait only through the
+classes that use it): the `php-libraries-analysed` workspace check fails on a library that no
+API, or more than one, analyses. A library commits no `composer.lock`
+(`libs/php/api-sdk-config`'s, the JanePHP pin, is a configuration's, not a library's).
+
 ### Testing
 
 **E2E (Playwright):** one `projects/<domain>/tests-e2e` project per app, tagged `playwright`
@@ -207,7 +216,7 @@ on a task that runs PHPUnit in CI outside the QG's test matrix.
   workspace.yml    # Workspace constraints, VCS hooks
   toolchains.yml   # Node, Yarn, TypeScript, Composer settings
   hooks/           # Git hooks moon writes from workspace.yml (never edit them; their scripts sit in scripts/)
-  tasks/           # Shared task definitions (frontend.yml, frontend-application.yml, frontend-docker.yml, php.yml, php-api-sdk.yml, php-library.yml, symfony-ci.yml, symfony-docker.yml, typescript.yml, tag-*.yml)
+  tasks/           # Shared task definitions (frontend.yml, frontend-application.yml, frontend-docker.yml, php.yml, php-api-sdk.yml, symfony-ci.yml, symfony-docker.yml, typescript.yml, tag-*.yml)
 ```
 
 ## Architecture

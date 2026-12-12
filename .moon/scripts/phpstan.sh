@@ -2,10 +2,12 @@
 # PHPStan for the whole monorepo, from its own image (tools/phpstan/Dockerfile:
 # the official PHP image with PHPStan, its extensions and Rector installed). It
 # needs Docker, not PHP on the host nor the API's container, as php-cs-fixer
-# (.moon/scripts/php-cs-fixer.sh). Every PHP project runs it with its own
-# phpstan.dist.neon and baseline: the moon lint tasks, from the project's root,
-# and the editor (sanderronde.phpstan-vscode), with an absolute -c from the
-# workspace's root. Takes the arguments of phpstan itself.
+# (.moon/scripts/php-cs-fixer.sh). Every API has its own phpstan.dist.neon and
+# baseline, which also cover the shared PHP libraries (a library has no config
+# of its own: one API's analyses it, see CLAUDE.md). The editor
+# (sanderronde.phpstan-vscode) runs this script with an absolute -c from the
+# workspace's root; the moon lint tasks run the same config with the PHPStan of
+# the API's container (tools/). Takes the arguments of phpstan itself.
 #
 # The image is built on first use, and again when tools/phpstan changes (its tag
 # is a hash of the Dockerfile and composer.lock), replacing the previous build.
