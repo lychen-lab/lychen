@@ -30,11 +30,12 @@ import DialogClose from '@lychen/vue-components-core/dialog/DialogClose.vue';
 import { useEventBus } from '@vueuse/core';
 import { EVENT_landTaskPatchSucceeded } from '@lychen/vue-tera/events/LandTaskEvents';
 import { ref } from 'vue';
-import type { LandJsonld } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
+import type { Land } from '@lychen/typescript-front-model-business/land/Land';
+import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 
 const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
 
-const { land } = defineProps<{ land: LandJsonld }>();
+const { land } = defineProps<{ land: WithRequired<Land, 'id'> }>();
 
 const open = ref(false);
 

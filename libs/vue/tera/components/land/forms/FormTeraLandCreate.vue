@@ -24,49 +24,46 @@ import { useLandLabels } from '@lychen/vue-tera/composables/use-land-labels/useL
 
 import { useForm } from '@tanstack/vue-form';
 
-import { useMutation } from '@tanstack/vue-query';
-import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
-import { useEventBus } from '@vueuse/core';
-import { landPostSucceededEvent } from '@lychen/vue-tera/events/LandEvents';
+import { useCreateLand } from '@lychen/vue-tera-api/endpoint/land/create-land';
+import type { Land, LandCreateInput } from '@lychen/typescript-front-model-business/land/Land';
+import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 import FormFieldTeraLandName from './fields/FormFieldTeraLandName.vue';
 import FormFieldTeraLandAltitude from './fields/FormFieldTeraLandAltitude.vue';
 import FormFieldTeraLandSurface from './fields/FormFieldTeraLandSurface.vue';
-import type { ApiLandsPostData } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
 
 const { t } = useLandLabels();
 
-type LandPostRequest = ApiLandsPostData['body'];
+const emit = defineEmits<{ created: [land: WithRequired<Land, 'id'>] }>();
 
-const { emit } = useEventBus(landPostSucceededEvent);
+// The lists of lands refetch on their own (useCreateLand's default onSuccess).
+const { mutateAsync, isPending } = useCreateLand();
 
-const { api } = useTeraApi();
-
-const { mutate, isPending } = useMutation({
-  mutationFn: async (data: LandPostRequest) => {
-    const response = await api.apiLandsPost({ body: data });
-    return response.data;
-  },
-  onSuccess: (data, variables, context) => {
-    toast({
-      title: t('action.create.success.message'),
-      variant: 'positive',
-    });
-    emit(data);
-  },
-  onError: (error, variables, context) => {
+// Awaited, not given to mutate(): the dialog may be closed, hence this form gone, before the API
+// answers, and mutate() then skips its callbacks, the toasts among them.
+async function create(input: LandCreateInput) {
+  let land: WithRequired<Land, 'id'>;
+  try {
+    land = await mutateAsync(input);
+  } catch (error) {
     toast({
       title: t('action.create.error.message'),
-      description: error.message,
+      description: error instanceof Error ? error.message : undefined,
       variant: 'negative',
     });
-  },
-});
+    return;
+  }
+  toast({
+    title: t('action.create.success.message'),
+    variant: 'positive',
+  });
+  emit('created', land);
+}
 
-const defaultValues: LandPostRequest = { name: '', altitude: 0, surface: 1 };
+const defaultValues: LandCreateInput = { name: '', altitude: 0, surface: 1 };
 
 const form = useForm({
   defaultValues,
-  onSubmit: ({ value }) => mutate(value),
+  onSubmit: ({ value }) => create(value),
 });
 
 const canSubmit = form.useSelector((state) => state.canSubmit);

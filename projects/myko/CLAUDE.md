@@ -19,7 +19,7 @@ the source of truth for what the app does. This file is the source of truth for 
 | API front lib (endpoint composables) | `libs/vue/myko-api` | `vue-myko-api` | `@lychen/vue-myko-api` |
 | Front concepts | `libs/typescript/front-model-business/mushroom/` | `typescript-front-model-business` | |
 | Domain components | `libs/vue/myko` (exists) | `vue-myko` | `@lychen/vue-myko` |
-| Constants | `libs/typescript/myko` (exists) | `typescript-myko` | `@lychen/typescript-myko` |
+| Domain logic and reference data | `libs/typescript/myko` (exists) | `typescript-myko` | `@lychen/typescript-myko` |
 | Brand assets | `libs/assets/myko` (exists) | `assets-myko` | |
 | End-to-end tests (Playwright, fake login, mocked API) | `projects/myko/tests-e2e` | `myko-tests-e2e` | `@lychen/myko-tests-e2e` |
 

@@ -40,7 +40,7 @@
               <BadgeTeraLandTaskState :state />
             </template>
             <template
-              v-if="state === LandTaskState.to_be_done"
+              v-if="state === LAND_TASK_STATE.ToBeDone"
               #actions
             >
               <DialogTeraLandTaskCreate
@@ -107,7 +107,7 @@ import BadgeTeraLandTaskState from '@lychen/vue-tera/components/land-task/badges
 import DialogTeraLandTaskUpdate from '@lychen/vue-tera/components/land-task/dialogs/update/DialogTeraLandTaskUpdate.vue';
 import DialogTeraLandTaskCreate from '@lychen/vue-tera/components/land-task/dialogs/create/DialogTeraLandTaskCreate.vue';
 import type { LandTaskJsonld } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
-import { LandTaskState } from '@lychen/typescript-tera-api-sdk/enums';
+import { LAND_TASK_STATE } from '@lychen/typescript-front-model-business/land/LandTask';
 import SectionDevelopmentInProgress from '@lychen/vue-components-app/section-development-in-progress/SectionDevelopmentInProgress.vue';
 import { useEventBus } from '@vueuse/core';
 import { EVENT_landTaskDeleteSucceeded } from '@lychen/vue-tera/events/LandTaskEvents';
@@ -120,12 +120,12 @@ import IconList from '@lychen/vue-icons/IconList.vue';
 const land = inject(INJECTION_KEY_LAND);
 provide(INJECTKEY_DIALOG_LAND_TASK_UPDATE_LAND, land);
 
-const landUuid = computed(() => land?.value?.uuid);
+const landUuid = computed(() => land?.value?.id);
 const enabled = computed(() => !!landUuid.value);
 
 const { api } = useTeraApi();
 
-const states = computed(() => Object.values(LandTaskState));
+const states = computed(() => Object.values(LAND_TASK_STATE));
 
 const queries = computed(() =>
   states.value.map((state) => {

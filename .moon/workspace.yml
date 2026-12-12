@@ -19,7 +19,7 @@ constraints:
     api-client: [foundation, api-sdk]
     # The API front libs wrap their API's SDK and set up its client.
     api-front: [foundation, api-client, api-sdk]
-    # Exception: api-sdk, as vue-tera's components still type on tera's SDK (46 imports)
+    # Exception: api-sdk, as vue-tera's components still type on tera's SDK
     # instead of the front model's concepts.
     domain: [foundation, ui-core, ui-shared, ui-website, api-client, api-front, api-sdk]
 generator:

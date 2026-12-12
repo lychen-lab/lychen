@@ -1,5 +1,5 @@
 <template>
-  <Dialog>
+  <Dialog v-model:open="open">
     <DialogTrigger as-child>
       <slot />
     </DialogTrigger>
@@ -15,7 +15,7 @@
         </div>
         <DialogClose />
       </DialogHeader>
-      <FormTeraLandCreate />
+      <FormTeraLandCreate @created="open = false" />
     </DialogContent>
   </Dialog>
 </template>
@@ -33,6 +33,9 @@ import FormTeraLandCreate from '@lychen/vue-tera/components/land/forms/FormTeraL
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { messages, TRANSLATION_KEY } from './i18n';
 import DialogClose from '@lychen/vue-components-core/dialog/DialogClose.vue';
+
+// Open from its trigger; it closes once its land exists.
+const open = defineModel<boolean>('open', { default: false });
 
 const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
 </script>
