@@ -16,7 +16,7 @@
             size="sm"
           >
             Champs
-            <IconChevronDown class="ml-2 h-4 w-4" />
+            <IconChevronDown class="ml-2 size-4" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
@@ -49,7 +49,7 @@
             :class="
               cn(
                 { 'sticky bg-surface-container/95': header.column.getIsPinned() },
-                header.column.getIsPinned() === 'start' ? 'start-0' : 'end-0',
+                header.column.getIsPinned() === 'start' ? 'inset-s-0' : 'inset-e-0',
               )
             "
           >
@@ -78,7 +78,7 @@
                 :class="
                   cn(
                     { 'sticky bg-surface-container/95': cell.column.getIsPinned() },
-                    cell.column.getIsPinned() === 'start' ? 'start-0' : 'end-0',
+                    cell.column.getIsPinned() === 'start' ? 'inset-s-0' : 'inset-e-0',
                   )
                 "
               >
@@ -140,6 +140,7 @@ import {
   createPaginatedRowModel,
   createSortedRowModel,
   filterFn_includesString,
+  filterFn_inDateRange,
   FlexRender,
   rowExpandingFeature,
   rowPaginationFeature,
@@ -161,24 +162,30 @@ import DropdownMenuContent from '@lychen/vue-components-core/dropdown-menu/Dropd
 import DropdownMenuCheckboxItem from '@lychen/vue-components-core/dropdown-menu/DropdownMenuCheckboxItem.vue';
 
 import BadgeTeraLandTaskState from '../badges/state/BadgeTeraLandTaskState.vue';
-import type { LandTaskJsonld } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
+import type {
+  LandTask,
+  LandTaskState,
+} from '@lychen/typescript-front-model-business/land/LandTask';
+import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 import DropdownMenuTeraLandTaskMain from '../dropdown-menu/DropdownMenuTeraLandTaskMain.vue';
 import DialogTeraLandTaskUpdate from '../dialogs/update/DialogTeraLandTaskUpdate.vue';
 import { cn } from '@lychen/typescript-utils/tailwind/Cn';
 
 const { d } = useI18nExtended();
 
+type Row = WithRequired<LandTask, 'id' | 'title'>;
+
 const {
   data,
   state = undefined,
   totalItems = undefined,
 } = defineProps<{
-  data: LandTaskJsonld[] | undefined;
-  state?: LandTaskJsonld['state'];
+  data: Row[] | undefined;
+  state?: LandTaskState;
   totalItems?: number;
 }>();
 // Table v9 only exposes the APIs of registered features. The sort and filter functions are the
-// ones `'auto'` picks for this table's string columns.
+// ones `'auto'` picks for this table's columns: strings and dates.
 const features = tableFeatures({
   columnFilteringFeature,
   columnPinningFeature,
@@ -191,10 +198,10 @@ const features = tableFeatures({
   sortedRowModel: createSortedRowModel(),
   paginatedRowModel: createPaginatedRowModel(),
   expandedRowModel: createExpandedRowModel(),
-  filterFns: { includesString: filterFn_includesString },
+  filterFns: { includesString: filterFn_includesString, inDateRange: filterFn_inDateRange },
   sortFns: { alphanumeric: sortFn_alphanumeric, datetime: sortFn_datetime, text: sortFn_text },
 });
-const columnHelper = createColumnHelper<typeof features, LandTaskJsonld>();
+const columnHelper = createColumnHelper<typeof features, Row>();
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function valueUpdater<T extends Updater<any>>(updaterOrValue: T, ref: Ref) {
@@ -275,17 +282,17 @@ const columns = columnHelper.columns([
       return h('div', { class: '' }, formatted);
     },
   }),
-  columnHelper.accessor('uuid', {
+  columnHelper.accessor('id', {
     header: ({ column }) => h('div', { class: 'flex flex-row items-center gap-2' }, ['ID']),
     cell: ({ row }) => {
-      return h('div', { class: 'truncate w-30' }, row.getValue('uuid'));
+      return h('div', { class: 'truncate w-30' }, row.getValue('id'));
     },
   }),
   columnHelper.display({
     id: 'actions',
     enableHiding: false,
     cell: ({ row }) => {
-      const landTask: LandTaskJsonld = row.original;
+      const landTask = row.original;
       return h(
         'div',
         { class: 'relative' },
@@ -347,9 +354,9 @@ const table = useTable({
 });
 
 const isDialogForTaskVisible = ref(false);
-const currentLandTask = ref<LandTaskJsonld>();
+const currentLandTask = ref<Row>();
 
-function openDialog(landTask: LandTaskJsonld) {
+function openDialog(landTask: Row) {
   currentLandTask.value = landTask;
   isDialogForTaskVisible.value = true;
 }

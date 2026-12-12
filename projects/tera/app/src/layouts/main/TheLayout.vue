@@ -107,11 +107,8 @@ import IconList from '@lychen/vue-icons/IconList.vue';
 import { useGetLands } from '@lychen/vue-tera-api/endpoint/land/get-lands';
 import type { Land } from '@lychen/typescript-front-model-business/land/Land';
 import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
-import { useEventBus } from '@vueuse/core';
-import { landMemberInvitationAcceptSucceededEvent } from '@lychen/vue-tera/events/LandMemberInvitationEvents';
 import DialogTeraLandCreate from '@lychen/vue-tera/components/land/dialogs/create/DialogTeraLandCreate.vue';
 import { ref, watch } from 'vue';
-import { landMemberLeaveSucceededEvent } from '@lychen/vue-tera/events/LandMemberEvents';
 import {
   LayoutInAppContent,
   LayoutInAppHeader,
@@ -142,9 +139,9 @@ const zitadelAuth = useZitadelAuth();
 const { menus: navigation, landSection } = useMenus();
 const selectedLand = ref<WithRequired<Land, 'id'>>();
 
-// Refetched on its own when a land is created, changed or deleted (the land endpoints'
-// default onSuccess).
-const { data: lands, refetch } = useGetLands();
+// Refetched on its own when a land is created, changed or deleted, or when the user joins or
+// leaves one (the endpoints' default onSuccess).
+const { data: lands } = useGetLands();
 
 // The selected land stays selected while it is in the list; the first one otherwise.
 watch(
@@ -155,16 +152,4 @@ watch(
   },
   { immediate: true },
 );
-
-const { on: onLandMemberInvitationAccept } = useEventBus(landMemberInvitationAcceptSucceededEvent);
-
-onLandMemberInvitationAccept(() => {
-  refetch();
-});
-
-const { on: onLeaveLand } = useEventBus(landMemberLeaveSucceededEvent);
-
-onLeaveLand(() => {
-  refetch();
-});
 </script>

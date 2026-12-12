@@ -14,17 +14,15 @@
 
 <script lang="ts" setup>
 import { RoutePageDashboard } from '@/pages/dashboard';
-import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
 import { useGetLand } from '@lychen/vue-tera-api/endpoint/land/get-land';
-import { useQuery } from '@tanstack/vue-query';
-import { computed, provide, watch } from 'vue';
+import { useGetMyLandMember } from '@lychen/vue-tera-api/endpoint/land-member/get-my-land-member';
+import { provide, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { INJECTION_KEY_LAND, INJECTION_KEY_LAND_MEMBER } from './index';
 import { BaseHeading } from '@lychen/vue-components-app/base-heading';
 
 const route = useRoute();
 const router = useRouter();
-const { api } = useTeraApi();
 
 // The route's land, fetched again when the route changes land, and refetched on its own once
 // it is changed (useUpdateLand's default onSuccess). One it cannot load (gone, or not the
@@ -41,22 +39,7 @@ watch(error, (failure) => {
 
 provide(INJECTION_KEY_LAND, land);
 
-const landUuid = computed(() => land?.value?.id);
-const enabled = computed(() => !!landUuid.value);
-
-const { data: landMember } = useQuery({
-  queryKey: ['landMember', landUuid],
-  queryFn: async () => {
-    if (!landUuid.value) {
-      throw new Error('missing.uuid');
-    }
-    const response = await api.landMemberMe({
-      query: { land: landUuid.value },
-    });
-    return response.data;
-  },
-  enabled,
-});
+const { data: landMember } = useGetMyLandMember(() => land.value?.id);
 
 provide(INJECTION_KEY_LAND_MEMBER, landMember);
 </script>

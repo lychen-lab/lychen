@@ -34,7 +34,9 @@ export type ApiQueryOptions<TData> = Omit<
  * What the caller of an endpoint composable that writes may set: every Tanstack mutation
  * option but `mutationFn`, which holds the endpoint's URL and mappers. The composable's
  * callbacks, its cache upkeep in `onSuccess`, are defaults the caller may replace; to react
- * to a success and keep the upkeep, pass the callback to `mutate(variables, { onSuccess })`.
+ * to a success and keep the upkeep, pass the callback to `mutate(variables, { onSuccess })`, or
+ * await `mutateAsync()` in a component that may be gone before the answer (a dialog, a form):
+ * Tanstack Query drops the callbacks given to `mutate()` with the component.
  */
 export type ApiMutationOptions<TData, TVariables> = Omit<
   MutationObserverOptions<TData, Error, TVariables>,

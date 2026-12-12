@@ -1,24 +1,23 @@
 <template>
   <div
-    v-if="queryResult"
+    v-if="landProposals"
     class="flex flex-col gap-4"
   >
     <div
-      v-for="landProposal in queryResult.member"
-      :key="landProposal['@id']"
+      v-for="landProposal in landProposals"
+      :key="landProposal.id"
     >
       <DialogTeraLandProposalView
-        :key="landProposal['@id']"
         :title="landProposal.title"
         :description="landProposal.description"
         :sharing-conditions="landProposal.sharingConditions"
       >
         <CardTeraLandProposal
           :title="landProposal.title"
-          :land-name="landProposal.landName"
-          :land-altitude="landProposal.landAltitude"
-          :land-surface="landProposal.landSurface"
-          :land-city="landProposal.landCity"
+          :land-name="landProposal.land?.name"
+          :land-altitude="landProposal.land?.altitude"
+          :land-surface="landProposal.land?.surface"
+          :land-city="landProposal.city"
           :expiration-date="landProposal.expirationDate"
           :sharing-conditions="landProposal.sharingConditions"
           :preferred-interaction-mode="landProposal.preferredInteractionMode"
@@ -43,12 +42,13 @@
 import CardTeraLandProposal from '@lychen/vue-tera/components/land-proposal/card/CardTeraLandProposal.vue';
 import DialogTeraLandProposalView from '@lychen/vue-tera/components/land-proposal/dialogs/view/DialogTeraLandProposalView.vue';
 
-import type { LandProposalCollectionPublicResponses } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
+import type { LandProposal } from '@lychen/typescript-front-model-business/land/LandProposal';
+import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 import type { QueryStatus } from '@tanstack/vue-query';
 import IconLoaderCircle from '@lychen/vue-icons/IconLoaderCircle.vue';
 
 defineProps<{
-  queryResult?: LandProposalCollectionPublicResponses[200];
+  landProposals?: WithRequired<LandProposal, 'id'>[];
   status: QueryStatus;
 }>();
 </script>

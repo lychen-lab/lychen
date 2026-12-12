@@ -9,12 +9,6 @@
       "path": "../../../libs/typescript/front-model-business"
     },
     {
-      "path": "../../../libs/typescript/tera"
-    },
-    {
-      "path": "../../../libs/typescript/tera-api-sdk"
-    },
-    {
       "path": "../../../libs/vite/pwa"
     },
     {

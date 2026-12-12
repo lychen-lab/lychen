@@ -52,13 +52,13 @@
       </div>
 
       <div
-        v-if="lands?.member || landMemberInvitations?.member"
+        v-if="lands?.member || landMemberInvitations"
         class="grid auto-rows-(--grid-rows-fluid) grid-cols-(--grid-fluid) gap-8"
       >
-        <template v-if="landMemberInvitations?.member">
+        <template v-if="landMemberInvitations">
           <CardTeraLandMemberInvitation
             v-for="landMemberInvitation in landMemberInvitations.member"
-            :key="landMemberInvitation['@id']"
+            :key="landMemberInvitation.id"
             :land-member-invitation="landMemberInvitation"
             :variant="VARIANT.ForUser"
             :hoverable="false"
@@ -90,23 +90,17 @@ import bannerImg from './assets/banner.webp';
 import CardTeraLand from '@lychen/vue-tera/components/land/card/CardTeraLand.vue';
 import { RoutePageLandDashboard } from '@/pages/land/dashboard';
 import Button from '@lychen/vue-components-core/button/Button.vue';
-import { useQuery } from '@tanstack/vue-query';
 import SectionWithTitle from '@lychen/vue-components-app/section-with-title/SectionWithTitle.vue';
-import { useEventBus } from '@vueuse/core';
 import { defineAsyncComponent } from 'vue';
 import DialogTeraLandCreate from '@lychen/vue-tera/components/land/dialogs/create/DialogTeraLandCreate.vue';
 import BaseHeading from '@lychen/vue-components-app/base-heading/BaseHeading.vue';
 import { messages, TRANSLATION_KEY } from './i18n';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
 import { useGetLands } from '@lychen/vue-tera-api/endpoint/land/get-lands';
+import { useGetLandMemberInvitationsByEmail } from '@lychen/vue-tera-api/endpoint/land-member-invitation/get-land-member-invitations-by-email';
 import CardTeraLandMemberInvitation from '@lychen/vue-tera/components/land-member-invitation/card/CardTeraLandMemberInvitation.vue';
 import { useZitadelAuth } from '@lychen/vue-zitadel/useZitadelAuth';
 import { VARIANT } from '@lychen/vue-tera/components/land-member-invitation/card';
-import {
-  landMemberInvitationAcceptSucceededEvent,
-  landMemberInvitationRefuseSucceededEvent,
-} from '@lychen/vue-tera/events/LandMemberInvitationEvents';
 import { LAND_MEMBER_INVITATION_STATE } from '@lychen/typescript-front-model-business/land/LandMemberInvitation';
 import { RoutePageCoGardening } from '../co-gardening/dashboard';
 import IconPlus from '@lychen/vue-icons/IconPlus.vue';
@@ -118,43 +112,16 @@ const DivWithBackgroundImg = defineAsyncComponent(
 
 const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
 
-// Refetched on its own when a land is created, changed or deleted (the land endpoints'
-// default onSuccess).
-const { data: lands, refetch } = useGetLands();
-
-const { api } = useTeraApi();
+// Refetched on its own when a land is created, changed or deleted, or when the user joins or
+// leaves one (the endpoints' default onSuccess).
+const { data: lands } = useGetLands();
 
 const zitadelAuth = useZitadelAuth();
 const email = zitadelAuth.oidcAuth.userProfile.email;
 
-const { data: landMemberInvitations, refetch: refetchLandMemberInvitations } = useQuery({
-  queryKey: ['landMemberInvitations'],
-  queryFn: async () => {
-    if (!email) {
-      throw new Error('missing.email');
-    }
-    const response = await api.apiLandMemberInvitationsbyEmailGetCollection({
-      query: {
-        email,
-        state: LAND_MEMBER_INVITATION_STATE.Pending,
-      },
-    });
-    return response.data;
-  },
-});
-
-const { on: onLandMemberInvitationAccept } = useEventBus(landMemberInvitationAcceptSucceededEvent);
-const { on: onLandMemberInvitationRefuse } = useEventBus(landMemberInvitationRefuseSucceededEvent);
-
-onLandMemberInvitationAccept(() => {
-  refetch();
-  refetchLandMemberInvitations();
-});
-
-onLandMemberInvitationRefuse(() => {
-  refetch();
-  refetchLandMemberInvitations();
-});
+const { data: landMemberInvitations } = useGetLandMemberInvitationsByEmail(
+  email ? { email, state: LAND_MEMBER_INVITATION_STATE.Pending } : undefined,
+);
 </script>
 
 <style lang="css" scoped></style>

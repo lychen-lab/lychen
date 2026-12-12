@@ -3,7 +3,6 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./client/useTeraApi": "./client/useTeraApi.ts",
     "./endpoint/*": "./endpoint/*/index.ts"
   },
   "dependencies": {

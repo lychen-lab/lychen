@@ -1,22 +1,18 @@
 import { computed } from 'vue';
-import { today, getLocalTimeZone, parseDate } from '@internationalized/date';
+import { fromDate, getLocalTimeZone, toCalendarDate, today } from '@internationalized/date';
 
 export function useCloseToExpire(
-  expirationDate?: string | null,
+  expirationDate?: Date,
   options: { numberOfDay: number } = { numberOfDay: 3 },
 ) {
   const isCloseToExpire = computed(() => {
     if (!expirationDate) {
       return false;
     }
-    try {
-      const expiration = parseDate(expirationDate);
-      const now = today(getLocalTimeZone());
-      const differenceInDays = expiration.compare(now);
-      return differenceInDays >= 0 && differenceInDays <= options.numberOfDay;
-    } catch (error) {
-      return false;
-    }
+    const timeZone = getLocalTimeZone();
+    const expiration = toCalendarDate(fromDate(expirationDate, timeZone));
+    const differenceInDays = expiration.compare(today(timeZone));
+    return differenceInDays >= 0 && differenceInDays <= options.numberOfDay;
   });
 
   return {

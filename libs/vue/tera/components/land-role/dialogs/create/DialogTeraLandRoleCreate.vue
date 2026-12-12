@@ -16,7 +16,10 @@
           </div>
           <DialogClose />
         </DialogHeader>
-        <FormTeraLandRoleCreate :land />
+        <FormTeraLandRoleCreate
+          :land-id="landId"
+          @created="open = false"
+        />
       </div>
     </DialogContent>
   </Dialog>
@@ -35,20 +38,11 @@ import FormTeraLandRoleCreate from '@lychen/vue-tera/components/land-role/forms/
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { messages, TRANSLATION_KEY } from './i18n';
 import DialogClose from '@lychen/vue-components-core/dialog/DialogClose.vue';
-import { useEventBus } from '@vueuse/core';
-import { landRolePostSucceededEvent } from '@lychen/vue-tera/events/LandRoleEvents';
 import { ref } from 'vue';
-import type { Land } from '@lychen/typescript-front-model-business/land/Land';
-import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 
 const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
 
-const { land } = defineProps<{ land: WithRequired<Land, 'id'> }>();
+const { landId } = defineProps<{ landId: string }>();
 
 const open = ref(false);
-
-const { on } = useEventBus(landRolePostSucceededEvent);
-on(() => {
-  open.value = false;
-});
 </script>

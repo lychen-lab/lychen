@@ -10,6 +10,7 @@
           v-if="landMemberForDelete && !landMemberForDelete.owner"
           :land-member="landMemberForDelete"
           leave
+          @deleted="router.push(RoutePageDashboard)"
         >
           <Button variant="ghost">
             <template #icon>
@@ -179,8 +180,8 @@
       >
         <CarouselContent>
           <CarouselItem
-            v-for="(item, index) in landAreas.member"
-            :key="index"
+            v-for="item in landAreas.member"
+            :key="item.id"
             class="h-25 basis-3/5 md:basis-1/2 lg:basis-1/10"
           >
             <CardTeraLandArea
@@ -217,8 +218,8 @@
       >
         <CarouselContent>
           <CarouselItem
-            v-for="(item, index) in landGreenhouses.member"
-            :key="index"
+            v-for="item in landGreenhouses.member"
+            :key="item.id"
             class="h-50 basis-3/5 md:basis-1/2 lg:basis-1/8"
           >
             <CardTeraLandGreenhouse :land-greenhouse="item" />
@@ -233,8 +234,8 @@
 import { defineAsyncComponent, computed, inject } from 'vue';
 import CardTeraLandGreenhouse from '@lychen/vue-tera/components/land-greenhouse/card/CardTeraLandGreenhouse.vue';
 import CardTeraLandArea from '@lychen/vue-tera/components/land-area/card/CardTeraLandArea.vue';
-import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
-import { useQuery } from '@tanstack/vue-query';
+import { useGetLandAreas } from '@lychen/vue-tera-api/endpoint/land-area/get-land-areas';
+import { useGetLandGreenhouses } from '@lychen/vue-tera-api/endpoint/land-greenhouse/get-land-greenhouses';
 import Carousel from '@lychen/vue-components-core/carousel/Carousel.vue';
 import CarouselItem from '@lychen/vue-components-core/carousel/CarouselItem.vue';
 import CarouselContent from '@lychen/vue-components-core/carousel/CarouselContent.vue';
@@ -244,9 +245,7 @@ import DialogTeraLandMemberDelete from '@lychen/vue-tera/components/land-member/
 import { RoutePageLandSettings } from '../settings';
 import { useLandGuard } from '@lychen/vue-tera/composables/use-land-guard';
 import { RoutePageLandMemberSettings } from '../member-settings';
-import { landMemberLeaveSucceededEvent } from '@lychen/vue-tera/events/LandMemberEvents';
 import { RoutePageDashboard } from '@/pages/dashboard';
-import { useEventBus } from '@vueuse/core';
 import { useRouter } from 'vue-router';
 import Card from '@lychen/vue-components-core/card/Card.vue';
 import BadgeDevelopmentInProgress from '@lychen/vue-components-app/badge-development-in-progress/BadgeDevelopmentInProgress.vue';
@@ -266,8 +265,6 @@ const Title = defineAsyncComponent(() => import('@lychen/vue-components-website/
 
 const Button = defineAsyncComponent(() => import('@lychen/vue-components-core/button/Button.vue'));
 
-const { api } = useTeraApi();
-
 const land = inject(INJECTION_KEY_LAND);
 const landMember = inject(INJECTION_KEY_LAND_MEMBER);
 
@@ -277,39 +274,15 @@ const { allowed: settingsButtonAllowed } = useLandGuard(landMember, [
 
 const landMemberForDelete = computed(() => landMember?.value);
 
-const landUuid = computed(() => land?.value?.id);
-const enabled = computed(() => !!landUuid.value);
+const landId = computed(() => land?.value?.id);
 
-const { data: landAreas } = useQuery({
-  queryKey: ['landAreas', landUuid],
-  queryFn: async () => {
-    const response = await api.apiLandAreasGetCollection({
-      query: { land: landUuid.value! },
-    });
+// What the land's lists are filtered by, once it is known.
+const landFilter = computed(() => (landId.value ? { land: landId.value } : undefined));
 
-    return response.data;
-  },
-  enabled,
-});
-
-const { data: landGreenhouses } = useQuery({
-  queryKey: ['landGreenhouses', landUuid],
-  queryFn: async () => {
-    const response = await api.apiLandGreenhousesGetCollection({
-      query: { land: landUuid.value! },
-    });
-
-    return response.data;
-  },
-  enabled,
-});
+const { data: landAreas } = useGetLandAreas(landFilter);
+const { data: landGreenhouses } = useGetLandGreenhouses(landFilter);
 
 const router = useRouter();
-const { on } = useEventBus(landMemberLeaveSucceededEvent);
-
-on(() => {
-  router.push(RoutePageDashboard);
-});
 </script>
 
 <style lang="css" scoped>
