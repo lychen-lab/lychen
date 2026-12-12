@@ -154,7 +154,7 @@ RUN set -eux; \
 
 # copy sources
 COPY --link . ./
-RUN rm -Rf frankenphp/ docker/ fixtures/ tests/ tools/ config/jwt/ cron/ packages/ local-php-security-checker .env.test phpunit.xml.dist
+RUN rm -Rf frankenphp/ docker/ fixtures/ tests/ tools/ config/jwt/ cron/ packages/ .env.test phpunit.xml.dist
 
 RUN set -eux; \
 	mkdir -p var/cache var/log; \

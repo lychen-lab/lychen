@@ -44,7 +44,7 @@ The `compose-local` tag marks projects that also run locally as a compose stack 
 | `dev` | `yarn dev` | `up` + mailpit, Mercure, RabbitMQ | `up` |
 | `lint` / `lint-fix` | ESLint, after `typecheck` (vue-tsc) | PHPStan, after `doctrine:schema:validate` | — |
 | `format` / `format-fix` | Prettier | php-cs-fixer (root config, Docker image) | — |
-| `audit` | — | Known vulnerabilities in `composer.lock` | — |
+| `audit` | — | Known vulnerabilities in `composer.lock` (`composer audit`, Docker image) | — |
 | `build` | `yarn build` | — | — |
 | `docker-build` | Image for the runner's platform | Production image for the runner's platform | — |
 | `docker-push` | Multi-platform image, pushed to ghcr (with `IMAGE_PUSH=true`, deploy.yml only) | Multi-platform image, pushed to ghcr (same) | — |
@@ -53,8 +53,9 @@ The `compose-local` tag marks projects that also run locally as a compose stack 
 | `test-security` | — | PHPUnit testsuite `security` | — |
 
 The same tasks run locally and in CI. A Symfony API's tasks (`tag-symfony.yml`) run as they are
-in its dev container locally and know nothing about CI; `symfony-ci.yml` adds the test image
-and the test database under them in CI (`ci-*` helpers, `runInCI: only`).
+locally, in its dev container or from a tool's image (`audit`: Composer's), and know nothing
+about CI; `symfony-ci.yml` adds the test image and the test database under those that run in
+the container in CI (`ci-*` helpers, `runInCI: only`).
 
 Repository-wide checks (no file over 1 MiB…) live in `tools/workspace-checks/checks/`, one
 module each, and run as `workspace-checks:lint` in the QG's Lint job, on every PR. To add one,
