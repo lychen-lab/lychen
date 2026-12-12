@@ -8,5 +8,7 @@
 **/playwright-report/
 **/test-results/
 .moon
-.github
+# The workflows, not the scripts they run (the github-scripts project).
+.github/*
+!.github/scripts/
 **/*.css

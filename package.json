@@ -49,6 +49,8 @@
   "workspaces": [
     "projects/**/*",
     "libs/**/*",
+    "tools/*",
+    ".github/scripts",
     "!**/vendor/**"
   ]
 }
