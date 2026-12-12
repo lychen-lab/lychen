@@ -48,9 +48,9 @@ The `compose-local` tag marks projects that also run locally as a compose stack 
 | `build` | `yarn build` | — | — |
 | `docker-build` | Image for the runner's platform | Production image for the runner's platform | — |
 | `docker-push` | Multi-platform image, pushed to ghcr (with `IMAGE_PUSH=true`, deploy.yml only) | Multi-platform image, pushed to ghcr (same) | — |
-| `test` | Vitest | Whole PHPUnit suite (local only) | — |
-| `test-functional` | — | PHPUnit `tests/Functional` | — |
-| `test-security` | — | PHPUnit `tests/Security` | — |
+| `test` | Vitest | Every PHPUnit testsuite (local only) | — |
+| `test-functional` | — | PHPUnit testsuites `functional` and `unit` | — |
+| `test-security` | — | PHPUnit testsuite `security` | — |
 
 The same tasks run locally and in CI. A Symfony API's tasks (`tag-symfony.yml`) run as they are
 in its dev container locally and know nothing about CI; `symfony-ci.yml` adds the test image
@@ -129,13 +129,20 @@ the repository; replace `tera-api` with any API's id:
 moon run tera-api:test                                   # Run the whole suite (local only)
 moon run tera-api:test -- tests/Functional/SomeTest.php  # Run a single test file
 moon run tera-api:test -- --filter testMethodName        # Run a single test method
-moon run tera-api:test-functional                        # Run tests/Functional, as the CI does
-moon run tera-api:test-security                          # Run tests/Security, as the CI does
+moon run tera-api:test-functional                        # Run the unit and functional suites, as the CI does
+moon run tera-api:test-security                          # Run the security suite, as the CI does
 moon run tera-api:load-fixtures                          # Purge the dev database, load the fixtures
 ```
 
 Arguments after `--` are appended to the phpunit command. `test-functional` and `test-security`
-already pass their folder, so give a single file to `test`.
+already select their suites, so give a single file to `test`.
+
+An API's tests sit in `tests/Unit` (no kernel, no database), `tests/Functional` or
+`tests/Security`, each a testsuite of its `phpunit.xml.dist` (helpers elsewhere, e.g.
+`tests/Utils`). Declare a suite once its directory exists: PHPUnit 13 stops on a missing one.
+The CI runs them by suite (`test-functional` already selects `unit`): the `phpunit-suites`
+workspace check (`tools/workspace-checks`) fails on a test that no suite the QG runs covers, and
+on a task that runs PHPUnit in CI outside the QG's test matrix.
 
 ## Repository Structure
 

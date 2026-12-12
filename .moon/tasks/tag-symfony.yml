@@ -86,20 +86,24 @@ tasks:
       cache: false
       internal: true
   test:
-    # The whole suite in one run: the CI runs test-functional and test-security
-    # as separate jobs instead, and running both at once here would share the
-    # test database.
+    # Every testsuite of phpunit.xml.dist in one run: the CI runs test-functional
+    # and test-security as separate jobs instead, and running both at once here
+    # would share the test database.
     command: &phpunit docker compose -p $project run --rm api php -d memory_limit=-1 ./vendor/bin/phpunit
     options:
       runInCI: false
   test-functional:
+    # The functional suite, plus the unit one (tests/Unit), which needs no
+    # database. PHPUnit skips a suite name the API does not declare. The CI runs
+    # tests by suite only: the phpunit-suites workspace check fails on a test
+    # that none of the suites run here covers.
     command: *phpunit
     args:
-      - tests/Functional
+      - --testsuite=functional,unit
   test-security:
     # Access-control tests.
     command: *phpunit
     args:
-      - tests/Security
+      - --testsuite=security
   validate-db-schema:
     command: docker compose -p $project run --rm api bin/console doctrine:schema:validate -n
