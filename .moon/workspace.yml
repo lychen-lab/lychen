@@ -1,6 +1,27 @@
 $schema: ./cache/schemas/workspace.json
 constraints:
   enforceLayerRelationships: true
+  # The frontend libraries' layers (CLAUDE.md, "Component layers"): a library tagged with a layer
+  # may depend on its own layer and those listed, never on an untagged project. moon checks every
+  # dependsOn entry, development ones included, and the lib-deps workspace check keeps dependsOn
+  # equal to the imports. moon skips a rule whose list is empty, so foundation lists itself.
+  # api-sdk (the TypeScript and PHP SDKs) has no rule: an SDK depends on its API, an application.
+  tagRelationships:
+    # Framework-free libraries, the icons and UI-free infrastructure: css-core, the
+    # typescript-* libraries but the SDKs, their client and api-sdk-config, vue-icons, vue-i18n,
+    # vue-unhead-composables, vue-router-configs, vue-zitadel and vue-api-query.
+    foundation: [foundation]
+    ui-core: [foundation]
+    ui-shared: [foundation, ui-core]
+    ui-website: [foundation, ui-core, ui-shared]
+    # typescript-api-client alone, the SDKs' client. Exception: api-sdk, for its tests, which run
+    # createApiClient on espace's generated client (a development dependency).
+    api-client: [foundation, api-sdk]
+    # The API front libs wrap their API's SDK and set up its client.
+    api-front: [foundation, api-client, api-sdk]
+    # Exception: api-sdk, as vue-tera's components still type on tera's SDK (46 imports)
+    # instead of the front model's concepts.
+    domain: [foundation, ui-core, ui-shared, ui-website, api-client, api-front, api-sdk]
 generator:
   templates:
   - ./templates

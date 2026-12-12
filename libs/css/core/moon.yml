@@ -1,3 +1,5 @@
 id: css-core
 language: css
 layer: library
+tags:
+  - foundation

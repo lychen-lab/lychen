@@ -1,7 +1,7 @@
 dependsOn:
   - css-core
-  - vue-components-business
   - vue-components-core
+  - vue-espace
   - vue-i18n
 id: storybook
 language: typescript

@@ -5,12 +5,12 @@
         ref="lychenLogo"
         href="https://lychen.org"
         target="_blank"
-        class="bg-surface-container/70 group hover:text-on-primary-container flex size-[56px] flex-row items-center justify-center rounded-3xl p-4 backdrop-blur-lg transition-all duration-500 ease-in-out hover:w-36"
+        class="group flex size-[56px] flex-row items-center justify-center rounded-3xl bg-surface-container/70 p-4 backdrop-blur-lg transition-all duration-500 ease-in-out hover:w-36 hover:text-on-primary-container"
         aria-label="lychen.org"
       >
         <div class="flex flex-col items-end">
           <div class="flex flex-row items-center">
-            <LogoLychenIconOnly class="h-[1lh]" />
+            <LogoLychenIconOnly class="h-lh" />
             <LogoLychenTextOnly class="hidden group-hover:flex" />
           </div>
           <small
@@ -60,7 +60,7 @@
                 <IconMenu class="cursor-pointer" />
               </SheetTrigger>
               <SheetContent
-                class="bg-surface-container/70 text-on-surface-container flex w-full flex-col gap-4 backdrop-blur-lg"
+                class="text-on-surface-container flex w-full flex-col gap-4 bg-surface-container/70 backdrop-blur-lg"
               >
                 <template #header>
                   <div class="flex flex-col gap-1">
@@ -120,7 +120,7 @@ const SheetContent = defineAsyncComponent(
 );
 
 const SelectLanguage = defineAsyncComponent(
-  () => import('@lychen/vue-i18n/components/select-language/SelectLanguage.vue'),
+  () => import('@lychen/vue-components-website/select-language/SelectLanguage.vue'),
 );
 
 const isOpen = ref<boolean>(false);

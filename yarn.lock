@@ -2329,8 +2329,8 @@ __metadata:
     "@lychen/typescript-front-model-business": "workspace:*"
     "@lychen/vite-pwa": "workspace:*"
     "@lychen/vue-color-scheme": "workspace:*"
-    "@lychen/vue-components-business": "workspace:*"
     "@lychen/vue-components-core": "workspace:*"
+    "@lychen/vue-espace": "workspace:*"
     "@lychen/vue-espace-api": "workspace:*"
     "@lychen/vue-i18n": "workspace:*"
     "@lychen/vue-icons": "workspace:*"
@@ -2444,8 +2444,8 @@ __metadata:
   resolution: "@lychen/storybook@workspace:projects/storybook"
   dependencies:
     "@lychen/css-core": "workspace:*"
-    "@lychen/vue-components-business": "workspace:*"
     "@lychen/vue-components-core": "workspace:*"
+    "@lychen/vue-espace": "workspace:*"
     "@lychen/vue-i18n": "workspace:*"
     "@storybook/addon-a11y": "npm:^10.6.10"
     "@storybook/addon-docs": "npm:^10.6.10"
@@ -2739,20 +2739,6 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@lychen/vue-components-business@workspace:*, @lychen/vue-components-business@workspace:libs/vue/components-business":
-  version: 0.0.0-use.local
-  resolution: "@lychen/vue-components-business@workspace:libs/vue/components-business"
-  dependencies:
-    "@lychen/vue-components-core": "workspace:*"
-    "@lychen/vue-i18n": "workspace:*"
-    "@lychen/vue-icons": "workspace:*"
-    "@vueuse/core": "npm:^15.1.0"
-    class-variance-authority: "npm:^0.7.1"
-    reka-ui: "npm:^2.12.0"
-    vue: "npm:^3.5.47"
-  languageName: unknown
-  linkType: soft
-
 "@lychen/vue-components-core@workspace:*, @lychen/vue-components-core@workspace:libs/vue/components-core":
   version: 0.0.0-use.local
   resolution: "@lychen/vue-components-core@workspace:libs/vue/components-core"
@@ -2807,6 +2793,7 @@ __metadata:
     class-variance-authority: "npm:^0.7.1"
     reka-ui: "npm:^2.12.0"
     vue: "npm:^3.5.47"
+    vue-i18n: "npm:^11.4.27"
     vue-router: "npm:^5.6.1"
   languageName: unknown
   linkType: soft
@@ -2834,6 +2821,18 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@lychen/vue-espace@workspace:*, @lychen/vue-espace@workspace:libs/vue/espace":
+  version: 0.0.0-use.local
+  resolution: "@lychen/vue-espace@workspace:libs/vue/espace"
+  dependencies:
+    "@lychen/typescript-front-model-business": "workspace:*"
+    "@lychen/vue-components-core": "workspace:*"
+    "@lychen/vue-i18n": "workspace:*"
+    "@lychen/vue-icons": "workspace:*"
+    vue: "npm:^3.5.47"
+  languageName: unknown
+  linkType: soft
+
 "@lychen/vue-flora-api@workspace:libs/vue/flora-api":
   version: 0.0.0-use.local
   resolution: "@lychen/vue-flora-api@workspace:libs/vue/flora-api"
@@ -2853,8 +2852,6 @@ __metadata:
   resolution: "@lychen/vue-i18n@workspace:libs/vue/i18n"
   dependencies:
     "@intlify/core-base": "npm:^11.4.27"
-    "@lychen/vue-components-core": "workspace:*"
-    "@lychen/vue-icons": "workspace:*"
     vue: "npm:^3.5.47"
     vue-i18n: "npm:^11.4.27"
     vue-router: "npm:^5.6.1"
@@ -2883,7 +2880,6 @@ __metadata:
     "@lychen/vue-components-core": "workspace:*"
     "@lychen/vue-components-extra": "workspace:*"
     "@lychen/vue-components-website": "workspace:*"
-    "@lychen/vue-i18n": "workspace:*"
     "@lychen/vue-icons": "workspace:*"
     "@vueuse/core": "npm:^15.1.0"
     vue: "npm:^3.5.47"
