@@ -318,7 +318,8 @@ Every API's TypeScript SDK follows one norm, so that they all expose the same cl
   `@lychen/typescript-<api>-api-sdk`, tag `api-sdk` (tasks in `.moon/tasks/tag-api-sdk.yml`).
 - `@hey-api/openapi-ts` generates it in `generated/<api>-api/` (never edit it): the types, one
   `<Api>Api` class holding every operation, and the bundled fetch client. Hand-written additions
-  sit next to `generated/` (e.g. tera's `enums.ts`).
+  sit next to `generated/` (e.g. tera's `enums.ts`), each listed with `./generated/*` in the
+  package.json `exports`.
 - Its `openapi-ts.config.ts` only calls `defineApiSdkConfig({ api, input })` from
   `libs/typescript/api-sdk-config`: the one configuration of every SDK (plugins, spec patches) and
   the only place `@hey-api/openapi-ts` is pinned. Change the generator there, never in one SDK.
@@ -414,7 +415,13 @@ and the components know no API at all:
   one composable per endpoint, whatever it does (reads, pages of a list, writes, workflow
   transitions, custom actions), in `endpoint/<resource>/<endpoint>/`, next to the resource's
   `queryKeys.ts`. Apps and components import a composable from its folder (`index.ts`), never
-  the SDK or `use<Api>Api()`.
+  the SDK or `use<Api>Api()`. The lib's package.json `exports` is its public API, never the
+  client: `./endpoint/*` (each folder's `index.ts`) and, where the lib has them, the composables
+  that span several endpoints, by file (`./composables/*`: `composables/use-<name>/use<Name>.ts`,
+  myko's) and its Mercure wrapper (`./mercure/*`: espace's `useEspaceMercure`). ESLint
+  (`eslint.config.js`) forbids the SDK and the client outside the lib, but in the tera files of
+  `API_BOUNDARY_LEGACY`, a list that only shrinks (the `api-boundary-legacy` workspace check);
+  tera-api exports `./client/useTeraApi` for them until the last one uses endpoint composables.
 
 An endpoint's folder holds its composable and its own mapping, one file each:
 

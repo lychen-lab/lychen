@@ -1,6 +1,10 @@
 {
   "name": "@lychen/vue-tera-api",
   "type": "module",
+  "exports": {
+    "./client/useTeraApi": "./client/useTeraApi.ts",
+    "./endpoint/*": "./endpoint/*/index.ts"
+  },
   "dependencies": {
     "@lychen/typescript-api-client": "workspace:*",
     "@lychen/typescript-api-mapping": "workspace:*",
