@@ -17,6 +17,8 @@ dependsOn:
 id: flora-api
 language: php
 layer: application
+project:
+  description: "Flora's Symfony API: the plant catalogue, seed libraries and seed lots"
 stack: backend
 tags:
   - symfony

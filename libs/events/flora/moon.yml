@@ -1,7 +1,8 @@
-# The events flora publishes on the bus: one example body per event type (see
-# libs/events/README.md). A project with no task of its own: flora-api and the
-# APIs that consume its events list it in their dependsOn, so that a change to an
-# example marks them all affected and reruns their tests.
+# See libs/events/README.md. A project with no task of its own: flora-api and the APIs that
+# consume its events list it in their dependsOn, so that a change to an example marks them all
+# affected and reruns their tests.
 id: events-flora
 language: json
 layer: library
+project:
+  description: Example body of each event flora-api publishes, read by its tests and its consumers'

@@ -1,12 +1,13 @@
-# Repository-wide structural checks, one file each in checks/ (see run.mjs), run
-# as this project's lint: the QG's Lint job (`moon ci :lint`) runs them with
-# every project's lint. Its audit is the whole workspace's npm audit, which the
-# QG's Audit job runs with the APIs' composer audits. Registered by path in
-# .moon/workspace.yml (projects.sources), and a Yarn workspace (tools/*), so
-# that moon installs the dependencies before its tasks.
+# The checks run as this project's lint: the QG's Lint job (`moon ci :lint`) runs them with
+# every project's lint. Its audit is the whole workspace's npm audit, which the QG's Audit job
+# runs with the APIs' composer audits. Registered by path in .moon/workspace.yml
+# (projects.sources), and a Yarn workspace (tools/*), so that moon installs the dependencies
+# before its tasks.
 id: workspace-checks
 language: javascript
 layer: tool
+project:
+  description: Repository-wide structural checks (its lint) and the docs/projects.md generator
 # Its own code takes format, format-fix and lint-fix from .moon/tasks/frontend.yml,
 # and frontend.yml's lint as `eslint` (see workspace below).
 stack: frontend
@@ -63,6 +64,16 @@ tasks:
       # `git add` changes without changing any file, so a cache hit could replay
       # an old pass. The checks take well under a second.
       cache: false
+  # Writes docs/projects.md (project-catalogue.mjs), which the project-catalogue check compares
+  # with the moon.yml files: run it after adding a project or changing its description, layer,
+  # stack or tags.
+  project-catalogue:
+    command: node project-catalogue.mjs $workspaceRoot
+    options:
+      # It reads moon's project graph and writes outside the project: never replayed.
+      cache: false
+      # Run by hand, as a fixer: CI checks the file (the lint above), never rewrites it.
+      runInCI: false
 workspace:
   inheritedTasks:
     # Plain Node scripts: no tsconfig.json for vue-tsc, no Vitest test.

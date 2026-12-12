@@ -3,6 +3,8 @@ dependsOn:
 id: myko-tests-e2e
 language: typescript
 layer: automation
+project:
+  description: 'Playwright E2E suite of myko-app: its dev server, a fake login, an in-memory API'
 # Inherits lint, format and typecheck from .moon/tasks/frontend.yml.
 stack: frontend
 # test-e2e, open and report come from .moon/tasks/tag-playwright.yml. The main journey runs

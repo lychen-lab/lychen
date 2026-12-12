@@ -3,6 +3,8 @@ dependsOn:
 id: vue-unhead
 language: typescript
 layer: library
+project:
+  description: "useExtendedHead: a page's title, SEO and Open Graph tags, localized links (unhead)"
 # Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
 stack: frontend
 tags:

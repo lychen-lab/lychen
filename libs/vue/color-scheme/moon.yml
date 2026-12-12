@@ -4,6 +4,8 @@ dependsOn:
 id: vue-color-scheme
 language: typescript
 layer: library
+project:
+  description: "The light and dark colour schemes: the user's preferred one and its toggle"
 # Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
 stack: frontend
 tags:

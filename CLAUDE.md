@@ -220,6 +220,11 @@ on a task that runs PHPUnit in CI outside the QG's test matrix.
 
 ## Repository Structure
 
+Every moon project, with what it is for, its layer, stack and tags, is listed in
+[`docs/projects.md`](docs/projects.md), generated from each moon.yml's `project.description` by
+`moon run workspace-checks:project-catalogue` (the `project-catalogue` workspace check fails when
+it is out of date or a project has no description). The map below gives the folders:
+
 ```
 /projects          # Applications (the things that run)
   /tera            # Main agricultural platform
@@ -255,7 +260,7 @@ on a task that runs PHPUnit in CI outside the QG's test matrix.
 /templates         # `moon generate` templates (api-sdk, php-api-sdk, typescript-lib, vue-lib); no API template (see Backend)
 
 /tools             # Repository tooling
-  /workspace-checks # Repository-wide checks (moon project, run by the QG Lint job)
+  /workspace-checks # Repository-wide checks (moon project, run by the QG Lint job) and the docs/projects.md generator
   /phpstan         # The one PHPStan toolset: the APIs' lint and the editor's image (.moon/scripts/phpstan.sh)
 
 /.moon             # Moonrepo configuration
@@ -380,11 +385,12 @@ A path gives the moon id, so that each can be found from the other:
 - Each API project has its own `compose.yml` (Postgres + Redis) for local
   development; RabbitMQ, Mercure and mailpit are shared via the `lychen-network`
 - A new API has no generator: copy the newest one (`projects/myko/api`) and rename it (its moon
-  id, the compose `name:` and every other `myko` value), with host ports in
-  `compose.override.yml` that no other API uses. Keep its `symfony.lock`: without it, Composer's
-  Flex re-applies every recipe over the `.php` config. Its broker user comes from
-  `RABBITMQ_SERVICES` (`projects/common/rabbitmq`), its deploy from a `<PROJECT>_DOKPLOY_ID`
-  secret (`docs/deployment.md`)
+  id, the compose `name:` and every other `myko` value), with its own `project.description` (then
+  `moon run workspace-checks:project-catalogue`) and host ports in `compose.override.yml` that no
+  other API uses. Keep its `symfony.lock`: without it, Composer's Flex re-applies every recipe
+  over the `.php` config. Its broker user comes from `RABBITMQ_SERVICES`
+  (`projects/common/rabbitmq`), its deploy from a `<PROJECT>_DOKPLOY_ID` secret
+  (`docs/deployment.md`)
 
 ### API SDKs
 
@@ -424,7 +430,8 @@ moon generate api-sdk -- --api <name> --url <spec URL>               # New SDK o
 ```
 
 After `moon generate api-sdk`, `moon run typescript-<api>-api-sdk:generate-api` installs the new
-workspace and generates the SDK. Scaffold its PHP SDK too (below): `OpenAPI | SDK sync`
+workspace and generates the SDK, then `moon run workspace-checks:project-catalogue` lists it in
+`docs/projects.md`. Scaffold its PHP SDK too (below): `OpenAPI | SDK sync`
 (`.github/workflows/openapi-sdk-sync.yml`) reports the drift of both SDKs of every monorepo API a PR
 affects, with nothing to add per API. Generation stays manual
 (`docs/decouple-apis-from-frontends.md`): commit the regenerated SDK when the frontends should adopt
@@ -465,6 +472,7 @@ moon run lychen-php-tera-api-sdk:generate-api                        # From the 
 moon run lychen-php-tera-api-sdk:generate-api-from-url -- <spec URL> # From a running API, the URL fetched on the host
 moon generate php-api-sdk -- --api flora                             # New PHP SDK of the monorepo project flora-api
 moon generate php-api-sdk -- --api <name> --url <spec URL>           # New PHP SDK of an API outside the monorepo
+moon run workspace-checks:project-catalogue                          # After a new SDK: lists it in docs/projects.md
 ```
 
 An SDK's change marks the APIs that depend on it affected: committing a regenerated SDK is what
@@ -571,7 +579,8 @@ endpoint/area-activity/get-area-activities/   endpoint/area-activity/create-area
   the app an E2E suite tests) is allowlisted there with its reason. A third-party import goes in
   the importer's `package.json` too (`catalog:` once another workspace declares it, see Toolchain
   Setup), except the root's tools (eslint, prettier, vitest, vue-tsc and their plugins)
-- Each project/lib has a `moon.yml` declaring `dependsOn` and `tasks`
+- Each project/lib has a `moon.yml` declaring a one-line `project.description` (listed in
+  `docs/projects.md`), `dependsOn` and `tasks`
 - In a PHP project, the `lychen/*` packages of `composer.json` are written by moon from `dependsOn`
   (the `composer` toolchain, on `moon sync projects` and before any task): `require`, `require-dev`
   for a dependency of `scope: development`, and the `versions` of the `../packages/*` repository.

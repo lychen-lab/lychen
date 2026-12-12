@@ -3,6 +3,8 @@ dependsOn:
 id: vue-sustainable-development-goals
 language: typescript
 layer: library
+project:
+  description: The 17 UN Sustainable Development Goals, their texts and icons, for a page to list
 # Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
 stack: frontend
 tags:

@@ -6,5 +6,7 @@ dependsOn:
 id: lychen-php-api
 language: php
 layer: library
+project:
+  description: 'API Platform building blocks of the APIs: DTO resources, uuid relations, workflows'
 tags:
 - composer

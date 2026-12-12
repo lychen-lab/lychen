@@ -1,3 +1,5 @@
 id: assets-lychen
 language: assets
 layer: library
+project:
+  description: Lychen's logos and favicon, linked into public/lychen/ by every frontend tagged asset

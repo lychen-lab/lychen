@@ -1,7 +1,8 @@
-# The @hey-api/openapi-ts configuration shared by the API SDKs (tag `api-sdk`, see
-# .moon/tasks/tag-api-sdk.yml). The generator is pinned here only, exactly, because it is 0.x.
+# The generator is pinned here only, exactly, because it is 0.x.
 id: typescript-api-sdk-config
 language: typescript
 layer: configuration
+project:
+  description: The @hey-api/openapi-ts configuration shared by the TypeScript API SDKs
 # Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
 stack: frontend

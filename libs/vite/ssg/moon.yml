@@ -1,10 +1,10 @@
-# What every SSG website (tag `ssg`) shares: its Vite configuration (defineSsgViteConfig),
-# vite-ssg's options (ssgOptions) and its app's entry (ViteSSGScaffold).
 dependsOn:
   - vue-i18n
   - vue-router
 id: vite-ssg
 language: typescript
 layer: library
+project:
+  description: 'What every SSG website shares: Vite configuration, vite-ssg options, app entry'
 # Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
 stack: frontend

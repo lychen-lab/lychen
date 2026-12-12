@@ -1,6 +1,7 @@
-# What every PWA app (tag `pwa`) shares: its Vite configuration (definePwaViteConfig).
 id: vite-pwa
 language: typescript
 layer: library
+project:
+  description: 'What every PWA app shares: its Vite configuration (definePwaViteConfig)'
 # Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
 stack: frontend

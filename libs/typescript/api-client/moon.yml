@@ -1,7 +1,3 @@
-# The API SDKs' client setup: createApiClient and the interceptors every API's client
-# can run (default ones, and the opt-in bearer token), the token the app gives every API
-# front lib (configureApiClients), and the readers of the error it rejects with
-# (readApiStatus, readApiViolations).
 dependsOn:
   # Only for the tests, which run createApiClient on a real generated client.
   - id: typescript-espace-api-sdk
@@ -9,6 +5,8 @@ dependsOn:
 id: typescript-api-client
 language: typescript
 layer: library
+project:
+  description: "The API SDKs' client: createApiClient, interceptors, bearer token, error readers"
 # Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
 stack: frontend
 # Its own layer (.moon/workspace.yml): its tests depend on an SDK, which foundation may not.

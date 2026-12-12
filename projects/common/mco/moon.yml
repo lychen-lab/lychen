@@ -1,12 +1,12 @@
 id: common-mco
 language: bash
 layer: automation
+project:
+  description: 'PostgreSQL MCO stack (POC): pgwatch, Grafana, PoWA and Databasus; local only'
 stack: backend
 tags:
   - compose-local
-# PostgreSQL MCO stack (POC), local only: pgwatch + Grafana, PoWA and Databasus,
-# shared by the API instances that run in MCO mode (`moon run <api>:mco-up`,
-# tasks in .moon/tasks/tag-mco.yml). See README.md.
+# Tasks in .moon/tasks/tag-mco.yml (`moon run <api>:mco-up`). See README.md.
 tasks:
   create-network:
     # The network the instances and the tools meet on, and the pgBackRest

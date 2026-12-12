@@ -1,6 +1,8 @@
 id: typescript-utils
 language: typescript
 layer: library
+project:
+  description: 'Framework-free helpers: Tailwind class merging (cn), the ObjectValues type'
 stack: frontend
 tags:
   - foundation

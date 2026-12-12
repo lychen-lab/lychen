@@ -5,6 +5,8 @@ dependsOn:
 id: tera-tests-e2e
 language: typescript
 layer: automation
+project:
+  description: Playwright E2E suite of tera-app, on a running stack and a real Zitadel; local only
 # Inherits lint, format and typecheck from .moon/tasks/frontend.yml.
 stack: frontend
 tags:

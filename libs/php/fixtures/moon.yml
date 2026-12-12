@@ -1,5 +1,7 @@
 id: lychen-php-fixtures
 language: php
 layer: library
+project:
+  description: The frozen ids through which an API's fixtures refer to another API's data
 tags:
 - composer

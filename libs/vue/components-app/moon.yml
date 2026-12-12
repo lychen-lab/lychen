@@ -7,6 +7,8 @@ dependsOn:
 id: vue-components-app
 language: typescript
 layer: library
+project:
+  description: "Composites of an app's screens (Tera's): apps menu, badges, settings, dialogs"
 # Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
 stack: frontend
 tags:

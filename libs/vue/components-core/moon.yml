@@ -4,6 +4,8 @@ dependsOn:
 id: vue-components-core
 language: typescript
 layer: library
+project:
+  description: 'The base UI components (Reka UI, Tailwind): buttons, inputs, forms, dialogs, tables'
 # Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
 stack: frontend
 tags:

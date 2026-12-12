@@ -6,6 +6,8 @@ dependsOn:
 id: storybook
 language: typescript
 layer: application
+project:
+  description: Storybook, the workshop of the Vue component libraries; local only, not deployed
 stack: frontend
 # A local component workshop (README.md), not deployed (docs/deployment.md,
 # "Not deployed"). Serving it would take the `docker`, `dokploy` and `version`

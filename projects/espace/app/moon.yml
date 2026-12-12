@@ -17,6 +17,8 @@ env:
 id: espace-app
 language: typescript
 layer: application
+project:
+  description: "Espace's Vue PWA: find, propose or request a cultivation space"
 stack: frontend
 tags:
   - pwa

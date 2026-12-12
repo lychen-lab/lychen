@@ -1,10 +1,10 @@
-# The Node scripts of the workflows (the scope check of Myko's agent, run and
-# tested by QG's `Scope | Myko agent` job). Registered by path in
-# .moon/workspace.yml (projects.sources), and a Yarn workspace, so that moon
-# installs the dependencies before its tasks.
+# Registered by path in .moon/workspace.yml (projects.sources), and a Yarn workspace, so that
+# moon installs the dependencies before its tasks.
 id: github-scripts
 language: javascript
 layer: tool
+project:
+  description: "The workflows' Node scripts: the scope check of Myko's night agent (QG)"
 # Inherits lint, lint-fix, format and format-fix from .moon/tasks/frontend.yml.
 stack: frontend
 workspace:

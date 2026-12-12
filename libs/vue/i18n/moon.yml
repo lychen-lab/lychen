@@ -1,6 +1,8 @@
 id: vue-i18n
 language: typescript
 layer: library
+project:
+  description: "The frontends' vue-i18n set-up: SPA and SSG configs, formats, locale guard, helpers"
 # Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
 stack: frontend
 tags:
