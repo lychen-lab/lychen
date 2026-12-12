@@ -1,14 +1,16 @@
 dependsOn:
-- i18n-tera
-- typescript-tera-api-sdk
-- typescript-tera-core
-- typescript-utils
-- vue-applications
-- vue-components-app
-- vue-components-core
-- vue-i18n
-- vue-icons
-- vue-tera-api
+  - i18n-tera
+  - typescript-tera-api-sdk
+  - typescript-tera-core
+  - typescript-utils
+  - vue-applications
+  - vue-components-app
+  - vue-components-core
+  - vue-i18n
+  - vue-icons
+  - vue-tera-api
 id: vue-tera
 language: typescript
 layer: library
+# Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
+stack: frontend
