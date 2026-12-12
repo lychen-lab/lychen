@@ -9,8 +9,8 @@
   },
   "dependencies": {
     "@lychen/css-core": "workspace:*",
-    "@lychen/vue-components-business": "workspace:*",
     "@lychen/vue-components-core": "workspace:*",
+    "@lychen/vue-espace": "workspace:*",
     "@lychen/vue-i18n": "workspace:*",
     "vue": "^3.5.47",
     "vue-i18n": "^11.4.27"

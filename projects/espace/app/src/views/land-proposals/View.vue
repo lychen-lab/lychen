@@ -31,18 +31,19 @@
       >
         <RouterLink
           v-for="proposal in proposals"
-          :key="proposal.uuid"
-          :to="{ name: ROUTE_LAND_PROPOSAL.name, params: { uuid: proposal.uuid } }"
+          :key="proposal.id"
+          :to="{ name: ROUTE_LAND_PROPOSAL.name, params: { uuid: proposal.id } }"
           class="contents"
         >
-          <Card
-            v-bind="proposal"
+          <LandProposalCard
+            :proposal="proposal"
+            :image="AREA_PLACEHOLDER_IMAGE"
             :clickable="true"
             :display-city="true"
             :display-favorite-button="true"
-            :is-favorite="isFavorite(proposal.uuid)"
+            :is-favorite="isFavorite(proposal.id)"
             class="w-full max-w-full! min-w-0!"
-            @favorite="toggleFavorite(proposal.uuid)"
+            @favorite="toggleFavorite(proposal.id)"
           />
         </RouterLink>
       </div>
@@ -79,12 +80,12 @@ import { AREA_PROPOSAL_STATE } from '@lychen/typescript-front-model-business/are
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { useGetInfiniteAreaProposals } from '@lychen/vue-espace-api/endpoint/area-proposal/get-area-proposals';
 import { Button } from '@lychen/vue-components-core/button';
-import { Card } from '@lychen/vue-components-business/land-proposal/card';
+import LandProposalCard from '@lychen/vue-espace/components/land-proposal-card/LandProposalCard.vue';
 import CollectionFilters from '@/components/CollectionFilters.vue';
 import QueryState from '@/components/QueryState.vue';
 import { useCollectionFilters } from '@/composables/useCollectionFilters';
 import { useFavorites } from '@/composables/useFavorites';
-import { toLandProposalCard } from '@/helpers/cards';
+import { AREA_PLACEHOLDER_IMAGE } from '@/helpers/cards';
 import { useAppI18n } from '@/i18n';
 import { ROUTE_LAND_PROPOSAL } from '@/views/land-proposal';
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
@@ -122,9 +123,7 @@ const {
   },
 );
 
-const proposals = computed(
-  () => data.value?.pages.flatMap((page) => page.member.map(toLandProposalCard)) ?? [],
-);
+const proposals = computed(() => data.value?.pages.flatMap((page) => page.member) ?? []);
 const totalItems = computed(() => data.value?.pages.at(-1)?.totalItems ?? 0);
 
 // The sentinel is only there while a next page can be loaded, so it is observed anew after

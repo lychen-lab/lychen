@@ -3,8 +3,6 @@
   "type": "module",
   "dependencies": {
     "@intlify/core-base": "^11.4.27",
-    "@lychen/vue-components-core": "workspace:*",
-    "@lychen/vue-icons": "workspace:*",
     "vue": "^3.5.47",
     "vue-i18n": "^11.4.27",
     "vue-router": "^5.6.1"

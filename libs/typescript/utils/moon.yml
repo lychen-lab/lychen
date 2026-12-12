@@ -2,3 +2,5 @@ id: typescript-utils
 language: typescript
 layer: library
 stack: frontend
+tags:
+  - foundation

@@ -34,7 +34,7 @@ import IconLanguage from '@lychen/vue-icons/IconLanguage.vue';
 import Button from '@lychen/vue-components-core/button/Button.vue';
 import { useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
-import { LOCAL_STORAGE_KEY } from '../../configs/Default';
+import { LOCAL_STORAGE_KEY } from '@lychen/vue-i18n/configs/Default';
 
 const { locale } = useI18n();
 

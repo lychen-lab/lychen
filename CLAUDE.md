@@ -252,11 +252,29 @@ on a task that runs PHPUnit in CI outside the QG's test matrix.
 ### Frontend (Vue 3 + Vite + Tailwind CSS)
 
 - **Composition API** with `<script setup lang="ts">` — no Options API
-- **Component layers** (import order matters):
-  - `libs/vue/components-core` → Base UI (buttons, inputs, dialogs, tables)
-  - `libs/vue/components-business` → Domain-agnostic business components
-  - `libs/vue/components-app` → Application-level composed components
-  - `libs/vue/[domain]-*` → Domain-specific components (tera, espace, etc.)
+- **Component layers**, lowest first. A library's moon.yml carries its layer's tag, and
+  `constraints.tagRelationships` (`.moon/workspace.yml`) checks every `dependsOn` entry,
+  development ones included: a library depends only on its own layer and those in brackets.
+  - `foundation` [none], no component but the icons: `libs/css/core` (design tokens),
+    the framework-free `libs/typescript/*` (but the SDKs, `api-client` and
+    `api-sdk-config`), `libs/vue/icons`, `libs/vue/i18n` (set-up, helpers) and the other UI-free
+    `libs/vue/*` (`unhead`, `router`, `zitadel`, `api-query`)
+  - `ui-core` [foundation]: `libs/vue/components-core` → Base UI (buttons, inputs, dialogs, tables)
+  - `ui-shared` [foundation, ui-core], composites on core: `components-extra` (logo, effects,
+    kanban, gantt), `components-app` (an app's menus, settings, dialogs; Tera's), `color-scheme`
+  - `ui-website` [foundation, ui-core, ui-shared], the websites' kit: `applications` (Lychen's
+    app catalogue), `components-website` (sections, footer, language switch), `layouts`,
+    `drawio`, `sustainable-development-goals`
+  - `api-sdk` [no rule]: the API SDKs, TypeScript and PHP (below)
+  - `api-client` [foundation, api-sdk]: `libs/typescript/api-client`, the SDKs' client, in a
+    layer of its own because its tests run on espace's SDK (exception)
+  - `api-front` [foundation, api-client, api-sdk]: the API front libs (`libs/vue/<api>-api`,
+    below), no component
+  - `domain` [all of the above]: `libs/vue/<domain>` → Domain-specific components (`tera`,
+    `espace`, `myko`), typed on the front model's concepts. Exception: vue-tera's components
+    still type on tera's SDK, hence `api-sdk` in its list
+  - No tag, so no tagged library may depend on them: `libs/vite/*`, `libs/assets/*`,
+    `api-sdk-config`
 - **Headless components** via Reka UI, styled with Tailwind CSS v4
 - **Server state** managed by Tanstack Query; table logic via Tanstack Table
 - **Forms** via TanStack Form (`@tanstack/vue-form`): `useForm` in the form, its fields from

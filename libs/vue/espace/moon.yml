@@ -1,9 +1,12 @@
 dependsOn:
+  - typescript-front-model-business
   - vue-components-core
   - vue-i18n
   - vue-icons
-id: vue-components-business
+id: vue-espace
 language: typescript
 layer: library
 # Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
 stack: frontend
+tags:
+  - domain

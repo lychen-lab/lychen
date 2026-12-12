@@ -9,10 +9,10 @@
       "path": "./tsconfig.node.json"
     },
     {
-      "path": "../../libs/vue/components-business"
+      "path": "../../libs/vue/components-core"
     },
     {
-      "path": "../../libs/vue/components-core"
+      "path": "../../libs/vue/espace"
     },
     {
       "path": "../../libs/vue/i18n"

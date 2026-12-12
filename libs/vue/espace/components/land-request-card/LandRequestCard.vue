@@ -1,54 +1,57 @@
 <template>
   <div
     class="flex max-w-[275px] min-w-[275px] flex-col gap-2 rounded-3xl border border-on-surface/5 bg-surface-container-low p-4 text-left"
-    :data-uuid="uuid"
+    :data-uuid="request.id"
   >
     <div class="flex items-center gap-2">
       <Avatar v-if="avatarUrl">
         <AvatarImage :src="avatarUrl" />
       </Avatar>
-      <p class="font-bold">{{ firstName }} {{ lastName }}</p>
+      <p class="font-bold">{{ request.requester?.firstName }} {{ request.requester?.lastName }}</p>
       <IconBadgeCheck
         v-if="isApproved"
         class="size-4 text-lime-500"
       />
     </div>
     <h3
-      v-if="title"
+      v-if="request.title"
       class="line-clamp-2 font-bold"
     >
-      {{ title }}
+      {{ request.title }}
     </h3>
-    <p class="line-clamp-5 text-sm opacity-70">{{ description }}</p>
+    <p class="line-clamp-5 text-sm opacity-70">{{ request.description }}</p>
     <div class="flex items-center gap-2 text-xs">
       <div class="flex items-center gap-1">
         <IconSquareDashed class="size-4! text-lime-700 dark:text-lime-200" />
-        {{ n(minimalSurfaceRequested, 'square-meter') }}
+        {{ n(request.minimalSurfaceRequested ?? 0, 'square-meter') }}
       </div>
       <div
-        v-if="city"
+        v-if="request.city"
         class="flex items-center gap-1"
       >
         <IconMapPin class="size-4! text-lime-700 dark:text-lime-200" />
-        {{ city }}
+        {{ request.city }}
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { LandRequest } from '.';
 import { usePrefixedI18n } from '@lychen/vue-i18n/composables/useI18nExtended';
 import IconSquareDashed from '@lychen/vue-icons/IconSquareDashed.vue';
 import IconBadgeCheck from '@lychen/vue-icons/IconBadgeCheck.vue';
 import IconMapPin from '@lychen/vue-icons/IconMapPin.vue';
-import { Avatar, AvatarImage } from '../../../components-core/avatar';
+import { Avatar, AvatarImage } from '@lychen/vue-components-core/avatar';
+import type { AreaRequest } from '@lychen/typescript-front-model-business/area/AreaRequest';
+import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 
-interface Props extends LandRequest {
+interface Props {
+  request: WithRequired<AreaRequest, 'id' | 'description'>;
+  avatarUrl?: string;
   isApproved?: boolean;
 }
 
-const props = defineProps<Props>();
+defineProps<Props>();
 
 const { n } = usePrefixedI18n();
 </script>

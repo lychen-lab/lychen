@@ -159,9 +159,10 @@ brand layer needs.
   a **marketing/SSG site** (home + ecosystem pages, `CardActor.vue`) — not an
   interactive component/token gallery.
 - `projects/storybook` (Storybook 10) exists but documents **only ~2 stories**
-  and its `src/style.css` is the **default Vite scaffold stylesheet** with
-  hardcoded colours (`#242424`, `#646cff`, `#1a1a1a`, …) that ignore the design
-  tokens. Token/theme/brand coverage is effectively absent.
+  and its `src/style.css` was the **default Vite scaffold stylesheet** with
+  hardcoded colours (`#242424`, `#646cff`, `#1a1a1a`, …) that ignored the design
+  tokens (since deleted, with the scaffold page that alone imported it).
+  Token/theme/brand coverage is effectively absent.
 
 ## 3. Strengths (keep these)
 
@@ -183,7 +184,7 @@ brand layer needs.
 | G2 | Token model is only 2-tier (mode → role); no primitive palette and no brand axis | `colors.css` | Hard to add a brand dimension cleanly; magic oklch literals repeated |
 | G3 | `--spacing` consumed but never defined in css-core | components, `grid.css` | Implicit scale; opaque dependency on Tailwind/Reka defaults |
 | G4 | No documented type scale | `components/fonts.css` | Sizing decided ad hoc per component |
-| G5 | Storybook `src/style.css` is leftover Vite scaffold with hardcoded colours | `projects/storybook/src/style.css` | Contradicts the token system; should be removed/replaced |
+| G5 | Storybook `src/style.css` was leftover Vite scaffold with hardcoded colours | `projects/storybook/src/style.css` | Resolved: deleted, with the scaffold page that alone imported it |
 | G6 | Design-system documentation is thin (no token/brand gallery) | `robust/website`, `storybook` | Hard for contributors to discover tokens & brand rules |
 | G7 | Dual naming (`--lychen-color-*` → `--color-*`) is undocumented | `colors.css` | New contributors unsure which layer to edit |
 | G8 | Per-app accents have no light/dark contrast contract documented | `colors.css` | Accessibility of `app-*` on surfaces unverified |
@@ -276,11 +277,11 @@ than relying on Tailwind defaults and an undefined `--spacing` (G3, G4).
 
 ### R4 — Make Storybook the token/brand gallery
 
-Delete/replace `projects/storybook/src/style.css` (the Vite scaffold) so only
-`@lychen/css-core/all` styles Storybook, then add stories that render the colour
-roles, surface ramp, typography, and a **brand switcher** (`data-brand`) and
-**theme switcher** (`data-theme`) toolbar. This turns Storybook into the living
-documentation that's currently missing (G5, G6).
+Only `@lychen/css-core/all` styles Storybook since its Vite scaffold stylesheet
+was deleted (G5). Add stories that render the colour roles, surface ramp,
+typography, and a **brand switcher** (`data-brand`) and **theme switcher**
+(`data-theme`) toolbar. This turns Storybook into the living documentation
+that's currently missing (G6).
 
 ### R5 — Per-app brand assets
 
@@ -313,4 +314,4 @@ one source of truth.
 | Example token usage in components | `libs/vue/components-core/button/index.ts`, `utils/Preset.ts` |
 | Per-app accent usage | `projects/website/src/views/home/PageHomeUseCases.vue` |
 | Design-system site | `projects/robust/website/` |
-| Storybook (scaffold CSS to replace) | `projects/storybook/src/style.css`, `.storybook/storybook.css` |
+| Storybook stylesheet | `projects/storybook/.storybook/storybook.css` |

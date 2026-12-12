@@ -56,7 +56,7 @@ import type { RouteLocationAsRelativeGeneric } from 'vue-router';
 import { usePrefixedI18n } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { EMAIL } from '@lychen/typescript-constants/Email';
 import { INFORMATION } from '@lychen/typescript-constants/Information';
-import SelectLanguage from '@lychen/vue-i18n/components/select-language/SelectLanguage.vue';
+import SelectLanguage from '@lychen/vue-components-website/select-language/SelectLanguage.vue';
 import ToggleColorScheme from '@lychen/vue-color-scheme/components/ToggleColorScheme.vue';
 
 const LogoLychenFull = defineAsyncComponent(

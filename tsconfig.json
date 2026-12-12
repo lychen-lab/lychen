@@ -63,9 +63,6 @@
       "path": "./libs/vue/components-app"
     },
     {
-      "path": "./libs/vue/components-business"
-    },
-    {
       "path": "./libs/vue/components-core"
     },
     {
@@ -76,6 +73,9 @@
     },
     {
       "path": "./libs/vue/drawio"
+    },
+    {
+      "path": "./libs/vue/espace"
     },
     {
       "path": "./libs/vue/espace-api"
