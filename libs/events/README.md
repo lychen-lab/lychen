@@ -60,5 +60,6 @@ keeps its class name as its type, or takes a serialized type name under `<domain
 prefix the event-bus README reserves for it. The check takes any other serialized type name of an
 API for an event's.
 
-A new API copied from another (see CLAUDE.md) keeps the `/events` mount of its
-`compose.override.yml`, and its test image gets the directory from the shared Dockerfile.
+A new API copied from another ([Adding an API](../../docs/adding-an-api.md)) keeps the `/events`
+mount of its `compose.override.yml`, and its test image gets the directory from the shared
+Dockerfile.

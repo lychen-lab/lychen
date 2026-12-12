@@ -1,7 +1,8 @@
-// A library's path gives its moon id and its package name (CLAUDE.md, "Repository Structure"):
-// libs/<language>/<name>, two levels deep, id <language>-<name>, package @lychen/<id> for a
-// TypeScript or Vue library and lychen/<name> for a PHP one. The one exception: a PHP library's
-// id is lychen-php-<name>, from which the OpenAPI sync workflow derives each PHP SDK's target.
+// A library's path gives its moon id and its package name
+// (docs/conventions/naming-and-placement.md): libs/<language>/<name>, two levels deep, id
+// <language>-<name>, package @lychen/<id> for a TypeScript or Vue library and lychen/<name> for a
+// PHP one. The one exception: a PHP library's id is lychen-php-<name>, from which the OpenAPI sync
+// workflow derives each PHP SDK's target.
 // Libraries nested one level deeper, each the only child of its folder, made each new domain
 // copy whichever shape it saw first, and their ids could not be found from their paths.
 // This check fails on a library at any other depth, an id that its path does not give, and a

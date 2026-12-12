@@ -102,7 +102,7 @@ export function renderCatalogue(projects) {
     // No project count: two branches that each add a project would merge it cleanly, and wrong.
     'The moon projects of the monorepo, by folder, each with the `project.description`, `layer`,',
     "`stack` and `tags` of its moon.yml. The libraries' layer tags (`foundation`, `ui-core`…) are",
-    'the component layers of CLAUDE.md.',
+    'the component layers of [docs/conventions/frontend.md](conventions/frontend.md).',
   ];
   for (const group of order) {
     const rows = groups

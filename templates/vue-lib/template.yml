@@ -25,6 +25,6 @@ variables:
   tag:
     default: 'domain'
     order: 3
-    prompt: 'Its layer (CLAUDE.md, "Component layers"), which .moon/workspace.yml constrains?'
+    prompt: 'Its layer (docs/conventions/frontend.md, "Component layers"), which .moon/workspace.yml constrains?'
     type: 'enum'
     values: ['foundation', 'ui-core', 'ui-shared', 'ui-website', 'api-front', 'domain']

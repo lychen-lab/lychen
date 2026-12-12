@@ -17,6 +17,9 @@ projects/myko/api                   Symfony + API Platform + PostgreSQL: resourc
 
 ## Running it locally, with the demo data
 
+[Getting started](../../docs/getting-started.md) gives the steps that every product shares (tools,
+`/etc/hosts`, certificates, where the Zitadel values are). Myko's own:
+
 1. Set the Zitadel variables of both sides. The API's `ZITADEL_*` and `CORS_ALLOW_ORIGIN` (locally
    `^https://localhost:5820$`) go in `projects/myko/api/.env.local`, the app's `VITE_*` variables in
    `projects/myko/app/.env.development.local` (tables below), with the two Zitadel applications of

@@ -4,7 +4,7 @@
 # Docker, not PHP on the host nor the API's container, as php-cs-fixer
 # (.moon/scripts/php-cs-fixer.sh). Every API has its own phpstan.dist.neon and
 # baseline, which also cover the shared PHP libraries (a library has no config
-# of its own: one API's analyses it, see CLAUDE.md). The editor
+# of its own: one API's analyses it, see docs/conventions/tasks.md). The editor
 # (sanderronde.phpstan-vscode) runs this script with an absolute -c from the
 # workspace's root. The APIs' moon lint runs the same tools (tools/phpstan) in
 # the API's container instead (.moon/tasks/tag-symfony.yml), where the CI has
