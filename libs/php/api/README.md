@@ -241,11 +241,11 @@ espace-api's `AreaProposal` is the example.
 
 ## Wiring an API
 
-1. `composer.json`: require `"lychen/api": "*"` and add it to the `versions` of the
-   `../packages/*` path repository, then `composer update lychen/api`. It needs
-   symfony/object-mapper 8.1.9 or later, which turns on API Platform's mapping.
-2. `moon.yml`: add `lychen-php-api` to `dependsOn`.
-3. `config/bundles.php`: `Lychen\Api\LychenApiBundle::class => ['all' => true]`.
+1. `moon.yml`: add `lychen-php-api` to `dependsOn`. `moon sync projects` writes it into
+   `composer.json`, in `require` and in the `versions` of the `../packages/*` path repository:
+   never add it there by hand. Then run the `composer update lychen/api` the sync prints. It
+   needs symfony/object-mapper 8.1.9 or later, which turns on API Platform's mapping.
+2. `config/bundles.php`: `Lychen\Api\LychenApiBundle::class => ['all' => true]`.
 
 Without the bundle, the API would have to register the services itself, with the
 `validator.constraint_validator` tag on `UuidExistsValidator` and the

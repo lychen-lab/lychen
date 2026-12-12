@@ -1,7 +1,7 @@
 # tera-api — API exposure
 
 Complements the root `CLAUDE.md` for the API of tera (`projects/tera/api/`). It follows the
-conventions of espace-api ([architecture-espace.md](architecture-espace.md#api-exposure-espace-api))
+conventions of espace-api ([espace/architecture.md](../espace/architecture.md#api-exposure-espace-api))
 and flora-api (`libs/php/api/README.md`); this file only says where tera differs, and why.
 
 ## Resources are DTOs

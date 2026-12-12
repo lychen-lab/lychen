@@ -1,5 +1,5 @@
 # PostgreSQL MCO stack (POC): the tooling shared by every API instance that runs
-# in MCO mode (`moon <api>:mco-up`, see README.md).
+# in MCO mode (`moon run <api>:mco-up`, see README.md).
 #
 #   Supervision           pgwatch + Grafana   metrics, dashboards
 #   Query analysis        PoWA                load per query, waits, missing indexes (pg_qualstats + HypoPG)
@@ -121,7 +121,9 @@ services:
     networks:
       - lychen-mco
     ports:
-      # Grafana: the tera API announces 3000, hence 13000.
+      # Grafana listens on 3000 in the container. 13000 on the host keeps clear
+      # of 3000, the default port of many local dev servers (no monorepo
+      # service publishes it).
       - '${MCO_GRAFANA_PORT:-13000}:3000'
       - '${MCO_PGWATCH_PORT:-8090}:8080'
     restart: unless-stopped
