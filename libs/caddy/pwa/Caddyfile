@@ -25,10 +25,19 @@ import Caddyfile.d/extra/*.Caddyfile
 		file_server
 	}
 
+	# The long caches below go only on a file that exists: `match status` applies
+	# them to a success, and to the 304 of a revalidation, which must repeat them.
+	# The 404 of a missing file gets none, so that no browser or proxy keeps it
+	# once the file is deployed (a plain `header` is set before file_server runs,
+	# whatever it answers).
+
 	# Hashed assets and workbox runtime contain a hash in their filename, cache forever
 	@immutable path /assets/* /workbox-*
 	handle @immutable {
-		header Cache-Control "public, max-age=31536000, s-maxage=31536000, immutable"
+		header {
+			Cache-Control "public, max-age=31536000, s-maxage=31536000, immutable"
+			match status 2xx 304
+		}
 		file_server
 	}
 
@@ -36,7 +45,10 @@ import Caddyfile.d/extra/*.Caddyfile
 	# fonts are hashed assets)
 	@media path /icons/* /logos/* /lychen/*
 	handle @media {
-		header Cache-Control "public, max-age=604800, s-maxage=604800"
+		header {
+			Cache-Control "public, max-age=604800, s-maxage=604800"
+			match status 2xx 304
+		}
 		file_server
 	}
 
