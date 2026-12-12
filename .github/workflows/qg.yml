@@ -42,6 +42,17 @@ jobs:
         include:
           - name: Lint
             tasks: ':lint'
+            # A change to a TypeScript library reruns the typecheck and lint of
+            # every frontend that uses it, directly or through other libraries:
+            # their typecheck depends on ^:changed and ^:typecheck
+            # (.moon/tasks/frontend.yml, typescript.yml). Both flags are needed
+            # for it, even for the first level: --include-relations makes a
+            # task affected through its dependencies' tasks, --downstream deep
+            # adds the lint of the projects above. Without them, only the
+            # direct dependencies count (project://^). The other jobs have no
+            # such chain: a frontend's test reruns for its direct dependencies
+            # only.
+            flags: '--include-relations --downstream deep'
           - name: Format
             tasks: ':format'
           - name: Audit
@@ -78,7 +89,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Run ${{ matrix.tasks }}
-        run: moon ci ${{ matrix.tasks }}
+        run: moon ci ${{ matrix.tasks }} ${{ matrix.flags }}
 
   tests:
     name: 'Tests | ${{ matrix.task }}'

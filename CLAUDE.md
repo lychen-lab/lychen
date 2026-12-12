@@ -68,6 +68,15 @@ task go in their own file under the same task id, e.g. `tag-docker.yml` builds a
 shared Dockerfile. Files merge in `inheritedBy.order` (default 500 for a tag condition, +100 for
 a stack, then by file name): set `order` when the merge order matters.
 
+A frontend's checks follow what it depends on (`frontend.yml`). `lint`, `typecheck` and `test`
+take `project://^` (the direct dependencies' files), `/package.json` and `/yarn.lock` as inputs,
+`format` the last two. `typecheck` also depends on `^:typecheck` and on `^:changed`, a noop that
+every TypeScript project has (`typescript.yml`): the QG's Lint job runs `moon ci
+--include-relations --downstream deep`, which follows it, so a change to any TypeScript library
+reruns the typecheck and lint of every frontend above it. `test` reruns for its direct
+dependencies only. The fixers (`lint-fix`, `format-fix`) keep the project's own files, so the
+pre-commit hook never rewrites the projects that use a library.
+
 Every Symfony API is built from one Dockerfile, `libs/docker/symfony/Dockerfile` (dev, test and
 production stages), with its own directory as the build context: what differs per API stays in
 its `frankenphp/` (`conf.d`, entrypoint, additions to the Caddyfile). An API that needs something
@@ -185,7 +194,7 @@ on a task that runs PHPUnit in CI outside the QG's test matrix.
   workspace.yml    # Workspace constraints, VCS hooks
   toolchains.yml   # Node, Yarn, TypeScript, Composer settings
   hooks/           # Git hooks moon writes from workspace.yml (never edit them; their scripts sit in scripts/)
-  tasks/           # Shared task definitions (all.yml, frontend.yml, frontend-docker.yml, php.yml, php-api-sdk.yml, php-library.yml, symfony-ci.yml, symfony-docker.yml, tag-*.yml)
+  tasks/           # Shared task definitions (frontend.yml, frontend-docker.yml, php.yml, php-api-sdk.yml, php-library.yml, symfony-ci.yml, symfony-docker.yml, typescript.yml, tag-*.yml)
 ```
 
 ## Architecture

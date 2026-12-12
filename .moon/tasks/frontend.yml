@@ -38,7 +38,8 @@ tasks:
     # Everything that changes the result, so that CI (which only runs affected
     # tasks) reruns the check. The project's ignore files are a glob because
     # most projects have neither, and a missing file input logs a warning.
-    inputs: &prettier-inputs
+    # Keep the list in sync with format-fix's.
+    inputs:
     - '**/*.{vue,ts,js,yaml,yml,json,md,html}'
     - '!**/build/'
     - '!**/dist/'
@@ -49,14 +50,29 @@ tasks:
     - /.gitignore
     - /.prettierignore
     - /prettier.config.js
+    # The Prettier version: a bump that changes the output reruns the check.
+    - /package.json
+    - /yarn.lock
   format-fix:
     # Same Prettier run as format, with --write instead of --check. It must not
     # depend on format: `moon ci :format` also runs dependents, so a --write
-    # run would race the check.
+    # run would race the check. Its inputs are format's without /package.json
+    # and /yarn.lock: the pre-commit hook runs it in every affected project,
+    # and a commit that only bumps a dependency must not run it in all of them.
     args:
     - --write
     command: *prettier
-    inputs: *prettier-inputs
+    inputs:
+    - '**/*.{vue,ts,js,yaml,yml,json,md,html}'
+    - '!**/build/'
+    - '!**/dist/'
+    - '!**/playwright-report/'
+    - '!**/vendor/'
+    - '!**/.vite-ssg-temp/'
+    - '.{gitignore,prettierignore}'
+    - /.gitignore
+    - /.prettierignore
+    - /prettier.config.js
     # Never cached: the fixes are edits to the inputs, which a cache hit can't
     # replay. Once those edits are discarded, the files hash as they did before
     # the last run, and moon would skip the task instead of fixing them again.
@@ -76,9 +92,10 @@ tasks:
     # tasks) reruns the check. The Tailwind rules load the design system from
     # libs/css/core (cssConfigPath in eslint.config.js): one of them reports
     # errors, and ESLint crashes if the stylesheets don't load. typecheck's own
-    # inputs are included (.tsx, /tsconfig.options.json): `moon ci :lint` only
-    # runs typecheck when lint itself is affected.
-    inputs: &eslint-inputs
+    # inputs are included (.tsx, /tsconfig.options.json, the dependencies'):
+    # `moon ci :lint` only runs typecheck when lint itself is affected. Keep
+    # the list in sync with lint-fix's.
+    inputs:
     - '**/*.{vue,ts,tsx,js,yaml,yml,json,md}'
     - '!**/build/'
     - '!**/dist/'
@@ -88,15 +105,31 @@ tasks:
     - /eslint.config.js
     - /libs/css/core/**/*.css
     - /tsconfig.options.json
+    # The libraries the project uses, and the tool versions (see typecheck).
+    - project://^
+    - /package.json
+    - /yarn.lock
   lint-fix:
     # Same ESLint run as lint, with --fix, and never cached, like format-fix.
     # It must not depend on lint: `moon ci :lint` also runs dependents, so CI
     # would run the fixer on the checkout too, with nothing ordering it after
-    # the check.
+    # the check. Its inputs are lint's without the dependencies' (project://^,
+    # /package.json, /yarn.lock): it only rewrites the project's own files, and
+    # the pre-commit hook runs it in every affected project, so a commit to a
+    # library must not rewrite the projects that use it.
     args:
     - --fix
     command: *eslint
-    inputs: *eslint-inputs
+    inputs:
+    - '**/*.{vue,ts,tsx,js,yaml,yml,json,md}'
+    - '!**/build/'
+    - '!**/dist/'
+    - '!**/vendor/'
+    - '!**/playwright-report/'
+    - '!**/.vite-ssg-temp/'
+    - /eslint.config.js
+    - /libs/css/core/**/*.css
+    - /tsconfig.options.json
     options:
       cache: false
   test:
@@ -111,10 +144,33 @@ tasks:
     - '!**/vendor/'
     - '!**/playwright-report/'
     - '!**/.vite-ssg-temp/'
+    # The libraries the project uses, and the tool versions (see typecheck).
+    # The direct dependencies only: test has no ^:changed chain, so a change
+    # to typescript-utils alone does not rerun espace-app's tests.
+    - project://^
+    - /package.json
+    - /yarn.lock
   typecheck:
     command:
     - vue-tsc
     - --build
+    # A change to a library reruns the check of the projects that use it:
+    # vue-tsc --build follows the tsconfig references (synced from dependsOn),
+    # so a consumer re-checks the library against its real usage.
+    # - project://^ (inputs): the files of the direct dependencies. moon 2.6
+    #   does not follow it further: a change to typescript-utils alone does not
+    #   make espace-app:typecheck affected.
+    # - ^:changed (deps, typescript.yml): the transitive part. Every TypeScript
+    #   project has it, so the chain also goes through the libraries without a
+    #   typecheck (no `stack: frontend`). moon ci follows it only with
+    #   `--include-relations --downstream deep`, as the QG's Lint job runs.
+    # - ^:typecheck (deps): the dependencies that have a typecheck run theirs
+    #   first, and the consumer's vue-tsc --build reuses their output. A
+    #   dependency without the task is skipped.
+    # /package.json and /yarn.lock: a dependency bump reruns it too.
+    deps:
+    - ^:typecheck
+    - ^:changed
     inputs:
     - '**/*.{vue,ts,tsx,json}'
     - tsconfig.json
@@ -124,5 +180,8 @@ tasks:
     - '!**/vendor/'
     - '!**/playwright-report/'
     - '!**/.vite-ssg-temp/'
+    - project://^
+    - /package.json
+    - /yarn.lock
 inheritedBy:
   stack: frontend
