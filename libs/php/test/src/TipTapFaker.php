@@ -1,17 +1,26 @@
 <?php
 
-namespace Lychen\UtilTiptap\Service;
+namespace Lychen\Test;
 
 use function Zenstruck\Foundry\faker;
 
+/**
+ * Random Tiptap JSON documents (one paragraph of text, or null) for the factories and tests.
+ */
 class TipTapFaker
 {
+    /**
+     * @return array<string, mixed>|null
+     */
     public static function randomContent(): ?array
     {
         return faker()->boolean() ? TipTapFaker::sentences() : TipTapFaker::paragraphs();
     }
 
-    public static function sentences($min = 1, $max = 3, $random = true): ?array
+    /**
+     * @return array<string, mixed>|null
+     */
+    public static function sentences(int $min = 1, int $max = 3, bool $random = true): ?array
     {
         return (!$random || faker()->boolean(70)) ? [
             'type' => 'doc',
@@ -29,7 +38,10 @@ class TipTapFaker
         ] : null;
     }
 
-    public static function paragraphs($min = 1, $max = 3, $random = true): ?array
+    /**
+     * @return array<string, mixed>|null
+     */
+    public static function paragraphs(int $min = 1, int $max = 3, bool $random = true): ?array
     {
         return (!$random || faker()->boolean(70)) ? [
             'type' => 'doc',

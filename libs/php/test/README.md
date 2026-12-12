@@ -1,6 +1,7 @@
 # lychen/test
 
-The PHPUnit base classes every Lychen API's functional and security tests build on.
+The test tooling every Lychen API builds on: the PHPUnit base classes of its functional
+and security tests, and the data helpers of its Foundry factories.
 
 - `Lychen\Test\AbstractApiTestCase`: API Platform's `ApiTestCase` with a database reset
   per test (Foundry's `#[ResetDatabase]`), Foundry factories, the Messenger test transports
@@ -10,12 +11,15 @@ The PHPUnit base classes every Lychen API's functional and security tests build 
   reloads the managed entity so the authenticated user takes part in Doctrine's identity
   map, `patch()` sends a JSON merge patch and `addMock()` replaces a service of the test
   container.
+- `Lychen\Test\TipTapFaker`: random Tiptap JSON documents (a paragraph of fake text, or
+  null) for the rich-text fields of an API's Foundry factories and tests.
 
 ## Wiring an API
 
-1. `composer.json`: require `"lychen/test": "*"` in `require-dev` and add it to the
-   `versions` of the `../packages/*` path repository, then `composer update lychen/test`.
-2. `moon.yml`: add `lychen-php-test` to `dependsOn`.
+1. `moon.yml`: add `lychen-php-test` to `dependsOn` with `scope: development`. Moon's
+   sync writes it to `require-dev` and to the `versions` of the `../packages/*` path
+   repository of `composer.json`.
+2. Run the `composer update lychen/test` the sync prints, to add it to `composer.lock`.
 3. `.env.test`: `KERNEL_BROWSER_CLASS=Lychen\Test\TestBrowser` (Zenstruck reads it to
    instantiate the browser; `browser()` refuses any other class).
 4. `phpunit.xml.dist`: register DAMA's, Zenstruck Browser's and Foundry's extensions
@@ -26,5 +30,6 @@ The PHPUnit base classes every Lychen API's functional and security tests build 
 5. Tests extend `Lychen\Test\AbstractApiTestCase`, or an API-level subclass of it that
    adds the API's own test traits.
 
-Locally, changes to this library reach an API only after `composer reinstall lychen/test`
-in it: the path repository mirrors the files rather than symlinking them.
+The APIs install it as a link (`symlink: true` on the path repository), and their dev
+container mounts `libs/php` at `/packages`: a change to this library is live in them at
+once, with no `composer reinstall`.

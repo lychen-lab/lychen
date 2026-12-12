@@ -152,9 +152,6 @@
     "lychen/api": {
         "version": "0.0.0"
     },
-    "lychen/core": {
-        "version": "0.0.0"
-    },
     "lychen/event-bus": {
         "version": "0.0.0"
     },

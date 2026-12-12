@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4ba653a6a8a925e6809d8b5a6654cf80",
+    "content-hash": "589c56a87f044140d92642c0f80950f8",
     "packages": [
         {
             "name": "api-platform/core",
@@ -1999,7 +1999,7 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/api",
-                "reference": "63d1d994038b8d9a922efd6f7112022d5d4daa25"
+                "reference": "4eb427d9d8ddffdb008e9159daba85f049e4197b"
             },
             "require": {
                 "api-platform/core": "^5.0",
@@ -2039,45 +2039,12 @@
             }
         },
         {
-            "name": "lychen/core",
-            "version": "0.0.0",
-            "dist": {
-                "type": "path",
-                "url": "../packages/core",
-                "reference": "8ccb1a399d2e062e69be25f82ea5103d3939b58f"
-            },
-            "require": {
-                "php": "^8.4"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "Lychen\\CoreBundle\\": "src/"
-                }
-            },
-            "archive": {
-                "exclude": [
-                    "/moon.yml"
-                ]
-            },
-            "authors": [
-                {
-                    "name": "Lychen",
-                    "email": "bonjour@lychen.org"
-                }
-            ],
-            "transport-options": {
-                "symlink": true,
-                "relative": true
-            }
-        },
-        {
             "name": "lychen/event-bus",
             "version": "0.0.0",
             "dist": {
                 "type": "path",
                 "url": "../packages/event-bus",
-                "reference": "bd14e07baf8bbdbfcd3b154635d0fadabe843631"
+                "reference": "c4664de67511bbe1208284933765b0bb909d143e"
             },
             "require": {
                 "doctrine/dbal": "^4.1",
@@ -2126,7 +2093,7 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/model",
-                "reference": "7e2539a4e4bcef8a04e5e9b339f0497f1ba8d8b2"
+                "reference": "d2059fa0fe4cee2852bee4f7f35510edf195c534"
             },
             "require": {
                 "api-platform/core": "^4.1 || ^5.0",
@@ -2162,7 +2129,7 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/zitadel",
-                "reference": "e5a5ff72c1398c56ab6b90efb359b1bfaa733c0e"
+                "reference": "f4ceb61421e51bd8d6d3bec78fa88130728af089"
             },
             "require": {
                 "symfony/dependency-injection": "^7.4 || ^8.0",
@@ -10537,7 +10504,7 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/fixtures",
-                "reference": "26cbd29d64086dd2e80abb7974b1546e8a165221"
+                "reference": "a06a674cca4b49caccd9763b395f35985d9f8a53"
             },
             "require": {
                 "php": "^8.4"
@@ -10571,7 +10538,7 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/test",
-                "reference": "7421329f94a283b18c36a8c1ab5437e9c0ed7342"
+                "reference": "720005c9f6498ed941f84f55f21859950207db11"
             },
             "require": {
                 "api-platform/core": "^5.0",
@@ -10600,7 +10567,7 @@
                     "email": "bonjour@lychen.org"
                 }
             ],
-            "description": "Shared PHPUnit base classes of the Lychen APIs' functional and security tests",
+            "description": "Shared test tooling of the Lychen APIs: PHPUnit base classes and Foundry data helpers",
             "transport-options": {
                 "symlink": true,
                 "relative": true
