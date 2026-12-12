@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ff461134f1cd110f71d0569aae145f24",
+    "content-hash": "56cf96e318716efb90f2334d0349ec2c",
     "packages": [
         {
             "name": "api-platform/core",
@@ -2743,7 +2743,7 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/api",
-                "reference": "a005ef4ef6a38719718cd16be54617219bebe6d6"
+                "reference": "8c242f226c871fd2f7cd3db0918fe556e1bfce2a"
             },
             "require": {
                 "api-platform/core": "^5.0",
@@ -2783,12 +2783,52 @@
             }
         },
         {
+            "name": "lychen/config",
+            "version": "0.0.0",
+            "dist": {
+                "type": "path",
+                "url": "../packages/config",
+                "reference": "930c653d3db246e5afab776a9d376d3c2120114d"
+            },
+            "require": {
+                "php": "^8.4",
+                "symfony/dependency-injection": "^7.4 || ^8.0",
+                "symfony/http-kernel": "^7.4 || ^8.0",
+                "symfony/routing": "^7.4 || ^8.0"
+            },
+            "conflict": {
+                "symfony/mercure-bundle": "<0.6"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Lychen\\Config\\": "src/"
+                }
+            },
+            "archive": {
+                "exclude": [
+                    "/moon.yml"
+                ]
+            },
+            "authors": [
+                {
+                    "name": "Lychen",
+                    "email": "bonjour@lychen.org"
+                }
+            ],
+            "description": "Shared Symfony configuration of the Lychen APIs",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
             "name": "lychen/event-bus",
             "version": "0.0.0",
             "dist": {
                 "type": "path",
                 "url": "../packages/event-bus",
-                "reference": "a0b7b72ad0550048880b631c7e5e4a3019954455"
+                "reference": "6429919af287d351ff0203dcdc180eff90964339"
             },
             "require": {
                 "doctrine/dbal": "^4.1",
@@ -2837,7 +2877,7 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/flora-api-sdk",
-                "reference": "42c8485d392cf0d8d0d8db4ec3d3c485f4c7fe50"
+                "reference": "eaba020381d0b25c1d0af3d11af826d01ec2c8c1"
             },
             "require": {
                 "jane-php/json-schema-runtime": "^8.1",
@@ -2876,7 +2916,7 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/model",
-                "reference": "89d361e3a0d778cda02407ae821318275f6a375e"
+                "reference": "b1b98702fe9166e27f414b8cd8a04248fd779e62"
             },
             "require": {
                 "api-platform/core": "^4.1 || ^5.0",
@@ -2912,7 +2952,7 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/zitadel",
-                "reference": "2d7cf2f7a2701d2d977fac50b49b11f15f6625db"
+                "reference": "7abfef1f1f53d873cce9e7908370d80d73cd8475"
             },
             "require": {
                 "symfony/dependency-injection": "^7.4 || ^8.0",
@@ -11522,7 +11562,7 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/fixtures",
-                "reference": "7b0721e46de322e4f49bfbcbc897103cf3e172db"
+                "reference": "45d84f1cd8145400585836233d6aac89ca8bd1b9"
             },
             "require": {
                 "php": "^8.4"
@@ -11556,7 +11596,7 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/test",
-                "reference": "f364fd606ff59bfc38b834b0c550b4a019cf127b"
+                "reference": "0bb89baed431cabde7097effd3c40cebb677e74e"
             },
             "require": {
                 "api-platform/core": "^5.0",

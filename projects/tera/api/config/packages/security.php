@@ -4,16 +4,12 @@ declare(strict_types=1);
 
 use App\Security\Authenticator\LandApiKeyAuthenticator;
 use App\Security\Authenticator\PersonApiKeyAuthenticator;
-use Lychen\UtilZitadelBundle\Authenticator\ZitadelUserAuthenticator;
-use Lychen\UtilZitadelBundle\UserProvider\ZitadelUserProvider;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 
 return static function (ContainerConfigurator $containerConfigurator): void {
+    $containerConfigurator->import('@LychenConfig/config/packages/security.php');
+
     $containerConfigurator->extension('security', [
-        'access_decision_manager' => [
-            'strategy' => 'unanimous',
-            'allow_if_all_abstain' => false,
-        ],
         'access_control' => [
             [
                 'path' => '^/api/docs',
@@ -25,25 +21,26 @@ return static function (ContainerConfigurator $containerConfigurator): void {
             ],
         ],
         'firewalls' => [
-            'dev' => [
-                'pattern' => '^/(_(profiler|wdt)|css|images|js)/',
-                'security' => false,
-            ],
             'main' => [
                 'custom_authenticators' => [
-                    ZitadelUserAuthenticator::class,
                     PersonApiKeyAuthenticator::class,
                     LandApiKeyAuthenticator::class,
                 ],
-                'lazy' => true,
-                'pattern' => '^/',
-                'provider' => 'all_users',
-                'stateless' => true,
+                // The API keys' providers must be asked before Zitadel's, which sends
+                // any identifier to Zitadel's userinfo as an access token: on an API
+                // key's jti that fails with an HTTP error, not a UserNotFoundException,
+                // so the chain would stop there. The shared `all_users` chain starts with
+                // Zitadel's and an API's providers can only follow it: the firewall uses
+                // tera's own chain instead.
+                'provider' => 'tera_users',
             ],
         ],
         'providers' => [
-            'zitadel_user_provider' => [
-                'id' => ZitadelUserProvider::class,
+            'land_api_key' => [
+                'entity' => [
+                    'class' => 'App\Entity\LandApiKey',
+                    'property' => 'jti',
+                ],
             ],
             'person_api_key' => [
                 'entity' => [
@@ -51,13 +48,7 @@ return static function (ContainerConfigurator $containerConfigurator): void {
                     'property' => 'jti',
                 ],
             ],
-            'land_api_key' => [
-                'entity' => [
-                    'class' => 'App\Entity\LandApiKey',
-                    'property' => 'jti',
-                ],
-            ],
-            'all_users' => [
+            'tera_users' => [
                 'chain' => [
                     'providers' => [
                         'land_api_key',

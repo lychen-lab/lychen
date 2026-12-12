@@ -9,8 +9,10 @@ use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigura
 
 // No access_control here: SecurityBundle only accepts it from a single config, so each
 // API declares its own rules. No firewall can be added after these either: an API adds
-// its authenticators to `main` and its providers to `all_users`, which are lists and get
-// appended after the Zitadel ones.
+// its authenticators to `main`, a list appended after Zitadel's. Its own user providers
+// cannot go in `all_users`: they would follow Zitadel's, which fails on any identifier
+// that is not a Zitadel access token. An API with providers declares its own chain,
+// Zitadel's last, and sets it as `main`'s provider (README, "What stays in the API").
 return static function (ContainerConfigurator $containerConfigurator): void {
     $containerConfigurator->extension('security', [
         'access_decision_manager' => [
