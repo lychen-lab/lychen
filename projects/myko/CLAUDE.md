@@ -184,7 +184,13 @@ M01, M02…), mostly by a night agent that merges its own PRs. To keep that safe
   `node .github/scripts/agent-scope.mjs projects/myko/agent-scope.json origin/main`.
 - The check sees paths and removed lines, not what a line says: a `yarn.lock` change still comes
   only from new Myko workspaces or new dependencies, and a line added to a shared file is a Myko
-  line (a reference, a subscription).
+  line (a reference, a subscription). Once merged, a `yarn.lock` change redeploys every deployed
+  frontend, those of the other products included.
+- A new npm dependency stays within the scope in two cases: the package is already in the
+  `catalog` of the root `.yarnrc.yml` (write `"<package>": "catalog:"`), or the workspace that
+  adds it is the only one of the monorepo to declare it (write its range). Otherwise
+  `workspace-checks:lint` requires a catalog line in `.yarnrc.yml`, outside the scope: leave the
+  PR open for Nathan.
 - Any other change to existing shared code (components-core, api-client, PHP libraries, other
   products, CI) or to `agent-scope.json` is left as an open PR for Nathan's review: never merge a
   PR whose scope check fails.

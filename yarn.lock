@@ -2316,7 +2316,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@lychen/css-core@workspace:libs/css/core"
   dependencies:
-    tailwindcss: "npm:^4.3.5"
+    tailwindcss: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2335,14 +2335,14 @@ __metadata:
     "@lychen/vue-i18n": "workspace:*"
     "@lychen/vue-icons": "workspace:*"
     "@lychen/vue-zitadel": "workspace:*"
-    "@tanstack/vue-query": "npm:^5.108.7"
-    "@vite-pwa/assets-generator": "npm:^2.0.0"
-    "@vitejs/plugin-vue": "npm:^6.1.1"
-    "@vueuse/core": "npm:^15.1.0"
-    tailwindcss: "npm:^4.3.5"
-    vite: "npm:^8.4.2"
-    vue: "npm:^3.5.47"
-    vue-router: "npm:^5.6.1"
+    "@tanstack/vue-query": "catalog:"
+    "@vite-pwa/assets-generator": "catalog:"
+    "@vitejs/plugin-vue": "catalog:"
+    "@vueuse/core": "catalog:"
+    tailwindcss: "catalog:"
+    vite: "catalog:"
+    vue: "catalog:"
+    vue-router: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2360,13 +2360,13 @@ __metadata:
     "@lychen/vue-icons": "workspace:*"
     "@lychen/vue-layouts": "workspace:*"
     "@lychen/vue-unhead-composables": "workspace:*"
-    "@unhead/schema-org": "npm:^3.5.5"
-    "@unhead/vue": "npm:^3.5.5"
-    unhead: "npm:^3.5.5"
-    vite: "npm:^8.4.2"
-    vite-ssg: "npm:^28.3.0"
-    vue: "npm:^3.5.47"
-    vue-router: "npm:^5.6.1"
+    "@unhead/schema-org": "catalog:"
+    "@unhead/vue": "catalog:"
+    unhead: "catalog:"
+    vite: "catalog:"
+    vite-ssg: "catalog:"
+    vue: "catalog:"
+    vue-router: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2393,14 +2393,14 @@ __metadata:
     "@lychen/vue-myko": "workspace:*"
     "@lychen/vue-myko-api": "workspace:*"
     "@lychen/vue-zitadel": "workspace:*"
-    "@tanstack/vue-query": "npm:^5.108.7"
-    "@vite-pwa/assets-generator": "npm:^2.0.0"
-    "@vitejs/plugin-vue": "npm:^6.1.1"
-    "@vueuse/core": "npm:^15.1.0"
-    tailwindcss: "npm:^4.3.5"
-    vite: "npm:^8.4.2"
-    vue: "npm:^3.5.47"
-    vue-router: "npm:^5.6.1"
+    "@tanstack/vue-query": "catalog:"
+    "@vite-pwa/assets-generator": "catalog:"
+    "@vitejs/plugin-vue": "catalog:"
+    "@vueuse/core": "catalog:"
+    tailwindcss: "catalog:"
+    vite: "catalog:"
+    vue: "catalog:"
+    vue-router: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2409,7 +2409,7 @@ __metadata:
   resolution: "@lychen/myko-tests-e2e@workspace:projects/myko/tests-e2e"
   dependencies:
     "@lychen/myko-app": "workspace:*"
-    "@playwright/test": "npm:^1.65.2"
+    "@playwright/test": "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2429,13 +2429,13 @@ __metadata:
     "@lychen/vue-icons": "workspace:*"
     "@lychen/vue-layouts": "workspace:*"
     "@lychen/vue-unhead-composables": "workspace:*"
-    "@unhead/schema-org": "npm:^3.5.5"
-    "@unhead/vue": "npm:^3.5.5"
-    unhead: "npm:^3.5.5"
-    vite: "npm:^8.4.2"
-    vite-ssg: "npm:^28.3.0"
-    vue: "npm:^3.5.47"
-    vue-router: "npm:^5.6.1"
+    "@unhead/schema-org": "catalog:"
+    "@unhead/vue": "catalog:"
+    unhead: "catalog:"
+    vite: "catalog:"
+    vite-ssg: "catalog:"
+    vue: "catalog:"
+    vue-router: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2451,19 +2451,19 @@ __metadata:
     "@storybook/addon-docs": "npm:^10.6.10"
     "@storybook/vue3": "npm:^10.6.10"
     "@storybook/vue3-vite": "npm:^10.6.10"
-    "@tailwindcss/vite": "npm:^4.3.5"
-    "@types/node": "npm:^26.6.11"
-    "@vitejs/plugin-vue": "npm:^6.1.1"
+    "@tailwindcss/vite": "catalog:"
+    "@types/node": "catalog:"
+    "@vitejs/plugin-vue": "catalog:"
     "@vue/tsconfig": "npm:^0.9.1"
     "@vueless/storybook-dark-mode": "npm:^10.0.8"
     storybook: "npm:^10.6.10"
-    tailwindcss: "npm:^4.3.5"
-    typescript: "npm:^6.0.3"
-    vite: "npm:^8.4.2"
-    vite-plugin-mkcert: "npm:^2.1.0"
-    vue: "npm:^3.5.47"
-    vue-i18n: "npm:^11.4.27"
-    vue-tsc: "npm:^3.4.1"
+    tailwindcss: "catalog:"
+    typescript: "catalog:"
+    vite: "catalog:"
+    vite-plugin-mkcert: "catalog:"
+    vue: "catalog:"
+    vue-i18n: "catalog:"
+    vue-tsc: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2487,14 +2487,14 @@ __metadata:
     "@lychen/vue-tera": "workspace:*"
     "@lychen/vue-tera-api": "workspace:*"
     "@lychen/vue-zitadel": "workspace:*"
-    "@tanstack/vue-query": "npm:^5.108.7"
-    "@tanstack/vue-table": "npm:^9.3.1"
-    "@vite-pwa/assets-generator": "npm:^2.0.0"
-    "@vueuse/core": "npm:^15.1.0"
-    tailwindcss: "npm:^4.3.5"
-    vite: "npm:^8.4.2"
-    vue: "npm:^3.5.47"
-    vue-router: "npm:^5.6.1"
+    "@tanstack/vue-query": "catalog:"
+    "@tanstack/vue-table": "catalog:"
+    "@vite-pwa/assets-generator": "catalog:"
+    "@vueuse/core": "catalog:"
+    tailwindcss: "catalog:"
+    vite: "catalog:"
+    vue: "catalog:"
+    vue-router: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2504,9 +2504,9 @@ __metadata:
   dependencies:
     "@faker-js/faker": "npm:^10.6.0"
     "@lychen/tera-app": "workspace:*"
-    "@playwright/test": "npm:^1.65.2"
-    vue: "npm:^3.5.47"
-    vue-i18n: "npm:^11.4.27"
+    "@playwright/test": "catalog:"
+    vue: "catalog:"
+    vue-i18n: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2527,13 +2527,13 @@ __metadata:
     "@lychen/vue-layouts": "workspace:*"
     "@lychen/vue-tera": "workspace:*"
     "@lychen/vue-unhead-composables": "workspace:*"
-    "@unhead/schema-org": "npm:^3.5.5"
-    "@unhead/vue": "npm:^3.5.5"
-    unhead: "npm:^3.5.5"
-    vite: "npm:^8.4.2"
-    vite-ssg: "npm:^28.3.0"
-    vue: "npm:^3.5.47"
-    vue-router: "npm:^5.6.1"
+    "@unhead/schema-org": "catalog:"
+    "@unhead/vue": "catalog:"
+    unhead: "catalog:"
+    vite: "catalog:"
+    vite-ssg: "catalog:"
+    vue: "catalog:"
+    vue-router: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2556,7 +2556,7 @@ __metadata:
   resolution: "@lychen/typescript-api-sdk-config@workspace:libs/typescript/api-sdk-config"
   dependencies:
     "@hey-api/openapi-ts": "npm:0.99.0"
-    typescript: "npm:^6.0.3"
+    typescript: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2579,7 +2579,7 @@ __metadata:
   resolution: "@lychen/typescript-espace-api-sdk@workspace:libs/typescript/espace-api-sdk"
   dependencies:
     "@lychen/typescript-api-sdk-config": "workspace:*"
-    typescript: "npm:^6.0.3"
+    typescript: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2594,7 +2594,7 @@ __metadata:
   resolution: "@lychen/typescript-flora-api-sdk@workspace:libs/typescript/flora-api-sdk"
   dependencies:
     "@lychen/typescript-api-sdk-config": "workspace:*"
-    typescript: "npm:^6.0.3"
+    typescript: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2611,7 +2611,7 @@ __metadata:
   resolution: "@lychen/typescript-myko-api-sdk@workspace:libs/typescript/myko-api-sdk"
   dependencies:
     "@lychen/typescript-api-sdk-config": "workspace:*"
-    typescript: "npm:^6.0.3"
+    typescript: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2631,7 +2631,7 @@ __metadata:
   resolution: "@lychen/typescript-tera-api-sdk@workspace:libs/typescript/tera-api-sdk"
   dependencies:
     "@lychen/typescript-api-sdk-config": "workspace:*"
-    typescript: "npm:^6.0.3"
+    typescript: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2648,8 +2648,8 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@lychen/typescript-utils@workspace:libs/typescript/utils"
   dependencies:
-    clsx: "npm:^2.1.1"
-    tailwind-merge: "npm:^3.7.3"
+    clsx: "catalog:"
+    tailwind-merge: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2657,14 +2657,14 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@lychen/vite-pwa@workspace:libs/vite/pwa"
   dependencies:
-    "@tailwindcss/vite": "npm:^4.3.5"
-    "@vitejs/plugin-vue": "npm:^6.1.1"
-    vite: "npm:^8.4.2"
-    vite-plugin-env-runtime: "npm:^0.3.7"
-    vite-plugin-mkcert: "npm:^2.1.0"
+    "@tailwindcss/vite": "catalog:"
+    "@vitejs/plugin-vue": "catalog:"
+    vite: "catalog:"
+    vite-plugin-env-runtime: "catalog:"
+    vite-plugin-mkcert: "catalog:"
     vite-plugin-pwa: "npm:^2.0.0"
-    vite-plugin-vue-devtools: "npm:^8.2.1"
-    vue: "npm:^3.5.47"
+    vite-plugin-vue-devtools: "catalog:"
+    vue: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2674,17 +2674,17 @@ __metadata:
   dependencies:
     "@lychen/vue-i18n": "workspace:*"
     "@lychen/vue-router-configs": "workspace:*"
-    "@tailwindcss/vite": "npm:^4.3.5"
-    "@unhead/vue": "npm:^3.5.5"
-    "@vitejs/plugin-vue": "npm:^6.1.1"
-    vite: "npm:^8.4.2"
-    vite-plugin-env-runtime: "npm:^0.3.7"
-    vite-plugin-mkcert: "npm:^2.1.0"
-    vite-plugin-vue-devtools: "npm:^8.2.1"
-    vite-ssg: "npm:^28.3.0"
+    "@tailwindcss/vite": "catalog:"
+    "@unhead/vue": "catalog:"
+    "@vitejs/plugin-vue": "catalog:"
+    vite: "catalog:"
+    vite-plugin-env-runtime: "catalog:"
+    vite-plugin-mkcert: "catalog:"
+    vite-plugin-vue-devtools: "catalog:"
+    vite-ssg: "catalog:"
     vite-ssg-sitemap: "npm:^0.11.1"
-    vue: "npm:^3.5.47"
-    vue-router: "npm:^5.6.1"
+    vue: "catalog:"
+    vue-router: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2692,9 +2692,9 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@lychen/vue-api-query@workspace:libs/vue/api-query"
   dependencies:
-    "@tanstack/vue-query": "npm:^5.108.7"
+    "@tanstack/vue-query": "catalog:"
     eventsource: "npm:^5.1.7"
-    vue: "npm:^3.5.47"
+    vue: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2707,7 +2707,7 @@ __metadata:
     "@lychen/vue-components-core": "workspace:*"
     "@lychen/vue-components-extra": "workspace:*"
     "@lychen/vue-i18n": "workspace:*"
-    vue: "npm:^3.5.47"
+    vue: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2717,8 +2717,8 @@ __metadata:
   dependencies:
     "@lychen/vue-components-core": "workspace:*"
     "@lychen/vue-icons": "workspace:*"
-    "@vueuse/core": "npm:^15.1.0"
-    vue: "npm:^3.5.47"
+    "@vueuse/core": "catalog:"
+    vue: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2731,11 +2731,11 @@ __metadata:
     "@lychen/vue-components-core": "workspace:*"
     "@lychen/vue-i18n": "workspace:*"
     "@lychen/vue-icons": "workspace:*"
-    "@vueuse/core": "npm:^15.1.0"
-    class-variance-authority: "npm:^0.7.1"
-    reka-ui: "npm:^2.12.0"
-    vue: "npm:^3.5.47"
-    zod: "npm:^4.6.7"
+    "@vueuse/core": "catalog:"
+    class-variance-authority: "catalog:"
+    reka-ui: "catalog:"
+    vue: "catalog:"
+    zod: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2743,21 +2743,21 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@lychen/vue-components-core@workspace:libs/vue/components-core"
   dependencies:
-    "@internationalized/date": "npm:^3.12.4"
+    "@internationalized/date": "catalog:"
     "@lychen/typescript-utils": "workspace:*"
     "@lychen/vue-icons": "workspace:*"
-    "@tanstack/vue-form": "npm:^1.33.6"
-    "@vueuse/core": "npm:^15.1.0"
-    class-variance-authority: "npm:^0.7.1"
-    clsx: "npm:^2.1.1"
+    "@tanstack/vue-form": "catalog:"
+    "@vueuse/core": "catalog:"
+    class-variance-authority: "catalog:"
+    clsx: "catalog:"
     embla-carousel-vue: "npm:^8.6.0"
-    reka-ui: "npm:^2.12.0"
-    tailwind-merge: "npm:^3.7.3"
-    tailwindcss: "npm:^4.3.5"
+    reka-ui: "catalog:"
+    tailwind-merge: "catalog:"
+    tailwindcss: "catalog:"
     vaul-vue: "npm:^0.4.1"
-    vue: "npm:^3.5.47"
-    vue-router: "npm:^5.6.1"
-    zod: "npm:^4.6.7"
+    vue: "catalog:"
+    vue-router: "catalog:"
+    zod: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2767,11 +2767,11 @@ __metadata:
   dependencies:
     "@lychen/typescript-utils": "workspace:*"
     "@lychen/vue-components-core": "workspace:*"
-    "@tanstack/vue-table": "npm:^9.3.1"
-    "@vueuse/core": "npm:^15.1.0"
-    class-variance-authority: "npm:^0.7.1"
-    reka-ui: "npm:^2.12.0"
-    vue: "npm:^3.5.47"
+    "@tanstack/vue-table": "catalog:"
+    "@vueuse/core": "catalog:"
+    class-variance-authority: "catalog:"
+    reka-ui: "catalog:"
+    vue: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2789,12 +2789,12 @@ __metadata:
     "@lychen/vue-i18n": "workspace:*"
     "@lychen/vue-icons": "workspace:*"
     "@lychen/vue-unhead-composables": "workspace:*"
-    "@vueuse/core": "npm:^15.1.0"
-    class-variance-authority: "npm:^0.7.1"
-    reka-ui: "npm:^2.12.0"
-    vue: "npm:^3.5.47"
-    vue-i18n: "npm:^11.4.27"
-    vue-router: "npm:^5.6.1"
+    "@vueuse/core": "catalog:"
+    class-variance-authority: "catalog:"
+    reka-ui: "catalog:"
+    vue: "catalog:"
+    vue-i18n: "catalog:"
+    vue-router: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2803,7 +2803,7 @@ __metadata:
   resolution: "@lychen/vue-drawio@workspace:libs/vue/drawio"
   dependencies:
     "@lychen/vue-i18n": "workspace:*"
-    vue: "npm:^3.5.47"
+    vue: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2816,8 +2816,8 @@ __metadata:
     "@lychen/typescript-espace-api-sdk": "workspace:*"
     "@lychen/typescript-front-model-business": "workspace:*"
     "@lychen/vue-api-query": "workspace:*"
-    "@tanstack/vue-query": "npm:^5.108.7"
-    vue: "npm:^3.5.47"
+    "@tanstack/vue-query": "catalog:"
+    vue: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2829,7 +2829,7 @@ __metadata:
     "@lychen/vue-components-core": "workspace:*"
     "@lychen/vue-i18n": "workspace:*"
     "@lychen/vue-icons": "workspace:*"
-    vue: "npm:^3.5.47"
+    vue: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2842,8 +2842,8 @@ __metadata:
     "@lychen/typescript-flora-api-sdk": "workspace:*"
     "@lychen/typescript-front-model-business": "workspace:*"
     "@lychen/vue-api-query": "workspace:*"
-    "@tanstack/vue-query": "npm:^5.108.7"
-    vue: "npm:^3.5.47"
+    "@tanstack/vue-query": "catalog:"
+    vue: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2852,9 +2852,9 @@ __metadata:
   resolution: "@lychen/vue-i18n@workspace:libs/vue/i18n"
   dependencies:
     "@intlify/core-base": "npm:^11.4.27"
-    vue: "npm:^3.5.47"
-    vue-i18n: "npm:^11.4.27"
-    vue-router: "npm:^5.6.1"
+    vue: "catalog:"
+    vue-i18n: "catalog:"
+    vue-router: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2862,8 +2862,8 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@lychen/vue-icons@workspace:libs/vue/icons"
   dependencies:
-    "@lucide/vue": "npm:^1.89.0"
-    vue: "npm:^3.5.47"
+    "@lucide/vue": "catalog:"
+    vue: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2881,9 +2881,9 @@ __metadata:
     "@lychen/vue-components-extra": "workspace:*"
     "@lychen/vue-components-website": "workspace:*"
     "@lychen/vue-icons": "workspace:*"
-    "@vueuse/core": "npm:^15.1.0"
-    vue: "npm:^3.5.47"
-    vue-router: "npm:^5.6.1"
+    "@vueuse/core": "catalog:"
+    vue: "catalog:"
+    vue-router: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2897,8 +2897,8 @@ __metadata:
     "@lychen/typescript-myko": "workspace:*"
     "@lychen/typescript-myko-api-sdk": "workspace:*"
     "@lychen/vue-api-query": "workspace:*"
-    "@tanstack/vue-query": "npm:^5.108.7"
-    vue: "npm:^3.5.47"
+    "@tanstack/vue-query": "catalog:"
+    vue: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2906,17 +2906,17 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@lychen/vue-myko@workspace:libs/vue/myko"
   dependencies:
-    "@lucide/vue": "npm:^1.89.0"
+    "@lucide/vue": "catalog:"
     "@lychen/typescript-front-model-business": "workspace:*"
     "@lychen/typescript-myko": "workspace:*"
     "@lychen/vue-components-core": "workspace:*"
     "@lychen/vue-i18n": "workspace:*"
-    "@tanstack/vue-form": "npm:^1.33.6"
-    "@vitejs/plugin-vue": "npm:^6.1.1"
-    vite: "npm:^8.4.2"
-    vue: "npm:^3.5.47"
-    vue-i18n: "npm:^11.4.27"
-    zod: "npm:^4.6.7"
+    "@tanstack/vue-form": "catalog:"
+    "@vitejs/plugin-vue": "catalog:"
+    vite: "catalog:"
+    vue: "catalog:"
+    vue-i18n: "catalog:"
+    zod: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2924,8 +2924,8 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@lychen/vue-router-configs@workspace:libs/vue/router/configs"
   dependencies:
-    vue: "npm:^3.5.47"
-    vue-router: "npm:^5.6.1"
+    vue: "catalog:"
+    vue-router: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2934,7 +2934,7 @@ __metadata:
   resolution: "@lychen/vue-sustainable-development-goals@workspace:libs/vue/sustainable-development-goals"
   dependencies:
     "@lychen/vue-i18n": "workspace:*"
-    vue: "npm:^3.5.47"
+    vue: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2947,8 +2947,8 @@ __metadata:
     "@lychen/typescript-front-model-business": "workspace:*"
     "@lychen/typescript-tera-api-sdk": "workspace:*"
     "@lychen/vue-api-query": "workspace:*"
-    "@tanstack/vue-query": "npm:^5.108.7"
-    vue: "npm:^3.5.47"
+    "@tanstack/vue-query": "catalog:"
+    vue: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2956,7 +2956,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@lychen/vue-tera@workspace:libs/vue/tera"
   dependencies:
-    "@internationalized/date": "npm:^3.12.4"
+    "@internationalized/date": "catalog:"
     "@lychen/typescript-front-model-business": "workspace:*"
     "@lychen/typescript-tera-api-sdk": "workspace:*"
     "@lychen/typescript-tera-core": "workspace:*"
@@ -2967,14 +2967,14 @@ __metadata:
     "@lychen/vue-i18n": "workspace:*"
     "@lychen/vue-icons": "workspace:*"
     "@lychen/vue-tera-api": "workspace:*"
-    "@tanstack/vue-form": "npm:^1.33.6"
-    "@tanstack/vue-query": "npm:^5.108.7"
-    "@tanstack/vue-table": "npm:^9.3.1"
-    "@vueuse/core": "npm:^15.1.0"
-    reka-ui: "npm:^2.12.0"
-    vue: "npm:^3.5.47"
-    vue-router: "npm:^5.6.1"
-    zod: "npm:^4.6.7"
+    "@tanstack/vue-form": "catalog:"
+    "@tanstack/vue-query": "catalog:"
+    "@tanstack/vue-table": "catalog:"
+    "@vueuse/core": "catalog:"
+    reka-ui: "catalog:"
+    vue: "catalog:"
+    vue-router: "catalog:"
+    zod: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2983,9 +2983,9 @@ __metadata:
   resolution: "@lychen/vue-unhead-composables@workspace:libs/vue/unhead/composables"
   dependencies:
     "@lychen/vue-i18n": "workspace:*"
-    "@unhead/vue": "npm:^3.5.5"
-    vue: "npm:^3.5.47"
-    vue-router: "npm:^5.6.1"
+    "@unhead/vue": "catalog:"
+    vue: "catalog:"
+    vue-router: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2994,9 +2994,9 @@ __metadata:
   resolution: "@lychen/vue-zitadel@workspace:libs/vue/zitadel"
   dependencies:
     "@zitadel/vue": "npm:^1.1.7"
-    vue: "npm:^3.5.47"
+    vue: "catalog:"
     vue-oidc-client: "npm:^1.0.0-alpha.5"
-    vue-router: "npm:^5.6.1"
+    vue-router: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -3020,14 +3020,14 @@ __metadata:
     "@lychen/vue-layouts": "workspace:*"
     "@lychen/vue-sustainable-development-goals": "workspace:*"
     "@lychen/vue-unhead-composables": "workspace:*"
-    "@unhead/schema-org": "npm:^3.5.5"
-    "@unhead/vue": "npm:^3.5.5"
-    "@vueuse/core": "npm:^15.1.0"
-    unhead: "npm:^3.5.5"
-    vite: "npm:^8.4.2"
-    vite-ssg: "npm:^28.3.0"
-    vue: "npm:^3.5.47"
-    vue-router: "npm:^5.6.1"
+    "@unhead/schema-org": "catalog:"
+    "@unhead/vue": "catalog:"
+    "@vueuse/core": "catalog:"
+    unhead: "catalog:"
+    vite: "catalog:"
+    vite-ssg: "catalog:"
+    vue: "catalog:"
+    vue-router: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -8037,7 +8037,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"js-yaml@npm:4.3.2":
+"js-yaml@npm:^4.3.2":
   version: 4.3.2
   resolution: "js-yaml@npm:4.3.2"
   dependencies:
@@ -8461,7 +8461,7 @@ __metadata:
     "@eslint/js": "npm:^10.0.1"
     "@eslint/markdown": "npm:^9.0.0"
     "@types/eslint": "npm:^9.6.1"
-    "@types/node": "npm:^26.6.11"
+    "@types/node": "catalog:"
     eslint: "npm:^10.16.0"
     eslint-config-prettier: "npm:^10.2.0"
     eslint-plugin-check-file: "npm:^3.3.2"
@@ -8473,14 +8473,14 @@ __metadata:
     eslint-plugin-yml: "npm:^3.10.1"
     globals: "npm:^17.15.0"
     prettier: "npm:^3.10.2"
-    tailwindcss: "npm:^4.3.5"
+    tailwindcss: "catalog:"
     tsconfig-moon: "npm:^1.4.2"
-    typescript: "npm:^6.0.3"
+    typescript: "catalog:"
     typescript-eslint: "npm:^8.75.0"
-    vite: "npm:^8.4.2"
+    vite: "catalog:"
     vitest: "npm:^5.1.2"
     vue-eslint-parser: "npm:^10.5.1"
-    vue-tsc: "npm:^3.4.1"
+    vue-tsc: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -10567,7 +10567,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"sharp@npm:0.35.5":
+"sharp@npm:^0.35.5":
   version: 0.35.5
   resolution: "sharp@npm:0.35.5"
   dependencies:

@@ -23,15 +23,15 @@
     "@lychen/vue-myko": "workspace:*",
     "@lychen/vue-myko-api": "workspace:*",
     "@lychen/vue-zitadel": "workspace:*",
-    "@tanstack/vue-query": "^5.108.7",
-    "@vueuse/core": "^15.1.0",
-    "vue": "^3.5.47",
-    "vue-router": "^5.6.1"
+    "@tanstack/vue-query": "catalog:",
+    "@vueuse/core": "catalog:",
+    "vue": "catalog:",
+    "vue-router": "catalog:"
   },
   "devDependencies": {
-    "@vite-pwa/assets-generator": "^2.0.0",
-    "@vitejs/plugin-vue": "^6.1.1",
-    "tailwindcss": "^4.3.5",
-    "vite": "^8.4.2"
+    "@vite-pwa/assets-generator": "catalog:",
+    "@vitejs/plugin-vue": "catalog:",
+    "tailwindcss": "catalog:",
+    "vite": "catalog:"
   }
 }

@@ -1,9 +1,10 @@
 {
   "name": "@lychen/vue-unhead-composables",
+  "private": true,
   "dependencies": {
     "@lychen/vue-i18n": "workspace:*",
-    "@unhead/vue": "^3.5.5",
-    "vue": "^3.5.47",
-    "vue-router": "^5.6.1"
+    "@unhead/vue": "catalog:",
+    "vue": "catalog:",
+    "vue-router": "catalog:"
   }
 }

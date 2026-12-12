@@ -17,6 +17,11 @@ stack: frontend
 tasks:
   build:
     command: yarn build
+    # The project's own files (the default, which a list replaces) and yarn.lock:
+    # a bump in the Yarn catalog changes no file of the project.
+    inputs:
+      - '**/*'
+      - /yarn.lock
     options:
       cache: false
   dev:

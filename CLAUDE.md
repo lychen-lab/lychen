@@ -25,6 +25,22 @@ proto install    # Install all required toolchain versions
 default immutable mode and fails on any lockfile drift. After changing a dependency, run
 `yarn install` (moon also runs `yarn dedupe`) and commit the resulting `yarn.lock`.
 
+The root `package.json` holds only the tools that moon tasks call by bare name (eslint,
+prettier, vitest, vue-tsc), their plugins and peers, and what the root's own configs import;
+whatever a workspace's code or config imports otherwise, that workspace declares. An external
+package that two or more workspaces declare (the root included) has one range, in the `catalog`
+of `.yarnrc.yml`, and each writes `"<package>": "catalog:"`: a bump edits that line, then
+`yarn.lock`, whose change redeploys every deployed frontend (`docs/deployment.md`). Yarn
+constraints (`yarn.config.cjs`, run by the `yarn-constraints` workspace check) enforce it, with
+`workspace:*` for internal dependencies and `"private": true` and an `@lychen/*` name for every
+workspace; `yarn constraints --fix` fixes what it can. Each root `resolutions` entry is recorded
+in `yarn.config.cjs` with its advisory and when it goes: a same-major security floor, or an
+override scoped to its parent (`<parent>/<package>`) when it forces another major. The
+constraints also report a resolution that applies to nothing in `yarn.lock` and a catalog entry
+that no workspace uses: remove them. The Yarn workspaces are the listed depths only
+(`projects/*`, `projects/*/*`, `libs/*/*`, `libs/*/*/*`, `tools/*`, `.github/scripts`): a
+workspace elsewhere needs its glob.
+
 ## Key Commands
 
 All tasks run through Moon. Use `moon <project-id>:<task>` or `moon :<task>` (colon prefix) for workspace-wide tasks.
@@ -50,7 +66,7 @@ start needs `runInCI: false` itself, or a change to that project rebuilds and re
 | `dev` | `yarn dev` | `up` + mailpit, Mercure, RabbitMQ | `up` |
 | `lint` / `lint-fix` | ESLint, after `typecheck` (vue-tsc) | PHPStan, after `doctrine:schema:validate` | — |
 | `format` / `format-fix` | Prettier | php-cs-fixer (root config, Docker image) | — |
-| `audit` | Known vulnerabilities in `yarn.lock` (`yarn npm audit --recursive`), applications only: theirs covers their libraries | Known vulnerabilities in `composer.lock` (`composer audit`, Docker image) | — |
+| `audit` | Known vulnerabilities in `yarn.lock`, once for every workspace: `workspace-checks:audit` (`yarn npm audit --all --recursive`) | Known vulnerabilities in `composer.lock` (`composer audit`, Docker image) | — |
 | `build` | `yarn build` | — | — |
 | `docker-build` | Image for the runner's platform | Production image for the runner's platform | — |
 | `docker-push` | Multi-platform image, pushed to ghcr (with `IMAGE_PUSH=true`, deploy.yml only) | Multi-platform image, pushed to ghcr (same) | — |
@@ -241,7 +257,7 @@ on a task that runs PHPUnit in CI outside the QG's test matrix.
   workspace.yml    # Workspace constraints, VCS hooks
   toolchains.yml   # Node, Yarn, TypeScript, Composer settings
   hooks/           # Git hooks moon writes from workspace.yml (never edit them; their scripts sit in scripts/)
-  tasks/           # Shared task definitions (frontend.yml, frontend-application.yml, frontend-docker.yml, php.yml, php-api-sdk.yml, symfony-ci.yml, symfony-docker.yml, typescript.yml, tag-*.yml)
+  tasks/           # Shared task definitions (frontend.yml, frontend-docker.yml, php.yml, php-api-sdk.yml, symfony-ci.yml, symfony-docker.yml, typescript.yml, tag-*.yml)
 
 /.github           # GitHub configuration: workflows, their composite actions (actions/)
   /scripts         # The workflows' Node scripts (moon project github-scripts: Myko's scope check, linted and formatted like any JS project)
@@ -521,8 +537,8 @@ endpoint/area-activity/get-area-activities/   endpoint/area-activity/create-area
   the tsconfig references from `dependsOn` (moon 2.6 does not write `package.json`). The
   `lib-deps` workspace check fails on any drift; a dependency that is no import (a Dockerfile,
   the app an E2E suite tests) is allowlisted there with its reason. A third-party import goes in
-  the importer's `package.json` too, except the root's tools (eslint, prettier, vitest, vue-tsc and
-  their plugins)
+  the importer's `package.json` too (`catalog:` once another workspace declares it, see Toolchain
+  Setup), except the root's tools (eslint, prettier, vitest, vue-tsc and their plugins)
 - Each project/lib has a `moon.yml` declaring `dependsOn` and `tasks`
 - In a PHP project, the `lychen/*` packages of `composer.json` are written by moon from `dependsOn`
   (the `composer` toolchain, on `moon sync projects` and before any task): `require`, `require-dev`

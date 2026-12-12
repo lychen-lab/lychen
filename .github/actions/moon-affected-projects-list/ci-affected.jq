@@ -4,11 +4,18 @@
 #   jq -n -f ci-affected.jq <(moon query affected --downstream deep) \
 #     <(moon query projects) <(moon task-graph --json)
 #
-# The first input lists each project moon finds affected, with the changed files
-# in it (`files`); the second, each project's dependencies; the third, every task
-# with its options and dependencies, internal ones included (moon query hides
-# them). Starting from the changed projects, adds every other affected project
-# with a dependency that counts on one already found. Outputs the ids, sorted.
+# The first input lists each project and each task moon finds affected, with the
+# changed files in it (`files`); the second, each project's dependencies; the
+# third, every task with its options and dependencies, internal ones included
+# (moon query hides them). Starting from the changed projects, adds every other
+# affected project with a dependency that counts on one already found. Outputs
+# the ids, sorted.
+#
+# A project is changed when one of its files is, or one of its `build`'s inputs.
+# The second case is a root file that no project holds: a version bump in the
+# Yarn catalog changes .yarnrc.yml and yarn.lock only, not the package.json of
+# the frontends that bundle the package, so moon finds their build affected (the
+# QG rebuilds them) but no project changed, and they would never be redeployed.
 #
 # moon also turns a dependency on another project's task into a project
 # dependency, `"via": "task <project>:<task>"`, and follows it like any other.
@@ -44,6 +51,9 @@ input as $affected
         | select(.key as $id | any($projects[$id].dependencies[]?.id; IN($found[]) and counts($id; .)))
         | .key] as $more
     | if $more == [] then $found else $found + $more | spread end;
-  [$reasons | to_entries[] | select((.value.files // []) != [] or .value.other == true) | .key]
+  def changed: (.value.files // []) != [];
+  [$reasons | to_entries[] | select(changed or .value.other == true) | .key]
+  + [$affected.tasks // {} | to_entries[] | select((.key | endswith(":build")) and changed) | .key | project]
+  | unique
   | spread
   | sort

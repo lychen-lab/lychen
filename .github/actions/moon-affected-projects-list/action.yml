@@ -1,7 +1,8 @@
 name: List moon affected projects to GITHUB_OUPUT
 description: >-
-  Use moon query to fetch list of affected project id: the projects changed, and those that
-  depend on them (--downstream deep), except through dependencies on another project's tasks
+  Use moon query to fetch list of affected project id: the projects changed (their files, or
+  the inputs of their build, as yarn.lock for a frontend), and those that depend on them
+  (--downstream deep), except through dependencies on another project's tasks
   that never run in CI (`runInCI: false`), as common-mailpit:up started by an API's local `dev`
   (ci-affected.jq).
 inputs:
@@ -38,11 +39,8 @@ runs:
         AFFECTED_BASE: ${{ inputs.base }}
       run: |
         ARGS=""
-        if [[ "${{ inputs.affected }}" != "false" ]]; then
-          ARGS="--affected --downstream deep"
-          if [[ -n "$AFFECTED_BASE" ]]; then
-            export MOON_BASE="$AFFECTED_BASE" MOON_HEAD=HEAD
-          fi
+        if [[ "${{ inputs.affected }}" != "false" && -n "$AFFECTED_BASE" ]]; then
+          export MOON_BASE="$AFFECTED_BASE" MOON_HEAD=HEAD
         fi
         if [[ -n "${{ inputs.layer }}" ]]; then
           ARGS="$ARGS --layer ${{ inputs.layer }}"
@@ -59,19 +57,25 @@ runs:
 
         PROJECTS=$(moon query projects $ARGS | jq -c '[.projects[].id]')
 
-        # moon's downstream projects also follow the project dependencies it derives
-        # from a task dependency on another project. Those that only target tasks
-        # that never run in CI (local orchestration: an API's `dev` and `mco-up` start
-        # common-mailpit, common-mco… through their `up`) would make a change to a
-        # local-only service rebuild and redeploy every API: keep only the projects
-        # affected without them (ci-affected.jq, the deploy-deps workspace check).
+        # Of these, keep the affected ones, as ci-affected.jq judges them rather than
+        # `moon query projects --affected`, which differs on two counts:
+        # - it leaves out a project whose build alone is affected, by a root file: a
+        #   bump in the Yarn catalog (.yarnrc.yml, yarn.lock) would redeploy no
+        #   frontend;
+        # - its downstream projects also follow the project dependencies moon derives
+        #   from a task dependency on another project. Those that only target tasks
+        #   that never run in CI (local orchestration: an API's `dev` and `mco-up`
+        #   start common-mailpit, common-mco… through their `up`) would make a change
+        #   to a local-only service rebuild and redeploy every API (the deploy-deps
+        #   workspace check).
         if [[ "${{ inputs.affected }}" != "false" ]]; then
           QUERIES=$(mktemp -d)
           moon query affected --downstream deep > "$QUERIES/affected.json"
           moon query projects > "$QUERIES/projects.json"
           moon task-graph --json > "$QUERIES/tasks.json"
           CI_AFFECTED=$(jq -cn -f "$GITHUB_ACTION_PATH/ci-affected.jq" "$QUERIES/affected.json" "$QUERIES/projects.json" "$QUERIES/tasks.json")
-          LOCAL_ONLY=$(jq -cn --argjson projects "$PROJECTS" --argjson ci "$CI_AFFECTED" '$projects - $ci')
+          DOWNSTREAM=$(moon query projects --affected --downstream deep $ARGS | jq -c '[.projects[].id]')
+          LOCAL_ONLY=$(jq -cn --argjson projects "$DOWNSTREAM" --argjson ci "$CI_AFFECTED" '$projects - $ci')
           if [[ "$LOCAL_ONLY" != '[]' ]]; then
             echo "Affected only through tasks that never run in CI, left out: ${LOCAL_ONLY}"
           fi

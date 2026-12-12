@@ -67,12 +67,17 @@ nor failure — silently deployed nothing.
 1. **Gather affected projects** — the projects changed since the last commit this
    workflow **fully delivered** (its last successful run), not since the previous
    commit. A run that failed, timed out or was queued behind another one never
-   drops a change: the next run rebuilds and redeploys it. With them, the projects
-   that depend on one, recursively, except through dependencies on another
-   project's tasks that all have `runInCI: false`: moon counts an API's local `dev`
-   and `mco-up`, which start mailpit, the MCO stack, the shared services and their
-   network through their `up`, as dependencies of the API, but a change to these
-   rebuilds and redeploys no API
+   drops a change: the next run rebuilds and redeploys it. A frontend also counts
+   as changed when an input of its `build` outside its directory does: a bump in
+   the Yarn catalog changes `.yarnrc.yml` and `yarn.lock` only, and redeploys every
+   deployed frontend. The other such inputs (`tsconfig.options.json`,
+   `.moon/toolchains.yml`, the `.moon/tasks` files that define the `build`) start no
+   run by themselves, but the next run redeploys the frontends they reach. With the
+   changed projects come those that depend on one, recursively, except through
+   dependencies on another project's tasks that all have `runInCI: false`: moon
+   counts an API's local `dev` and `mco-up`, which start mailpit, the MCO stack, the
+   shared services and their network through their `up`, as dependencies of the API,
+   but a change to these rebuilds and redeploys no API
    ([`ci-affected.jq`](../.github/actions/moon-affected-projects-list/ci-affected.jq)).
 2. **Build & push image** — one job per affected project with a `docker-push`
    task. It fails after 45 minutes instead of running into GitHub's 6-hour limit,

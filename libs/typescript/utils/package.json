@@ -1,7 +1,8 @@
 {
   "name": "@lychen/typescript-utils",
+  "private": true,
   "dependencies": {
-    "clsx": "^2.1.1",
-    "tailwind-merge": "^3.7.3"
+    "clsx": "catalog:",
+    "tailwind-merge": "catalog:"
   }
 }

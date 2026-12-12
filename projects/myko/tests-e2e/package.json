@@ -2,7 +2,7 @@
   "name": "@lychen/myko-tests-e2e",
   "private": true,
   "devDependencies": {
-    "@playwright/test": "^1.65.2"
+    "@playwright/test": "catalog:"
   },
   "dependencies": {
     "@lychen/myko-app": "workspace:*"

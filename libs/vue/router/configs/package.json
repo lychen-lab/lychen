@@ -1,7 +1,8 @@
 {
   "name": "@lychen/vue-router-configs",
+  "private": true,
   "dependencies": {
-    "vue": "^3.5.47",
-    "vue-router": "^5.6.1"
+    "vue": "catalog:",
+    "vue-router": "catalog:"
   }
 }

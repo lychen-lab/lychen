@@ -19,14 +19,14 @@
     "@lychen/vue-icons": "workspace:*",
     "@lychen/vue-layouts": "workspace:*",
     "@lychen/vue-unhead-composables": "workspace:*",
-    "@unhead/schema-org": "^3.5.5",
-    "@unhead/vue": "^3.5.5",
-    "unhead": "^3.5.5",
-    "vue": "^3.5.47",
-    "vue-router": "^5.6.1"
+    "@unhead/schema-org": "catalog:",
+    "@unhead/vue": "catalog:",
+    "unhead": "catalog:",
+    "vue": "catalog:",
+    "vue-router": "catalog:"
   },
   "devDependencies": {
-    "vite": "^8.4.2",
-    "vite-ssg": "^28.3.0"
+    "vite": "catalog:",
+    "vite-ssg": "catalog:"
   }
 }
