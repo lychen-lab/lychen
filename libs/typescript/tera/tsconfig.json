@@ -1,0 +1,15 @@
+{
+  "extends": "../../../tsconfig.options.json",
+  "include": ["**/*"],
+  "references": [
+    {
+      "path": "../applications"
+    },
+    {
+      "path": "../utils"
+    }
+  ],
+  "compilerOptions": {
+    "outDir": "../../../.moon/cache/types/libs/typescript/tera"
+  }
+}

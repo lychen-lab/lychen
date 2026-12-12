@@ -230,7 +230,7 @@ on a task that runs PHPUnit in CI outside the QG's test matrix.
     /CLAUDE.md     # Project-specific context: Temporal workflows, shared DEV infra (Temporal, Novu, Zitadel, Minio). Read this before working in this project — see /docs/architecture-espace.md and architecture-espace.fr.md for details.
   /flora           # Flora domain (API only)
   /myko            # Mushroom cultivation (api/app). Read projects/myko/CLAUDE.md and docs/myko/spec.fr.md first.
-  /robust          # Design system project
+  /robust          # Robust, a catalog application (a territory's local actors): its marketing site only (SSG, parked)
   /storybook       # Component workshop (Storybook 10)
   /website         # Main Lychen website (SSG)
   /zitadel         # Self-hosted Zitadel identity provider (Dokploy-deployed)
@@ -262,6 +262,27 @@ on a task that runs PHPUnit in CI outside the QG's test matrix.
 /.github           # GitHub configuration: workflows, their composite actions (actions/)
   /scripts         # The workflows' Node scripts (moon project github-scripts: Myko's scope check, linted and formatted like any JS project)
 ```
+
+A path gives the moon id, so that each can be found from the other:
+
+- A library sits at `libs/<language>/<name>`, two levels deep, never in a folder under another
+  library. `<language>` is `typescript`, `vue`, `php` or `css`, or for configuration and data its
+  kind (`vite`, `caddy`, `docker`, `assets`, `events`). `<name>` is a domain (`tera`), a domain
+  and a kind (`tera-api`, `tera-api-sdk`) or a concern (`router`, `components-core`). Its moon id
+  is `<language>-<name>` (`typescript-tera`, `vue-router`), its package `@lychen/<id>` for
+  TypeScript and Vue (`@lychen/vue-router` is not the npm `vue-router`, as `@lychen/vue-i18n` is
+  not `vue-i18n`) and `lychen/<name>` for PHP. The one exception: a PHP library's moon id is
+  `lychen-php-<name>` (`lychen-php-event-bus`), from which the OpenAPI sync workflow derives each
+  PHP SDK's target. The generators follow the rule, and the `lib-paths` workspace check fails on a
+  library that does not.
+- A project sits at `projects/<domain>/<kind>` for a product and at `projects/common/<service>` for
+  a shared runtime service; its moon id is the two folder names (`tera-api`, `common-mercure`). The
+  one exception: `projects/common/lychen-network`, named after the Docker network it creates, is
+  `common-network`. Developer tooling sits at `tools/<name>`, id `<name>` (`workspace-checks`), the
+  workflows' own scripts in `.github/scripts` (`github-scripts`). Three projects sit at the top of
+  `projects/`, their folder's name as id: `zitadel` and `website`, as moving them would change
+  their Dokploy compose paths in every environment, and `storybook`, the component workshop, a
+  frontend application of no domain.
 
 ## Architecture
 

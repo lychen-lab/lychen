@@ -24,7 +24,7 @@
 <script lang="ts" setup>
 import { useLandProposalLabels } from '@lychen/vue-tera/composables/use-land-proposal-labels/useLandProposalLabels';
 import { type Display, DISPLAY } from '.';
-import { type LandSharingCondition } from '@lychen/typescript-tera-core/constants/LandSharingCondition';
+import { type LandSharingCondition } from '@lychen/typescript-tera/constants/LandSharingCondition';
 import { LAND_SHARING_CONDITION_ICON } from '@lychen/vue-tera/components/icons/IconLandSharingCondition';
 
 const {

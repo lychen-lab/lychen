@@ -55,7 +55,7 @@ import Button from '@lychen/vue-components-core/button/Button.vue';
 import IconShare2 from '@lychen/vue-icons/IconShare2.vue';
 import TeraLandProposalSharingConditions from '../../../common/sharing-conditions-icons/TeraLandProposalSharingConditions.vue';
 import { DISPLAY } from '../../../common/sharing-conditions-icons';
-import type { LandSharingCondition } from '@lychen/typescript-tera-core/constants/LandSharingCondition';
+import type { LandSharingCondition } from '@lychen/typescript-tera/constants/LandSharingCondition';
 
 defineProps<{
   title?: string | null;

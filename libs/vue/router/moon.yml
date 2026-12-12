@@ -1,4 +1,4 @@
-id: vue-router-configs
+id: vue-router
 language: typescript
 layer: library
 # Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.

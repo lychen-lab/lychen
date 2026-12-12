@@ -21,7 +21,7 @@ chat apps and search previews carry the lychen branding. The target visual is
   useExtendedHead(t, { ogImage: ogImageUrl });
   ```
 
-  `useExtendedHead` (`@lychen/vue-unhead-composables`) resolves the import to an
+  `useExtendedHead` (`@lychen/vue-unhead`) resolves the import to an
   absolute URL (crawlers require absolute URLs) and also wires `og:url`,
   `twitter:card=summary_large_image`, title and description.
 

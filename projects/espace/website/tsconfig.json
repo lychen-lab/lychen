@@ -27,7 +27,7 @@
       "path": "../../../libs/vue/layouts"
     },
     {
-      "path": "../../../libs/vue/unhead/composables"
+      "path": "../../../libs/vue/unhead"
     }
   ],
   "compilerOptions": {

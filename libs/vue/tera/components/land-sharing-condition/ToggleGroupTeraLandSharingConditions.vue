@@ -44,7 +44,7 @@ import { ToggleGroup, ToggleGroupItem } from '@lychen/vue-components-core/toggle
 import {
   LAND_SHARING_CONDITIONS,
   type LandSharingCondition,
-} from '@lychen/typescript-tera-core/constants/LandSharingCondition';
+} from '@lychen/typescript-tera/constants/LandSharingCondition';
 import { LAND_SHARING_CONDITION_ICON } from '@lychen/vue-tera/components/icons/IconLandSharingCondition';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@lychen/vue-components-core/tooltip';
 import { useLandProposalLabels } from '@lychen/vue-tera/composables/use-land-proposal-labels/useLandProposalLabels';

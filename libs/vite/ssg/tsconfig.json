@@ -6,7 +6,7 @@
       "path": "../../vue/i18n"
     },
     {
-      "path": "../../vue/router/configs"
+      "path": "../../vue/router"
     }
   ],
   "compilerOptions": {
