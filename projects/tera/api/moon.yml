@@ -1,6 +1,12 @@
 dependsOn:
   - caddy-symfony
   - docker-symfony
+  # The example payloads of the events tera consumes (flora's) and publishes (its
+  # own), which its tests read (libs/events/README.md).
+  - id: events-flora
+    scope: development
+  - id: events-tera
+    scope: development
   - lychen-php-api
   - lychen-php-config
   - lychen-php-event-bus

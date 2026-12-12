@@ -38,6 +38,9 @@ services:
             # The lychen/* bundles, which vendor/ links to (symlinked path repository):
             # dev only, as the test and production images bake them in /packages.
             - ../../../libs/php:/packages
+            # The example payloads of the events on the bus, which the event tests read
+            # (libs/events/README.md): dev only, as the test image bakes them in /events.
+            - ../../../libs/events:/events:ro
             # var/ on the host, so that the logs and the test artifacts reach the IDE.
             # The whole var/, not var/log alone: deleting var/log on the host then
             # never breaks logging. The cache stays in the container (a fresh one for

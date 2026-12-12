@@ -1,6 +1,10 @@
 dependsOn:
   - caddy-symfony
   - docker-symfony
+  # The example payloads of flora's events, which its tests hold its payloads to
+  # (libs/events/README.md).
+  - id: events-flora
+    scope: development
   - lychen-php-api
   - lychen-php-config
   - lychen-php-event-bus

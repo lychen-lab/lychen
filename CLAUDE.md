@@ -208,6 +208,7 @@ on a task that runs PHPUnit in CI outside the QG's test matrix.
   /php/            # PHP/Symfony bundles and libraries, the APIs' PHP SDKs (<api>-api-sdk) and their generator's configuration (api-sdk-config)
   /i18n/           # Translation files (per domain, e.g. tera)
   /assets/         # Shared brand/content assets per domain (logos, icons) and the catalog's covers (applications), linked into the public/ of `asset` frontends by assets-sync (.moon/tasks/tag-asset.yml)
+  /events/         # Example body (JSON) of each event a domain publishes on the bus, read by the tests of its producer and consumers, see its README
   /vite/           # The frontends' Vite configs, called from each vite.config.ts: ssg (defineSsgViteConfig, SSG scaffold), pwa (definePwaViteConfig)
   /caddy/          # Shared Caddyfiles (pwa, ssg, symfony), see its README
   /docker/         # Shared Dockerfiles (frontend image, Symfony APIs' image)
@@ -263,7 +264,10 @@ on a task that runs PHPUnit in CI outside the QG's test matrix.
   outbox in the transaction of the change, published by `lychen:event-bus:relay` under their
   type as routing key, handled once per service behind an inbox (`worker` and
   `outbox-relay` compose services). A service's queue receives its own `<domain>.internal.#`
-  work and the event types listed for it in `projects/common/rabbitmq/subscriptions.conf`
+  work and the event types listed for it in `projects/common/rabbitmq/subscriptions.conf`.
+  Each event's format is its producer's example body, `libs/events/<domain>/<type>.json`:
+  the producer's tests hold its payload to it, the consumers' tests feed it to their worker,
+  and both APIs list `events-<domain>` in their `dependsOn` (`libs/events/README.md`)
 - Fixtures that refer to another API's data (tera's harvests of flora's plants) use the frozen
   ids of `libs/php/fixtures` (lychen/fixtures, a development dependency): the owner's fixtures
   create the entity with its id, the other API's store it. See its README before adding one.

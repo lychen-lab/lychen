@@ -13,11 +13,13 @@ inheritedBy:
 # The Dockerfile of an API without one of its own (.moon/scripts/docker-buildx.sh):
 # its dev, test (symfony-ci.yml) and production (symfony-docker.yml) images, the
 # Caddyfiles they copy (libs/caddy/README.md), and its other build contexts (see
-# its header): the lychen/* bundles and PHPStan. Like implicitInputs below, a
-# file-level env reaches every task of the API.
+# its header): the lychen/* bundles, PHPStan and the event examples the test
+# image copies (libs/events/README.md). Like implicitInputs below, a file-level
+# env reaches every task of the API.
 env:
   BUILD_CONTEXT_PACKAGES: $workspaceRoot/libs/php
   BUILD_CONTEXT_PHPSTAN_TOOLS: $workspaceRoot/tools/phpstan
+  BUILD_CONTEXT_EVENTS: $workspaceRoot/libs/events
   SHARED_CADDY_CONFIG: $workspaceRoot/libs/caddy/symfony
   SHARED_DOCKERFILE: $workspaceRoot/libs/docker/symfony/Dockerfile
 # The image bakes in the lychen/* bundles (the packages build context), so a

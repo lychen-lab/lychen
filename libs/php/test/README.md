@@ -13,6 +13,10 @@ and security tests, and the data helpers of its Foundry factories.
   container.
 - `Lychen\Test\TipTapFaker`: random Tiptap JSON documents (a paragraph of fake text, or
   null) for the rich-text fields of an API's Foundry factories and tests.
+- `Lychen\Test\EventExample`: the example body of an event on the bus, from its producer's
+  library in `libs/events` (seen at `/events` in the API's containers, see its README).
+  `assertMatches()` holds the payload a producer records to it, `body()` / `payload()` give it
+  to a consumer's worker, with some fields replaced.
 
 ## Wiring an API
 

@@ -103,6 +103,10 @@ Plain JSON and plain headers, readable whatever the consumer's language. The ser
 this format, never PHP code: each one declares its own class for the events it publishes,
 and its own copy, limited to the fields it reads, of those it consumes.
 
+The format of each event is written down by its producer, as an example body:
+`libs/events/<domain>/<type>.json` (see [libs/events](../../events/README.md)). The producer's
+tests hold the payload it records to it, and its consumers' tests feed it to their worker.
+
 ## Naming and versions
 
 An event's type is its routing key: `<domain>.<aggregate>.<action>.v<n>`, in snake_case,
@@ -112,8 +116,8 @@ only let a service publish under its own domain. `<domain>.internal.*` is reserv
 service's own background work.
 
 Adding a field is compatible: consumers ignore what they do not declare. Removing, renaming
-or retyping one is a new version, `flora.seed_lot.given.v2`, published alongside v1 until no
-service is bound to v1 any more.
+or retyping one is a new version, `flora.seed_lot.given.v2`, with an example of its own,
+published alongside v1 until no service is bound to v1 any more.
 
 ## Publishing an event
 
@@ -149,6 +153,10 @@ lychen/api's `WorkflowTransitionProcessor` runs in one transaction. Elsewhere, r
 the same unit of work as the change: a handler (`doctrine_transaction` flushes it), a state
 processor, or your own `wrapInTransaction()`.
 
+Then write its example body, `libs/events/<domain>/<type>.json`, have the test of the change
+check the payload it records against it (`Lychen\Test\EventExample::assertMatches()`), and
+list `events-<domain>` in the API's `dependsOn` (see [libs/events](../../events/README.md)).
+
 ## Consuming an event
 
 1. Declare tera's copy of the event, with the producer's type, and the fields tera reads:
@@ -168,6 +176,10 @@ processor, or your own `wrapInTransaction()`.
 
 3. Subscribe the service's queue to it in `projects/common/rabbitmq/subscriptions.conf`
    (`tera flora.seed_lot.given.v1`), and restart the broker.
+
+4. Test the handler with the producer's example (`Lychen\Test\EventExample::body()`), and
+   list the producer's `events-<domain>` in the API's `dependsOn`, so that a change to the
+   format reruns the consumer's tests (see [libs/events](../../events/README.md)).
 
 An event that reaches the queue without a class to read it (a broader binding, a version
 the service does not read yet) is acknowledged with a warning instead of failing forever
