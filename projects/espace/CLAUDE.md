@@ -15,13 +15,3 @@ This document describes:
 - the non-negotiable Temporal conventions (IDs only between workflows/activities, status duplicated in the database, notifications via activities only, images served directly from Minio)
 
 **Do not deviate from these conventions without explicit validation** — they underpin the consistency of the entire `espace` domain.
-
-## Project structure
-
-```
-projects/espace/
-├── api/          # Symfony + API Platform
-├── app/          # Vue 3 SPA
-├── worker/       # Temporal worker entrypoint (bin/worker.php) — same Docker image as api/
-└── CLAUDE.md     # this file
-```

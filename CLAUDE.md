@@ -10,7 +10,6 @@ Lychen is an environmental and agricultural symbiosis platform connecting food p
 
 Toolchain versions are enforced via [proto](https://moonrepo.dev/proto) (`.prototools`):
 
-- Node 26.15.0, Yarn 4.19.0, Moon 2.6.9
 - No PHP on the host: the APIs run in their containers, php-cs-fixer runs from its official
   image and PHPStan from the monorepo's own (`tools/phpstan/Dockerfile`, built on first use by
   `.moon/scripts/phpstan.sh`, the editor's runner).
@@ -125,45 +124,12 @@ make phpunit c="--filter testMethodName"             # Run a single test method
 make phpunit c="--group e2e"                         # Run by group
 ```
 
-## Repository Structure
+## Required reading
 
-```
-/projects          # Applications (the things that run)
-  /tera            # Main agricultural platform
-    /api           # Symfony REST API (PHP, ~port 3000). Read docs/architecture-tera.md (DTO resources, voters, uuids) before changing it.
-    /app           # Vue 3 SPA (PWA, ~port 5800)
-    /website       # Static marketing site (SSG)
-    /tests-e2e     # Playwright E2E tests
-  /espace          # Another domain product (api/app/website, same structure as tera)
-    /CLAUDE.md     # Project-specific context: Temporal workflows, shared DEV infra (Temporal, Novu, Zitadel, Minio). Read this before working in this project — see /docs/architecture-espace.md and architecture-espace.fr.md for details.
-  /flora           # Flora domain (API only)
-  /myko            # Mushroom cultivation (api/app). Read projects/myko/CLAUDE.md and docs/myko/spec.fr.md first.
-  /robust          # Design system project
-  /storybook       # Component workshop (Storybook 10)
-  /website         # Main Lychen website (SSG)
-  /zitadel         # Self-hosted Zitadel identity provider (Dokploy-deployed)
-  /common          # Shared infra: central RabbitMQ, central Mercure hub, mailpit, lychen-network
-
-/libs              # Reusable libraries
-  /css/core        # Tailwind design tokens
-  /typescript/     # 20 TypeScript libraries, incl. the API SDKs (<api>-api-sdk), their client (api-client), the front's business model (front-model-business) and api-mapping
-  /vue/            # 30 Vue component/composable libraries, incl. each API's front lib (<api>-api) and api-query
-  /php/            # 8 PHP/Symfony bundle libraries, the APIs' PHP SDKs (<api>-api-sdk) and their generator's configuration (api-sdk-config)
-  /i18n/           # Translation files (per domain, e.g. tera)
-  /assets/         # Shared brand/content assets per domain (fonts, logos, icons)
-  /drawio/         # Architecture diagrams (.drawio) per domain
-  /vite/           # Shared Vite plugins/config (e.g. SSG scaffold)
-  /caddy/          # Shared Caddyfiles (pwa, ssg, symfony), see its README
-  /docker/         # Shared Dockerfiles (frontend image, Symfony APIs' image)
-
-/templates         # `moon generate` templates (api-sdk, php-api-sdk, typescript-lib, vue-lib, php-api)
-
-/.moon             # Moonrepo configuration
-  workspace.yml    # Workspace constraints, VCS hooks
-  toolchains.yml   # Node, Yarn, TypeScript, Composer settings
-  hooks/           # Pre-commit hook scripts
-  tasks/           # Shared task definitions (all.yml, frontend.yml, frontend-docker.yml, php.yml, php-api-sdk.yml, php-library.yml, symfony-ci.yml, symfony-docker.yml, tag-*.yml)
-```
+- `projects/tera/api`: read `docs/architecture-tera.md` (DTO resources, voters, uuids) before
+  changing it.
+- `projects/espace`: read `docs/architecture-espace.md` (Temporal workflows, shared DEV infra).
+- `projects/myko`: read `docs/myko/spec.fr.md` first.
 
 ## Architecture
 
@@ -175,22 +141,18 @@ make phpunit c="--group e2e"                         # Run by group
   - `libs/vue/components-business` → Domain-agnostic business components
   - `libs/vue/components-app` → Application-level composed components
   - `libs/vue/[domain]-*` → Domain-specific components (tera, espace, etc.)
-- **Headless components** via Reka UI, styled with Tailwind CSS v4
-- **Server state** managed by Tanstack Query; table logic via Tanstack Table
 - **Forms** via TanStack Form (`@tanstack/vue-form`): `useForm` in the form, its fields from
   `libs/vue/components-core/form` inside `<Form :form="form">` (`<FormField name>` binds its
   control to `field.state.value`, `field.handleChange`, `field.handleBlur`). A zod schema is a
   validator as is (Standard Schema); TanStack Form never gives its output, so `onSubmit` parses
   the values with it. An error shows once its field is touched or the form submitted
-- **Routing** via Vue Router 5; **auth** via Zitadel OIDC
-- **Websites** use Vite-SSG for static generation
 
 ### Backend (Symfony 8.1 + API Platform 4.3 + PHP 8.5)
 
 - API Platform auto-generates REST APIs from Doctrine entities
 - Each API's OpenAPI spec generates its TypeScript SDK (`libs/typescript/<api>-api-sdk`, see
   API SDKs below) and its PHP SDK (`libs/php/<api>-api-sdk`), through which another API calls
-  it (see PHP API SDKs below)
+  it
 - State management via Symfony Workflow; messaging via RabbitMQ — one **central**
   broker (`projects/common/rabbitmq`) shared by every API: a single durable topic
   exchange (`lychen.events`), one queue per service, routing keys shaped
@@ -213,83 +175,18 @@ make phpunit c="--group e2e"                         # Run by group
 
 ### API SDKs
 
-Every API's TypeScript SDK follows one norm, so that they all expose the same client:
+Each API has a TypeScript SDK (`libs/typescript/<api>-api-sdk`) and a PHP SDK
+(`libs/php/<api>-api-sdk`), generated from its OpenAPI spec. Read the `api-sdks` skill
+(`.claude/skills/api-sdks/SKILL.md`) before generating, scaffolding or changing one, or making an
+API call another. Always:
 
-- `libs/typescript/<api>-api-sdk`, project `typescript-<api>-api-sdk`, package
-  `@lychen/typescript-<api>-api-sdk`, tag `api-sdk` (tasks in `.moon/tasks/tag-api-sdk.yml`).
-- `@hey-api/openapi-ts` generates it in `generated/<api>-api/` (never edit it): the types, one
-  `<Api>Api` class holding every operation, and the bundled fetch client. Hand-written additions
-  sit next to `generated/` (e.g. tera's `enums.ts`).
-- Its `openapi-ts.config.ts` only calls `defineApiSdkConfig({ api, input })` from
-  `libs/typescript/api-sdk-config`: the one configuration of every SDK (plugins, spec patches) and
-  the only place `@hey-api/openapi-ts` is pinned. Change the generator there, never in one SDK.
-- Its front lib's `use<Api>Api()` (`libs/vue/<api>-api`, see API front libs below) sets up its
-  client with `createApiClient(createClient, { baseUrl, bearerToken? })` (`libs/typescript/api-client`).
-  Every API's client therefore rejects on non-2xx responses and runs the same default
-  interceptors (`defaultInterceptors()`): the JSON-LD / Merge Patch `Content-Type` of a write
-  without one, and an `Error` naming the URL and status, the response's body as its `cause`. A
-  caller reads that body with `readApiStatus(error)` and `readApiViolations(error)` /
-  `readApiFieldErrors(error, byCode)` (a 422's violations) from the same lib, never from the message.
-- The bearer token is opt-in and knows no identity provider: `bearerToken` takes any function
-  that gives the token, or undefined to send none, and adds `Authorization: Bearer <token>`
-  (`bearerToken.ts`). The apps pass `getAccessToken` from `libs/vue/zitadel`.
-- An API changes its own interceptors with
-  `interceptors: (defaults) => ({ request: [...defaults.request, mine] })` (complete, filter or
-  replace a list) and passes any other client option in `config`. Change a default in
-  `libs/typescript/api-client`, for every API, never in one `use<Api>Api()`.
-
-```bash
-moon run typescript-tera-api-sdk:generate-api                        # From the monorepo API (export-openapi first)
-moon run typescript-tera-api-sdk:generate-api-from-url -- <spec URL> # From a running API, e.g. https://<host>/api/docs.jsonopenapi
-moon generate api-sdk -- --api flora                                 # New SDK of the monorepo project flora-api
-moon generate api-sdk -- --api <name> --url <spec URL>               # New SDK of an API outside the monorepo
-```
-
-After `moon generate api-sdk`, `moon run typescript-<api>-api-sdk:generate-api` installs the new
-workspace and generates the SDK. Add a `.github/workflows/openapi-sdk-sync-<api>.yml` caller for a
-monorepo API, and scaffold its PHP SDK too (below): the caller checks both. Generation stays
-manual (`docs/decouple-apis-from-frontends.md`): commit the regenerated SDK when the frontends
-should adopt the new contract.
-
-### PHP API SDKs
-
-An API calls another through that API's PHP SDK, never by hand-written HTTP, with the norm of the
-TypeScript SDKs:
-
-- `libs/php/<api>-api-sdk`, project `lychen-php-<api>-api-sdk`, package `lychen/<api>-api-sdk`,
-  tag `api-sdk` (tasks in `.moon/tasks/php-api-sdk.yml`: `generate-api`, `generate-api-from-url`).
-- JanePHP generates it in `generated/` (never edit it), namespace `Lychen\<Api>ApiSdk\Generated`:
-  one `Client` holding every operation, named as in the TypeScript SDK (`apiPlantsUlidGet()`),
-  the models of the schemas with their Symfony Serializer normalizers, and the exceptions. A
-  hand-written addition sits in `src/`, under `Lychen\<Api>ApiSdk\` (add it to the autoload).
-- Its `jane-openapi.php` only calls `defineApiSdkConfig(api: …, input: …)` from
-  `libs/php/api-sdk-config`: the one configuration of every PHP SDK (options, spec patches) and the
-  only place JanePHP is pinned, in the image it runs from (`Dockerfile`, `composer.lock`,
-  `.moon/scripts/jane-openapi.sh`: Docker, no PHP on the host). Change the generator there, never
-  in one SDK. Its spec patches are the PHP side's: OpenAPI 3.2 read as 3.1, array filters written
-  `city[0]=a&city[1]=b`, no documented default sent.
-- Every call answers or throws, at the call: a documented error status throws its own exception
-  (`ApiPlantsUlidGetNotFoundException`, a `NotFoundException`), any other non-2xx a
-  `BadResponseException`, all an `ApiException` holding the response. Writes send the
-  `Content-Type` of their spec (JSON-LD, Merge Patch). A property a response leaves out stays
-  uninitialized: read it with `??` or `isset()`.
-- The calling API gives the SDK its Symfony HttpClient: a scoped client (`framework.php`:
-  `base_uri` from an env var, headers, a fixed `auth_bearer`), and the `Client` as a service on it,
-  `->factory([Client::class, 'create'])->args([service('flora.client')])` (tera-api's
-  `services.php`). `create()` takes decorators of that client as its second argument.
-- One class of the calling API wraps the SDK and maps its models to its own, as the frontends'
-  endpoint composables do: tera-api's `Service/Flora/FloraPlantClient`, the seam its tests mock.
-  The API declares the SDK in its `moon.yml` `dependsOn`, as any PHP library (Monorepo Wiring).
-
-```bash
-moon run lychen-php-tera-api-sdk:generate-api                        # From the monorepo API (export-openapi first)
-moon run lychen-php-tera-api-sdk:generate-api-from-url -- <spec URL> # From a running API, the URL fetched on the host
-moon generate php-api-sdk -- --api flora                             # New PHP SDK of the monorepo project flora-api
-moon generate php-api-sdk -- --api <name> --url <spec URL>           # New PHP SDK of an API outside the monorepo
-```
-
-An SDK's change marks the APIs that depend on it affected: committing a regenerated SDK is what
-makes them adopt the new contract (and redeploy), as for the frontends.
+- Never edit an SDK's `generated/`. Change the generator only in `libs/typescript/api-sdk-config`
+  / `libs/php/api-sdk-config`, and a client default only in `libs/typescript/api-client`, never in
+  one SDK or one `use<Api>Api()`.
+- An API calls another only through that API's PHP SDK, never by hand-written HTTP. The frontends
+  never call an SDK (see API front libs below).
+- A caller reads an API error's body with `readApiStatus(error)`, `readApiViolations(error)` /
+  `readApiFieldErrors(error, byCode)` (`libs/typescript/api-client`), never from the message.
 
 ### API front libs
 
@@ -373,10 +270,5 @@ endpoint/area-activity/get-area-activities/   endpoint/area-activity/create-area
 
 ## Code Conventions
 
-- **TypeScript strict mode** everywhere; ESLint flat config with Vue + TS rules
-- **No `console.log`** in production code (ESLint error)
-- **YAML files** must use `.yml` extension (enforced)
-- **Prettier**: 100-char line width, single quotes, trailing commas
-- **Vue SFC order**: `<template>` → `<script>` → `<style>`
 - **Props/emits**: `defineProps<T>()` and `defineEmits<E>()` with full TypeScript types
 - **Library naming**: domain-driven (`tera`, `espace`, `flora`, `humu`, `kiro`, `kolo`, `meli`, `myko`, `novi`, `vara`, `robust`)
