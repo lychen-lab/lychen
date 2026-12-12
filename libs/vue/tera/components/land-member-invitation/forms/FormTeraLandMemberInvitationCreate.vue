@@ -31,14 +31,13 @@ import { landMemberInvitationPostSucceededEvent } from '@lychen/vue-tera/events/
 import FormFieldTeraLandRole from '../../land-role/forms/fields/FormFieldTeraLandRole.vue';
 import type { LandRoleOption } from '../../land-role/forms/fields';
 import { extractValuesByKey } from '@lychen/typescript-utils/transformers/extractValuesByKey';
-import type {
-  ApiLandMemberInvitationsPostData,
-  LandJsonld,
-} from '@lychen/typescript-tera-api-sdk/generated/tera-api';
+import type { ApiLandMemberInvitationsPostData } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
+import type { Land } from '@lychen/typescript-front-model-business/land/Land';
+import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 
 const { t } = useLandMemberInvitationLabels();
 
-const { land } = defineProps<{ land: LandJsonld }>();
+const { land } = defineProps<{ land: WithRequired<Land, 'id'> }>();
 
 type FormType = Pick<ApiLandMemberInvitationsPostData['body'], 'email'> & {
   landRoles: LandRoleOption[];
@@ -49,14 +48,14 @@ type FormType = Pick<ApiLandMemberInvitationsPostData['body'], 'email'> & {
 const emailValidators: FormFieldValidators = {
   onChangeAsyncDebounceMs: 500,
   onChangeAsync: async ({ value: email }: { value: string }) => {
-    if (!land.uuid) {
+    if (!land.id) {
       throw new Error('missing.uuid');
     }
     if (!email) {
       return undefined;
     }
     const response = await api.landMemberInvitationCheckEmailUnicity({
-      query: { email, land: land.uuid },
+      query: { email, land: land.id },
     });
     return response.data?.isUnique ? undefined : 'This email is already invited';
   },
@@ -68,7 +67,7 @@ const { api } = useTeraApi();
 
 const { mutate, isPending } = useMutation({
   mutationFn: async (values: FormType) => {
-    if (!land.uuid) {
+    if (!land.id) {
       throw new Error('missing.uuid');
     }
     const landRoleIds = extractValuesByKey(values.landRoles, 'uuid');
@@ -76,7 +75,7 @@ const { mutate, isPending } = useMutation({
       body: {
         email: values.email,
         landRoles: landRoleIds,
-        land: land.uuid,
+        land: land.id,
       },
     });
 

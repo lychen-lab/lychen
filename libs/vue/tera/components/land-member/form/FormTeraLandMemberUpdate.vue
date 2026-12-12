@@ -31,16 +31,15 @@ import { useEventBus } from '@vueuse/core';
 
 import { landMemberPatchSucceededEvent } from '@lychen/vue-tera/events/LandMemberEvents';
 import { extractValuesByKey } from '@lychen/typescript-utils/transformers/extractValuesByKey';
-import type {
-  LandJsonld,
-  LandMemberJsonld,
-} from '@lychen/typescript-tera-api-sdk/generated/tera-api';
+import type { LandMemberJsonld } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
+import type { Land } from '@lychen/typescript-front-model-business/land/Land';
+import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 
 const { t } = useLandMemberLabels();
 
 const { landMember } = defineProps<{
   landMember: Pick<LandMemberJsonld, 'uuid' | 'landRoles' | 'landRoleNames'>;
-  land: LandJsonld;
+  land: WithRequired<Land, 'id'>;
 }>();
 
 interface FormType {

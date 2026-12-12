@@ -55,17 +55,16 @@ import { useLandMemberLabels } from '@lychen/vue-tera/composables/use-land-membe
 import Button from '@lychen/vue-components-core/button/Button.vue';
 import { Separator } from '@lychen/vue-components-core/separator';
 import DialogTeraLandMemberDelete from '../delete/DialogTeraLandMemberDelete.vue';
-import type {
-  LandJsonld,
-  LandMemberJsonld,
-} from '@lychen/typescript-tera-api-sdk/generated/tera-api';
+import type { LandMemberJsonld } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
+import type { Land } from '@lychen/typescript-front-model-business/land/Land';
+import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 
 const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
 const { t: tLandMember } = useLandMemberLabels();
 
 const { landMember } = defineProps<{
   landMember: LandMemberJsonld;
-  land: LandJsonld;
+  land: WithRequired<Land, 'id'>;
 }>();
 
 const open = ref(false);

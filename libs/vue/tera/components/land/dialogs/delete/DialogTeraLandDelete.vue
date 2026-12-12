@@ -23,13 +23,11 @@ import Button from '@lychen/vue-components-core/button/Button.vue';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { useLandLabels } from '@lychen/vue-tera/composables/use-land-labels/useLandLabels';
 import { messages, TRANSLATION_KEY } from './i18n';
-import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
-import { useMutation } from '@tanstack/vue-query';
+import { useDeleteLand } from '@lychen/vue-tera-api/endpoint/land/delete-land';
 import { toast } from '@lychen/vue-components-core/toast/use-toast';
-import { useEventBus } from '@vueuse/core';
-import { landDeleteSucceededEvent } from '@lychen/vue-tera/events/LandEvents';
 import DialogWithCancelButton from '@lychen/vue-components-app/dialogs/with-cancel-button/DialogWithCancelButton.vue';
-import type { LandJsonld } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
+import type { Land } from '@lychen/typescript-front-model-business/land/Land';
+import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 
 const { t: tLand } = useLandLabels();
 
@@ -39,32 +37,31 @@ const { t: t } = useI18nExtended({
   prefixed: true,
 });
 
-const { emit } = useEventBus(landDeleteSucceededEvent);
+const { land } = defineProps<{ land: WithRequired<Land, 'id'> }>();
 
-const { land } = defineProps<{ land: LandJsonld }>();
+const emit = defineEmits<{ deleted: [] }>();
 
-const { api } = useTeraApi();
+// The land leaves the cache and the lists of lands refetch on their own (useDeleteLand's
+// default onSuccess).
+const { mutateAsync, isPending } = useDeleteLand();
 
-const { mutate: deleteLand, isPending } = useMutation({
-  mutationFn: () => {
-    if (!land.uuid) {
-      throw new Error('error.missing_uuid');
-    }
-    return api.apiLandsUuidDelete({ path: { uuid: land.uuid } });
-  },
-  onSuccess: (data, variables, context) => {
-    toast({
-      title: tLand('action.delete.success.message'),
-      variant: 'positive',
-    });
-    emit(land);
-  },
-  onError: (error, variables, context) => {
+// Awaited, not given to mutate(): the user may leave the page, hence this dialog gone, before the
+// API answers, and mutate() then skips its callbacks, the toasts among them.
+async function deleteLand() {
+  try {
+    await mutateAsync(land.id);
+  } catch (error) {
     toast({
       title: tLand('action.delete.error.message'),
-      description: error.message,
+      description: error instanceof Error ? error.message : undefined,
       variant: 'negative',
     });
-  },
-});
+    return;
+  }
+  toast({
+    title: tLand('action.delete.success.message'),
+    variant: 'positive',
+  });
+  emit('deleted');
+}
 </script>

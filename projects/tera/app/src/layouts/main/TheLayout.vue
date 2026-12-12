@@ -25,7 +25,7 @@
                     </template>
                   </Button>
                 </RouterLink>
-                <DialogTeraLandCreate v-model:open="open">
+                <DialogTeraLandCreate>
                   <Button
                     variant="ghost"
                     size="xs"
@@ -43,7 +43,9 @@
             v-model="selectedLand"
           >
             <SelectTrigger class="w-auto">
-              <SelectValue placeholder="Select a land" />
+              <!-- The name is given here: reka-ui reads an option's label once, when it mounts,
+                   so a land changed since would show the placeholder. -->
+              <SelectValue>{{ selectedLand?.name ?? 'Select a land' }}</SelectValue>
             </SelectTrigger>
             <SelectContent>
               <SelectItem
@@ -61,7 +63,7 @@
               :key="indexItems"
               :to="{
                 name: typeof item.to === 'object' && 'name' in item.to ? item.to.name : undefined,
-                params: { landUuid: selectedLand.uuid },
+                params: { landUuid: selectedLand.id },
               }"
               :icon="item.icon"
               :label="item.label"
@@ -102,17 +104,13 @@
 import Button from '@lychen/vue-components-core/button/Button.vue';
 import IconPlus from '@lychen/vue-icons/IconPlus.vue';
 import IconList from '@lychen/vue-icons/IconList.vue';
-import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
-import { useQuery } from '@tanstack/vue-query';
+import { useGetLands } from '@lychen/vue-tera-api/endpoint/land/get-lands';
+import type { Land } from '@lychen/typescript-front-model-business/land/Land';
+import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 import { useEventBus } from '@vueuse/core';
-import {
-  landDeleteSucceededEvent,
-  landPostSucceededEvent,
-  landPatchSucceededEvent,
-} from '@lychen/vue-tera/events/LandEvents';
 import { landMemberInvitationAcceptSucceededEvent } from '@lychen/vue-tera/events/LandMemberInvitationEvents';
 import DialogTeraLandCreate from '@lychen/vue-tera/components/land/dialogs/create/DialogTeraLandCreate.vue';
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 import { landMemberLeaveSucceededEvent } from '@lychen/vue-tera/events/LandMemberEvents';
 import {
   LayoutInAppContent,
@@ -141,40 +139,22 @@ import { useZitadelAuth } from '@lychen/vue-zitadel/useZitadelAuth';
 
 const zitadelAuth = useZitadelAuth();
 
-const open = ref(false);
-
 const { menus: navigation, landSection } = useMenus();
-const selectedLand = ref<{ uuid?: string | null }>();
+const selectedLand = ref<WithRequired<Land, 'id'>>();
 
-const { api } = useTeraApi();
+// Refetched on its own when a land is created, changed or deleted (the land endpoints'
+// default onSuccess).
+const { data: lands, refetch } = useGetLands();
 
-const { data: lands, refetch } = useQuery({
-  queryKey: ['lands'],
-  queryFn: async () => {
-    const response = await api.apiLandsGetCollection();
-    selectedLand.value = response.data?.member[0];
-    return response.data;
+// The selected land stays selected while it is in the list; the first one otherwise.
+watch(
+  lands,
+  (page) => {
+    const members = page?.member ?? [];
+    selectedLand.value = members.find((land) => land.id === selectedLand.value?.id) ?? members[0];
   },
-});
-
-const { on: onLandPost } = useEventBus(landPostSucceededEvent);
-
-onLandPost(() => {
-  refetch();
-  open.value = false;
-});
-
-const { on: onLandDelete } = useEventBus(landDeleteSucceededEvent);
-
-onLandDelete(() => {
-  refetch();
-});
-
-const { on: onLandUpdate } = useEventBus(landPatchSucceededEvent);
-
-onLandUpdate(() => {
-  refetch();
-});
+  { immediate: true },
+);
 
 const { on: onLandMemberInvitationAccept } = useEventBus(landMemberInvitationAcceptSucceededEvent);
 

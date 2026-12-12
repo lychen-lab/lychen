@@ -108,13 +108,13 @@ import { usePermissionLabels } from '@lychen/vue-tera/composables/use-permission
 import { useLandRoleLabels } from '@lychen/vue-tera/composables/use-land-role-labels/useLandRoleLabels';
 import Button from '@lychen/vue-components-core/button/Button.vue';
 
-import { LandRolePermission } from '@lychen/typescript-tera-api-sdk/enums';
+import { LAND_MEMBER_PERMISSION } from '@lychen/typescript-front-model-business/land/LandMemberPermission';
 import IconCheck from '@lychen/vue-icons/IconCheck.vue';
 import IconShieldCheck from '@lychen/vue-icons/IconShieldCheck.vue';
 
 const { t } = usePermissionLabels();
 const { t: tLandRole } = useLandRoleLabels();
-const allPermissions = Object.values(LandRolePermission);
+const allPermissions = Object.values(LAND_MEMBER_PERMISSION);
 
 const permissionOptions = ref<{ label: string; value: string }[]>([]);
 
@@ -128,7 +128,7 @@ onMounted(async () => {
 });
 
 const fieldSchema = z
-  .array(z.nativeEnum(LandRolePermission))
+  .array(z.nativeEnum(LAND_MEMBER_PERMISSION))
   .min(1, 'Please select at least one permission.');
 
 const searchTerm = ref('');

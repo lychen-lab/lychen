@@ -1,11 +1,11 @@
-import type { LandRolePermission } from '@lychen/typescript-tera-api-sdk/enums';
+import type { LandMemberPermission } from '@lychen/typescript-front-model-business/land/LandMemberPermission';
 import type { LandMemberJsonld } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
 import { computed, type Ref } from 'vue';
 import { LAND_GUARD_STRATEGY, type LandGuardStrategy } from '.';
 
 export function useLandGuard(
   landMember: Ref<Pick<LandMemberJsonld, 'owner' | 'permissions'> | undefined> | undefined,
-  permissions: LandRolePermission[],
+  permissions: LandMemberPermission[],
   strategy: LandGuardStrategy = LAND_GUARD_STRATEGY.Unanimous,
 ) {
   const allowed = computed(() => {

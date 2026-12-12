@@ -388,9 +388,8 @@ Every API's TypeScript SDK follows one norm, so that they all expose the same cl
 - `libs/typescript/<api>-api-sdk`, project `typescript-<api>-api-sdk`, package
   `@lychen/typescript-<api>-api-sdk`, tag `api-sdk` (tasks in `.moon/tasks/tag-api-sdk.yml`).
 - `@hey-api/openapi-ts` generates it in `generated/<api>-api/` (never edit it): the types, one
-  `<Api>Api` class holding every operation, and the bundled fetch client. Hand-written additions
-  sit next to `generated/` (e.g. tera's `enums.ts`), each listed with `./generated/*` in the
-  package.json `exports`.
+  `<Api>Api` class holding every operation, and the bundled fetch client. A hand-written
+  addition sits next to `generated/`, listed with `./generated/*` in the package.json `exports`.
 - Its `openapi-ts.config.ts` only calls `defineApiSdkConfig({ api, input })` from
   `libs/typescript/api-sdk-config`: the one configuration of every SDK (plugins, spec patches) and
   the only place `@hey-api/openapi-ts` is pinned. Change the generator there, never in one SDK.
@@ -485,6 +484,13 @@ and the components know no API at all:
 - Components type against these concepts only, and say which fields they need:
   `defineProps<{ proposal: WithRequired<AreaProposal, 'id' | 'title'> }>()`
   (`front-model-business/WithRequired`).
+- `libs/typescript/<domain>` (`typescript-<domain>`): a domain's framework-free logic and the
+  reference data that is no API concept (parsers, QR codes, label layouts, seeded codes). It may
+  import front-model-business, never the reverse: a concept, its states and its form inputs are
+  front-model-business's, whatever the domain. Components and pages compare against its constants,
+  never an SDK's values. The API's front lib may hold them to the generated types (tera's
+  `libs/vue/tera-api/modelCodes.ts`, types only): a regenerated SDK with a value added or removed
+  then fails that lib's type-check, and the SDK stays free of the front's model.
 - `libs/vue/<api>-api` (`vue-<api>-api`), one per API: the client (`client/use<Api>Api.ts`) and
   one composable per endpoint, whatever it does (reads, pages of a list, writes, workflow
   transitions, custom actions), in `endpoint/<resource>/<endpoint>/`, next to the resource's

@@ -31,16 +31,15 @@ import { toLandRoleOptions, type LandRoleOption } from '../../land-role/forms/fi
 
 import { landMemberInvitationPatchSucceededEvent } from '@lychen/vue-tera/events/LandMemberInvitationEvents';
 import { extractValuesByKey } from '@lychen/typescript-utils/transformers/extractValuesByKey';
-import type {
-  LandJsonld,
-  LandMemberInvitationJsonld,
-} from '@lychen/typescript-tera-api-sdk/generated/tera-api';
+import type { LandMemberInvitationJsonld } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
+import type { Land } from '@lychen/typescript-front-model-business/land/Land';
+import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 
 const { t } = useLandMemberInvitationLabels();
 
 const { landMemberInvitation } = defineProps<{
   landMemberInvitation: Pick<LandMemberInvitationJsonld, 'uuid' | 'landRoles' | 'landRoleNames'>;
-  land: LandJsonld;
+  land: WithRequired<Land, 'id'>;
 }>();
 
 type FormType = { landRoles: LandRoleOption[] };

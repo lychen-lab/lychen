@@ -20,7 +20,7 @@
         </div>
         <div class="z-10 flex flex-col gap-4 md:flex-row md:items-center">
           <div>
-            <DialogTeraLandCreate v-model:open="open">
+            <DialogTeraLandCreate>
               <Button
                 :label="t('add_land')"
                 size="sm"
@@ -68,15 +68,15 @@
         <template v-if="lands?.member">
           <RouterLink
             v-for="land in lands.member"
-            :key="land['@id']"
-            :to="{ name: RoutePageLandDashboard.name, params: { landUuid: land.uuid } }"
+            :key="land.id"
+            :to="{ name: RoutePageLandDashboard.name, params: { landUuid: land.id } }"
           >
             <CardTeraLand
               :name="land.name"
               :altitude="land.altitude"
               :surface="land.surface"
-              :number-of-area="land.landAreas?.length"
-              :number-of-member="land.landMembers?.length"
+              :number-of-area="land.landAreaIds.length"
+              :number-of-member="land.landMemberIds.length"
             />
           </RouterLink>
         </template>
@@ -93,13 +93,13 @@ import Button from '@lychen/vue-components-core/button/Button.vue';
 import { useQuery } from '@tanstack/vue-query';
 import SectionWithTitle from '@lychen/vue-components-app/section-with-title/SectionWithTitle.vue';
 import { useEventBus } from '@vueuse/core';
-import { landPostSucceededEvent } from '@lychen/vue-tera/events/LandEvents';
-import { ref, defineAsyncComponent } from 'vue';
+import { defineAsyncComponent } from 'vue';
 import DialogTeraLandCreate from '@lychen/vue-tera/components/land/dialogs/create/DialogTeraLandCreate.vue';
 import BaseHeading from '@lychen/vue-components-app/base-heading/BaseHeading.vue';
 import { messages, TRANSLATION_KEY } from './i18n';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
+import { useGetLands } from '@lychen/vue-tera-api/endpoint/land/get-lands';
 import CardTeraLandMemberInvitation from '@lychen/vue-tera/components/land-member-invitation/card/CardTeraLandMemberInvitation.vue';
 import { useZitadelAuth } from '@lychen/vue-zitadel/useZitadelAuth';
 import { VARIANT } from '@lychen/vue-tera/components/land-member-invitation/card';
@@ -107,7 +107,7 @@ import {
   landMemberInvitationAcceptSucceededEvent,
   landMemberInvitationRefuseSucceededEvent,
 } from '@lychen/vue-tera/events/LandMemberInvitationEvents';
-import { LandMemberInvitationState } from '@lychen/typescript-tera-api-sdk/enums';
+import { LAND_MEMBER_INVITATION_STATE } from '@lychen/typescript-front-model-business/land/LandMemberInvitation';
 import { RoutePageCoGardening } from '../co-gardening/dashboard';
 import IconPlus from '@lychen/vue-icons/IconPlus.vue';
 import IconSearch from '@lychen/vue-icons/IconSearch.vue';
@@ -118,17 +118,11 @@ const DivWithBackgroundImg = defineAsyncComponent(
 
 const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
 
-const open = ref(false);
+// Refetched on its own when a land is created, changed or deleted (the land endpoints'
+// default onSuccess).
+const { data: lands, refetch } = useGetLands();
 
 const { api } = useTeraApi();
-
-const { data: lands, refetch } = useQuery({
-  queryKey: ['lands'],
-  queryFn: async () => {
-    const response = await api.apiLandsGetCollection();
-    return response.data;
-  },
-});
 
 const zitadelAuth = useZitadelAuth();
 const email = zitadelAuth.oidcAuth.userProfile.email;
@@ -142,17 +136,11 @@ const { data: landMemberInvitations, refetch: refetchLandMemberInvitations } = u
     const response = await api.apiLandMemberInvitationsbyEmailGetCollection({
       query: {
         email,
-        state: LandMemberInvitationState.pending,
+        state: LAND_MEMBER_INVITATION_STATE.Pending,
       },
     });
     return response.data;
   },
-});
-
-const { on } = useEventBus(landPostSucceededEvent);
-on(() => {
-  refetch();
-  open.value = false;
 });
 
 const { on: onLandMemberInvitationAccept } = useEventBus(landMemberInvitationAcceptSucceededEvent);

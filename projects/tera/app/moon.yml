@@ -1,6 +1,7 @@
 dependsOn:
   - css-core
   - typescript-api-client
+  - typescript-front-model-business
   - typescript-tera
   - typescript-tera-api-sdk
   - vite-pwa

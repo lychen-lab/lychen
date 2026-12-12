@@ -27,64 +27,48 @@ import { useLandLabels } from '@lychen/vue-tera/composables/use-land-labels/useL
 
 import { useForm } from '@tanstack/vue-form';
 
-import { useMutation } from '@tanstack/vue-query';
-import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
-import { useEventBus } from '@vueuse/core';
+import { useUpdateLand } from '@lychen/vue-tera-api/endpoint/land/update-land';
+import type { Land, LandUpdateInput } from '@lychen/typescript-front-model-business/land/Land';
+import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 import FormFieldTeraLandName from './fields/FormFieldTeraLandName.vue';
 import FormFieldTeraLandAltitude from './fields/FormFieldTeraLandAltitude.vue';
 import FormFieldTeraLandSurface from './fields/FormFieldTeraLandSurface.vue';
-import { landPatchSucceededEvent } from '@lychen/vue-tera/events/LandEvents';
-import type {
-  ApiLandsUuidPatchData,
-  LandJsonld,
-} from '@lychen/typescript-tera-api-sdk/generated/tera-api';
 
 const { t } = useLandLabels();
 
-const { land } = defineProps<{ land: LandJsonld }>(); //TODO check if necessary to link to generated code
+const { land } = defineProps<{ land: WithRequired<Land, 'id' | 'name'> }>();
 
-type LandPatchRequest = ApiLandsUuidPatchData['body'];
+// The land and the lists of lands refetch on their own (useUpdateLand's default onSuccess).
+const { mutateAsync, isPending } = useUpdateLand();
 
-const { emit } = useEventBus(landPatchSucceededEvent);
-
-const { api } = useTeraApi();
-
-const { mutate, isPending } = useMutation({
-  mutationFn: async (data: LandPatchRequest) => {
-    if (!land.uuid) {
-      throw new Error('missing.land_uuid');
-    }
-    const response = await api.apiLandsUuidPatch({
-      path: { uuid: land.uuid },
-      body: data,
-    });
-    return response.data;
-  },
-  onSuccess: (data, variables, context) => {
-    toast({
-      title: t('action.update.success.message'),
-      variant: 'positive',
-    });
-    emit(data);
-  },
-  onError: (error, variables, context) => {
+// Awaited, not given to mutate(): the user may leave the page, hence this form gone, before the API
+// answers, and mutate() then skips its callbacks, the toasts among them.
+async function update(input: LandUpdateInput) {
+  try {
+    await mutateAsync({ id: land.id, input });
+  } catch (error) {
     toast({
       title: t('action.update.error.message'),
-      description: error.message,
+      description: error instanceof Error ? error.message : undefined,
       variant: 'negative',
     });
-  },
-});
+    return;
+  }
+  toast({
+    title: t('action.update.success.message'),
+    variant: 'positive',
+  });
+}
 
-const defaultValues: LandPatchRequest = {
+const defaultValues: LandUpdateInput = {
   altitude: land.altitude || 0,
   surface: land.surface || 1,
-  name: land.name ?? undefined,
+  name: land.name,
 };
 
 const form = useForm({
   defaultValues,
-  onSubmit: ({ value }) => mutate(value),
+  onSubmit: ({ value }) => update(value),
 });
 
 const canSubmit = form.useSelector((state) => state.canSubmit);

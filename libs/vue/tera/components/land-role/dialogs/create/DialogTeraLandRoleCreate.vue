@@ -4,7 +4,7 @@
       <slot />
     </DialogTrigger>
     <DialogContent
-      class="bg-surface-container-high/90 text-on-surface-container max-h-dvh w-full md:max-w-[50%]"
+      class="text-on-surface-container max-h-dvh w-full bg-surface-container-high/90 md:max-w-[50%]"
     >
       <div class="flex flex-col gap-4 overflow-y-auto">
         <DialogHeader class="flex flex-row items-start justify-between gap-10">
@@ -38,11 +38,12 @@ import DialogClose from '@lychen/vue-components-core/dialog/DialogClose.vue';
 import { useEventBus } from '@vueuse/core';
 import { landRolePostSucceededEvent } from '@lychen/vue-tera/events/LandRoleEvents';
 import { ref } from 'vue';
-import type { LandJsonld } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
+import type { Land } from '@lychen/typescript-front-model-business/land/Land';
+import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 
 const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
 
-const { land } = defineProps<{ land: LandJsonld }>();
+const { land } = defineProps<{ land: WithRequired<Land, 'id'> }>();
 
 const open = ref(false);
 

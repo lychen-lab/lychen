@@ -9,14 +9,18 @@
 
 <script setup lang="ts">
 import { useLandMemberInvitationLabels } from '@lychen/vue-tera/composables/use-land-member-invitation-labels/useLandMemberInvitationLabels';
-import { LandMemberInvitationState as State } from '@lychen/typescript-tera-api-sdk/enums';
+import {
+  LAND_MEMBER_INVITATION_STATE,
+  type LandMemberInvitationState,
+} from '@lychen/typescript-front-model-business/land/LandMemberInvitation';
 
 const { t } = useLandMemberInvitationLabels();
-defineProps<{ state: State }>();
+defineProps<{ state: LandMemberInvitationState }>();
 
 const classes = {
-  [State.pending]: 'bg-surface-container-high text-on-surface-container-high',
-  [State.refused]: 'bg-negative text-on-negative',
-  [State.accepted]: 'bg-positive text-on-positive',
+  [LAND_MEMBER_INVITATION_STATE.Pending]:
+    'bg-surface-container-high text-on-surface-container-high',
+  [LAND_MEMBER_INVITATION_STATE.Refused]: 'bg-negative text-on-negative',
+  [LAND_MEMBER_INVITATION_STATE.Accepted]: 'bg-positive text-on-positive',
 };
 </script>

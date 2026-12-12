@@ -26,13 +26,12 @@ import { useMutation } from '@tanstack/vue-query';
 import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
 import { useEventBus } from '@vueuse/core';
 import FormFieldTeraLandTaskTitle from './fields/FormFieldTeraLandTaskTitle.vue';
-import type {
-  ApiLandTasksPostData,
-  LandJsonld,
-} from '@lychen/typescript-tera-api-sdk/generated/tera-api';
+import type { ApiLandTasksPostData } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
+import type { Land } from '@lychen/typescript-front-model-business/land/Land';
+import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 import { EVENT_landTaskPostSucceeded } from '@lychen/vue-tera/events/LandTaskEvents';
 
-const { land } = defineProps<{ land: LandJsonld }>();
+const { land } = defineProps<{ land: WithRequired<Land, 'id'> }>();
 
 const { t } = useLandTaskLabels();
 
@@ -45,11 +44,11 @@ const { api } = useTeraApi();
 
 const { mutate, isPending } = useMutation({
   mutationFn: async (data: FormType) => {
-    if (!land.uuid) {
+    if (!land.id) {
       throw new Error('missing.uuid');
     }
     const response = await api.apiLandTasksPost({
-      body: { ...data, land: land.uuid },
+      body: { ...data, land: land.id },
     });
     return response.data;
   },

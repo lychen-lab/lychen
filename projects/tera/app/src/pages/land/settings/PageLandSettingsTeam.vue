@@ -132,7 +132,7 @@ import CardTeraLandMemberInvitation from '@lychen/vue-tera/components/land-membe
 import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
 
 const land = inject(INJECTION_KEY_LAND);
-const landUuid = computed(() => land?.value?.uuid);
+const landUuid = computed(() => land?.value?.id);
 const enabled = computed(() => !!landUuid.value);
 
 const { t } = useI18nExtended({
