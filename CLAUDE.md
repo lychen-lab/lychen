@@ -70,6 +70,10 @@ task go in their own file under the same task id, e.g. `tag-docker.yml` builds a
 shared Dockerfile. Files merge in `inheritedBy.order` (default 500 for a tag condition, +100 for
 a stack, then by file name): set `order` when the merge order matters.
 
+Every TypeScript or JavaScript project, Vue included, sets `stack: frontend`, the condition of
+`frontend.yml`, and the `frontend-stack` workspace check fails on one that does not (its
+exceptions, such as workspace-checks itself, are listed in the check with their reason).
+
 A frontend's checks follow what it depends on (`frontend.yml`). `lint`, `typecheck` and `test`
 take `project://^` (the direct dependencies' files), `/package.json` and `/yarn.lock` as inputs,
 `format` the last two. `typecheck` also depends on `^:typecheck` and on `^:changed`, a noop that
