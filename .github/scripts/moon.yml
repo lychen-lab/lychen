@@ -1,0 +1,16 @@
+# The Node scripts of the workflows (the scope check of Myko's agent, run and
+# tested by QG's `Scope | Myko agent` job). Registered by path in
+# .moon/workspace.yml (projects.sources), and a Yarn workspace, so that moon
+# installs the dependencies before its tasks.
+id: github-scripts
+language: javascript
+layer: tool
+# Inherits lint, lint-fix, format and format-fix from .moon/tasks/frontend.yml.
+stack: frontend
+workspace:
+  inheritedTasks:
+    # Plain Node scripts: no tsconfig.json for vue-tsc, and their tests run with
+    # node --test (QG's scope job), which Vitest cannot run.
+    exclude:
+      - test
+      - typecheck

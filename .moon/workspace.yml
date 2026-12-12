@@ -17,6 +17,7 @@ projects:
   - projects/**/*/moon.yml
   # Projects outside libs/ and projects/, by id.
   sources:
+    github-scripts: .github/scripts
     workspace-checks: tools/workspace-checks
 vcs:
   client: git

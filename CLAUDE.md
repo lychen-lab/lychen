@@ -67,7 +67,8 @@ the container in CI (`ci-*` helpers, `runInCI: only`).
 Repository-wide checks (no file over 1 MiB…) live in `tools/workspace-checks/checks/`, one
 module each, and run as `workspace-checks:lint` in the QG's Lint job, on every PR. To add one,
 add a `checks/<name>.mjs` (interface in `run.mjs`): the task's inputs already cover the whole
-workspace.
+workspace. That `lint` first runs ESLint on the checks' own code (frontend.yml's `lint`, renamed
+`eslint`), so every PR's Lint job installs the JavaScript dependencies.
 
 A tasks file reaches the projects that match all of its `inheritedBy` conditions (tag, stack,
 layer, language…; moon has no condition on a single task). Stack-specific additions to a shared
@@ -77,8 +78,10 @@ shared Dockerfile. Files merge in `inheritedBy.order` (default 500 for a tag con
 a stack, then by file name): set `order` when the merge order matters.
 
 Every TypeScript or JavaScript project, Vue included, sets `stack: frontend`, the condition of
-`frontend.yml`, and the `frontend-stack` workspace check fails on one that does not (its
-exceptions, such as workspace-checks itself, are listed in the check with their reason).
+`frontend.yml`, and the `frontend-stack` workspace check fails on one that does not (an exception
+is listed in the check with its reason). Node tooling too (`tools/workspace-checks`,
+`.github/scripts`): a Yarn workspace each, without the `typecheck` and `test` it has no use for
+(`workspace.inheritedTasks.exclude`).
 
 A frontend's checks follow what it depends on (`frontend.yml`). `lint`, `typecheck` and `test`
 take `project://^` (the direct dependencies' files), `/package.json` and `/yarn.lock` as inputs,
@@ -240,6 +243,9 @@ on a task that runs PHPUnit in CI outside the QG's test matrix.
   toolchains.yml   # Node, Yarn, TypeScript, Composer settings
   hooks/           # Git hooks moon writes from workspace.yml (never edit them; their scripts sit in scripts/)
   tasks/           # Shared task definitions (frontend.yml, frontend-application.yml, frontend-docker.yml, php.yml, php-api-sdk.yml, symfony-ci.yml, symfony-docker.yml, typescript.yml, tag-*.yml)
+
+/.github           # GitHub configuration: workflows, their composite actions (actions/)
+  /scripts         # The workflows' Node scripts (moon project github-scripts: Myko's scope check, linted and formatted like any JS project)
 ```
 
 ## Architecture
