@@ -1,6 +1,7 @@
 {
   "name": "@lychen/css-core",
+  "private": true,
   "devDependencies": {
-    "tailwindcss": "^4.3.5"
+    "tailwindcss": "catalog:"
   }
 }

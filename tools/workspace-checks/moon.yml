@@ -1,8 +1,9 @@
 # Repository-wide structural checks, one file each in checks/ (see run.mjs), run
 # as this project's lint: the QG's Lint job (`moon ci :lint`) runs them with
-# every project's lint. Registered by path in .moon/workspace.yml
-# (projects.sources), and a Yarn workspace (tools/*), so that moon installs the
-# dependencies before its tasks.
+# every project's lint. Its audit is the whole workspace's npm audit, which the
+# QG's Audit job runs with the APIs' composer audits. Registered by path in
+# .moon/workspace.yml (projects.sources), and a Yarn workspace (tools/*), so
+# that moon installs the dependencies before its tasks.
 id: workspace-checks
 language: javascript
 layer: tool
@@ -10,6 +11,32 @@ layer: tool
 # and frontend.yml's lint as `eslint` (see workspace below).
 stack: frontend
 tasks:
+  audit:
+    # The monorepo's one npm audit, run by the QG's Audit job (`moon ci :audit`):
+    # known vulnerabilities in every package of yarn.lock, that is the
+    # dependencies of every workspace (--all: the applications, the libraries,
+    # the E2E suites, the Node tooling and the root's tools), development ones
+    # included, and their own dependencies (--recursive). A static check: it
+    # reads yarn.lock only, so it runs from any directory. Accepted advisories
+    # are listed, with the reason, in .yarnrc.yml (npmAuditIgnoreAdvisories).
+    command:
+      - yarn
+      - npm
+      - audit
+      - --all
+      - --recursive
+      - --no-deprecations
+    # A dependency change always changes yarn.lock (a workspace's own
+    # dependencies, a catalog range, a resolution); .yarnrc.yml also holds the
+    # accepted advisories.
+    inputs:
+      - /package.json
+      - /yarn.lock
+      - /.yarnrc.yml
+    options:
+      # Never cached: new advisories are published without any input changing,
+      # and a cache hit would replay an old pass.
+      cache: false
   lint:
     command: node run.mjs $workspaceRoot
     # ESLint on the checks' own code, as typecheck is part of a frontend's lint.

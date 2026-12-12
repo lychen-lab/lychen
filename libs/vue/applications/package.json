@@ -1,11 +1,12 @@
 {
   "name": "@lychen/vue-applications",
+  "private": true,
   "dependencies": {
     "@lychen/typescript-applications": "workspace:*",
     "@lychen/typescript-utils": "workspace:*",
     "@lychen/vue-components-core": "workspace:*",
     "@lychen/vue-components-extra": "workspace:*",
     "@lychen/vue-i18n": "workspace:*",
-    "vue": "^3.5.47"
+    "vue": "catalog:"
   }
 }

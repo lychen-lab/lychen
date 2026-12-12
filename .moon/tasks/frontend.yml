@@ -1,8 +1,8 @@
 $schema: https://moonrepo.dev/schemas/tasks.json
 # The checks of every TypeScript or JavaScript project: the frontend applications
 # and libraries, and the Node tooling (tools/workspace-checks, .github/scripts),
-# which excludes typecheck and test. The audit is the applications' only
-# (frontend-application.yml).
+# which excludes typecheck and test. The npm audit covers the whole workspace at
+# once: workspace-checks' audit (tools/workspace-checks/moon.yml).
 tasks:
   format:
     # Without --check, Prettier prints the formatted files and always exits 0.
