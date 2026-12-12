@@ -151,6 +151,15 @@ export default defineConfig([
       'yml/sort-sequence-values': ['error', { order: { type: 'asc' }, pathPattern: '^dependsOn$' }],
       'yml/no-empty-sequence-entry': ['error'],
       'tailwindcss/no-custom-classname': 'off',
+      // Its fixer, which the pre-commit hook runs, takes the brackets off any unitless number
+      // without checking the result: leading-[1.04] and scale-[1.04] become leading-1.04 and
+      // scale-1.04, for which Tailwind generates no CSS, and opacity-[0.5] becomes opacity-0.5,
+      // 0.5%. It has no option, and 4.4.1-beta.1 still does it:
+      // https://github.com/francoismassart/eslint-plugin-tailwindcss/issues/469
+      // enforces-canonical-classname, on Tailwind's own canonicalisation, keeps the rewrites that
+      // give the same CSS (z-[123] to z-123, aspect-[16/9] to aspect-video). Pixel sizes on the
+      // spacing scale (w-[60px] to w-15) are no longer suggested: they change the unit to rem.
+      'tailwindcss/no-unnecessary-arbitrary-value': 'off',
       'no-restricted-imports': ['error', API_BOUNDARY],
       'no-restricted-syntax': ['error', ...API_BOUNDARY_DYNAMIC],
     },
