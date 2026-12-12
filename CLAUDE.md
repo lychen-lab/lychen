@@ -193,7 +193,7 @@ on a task that runs PHPUnit in CI outside the QG's test matrix.
   /php/            # PHP/Symfony bundles and libraries, the APIs' PHP SDKs (<api>-api-sdk) and their generator's configuration (api-sdk-config)
   /i18n/           # Translation files (per domain, e.g. tera)
   /assets/         # Shared brand/content assets per domain (logos, icons) and the catalog's covers (applications), linked into the public/ of `asset` frontends by assets-sync (.moon/tasks/tag-asset.yml)
-  /vite/           # Shared Vite plugins/config (e.g. SSG scaffold)
+  /vite/           # The frontends' Vite configs, called from each vite.config.ts: ssg (defineSsgViteConfig, SSG scaffold), pwa (definePwaViteConfig)
   /caddy/          # Shared Caddyfiles (pwa, ssg, symfony), see its README
   /docker/         # Shared Dockerfiles (frontend image, Symfony APIs' image)
 
@@ -229,6 +229,10 @@ on a task that runs PHPUnit in CI outside the QG's test matrix.
   the values with it. An error shows once its field is touched or the form submitted
 - **Routing** via Vue Router 5; **auth** via Zitadel OIDC
 - **Websites** use Vite-SSG for static generation
+- **Vite config**: a website's `vite.config.ts` calls `defineSsgViteConfig` (`libs/vite/ssg`), a
+  PWA app's `definePwaViteConfig` (`libs/vite/pwa`), and passes only what is its own (`dirname`,
+  port, mkcert host, manifest, extra plugins or `overrides`). Change a shared plugin, the mkcert
+  guard or the PWA manifest and workbox options there, never in one project
 
 ### Backend (Symfony 8.1 + API Platform 5.0 + PHP 8.5)
 

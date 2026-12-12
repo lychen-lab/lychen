@@ -1,3 +1,5 @@
+# What every SSG website (tag `ssg`) shares: its Vite configuration (defineSsgViteConfig),
+# vite-ssg's options (ssgOptions) and its app's entry (ViteSSGScaffold).
 dependsOn:
   - vue-i18n
   - vue-router-configs

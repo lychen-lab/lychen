@@ -6,6 +6,9 @@
       "path": "../../../libs/typescript/front-model-business"
     },
     {
+      "path": "../../../libs/vite/pwa"
+    },
+    {
       "path": "../../../libs/vue/color-scheme"
     },
     {

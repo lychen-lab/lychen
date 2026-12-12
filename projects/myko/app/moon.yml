@@ -6,6 +6,7 @@ dependsOn:
   - typescript-api-mapping
   - typescript-front-model-business
   - typescript-myko
+  - vite-pwa
   - vue-color-scheme
   - vue-components-core
   - vue-i18n

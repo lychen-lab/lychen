@@ -3,6 +3,7 @@ dependsOn:
   - i18n-tera
   - typescript-tera-api-sdk
   - typescript-tera-core
+  - vite-pwa
   - vue-color-scheme
   - vue-components-app
   - vue-components-core
