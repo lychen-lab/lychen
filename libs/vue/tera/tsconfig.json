@@ -1,8 +1,6 @@
 {
   "extends": "../../../tsconfig.options.json",
-  "include": [
-    "**/*"
-  ],
+  "include": ["**/*"],
   "references": [
     {
       "path": "../../i18n/tera"
@@ -17,10 +15,13 @@
       "path": "../../typescript/utils"
     },
     {
-      "path": "../components-core"
+      "path": "../applications"
     },
     {
-      "path": "../composables"
+      "path": "../components-app"
+    },
+    {
+      "path": "../components-core"
     },
     {
       "path": "../i18n"

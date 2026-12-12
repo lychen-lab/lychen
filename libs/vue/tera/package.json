@@ -1,17 +1,24 @@
 {
   "name": "@lychen/vue-tera",
   "dependencies": {
+    "@internationalized/date": "^3.12.4",
     "@lychen/i18n-tera": "workspace:*",
     "@lychen/typescript-tera-api-sdk": "workspace:*",
     "@lychen/typescript-tera-core": "workspace:*",
     "@lychen/typescript-utils": "workspace:*",
+    "@lychen/vue-applications": "workspace:*",
+    "@lychen/vue-components-app": "workspace:*",
     "@lychen/vue-components-core": "workspace:*",
-    "@lychen/vue-composables": "workspace:*",
     "@lychen/vue-i18n": "workspace:*",
     "@lychen/vue-icons": "workspace:*",
     "@lychen/vue-tera-api": "workspace:*",
     "@tanstack/vue-form": "^1.33.6",
+    "@tanstack/vue-query": "^5.108.7",
+    "@tanstack/vue-table": "^9.3.1",
     "@vueuse/core": "^15.1.0",
-    "vue": "^3.5.47"
+    "reka-ui": "^2.12.0",
+    "vue": "^3.5.47",
+    "vue-router": "^5.6.1",
+    "zod": "^4.6.7"
   }
 }

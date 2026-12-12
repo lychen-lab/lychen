@@ -1,15 +1,20 @@
 {
   "name": "@lychen/vue-components-website",
   "dependencies": {
+    "@lychen/typescript-applications": "workspace:*",
+    "@lychen/typescript-constants": "workspace:*",
     "@lychen/typescript-utils": "workspace:*",
+    "@lychen/vue-applications": "workspace:*",
     "@lychen/vue-color-scheme": "workspace:*",
     "@lychen/vue-components-core": "workspace:*",
     "@lychen/vue-components-extra": "workspace:*",
     "@lychen/vue-i18n": "workspace:*",
     "@lychen/vue-icons": "workspace:*",
+    "@lychen/vue-unhead-composables": "workspace:*",
     "@vueuse/core": "^15.1.0",
     "class-variance-authority": "^0.7.1",
     "reka-ui": "^2.12.0",
-    "vue": "^3.5.47"
+    "vue": "^3.5.47",
+    "vue-router": "^5.6.1"
   }
 }

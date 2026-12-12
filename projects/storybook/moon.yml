@@ -1,11 +1,8 @@
 dependsOn:
   - css-core
-  - typescript-utils
   - vue-components-business
   - vue-components-core
-  - vue-components-extra
   - vue-i18n
-  - vue-icons
 id: storybook
 language: typescript
 layer: application

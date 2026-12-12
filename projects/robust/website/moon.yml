@@ -1,15 +1,15 @@
 dependsOn:
   - css-core
-  - typescript-constants
-  - typescript-robust
+  - typescript-applications
   - vite-ssg
   - vue-applications
   - vue-color-scheme
   - vue-components-core
+  - vue-components-extra
   - vue-components-website
   - vue-i18n
+  - vue-icons
   - vue-layouts
-  - vue-router-configs
   - vue-unhead-composables
 id: robust-website
 language: typescript

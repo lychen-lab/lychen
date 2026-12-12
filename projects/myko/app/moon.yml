@@ -3,6 +3,7 @@ dependsOn:
   - css-core
   - docker-frontend
   - typescript-api-client
+  - typescript-api-mapping
   - typescript-front-model-business
   - typescript-myko
   - vue-color-scheme

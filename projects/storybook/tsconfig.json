@@ -9,22 +9,13 @@
       "path": "./tsconfig.node.json"
     },
     {
-      "path": "../../libs/typescript/utils"
-    },
-    {
       "path": "../../libs/vue/components-business"
     },
     {
       "path": "../../libs/vue/components-core"
     },
     {
-      "path": "../../libs/vue/components-extra"
-    },
-    {
       "path": "../../libs/vue/i18n"
-    },
-    {
-      "path": "../../libs/vue/icons"
     }
   ],
   "compilerOptions": {

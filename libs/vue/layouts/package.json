@@ -1,8 +1,11 @@
 {
   "name": "@lychen/vue-layouts",
   "dependencies": {
+    "@lychen/typescript-applications": "workspace:*",
     "@lychen/typescript-constants": "workspace:*",
+    "@lychen/typescript-utils": "workspace:*",
     "@lychen/vue-applications": "workspace:*",
+    "@lychen/vue-color-scheme": "workspace:*",
     "@lychen/vue-components-app": "workspace:*",
     "@lychen/vue-components-core": "workspace:*",
     "@lychen/vue-components-extra": "workspace:*",

@@ -1,7 +1,7 @@
 dependsOn:
-- typescript-robust
-- typescript-tera-core
-- typescript-utils
+  - typescript-utils
 id: typescript-applications
 language: typescript
 layer: library
+# Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
+stack: frontend

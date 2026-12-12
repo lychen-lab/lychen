@@ -3,10 +3,19 @@
   "include": ["**/*"],
   "references": [
     {
+      "path": "../../typescript/applications"
+    },
+    {
       "path": "../../typescript/constants"
     },
     {
+      "path": "../../typescript/utils"
+    },
+    {
       "path": "../applications"
+    },
+    {
+      "path": "../color-scheme"
     },
     {
       "path": "../components-app"

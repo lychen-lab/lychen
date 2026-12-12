@@ -1,6 +1,7 @@
 dependsOn:
-- typescript-utils
 - vue-components-core
+- vue-i18n
+- vue-icons
 id: vue-components-business
 language: typescript
 layer: library

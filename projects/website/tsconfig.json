@@ -9,6 +9,9 @@
       "path": "../../libs/typescript/constants"
     },
     {
+      "path": "../../libs/typescript/utils"
+    },
+    {
       "path": "../../libs/vite/ssg"
     },
     {
@@ -27,9 +30,6 @@
       "path": "../../libs/vue/components-website"
     },
     {
-      "path": "../../libs/vue/drawio/components"
-    },
-    {
       "path": "../../libs/vue/drawio/core"
     },
     {
@@ -40,9 +40,6 @@
     },
     {
       "path": "../../libs/vue/layouts"
-    },
-    {
-      "path": "../../libs/vue/router/configs"
     },
     {
       "path": "../../libs/vue/sustainable-development-goals"

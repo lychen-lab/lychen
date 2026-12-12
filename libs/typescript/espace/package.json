@@ -1,6 +1,3 @@
 {
-  "name": "@lychen/typescript-espace",
-  "dependencies": {
-    "@lychen/typescript-utils": "workspace:*"
-  }
+  "name": "@lychen/typescript-espace"
 }

@@ -1,4 +1,5 @@
 dependsOn:
+- typescript-applications
 - typescript-utils
 id: typescript-tera-core
 language: typescript

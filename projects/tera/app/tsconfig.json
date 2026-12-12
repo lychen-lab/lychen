@@ -6,10 +6,10 @@
       "path": "../../../libs/i18n/tera"
     },
     {
-      "path": "../../../libs/typescript/tera-api-sdk"
+      "path": "../../../libs/typescript/tera/core"
     },
     {
-      "path": "../../../libs/typescript/tera/core"
+      "path": "../../../libs/typescript/tera-api-sdk"
     },
     {
       "path": "../../../libs/vue/color-scheme"
@@ -22,6 +22,9 @@
     },
     {
       "path": "../../../libs/vue/components-extra"
+    },
+    {
+      "path": "../../../libs/vue/components-website"
     },
     {
       "path": "../../../libs/vue/i18n"

@@ -1,16 +1,16 @@
 dependsOn:
   - css-core
-  - typescript-constants
-  - typescript-tera-core
+  - typescript-applications
   - vite-ssg
   - vue-applications
   - vue-color-scheme
   - vue-components-core
+  - vue-components-extra
   - vue-components-website
   - vue-drawio-tera
   - vue-i18n
+  - vue-icons
   - vue-layouts
-  - vue-router-configs
   - vue-tera
   - vue-unhead-composables
 id: tera-website
