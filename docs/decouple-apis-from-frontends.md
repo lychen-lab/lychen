@@ -7,11 +7,12 @@
 ## Summary of the decision (English)
 
 This document is in French; this summary of its decision ([§7](#7-implémentation-retenue--découpler-la-génération-du-sdk-de-lapi)),
-which the root `CLAUDE.md` relies on, is in English and prevails.
+which [the API SDKs' norm](conventions/api-sdks.md) relies on, is in English and prevails.
 
-- **The SDK → frontend coupling stays.** A frontend depends on its API's SDK library
-  (`workspace:*` and `dependsOn`), never on the API project: a committed SDK change rebuilds and
-  redeploys the frontends that use it, as a new contract they must follow.
+- **The SDK → frontend coupling stays.** A frontend depends on its API's front lib
+  (`vue-<api>-api`), which depends on the API's SDK library (`workspace:*` and `dependsOn`), never
+  on the API project: a committed SDK change rebuilds and redeploys the frontends above it, as a
+  new contract they must follow.
 - **The API → SDK coupling is cut.** An API change no longer regenerates its SDKs. Generation is
   manual (`moon run typescript-<api>-api-sdk:generate-api`,
   `moon run lychen-php-<api>-api-sdk:generate-api`): commit the regenerated SDK when the
@@ -35,9 +36,10 @@ spec OpenAPI de l'API correspondante. Pour `tera` :
   `projects/tera/api/openapi_docs.json` par `@hey-api/openapi-ts`
   (`moon run typescript-tera-api-sdk:generate-api`, avec la configuration commune à
   tous les SDK de `libs/typescript/api-sdk-config`).
-- `projects/tera/app/moon.yml` déclare `dependsOn: [… typescript-tera-api-sdk …]`
-  et `projects/tera/app/package.json` la consomme via
-  `"@lychen/typescript-tera-api-sdk": "workspace:*"`.
+- `libs/vue/tera-api/moon.yml` déclare `dependsOn: [… typescript-tera-api-sdk …]`
+  et `libs/vue/tera-api/package.json` la consomme via
+  `"@lychen/typescript-tera-api-sdk": "workspace:*"`. `projects/tera/app` ne dépend
+  que de cette lib front (`vue-tera-api`), jamais du SDK directement.
 
 La chaîne de redéploiement qui en découle :
 
@@ -52,8 +54,8 @@ La chaîne de redéploiement qui en découle :
    `.github/actions/moon-affected-projects-list` avec
    `moon query projects --affected --downstream deep`.
 4. `--downstream deep` remonte **tous** les projets en aval du SDK : comme les
-   fronts en `dependsOn`, ils sont marqués **affected** et rebuildés
-   (`docker-push`).
+   fronts en dépendent par leur lib front, ils sont marqués **affected** et
+   rebuildés (`docker-push`).
 5. Le même workflow redéploie alors chaque projet affecté.
 
 **Conséquence** : toute évolution de l'API — même purement additive, voire un
@@ -264,11 +266,12 @@ détection de breaking changes (axe B) + cycle de dépréciation (axe C).
 ### Validation (graphe de dépendances)
 
 Les deux propriétés visées se lisent directement dans le graphe moon, sans
-exécution : un front déclare en `dependsOn` la **lib SDK**
+exécution : un front déclare en `dependsOn` la lib front de son API
+(`vue-tera-api` / `vue-espace-api`), qui déclare la **lib SDK**
 (`typescript-tera-api-sdk` / `typescript-espace-api-sdk`), **pas** le projet API
 (`tera-api` / `espace-api`).
 
-- **SDK → front conservé** : la lib SDK étant en amont du front,
+- **SDK → front conservé** : la lib SDK étant en amont du front, via sa lib front,
   `--affected --downstream deep` (comportement standard, inchangé) remonte le
   front quand le SDK régénéré est committé → le front se redéploie.
 - **API → front coupé** : aucun front ne dépend du projet API. Un changement

@@ -23,9 +23,8 @@ the source of truth for what the app does. This file is the source of truth for 
 | Brand assets | `libs/assets/myko` (exists) | `assets-myko` | |
 | End-to-end tests (Playwright, fake login, mocked API) | `projects/myko/tests-e2e` | `myko-tests-e2e` | `@lychen/myko-tests-e2e` |
 
-Local ports: API HTTP `8082` (HTTPS `32443`, HTTP/3 `42443`), API PostgreSQL `23432`, app dev
-server `5820` (Flora, Tera and Espace already use 8080, 8081, 8089, 21432, 22432, 19432, 5800 and
-5810).
+Local ports: the registry of every project's, in
+[`docs/getting-started.md`](../../docs/getting-started.md#local-ports).
 
 Demo data, for local runs only, from `projects/myko/api`:
 `docker compose -p myko-api run --rm api bin/console foundry:load-fixtures demo --append`.
@@ -45,7 +44,8 @@ Demo data, for local runs only, from `projects/myko/api`:
   (`LandRequestExtension`), voters guard writes.
 - **App**: `projects/espace/app` (`views/<name>/View.vue` with its `i18n/` folder, `router/`,
   `layouts/`). Endpoint composables: `libs/vue/espace-api`. Concepts:
-  `libs/typescript/front-model-business` (see the root CLAUDE.md, "API front libs").
+  `libs/typescript/front-model-business` (see
+  [`docs/conventions/api-front-libs.md`](../../docs/conventions/api-front-libs.md)).
 
 ## Glossary
 
@@ -192,8 +192,9 @@ M01, M02…), mostly by a night agent that merges its own PRs. To keep that safe
   `workspace-checks:lint` requires a catalog line in `.yarnrc.yml`, outside the scope: leave the
   PR open for Nathan.
 - Any other change to existing shared code (components-core, api-client, PHP libraries, other
-  products, CI) or to `agent-scope.json` is left as an open PR for Nathan's review: never merge a
-  PR whose scope check fails.
+  products, CI), to the shared docs (`docs/conventions/`, `docs/getting-started.md`…) or to
+  `agent-scope.json` is left as an open PR for Nathan's review: never merge a PR whose scope check
+  fails.
 - Myko is not deployed: never add the `dokploy` tag or Dokploy ids, a dedicated ticket does it.
 - PR titles are Conventional Commits, scoped by project: `feat(myko-api): …`,
   `feat(myko-app): …`, `feat(vue-myko-api): …`, `docs(myko): …`. A PR body says `Closes #<issue>`,
@@ -201,8 +202,8 @@ M01, M02…), mostly by a night agent that merges its own PRs. To keep that safe
 - Library code ships with its first consumer: the screen or endpoint that uses it, in the same PR.
   No code for a screen or an endpoint that does not exist yet.
 - This file and `docs/myko/spec.fr.md` are Nathan's. A feature PR may add or correct a factual line
-  here (a port, a command, a path) when its issue asks for it; any other change to them goes in a
-  PR of its own, left open for his review (the scope check fails a change to a line of the spec).
+  here (a command, a path) when its issue asks for it; any other change to them goes in a PR of
+  its own, left open for his review (the scope check fails a change to a line of the spec).
   Never describe the code here: it says it itself.
 - Every PR gets a cold review by two larger models before it is merged (see "Keep it simple" for
   what they look for).
@@ -217,8 +218,9 @@ needed, not what might be needed one day.
   helper the third time the same thing appears.
 - No abstraction for a future that no issue asks for: no generic base classes, plugin systems,
   strategy patterns, options nobody sets, or layers that only forward a call.
-- Follow the repository's patterns as they are (the front lib rules of the root CLAUDE.md,
-  Flora's API layout); never add a layer on top of them.
+- Follow the repository's patterns as they are (the front lib rules of
+  [`docs/conventions/api-front-libs.md`](../../docs/conventions/api-front-libs.md), Flora's API
+  layout); never add a layer on top of them.
 - Small files, explicit names, few dependencies. A new dependency is justified in the PR's
   `## Why`.
 - Tests prove behaviour, not implementation details, and stay simpler than the code they test.

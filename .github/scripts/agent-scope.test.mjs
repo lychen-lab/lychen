@@ -69,6 +69,8 @@ test('Myko scope: shared code is outside it', () => {
       ['.moon/tasks/frontend.yml'],
       ['.github/workflows/qg.yml'],
       ['.github/workflows/myko-e2e.yml'],
+      ['docs/conventions/api-front-libs.md'],
+      ['docs/getting-started.md'],
       ['package.json'],
     ),
     [
@@ -80,6 +82,8 @@ test('Myko scope: shared code is outside it', () => {
       '.moon/tasks/frontend.yml: outside the scope',
       '.github/workflows/qg.yml: outside the scope',
       '.github/workflows/myko-e2e.yml: outside the scope',
+      'docs/conventions/api-front-libs.md: outside the scope',
+      'docs/getting-started.md: outside the scope',
       'package.json: outside the scope',
     ],
   );

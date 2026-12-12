@@ -6,7 +6,7 @@ when this file is out of date or a project has no description.
 
 The moon projects of the monorepo, by folder, each with the `project.description`, `layer`,
 `stack` and `tags` of its moon.yml. The libraries' layer tags (`foundation`, `ui-core`…) are
-the component layers of CLAUDE.md.
+the component layers of [docs/conventions/frontend.md](conventions/frontend.md).
 
 ## Applications: `projects/`
 

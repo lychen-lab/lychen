@@ -12,12 +12,12 @@ import { defineConfig } from 'eslint/config';
 import tailwind from 'eslint-plugin-tailwindcss';
 import path from 'node:path';
 
-// The API front-lib boundary (CLAUDE.md, API front libs): an API's SDK and its client belong to
-// its front lib, libs/vue/<api>-api; everything else imports an endpoint composable from its
-// folder. Each front lib's package.json `exports` makes Vite, vue-tsc and Vitest refuse any other
-// path into it, but eslint-plugin-import ignores `exports`, so ESLint names them here.
+// The API front-lib boundary (docs/conventions/api-front-libs.md): an API's SDK and its client
+// belong to its front lib, libs/vue/<api>-api; everything else imports an endpoint composable from
+// its folder. Each front lib's package.json `exports` makes Vite, vue-tsc and Vitest refuse any
+// other path into it, but eslint-plugin-import ignores `exports`, so ESLint names them here.
 const SDK_MESSAGE =
-  "Only libs/vue/<api>-api uses an API's SDK: import an endpoint composable from it (CLAUDE.md, API front libs).";
+  "Only libs/vue/<api>-api uses an API's SDK: import an endpoint composable from it (docs/conventions/api-front-libs.md).";
 const CLIENT_MESSAGE =
   "An API's client is its front lib's own: import an endpoint composable from @lychen/vue-<api>-api/endpoint/<resource>/<endpoint>.";
 const API_BOUNDARY = {

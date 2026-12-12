@@ -14,7 +14,7 @@
 // - Every entry of the root `resolutions` is recorded in RESOLUTIONS below, and every entry
 //   there is still in `resolutions`. One that no longer applies to anything goes.
 //
-// Where a dependency goes (CLAUDE.md, next to yarn.lock): the root package.json holds only the
+// Where a dependency goes (docs/conventions/toolchain.md): the root package.json holds only the
 // tools that moon tasks call by bare name (eslint, prettier, vitest, vue-tsc), their plugins and
 // peers, and what the root's own configs import; whatever a workspace's code or config imports
 // otherwise, that workspace declares.
