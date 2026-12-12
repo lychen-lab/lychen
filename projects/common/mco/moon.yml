@@ -5,8 +5,8 @@ stack: backend
 tags:
   - compose-local
 # PostgreSQL MCO stack (POC), local only: pgwatch + Grafana, PoWA and Databasus,
-# shared by the API instances that run in MCO mode (`moon <api>:mco-up`, tasks in
-# .moon/tasks/tag-mco.yml). See README.md.
+# shared by the API instances that run in MCO mode (`moon run <api>:mco-up`,
+# tasks in .moon/tasks/tag-mco.yml). See README.md.
 tasks:
   create-network:
     # The network the instances and the tools meet on, and the pgBackRest

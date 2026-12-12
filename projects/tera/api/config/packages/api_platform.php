@@ -8,7 +8,7 @@ return static function (ContainerConfigurator $containerConfigurator): void {
     $containerConfigurator->import('@LychenConfig/config/packages/api_platform.php');
 
     $containerConfigurator->extension('api_platform', [
-        // tera's resources are DTOs in src/Api/Resource (docs/architecture-tera.md).
+        // tera's resources are DTOs in src/Api/Resource (docs/tera/architecture.md).
         // The shared base also maps src/Entity, which holds no resource: a list can
         // only be appended to.
         'mapping' => [

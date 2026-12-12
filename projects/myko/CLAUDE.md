@@ -264,9 +264,9 @@ reachable, `000` when it is blocked.
 **Full network**: work as on a laptop. Install proto
 (`curl -fsSL https://moonrepo.dev/install/proto.sh | bash -s -- --yes`, then put `~/.proto/bin` and
 `~/.proto/shims` on `PATH`), run `proto install`, then `yarn install`, and use the moon tasks:
-`moon myko-api:lint`, `moon myko-api:format`, `moon myko-api:test`, `moon myko-app:lint`,
-`moon myko-app:test`… The session has a Docker daemon: the APIs' dev containers and the PHP tools'
-images run there. Push only what passes locally. GitHub's GraphQL API stays closed (last point
+`moon run myko-api:lint`, `moon run myko-api:format`, `moon run myko-api:test`,
+`moon run myko-app:lint`, `moon run myko-app:test`… The session has a Docker daemon: the APIs' dev
+containers and the PHP tools' images run there. Push only what passes locally. GitHub's GraphQL API stays closed (last point
 below).
 
 **Restricted network** (the check answers `000`): only GitHub and the npm registry. In practice:

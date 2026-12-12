@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 // The app's dev server, started for the run on its own port, so that it never meets a
-// `moon myko-app:dev` left running on 5820.
+// `moon run myko-app:dev` left running on 5820.
 const APP_URL = 'http://localhost:5821';
 
 export default defineConfig({

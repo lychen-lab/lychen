@@ -117,7 +117,8 @@
   "css.lint.unknownAtRules": "ignore",
 
   // ─── ESLint / Prettier ───────────────────────────────────────────────────────
-  // Same languages as `moon :lint` (eslint.config.js): markdown is linted through its code blocks.
+  // Same languages as `moon run :lint` (eslint.config.js): markdown is linted through its code
+  // blocks.
   "eslint.validate": ["javascript", "javascriptreact", "typescript", "vue", "yaml", "markdown"],
   "eslint.options": {
     "overrideConfigFile": "eslint.config.js"

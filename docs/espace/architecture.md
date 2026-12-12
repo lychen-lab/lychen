@@ -1,0 +1,214 @@
+# espace — Architecture
+
+Complements the root `CLAUDE.md` for everything specific to espace (`projects/espace/`): its
+API, its app and its website. [`projects/espace/CLAUDE.md`](../../projects/espace/CLAUDE.md)
+points here.
+
+It has two parts. [As built](#as-built) describes the code as it is: read it before changing
+espace. [Target architecture (not implemented)](#target-architecture-not-implemented) is the
+intended design of the validation and matching process, on Temporal, Novu and Minio: none of it
+exists yet.
+
+## As built
+
+### Projects and shared services
+
+- **`espace-api`** (`projects/espace/api`): Symfony + API Platform, with its own PostgreSQL and
+  Redis (`compose.yml`). No worker container.
+- **`espace-app`** (`projects/espace/app`): Vue 3 PWA, for signed-in users only, and read-only
+  today: it lists the land proposals and requests, shows one, and keeps favourites in the
+  browser's `localStorage` (not tied to the account). It has no screen to create or submit a
+  listing, to follow one's own, or to moderate.
+- **`espace-website`** (`projects/espace/website`): static site (SSG), a home page and the terms
+  of use.
+
+All three are deployed through Dokploy by the monorepo's pipeline
+([deployment.md](../deployment.md)). The API relies on the shared services:
+
+- **Zitadel** (`projects/zitadel`; the shared dev instance when run locally): the app signs in
+  with it, the API checks its tokens (lychen/zitadel). Moderators hold its
+  `ROLE_ESPACE_MODERATOR` role, see [Listing lifecycle and moderation](#listing-lifecycle-and-moderation).
+- **The central Mercure hub** (`projects/common/mercure`), on the `espace` tenant, see
+  [Real-time updates](#real-time-updates).
+- **The central RabbitMQ broker** (`projects/common/rabbitmq`): the broker provisions the
+  `espace.events` queue and lychen/config points Messenger at it, but the API dispatches no
+  message, and neither publishes nor subscribes to an event of the bus.
+
+Locally, `moon run espace-api:dev` starts the API with mailpit, Mercure and RabbitMQ, and
+`moon run espace-app:dev` the app.
+
+### API exposure (espace-api)
+
+API resources are DTOs, not Doctrine entities: entities (`src/Entity`) only carry persistence, and each resource lives in `src/Api/Resource/<Name>/`.
+
+- **One read resource per entity**, declared with `stateOptions: new Options(entityClass: …)` and `#[Map(source: Entity::class)]`. Keep it the only class mapped _from_ that entity: Symfony registers a single reverse mapping per source class, so property-level `#[Map]` attributes on a second DTO are silently ignored.
+- **Writes go through input DTOs** (`Dto/<Name>Post`, `Dto/<Name>Patch`) marked `#[Map(target: Entity::class)]`. API Platform maps them onto the entity, persists it and maps the result back to the resource. The only custom processors are the ones of the [listing lifecycle](#listing-lifecycle-and-moderation). Patch DTO properties stay uninitialized so that only the fields sent by the client are applied (merge-patch).
+- **Validation lives on the input DTOs**: API Platform validates the deserialized DTO, not the entity, so constraints declared on entities are not enforced by the API.
+- **Relations and computed fields use transforms**: `#[Map(source: 'relation', transform: …)]`. Dotted source paths (`relation.field`) resolve to `null` under the reverse mapping. Transforms that need services (e.g. activity codes → `AreaActivity`) implement `TransformCallableInterface`.
+- **The listings' visibility is enforced in SQL** by `AreaVisibilityExtension`, for `AreaProposal` and `AreaRequest`: reads return the public items (published proposals, active requests) plus the user's own, writes only reach the user's own; anything else answers 404. Moderators get more, see [Listing lifecycle and moderation](#listing-lifecycle-and-moderation).
+- **Filters** are declared with `QueryParameter` and API Platform's filters (`ExactFilter`, `PartialSearchFilter`, `SortFilter`); nested properties such as `activities.code` resolve against the entity. `?mine=true` (`MineFilter`, the parameter's `property` naming the owner association) keeps the current user's own.
+- **Counts by place**: `GET /api/area_proposals/place_counts` gives the number of proposals the user may see in each workflow place, for the tabs of a list (lychen/api's `CountByProvider`, see [its README](../../libs/php/api/README.md#counts-by-a-field); in the front, `useGetAreaProposalStateCounts`). It declares the collection's filters again, but `place` and the sort: a filter added to the `GetCollection` goes there too. Requests have no such endpoint.
+- **Workflow diagrams**: a resource whose entity has a Symfony workflow exposes `GET /api/<resources>/{uuid}/workflow_mermaid` (lychen/api's `WorkflowDiagramProvider`, see [its README](../../libs/php/api/README.md#workflow-diagrams)), the Mermaid flowchart of the profiler's Workflow panel with the item's current place outlined, for any front to render with mermaid.js. The entity is loaded like the resource's own Get, so the visibility rules above apply. Declare the operation after the plain `#[Get]` (IRIs are generated from the first one) with `map: false`.
+
+### Listing lifecycle and moderation
+
+An `AreaProposal` and an `AreaRequest` are both _listings_ (`AreaListingInterface`): created
+as a draft, submitted by their owner, then published or sent back by moderation. Each has its
+own Symfony workflow, with the same shape:
+
+| Transition            | `AreaProposal` (`area_proposal_publishing`) | `AreaRequest` (`area_request_validation`)   | Who       |
+| --------------------- | ------------------------------------------- | ------------------------------------------- | --------- |
+| `submit`              | `draft` → `verification`                    | `draft` → `pending_validation`              | owner     |
+| `publish` / `approve` | `verification` → `published`                | `pending_validation` → `active`             | moderator |
+| `reject`              | `verification` → `draft`                    | `pending_validation` → `draft`              | moderator |
+| `archive`             | `verification`, `published` → `archived`    | `pending_validation`, `active` → `archived` | owner     |
+
+- **One operation per transition**: `PATCH /api/area_proposals/{uuid}/<transition>` (and
+  `/api/area_requests/…`), handled by lychen/api's `WorkflowTransitionProcessor`. It answers
+  200 with the listing, or **409** when its current place does not allow the transition.
+  `reject` is the only one with a body, `{"rejectionReason": "…"}` (required, 422 otherwise);
+  the others take none.
+- **A rejected listing is a draft again**, with its `rejectionReason`: the owner fixes it and
+  submits it again, which clears the reason. A draft is only readable by its owner, so the
+  reason is too.
+- **Content can only be edited as a draft**: `PATCH /api/area_proposals/{uuid}` on any other
+  place is a 409 (`DraftContentProcessor`).
+- **`archive` sets `archivedAt`.**
+- **Moderators** hold the Zitadel role whose key is `ROLE_ESPACE_MODERATOR`
+  (`App\Security\Role::MODERATOR`; Zitadel role keys are copied as they are onto
+  `Person::$roles`). `AreaVisibilityExtension` lets them read the listings waiting for
+  moderation (`verification`, `pending_validation`) on top of what everyone reads, and apply
+  the moderation transitions to what they can read — nothing else: no edit, no deletion, none
+  of the owner's transitions on someone else's listing. For anyone else, a moderation
+  transition answers 404, their own listings included.
+- **404, 409, never 403**: what the user may not reach is a 404 (the restriction is in the
+  SQL query); what they reach but whose place does not allow the operation is a 409.
+- **The API already serves the two screens that espace-app does not have yet**, with plain
+  collection queries: "my listings" is `?mine=true` (optionally with `&place=`), the moderation
+  queue is `?place=verification` (`?place=pending_validation` for requests) as a moderator.
+- **The rules live in the domain, not in the API**: `AreaLifecycleSubscriber` binds them to the
+  workflows' events (a rejection needs a reason, submitting clears it, archiving dates the
+  listing), so they hold whoever applies a transition. `AreaLifecycle`
+  (`submit`, `accept`, `reject`, `archive`, `isEditable`) is the entry point of code that is not
+  an API operation: the activities of `ValidationAreaProposalWorkflow` and
+  `ValidationAreaRequestWorkflow` ([target architecture](#target-architecture-not-implemented))
+  will call it as it is, then persist. Temporal does not orchestrate the validation yet: until
+  it does, the transitions above are the whole process.
+
+### Real-time updates
+
+The API pushes data changes to open screens through the monorepo's central Mercure hub,
+on the `espace` tenant — see [deployment.md](../deployment.md#central-mercure-hub).
+
+- **Published from Doctrine, not from the API write path.** `AreaProposalMercureListener`
+  publishes every committed write to an `AreaProposal`, whoever makes it (the API, fixtures,
+  a command): the status changes that the future Temporal activities persist will reach the
+  front with no extra code in them.
+- **Private updates, IRI paths as topics** (`/api/area_proposals/{uuid}`): the hub only
+  delivers what the user's token (`GET /api/mercure_subscription`) allows — the
+  `/api/area_proposals/:uuid` URL pattern — and a process with no request host (a command,
+  a future worker) publishes to the same topics as the API.
+- **Mercure 1.0 protocol end to end:** OAuth 2.0 access tokens (`iss`
+  `urn:lychen:espace-api`, `aud` the hub's public URL), `match` / `match_urlpattern`
+  selectors, and the token in an `Authorization` header, never in the URL.
+- **Front:** `useEspaceMercure(matchers, onUpdate)` in `libs/vue/espace-api`, behind the
+  endpoint composables: `useGetAreaProposal(uuid, { live: true })` and
+  `useGetAreaProposals(filters, { live: true })` keep their cache in step with it.
+- **The rejection reason is never published**: every signed-in user may subscribe to the
+  proposals' topics, so an update carries the proposal without its `rejectionReason`. A
+  screen that sees its own proposal come back to `draft` reads the reason with a `GET`.
+- **Not a notification channel.** Mercure mirrors data to screens that are open. espace
+  sends no notification yet: the target design sends them from Temporal activities, through
+  Novu.
+
+## Target architecture (not implemented)
+
+> **Status: not implemented.** This part is the intended design of espace's validation and
+> matching process. Nothing of it exists in the monorepo yet: espace-api has no Temporal, Novu
+> or Minio dependency, `projects/espace` has no worker, and listings carry no image. Today the
+> validation is the Symfony workflows of
+> [Listing lifecycle and moderation](#listing-lifecycle-and-moderation), applied through API
+> operations. The conventions below are the ones to follow when this design is built; until
+> then, they describe no code.
+>
+> Two details do not match what has been built, and the code prevails on both. The design
+> starts a validation on the `POST` of a listing, which now only creates a draft: the trigger
+> becomes the owner's `submit` transition. It also puts espace's database in a PostgreSQL shared
+> with the other services, while espace-api has its own.
+
+### Infrastructure
+
+To be deployed via **Dokploy**.
+
+```
+Dokploy
+├── PostgreSQL
+│   ├── DB: zitadel
+│   ├── DB: temporal
+│   ├── DB: novu
+│   └── DB: espace_lychen
+├── Temporal Server + UI
+├── Novu
+├── Zitadel
+├── Minio
+│   └── Bucket: espace-lychen-area-proposals
+└── espace.lychen
+    ├── API (Symfony + API Platform)
+    ├── Front (Vue.js)
+    └── Temporal Worker (same Docker image as the API, entrypoint bin/worker.php)
+```
+
+**DEV environment**: Temporal, Novu and Minio are to run on **shared instances**, not locally, as Zitadel already does. Goal: avoid running these services on every developer's machine. Only the API, the front, and the worker for `espace.lychen` would run locally, pointing to these shared instances.
+
+> To be documented separately once available: shared DEV instance URLs, procedure for obtaining credentials/namespaces for Temporal, Zitadel, Novu.
+
+### Business domain — Temporal workflows
+
+4 workflows, intentionally separated based on their differing validation business rules.
+
+#### 1. `ValidationAreaRequestWorkflow`
+
+- **Trigger**: `POST` of a `AreaRequest`
+- **Role**: checks the seeker profile's completeness and the request's consistency; waits for a human moderation decision if needed (with a timeout)
+- **Outcome**: if approved → triggers `MatchingWorkflow`
+
+#### 2. `ValidationAreaProposalWorkflow`
+
+- **Trigger**: `POST` of a `AreaProposal`
+- **Role**: checks area/property information; same moderation logic as above
+- **Outcome**: if approved → signals all open `MatchingWorkflow` instances so they re-evaluate their candidates
+
+#### 3. `MatchingWorkflow`
+
+- **Cardinality**: one per approved `AreaRequest`
+- **Role**: scans active `AreaProposal` entries, scores each pair, spawns one `MatchLifecycleWorkflow` per relevant candidate
+- **Note**: stays alive to process new proposals arriving after it started (via signal from `ValidationAreaProposalWorkflow`)
+- **Ends**: when the request is fulfilled or expires
+
+#### 4. `MatchLifecycleWorkflow`
+
+- **Cardinality**: one per `AreaRequest` + `AreaProposal` pair
+- **Role**: notifies both parties, manages response deadlines, orchestrates mutual acceptance
+- **Ends (success)**: both parties agree → creates the agreement + closes the `AreaRequest`
+- **Ends (failure)**: timeout or refusal → terminates silently
+
+### Temporal conventions — non-negotiable
+
+- **Payloads = IDs only.** No business data ever travels between workflows/activities — only identifiers (UUIDs of Postgres entities).
+- **Source of truth = PostgreSQL.** Business data lives exclusively in the database; Temporal orchestrates, it does not store.
+- **Status duplicated in the database.** The status of entities (`AreaRequest`, `AreaProposal`, matches...) is duplicated in Postgres to enable API queries; Temporal activities are responsible for keeping it up to date as the workflow progresses.
+- **Notifications = activities only.** All notifications originate exclusively from a Temporal activity, via Novu. Never a direct call to Novu from the API.
+- **Images = direct Minio.** `AreaProposal` images are stored in Minio and served directly to the front end (signed or public URLs depending on the bucket) — the API does not proxy the files.
+
+### Implementation implications
+
+When implementing this design:
+
+1. **Activity vs domain logic**: a Temporal PHP activity calls existing (or new) Symfony business services — it should not contain business logic itself, only orchestration + status persistence.
+2. **Idempotency**: activities must be idempotent (Temporal retries) — check before writing, don't just write.
+3. **Naming**: follow the naming of the 4 workflows above verbatim for any corresponding PHP class (`ValidationAreaRequestWorkflow`, etc.) and their associated activities (`*Activities`).
+4. **Signals**: `ValidationAreaProposalWorkflow` → `MatchingWorkflow` communication happens via a signal, not a new workflow execution; document the signal name and its payload (the `AreaProposal` ID) in the code.
+5. **Testing**: prefer the Temporal Test Framework (in-memory workflow environment) over relying on the shared instance for unit/PHPUnit tests.
+
+_When a piece of this design is built, move it to [As built](#as-built), with the Workflow ↔
+PHP class mapping and the exact names of the Temporal queues it uses._

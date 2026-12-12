@@ -1,5 +1,5 @@
 # MCO mode of the tera API (PostgreSQL MCO POC, local only), on top of
-# compose.yml + compose.override.yml: `moon tera-api:mco-up` / `mco-down`.
+# compose.yml + compose.override.yml: `moon run tera-api:mco-up` / `mco-down`.
 # The services come from projects/common/mco/compose.instance.yml; this file only
 # adds what is tera's own. See projects/common/mco/README.md.
 #

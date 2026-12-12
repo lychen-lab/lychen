@@ -281,7 +281,7 @@ Le dépôt pgBackRest, PoWA, pgwatch, Databasus et Mailpit restent uniques.
 | Sources pgwatch pré-enregistrées, preset `exhaustive_no_python` | pas de saisie dans l'UI ; les métriques Python demandent plpython3u sur les bases surveillées |
 | Pas de `pull_policy: build` | un rebuild, même depuis le cache, donne un nouvel ID d'image (attestations BuildKit) : la base était recréée à chaque `up` |
 | `mco-mail` supprimé, `common/mailpit` publie son UI (8025) | réutiliser le mailpit existant |
-| Grafana sur 13000 | la tera-api annonce 3000 |
+| Grafana sur 13000 | 3000, son port dans le conteneur, est le port par défaut de nombreux serveurs de dev locaux (aucun service du monorepo ne le publie) |
 | Télémétrie Databasus coupée (`IS_DISABLE_ANONYMOUS_TELEMETRY`) | active par défaut |
 | PostgreSQL 18 (`postgres:18.6-trixie`) au lieu de 16 | même majeure que les API (`postgres:18-alpine`, #269) ; toutes les extensions PGDG existent en 18 |
 | L'overlay **remplace** les montages de `database` (`volumes: !override`), `pgbackrest.conf` y est donc listé | avec la couche 18 des API, leur volume passe sur `/var/lib/postgresql` : une fusion par cible l'aurait monté dans le conteneur MCO |
@@ -304,8 +304,8 @@ Le dépôt pgBackRest, PoWA, pgwatch, Databasus et Mailpit restent uniques.
   à supprimer à la main quand on n'en veut plus :
   `docker volume rm espace-api_database_data_mco flora-api_database_data_mco tera-api_database_data_mco common-mco_powa_repo_data`.
 - **Fuseau** : conteneurs en UTC. Prendre H avec son décalage (`select now()`).
-- **Fixtures** : non chargées, seules les migrations tournent (`moon <api>:load-fixtures` existe,
-  mais n'a pas été testé en mode MCO).
+- **Fixtures** : non chargées, seules les migrations tournent (`moon run <api>:load-fixtures`
+  existe, mais n'a pas été testé en mode MCO).
 
 ## 9. Ce qui change en production
 
