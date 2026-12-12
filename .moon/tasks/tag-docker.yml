@@ -16,6 +16,8 @@ tasks:
     options:
       cache: false
   docker-push:
+    # Pushes only under IMAGE_PUSH=true, which deploy.yml alone sets: moon ci
+    # runs it as a dependent of a frontend's build, in the QG too (docker-buildx.sh).
     # The layer cache lives in its own registry tag (:buildcache), exported with
     # mode=max so the layers of every stage are reused — including the arm64
     # ones built under QEMU, the slow part of an API build. Pushing an image

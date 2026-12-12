@@ -47,7 +47,7 @@ The `compose-local` tag marks projects that also run locally as a compose stack 
 | `audit` | — | Known vulnerabilities in `composer.lock` | — |
 | `build` | `yarn build` | — | — |
 | `docker-build` | Image for the runner's platform | Production image for the runner's platform | — |
-| `docker-push` | Multi-platform image, pushed to ghcr | Multi-platform image, pushed to ghcr | — |
+| `docker-push` | Multi-platform image, pushed to ghcr (with `IMAGE_PUSH=true`, deploy.yml only) | Multi-platform image, pushed to ghcr (same) | — |
 | `test` | Vitest | Whole PHPUnit suite (local only) | — |
 | `test-functional` | — | PHPUnit `tests/Functional` | — |
 | `test-security` | — | PHPUnit `tests/Security` | — |

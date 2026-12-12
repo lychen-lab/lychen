@@ -134,6 +134,9 @@ jobs:
       # last delivered commit, and `moon ci` would skip those not touched by the
       # previous commit alone.
       - name: Build and push image
+        env:
+          # The only place images are pushed from (.moon/scripts/docker-buildx.sh).
+          IMAGE_PUSH: 'true'
         run: moon run ${{ matrix.project }}:docker-push
 
   deploy-staging:

@@ -10,9 +10,40 @@
 # replaces it from its own build context: see libs/caddy/README.md.
 #
 # Takes the arguments of `docker buildx build`, the build context first.
+#
+# A push (docker-push) happens only with IMAGE_PUSH=true, which only the
+# delivery workflow sets (deploy.yml): `moon ci` also runs the dependents of the
+# tasks it runs, so the QG's Build job runs a frontend's docker-push after its
+# build. Pushed, a pull request's image would replace :latest, which a release
+# promotes to production. Without IMAGE_PUSH, a push builds nothing and succeeds.
 set -euo pipefail
 
 context="${1:?usage: docker-buildx.sh <build context> [buildx build options...]}"
+
+# Whether the options push the image: --push, or an --output (-o) of type
+# registry or with push=true. --cache-to only exports the layer cache, to its
+# own tag.
+pushes_image() {
+  local option output=false
+  for option in "$@"; do
+    case "$option" in
+      --push) return 0 ;;
+      --output | -o) output=true; continue ;;
+      --output=*) option="${option#--output=}"; output=true ;;
+      -o*) option="${option#-o}"; option="${option#=}"; output=true ;;
+    esac
+    if [[ $output == true && ($option == *type=registry* || $option == *push=true*) ]]; then
+      return 0
+    fi
+    output=false
+  done
+  return 1
+}
+
+if pushes_image "$@" && [[ "${IMAGE_PUSH:-}" != "true" ]]; then
+  echo "docker-buildx.sh: not pushed, IMAGE_PUSH is not true (only deploy.yml pushes images)" >&2
+  exit 0
+fi
 
 if [[ -f "$context/Dockerfile" ]]; then
   dockerfile="$context/Dockerfile"
