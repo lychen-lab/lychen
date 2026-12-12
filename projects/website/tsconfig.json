@@ -30,7 +30,7 @@
       "path": "../../libs/vue/components-website"
     },
     {
-      "path": "../../libs/vue/drawio/core"
+      "path": "../../libs/vue/drawio"
     },
     {
       "path": "../../libs/vue/i18n"

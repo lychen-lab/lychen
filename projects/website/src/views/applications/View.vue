@@ -12,7 +12,7 @@
       <div
         v-for="application in list"
         :key="application.alias"
-        class="border-on-surface/10 flex flex-col gap-2 rounded-3xl border p-4"
+        class="flex flex-col gap-2 rounded-3xl border border-on-surface/10 p-4"
       >
         <div class="flex items-center justify-between gap-2">
           <Title
@@ -87,7 +87,7 @@ import Button from '@lychen/vue-components-core/button/Button.vue';
 import IconArrowUpRight from '@lychen/vue-icons/IconArrowUpRight.vue';
 import { SOCIAL_LINK } from '@lychen/typescript-constants/Social';
 import Badge from '@lychen/vue-components-core/badge/Badge.vue';
-import LychenEcosystem from '@lychen/vue-drawio-core/LychenEcosystem.vue';
+import LychenEcosystem from '@lychen/vue-drawio/LychenEcosystem.vue';
 import { BentoSummary } from '@/components/bento-summary';
 import { useExtendedHead } from '@lychen/vue-unhead-composables/useExtendedHead';
 import { useWebPageSchema } from '@/composables/useWebPageSchema';

@@ -65,9 +65,8 @@
     "**/config/reference.php": true,
     // PHPStan debt, every class name many times over: open the file to find an entry.
     "**/phpstan-baseline.neon": true,
-    // Diagrams: the draw.io sources and the Vue components that embed their XML.
+    // Diagrams: the draw.io sources.
     "**/*.drawio": true,
-    "libs/vue/drawio/{core,tera}/*.vue": true,
     // PhpStorm project files, release notes, license.
     "**/.idea": true,
     "CHANGELOG.md": true,

@@ -19,7 +19,7 @@
     "@lychen/vue-components-core": "workspace:*",
     "@lychen/vue-components-extra": "workspace:*",
     "@lychen/vue-components-website": "workspace:*",
-    "@lychen/vue-drawio-core": "workspace:*",
+    "@lychen/vue-drawio": "workspace:*",
     "@lychen/vue-i18n": "workspace:*",
     "@lychen/vue-icons": "workspace:*",
     "@lychen/vue-layouts": "workspace:*",

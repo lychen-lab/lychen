@@ -2320,18 +2320,6 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@lychen/drawio-core@workspace:libs/drawio/core":
-  version: 0.0.0-use.local
-  resolution: "@lychen/drawio-core@workspace:libs/drawio/core"
-  languageName: unknown
-  linkType: soft
-
-"@lychen/drawio-tera@workspace:libs/drawio/tera":
-  version: 0.0.0-use.local
-  resolution: "@lychen/drawio-tera@workspace:libs/drawio/tera"
-  languageName: unknown
-  linkType: soft
-
 "@lychen/espace-app@workspace:projects/espace/app":
   version: 0.0.0-use.local
   resolution: "@lychen/espace-app@workspace:projects/espace/app"
@@ -2556,7 +2544,6 @@ __metadata:
     "@lychen/vue-components-core": "workspace:*"
     "@lychen/vue-components-extra": "workspace:*"
     "@lychen/vue-components-website": "workspace:*"
-    "@lychen/vue-drawio-tera": "workspace:*"
     "@lychen/vue-i18n": "workspace:*"
     "@lychen/vue-icons": "workspace:*"
     "@lychen/vue-layouts": "workspace:*"
@@ -2833,28 +2820,12 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@lychen/vue-drawio-components@workspace:*, @lychen/vue-drawio-components@workspace:libs/vue/drawio/components":
+"@lychen/vue-drawio@workspace:*, @lychen/vue-drawio@workspace:libs/vue/drawio":
   version: 0.0.0-use.local
-  resolution: "@lychen/vue-drawio-components@workspace:libs/vue/drawio/components"
+  resolution: "@lychen/vue-drawio@workspace:libs/vue/drawio"
   dependencies:
     "@lychen/vue-i18n": "workspace:*"
     vue: "npm:^3.5.47"
-  languageName: unknown
-  linkType: soft
-
-"@lychen/vue-drawio-core@workspace:*, @lychen/vue-drawio-core@workspace:libs/vue/drawio/core":
-  version: 0.0.0-use.local
-  resolution: "@lychen/vue-drawio-core@workspace:libs/vue/drawio/core"
-  dependencies:
-    "@lychen/vue-drawio-components": "workspace:*"
-  languageName: unknown
-  linkType: soft
-
-"@lychen/vue-drawio-tera@workspace:*, @lychen/vue-drawio-tera@workspace:libs/vue/drawio/tera":
-  version: 0.0.0-use.local
-  resolution: "@lychen/vue-drawio-tera@workspace:libs/vue/drawio/tera"
-  dependencies:
-    "@lychen/vue-drawio-components": "workspace:*"
   languageName: unknown
   linkType: soft
 
@@ -3058,7 +3029,7 @@ __metadata:
     "@lychen/vue-components-core": "workspace:*"
     "@lychen/vue-components-extra": "workspace:*"
     "@lychen/vue-components-website": "workspace:*"
-    "@lychen/vue-drawio-core": "workspace:*"
+    "@lychen/vue-drawio": "workspace:*"
     "@lychen/vue-i18n": "workspace:*"
     "@lychen/vue-icons": "workspace:*"
     "@lychen/vue-layouts": "workspace:*"
