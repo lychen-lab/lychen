@@ -1,5 +1,6 @@
 {
   "name": "@lychen/vue-myko-api",
+  "private": true,
   "type": "module",
   "exports": {
     "./composables/*": "./composables/*.ts",
@@ -12,7 +13,7 @@
     "@lychen/typescript-myko": "workspace:*",
     "@lychen/typescript-myko-api-sdk": "workspace:*",
     "@lychen/vue-api-query": "workspace:*",
-    "@tanstack/vue-query": "^5.108.7",
-    "vue": "^3.5.47"
+    "@tanstack/vue-query": "catalog:",
+    "vue": "catalog:"
   }
 }

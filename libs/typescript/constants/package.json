@@ -1,3 +1,4 @@
 {
-  "name": "@lychen/typescript-constants"
+  "name": "@lychen/typescript-constants",
+  "private": true
 }

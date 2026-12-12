@@ -1,10 +1,11 @@
 {
   "name": "@lychen/vue-i18n",
+  "private": true,
   "type": "module",
   "dependencies": {
     "@intlify/core-base": "^11.4.27",
-    "vue": "^3.5.47",
-    "vue-i18n": "^11.4.27",
-    "vue-router": "^5.6.1"
+    "vue": "catalog:",
+    "vue-i18n": "catalog:",
+    "vue-router": "catalog:"
   }
 }

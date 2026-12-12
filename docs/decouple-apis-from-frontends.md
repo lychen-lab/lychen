@@ -226,8 +226,10 @@ SDK → front est préservé.
 Depuis, l'action retire de cette liste les projets que moon n'atteint que par des
 dépendances vers des tâches `runInCI: false` d'un autre projet (l'orchestration
 locale des services partagés, voir
-[`ci-affected.jq`](../.github/actions/moon-affected-projects-list/ci-affected.jq)) ;
-le reste suit toujours `--affected --downstream deep`.
+[`ci-affected.jq`](../.github/actions/moon-affected-projects-list/ci-affected.jq)).
+Elle compte aussi comme modifié un projet dont une entrée du `build` change hors de son
+dossier, comme `yarn.lock` pour un front (voir [`deployment.md`](deployment.md), « Staging »).
+Le reste suit toujours `--affected --downstream deep`.
 
 ### Compromis assumé (« pour l'instant »)
 

@@ -1,14 +1,15 @@
 {
   "name": "@lychen/vite-pwa",
+  "private": true,
   "type": "module",
   "dependencies": {
-    "@tailwindcss/vite": "^4.3.5",
-    "@vitejs/plugin-vue": "^6.1.1",
-    "vite": "^8.4.2",
-    "vite-plugin-env-runtime": "^0.3.7",
-    "vite-plugin-mkcert": "^2.1.0",
+    "@tailwindcss/vite": "catalog:",
+    "@vitejs/plugin-vue": "catalog:",
+    "vite": "catalog:",
+    "vite-plugin-env-runtime": "catalog:",
+    "vite-plugin-mkcert": "catalog:",
     "vite-plugin-pwa": "^2.0.0",
-    "vite-plugin-vue-devtools": "^8.2.1",
-    "vue": "^3.5.47"
+    "vite-plugin-vue-devtools": "catalog:",
+    "vue": "catalog:"
   }
 }

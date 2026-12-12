@@ -1,11 +1,12 @@
 {
   "name": "@lychen/typescript-espace-api-sdk",
+  "private": true,
   "type": "module",
   "exports": {
     "./generated/*": "./generated/*/index.ts"
   },
   "devDependencies": {
     "@lychen/typescript-api-sdk-config": "workspace:*",
-    "typescript": "^6.0.3"
+    "typescript": "catalog:"
   }
 }

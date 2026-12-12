@@ -1,9 +1,10 @@
 {
   "name": "@lychen/vue-api-query",
+  "private": true,
   "type": "module",
   "dependencies": {
-    "@tanstack/vue-query": "^5.108.7",
+    "@tanstack/vue-query": "catalog:",
     "eventsource": "^5.1.7",
-    "vue": "^3.5.47"
+    "vue": "catalog:"
   }
 }

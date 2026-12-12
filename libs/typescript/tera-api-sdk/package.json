@@ -1,5 +1,6 @@
 {
   "name": "@lychen/typescript-tera-api-sdk",
+  "private": true,
   "type": "module",
   "exports": {
     "./enums": "./enums.ts",
@@ -7,6 +8,6 @@
   },
   "devDependencies": {
     "@lychen/typescript-api-sdk-config": "workspace:*",
-    "typescript": "^6.0.3"
+    "typescript": "catalog:"
   }
 }
