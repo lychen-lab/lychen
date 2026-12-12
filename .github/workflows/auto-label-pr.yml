@@ -1,8 +1,5 @@
 name: 'PR | Auto-label'
 
-env:
-  REGISTRY: ghcr.io
-
 on:
   pull_request:
 
@@ -24,8 +21,10 @@ jobs:
         with:
           fetch-depth: 0
         
-      - name: Set up Moon Toolchain
-        uses: 'moonrepo/setup-toolchain@v0'
+      - name: Set up moon
+        uses: ./.github/actions/setup-moon
+        with:
+          toolchain: 'false'
 
       - id: gather-projects
         uses: ./.github/actions/moon-affected-projects-list
@@ -40,9 +39,9 @@ jobs:
           labels=$(echo "${{ steps.gather-projects.outputs.projects }}" | sed 's/\[//g' | sed 's/\]//g' | sed 's/"//g')
 
           # `gh pr edit --add-label` fails atomically on an unknown label, so the
-          # PR that *introduces* an application project used to fail here until
-          # the nightly `Repo | Sync labels` run created its label. Create the
-          # missing ones first, exactly as that workflow does.
+          # PR that *introduces* an application project would fail here. Create
+          # the missing ones first: the first PR that affects a project creates
+          # its label, so no other workflow syncs them.
           existing=$(gh label list --limit 200 --json name -q '.[].name')
           IFS=','
           for project in $labels; do
