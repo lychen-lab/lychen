@@ -17,6 +17,8 @@ dependsOn:
 id: myko-app
 language: typescript
 layer: application
+project:
+  description: "Myko's Vue PWA for mushroom growers: logs, harvests, QR labels; not deployed yet"
 stack: frontend
 # No `dokploy` (nor `version`, which promotes released images) until Myko is
 # deployed (M35, projects/myko/README.md "Deploying to staging"), as myko-api.

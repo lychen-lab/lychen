@@ -1,6 +1,8 @@
 id: zitadel
 language: bash
 layer: application
+project:
+  description: The self-hosted Zitadel identity provider of every app and API
 stack: backend
 tags:
   - dokploy

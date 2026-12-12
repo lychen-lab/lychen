@@ -1,5 +1,7 @@
 id: css-core
 language: css
 layer: library
+project:
+  description: "Every frontend's Tailwind CSS entry: design tokens, base styles and fonts"
 tags:
   - foundation

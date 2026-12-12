@@ -1,6 +1,3 @@
-# The front's only access to espace-api: one Tanstack Query composable per endpoint, in
-# endpoint/<resource>/<endpoint>/ with its own mapping (mapToModel, mapToRequest)
-# between the SDK's types and the front's models (libs/typescript/front-model-business).
 dependsOn:
   - typescript-api-client
   - typescript-api-mapping
@@ -10,6 +7,8 @@ dependsOn:
 id: vue-espace-api
 language: typescript
 layer: library
+project:
+  description: "The front's only access to espace-api: one Tanstack Query composable per endpoint"
 # Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
 stack: frontend
 tags:

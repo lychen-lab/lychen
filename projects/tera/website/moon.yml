@@ -15,6 +15,8 @@ dependsOn:
 id: tera-website
 language: typescript
 layer: application
+project:
+  description: Tera's static website (SSG); parked, not deployed
 stack: frontend
 # Parked, not deployed (docs/deployment.md, "Not deployed"). Shipping it takes
 # the `docker`, `dokploy` and `version` tags, caddy-ssg in dependsOn, and a

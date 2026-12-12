@@ -11,6 +11,8 @@ dependsOn:
 id: myko-api
 language: php
 layer: application
+project:
+  description: "Myko's Symfony API: mushroom logs, inoculations and harvests; not deployed yet"
 stack: backend
 # No `dokploy` (nor `version`, which promotes released images) until Myko is
 # deployed (M35), and no `mco` until it joins the MCO stack.

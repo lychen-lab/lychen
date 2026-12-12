@@ -1,6 +1,8 @@
 id: typescript-constants
 language: typescript
 layer: library
+project:
+  description: "The association's constants: contact emails, legal information, external links"
 # Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
 stack: frontend
 tags:

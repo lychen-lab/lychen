@@ -20,6 +20,8 @@ dependsOn:
 id: website
 language: typescript
 layer: application
+project:
+  description: "Lychen's main website (SSG): mission, charter, team, partnerships, careers, apps"
 stack: frontend
 tags:
   - ssg

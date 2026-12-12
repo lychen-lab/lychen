@@ -3,6 +3,8 @@ language: bash
 # `application` (rather than mailpit's `automation`) so the deploy workflows,
 # which filter on `--layer application --tags dokploy`, pick the hub up.
 layer: application
+project:
+  description: "The central Mercure hub: every API's real-time updates, each on its own path prefix"
 stack: backend
 tags:
   - compose-local

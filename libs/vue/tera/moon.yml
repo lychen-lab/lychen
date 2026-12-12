@@ -11,6 +11,8 @@ dependsOn:
 id: vue-tera
 language: typescript
 layer: library
+project:
+  description: Tera's domain components (lands, members, roles, tasks…) and the labels of its codes
 # Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
 stack: frontend
 tags:

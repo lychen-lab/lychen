@@ -1,5 +1,7 @@
 id: lychen-php-model
 language: php
 layer: library
+project:
+  description: "Doctrine building blocks of the APIs' entities: identifiers, timestamps, position"
 tags:
 - composer

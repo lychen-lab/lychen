@@ -17,6 +17,8 @@ dependsOn:
 id: tera-app
 language: typescript
 layer: application
+project:
+  description: Tera's Vue PWA for sharing and running cultivated land; parked, not deployed
 stack: frontend
 # Parked, not deployed (docs/deployment.md, "Not deployed"). Shipping it takes
 # the `docker`, `dokploy` and `version` tags, caddy-pwa in dependsOn, the

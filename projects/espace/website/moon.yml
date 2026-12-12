@@ -14,6 +14,8 @@ dependsOn:
 id: espace-website
 language: typescript
 layer: application
+project:
+  description: Espace's static website (SSG)
 stack: frontend
 tags:
   - ssg

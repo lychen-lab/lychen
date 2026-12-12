@@ -12,6 +12,8 @@ dependsOn:
 id: vue-components-website
 language: typescript
 layer: library
+project:
+  description: "The websites' sections and pages: hero, footer, language switch, legal pages"
 # Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
 stack: frontend
 tags:

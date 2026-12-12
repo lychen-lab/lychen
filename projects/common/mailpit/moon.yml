@@ -1,6 +1,8 @@
 id: common-mailpit
 language: unknown
 layer: automation
+project:
+  description: Mailpit, the SMTP server and web UI that catch the local APIs' mail (local only)
 stack: backend
 tags:
 - compose-local

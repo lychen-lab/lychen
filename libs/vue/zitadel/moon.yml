@@ -1,8 +1,8 @@
-# The apps' Zitadel sign-in: createZitadelAuth(config), which an app's main.ts calls, and
-# useZitadelAuth() for its components. Nothing happens on import.
 id: vue-zitadel
 language: typescript
 layer: library
+project:
+  description: 'Zitadel sign-in for the apps: createZitadelAuth() in main.ts, then useZitadelAuth()'
 # Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
 stack: frontend
 tags:
