@@ -12,15 +12,18 @@ services:
   api:
     build: &dev-build
       context: .
-      # The Dockerfile of every API (libs/docker/symfony): drop dockerfile and
-      # the docker-symfony context for a Dockerfile of the API's own, at its
-      # root. That context is never used: it only lets compose (bake) read a
-      # Dockerfile from outside the build context. caddy-config holds the
-      # Caddyfiles of every API, which the Dockerfile copies (libs/caddy).
+      # The Dockerfile of every API (libs/docker/symfony) and the named build
+      # contexts it copies from (see its header): PHP's settings and the
+      # entrypoint (docker-symfony, which also lets compose's bake read a
+      # Dockerfile from outside the build context), the Caddyfiles
+      # (caddy-config, libs/caddy) and PHPStan (phpstan-tools). An API with a
+      # Dockerfile of its own, at its root, drops dockerfile, and the contexts
+      # that Dockerfile does not copy from.
       dockerfile: ../../../libs/docker/symfony/Dockerfile
       additional_contexts:
         caddy-config: ../../../libs/caddy/symfony
         docker-symfony: ../../../libs/docker/symfony
+        phpstan-tools: ../../../tools/phpstan
       target: frankenphp_dev
     environment:
       SERVER_NAME: api.tera.lychen.local
@@ -39,13 +42,15 @@ services:
       # each `run --rm`).
       - ./var:/app/var
       - /app/var/cache
-      # The entrypoint, read at start: a change needs a restart, not a rebuild.
-      - ./frankenphp/docker-entrypoint.sh:/usr/local/bin/docker-entrypoint:ro
+      # The shared entrypoint and dev PHP settings (libs/docker/symfony), read
+      # at start: a change needs a restart, not a rebuild. An API with an
+      # entrypoint of its own mounts ./frankenphp/docker-entrypoint.sh instead.
+      - ../../../libs/docker/symfony/docker-entrypoint.sh:/usr/local/bin/docker-entrypoint:ro
+      - ../../../libs/docker/symfony/conf.d/20-app.dev.ini:/usr/local/etc/php/app.conf.d/20-app.dev.ini:ro
       # The shared Caddyfile (libs/caddy/symfony), read at start: a change needs
       # a restart, not a rebuild. An API with its own mounts ./frankenphp/Caddyfile
       # instead; one that adds to it mounts its ./frankenphp/Caddyfile.d too.
       - ../../../libs/caddy/symfony/Caddyfile:/etc/caddy/Caddyfile:ro
-      - ./frankenphp/conf.d/20-app.dev.ini:/usr/local/etc/php/app.conf.d/20-app.dev.ini:ro
     ports:
       - protocol: tcp
         published: ${HTTP_PORT:-8081}
@@ -76,8 +81,8 @@ services:
       - ../../../libs/php:/packages
       - ./var:/app/var
       - /app/var/cache
-      - ./frankenphp/docker-entrypoint.sh:/usr/local/bin/docker-entrypoint:ro
-      - ./frankenphp/conf.d/20-app.dev.ini:/usr/local/etc/php/app.conf.d/20-app.dev.ini:ro
+      - ../../../libs/docker/symfony/docker-entrypoint.sh:/usr/local/bin/docker-entrypoint:ro
+      - ../../../libs/docker/symfony/conf.d/20-app.dev.ini:/usr/local/etc/php/app.conf.d/20-app.dev.ini:ro
 
   outbox-relay:
     build: *dev-build

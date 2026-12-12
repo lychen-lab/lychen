@@ -11,17 +11,20 @@ $schema: https://moonrepo.dev/schemas/tasks.json
 inheritedBy:
   tag: symfony
 # The Dockerfile of an API without one of its own (.moon/scripts/docker-buildx.sh):
-# its dev, test (symfony-ci.yml) and production (symfony-docker.yml) images, and
-# the Caddyfiles they copy (libs/caddy/README.md). Like implicitInputs below, a
+# its dev, test (symfony-ci.yml) and production (symfony-docker.yml) images, the
+# Caddyfiles they copy (libs/caddy/README.md), and its other build contexts (see
+# its header): the lychen/* bundles and PHPStan. Like implicitInputs below, a
 # file-level env reaches every task of the API.
 env:
+  BUILD_CONTEXT_PACKAGES: $workspaceRoot/libs/php
+  BUILD_CONTEXT_PHPSTAN_TOOLS: $workspaceRoot/tools/phpstan
   SHARED_CADDY_CONFIG: $workspaceRoot/libs/caddy/symfony
   SHARED_DOCKERFILE: $workspaceRoot/libs/docker/symfony/Dockerfile
-# The image bakes in the lychen/* bundles (copy-packages), so a change to a PHP
-# library the API depends on reruns its checks, and so does a change to the
-# shared Dockerfile or Caddyfiles (the docker-symfony and caddy-symfony projects,
-# in every API's dependsOn). Like a file-level taskOptions, this applies to
-# every task of the API, not just the ones below.
+# The image bakes in the lychen/* bundles (the packages build context), so a
+# change to a PHP library the API depends on reruns its checks, and so does a
+# change to the shared Dockerfile or Caddyfiles (the docker-symfony and
+# caddy-symfony projects, in every API's dependsOn). Like a file-level
+# taskOptions, this applies to every task of the API, not just the ones below.
 implicitInputs:
   - project://^
 tasks:
@@ -39,13 +42,6 @@ tasks:
     # without any input changing, and a cache hit would replay an old pass.
     options:
       cache: false
-  copy-packages:
-    # The Docker build context needs the lychen/* path packages next to the
-    # sources (composer.json references ../packages/*).
-    script: rm -rf $projectRoot/packages && cp -R $workspaceRoot/libs/php $projectRoot/packages && find $projectRoot/packages -name "moon.yml" -type f -delete
-    options:
-      cache: false
-      internal: true
   db-upgrade:
     # Local, one-shot: upgrades the API's PostgreSQL volume in place to the major
     # of compose.yml's image (16 -> 18), which the official image refuses to
@@ -69,16 +65,26 @@ tasks:
     options:
       # As generate-api: a cache hit would replay the logs and write nothing.
       cache: false
-  install-tools:
-    command: docker compose -p $project run --rm api composer install --no-interaction --working-dir=tools/
   lint:
     # PHPStan, after checking that the Doctrine mapping is valid and in sync
     # with the migrations. Errors listed in phpstan-baseline.neon are known debt.
     # Fixing one means deleting its entry; never regenerate the baseline to
     # absorb new errors (phpstan-baseline-guard rejects a baseline that grows).
-    command: docker compose -p $project run --rm api tools/vendor/bin/phpstan analyse --memory-limit=-1
+    # PHPStan is the monorepo's (tools/phpstan), which the dev and test images
+    # bake in /opt/phpstan. --build rebuilds the dev image first, so that the
+    # local lint runs the PHPStan of the checkout, not the one of an older
+    # image: from the layer cache when nothing changed. In CI it does nothing:
+    # compose.yml has no build, the test image is built by ci-test-image.
+    command: docker compose -p $project run --build --rm api /opt/phpstan/vendor/bin/phpstan analyse --memory-limit=-1
+    # The API's own files (moon's default, which a list replaces), and
+    # PHPStan's composer files in place of a dependsOn: a PHPStan bump reruns
+    # every API's lint, but marks no project affected, so it rebuilds and
+    # redeploys nothing (the production image has no PHPStan).
+    inputs:
+      - '**/*'
+      - /tools/phpstan/composer.json
+      - /tools/phpstan/composer.lock
     deps:
-      - install-tools
       - phpstan-baseline-guard
       - validate-db-schema
     options:
