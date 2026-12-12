@@ -31,4 +31,5 @@ it through its PHP SDK and consumes its events.
   `Family`…) are still API Platform resources themselves, identified by ULIDs.
 - flora-api's `phpstan.dist.neon` also analyses the shared PHP libraries but lychen/config
   (espace-api's) and lychen/model (tera-api's), under flora's level and baseline.
-- The API's ports are in `projects/flora/api/compose.override.yml`.
+- Its local ports are in the registry,
+  [`docs/getting-started.md`](../../docs/getting-started.md#local-ports).

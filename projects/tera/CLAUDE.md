@@ -33,5 +33,6 @@ main agricultural platform (lands, their members and tasks, seed stocks, harvest
   Its fixtures refer to flora's plants by the frozen ids of `libs/php/fixtures`.
 - tera's components and pages know no API: they use the endpoint composables of
   `libs/vue/tera-api` and the concepts of `libs/typescript/front-model-business`.
-- The API's ports are in `projects/tera/api/compose.override.yml`. Its E2E suite needs a running
-  stack: `moon run tera-api:dev`, then `moon run tera-app:dev`.
+- Its local ports are in the registry,
+  [`docs/getting-started.md`](../../docs/getting-started.md#local-ports).
+- Its E2E suite needs a running stack: `moon run tera-api:dev`, then `moon run tera-app:dev`.

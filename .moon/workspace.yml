@@ -1,11 +1,12 @@
 $schema: ./cache/schemas/workspace.json
 constraints:
   enforceLayerRelationships: true
-  # The frontend libraries' layers (CLAUDE.md, "Component layers"): a library tagged with a layer
-  # may depend on its own layer and those listed, never on an untagged project. moon checks every
-  # dependsOn entry, development ones included, and the lib-deps workspace check keeps dependsOn
-  # equal to the imports. moon skips a rule whose list is empty, so foundation lists itself.
-  # api-sdk (the TypeScript and PHP SDKs) has no rule: an SDK depends on its API, an application.
+  # The frontend libraries' layers (docs/conventions/frontend.md, "Component layers"): a library
+  # tagged with a layer may depend on its own layer and those listed, never on an untagged project.
+  # moon checks every dependsOn entry, development ones included, and the lib-deps workspace check
+  # keeps dependsOn equal to the imports. moon skips a rule whose list is empty, so foundation lists
+  # itself. api-sdk (the TypeScript and PHP SDKs) has no rule: an SDK depends on its API, an
+  # application.
   tagRelationships:
     # Framework-free libraries, the icons and UI-free infrastructure: css-core, the
     # typescript-* libraries but the SDKs, their client and api-sdk-config, vue-icons, vue-i18n,

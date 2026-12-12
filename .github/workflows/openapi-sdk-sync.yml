@@ -138,7 +138,7 @@ jobs:
               TARGETS+=("${sdk%%:*}-$API-api-sdk:generate-api")
               DIRS+=("$DIR/generated/")
             else
-              echo "::warning::The $API API has no $DIR: scaffold that SDK too (CLAUDE.md, API SDKs) to check it here."
+              echo "::warning::The $API API has no $DIR: scaffold that SDK too (docs/adding-an-api.md) to check it here."
             fi
           done
           echo "targets=${TARGETS[*]}" >> "$GITHUB_OUTPUT"
