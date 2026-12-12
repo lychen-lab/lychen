@@ -3,6 +3,7 @@
 *.snap
 .gitignore
 **/dist/
+**/.vite-ssg-temp/
 **/generated/
 **/playwright-report/
 **/test-results/
