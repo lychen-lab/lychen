@@ -4,7 +4,8 @@ name: 'QG'
 # then tests. Each job runs one task of the common interface with `moon ci`,
 # which runs it in every affected project that defines it. A project with
 # nothing to do for a task simply does not define it, so nothing here knows
-# which stack a project uses.
+# which stack a project uses. Beside them, the scope job keeps the PRs of Myko's
+# night agent within the paths it may change.
 #
 # moon ci compares against the PR's base branch, so a stacked PR only checks
 # what it changes on top of the PR below it.
@@ -110,6 +111,35 @@ jobs:
           path: projects/*/tests-e2e/playwright-report/
           retention-days: 7
 
+  # Myko's night agent merges its own PRs on QG's result (projects/myko/CLAUDE.md,
+  # "Scope rules for agents"): its PRs, opened from a `myko/` branch, may only
+  # change what projects/myko/agent-scope.json allows. The job runs on every PR
+  # and only its check depends on the branch, since the gate counts a skipped job
+  # as a failure.
+  scope:
+    name: 'Scope | Myko agent'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: 'actions/checkout@v4'
+        with:
+          # The PR's merge commit and its parents: HEAD^1 is the base branch.
+          fetch-depth: 2
+
+      - name: Test the scope check
+        run: node --test .github/scripts/agent-scope.test.mjs
+
+      # The script and the scope as on the base branch, so a PR cannot widen its
+      # scope. This job itself runs as the PR has it: a PR that removes or
+      # weakens it is only caught by review.
+      - name: Check the changed files are within Myko's scope
+        if: ${{ startsWith(github.head_ref, 'myko/') }}
+        run: |
+          git show HEAD^1:.github/scripts/agent-scope.mjs > "$RUNNER_TEMP/agent-scope.mjs"
+          node "$RUNNER_TEMP/agent-scope.mjs" projects/myko/agent-scope.json HEAD^1
+
   # The one required check of this workflow (branch ruleset). It fails when a job
   # failed, was cancelled or was skipped (the tests are skipped when a static
   # check fails): a job disabled with `if: false` turns the gate red instead of
@@ -120,6 +150,7 @@ jobs:
     needs:
       - static
       - tests
+      - scope
     runs-on: ubuntu-latest
     steps:
       - name: 'Check every job passed'
