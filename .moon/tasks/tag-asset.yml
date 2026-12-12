@@ -1,6 +1,35 @@
 $schema: https://moonrepo.dev/schemas/tasks.json
+# A frontend with the `asset` tag serves shared assets from its public/, where
+# assets-sync links them (gitignored) before it builds or serves: every such
+# frontend gets the Lychen logos and favicon (libs/assets/lychen, served under
+# /lychen/), and adds its own links to the deps of its assets-sync. These task
+# deps also make the asset libraries dependencies of the frontend, so that a
+# change to them marks it affected. The fonts are no asset library: css-core
+# ships them, and Vite emits them from its CSS.
 inheritedBy:
   tag: asset
 tasks:
   assets-sync:
-    command: noop
+    # Also removes the links left dangling by an asset library that is gone (a
+    # dangling link in public/ fails Vite's copy of it).
+    script: find public -maxdepth 1 -type l ! -exec test -e {} \; -delete
+    deps:
+    - args:
+      - $projectRoot/public/lychen
+      target: assets-lychen:create-symlink-on-content
+    options:
+      cache: false
+  build:
+    deps:
+    - assets-sync
+    # The links in public/ are not followed by the hash, and a dependency's hash
+    # does not reach this task's: the asset libraries' files are inputs. All of
+    # them, not only those the project links: a change to one library reruns the
+    # build of every asset frontend, but no per-project list can go stale when a
+    # link is added. Deploys follow the affected projects, which the assets-sync
+    # deps keep exact.
+    inputs:
+    - /libs/assets/**/*
+  dev:
+    deps:
+    - assets-sync

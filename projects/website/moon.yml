@@ -30,9 +30,6 @@ tasks:
   assets-sync:
     deps:
       - args:
-          - $projectRoot/public/fonts
-        target: assets-fonts:create-symlink-on-content
-      - args:
           - $projectRoot/public/vara
         target: assets-vara:create-symlink-on-content
       - args:
@@ -62,9 +59,3 @@ tasks:
       - args:
           - $projectRoot/public/sustainable-development-goals
         target: assets-sustainable-development-goals:create-symlink-on-content
-  build:
-    deps:
-      - assets-sync
-  dev:
-    deps:
-      - assets-sync

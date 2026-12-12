@@ -43,7 +43,7 @@ useSeoMeta({
 useSchemaOrg([
   defineOrganization({
     name: title,
-    logo: '/logos/lychen/logo-lychen.svg',
+    logo: '/lychen/logos/logo-lychen.svg',
   }),
   defineWebSite({
     name: title,

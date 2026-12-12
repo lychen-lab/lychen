@@ -32,8 +32,9 @@ import Caddyfile.d/extra/*.Caddyfile
 		file_server
 	}
 
-	# Fonts and logos change rarely, cache for one week
-	@media path /fonts/* /logos/*
+	# Icons and logos carry no hash but change rarely, cache for one week (the
+	# fonts are hashed assets)
+	@media path /icons/* /logos/* /lychen/*
 	handle @media {
 		header Cache-Control "public, max-age=604800, s-maxage=604800"
 		file_server

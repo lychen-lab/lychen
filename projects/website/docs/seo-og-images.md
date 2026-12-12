@@ -51,7 +51,7 @@ Two complementary options, from lightest to most automated:
    artwork (no suitable hero photo), drive an image-generation connector
    (e.g. a Gemini/OpenAI image MCP server, or a Figma/Cloudinary connector
    exposed over MCP) from a small script: Claude reads the page title/description +
-   brand kit (`libs/assets/lychen/logos/logo-lychen.svg`, color tokens in
+   brand kit (`libs/assets/lychen/content/logos/logo-lychen.svg`, color tokens in
    `libs/css/core`), prompts the connector for a 1200×630 background on-brand,
    then composites the centered logo with the option-1 pipeline for pixel-exact
    placement. The connector handles pixels; Claude handles per-page intent and

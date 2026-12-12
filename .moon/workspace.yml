@@ -6,12 +6,6 @@ generator:
   - ./templates
 hasher:
   ignorePatterns:
-  - '**/*.png'
-  - '**/*.webp'
-  - '**/*.webm'
-  - '**/*.jpg'
-  - '**/*.jpeg'
-  - '**/*.ttf'
   - '**/vendor/**/*'
   - '**/public/bundles/**/*'
   - '**/bin/**/*'
