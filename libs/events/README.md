@@ -51,5 +51,14 @@ Dockerfile of its own gets the same build context and copies it the same way
    example), feeds the example to its worker in its test, and lists `events-<domain>` in its
    `dependsOn`, `scope: development`.
 
+The `event-examples` workspace check (`tools/workspace-checks`, run by the QG's Lint job) fails on
+an event type that a class declares (`#[AsMessage(serializedTypeName: …)]`) or a service
+subscribes to without an example here, and on an example that no class of its producer declares,
+listing the consumers that still read it: the producer keeps publishing a version until none does.
+The service's own background work is no event between APIs and has none: a background message
+keeps its class name as its type, or takes a serialized type name under `<domain>.internal.`, the
+prefix the event-bus README reserves for it. The check takes any other serialized type name of an
+API for an event's.
+
 A new API copied from another (see CLAUDE.md) keeps the `/events` mount of its
 `compose.override.yml`, and its test image gets the directory from the shared Dockerfile.
