@@ -14,9 +14,9 @@ use App\Api\Resource\Land\Dto\LandPost;
 use App\Api\Security\Subject;
 use App\Entity\Land as LandEntity;
 use App\Security\Voter\LandVoter;
-use Lychen\Api\Trait\CreatedAtTrait;
-use Lychen\Api\Trait\UpdatedAtTrait;
-use Lychen\Api\Trait\UuidIdentifierTrait;
+use Lychen\Api\Trait\CreatedAtProperty;
+use Lychen\Api\Trait\UpdatedAtProperty;
+use Lychen\Api\Trait\UuidIdentifierProperty;
 use Lychen\Api\Transform\RelationToUuid;
 use Symfony\Component\ObjectMapper\Attribute\Map;
 use Symfony\Component\Uid\Uuid;
@@ -36,9 +36,9 @@ use Symfony\Component\Uid\Uuid;
 #[Map(source: LandEntity::class)]
 final class Land
 {
-    use UuidIdentifierTrait;
-    use CreatedAtTrait;
-    use UpdatedAtTrait;
+    use UuidIdentifierProperty;
+    use CreatedAtProperty;
+    use UpdatedAtProperty;
 
     public ?string $name = null;
 

@@ -9,7 +9,7 @@ use ApiPlatform\Metadata\Patch;
 use App\Api\Resource\LandMemberSetting\Dto\LandMemberSettingPatch;
 use App\Api\Security\Subject;
 use App\Entity\LandMemberSetting as LandMemberSettingEntity;
-use Lychen\Api\Trait\UuidIdentifierTrait;
+use Lychen\Api\Trait\UuidIdentifierProperty;
 use Symfony\Component\ObjectMapper\Attribute\Map;
 
 /**
@@ -24,7 +24,7 @@ use Symfony\Component\ObjectMapper\Attribute\Map;
 #[Map(source: LandMemberSettingEntity::class)]
 final class LandMemberSetting
 {
-    use UuidIdentifierTrait;
+    use UuidIdentifierProperty;
 
     public ?bool $emailNotificationActivated = null;
 }

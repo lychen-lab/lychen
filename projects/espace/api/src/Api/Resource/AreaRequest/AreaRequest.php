@@ -19,9 +19,8 @@ use App\Api\Resource\AreaRequest\Dto\AreaRequestPost;
 use App\Api\Resource\AreaRequest\Dto\AreaRequestReject;
 use App\Api\State\DraftContentProcessor;
 use App\Api\Trait\ActivitiesAsStringTrait;
-use App\Api\Trait\CreatedAtTrait;
 use App\Api\Trait\PlaceTrait;
-use App\Api\Trait\UuidIdentifierTrait;
+use App\Api\Trait\UninitializedUuidIdentifierProperty;
 use App\Api\Transform\PersonName;
 use App\Doctrine\Filter\MineFilter;
 use App\Entity\AreaRequest as AreaRequestEntity;
@@ -29,6 +28,7 @@ use App\Workflow\AreaRequest\AreaRequestWorkflow;
 use Lychen\Api\Output\WorkflowDiagram;
 use Lychen\Api\State\WorkflowDiagramProvider;
 use Lychen\Api\State\WorkflowTransitionProcessor;
+use Lychen\Api\Trait\CreatedAtProperty;
 use Symfony\Component\ObjectMapper\Attribute\Map;
 
 /**
@@ -122,8 +122,8 @@ use Symfony\Component\ObjectMapper\Attribute\Map;
 #[Map(source: AreaRequestEntity::class)]
 final class AreaRequest
 {
-    use UuidIdentifierTrait;
-    use CreatedAtTrait;
+    use UninitializedUuidIdentifierProperty;
+    use CreatedAtProperty;
     use PlaceTrait;
     use ActivitiesAsStringTrait;
 

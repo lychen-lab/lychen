@@ -4,7 +4,7 @@
     "name": "lychen/espace-api",
     "description": "",
     "require": {
-        "php": ">=8.4",
+        "php": ">=8.5",
         "ext-amqp": "*",
         "ext-ctype": "*",
         "ext-dom": "*",
@@ -75,7 +75,6 @@
         "symfony/phpunit-bridge": "8.1.*",
         "symfony/stopwatch": "8.1.*",
         "symfony/web-profiler-bundle": "8.1.*",
-        "symplify/config-transformer": "^12.4",
         "zenstruck/browser": "1.13.*",
         "zenstruck/foundry": "2.14.*",
         "zenstruck/messenger-test": "1.15.*"

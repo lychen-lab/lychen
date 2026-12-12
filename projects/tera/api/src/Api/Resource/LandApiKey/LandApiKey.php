@@ -16,7 +16,7 @@ use App\Entity\LandApiKey as LandApiKeyEntity;
 use App\Filter\LandFilter;
 use App\Security\Constant\LandMemberPermission;
 use App\Security\Voter\LandApiKeyVoter;
-use Lychen\Api\Trait\UuidIdentifierTrait;
+use Lychen\Api\Trait\UuidIdentifierProperty;
 use Lychen\Api\Transform\RelationToUuid;
 use Symfony\Component\ObjectMapper\Attribute\Map;
 use Symfony\Component\Uid\Uuid;
@@ -40,7 +40,7 @@ use Symfony\Component\Uid\Uuid;
 #[Map(source: LandApiKeyEntity::class)]
 final class LandApiKey
 {
-    use UuidIdentifierTrait;
+    use UuidIdentifierProperty;
 
     public ?string $name = null;
 

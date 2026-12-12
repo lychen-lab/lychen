@@ -10,7 +10,7 @@ use App\Api\Resource\LandSetting\Dto\LandSettingPatch;
 use App\Api\Security\Subject;
 use App\Entity\LandSetting as LandSettingEntity;
 use App\Security\Voter\LandSettingVoter;
-use Lychen\Api\Trait\UuidIdentifierTrait;
+use Lychen\Api\Trait\UuidIdentifierProperty;
 use Lychen\Api\Transform\RelationToUuid;
 use Symfony\Component\ObjectMapper\Attribute\Map;
 use Symfony\Component\Uid\Uuid;
@@ -26,7 +26,7 @@ use Symfony\Component\Uid\Uuid;
 #[Map(source: LandSettingEntity::class)]
 final class LandSetting
 {
-    use UuidIdentifierTrait;
+    use UuidIdentifierProperty;
 
     #[Map(source: 'land', transform: RelationToUuid::class)]
     public ?Uuid $land = null;

@@ -16,9 +16,9 @@ use App\Api\Security\Subject;
 use App\Entity\LandGreenhouse as LandGreenhouseEntity;
 use App\Filter\LandFilter;
 use App\Security\Voter\LandGreenhouseVoter;
-use Lychen\Api\Trait\CreatedAtTrait;
-use Lychen\Api\Trait\UpdatedAtTrait;
-use Lychen\Api\Trait\UuidIdentifierTrait;
+use Lychen\Api\Trait\CreatedAtProperty;
+use Lychen\Api\Trait\UpdatedAtProperty;
+use Lychen\Api\Trait\UuidIdentifierProperty;
 use Lychen\Api\Transform\RelationToUuid;
 use Symfony\Component\ObjectMapper\Attribute\Map;
 use Symfony\Component\Uid\Uuid;
@@ -42,9 +42,9 @@ use Symfony\Component\Uid\Uuid;
 #[Map(source: LandGreenhouseEntity::class)]
 final class LandGreenhouse
 {
-    use UuidIdentifierTrait;
-    use CreatedAtTrait;
-    use UpdatedAtTrait;
+    use UuidIdentifierProperty;
+    use CreatedAtProperty;
+    use UpdatedAtProperty;
 
     public ?string $name = null;
 

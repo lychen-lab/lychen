@@ -18,9 +18,9 @@ use App\Entity\LandArea as LandAreaEntity;
 use App\Filter\LandFilter;
 use App\Security\Voter\LandAreaVoter;
 use App\Workflow\LandArea\LandAreaWorkflowPlace;
-use Lychen\Api\Trait\CreatedAtTrait;
-use Lychen\Api\Trait\UpdatedAtTrait;
-use Lychen\Api\Trait\UuidIdentifierTrait;
+use Lychen\Api\Trait\CreatedAtProperty;
+use Lychen\Api\Trait\UpdatedAtProperty;
+use Lychen\Api\Trait\UuidIdentifierProperty;
 use Lychen\Api\Transform\RelationToUuid;
 use Symfony\Component\ObjectMapper\Attribute\Map;
 use Symfony\Component\Uid\Uuid;
@@ -44,9 +44,9 @@ use Symfony\Component\Uid\Uuid;
 #[Map(source: LandAreaEntity::class)]
 final class LandArea
 {
-    use UuidIdentifierTrait;
-    use CreatedAtTrait;
-    use UpdatedAtTrait;
+    use UuidIdentifierProperty;
+    use CreatedAtProperty;
+    use UpdatedAtProperty;
 
     #[ApiProperty(schema: ['type' => 'string', 'enum' => LandAreaWorkflowPlace::PLACES])]
     public ?string $state = null;

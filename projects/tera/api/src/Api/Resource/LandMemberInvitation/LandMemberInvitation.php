@@ -29,8 +29,8 @@ use App\Security\Voter\LandMemberInvitationVoter;
 use App\Workflow\LandMemberInvitation\LandMemberInvitationWorkflowPlace;
 use App\Workflow\LandMemberInvitation\LandMemberInvitationWorkflowTransition;
 use Lychen\Api\State\WorkflowTransitionProcessor;
-use Lychen\Api\Trait\CreatedAtTrait;
-use Lychen\Api\Trait\UuidIdentifierTrait;
+use Lychen\Api\Trait\CreatedAtProperty;
+use Lychen\Api\Trait\UuidIdentifierProperty;
 use Lychen\Api\Transform\RelationToUuid;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\ObjectMapper\Attribute\Map;
@@ -137,8 +137,8 @@ use Symfony\Component\Uid\Uuid;
 #[Map(source: LandMemberInvitationEntity::class)]
 final class LandMemberInvitation
 {
-    use UuidIdentifierTrait;
-    use CreatedAtTrait;
+    use UuidIdentifierProperty;
+    use CreatedAtProperty;
 
     #[ApiProperty(schema: ['type' => 'string', 'enum' => LandMemberInvitationWorkflowPlace::PLACES])]
     public ?string $state = null;

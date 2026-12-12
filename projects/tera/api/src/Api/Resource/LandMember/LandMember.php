@@ -18,7 +18,7 @@ use App\Entity\LandMember as LandMemberEntity;
 use App\Filter\LandFilter;
 use App\Provider\LandMembersMeProvider;
 use App\Security\Voter\LandMemberVoter;
-use Lychen\Api\Trait\UuidIdentifierTrait;
+use Lychen\Api\Trait\UuidIdentifierProperty;
 use Lychen\Api\Transform\RelationToUuid;
 use Symfony\Component\ObjectMapper\Attribute\Map;
 use Symfony\Component\Uid\Uuid;
@@ -65,7 +65,7 @@ use Symfony\Component\Uid\Uuid;
 #[Map(source: LandMemberEntity::class)]
 final class LandMember
 {
-    use UuidIdentifierTrait;
+    use UuidIdentifierProperty;
 
     public ?\DateTimeImmutable $joinedAt = null;
 
