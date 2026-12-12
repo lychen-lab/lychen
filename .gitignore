@@ -30,6 +30,7 @@ build/
 .moon/cache
 .moon/dts
 .moon/logs
+# Written by moon in every checkout from workspace.yml's vcs.hooks (vcs.sync: true)
 .moon/hooks
 ###< Moon ###
 
@@ -44,15 +45,24 @@ tsconfig.tsbuildinfo
 ###< PHP ###
 
 ###> JetBrain/PHPStorm ###
+# Any .idea below the root, such as an API opened as its own project: one developer's state.
+# Never **/.idea/: it would exclude the root folder too, and git cannot re-include a file of an
+# excluded folder, so the allow-list below would stop working.
+*/**/.idea/
+
 # Ignore all of .idea folder by default
 .idea/*
 
-# Allow some project-specific settings
+# Allow the settings shared by the whole team: the module, its PHP level, Prettier, ESLint
+!.idea/.gitignore
 !.idea/codeStyles/
-!.idea/deployment.xml
+!.idea/inspectionProfiles/
+!.idea/jsLinters/
+!.idea/lychen.iml
 !.idea/modules.xml
+!.idea/php.xml
+!.idea/prettier.xml
 !.idea/vcs.xml
-!.idea/workspace.xml
 
 # Ignore user-specific or OS-specific settings
 .idea/workspace.xml
@@ -71,7 +81,6 @@ tsconfig.tsbuildinfo
 .idea/dynamic.xml
 .idea/uiDesigner.xml
 .idea/httpRequests
-.idea/inspectionProfiles
 .idea/runConfigurations/
 ###< JetBrain/PHPStorm ###
 
