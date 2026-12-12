@@ -17,6 +17,8 @@ tasks:
       && docker volume create lychen-mco-pgbackrest-repo >/dev/null
     options:
       cache: false
+      # Local only, as the compose tasks that depend on it (tag-compose-local.yml).
+      runInCI: false
   up:
     # Extends tag-compose-local's `up`: Databasus sends its alerts to mailpit.
     deps:

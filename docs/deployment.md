@@ -67,7 +67,13 @@ nor failure — silently deployed nothing.
 1. **Gather affected projects** — the projects changed since the last commit this
    workflow **fully delivered** (its last successful run), not since the previous
    commit. A run that failed, timed out or was queued behind another one never
-   drops a change: the next run rebuilds and redeploys it.
+   drops a change: the next run rebuilds and redeploys it. With them, the projects
+   that depend on one, recursively, except through dependencies on another
+   project's tasks that all have `runInCI: false`: moon counts an API's local `dev`
+   and `mco-up`, which start mailpit, the MCO stack, the shared services and their
+   network through their `up`, as dependencies of the API, but a change to these
+   rebuilds and redeploys no API
+   ([`ci-affected.jq`](../.github/actions/moon-affected-projects-list/ci-affected.jq)).
 2. **Build & push image** — one job per affected project with a `docker-push`
    task. It fails after 45 minutes instead of running into GitHub's 6-hour limit,
    which cancels a job rather than failing it. It is the only job that pushes an
@@ -110,7 +116,15 @@ one for a project without the tag, when a `docker` + `dokploy` project lacks the
 `version` tag, when a `version` project does not build an image (`docker`), or
 when an image's project does not depend on the shared Dockerfile and Caddyfile it
 is built from (`docker-symfony`, `caddy-pwa`…; a project with its own Dockerfile
-needs them only if it copies from them).
+needs them only if it copies from them). The `deploy-deps` check
+([`deploy-deps.mjs`](../tools/workspace-checks/checks/deploy-deps.mjs)) follows the
+dependencies of each `docker` or `dokploy` project that CI counts, directly or
+through libraries and configuration projects, and fails on any other project they
+reach, unless only through tasks with `runInCI: false` (as the local compose `up`):
+a change to that local service, test suite or application would rebuild and
+redeploy the project. It exempts one edge on purpose: an SDK's `generate-api` on
+its API's `export-openapi`, which runs in CI, so a change to an API still rebuilds
+and redeploys the projects that use its SDK (a known gap).
 
 Runs never cancel each other, since a deploy may be mid-flight: a newer push
 waits, and as it computes its affected projects from the last delivered commit,

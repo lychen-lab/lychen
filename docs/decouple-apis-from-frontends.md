@@ -223,6 +223,12 @@ workflow `deploy.yml` retrouvent leur
 comportement standard (`--affected --downstream deep`), donc le couplage
 SDK → front est préservé.
 
+Depuis, l'action retire de cette liste les projets que moon n'atteint que par des
+dépendances vers des tâches `runInCI: false` d'un autre projet (l'orchestration
+locale des services partagés, voir
+[`ci-affected.jq`](../.github/actions/moon-affected-projects-list/ci-affected.jq)) ;
+le reste suit toujours `--affected --downstream deep`.
+
 ### Compromis assumé (« pour l'instant »)
 
 Le garde-fou de compilation (§2.1) est **affaibli** : si l'API change et que le
@@ -245,3 +251,11 @@ exécution : un front déclare en `dependsOn` la **lib SDK**
   `projects/*/api/**` n'affecte donc que l'API ; tant que le SDK n'est pas
   régénéré (génération désormais manuelle, sync non bloquant), les fronts ne sont
   pas marqués « affected » et ne sont pas redéployés.
+
+  **Pas vrai aujourd'hui** : le `generate-api` de chaque SDK dépend de
+  `<api>:export-openapi`, une tâche lancée en CI, et moon en fait une dépendance
+  du SDK sur l'API. Un changement d'API marque donc encore le SDK « affected »,
+  puis les fronts et les API qui l'utilisent, qui sont rebuildés et redéployés
+  (`ci-affected.jq` compte cette arête, le check `deploy-deps` l'exempte
+  explicitement). `openapi-sdk-sync.yml` s'appuie sur elle pour choisir les SDK à
+  vérifier : la couper demande son propre changement.

@@ -6,14 +6,14 @@ but lives in [`projects/zitadel`](../zitadel/).
 
 | Moon project | Directory | Deployed by Dokploy | How it starts | Joins `lychen-network` | Secrets (names only) |
 | --- | --- | --- | --- | --- | --- |
-| `common-network` | [`lychen-network`](lychen-network/) | No, local only | `moon common-network:create-network`, a dependency of every local compose `up` | It creates it (external, owned by no compose project) | None |
-| `common-mailpit` | [`mailpit`](mailpit/) | No, local only | `moon common-mailpit:up`, also started by `moon <api>:dev`, `moon <api>:mco-up` and `moon common-mco:up` | Yes: SMTP at `mailpit:1025`, UI at <http://localhost:8025> (`MAILPIT_UI_PORT`) | None: accepts any SMTP credentials |
-| `common-mercure` | [`mercure`](mercure/) | Yes, staging and production | `moon common-mercure:up`, also started by `moon <api>:dev` and `moon <api>:mco-up` | Locally only (`compose.override.yml`); deployed, the API composes join the hub's Docker network in Dokploy | Dokploy compose env: `MERCURE_PUBLIC_ORIGIN`, `MERCURE_<TENANT>_PUBLISHER_JWT_KEY`, `MERCURE_<TENANT>_SUBSCRIBER_JWT_KEY`, `MERCURE_<TENANT>_EXTRA_DIRECTIVES`. GitHub Environment secret `COMMON_MERCURE_DOKPLOY_ID`. Locally, the dev keys of `entrypoint.sh` |
-| `common-rabbitmq` | [`rabbitmq`](rabbitmq/) | Yes, staging and production | `moon common-rabbitmq:up`, also started by `moon <api>:dev` and `moon <api>:mco-up` | Locally only (`compose.override.yml`); deployed, the API composes join the broker's Docker network in Dokploy | Dokploy compose env (written to `.env`): `RABBITMQ_<SERVICE>_PASSWORD`, `RABBITMQ_ADMIN_USER`, `RABBITMQ_ADMIN_PASSWORD`. GitHub Environment secret `COMMON_RABBITMQ_DOKPLOY_ID`. Locally, the dev defaults of `entrypoint.sh`, overridden in `rabbitmq/.env` |
-| `common-mco` | [`mco`](mco/) | No, local only (POC) | `moon common-mco:up`, also started by `moon <api>:mco-up` | Only `mco-databasus`, to reach mailpit; the tools meet the instances on the external `lychen-mco` network | Demo defaults, overridable: `MCO_POWA_REPO_PASSWORD`, `MCO_POWA_PASSWORD`, `MCO_POWA_COOKIE_SECRET`, `MCO_PGWATCH_PASSWORD`, `MCO_DATABASUS_PASSWORD`, `MCO_PGBACKREST_CIPHER_PASS` |
+| `common-network` | [`lychen-network`](lychen-network/) | No, local only | `moon run common-network:create-network`, a dependency of every local compose `up` | It creates it (external, owned by no compose project) | None |
+| `common-mailpit` | [`mailpit`](mailpit/) | No, local only | `moon run common-mailpit:up`, also started by `moon run <api>:dev`, `moon run <api>:mco-up` and `moon run common-mco:up` | Yes: SMTP at `mailpit:1025`, UI at <http://localhost:8025> (`MAILPIT_UI_PORT`) | None: accepts any SMTP credentials |
+| `common-mercure` | [`mercure`](mercure/) | Yes, staging and production | `moon run common-mercure:up`, also started by `moon run <api>:dev` and `moon run <api>:mco-up` | Locally only (`compose.override.yml`); deployed, the API composes join the hub's Docker network in Dokploy | Dokploy compose env: `MERCURE_PUBLIC_ORIGIN`, `MERCURE_<TENANT>_PUBLISHER_JWT_KEY`, `MERCURE_<TENANT>_SUBSCRIBER_JWT_KEY`, `MERCURE_<TENANT>_EXTRA_DIRECTIVES`. GitHub Environment secret `COMMON_MERCURE_DOKPLOY_ID`. Locally, the dev keys of `entrypoint.sh` |
+| `common-rabbitmq` | [`rabbitmq`](rabbitmq/) | Yes, staging and production | `moon run common-rabbitmq:up`, also started by `moon run <api>:dev` and `moon run <api>:mco-up` | Locally only (`compose.override.yml`); deployed, the API composes join the broker's Docker network in Dokploy | Dokploy compose env (written to `.env`): `RABBITMQ_<SERVICE>_PASSWORD`, `RABBITMQ_ADMIN_USER`, `RABBITMQ_ADMIN_PASSWORD`. GitHub Environment secret `COMMON_RABBITMQ_DOKPLOY_ID`. Locally, the dev defaults of `entrypoint.sh`, overridden in `rabbitmq/.env` |
+| `common-mco` | [`mco`](mco/) | No, local only (POC) | `moon run common-mco:up`, also started by `moon run <api>:mco-up` | Only `mco-databasus`, to reach mailpit; the tools meet the instances on the external `lychen-mco` network | Demo defaults, overridable: `MCO_POWA_REPO_PASSWORD`, `MCO_POWA_PASSWORD`, `MCO_POWA_COOKIE_SECRET`, `MCO_PGWATCH_PASSWORD`, `MCO_DATABASUS_PASSWORD`, `MCO_PGBACKREST_CIPHER_PASS` |
 | `zitadel` | [`../zitadel`](../zitadel/) | Yes, staging and production; dev is one shared instance outside the pipeline | Never locally: apps and APIs point at the shared dev instance | No: its own network, plus the `dokploy-network` Dokploy adds | Dokploy compose env, every name listed in [`zitadel/.env`](../zitadel/.env) (`ZITADEL_MASTERKEY`, `ZITADEL_DATABASE_POSTGRES_*_PASSWORD`, `ZITADEL_FIRSTINSTANCE_ORG_HUMAN_PASSWORD`…). GitHub Environment secret `ZITADEL_DOKPLOY_ID` |
 
-`moon <project>:down` stops any of the local compose stacks. Deploying, and the one-time Dokploy
+`moon run <project>:down` stops any of the local compose stacks. Deploying, and the one-time Dokploy
 set-up of each deployed service, are in [`docs/deployment.md`](../../docs/deployment.md) and
 [`projects/zitadel/README.md`](../zitadel/README.md).
 
@@ -33,3 +33,10 @@ set-up of each deployed service, are in [`docs/deployment.md`](../../docs/deploy
 - **A new shared service an API needs locally** goes in the `dev` dependencies of
   `.moon/tasks/tag-symfony.yml` and the `mco-up` dependencies of `.moon/tasks/tag-mco.yml`, and in
   this table.
+- **Local tasks never run in CI.** moon turns these dependencies into project dependencies: every
+  API depends on `common-mailpit`, `common-network`, `common-mercure` and `common-rabbitmq`, and
+  those tagged `mco` on `common-mco` too. The tasks they target, `up` (with `down` and `dev`, in
+  `.moon/tasks/tag-compose-local.yml`) and `create-network`, have `runInCI: false`, so the CI's
+  affected projects skip these dependencies: a change to a shared service redeploys that service
+  only if it is deployed, never the APIs. Any other task of this directory that an API's local
+  tasks depend on needs `runInCI: false` too: the `deploy-deps` workspace check fails otherwise.

@@ -8,3 +8,5 @@ tasks:
     options:
       # The network lives in Docker: a cache hit would not recreate a deleted one.
       cache: false
+      # Local only, as the compose tasks that depend on it (tag-compose-local.yml).
+      runInCI: false

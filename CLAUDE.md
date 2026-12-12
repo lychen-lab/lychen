@@ -37,7 +37,13 @@ no `build`, a local compose service has no `lint`).
 
 The `compose-local` tag marks projects that also run locally as a compose stack (`up`, `down`,
 `dev`): the APIs and the common services. The `dokploy` tag is the deployment one. A frontend's
-`compose.yml` only serves Dokploy, so frontends never get `compose-local`.
+`compose.yml` only serves Dokploy, so frontends never get `compose-local`. Those tasks never run
+in CI (`runInCI: false`). moon turns a dependency on another project's task into a project
+dependency (an API's `dev` starting `common-mailpit:up` makes the API depend on
+`common-mailpit`); the CI's affected projects (`moon-affected-projects-list`) skip it when every
+task it targets has `runInCI: false`. So a task of another project that an API's local tasks
+start needs `runInCI: false` itself, or a change to that project rebuilds and redeploys the API
+(the `deploy-deps` workspace check fails).
 
 | Task | Vue / TypeScript | Symfony API | Local compose service |
 | --- | --- | --- | --- |
@@ -369,7 +375,9 @@ moon generate php-api-sdk -- --api <name> --url <spec URL>           # New PHP S
 ```
 
 An SDK's change marks the APIs that depend on it affected: committing a regenerated SDK is what
-makes them adopt the new contract (and redeploy), as for the frontends.
+makes them adopt the new contract (and redeploy), as for the frontends. A change to the API
+itself still marks them affected too: each SDK's `generate-api` depends on the API's
+`export-openapi`, which runs in CI (`deploy-deps` exempts that edge, a known gap).
 
 ### API front libs
 
