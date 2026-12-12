@@ -23,64 +23,47 @@ import { useLandRoleLabels } from '@lychen/vue-tera/composables/use-land-role-la
 
 import { useForm } from '@tanstack/vue-form';
 
-import { useMutation } from '@tanstack/vue-query';
-import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
-import { useEventBus } from '@vueuse/core';
-import { landRolePostSucceededEvent } from '@lychen/vue-tera/events/LandRoleEvents';
 import FormFieldTeraLandRoleName from './fields/FormFieldTeraLandRoleName.vue';
 import FormFieldTeraPermissions from '../../permission/form/field/FormFieldTeraPermissions.vue';
-import type { ApiLandRolesPostData } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
-import type { Land } from '@lychen/typescript-front-model-business/land/Land';
-import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
+import { useCreateLandRole } from '@lychen/vue-tera-api/endpoint/land-role/create-land-role';
+import type { LandRoleCreateInput } from '@lychen/typescript-front-model-business/land/LandRole';
 
 const { t } = useLandRoleLabels();
 
-const { land } = defineProps<{ land: WithRequired<Land, 'id'> }>();
+const { landId } = defineProps<{ landId: string }>();
 
-type PostInput = ApiLandRolesPostData['body'];
+const emit = defineEmits<{ created: [] }>();
+
 // The land is the form's own, not a field.
-type FormType = Omit<PostInput, 'land' | 'permissions'> & {
-  permissions: NonNullable<PostInput['permissions']>;
-};
+type FormType = Required<Omit<LandRoleCreateInput, 'landId'>>;
 
-const { emit } = useEventBus(landRolePostSucceededEvent);
+const { mutateAsync, isPending } = useCreateLandRole();
 
-const { api } = useTeraApi();
-
-const { mutate, isPending } = useMutation({
-  mutationFn: async (data: FormType) => {
-    if (!land.id) {
-      throw new Error('missing.uuid');
-    }
-    const response = await api.apiLandRolesPost({
-      body: {
-        ...data,
-        land: land.id,
-      },
-    });
-    return response.data;
-  },
-  onSuccess: (data, variables, context) => {
-    toast({
-      title: t('action.create.success.message'),
-      variant: 'positive',
-    });
-    emit(data);
-  },
-  onError: (error, variables, context) => {
+// Awaited, not given to mutate(): the dialog may be closed, hence this form gone, before the API
+// answers, and mutate() then skips its callbacks, the error's toast among them.
+async function createLandRole(value: FormType) {
+  try {
+    await mutateAsync({ ...value, landId });
+  } catch (error) {
     toast({
       title: t('action.create.error.message'),
-      description: error.message,
+      description: error instanceof Error ? error.message : undefined,
       variant: 'negative',
     });
-  },
-});
+    return;
+  }
+  toast({
+    title: t('action.create.success.message'),
+    variant: 'positive',
+  });
+  emit('created');
+}
 
 const defaultValues: FormType = { name: '', permissions: [] };
 
 const form = useForm({
   defaultValues,
-  onSubmit: ({ value }) => mutate(value),
+  onSubmit: ({ value }) => createLandRole(value),
 });
 
 const canSubmit = form.useSelector((state) => state.canSubmit);

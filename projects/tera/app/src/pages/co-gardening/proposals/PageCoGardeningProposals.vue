@@ -5,7 +5,7 @@
     </BaseHeading>
     <GridTeraLandProposal
       :status="status"
-      :query-result="landProposals"
+      :land-proposals="landProposals?.member"
     />
   </section>
 </template>
@@ -16,8 +16,7 @@ import { BaseHeading } from '@lychen/vue-components-app/base-heading';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { messages, TRANSLATION_KEY } from './i18n';
 import GridTeraLandProposal from '@lychen/vue-tera/components/land-proposal/grid/GridTeraLandProposal.vue';
-import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
-import { useQuery } from '@tanstack/vue-query';
+import { useGetPublicLandProposals } from '@lychen/vue-tera-api/endpoint/land-proposal/get-public-land-proposals';
 
 const { t } = useI18nExtended({
   messages,
@@ -25,15 +24,7 @@ const { t } = useI18nExtended({
   prefixed: true,
 });
 
-const { api } = useTeraApi();
-
-const { data: landProposals, status } = useQuery({
-  queryKey: ['landProposalsPublic'],
-  queryFn: async () => {
-    const response = await api.landProposalCollectionPublic();
-    return response.data;
-  },
-});
+const { data: landProposals, status } = useGetPublicLandProposals();
 </script>
 
 <style lang="css" scoped></style>

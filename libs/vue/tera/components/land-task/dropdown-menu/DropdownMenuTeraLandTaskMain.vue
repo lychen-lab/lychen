@@ -4,14 +4,14 @@
     <DropdownMenuContent class="w-56">
       <DropdownMenuGroup>
         <DropdownMenuItem
-          v-if="isSupported && landTask.uuid"
-          @click="copy(landTask.uuid)"
+          v-if="isSupported"
+          @click="copy(landTask.id)"
         >
           <IconHash />
           <span>Copier l'ID</span>
         </DropdownMenuItem>
         <DropdownMenuItem
-          v-if="isSupported && landTask.uuid"
+          v-if="isSupported"
           @click="copy(landTaskURL)"
         >
           <IconClipboardCopy />
@@ -36,11 +36,13 @@
   <DialogTeraLandTaskDelete
     v-model:open="openDeleteDialog"
     :land-task="landTask"
+    @deleted="emit('deleted')"
   />
 </template>
 
 <script setup lang="ts">
-import type { LandTaskJsonld } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
+import type { LandTask } from '@lychen/typescript-front-model-business/land/LandTask';
+import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 import { useClipboard } from '@vueuse/core';
 import {
   DropdownMenu,
@@ -63,12 +65,14 @@ const DialogTeraLandTaskDelete = defineAsyncComponent(
 const router = useRouter();
 
 const landTaskURL = computed(() => {
-  return window.location.origin + router.resolve({ query: { taskId: landTask.uuid } }).href;
+  return window.location.origin + router.resolve({ query: { taskId: landTask.id } }).href;
 });
 
 const { copy, isSupported } = useClipboard();
 
-const { landTask } = defineProps<{ landTask: LandTaskJsonld }>();
+const { landTask } = defineProps<{ landTask: WithRequired<LandTask, 'id'> }>();
+
+const emit = defineEmits<{ deleted: [] }>();
 
 const { t: tLandTask } = useLandTaskLabels();
 

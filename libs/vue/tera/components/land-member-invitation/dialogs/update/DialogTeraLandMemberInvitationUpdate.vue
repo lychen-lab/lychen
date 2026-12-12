@@ -18,7 +18,8 @@
         </DialogHeader>
         <FormTeraLandMemberInvitationUpdate
           :land-member-invitation="landMemberInvitation"
-          :land="land"
+          :land-id="landId"
+          @updated="open = false"
         />
       </div>
     </DialogContent>
@@ -37,33 +38,17 @@ import {
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { messages, TRANSLATION_KEY } from './i18n';
 import DialogClose from '@lychen/vue-components-core/dialog/DialogClose.vue';
-import { useEventBus } from '@vueuse/core';
-import {
-  landMemberInvitationDeleteSucceededEvent,
-  landMemberInvitationPatchSucceededEvent,
-} from '@lychen/vue-tera/events/LandMemberInvitationEvents';
 import { ref } from 'vue';
 import FormTeraLandMemberInvitationUpdate from '../../forms/FormTeraLandMemberInvitationUpdate.vue';
-import type { LandMemberInvitationJsonld } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
-import type { Land } from '@lychen/typescript-front-model-business/land/Land';
+import type { LandMemberInvitation } from '@lychen/typescript-front-model-business/land/LandMemberInvitation';
 import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 
 const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
 
 const { landMemberInvitation } = defineProps<{
-  landMemberInvitation: LandMemberInvitationJsonld;
-  land: WithRequired<Land, 'id'>;
+  landMemberInvitation: WithRequired<LandMemberInvitation, 'id'>;
+  landId: string;
 }>();
 
 const open = ref(false);
-
-const { on } = useEventBus(landMemberInvitationPatchSucceededEvent);
-const { on: onDelete } = useEventBus(landMemberInvitationDeleteSucceededEvent);
-
-on(() => {
-  open.value = false;
-});
-onDelete(() => {
-  open.value = false;
-});
 </script>

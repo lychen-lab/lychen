@@ -307,9 +307,8 @@ A path gives the moon id, so that each can be found from the other:
     layer of its own because its tests run on espace's SDK (exception)
   - `api-front` [foundation, api-client, api-sdk]: the API front libs (`libs/vue/<api>-api`,
     below), no component
-  - `domain` [all of the above]: `libs/vue/<domain>` → Domain-specific components (`tera`,
-    `espace`, `myko`), typed on the front model's concepts. Exception: vue-tera's components
-    still type on tera's SDK, hence `api-sdk` in its list
+  - `domain` [all of the above but `api-sdk`]: `libs/vue/<domain>` → Domain-specific components
+    (`tera`, `espace`, `myko`), typed on the front model's concepts
   - No tag, so no tagged library may depend on them: `libs/vite/*`, `libs/assets/*`,
     `api-sdk-config`
 - **Headless components** via Reka UI, styled with Tailwind CSS v4
@@ -499,9 +498,7 @@ and the components know no API at all:
   client: `./endpoint/*` (each folder's `index.ts`) and, where the lib has them, the composables
   that span several endpoints, by file (`./composables/*`: `composables/use-<name>/use<Name>.ts`,
   myko's) and its Mercure wrapper (`./mercure/*`: espace's `useEspaceMercure`). ESLint
-  (`eslint.config.js`) forbids the SDK and the client outside the lib, but in the tera files of
-  `API_BOUNDARY_LEGACY`, a list that only shrinks (the `api-boundary-legacy` workspace check);
-  tera-api exports `./client/useTeraApi` for them until the last one uses endpoint composables.
+  (`eslint.config.js`) forbids the SDK and the client outside the lib.
 - Environment: an API front lib reads its API's base URL from `VITE_<API>_API_URL`
   (`VITE_ESPACE_API_URL`, `VITE_TERA_API_URL`…) and nothing else, next to the shared
   `VITE_ZITADEL_*` (the app's auth) and `VITE_APP_ID`. A library declares each variable it reads in
@@ -539,7 +536,9 @@ endpoint/area-activity/get-area-activities/   endpoint/area-activity/create-area
   defaults the options replace; its `enabled` is combined with what it waits for (an id). A
   mutation's cache upkeep is its default `onSuccess`, which refetches what the change makes stale
   (`detail(id)`, `lists()`, other resources a transition touches); a caller that only reacts
-  to a success passes its callback to `mutate(variables, { onSuccess })` and keeps the upkeep.
+  to a success passes its callback to `mutate(variables, { onSuccess })` and keeps the upkeep. A
+  component that may be gone before the answer (a dialog, a form) awaits `mutateAsync()` instead:
+  Tanstack Query drops the callbacks given to `mutate()` with the component.
 - A list loaded page after page is a second composable in its endpoint's folder, with the same
   `mapToModel` (espace's `useGetInfiniteAreaProposals`): `useInfiniteQuery`, options typed
   `ApiInfiniteQueryOptions<Collection<Member>>`, the next page being `page + 1` while the API

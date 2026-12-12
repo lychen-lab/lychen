@@ -19,7 +19,7 @@
       </div>
       <GridTeraLandProposal
         :status="status"
-        :query-result="landProposals"
+        :land-proposals="landProposals?.member"
       />
     </div>
     <div class="flex flex-col gap-2">
@@ -50,11 +50,9 @@ import { RoutePageCoGardeningProposals } from '../proposals';
 import GridTeraLandProposal from '@lychen/vue-tera/components/land-proposal/grid/GridTeraLandProposal.vue';
 import ToggleGroupTeraLandSharingConditions from '@lychen/vue-tera/components/land-sharing-condition/ToggleGroupTeraLandSharingConditions.vue';
 import ToggleGroupTeraLandInteractionMode from '@lychen/vue-tera/components/land-interaction-mode/ToggleGroupTeraLandInteractionMode.vue';
-import { type LandInteractionMode } from '@lychen/typescript-tera/constants/LandInteractionMode';
-import { type LandSharingCondition } from '@lychen/typescript-tera/constants/LandSharingCondition';
-import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
-import type { LandProposalCollectionPublicData } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
-import { useQuery } from '@tanstack/vue-query';
+import { type LandInteractionMode } from '@lychen/typescript-front-model-business/land/LandInteractionMode';
+import { type LandSharingCondition } from '@lychen/typescript-front-model-business/land/LandSharingCondition';
+import { useGetPublicLandProposals } from '@lychen/vue-tera-api/endpoint/land-proposal/get-public-land-proposals';
 import { ref } from 'vue';
 
 const { t } = useI18nExtended({
@@ -63,25 +61,13 @@ const { t } = useI18nExtended({
   prefixed: true,
 });
 
-const { api } = useTeraApi();
-
 const interactionModeFilter = ref<LandInteractionMode[]>([]);
 const sharingConditionFilter = ref<LandSharingCondition[]>([]);
 
-const { data: landProposals, status } = useQuery({
-  queryKey: ['landProposalsPublic', interactionModeFilter, sharingConditionFilter],
-  queryFn: async () => {
-    const response = await api.landProposalCollectionPublic({
-      // The spec documents the sharing conditions filter as a single `sharingConditions`
-      // string, but JsonbContainsFilter reads the list PHP builds from `sharingConditions[]`.
-      query: {
-        'preferredInteractionMode[]': interactionModeFilter.value,
-        'sharingConditions[]': sharingConditionFilter.value,
-      } as LandProposalCollectionPublicData['query'],
-    });
-    return response.data;
-  },
-});
+const { data: landProposals, status } = useGetPublicLandProposals(() => ({
+  'preferredInteractionMode[]': interactionModeFilter.value,
+  'sharingConditions[]': sharingConditionFilter.value,
+}));
 </script>
 
 <style lang="css" scoped></style>

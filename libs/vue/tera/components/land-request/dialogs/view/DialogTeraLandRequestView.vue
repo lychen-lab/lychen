@@ -4,7 +4,7 @@
       <slot />
     </DialogTrigger>
     <DialogContent
-      class="bg-surface-container-high/90 text-on-surface-container max-h-dvh w-full md:max-w-[50%]"
+      class="text-on-surface-container max-h-dvh w-full bg-surface-container-high/90 md:max-w-[50%]"
     >
       <DialogHeader class="flex flex-row items-center justify-between gap-10">
         <div class="flex flex-col gap-2">
@@ -51,7 +51,7 @@ defineProps<{
   description?: { [key: string]: unknown } | null;
   preferredInteractionMode?: string;
   sharingConditions?: string[];
-  expirationDate?: string;
+  expirationDate?: Date;
   land?: {
     name: string;
     altitude: number;
