@@ -30,12 +30,10 @@ import {
   FormMessage,
 } from '@lychen/vue-components-core/form';
 import { Input } from '@lychen/vue-components-core/input';
-import { messages, TRANSLATION_KEY } from '@lychen/i18n-tera/land-role';
+import { useLandRoleLabels } from '@lychen/vue-tera/composables/use-land-role-labels/useLandRoleLabels';
 import * as z from 'zod';
 
-import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-
-const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
+const { t } = useLandRoleLabels();
 
 const fieldSchema = z.string().min(2).max(40);
 </script>

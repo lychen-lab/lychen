@@ -1,3 +1,5 @@
+import type frFr from './fr-FR';
+
 export default {
   hero: {
     title: 'Growing something beautiful together.',
@@ -35,4 +37,4 @@ export default {
     empty: 'No space available at the moment.',
     error: 'Unable to load the latest spaces.',
   },
-};
+} satisfies typeof frFr;

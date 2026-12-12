@@ -1,6 +1,5 @@
 dependsOn:
   - css-core
-  - i18n-tera
   - typescript-api-client
   - typescript-tera-api-sdk
   - typescript-tera-core

@@ -98,14 +98,8 @@ import { SectionSetting } from '@lychen/vue-components-app/section-setting';
 
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { messages, TRANSLATION_KEY } from './i18n';
-import {
-  messages as landRoleMessages,
-  TRANSLATION_KEY as LAND_ROLE_TRANSLATION_KEY,
-} from '@lychen/i18n-tera/land-role';
-import {
-  messages as landMemberInvitationMessages,
-  TRANSLATION_KEY as LAND_MEMBER_INVITATION_TRANSLATION_KEY,
-} from '@lychen/i18n-tera/land-member-invitation';
+import { useLandRoleLabels } from '@lychen/vue-tera/composables/use-land-role-labels/useLandRoleLabels';
+import { useLandMemberInvitationLabels } from '@lychen/vue-tera/composables/use-land-member-invitation-labels/useLandMemberInvitationLabels';
 import { computed, inject, onUnmounted } from 'vue';
 import { INJECTION_KEY_LAND } from '@/layouts/land-layout';
 import { useQuery } from '@tanstack/vue-query';
@@ -147,17 +141,9 @@ const { t } = useI18nExtended({
   prefixed: true,
 });
 
-const { t: tLandRole } = useI18nExtended({
-  messages: landRoleMessages,
-  rootKey: LAND_ROLE_TRANSLATION_KEY,
-  prefixed: true,
-});
+const { t: tLandRole } = useLandRoleLabels();
 
-const { t: tLandMemberInvitation } = useI18nExtended({
-  messages: landMemberInvitationMessages,
-  rootKey: LAND_MEMBER_INVITATION_TRANSLATION_KEY,
-  prefixed: true,
-});
+const { t: tLandMemberInvitation } = useLandMemberInvitationLabels();
 
 const { api } = useTeraApi();
 

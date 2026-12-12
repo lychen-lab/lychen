@@ -1,3 +1,5 @@
+import type frFr from './fr-FR';
+
 export default {
   title: 'Sustainable Development Goals',
   icon_folder: 'en',
@@ -25,4 +27,4 @@ export default {
       },
     },
   },
-};
+} satisfies typeof frFr;

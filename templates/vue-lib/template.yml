@@ -11,6 +11,11 @@ variables:
     prompt: 'What is it for? (one line, the comment at the top of its moon.yml)'
     required: true
     type: 'string'
+  i18n:
+    default: false
+    order: 3
+    prompt: 'Does it render text? (an i18n/ folder with its fr-FR and en-US maps)'
+    type: 'boolean'
   name:
     default: ''
     order: 1

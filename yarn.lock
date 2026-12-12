@@ -2376,12 +2376,6 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@lychen/i18n-tera@workspace:*, @lychen/i18n-tera@workspace:libs/i18n/tera":
-  version: 0.0.0-use.local
-  resolution: "@lychen/i18n-tera@workspace:libs/i18n/tera"
-  languageName: unknown
-  linkType: soft
-
 "@lychen/myko-app@workspace:*, @lychen/myko-app@workspace:projects/myko/app":
   version: 0.0.0-use.local
   resolution: "@lychen/myko-app@workspace:projects/myko/app"
@@ -2478,7 +2472,6 @@ __metadata:
   resolution: "@lychen/tera-app@workspace:projects/tera/app"
   dependencies:
     "@lychen/css-core": "workspace:*"
-    "@lychen/i18n-tera": "workspace:*"
     "@lychen/typescript-api-client": "workspace:*"
     "@lychen/typescript-tera-api-sdk": "workspace:*"
     "@lychen/typescript-tera-core": "workspace:*"
@@ -2968,7 +2961,7 @@ __metadata:
   resolution: "@lychen/vue-tera@workspace:libs/vue/tera"
   dependencies:
     "@internationalized/date": "npm:^3.12.4"
-    "@lychen/i18n-tera": "workspace:*"
+    "@lychen/typescript-front-model-business": "workspace:*"
     "@lychen/typescript-tera-api-sdk": "workspace:*"
     "@lychen/typescript-tera-core": "workspace:*"
     "@lychen/typescript-utils": "workspace:*"

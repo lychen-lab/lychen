@@ -223,9 +223,8 @@ on a task that runs PHPUnit in CI outside the QG's test matrix.
 /libs              # Reusable libraries
   /css/core        # Tailwind design tokens, and the fonts (emitted by each frontend's Vite build)
   /typescript/     # TypeScript libraries, incl. the API SDKs (<api>-api-sdk), their client (api-client), the front's business model (front-model-business), api-mapping and the applications catalog (applications: every application's alias and the catalog's types)
-  /vue/            # Vue component/composable libraries, incl. each API's front lib (<api>-api), api-query, the catalog's UI (applications, with the feature lists no frontend shows yet) and drawio (the sites' diagrams, rendered from their diagrams/*.drawio sources)
+  /vue/            # Vue component/composable libraries, incl. each domain's lib (tera, myko: its components and the labels of its codes), each API's front lib (<api>-api), api-query, the catalog's UI (applications, with the feature lists no frontend shows yet) and drawio (the sites' diagrams, rendered from their diagrams/*.drawio sources)
   /php/            # PHP/Symfony bundles and libraries, the APIs' PHP SDKs (<api>-api-sdk) and their generator's configuration (api-sdk-config)
-  /i18n/           # Translation files (per domain, e.g. tera)
   /assets/         # Shared brand/content assets per domain (logos, icons) and the catalog's covers (applications), linked into the public/ of `asset` frontends by assets-sync (.moon/tasks/tag-asset.yml)
   /events/         # Example body (JSON) of each event a domain publishes on the bus, read by the tests of its producer and consumers, see its README
   /vite/           # The frontends' Vite configs, called from each vite.config.ts: ssg (defineSsgViteConfig, SSG scaffold), pwa (definePwaViteConfig)
@@ -271,6 +270,18 @@ on a task that runs PHPUnit in CI outside the QG's test matrix.
   router from it (`createAppRouter(auth)`, the layout route's `meta: auth.protectedRouteMeta`),
   provides it and awaits `auth.startup(router)` before it mounts. Components read it with
   `useZitadelAuth()`. myko-app wraps it in its own `Auth`, with a fake login in development
+- **Translations** (vue-i18n, `fr-FR` the default, and `en-US`): a view's or a component's
+  strings sit in an `i18n/` folder next to it (`fr-FR.ts`, `en-US.ts`, and an `index.ts` giving
+  `messages` and `TRANSLATION_KEY`). The labels of a domain's entities and codes (properties,
+  states, kinds, permissions, the messages of its actions…), which several screens need, live in
+  that domain's vue lib, one composable per family: `libs/vue/<domain>/composables/use-<x>-labels/`.
+  A new one gives a typed function per code, which returns an empty string for a value the front
+  does not know (undefined), as myko's `useMushroomLabels` does (`mushroomLogStateLabel(state?)`);
+  tera's (`useLandLabels`…) still return the prefixed `t`. Espace has no domain lib yet, so its
+  labels stay in its app's `src/i18n/`. Every `en-US.ts` is typed from the French map next to it
+  (`import type frFr from './fr-FR'`, `export default { … } satisfies typeof frFr`), so a missing
+  or extra key fails the typecheck. A new map is `.ts`: the older JSON maps cannot carry the
+  type, so the `locale-parity` workspace check, which requires it, compares their keys instead
 - **Websites** use Vite-SSG for static generation
 - **Vite config**: a website's `vite.config.ts` calls `defineSsgViteConfig` (`libs/vite/ssg`), a
   PWA app's `definePwaViteConfig` (`libs/vite/pwa`), and passes only what is its own (`dirname`,

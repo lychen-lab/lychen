@@ -1,7 +1,7 @@
 <template>
   <Card
     hoverable
-    class="active:bg-surface-container-highest h-full items-stretch justify-between"
+    class="h-full items-stretch justify-between active:bg-surface-container-highest"
   >
     <div class="flex flex-row items-center justify-between gap-2 opacity-70">
       <div>
@@ -36,8 +36,7 @@
 <script lang="ts" setup>
 import { defineAsyncComponent } from 'vue';
 
-import { messages, TRANSLATION_KEY } from '@lychen/i18n-tera/land';
-import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
+import { useLandLabels } from '@lychen/vue-tera/composables/use-land-labels/useLandLabels';
 import { VARIANT, type Variant } from '.';
 import { IconUsers, IconMountain } from '@lychen/vue-icons';
 
@@ -66,5 +65,5 @@ withDefaults(
   },
 );
 
-const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
+const { t } = useLandLabels();
 </script>

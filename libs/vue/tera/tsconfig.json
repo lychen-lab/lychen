@@ -3,7 +3,7 @@
   "include": ["**/*"],
   "references": [
     {
-      "path": "../../i18n/tera"
+      "path": "../../typescript/front-model-business"
     },
     {
       "path": "../../typescript/tera/core"

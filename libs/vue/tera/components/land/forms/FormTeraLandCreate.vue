@@ -20,13 +20,12 @@
 import { toast } from '@lychen/vue-components-core/toast/use-toast';
 import Button from '@lychen/vue-components-core/button/Button.vue';
 import { Form } from '@lychen/vue-components-core/form';
-import { messages, TRANSLATION_KEY } from '@lychen/i18n-tera/land';
+import { useLandLabels } from '@lychen/vue-tera/composables/use-land-labels/useLandLabels';
 
 import { useForm } from '@tanstack/vue-form';
 
 import { useMutation } from '@tanstack/vue-query';
 import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
-import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { useEventBus } from '@vueuse/core';
 import { landPostSucceededEvent } from '@lychen/vue-tera/events/LandEvents';
 import FormFieldTeraLandName from './fields/FormFieldTeraLandName.vue';
@@ -34,7 +33,7 @@ import FormFieldTeraLandAltitude from './fields/FormFieldTeraLandAltitude.vue';
 import FormFieldTeraLandSurface from './fields/FormFieldTeraLandSurface.vue';
 import type { ApiLandsPostData } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
 
-const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
+const { t } = useLandLabels();
 
 type LandPostRequest = ApiLandsPostData['body'];
 

@@ -2,7 +2,7 @@
   "name": "@lychen/vue-tera",
   "dependencies": {
     "@internationalized/date": "^3.12.4",
-    "@lychen/i18n-tera": "workspace:*",
+    "@lychen/typescript-front-model-business": "workspace:*",
     "@lychen/typescript-tera-api-sdk": "workspace:*",
     "@lychen/typescript-tera-core": "workspace:*",
     "@lychen/typescript-utils": "workspace:*",
