@@ -269,7 +269,10 @@ on a task that runs PHPUnit in CI outside the QG's test matrix.
   work and the event types listed for it in `projects/common/rabbitmq/subscriptions.conf`.
   Each event's format is its producer's example body, `libs/events/<domain>/<type>.json`:
   the producer's tests hold its payload to it, the consumers' tests feed it to their worker,
-  and both APIs list `events-<domain>` in their `dependsOn` (`libs/events/README.md`)
+  and both APIs list `events-<domain>` in their `dependsOn` (`libs/events/README.md`). The
+  `event-examples` workspace check fails on an event, declared or subscribed to, without its
+  example, and on an example of no event; it takes every serialized type name of an API for an
+  event's, but a background message's under `<domain>.internal.`
 - Fixtures that refer to another API's data (tera's harvests of flora's plants) use the frozen
   ids of `libs/php/fixtures` (lychen/fixtures, a development dependency): the owner's fixtures
   create the entity with its id, the other API's store it. See its README before adding one.
