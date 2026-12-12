@@ -18,8 +18,12 @@ hasher:
   - '**/var/**/*'
   walkStrategy: glob
 projects:
-- libs/**/*/moon.yml
-- projects/**/*/moon.yml
+  globs:
+  - libs/**/*/moon.yml
+  - projects/**/*/moon.yml
+  # Projects outside libs/ and projects/, by id.
+  sources:
+    workspace-checks: tools/workspace-checks
 vcs:
   client: git
   defaultBranch: main

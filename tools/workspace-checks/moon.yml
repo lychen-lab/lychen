@@ -1,0 +1,24 @@
+# Repository-wide structural checks, one file each in checks/ (see run.mjs), run
+# as this project's lint: the QG's Lint job (`moon ci :lint`) runs them with
+# every project's lint. No stack and no tag, so it inherits no other task.
+# Registered by path in .moon/workspace.yml (projects.sources).
+id: workspace-checks
+language: javascript
+layer: tool
+tasks:
+  lint:
+    command: node run.mjs $workspaceRoot
+    # The whole workspace, on purpose: blob-size reads every tracked file, so
+    # the task is affected by any change (CI only runs affected tasks) and a new
+    # check needs no input of its own. Affected detection matches git's changed
+    # files against these globs, so gitignored files never trigger it. moon still
+    # hashes the inputs on each run, but nothing uses the hash (cache: false).
+    inputs:
+      - '*.mjs'
+      - 'checks/**/*'
+      - /**/*
+    options:
+      # A check may read more than files: blob-size reads git's index, which a
+      # `git add` changes without changing any file, so a cache hit could replay
+      # an old pass. The checks take well under a second.
+      cache: false
