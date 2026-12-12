@@ -1,6 +1,7 @@
 dependsOn:
   - caddy-ssg
   - css-core
+  - docker-frontend
   - typescript-constants
   - typescript-espace
   - vite-ssg

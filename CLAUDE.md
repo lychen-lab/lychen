@@ -85,7 +85,10 @@ else puts its own `Dockerfile` at its root: `.moon/scripts/docker-buildx.sh` (`d
 `docker-push`, `ci-test-image`) then takes it instead of the shared one (`SHARED_DOCKERFILE`, set
 in `tag-symfony.yml`), and the API drops `dockerfile` and the `docker-symfony` additional context
 from its `compose.override.yml` (that context only lets compose's bake read a Dockerfile outside
-the build context).
+the build context). The frontends tagged `docker` follow the same rule with
+`libs/docker/frontend/Dockerfile` (`SHARED_DOCKERFILE` in `frontend-docker.yml`), which copies
+its entrypoint from its own directory, passed by `docker-buildx.sh` as the `docker-frontend`
+build context.
 
 Caddy follows the same rule (`libs/caddy/README.md`): one Caddyfile per kind of project
 (`libs/caddy/pwa`, `ssg`, `symfony`), passed to the image build as its `caddy-config` context
@@ -93,8 +96,8 @@ Caddy follows the same rule (`libs/caddy/README.md`): one Caddyfile per kind of 
 in an API's compose files). A project adds to it with fragments in its
 `Caddyfile.d/{global,site,extra}/` (an API's under `frankenphp/`), or replaces it with its own
 `Caddyfile`: it never copies it. Each config is a moon project (`caddy-pwa`, `caddy-ssg`,
-`caddy-symfony`) in the `dependsOn` of the projects whose image uses it, like `docker-symfony`,
-so that a change to it redeploys them.
+`caddy-symfony`) in the `dependsOn` of the projects whose image uses it, like `docker-symfony`
+and `docker-frontend`, so that a change to it redeploys them.
 
 ```bash
 moon tera-app:dev        # Start dev server for a project

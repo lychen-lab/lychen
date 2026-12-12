@@ -13,6 +13,14 @@ tasks:
     command: bash $workspaceRoot/.moon/scripts/docker-buildx.sh $projectRoot --cache-from type=registry,ref=${IMAGE_NAME}:buildcache --build-arg GIT_SHA=${GITHUB_SHA}
     env: &image-name
       IMAGE_NAME: ghcr.io/lychen-lab/lychen/$project
+    # The project's files (moon's default, which a list replaces) and the script
+    # the build runs, so that a change to it reruns the check. moon adds the
+    # task files the task is defined in by itself. The projects it depends on
+    # (shared Dockerfile, Caddyfile, libraries) come from frontend-docker.yml
+    # for a frontend, from tag-symfony.yml's implicitInputs for an API.
+    inputs: &image-inputs
+    - '**/*'
+    - /.moon/scripts/docker-buildx.sh
     options:
       cache: false
   docker-push:
@@ -25,5 +33,6 @@ tasks:
     # hit.
     command: bash $workspaceRoot/.moon/scripts/docker-buildx.sh $projectRoot --cache-from type=registry,ref=${IMAGE_NAME}:buildcache --cache-to type=registry,ref=${IMAGE_NAME}:buildcache,mode=max --platform linux/arm64,linux/amd64 --build-arg GIT_SHA=${GITHUB_SHA} -t ${IMAGE_NAME}:latest -t ${IMAGE_NAME}:${GITHUB_SHA} --push
     env: *image-name
+    inputs: *image-inputs
     options:
       cache: false
