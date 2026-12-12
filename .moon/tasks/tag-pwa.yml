@@ -32,13 +32,12 @@ tasks:
     - /tsconfig.options.json
     - /yarn.lock
     - project://^
-    - $APP_ID
-    - $ESPACE_API_HOST
-    - $HOST
+    # VITE_* variables reach the build only where vite-plugin-env-runtime
+    # leaves them out (myko's VITE_MYKO_FAKE_AUTH). The variables that the .env
+    # placeholders name (`${ZITADEL_ISSUER}`...) are not inputs: the build
+    # writes the placeholders to config.js as they are, and the image's
+    # entrypoint fills them in.
     - $VITE_*
-    - $ZITADEL_CLIENT_ID
-    - $ZITADEL_ISSUER
-    - $ZITADEL_PROJECT_RESOURCE_ID
     outputs:
     - dist
     # Never cached, so that a cache hit never returns a stale build. moon leaves

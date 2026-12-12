@@ -16,6 +16,11 @@ export interface Auth {
    * up signing in, either at the identity provider or on the app's own sign-in screen.
    */
   readonly protectedRouteMeta: RouteMeta;
+  /**
+   * The signed-in user's access token, or undefined: what main.ts gives the API libs
+   * (`configureApiClients`).
+   */
+  readonly getAccessToken: () => string | undefined;
   signIn(): Promise<void>;
   signOut(): Promise<void>;
   /**

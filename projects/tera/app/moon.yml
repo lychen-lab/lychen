@@ -1,6 +1,7 @@
 dependsOn:
   - css-core
   - i18n-tera
+  - typescript-api-client
   - typescript-tera-api-sdk
   - typescript-tera-core
   - vite-pwa
@@ -20,10 +21,9 @@ language: typescript
 layer: application
 stack: frontend
 # Parked, not deployed (docs/deployment.md, "Not deployed"). Shipping it takes
-# the `docker`, `dokploy` and `version` tags, caddy-pwa in dependsOn, its
-# configuration read at runtime like espace-app's (vite-plugin-env-runtime and
-# placeholders in .env) instead of baked into the build, and a Dokploy compose
-# whose TERA_APP_DOKPLOY_ID secret deploy.yml and deploy-prod.yml name.
+# the `docker`, `dokploy` and `version` tags, caddy-pwa in dependsOn, the
+# variables of its .env in its Dokploy compose, and the compose's
+# TERA_APP_DOKPLOY_ID secret, which deploy.yml and deploy-prod.yml name.
 tags:
   - pwa
   - asset

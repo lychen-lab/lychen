@@ -38,10 +38,10 @@ export interface PwaViteConfigOptions {
   /** The folder of the manifest's icons, under `public/` (`pwa-64x64.png`, ...). */
   iconsDir: string;
   /**
-   * vite-plugin-env-runtime's options. The build then reads its VITE_* variables at runtime, from
-   * the `config.js` that the image's entrypoint fills in. `false` bakes them into the build.
+   * vite-plugin-env-runtime's options. The build reads its VITE_* variables at runtime, from the
+   * `config.js` that the image's entrypoint fills in.
    */
-  envRuntime?: EnvRuntimeOptions | false;
+  envRuntime?: EnvRuntimeOptions;
   /** Adds Vue DevTools to the dev server. */
   devTools?: boolean;
   /** Plugins added after the shared ones. */
@@ -75,7 +75,7 @@ export function definePwaViteConfig({
     plugins: [
       devTools && vueDevTools(),
       tailwindcss(),
-      envRuntime !== false && EnvRuntime(envRuntime),
+      EnvRuntime(envRuntime),
       withCertificate && mkcert({ hosts: [host] }),
       vue({
         template: {

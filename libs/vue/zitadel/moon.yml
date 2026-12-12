@@ -1,3 +1,5 @@
+# The apps' Zitadel sign-in: createZitadelAuth(config), which an app's main.ts calls, and
+# useZitadelAuth() for its components. Nothing happens on import.
 id: vue-zitadel
 language: typescript
 layer: library

@@ -2325,6 +2325,7 @@ __metadata:
   resolution: "@lychen/espace-app@workspace:projects/espace/app"
   dependencies:
     "@lychen/css-core": "workspace:*"
+    "@lychen/typescript-api-client": "workspace:*"
     "@lychen/typescript-front-model-business": "workspace:*"
     "@lychen/vite-pwa": "workspace:*"
     "@lychen/vue-color-scheme": "workspace:*"
@@ -2478,6 +2479,7 @@ __metadata:
   dependencies:
     "@lychen/css-core": "workspace:*"
     "@lychen/i18n-tera": "workspace:*"
+    "@lychen/typescript-api-client": "workspace:*"
     "@lychen/typescript-tera-api-sdk": "workspace:*"
     "@lychen/typescript-tera-core": "workspace:*"
     "@lychen/vite-pwa": "workspace:*"
@@ -2834,7 +2836,6 @@ __metadata:
     "@lychen/typescript-espace-api-sdk": "workspace:*"
     "@lychen/typescript-front-model-business": "workspace:*"
     "@lychen/vue-api-query": "workspace:*"
-    "@lychen/vue-zitadel": "workspace:*"
     "@tanstack/vue-query": "npm:^5.108.7"
     vue: "npm:^3.5.47"
   languageName: unknown
@@ -2849,7 +2850,6 @@ __metadata:
     "@lychen/typescript-flora-api-sdk": "workspace:*"
     "@lychen/typescript-front-model-business": "workspace:*"
     "@lychen/vue-api-query": "workspace:*"
-    "@lychen/vue-zitadel": "workspace:*"
     "@tanstack/vue-query": "npm:^5.108.7"
     vue: "npm:^3.5.47"
   languageName: unknown
@@ -2908,7 +2908,6 @@ __metadata:
     "@lychen/typescript-myko": "workspace:*"
     "@lychen/typescript-myko-api-sdk": "workspace:*"
     "@lychen/vue-api-query": "workspace:*"
-    "@lychen/vue-zitadel": "workspace:*"
     "@tanstack/vue-query": "npm:^5.108.7"
     vue: "npm:^3.5.47"
   languageName: unknown
@@ -2959,7 +2958,6 @@ __metadata:
     "@lychen/typescript-front-model-business": "workspace:*"
     "@lychen/typescript-tera-api-sdk": "workspace:*"
     "@lychen/vue-api-query": "workspace:*"
-    "@lychen/vue-zitadel": "workspace:*"
     "@tanstack/vue-query": "npm:^5.108.7"
     vue: "npm:^3.5.47"
   languageName: unknown
@@ -3007,7 +3005,9 @@ __metadata:
   resolution: "@lychen/vue-zitadel@workspace:libs/vue/zitadel"
   dependencies:
     "@zitadel/vue": "npm:^1.1.7"
+    vue: "npm:^3.5.47"
     vue-oidc-client: "npm:^1.0.0-alpha.5"
+    vue-router: "npm:^5.6.1"
   languageName: unknown
   linkType: soft
 

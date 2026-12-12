@@ -8,7 +8,6 @@ dependsOn:
   - typescript-myko
   - typescript-myko-api-sdk
   - vue-api-query
-  - vue-zitadel
 id: vue-myko-api
 language: typescript
 layer: library

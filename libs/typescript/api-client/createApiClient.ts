@@ -23,7 +23,7 @@ export interface ApiClientConfig {
 }
 
 export interface ApiClientOptions<Config extends ApiClientConfig> {
-  /** The API's base URL, e.g. `import.meta.env.VITE_API_URL`. */
+  /** The API's base URL, e.g. `import.meta.env.VITE_TERA_API_URL`. */
   baseUrl: string;
   /**
    * Sends `Authorization: Bearer <token>` with the token this gives, when it gives one
@@ -48,14 +48,15 @@ export interface ApiClientOptions<Config extends ApiClientConfig> {
  *
  *   const api = new TeraApi({
  *     client: createApiClient(createClient, {
- *       baseUrl: import.meta.env.VITE_API_URL,
- *       bearerToken: getAccessToken,
+ *       baseUrl: import.meta.env.VITE_TERA_API_URL,
+ *       bearerToken: configuredBearerToken,
  *     }),
  *   });
  *
- * `createClient` is the SDK's own (generated/<api>-api/client). The client rejects on any
- * non-2xx response, as callers (and Tanstack Query) expect, and runs the default
- * interceptors unless `options.interceptors` changes them.
+ * `createClient` is the SDK's own (generated/<api>-api/client), `configuredBearerToken` the
+ * token the app gave configureApiClients. The client rejects on any non-2xx response, as
+ * callers (and Tanstack Query) expect, and runs the default interceptors unless
+ * `options.interceptors` changes them.
  */
 export function createApiClient<Config extends ApiClientConfig, Client extends ApiClient>(
   // Optional, like the SDK's: Config is then inferred from it alone, not `Config | undefined`.

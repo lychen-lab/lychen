@@ -1,6 +1,6 @@
 import type { RouteRecordRaw } from 'vue-router';
 
-import zitadelAuth from '@lychen/vue-zitadel/ZitadelAuth';
+import type { ZitadelAuth } from '@lychen/vue-zitadel/createZitadelAuth';
 import { RoutePageDashboard } from '@/pages/dashboard';
 import { RoutePageOnboarding } from '@/pages/onboarding';
 import { LAND_ROUTE_PATH } from '@/pages/land';
@@ -27,55 +27,54 @@ import { RoutePageLandMemberSettings } from '@/pages/land/member-settings';
 import { RoutePageCoGardeningRequests } from '@/pages/co-gardening/requests';
 import { RoutePageCoGardeningProposals } from '@/pages/co-gardening/proposals';
 
-const routes: RouteRecordRaw[] = [
-  {
-    path: '/',
-    component: () => import('../layouts/main/TheLayout.vue'),
-    meta: {
-      authName: zitadelAuth.oidcAuth.authName,
+/** The screens of the layout need a signed-in user: an anonymous visitor goes to sign in first. */
+export function createRoutes(auth: ZitadelAuth): RouteRecordRaw[] {
+  return [
+    {
+      path: '/',
+      component: () => import('../layouts/main/TheLayout.vue'),
+      meta: auth.protectedRouteMeta,
+      redirect: RoutePageLands,
+      children: [
+        RoutePageDashboard,
+        {
+          path: LAND_ROUTE_PATH,
+          component: () => import('@/layouts/land-layout/LandLayout.vue'),
+          children: [
+            RoutePageLandTasks,
+            RoutePageLandDashboard,
+            RoutePageLandDiary,
+            RoutePageLandCultureItinaries,
+            RoutePageLandCalendars,
+            RoutePageLandSettings,
+            RoutePageLandMemberSettings,
+          ],
+        },
+        RoutePageFoodSafety,
+        RoutePageGreeningPermit,
+        RoutePageCalendars,
+        RoutePageCultureItinaries,
+        {
+          path: NODE_PATH,
+          children: [
+            RoutePageCoGardening,
+            RoutePageCoGardeningRequests,
+            RoutePageCoGardeningProposals,
+          ],
+        },
+        RoutePageDiary,
+        RoutePageData,
+        RoutePageGrainLibrary,
+        RoutePageHerbarium,
+        RoutePageSharedGardens,
+        RoutePageTasks,
+        RoutePageLands,
+      ],
     },
-    redirect: RoutePageLands,
-    children: [
-      RoutePageDashboard,
-      {
-        path: LAND_ROUTE_PATH,
-        component: () => import('@/layouts/land-layout/LandLayout.vue'),
-        children: [
-          RoutePageLandTasks,
-          RoutePageLandDashboard,
-          RoutePageLandDiary,
-          RoutePageLandCultureItinaries,
-          RoutePageLandCalendars,
-          RoutePageLandSettings,
-          RoutePageLandMemberSettings,
-        ],
-      },
-      RoutePageFoodSafety,
-      RoutePageGreeningPermit,
-      RoutePageCalendars,
-      RoutePageCultureItinaries,
-      {
-        path: NODE_PATH,
-        children: [
-          RoutePageCoGardening,
-          RoutePageCoGardeningRequests,
-          RoutePageCoGardeningProposals,
-        ],
-      },
-      RoutePageDiary,
-      RoutePageData,
-      RoutePageGrainLibrary,
-      RoutePageHerbarium,
-      RoutePageSharedGardens,
-      RoutePageTasks,
-      RoutePageLands,
-    ],
-  },
-  RoutePageOnboarding,
-  {
-    path: '/:pathMatch(.*)*',
-    redirect: RoutePageDashboard,
-  },
-];
-
-export default routes;
+    RoutePageOnboarding,
+    {
+      path: '/:pathMatch(.*)*',
+      redirect: RoutePageDashboard,
+    },
+  ];
+}
