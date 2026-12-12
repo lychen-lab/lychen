@@ -106,7 +106,7 @@ sign-in is not configured.
 | Variable (container)          | In the app                         | What it is for                                                                    | Example (staging)                     |
 | ----------------------------- | ---------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------- |
 | `APP_ID`                      | `VITE_APP_ID`                      | The application's id in the Lychen ecosystem.                                     | `myko-app`                            |
-| `MYKO_API_HOST`               | `VITE_MYKO_API_HOST`               | Base URL of the Myko API (`projects/myko/api`), in `.env.development` locally.    | `https://staging.api.myko.lychen.org` |
+| `MYKO_API_HOST`               | `VITE_MYKO_API_URL`                | Base URL of the Myko API (`projects/myko/api`), in `.env.development` locally.    | `https://staging.api.myko.lychen.org` |
 | `MYKO_APP_URL`                | `VITE_MYKO_APP_URL`                | Origin of the QR codes' address. Required in production. See below.               | unset (production only)               |
 | `ZITADEL_ISSUER`              | `VITE_ZITADEL_ISSUER`              | URL of the Zitadel instance (OIDC issuer).                                        | `https://staging.account.lychen.org`  |
 | `ZITADEL_CLIENT_ID`           | `VITE_ZITADEL_CLIENT_ID`           | Client id of Myko's Zitadel application (PKCE, user agent).                       | `<client id from Zitadel>`            |

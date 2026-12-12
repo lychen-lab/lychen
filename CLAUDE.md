@@ -265,7 +265,12 @@ on a task that runs PHPUnit in CI outside the QG's test matrix.
   control to `field.state.value`, `field.handleChange`, `field.handleBlur`). A zod schema is a
   validator as is (Standard Schema); TanStack Form never gives its output, so `onSubmit` parses
   the values with it. An error shows once its field is touched or the form submitted
-- **Routing** via Vue Router 5; **auth** via Zitadel OIDC
+- **Routing** via Vue Router 5; **auth** via Zitadel OIDC. An app's `main.ts` creates its auth
+  (`createZitadelAuth(config)` from `libs/vue/zitadel`, from its `VITE_ZITADEL_*`; nothing happens
+  on import), gives its token to the API libs (`configureApiClients`, see API SDKs), creates its
+  router from it (`createAppRouter(auth)`, the layout route's `meta: auth.protectedRouteMeta`),
+  provides it and awaits `auth.startup(router)` before it mounts. Components read it with
+  `useZitadelAuth()`. myko-app wraps it in its own `Auth`, with a fake login in development
 - **Websites** use Vite-SSG for static generation
 - **Vite config**: a website's `vite.config.ts` calls `defineSsgViteConfig` (`libs/vite/ssg`), a
   PWA app's `definePwaViteConfig` (`libs/vite/pwa`), and passes only what is its own (`dirname`,
@@ -332,7 +337,10 @@ Every API's TypeScript SDK follows one norm, so that they all expose the same cl
   `readApiFieldErrors(error, byCode)` (a 422's violations) from the same lib, never from the message.
 - The bearer token is opt-in and knows no identity provider: `bearerToken` takes any function
   that gives the token, or undefined to send none, and adds `Authorization: Bearer <token>`
-  (`bearerToken.ts`). The apps pass `getAccessToken` from `libs/vue/zitadel`.
+  (`bearerToken.ts`). The app gives it, never the libs: its `main.ts` calls
+  `configureApiClients({ bearerToken: auth.getAccessToken })` before it mounts, and every
+  `use<Api>Api()` passes `bearerToken: configuredBearerToken`, both from `libs/typescript/api-client`.
+  No API front lib imports `libs/vue/zitadel`.
 - An API changes its own interceptors with
   `interceptors: (defaults) => ({ request: [...defaults.request, mine] })` (complete, filter or
   replace a list) and passes any other client option in `config`. Change a default in
@@ -422,6 +430,17 @@ and the components know no API at all:
   (`eslint.config.js`) forbids the SDK and the client outside the lib, but in the tera files of
   `API_BOUNDARY_LEGACY`, a list that only shrinks (the `api-boundary-legacy` workspace check);
   tera-api exports `./client/useTeraApi` for them until the last one uses endpoint composables.
+- Environment: an API front lib reads its API's base URL from `VITE_<API>_API_URL`
+  (`VITE_ESPACE_API_URL`, `VITE_TERA_API_URL`…) and nothing else, next to the shared
+  `VITE_ZITADEL_*` (the app's auth) and `VITE_APP_ID`. A library declares each variable it reads in
+  its own `env.d.ts` (augmenting `ImportMetaEnv`), a frontend those it reads or its `.env` sets in
+  its `src/vite-env.d.ts`. The app's `.env` maps each one to a `${…}` placeholder that the image's
+  entrypoint fills in from the container's environment (vite-plugin-env-runtime). A new app names
+  that container variable after the `VITE_` one, without the prefix
+  (`VITE_TERA_API_URL="${TERA_API_URL}"`); espace-app and myko-app keep `ESPACE_API_HOST` and
+  `MYKO_API_HOST`, which Dokploy sets. Locally, a git-ignored `.env.local` sets the values, or a
+  committed `.env.development` its non-secret defaults (myko-app's API URL), which wins over
+  `.env.local` (only a `.env.development.local` overrides it).
 
 An endpoint's folder holds its composable and its own mapping, one file each:
 

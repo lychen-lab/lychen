@@ -1,6 +1,7 @@
 # The API SDKs' client setup: createApiClient and the interceptors every API's client
-# can run (default ones, and the opt-in bearer token), and the readers of the error it
-# rejects with (readApiStatus, readApiViolations).
+# can run (default ones, and the opt-in bearer token), the token the app gives every API
+# front lib (configureApiClients), and the readers of the error it rejects with
+# (readApiStatus, readApiViolations).
 dependsOn:
   # Only for the tests, which run createApiClient on a real generated client.
   - id: typescript-espace-api-sdk

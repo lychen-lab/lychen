@@ -10,7 +10,6 @@ dependsOn:
   - typescript-front-model-business
   - typescript-tera-api-sdk
   - vue-api-query
-  - vue-zitadel
 id: vue-tera-api
 language: typescript
 layer: library

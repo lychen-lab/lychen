@@ -24,7 +24,7 @@ export default defineConfig({
       // The fake login ("Never blocked", projects/myko/CLAUDE.md), in development only.
       VITE_MYKO_FAKE_AUTH: 'true',
       // The app calls its own origin: the tests answer `/api/` there (fakeApi.ts).
-      VITE_MYKO_API_HOST: APP_URL,
+      VITE_MYKO_API_URL: APP_URL,
       // No mkcert certificate (definePwaViteConfig, libs/vite/pwa): plain HTTP.
       CI: 'true',
     },

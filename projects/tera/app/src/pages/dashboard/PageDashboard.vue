@@ -37,7 +37,7 @@
 </template>
 
 <script lang="ts" setup>
-import zitadelAuth from '@lychen/vue-zitadel/ZitadelAuth';
+import { useZitadelAuth } from '@lychen/vue-zitadel/useZitadelAuth';
 import { defineAsyncComponent } from 'vue';
 import headerImg from './assets/header.webp';
 import IconKeyboard from '@lychen/vue-icons/IconKeyboard.vue';
@@ -47,6 +47,8 @@ import IconCamera from '@lychen/vue-icons/IconCamera.vue';
 const Title = defineAsyncComponent(() => import('@lychen/vue-components-website/title/Title.vue'));
 
 const Button = defineAsyncComponent(() => import('@lychen/vue-components-core/button/Button.vue'));
+
+const zitadelAuth = useZitadelAuth();
 </script>
 
 <style lang="css" scoped></style>

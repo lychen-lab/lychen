@@ -137,7 +137,9 @@ import {
 } from '@lychen/vue-components-core/select';
 import AppMenu from '@lychen/vue-components-app/app-menu/AppMenu.vue';
 import UserAvatar from '@lychen/vue-components-app/user-avatar/UserAvatar.vue';
-import zitadelAuth from '@lychen/vue-zitadel/ZitadelAuth';
+import { useZitadelAuth } from '@lychen/vue-zitadel/useZitadelAuth';
+
+const zitadelAuth = useZitadelAuth();
 
 const open = ref(false);
 

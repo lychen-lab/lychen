@@ -73,11 +73,8 @@ describe('definePwaViteConfig', () => {
     expect(names(config.plugins)).not.toContain('vite:plugin:mkcert');
   });
 
-  it('reads the configuration at runtime unless told not to', () => {
+  it('reads the configuration at runtime', () => {
     expect(names(definePwaViteConfig(OPTIONS).plugins)).toContain('vite-plugin-env-runtime');
-    expect(names(definePwaViteConfig({ ...OPTIONS, envRuntime: false }).plugins)).not.toContain(
-      'vite-plugin-env-runtime',
-    );
   });
 
   it('adds Vue DevTools only when asked', () => {

@@ -11,7 +11,6 @@
     "@lychen/typescript-espace-api-sdk": "workspace:*",
     "@lychen/typescript-front-model-business": "workspace:*",
     "@lychen/vue-api-query": "workspace:*",
-    "@lychen/vue-zitadel": "workspace:*",
     "@tanstack/vue-query": "^5.108.7",
     "vue": "^3.5.47"
   }

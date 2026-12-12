@@ -2,6 +2,7 @@ dependsOn:
   - caddy-pwa
   - css-core
   - docker-frontend
+  - typescript-api-client
   - typescript-front-model-business
   - vite-pwa
   - vue-color-scheme
