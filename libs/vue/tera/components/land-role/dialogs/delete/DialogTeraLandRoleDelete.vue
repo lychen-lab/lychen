@@ -23,13 +23,11 @@ import Button from '@lychen/vue-components-core/button/Button.vue';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { useLandRoleLabels } from '@lychen/vue-tera/composables/use-land-role-labels/useLandRoleLabels';
 import { messages, TRANSLATION_KEY } from './i18n';
-import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
-import { useMutation } from '@tanstack/vue-query';
+import { useDeleteLandRole } from '@lychen/vue-tera-api/endpoint/land-role/delete-land-role';
 import { toast } from '@lychen/vue-components-core/toast/use-toast';
-import { useEventBus } from '@vueuse/core';
-import { landRoleDeleteSucceededEvent } from '@lychen/vue-tera/events/LandRoleEvents';
 import DialogWithCancelButton from '@lychen/vue-components-app/dialogs/with-cancel-button/DialogWithCancelButton.vue';
-import type { LandRoleJsonld } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
+import type { LandRole } from '@lychen/typescript-front-model-business/land/LandRole';
+import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 
 const { t: tLandRole } = useLandRoleLabels();
 
@@ -39,32 +37,29 @@ const { t: t } = useI18nExtended({
   prefixed: true,
 });
 
-const { emit } = useEventBus(landRoleDeleteSucceededEvent);
+const { landRole } = defineProps<{ landRole: WithRequired<LandRole, 'id'> }>();
 
-const { landRole } = defineProps<{ landRole: LandRoleJsonld }>();
+const emit = defineEmits<{ deleted: [] }>();
 
-const { api } = useTeraApi();
+const { mutateAsync, isPending } = useDeleteLandRole();
 
-const { mutate: deleteLandRole, isPending } = useMutation({
-  mutationFn: () => {
-    if (!landRole.uuid) {
-      throw new Error('missing.uuid');
-    }
-    return api.apiLandRolesUuidDelete({ path: { uuid: landRole.uuid } });
-  },
-  onSuccess: (data, variables, context) => {
-    toast({
-      title: tLandRole('action.delete.success.message'),
-      variant: 'positive',
-    });
-    emit(landRole);
-  },
-  onError: (error, variables, context) => {
+// Awaited, not given to mutate(): useDeleteLandRole refetches the lists, which drops this
+// role, hence this dialog, and mutate() skips its callbacks once the dialog is gone.
+async function deleteLandRole() {
+  try {
+    await mutateAsync(landRole.id);
+  } catch (error) {
     toast({
       title: tLandRole('action.delete.error.message'),
-      description: error.message,
+      description: error instanceof Error ? error.message : undefined,
       variant: 'negative',
     });
-  },
-});
+    return;
+  }
+  toast({
+    title: tLandRole('action.delete.success.message'),
+    variant: 'positive',
+  });
+  emit('deleted');
+}
 </script>

@@ -36,10 +36,11 @@ import { computed } from 'vue';
 import { useLandLabels } from '@lychen/vue-tera/composables/use-land-labels/useLandLabels';
 import type { Variant } from '.';
 import BadgeTeraLandTaskState from '../badges/state/BadgeTeraLandTaskState.vue';
-import type { LandTaskJsonld } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
+import type { LandTask } from '@lychen/typescript-front-model-business/land/LandTask';
+import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 
 const { landTask, noState = false } = defineProps<{
-  landTask: LandTaskJsonld;
+  landTask: WithRequired<LandTask, 'title'>;
   noState?: boolean;
   variant?: Variant;
 }>();
@@ -48,6 +49,6 @@ const { d } = useLandLabels();
 
 const overdue = computed<boolean>(() => {
   if (!landTask.dueDate) return false;
-  return new Date(landTask.dueDate) < new Date();
+  return landTask.dueDate < new Date();
 });
 </script>

@@ -14,10 +14,16 @@
           </div>
           <DialogClose />
         </DialogHeader>
-        <FormTeraLandRoleUpdate :land-role="landRole" />
+        <FormTeraLandRoleUpdate
+          :land-role="landRole"
+          @updated="open = false"
+        />
         <Separator class="bg-surface-container-highest" />
         <div class="flex flex-row justify-end gap-2">
-          <DialogTeraLandRoleDelete :land-role="landRole">
+          <DialogTeraLandRoleDelete
+            :land-role="landRole"
+            @deleted="open = false"
+          >
             <Button
               :label="tLandRole('action.delete.label')"
               variant="negative"
@@ -42,32 +48,20 @@ import FormTeraLandRoleUpdate from '@lychen/vue-tera/components/land-role/forms/
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { messages, TRANSLATION_KEY } from './i18n';
 import DialogClose from '@lychen/vue-components-core/dialog/DialogClose.vue';
-import { useEventBus } from '@vueuse/core';
-import {
-  landRoleDeleteSucceededEvent,
-  landRolePatchSucceededEvent,
-} from '@lychen/vue-tera/events/LandRoleEvents';
 import { ref } from 'vue';
 import { useLandRoleLabels } from '@lychen/vue-tera/composables/use-land-role-labels/useLandRoleLabels';
 import Button from '@lychen/vue-components-core/button/Button.vue';
 import { Separator } from '@lychen/vue-components-core/separator';
 import DialogTeraLandRoleDelete from '../delete/DialogTeraLandRoleDelete.vue';
-import type { LandRoleJsonld } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
+import type { LandRole } from '@lychen/typescript-front-model-business/land/LandRole';
+import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 
 const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
 const { t: tLandRole } = useLandRoleLabels();
 
-const { landRole } = defineProps<{ landRole: LandRoleJsonld }>();
+const { landRole } = defineProps<{
+  landRole: WithRequired<LandRole, 'id' | 'permissions' | 'unknownPermissions'>;
+}>();
 
 const open = ref(false);
-
-const { on } = useEventBus(landRolePatchSucceededEvent);
-const { on: onDelete } = useEventBus(landRoleDeleteSucceededEvent);
-
-on(() => {
-  open.value = false;
-});
-onDelete(() => {
-  open.value = false;
-});
 </script>

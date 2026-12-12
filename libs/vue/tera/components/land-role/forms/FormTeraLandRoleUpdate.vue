@@ -24,63 +24,60 @@ import { useLandRoleLabels } from '@lychen/vue-tera/composables/use-land-role-la
 
 import { useForm } from '@tanstack/vue-form';
 
-import { useMutation } from '@tanstack/vue-query';
-import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
-import { useEventBus } from '@vueuse/core';
 import FormFieldTeraLandRoleName from './fields/FormFieldTeraLandRoleName.vue';
 import FormFieldTeraPermissions from '../../permission/form/field/FormFieldTeraPermissions.vue';
-
-import { landRolePatchSucceededEvent } from '@lychen/vue-tera/events/LandRoleEvents';
+import { useUpdateLandRole } from '@lychen/vue-tera-api/endpoint/land-role/update-land-role';
 import type {
-  ApiLandRolesUuidPatchData,
-  LandRoleJsonld,
-} from '@lychen/typescript-tera-api-sdk/generated/tera-api';
+  LandRole,
+  LandRoleUpdateInput,
+} from '@lychen/typescript-front-model-business/land/LandRole';
+import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 
 const { t } = useLandRoleLabels();
 
-const { landRole } = defineProps<{ landRole: LandRoleJsonld }>();
+const { landRole } = defineProps<{
+  landRole: WithRequired<LandRole, 'id' | 'permissions' | 'unknownPermissions'>;
+}>();
 
-type FormType = ApiLandRolesUuidPatchData['body'];
+const emit = defineEmits<{ updated: [] }>();
 
-const { emit } = useEventBus(landRolePatchSucceededEvent);
+const { mutateAsync, isPending } = useUpdateLandRole();
 
-const { api } = useTeraApi();
-
-const { mutate, isPending } = useMutation({
-  mutationFn: async (data: FormType) => {
-    if (!landRole.uuid) {
-      throw new Error('missing.uuid');
-    }
-    const response = await api.apiLandRolesUuidPatch({
-      path: { uuid: landRole.uuid },
-      body: data,
-    });
-    return response.data;
-  },
-  onSuccess: (data, variables, context) => {
-    toast({
-      title: t('action.update.success.message'),
-      variant: 'positive',
-    });
-    emit(data);
-  },
-  onError: (error, variables, context) => {
+// Awaited, not given to mutate(): the dialog may be closed, hence this form gone, before the API
+// answers, and mutate() then skips its callbacks, the error's toast among them.
+async function updateLandRole(input: LandRoleUpdateInput) {
+  try {
+    await mutateAsync({ id: landRole.id, input });
+  } catch (error) {
     toast({
       title: t('action.update.error.message'),
-      description: error.message,
+      description: error instanceof Error ? error.message : undefined,
       variant: 'negative',
     });
-  },
-});
+    return;
+  }
+  toast({
+    title: t('action.update.success.message'),
+    variant: 'positive',
+  });
+  emit('updated');
+}
 
-const defaultValues: FormType = {
-  name: landRole.name ?? undefined,
+const defaultValues: LandRoleUpdateInput = {
+  name: landRole.name,
   permissions: landRole.permissions,
 };
 
 const form = useForm({
   defaultValues,
-  onSubmit: ({ value }) => mutate(value),
+  // The permissions only once changed, and then with those this front does not know yet, which the
+  // fields do not show: the list sent replaces the role's.
+  onSubmit: ({ value: { name, permissions }, formApi }) =>
+    updateLandRole({
+      name,
+      permissions: formApi.getFieldMeta('permissions')?.isDefaultValue ? undefined : permissions,
+      unknownPermissions: landRole.unknownPermissions,
+    }),
 });
 
 const canSubmit = form.useSelector((state) => state.canSubmit);

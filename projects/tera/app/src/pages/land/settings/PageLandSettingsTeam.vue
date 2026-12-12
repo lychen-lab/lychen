@@ -4,7 +4,7 @@
     :description="t('tabs.team.members.description')"
   >
     <div
-      v-if="landMembers?.member && land"
+      v-if="landMembers && landId"
       class="flex flex-col gap-4"
     >
       <CardTeraLandMember
@@ -13,10 +13,10 @@
         :hoverable="false"
       />
       <DialogTeraLandMemberUpdate
-        v-for="(item, index) in landMembers.member.filter((item) => !item.owner)"
-        :key="index"
+        v-for="item in landMembers.member.filter((item) => !item.owner)"
+        :key="item.id"
         :land-member="item"
-        :land="land"
+        :land-id="landId"
       >
         <CardTeraLandMember :land-member="item" />
       </DialogTeraLandMemberUpdate>
@@ -28,8 +28,8 @@
   >
     <template #subTitle>
       <DialogTeraLandMemberInvitationCreate
-        v-if="land"
-        :land="land"
+        v-if="landId"
+        :land-id="landId"
       >
         <Button
           variant="outline"
@@ -41,14 +41,14 @@
       </DialogTeraLandMemberInvitationCreate>
     </template>
     <div
-      v-if="landMemberInvitations?.member && landMemberInvitations.member.length !== 0 && land"
+      v-if="landMemberInvitations && landMemberInvitations.member.length !== 0 && landId"
       class="flex flex-col gap-4"
     >
       <DialogTeraLandMemberInvitationUpdate
-        v-for="(item, index) in landMemberInvitations.member"
-        :key="index"
+        v-for="item in landMemberInvitations.member"
+        :key="item.id"
         :land-member-invitation="item"
-        :land="land"
+        :land-id="landId"
       >
         <CardTeraLandMemberInvitation :land-member-invitation="item" />
       </DialogTeraLandMemberInvitationUpdate>
@@ -66,8 +66,8 @@
   >
     <template #subTitle>
       <DialogTeraLandRoleCreate
-        v-if="land"
-        :land="land"
+        v-if="landId"
+        :land-id="landId"
       >
         <Button
           variant="outline"
@@ -79,12 +79,12 @@
       </DialogTeraLandRoleCreate>
     </template>
     <div
-      v-if="landRoles?.member"
+      v-if="landRoles"
       class="flex flex-col gap-4"
     >
       <DialogTeraLandRoleUpdate
-        v-for="(item, index) in landRoles.member"
-        :key="index"
+        v-for="item in landRoles.member"
+        :key="item.id"
         :land-role="item"
       >
         <CardTeraLandRole :land-role="item" />
@@ -100,9 +100,8 @@ import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { messages, TRANSLATION_KEY } from './i18n';
 import { useLandRoleLabels } from '@lychen/vue-tera/composables/use-land-role-labels/useLandRoleLabels';
 import { useLandMemberInvitationLabels } from '@lychen/vue-tera/composables/use-land-member-invitation-labels/useLandMemberInvitationLabels';
-import { computed, inject, onUnmounted } from 'vue';
+import { computed, inject } from 'vue';
 import { INJECTION_KEY_LAND } from '@/layouts/land-layout';
-import { useQuery } from '@tanstack/vue-query';
 import IconPlus from '@lychen/vue-icons/IconPlus.vue';
 import Button from '@lychen/vue-components-core/button/Button.vue';
 import CardTeraLandRole from '@lychen/vue-tera/components/land-role/card/CardTeraLandRole.vue';
@@ -110,30 +109,15 @@ import DialogTeraLandRoleCreate from '@lychen/vue-tera/components/land-role/dial
 import DialogTeraLandMemberInvitationCreate from '@lychen/vue-tera/components/land-member-invitation/dialogs/create/DialogTeraLandMemberInvitationCreate.vue';
 import DialogTeraLandRoleUpdate from '@lychen/vue-tera/components/land-role/dialogs/update/DialogTeraLandRoleUpdate.vue';
 import DialogTeraLandMemberInvitationUpdate from '@lychen/vue-tera/components/land-member-invitation/dialogs/update/DialogTeraLandMemberInvitationUpdate.vue';
-
-import {
-  landRolePostSucceededEvent,
-  landRolePatchSucceededEvent,
-  landRoleDeleteSucceededEvent,
-} from '@lychen/vue-tera/events/LandRoleEvents';
-import { useEventBus } from '@vueuse/core';
 import CardTeraLandMember from '@lychen/vue-tera/components/land-member/card/CardTeraLandMember.vue';
 import DialogTeraLandMemberUpdate from '@lychen/vue-tera/components/land-member/dialogs/update/DialogTeraLandMemberUpdate.vue';
-import {
-  landMemberDeleteSucceededEvent,
-  landMemberPatchSucceededEvent,
-} from '@lychen/vue-tera/events/LandMemberEvents';
-import {
-  landMemberInvitationDeleteSucceededEvent,
-  landMemberInvitationPatchSucceededEvent,
-  landMemberInvitationPostSucceededEvent,
-} from '@lychen/vue-tera/events/LandMemberInvitationEvents';
 import CardTeraLandMemberInvitation from '@lychen/vue-tera/components/land-member-invitation/card/CardTeraLandMemberInvitation.vue';
-import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
+import { useGetLandMembers } from '@lychen/vue-tera-api/endpoint/land-member/get-land-members';
+import { useGetLandMemberInvitations } from '@lychen/vue-tera-api/endpoint/land-member-invitation/get-land-member-invitations';
+import { useGetLandRoles } from '@lychen/vue-tera-api/endpoint/land-role/get-land-roles';
 
 const land = inject(INJECTION_KEY_LAND);
-const landUuid = computed(() => land?.value?.id);
-const enabled = computed(() => !!landUuid.value);
+const landId = computed(() => land?.value?.id);
 
 const { t } = useI18nExtended({
   messages,
@@ -145,120 +129,13 @@ const { t: tLandRole } = useLandRoleLabels();
 
 const { t: tLandMemberInvitation } = useLandMemberInvitationLabels();
 
-const { api } = useTeraApi();
+// What the land's lists are filtered by, once it is known. They refetch on their own after a change
+// (the default onSuccess of the composables the dialogs use).
+const landFilter = computed(() => (landId.value ? { land: landId.value } : undefined));
 
-const { data: landRoles, refetch: refetchLandRoles } = useQuery({
-  queryKey: ['landRoles', landUuid],
-  queryFn: async () => {
-    if (!landUuid.value) {
-      throw new Error('missing.land_id');
-    }
+const { data: landRoles } = useGetLandRoles(landFilter);
+const { data: landMemberInvitations } = useGetLandMemberInvitations(landFilter);
+const { data: landMembers } = useGetLandMembers(landFilter);
 
-    const response = await api.apiLandRolesGetCollection({
-      query: {
-        land: landUuid.value,
-      },
-    });
-
-    return response.data;
-  },
-  enabled,
-});
-
-const { on: onLandRolePost } = useEventBus(landRolePostSucceededEvent);
-const { on: onLandRolePatch } = useEventBus(landRolePatchSucceededEvent);
-const { on: onLandRoleDelete } = useEventBus(landRoleDeleteSucceededEvent);
-
-const unsubscribeOnLandRolePost = onLandRolePost(() => {
-  refetchLandRoles();
-});
-
-const unsubscribeOnLandRolePatch = onLandRolePatch(() => {
-  refetchLandRoles();
-});
-
-const unsubscribeOnLandRoleDelete = onLandRoleDelete(() => {
-  refetchLandRoles();
-});
-
-const { data: landMemberInvitations, refetch: refetchLandMemberInvitations } = useQuery({
-  queryKey: ['landMemberInvitations', landUuid],
-  queryFn: async () => {
-    if (!landUuid.value) {
-      throw new Error('missing.land_id');
-    }
-
-    const response = await api.apiLandMemberInvitationsGetCollection({
-      query: {
-        land: landUuid.value,
-      },
-    });
-
-    return response.data;
-  },
-  enabled,
-});
-
-const { on: onLandMemberInvitationPost } = useEventBus(landMemberInvitationPostSucceededEvent);
-const { on: onLandMemberInvitationPatch } = useEventBus(landMemberInvitationPatchSucceededEvent);
-const { on: onLandMemberInvitationDelete } = useEventBus(landMemberInvitationDeleteSucceededEvent);
-
-const unsubscribeOnLandMemberInvitationPost = onLandMemberInvitationPost(() => {
-  refetchLandMemberInvitations();
-});
-
-const unsubscribeOnLandMemberInvitationPatch = onLandMemberInvitationPatch(() => {
-  refetchLandMemberInvitations();
-});
-
-const unsubscribeOnLandMemberInvitationDelete = onLandMemberInvitationDelete(() => {
-  refetchLandMemberInvitations();
-});
-
-const { data: landMembers, refetch: refetchLandMembers } = useQuery({
-  queryKey: ['landMembers', landUuid],
-  queryFn: async () => {
-    if (!landUuid.value) {
-      throw new Error('missing.land_id');
-    }
-
-    const response = await api.apiLandMembersGetCollection({
-      query: {
-        land: landUuid.value,
-      },
-    });
-
-    return response.data;
-  },
-  enabled,
-});
-
-const owner = computed(() => {
-  if (landMembers.value) {
-    return landMembers.value.member.find((item) => item.owner);
-  }
-  return null;
-});
-
-const { on: onLandMemberPatch } = useEventBus(landMemberPatchSucceededEvent);
-const { on: onLandMemberDelete } = useEventBus(landMemberDeleteSucceededEvent);
-
-const unsubscribeOnLandMemberPatch = onLandMemberPatch(() => {
-  refetchLandMembers();
-});
-
-const unsubscribeOnLandMemberDelete = onLandMemberDelete(() => {
-  refetchLandMembers();
-});
-
-onUnmounted(() => {
-  unsubscribeOnLandMemberPatch();
-  unsubscribeOnLandMemberDelete();
-  unsubscribeOnLandMemberInvitationPost();
-  unsubscribeOnLandMemberInvitationPatch();
-  unsubscribeOnLandMemberInvitationDelete();
-  unsubscribeOnLandRolePost();
-  unsubscribeOnLandRolePatch();
-  unsubscribeOnLandRoleDelete();
-});
+const owner = computed(() => landMembers.value?.member.find((item) => item.owner));
 </script>

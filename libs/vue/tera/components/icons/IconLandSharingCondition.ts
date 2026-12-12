@@ -1,7 +1,7 @@
 import {
   LAND_SHARING_CONDITION,
   type LandSharingCondition,
-} from '@lychen/typescript-tera/constants/LandSharingCondition';
+} from '@lychen/typescript-front-model-business/land/LandSharingCondition';
 
 export const LAND_SHARING_CONDITION_ICON: { [key in LandSharingCondition]: string } = {
   [LAND_SHARING_CONDITION.GeneralMaintenance]: '',

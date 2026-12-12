@@ -60,8 +60,8 @@ import IconClock from '@lychen/vue-icons/IconClock.vue';
 import IconUser from '@lychen/vue-icons/IconUser.vue';
 import IconMapPin from '@lychen/vue-icons/IconMapPin.vue';
 import TeraLandProposalSharingConditions from '../../common/sharing-conditions-icons/TeraLandProposalSharingConditions.vue';
-import { type LandInteractionMode } from '@lychen/typescript-tera/constants/LandInteractionMode';
-import type { LandSharingCondition } from '@lychen/typescript-tera/constants/LandSharingCondition';
+import { type LandInteractionMode } from '@lychen/typescript-front-model-business/land/LandInteractionMode';
+import type { LandSharingCondition } from '@lychen/typescript-front-model-business/land/LandSharingCondition';
 import { LAND_INTERACTION_MODE_ICON } from '@lychen/vue-tera/components/icons/IconLandInteractionMode';
 import { useCloseToExpire } from '@lychen/vue-tera/composables/use-close-to-expire';
 
@@ -83,9 +83,9 @@ const props = defineProps<{
    */
   city?: string | null;
   /**
-   * The expiration date of the request in ISO format.
+   * The expiration date of the request.
    */
-  expirationDate?: string | null;
+  expirationDate?: Date;
   /**
    * The preferred mode of interaction for the request.
    */

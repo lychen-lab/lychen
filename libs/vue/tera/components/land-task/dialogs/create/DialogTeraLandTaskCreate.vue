@@ -10,7 +10,10 @@
         </div>
         <DialogClose />
       </DialogHeader>
-      <FormTeraLandTaskCreate :land />
+      <FormTeraLandTaskCreate
+        :land-id="landId"
+        @created="open = false"
+      />
     </DialogContent>
   </Dialog>
 </template>
@@ -27,20 +30,11 @@ import FormTeraLandTaskCreate from '@lychen/vue-tera/components/land-task/forms/
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { messages, TRANSLATION_KEY } from './i18n';
 import DialogClose from '@lychen/vue-components-core/dialog/DialogClose.vue';
-import { useEventBus } from '@vueuse/core';
-import { EVENT_landTaskPatchSucceeded } from '@lychen/vue-tera/events/LandTaskEvents';
 import { ref } from 'vue';
-import type { Land } from '@lychen/typescript-front-model-business/land/Land';
-import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 
 const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
 
-const { land } = defineProps<{ land: WithRequired<Land, 'id'> }>();
+const { landId } = defineProps<{ landId: string }>();
 
 const open = ref(false);
-
-const { on } = useEventBus(EVENT_landTaskPatchSucceeded);
-on(() => {
-  open.value = false;
-});
 </script>

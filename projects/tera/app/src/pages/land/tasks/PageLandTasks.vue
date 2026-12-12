@@ -15,25 +15,24 @@
         class="flex flex-col gap-6"
       >
         <template
-          v-for="(state, index) in states"
-          :key="index"
+          v-for="{ state, landTasks } in landTasksByState"
+          :key="state"
         >
-          <template v-if="tasksQueries[index]?.data?.member">
-            <DataTableTeraLandTask
-              :data="tasksQueries[index].data.member"
-              :state="state"
-              :total-items="tasksQueries[index]?.data?.totalItems"
-            />
-          </template>
+          <DataTableTeraLandTask
+            v-if="landTasks"
+            :data="landTasks.member"
+            :state="state"
+            :total-items="landTasks.totalItems"
+          />
         </template>
       </TabsContent>
       <TabsContent value="kanban">
         <Kanban class="flex flex-col gap-4 md:grid md:grid-cols-3">
           <KanbanColumn
-            v-for="(state, index) in states"
+            v-for="{ state, landTasks } in landTasksByState"
             :key="state"
             :state="state"
-            :total-items="tasksQueries[index]?.data?.totalItems"
+            :total-items="landTasks?.totalItems"
             class="h-full"
           >
             <template #state>
@@ -44,8 +43,8 @@
               #actions
             >
               <DialogTeraLandTaskCreate
-                v-if="land"
-                :land="land"
+                v-if="landId"
+                :land-id="landId"
               >
                 <Button
                   variant="ghost"
@@ -55,10 +54,10 @@
                 ></Button>
               </DialogTeraLandTaskCreate>
             </template>
-            <template v-if="tasksQueries[index]?.data?.member">
+            <template v-if="landTasks">
               <KanbanItem
-                v-for="landTask in tasksQueries[index].data.member"
-                :key="landTask['@id']"
+                v-for="landTask in landTasks.member"
+                :key="landTask.id"
                 :state="state"
               >
                 <CardTeraLandTask
@@ -93,11 +92,11 @@
 <script lang="ts" setup>
 import { INJECTION_KEY_LAND } from '@/layouts/land-layout';
 import CardTeraLandTask from '@lychen/vue-tera/components/land-task/card/CardTeraLandTask.vue';
-import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
+import { useGetLandTask } from '@lychen/vue-tera-api/endpoint/land-task/get-land-task';
+import { useGetLandTasks } from '@lychen/vue-tera-api/endpoint/land-task/get-land-tasks';
 import Button from '@lychen/vue-components-core/button/Button.vue';
 import Kanban from '@lychen/vue-components-extra/kanban/Kanban.vue';
 import KanbanColumn from '@lychen/vue-components-extra/kanban/KanbanColumn.vue';
-import { useQueries, useQuery } from '@tanstack/vue-query';
 import { computed, inject, watch, ref, provide, onMounted } from 'vue';
 import KanbanItem from '@lychen/vue-components-extra/kanban/KanbanItem.vue';
 import { Tabs, TabsList, TabsTrigger } from '@lychen/vue-components-core/tabs';
@@ -106,11 +105,13 @@ import DataTableTeraLandTask from '@lychen/vue-tera/components/land-task/data-ta
 import BadgeTeraLandTaskState from '@lychen/vue-tera/components/land-task/badges/state/BadgeTeraLandTaskState.vue';
 import DialogTeraLandTaskUpdate from '@lychen/vue-tera/components/land-task/dialogs/update/DialogTeraLandTaskUpdate.vue';
 import DialogTeraLandTaskCreate from '@lychen/vue-tera/components/land-task/dialogs/create/DialogTeraLandTaskCreate.vue';
-import type { LandTaskJsonld } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
-import { LAND_TASK_STATE } from '@lychen/typescript-front-model-business/land/LandTask';
+import {
+  LAND_TASK_STATE,
+  type LandTask,
+} from '@lychen/typescript-front-model-business/land/LandTask';
+import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 import SectionDevelopmentInProgress from '@lychen/vue-components-app/section-development-in-progress/SectionDevelopmentInProgress.vue';
-import { useEventBus } from '@vueuse/core';
-import { EVENT_landTaskDeleteSucceeded } from '@lychen/vue-tera/events/LandTaskEvents';
+import { whenever } from '@vueuse/core';
 import { useRoute } from 'vue-router';
 import { INJECTKEY_DIALOG_LAND_TASK_UPDATE_LAND } from '@lychen/vue-tera/components/land-task/dialogs/update';
 import IconPlus from '@lychen/vue-icons/IconPlus.vue';
@@ -120,75 +121,33 @@ import IconList from '@lychen/vue-icons/IconList.vue';
 const land = inject(INJECTION_KEY_LAND);
 provide(INJECTKEY_DIALOG_LAND_TASK_UPDATE_LAND, land);
 
-const landUuid = computed(() => land?.value?.id);
-const enabled = computed(() => !!landUuid.value);
+const landId = computed(() => land?.value?.id);
 
-const { api } = useTeraApi();
-
-const states = computed(() => Object.values(LAND_TASK_STATE));
-
-const queries = computed(() =>
-  states.value.map((state) => {
-    return {
-      queryKey: ['landTasks', state, landUuid],
-      queryFn: async () => {
-        const response = await api.apiLandTasksGetCollection({
-          query: {
-            land: landUuid.value!,
-            'order[dueDate]': 'asc',
-            state: state,
-          },
-        });
-
-        return response.data;
-      },
-      enabled,
-    };
-  }),
+// One list per state, in the order of the workflow.
+const lists = Object.values(LAND_TASK_STATE).map((state) => {
+  const { data } = useGetLandTasks(() =>
+    landId.value ? { land: landId.value, state, 'order[dueDate]': 'asc' } : undefined,
+  );
+  return { state, data };
+});
+const landTasksByState = computed(() =>
+  lists.map(({ state, data }) => ({ state, landTasks: data.value })),
 );
-
-const tasksQueries = useQueries({ queries: queries });
-
-function refetchAll() {
-  tasksQueries.value.forEach((result) => result.refetch());
-}
-
-const { on: onDeleteTask } = useEventBus(EVENT_landTaskDeleteSucceeded);
-
-onDeleteTask(() => {
-  refetchAll();
-});
-
-const route = useRoute();
-const taskIdFromURL = computed(() => route.query.taskId);
-
-const { data: taskFromURL } = useQuery({
-  queryKey: ['land-task', taskIdFromURL],
-  queryFn: async () => {
-    if (taskIdFromURL.value) {
-      const response = await api.apiLandTasksUuidGet({
-        path: { uuid: taskIdFromURL.value as string },
-      });
-      return response.data;
-    }
-    return null;
-  },
-  enabled: !!taskIdFromURL.value,
-});
-
-watch(taskFromURL, (newValue) => {
-  currentLandTask.value = taskFromURL.value;
-  isDialogForTaskVisible.value = true;
-});
 
 const isDialogForTaskVisible = ref(false);
 
-const currentLandTask = ref();
+const currentLandTask = ref<WithRequired<LandTask, 'id' | 'title'>>();
 
-function openDialog(landTask: LandTaskJsonld) {
+function openDialog(landTask: WithRequired<LandTask, 'id' | 'title'>) {
   currentLandTask.value = landTask;
   isDialogForTaskVisible.value = true;
 }
+
+// A link to a task opens it, once: the dialog writes the id of each task it shows in the URL too.
+const { taskId } = useRoute().query;
+const { data: linkedLandTask } = useGetLandTask(typeof taskId === 'string' ? taskId : undefined);
+
+whenever(linkedLandTask, openDialog, { immediate: true, once: true });
 
 // Local Storage Logic
 const localStorageKey = 'selected-land-tasks-tab';

@@ -35,60 +35,50 @@ import { useLandTaskLabels } from '@lychen/vue-tera/composables/use-land-task-la
 
 import { useForm } from '@tanstack/vue-form';
 
-import { useMutation } from '@tanstack/vue-query';
-import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
-import { useEventBus } from '@vueuse/core';
-
-import { EVENT_landTaskPatchSucceeded } from '@lychen/vue-tera/events/LandTaskEvents';
+import { useUpdateLandTask } from '@lychen/vue-tera-api/endpoint/land-task/update-land-task';
 import FormFieldTeraLandTaskTitle from './fields/FormFieldTeraLandTaskTitle.vue';
-import type { LandTaskJsonld } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
+import type { LandTask } from '@lychen/typescript-front-model-business/land/LandTask';
+import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 
 const { t } = useLandTaskLabels();
 
 const { landTask } = defineProps<{
-  landTask: LandTaskJsonld;
+  landTask: WithRequired<LandTask, 'id'>;
 }>();
 
+const emit = defineEmits<{ updated: [] }>();
+
 interface FormType {
-  title: NonNullable<LandTaskJsonld['title']>;
+  title: NonNullable<LandTask['title']>;
 }
 
-const { emit } = useEventBus(EVENT_landTaskPatchSucceeded);
+const { mutateAsync, isPending } = useUpdateLandTask();
 
-const { api } = useTeraApi();
-
-const { mutate, isPending } = useMutation({
-  mutationFn: async (values: FormType) => {
-    if (!landTask.uuid) {
-      throw new Error('missing.uuid');
-    }
-    const response = await api.apiLandTasksUuidPatch({
-      path: { uuid: landTask.uuid },
-      body: values,
-    });
-    return response.data;
-  },
-  onSuccess: (data, variables, context) => {
-    toast({
-      title: t('action.update.success.message'),
-      variant: 'positive',
-    });
-    emit(data);
-  },
-  onError: (error, variables, context) => {
+// Awaited, not given to mutate(): the dialog may be closed, hence this form gone, before the API
+// answers, and mutate() then skips its callbacks, the error's toast among them.
+async function updateLandTask(input: FormType) {
+  try {
+    await mutateAsync({ id: landTask.id, input });
+  } catch (error) {
     toast({
       title: t('action.update.error.message'),
-      description: error.message,
+      description: error instanceof Error ? error.message : undefined,
       variant: 'negative',
     });
-  },
-});
+    return;
+  }
+  toast({
+    title: t('action.update.success.message'),
+    variant: 'positive',
+  });
+  emit('updated');
+}
 
 const defaultValues: FormType = { title: landTask.title || '' };
 
 const form = useForm({
   defaultValues,
-  onSubmit: ({ value }) => mutate(value),
+  onSubmit: ({ value }) => updateLandTask(value),
 });
 
 const canSubmit = form.useSelector((state) => state.canSubmit);

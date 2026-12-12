@@ -1,0 +1,1 @@
+export { useAcceptLandMemberInvitation } from './useAcceptLandMemberInvitation';

@@ -3,7 +3,7 @@
     :form="form"
     class="flex flex-col gap-6"
   >
-    <FormFieldTeraLandRole :land="land" />
+    <FormFieldTeraLandRole :land-id="landId" />
     <Button
       :disabled="!canSubmit || isPending || isDefaultValue"
       :loading="isPending"
@@ -25,68 +25,56 @@ import { toLandRoleOptions, type LandRoleOption } from '../../land-role/forms/fi
 
 import { useForm } from '@tanstack/vue-form';
 
-import { useMutation } from '@tanstack/vue-query';
-import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
-import { useEventBus } from '@vueuse/core';
-
-import { landMemberPatchSucceededEvent } from '@lychen/vue-tera/events/LandMemberEvents';
+import { useUpdateLandMember } from '@lychen/vue-tera-api/endpoint/land-member/update-land-member';
 import { extractValuesByKey } from '@lychen/typescript-utils/transformers/extractValuesByKey';
-import type { LandMemberJsonld } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
-import type { Land } from '@lychen/typescript-front-model-business/land/Land';
+import type { LandMember } from '@lychen/typescript-front-model-business/land/LandMember';
 import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 
 const { t } = useLandMemberLabels();
 
 const { landMember } = defineProps<{
-  landMember: Pick<LandMemberJsonld, 'uuid' | 'landRoles' | 'landRoleNames'>;
-  land: WithRequired<Land, 'id'>;
+  landMember: WithRequired<LandMember, 'id'>;
+  landId: string;
 }>();
+
+const emit = defineEmits<{ updated: [] }>();
 
 interface FormType {
   landRoles: LandRoleOption[];
 }
 
-const { emit } = useEventBus(landMemberPatchSucceededEvent);
+const { mutateAsync, isPending } = useUpdateLandMember();
 
-const { api } = useTeraApi();
-
-const { mutate, isPending } = useMutation({
-  mutationFn: async (values: FormType) => {
-    if (!landMember.uuid) {
-      throw new Error('missing.uuid');
-    }
-    const landRoleIds = extractValuesByKey(values.landRoles, 'uuid');
-    const response = await api.apiLandMembersUuidPatch({
-      path: { uuid: landMember.uuid },
-      body: {
-        landRoles: landRoleIds,
-      },
+// Awaited, not given to mutate(): the dialog may be closed, hence this form gone, before the API
+// answers, and mutate() then skips its callbacks, the error's toast among them.
+async function updateLandMember({ landRoles }: FormType) {
+  try {
+    await mutateAsync({
+      id: landMember.id,
+      input: { landRoleIds: extractValuesByKey(landRoles, 'id') },
     });
-    return response.data;
-  },
-  onSuccess: (data, variables, context) => {
-    toast({
-      title: t('action.update.success.message'),
-      variant: 'positive',
-    });
-    emit(data);
-  },
-  onError: (error, variables, context) => {
+  } catch (error) {
     toast({
       title: t('action.update.error.message'),
-      description: error.message,
+      description: error instanceof Error ? error.message : undefined,
       variant: 'negative',
     });
-  },
-});
+    return;
+  }
+  toast({
+    title: t('action.update.success.message'),
+    variant: 'positive',
+  });
+  emit('updated');
+}
 
 const defaultValues: FormType = {
-  landRoles: toLandRoleOptions(landMember.landRoles, landMember.landRoleNames),
+  landRoles: toLandRoleOptions(landMember.landRoles),
 };
 
 const form = useForm({
   defaultValues,
-  onSubmit: ({ value }) => mutate(value),
+  onSubmit: ({ value }) => updateLandMember(value),
 });
 
 const canSubmit = form.useSelector((state) => state.canSubmit);

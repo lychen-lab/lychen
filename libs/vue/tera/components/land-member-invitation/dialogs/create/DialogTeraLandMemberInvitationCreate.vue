@@ -13,7 +13,10 @@
         </div>
         <DialogClose />
       </DialogHeader>
-      <FormTeraLandMemberInvitationCreate :land />
+      <FormTeraLandMemberInvitationCreate
+        :land-id="landId"
+        @created="open = false"
+      />
     </DialogContent>
   </Dialog>
 </template>
@@ -31,20 +34,11 @@ import FormTeraLandMemberInvitationCreate from '@lychen/vue-tera/components/land
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { messages, TRANSLATION_KEY } from './i18n';
 import DialogClose from '@lychen/vue-components-core/dialog/DialogClose.vue';
-import { useEventBus } from '@vueuse/core';
-import { landMemberInvitationPostSucceededEvent } from '@lychen/vue-tera/events/LandMemberInvitationEvents';
 import { ref } from 'vue';
-import type { Land } from '@lychen/typescript-front-model-business/land/Land';
-import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 
 const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
 
-const { land } = defineProps<{ land: WithRequired<Land, 'id'> }>();
+const { landId } = defineProps<{ landId: string }>();
 
 const open = ref(false);
-
-const { on } = useEventBus(landMemberInvitationPostSucceededEvent);
-on(() => {
-  open.value = false;
-});
 </script>

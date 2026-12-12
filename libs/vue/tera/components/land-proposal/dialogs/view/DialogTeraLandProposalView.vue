@@ -4,7 +4,7 @@
       <slot />
     </DialogTrigger>
     <DialogContent
-      class="bg-surface-container-high/90 text-on-surface-container max-h-dvh w-full md:max-w-[50%]"
+      class="text-on-surface-container max-h-dvh w-full bg-surface-container-high/90 md:max-w-[50%]"
     >
       <DialogHeader class="flex flex-row items-center justify-between gap-10">
         <div class="flex flex-col gap-2">
@@ -55,14 +55,14 @@ import Button from '@lychen/vue-components-core/button/Button.vue';
 import IconShare2 from '@lychen/vue-icons/IconShare2.vue';
 import TeraLandProposalSharingConditions from '../../../common/sharing-conditions-icons/TeraLandProposalSharingConditions.vue';
 import { DISPLAY } from '../../../common/sharing-conditions-icons';
-import type { LandSharingCondition } from '@lychen/typescript-tera/constants/LandSharingCondition';
+import type { LandSharingCondition } from '@lychen/typescript-front-model-business/land/LandSharingCondition';
 
 defineProps<{
   title?: string | null;
   description?: { [key: string]: unknown } | null;
   preferredInteractionMode?: string;
   sharingConditions?: LandSharingCondition[];
-  expirationDate?: string;
+  expirationDate?: Date;
   land?: {
     name: string;
     altitude: number;

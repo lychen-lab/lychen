@@ -23,13 +23,11 @@ import Button from '@lychen/vue-components-core/button/Button.vue';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { useLandTaskLabels } from '@lychen/vue-tera/composables/use-land-task-labels/useLandTaskLabels';
 import { messages, TRANSLATION_KEY } from './i18n';
-import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
-import { useMutation } from '@tanstack/vue-query';
+import { useDeleteLandTask } from '@lychen/vue-tera-api/endpoint/land-task/delete-land-task';
 import { toast } from '@lychen/vue-components-core/toast/use-toast';
-import { useEventBus } from '@vueuse/core';
-import { EVENT_landTaskDeleteSucceeded } from '@lychen/vue-tera/events/LandTaskEvents';
 import DialogWithCancelButton from '@lychen/vue-components-app/dialogs/with-cancel-button/DialogWithCancelButton.vue';
-import type { LandTaskJsonld } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
+import type { LandTask } from '@lychen/typescript-front-model-business/land/LandTask';
+import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 
 const { t: tLandTask } = useLandTaskLabels();
 
@@ -39,37 +37,31 @@ const { t: t } = useI18nExtended({
   prefixed: true,
 });
 
-const { emit } = useEventBus(EVENT_landTaskDeleteSucceeded);
-
 const { landTask } = defineProps<{
-  landTask: LandTaskJsonld;
+  landTask: WithRequired<LandTask, 'id'>;
 }>();
 
-const { api } = useTeraApi();
+const emit = defineEmits<{ deleted: [] }>();
 
-const { mutate: deleteLandTask, isPending } = useMutation({
-  mutationFn: () => {
-    if (!landTask.uuid) {
-      throw new Error('missing.uuid');
-    }
-    return api.apiLandTasksUuidDelete({
-      path: { uuid: landTask.uuid },
-    });
-  },
-  onSuccess: (data, variables, context) => {
-    toast({
-      title: tLandTask('action.delete.success.message'),
-      variant: 'positive',
-    });
+const { mutateAsync, isPending } = useDeleteLandTask();
 
-    emit(landTask);
-  },
-  onError: (error, variables, context) => {
+// Awaited, not given to mutate(): useDeleteLandTask refetches the lists, which drops this
+// task, hence this dialog, and mutate() skips its callbacks once the dialog is gone.
+async function deleteLandTask() {
+  try {
+    await mutateAsync(landTask.id);
+  } catch (error) {
     toast({
       title: tLandTask('action.delete.error.message'),
-      description: error.message,
+      description: error instanceof Error ? error.message : undefined,
       variant: 'negative',
     });
-  },
-});
+    return;
+  }
+  toast({
+    title: tLandTask('action.delete.success.message'),
+    variant: 'positive',
+  });
+  emit('deleted');
+}
 </script>

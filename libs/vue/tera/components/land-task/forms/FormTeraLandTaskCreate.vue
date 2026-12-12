@@ -22,57 +22,46 @@ import { useLandTaskLabels } from '@lychen/vue-tera/composables/use-land-task-la
 
 import { useForm } from '@tanstack/vue-form';
 
-import { useMutation } from '@tanstack/vue-query';
-import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
-import { useEventBus } from '@vueuse/core';
+import { useCreateLandTask } from '@lychen/vue-tera-api/endpoint/land-task/create-land-task';
 import FormFieldTeraLandTaskTitle from './fields/FormFieldTeraLandTaskTitle.vue';
-import type { ApiLandTasksPostData } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
-import type { Land } from '@lychen/typescript-front-model-business/land/Land';
-import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
-import { EVENT_landTaskPostSucceeded } from '@lychen/vue-tera/events/LandTaskEvents';
+import type { LandTaskCreateInput } from '@lychen/typescript-front-model-business/land/LandTask';
 
-const { land } = defineProps<{ land: WithRequired<Land, 'id'> }>();
+const { landId } = defineProps<{ landId: string }>();
+
+const emit = defineEmits<{ created: [] }>();
 
 const { t } = useLandTaskLabels();
 
 // The land is the form's own, not a field.
-type FormType = Omit<ApiLandTasksPostData['body'], 'land'>;
+type FormType = Omit<LandTaskCreateInput, 'landId'>;
 
-const { emit } = useEventBus(EVENT_landTaskPostSucceeded);
+const { mutateAsync, isPending } = useCreateLandTask();
 
-const { api } = useTeraApi();
-
-const { mutate, isPending } = useMutation({
-  mutationFn: async (data: FormType) => {
-    if (!land.id) {
-      throw new Error('missing.uuid');
-    }
-    const response = await api.apiLandTasksPost({
-      body: { ...data, land: land.id },
-    });
-    return response.data;
-  },
-  onSuccess: (data, variables, context) => {
-    toast({
-      title: t('action.create.success.message'),
-      variant: 'positive',
-    });
-    emit(data);
-  },
-  onError: (error, variables, context) => {
+// Awaited, not given to mutate(): the dialog may be closed, hence this form gone, before the API
+// answers, and mutate() then skips its callbacks, the error's toast among them.
+async function createLandTask(value: FormType) {
+  try {
+    await mutateAsync({ ...value, landId });
+  } catch (error) {
     toast({
       title: t('action.create.error.message'),
-      description: error.message,
+      description: error instanceof Error ? error.message : undefined,
       variant: 'negative',
     });
-  },
-});
+    return;
+  }
+  toast({
+    title: t('action.create.success.message'),
+    variant: 'positive',
+  });
+  emit('created');
+}
 
 const defaultValues: FormType = { title: '' };
 
 const form = useForm({
   defaultValues,
-  onSubmit: ({ value }) => mutate(value),
+  onSubmit: ({ value }) => createLandTask(value),
 });
 
 const canSubmit = form.useSelector((state) => state.canSubmit);

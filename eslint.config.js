@@ -45,58 +45,6 @@ const API_BOUNDARY_DYNAMIC = [
   },
 ];
 
-// The exceptions: tera's components and pages that still call its SDK and client directly. They
-// move to endpoint composables one resource at a time (libs/vue/tera-api/client/useTeraApi.ts).
-// This list only shrinks: never add a file, and remove one once it imports neither. The
-// api-boundary-legacy workspace check (tools/workspace-checks) fails on both, and on tera-api's
-// ./client/useTeraApi export once no file here imports it: it goes with the last entry, as does
-// the block below that turns the rules off for these files.
-const API_BOUNDARY_LEGACY = [
-  'libs/vue/tera/components/land-area/card/CardTeraLandArea.vue',
-  'libs/vue/tera/components/land-greenhouse/card/CardTeraLandGreenhouse.vue',
-  'libs/vue/tera/components/land-member-invitation/card/CardTeraLandMemberInvitation.vue',
-  'libs/vue/tera/components/land-member-invitation/dialogs/delete/DialogTeraLandMemberInvitationDelete.vue',
-  'libs/vue/tera/components/land-member-invitation/dialogs/update/DialogTeraLandMemberInvitationUpdate.vue',
-  'libs/vue/tera/components/land-member-invitation/forms/FormTeraLandMemberInvitationCreate.vue',
-  'libs/vue/tera/components/land-member-invitation/forms/FormTeraLandMemberInvitationUpdate.vue',
-  'libs/vue/tera/components/land-member/card/CardTeraLandMember.vue',
-  'libs/vue/tera/components/land-member/dialogs/delete/DialogTeraLandMemberDelete.vue',
-  'libs/vue/tera/components/land-member/dialogs/update/DialogTeraLandMemberUpdate.vue',
-  'libs/vue/tera/components/land-member/form/FormTeraLandMemberUpdate.vue',
-  'libs/vue/tera/components/land-proposal/dialogs/manage/DialogTeraLandProposalManage.vue',
-  'libs/vue/tera/components/land-proposal/grid/GridTeraLandProposal.vue',
-  'libs/vue/tera/components/land-role/badge/BadgeTeraLandRole.vue',
-  'libs/vue/tera/components/land-role/card/CardTeraLandRole.vue',
-  'libs/vue/tera/components/land-role/dialogs/delete/DialogTeraLandRoleDelete.vue',
-  'libs/vue/tera/components/land-role/dialogs/update/DialogTeraLandRoleUpdate.vue',
-  'libs/vue/tera/components/land-role/forms/FormTeraLandRoleCreate.vue',
-  'libs/vue/tera/components/land-role/forms/FormTeraLandRoleUpdate.vue',
-  'libs/vue/tera/components/land-role/forms/fields/FormFieldTeraLandRole.vue',
-  'libs/vue/tera/components/land-role/forms/fields/index.ts',
-  'libs/vue/tera/components/land-task/card/CardTeraLandTask.vue',
-  'libs/vue/tera/components/land-task/data-table/DataTableTeraLandTask.vue',
-  'libs/vue/tera/components/land-task/dialogs/delete/DialogTeraLandTaskDelete.vue',
-  'libs/vue/tera/components/land-task/dialogs/update/DialogTeraLandTaskUpdate.vue',
-  'libs/vue/tera/components/land-task/dropdown-menu/DropdownMenuTeraLandTaskMain.vue',
-  'libs/vue/tera/components/land-task/forms/FormTeraLandTaskCreate.vue',
-  'libs/vue/tera/components/land-task/forms/FormTeraLandTaskUpdate.vue',
-  'libs/vue/tera/composables/use-land-guard/useLandGuard.ts',
-  'libs/vue/tera/events/LandMemberEvents.ts',
-  'libs/vue/tera/events/LandMemberInvitationEvents.ts',
-  'libs/vue/tera/events/LandRoleEvents.ts',
-  'libs/vue/tera/events/LandTaskEvents.ts',
-  'projects/tera/app/src/components/banners/BannerTeraShareYourLand.vue',
-  'projects/tera/app/src/layouts/land-layout/LandLayout.vue',
-  'projects/tera/app/src/layouts/land-layout/index.ts',
-  'projects/tera/app/src/pages/co-gardening/dashboard/PageCoGardening.vue',
-  'projects/tera/app/src/pages/co-gardening/proposals/PageCoGardeningProposals.vue',
-  'projects/tera/app/src/pages/co-gardening/requests/PageCoGardeningRequests.vue',
-  'projects/tera/app/src/pages/land/dashboard/PageLandDashboard.vue',
-  'projects/tera/app/src/pages/land/settings/PageLandSettingsTeam.vue',
-  'projects/tera/app/src/pages/land/tasks/PageLandTasks.vue',
-  'projects/tera/app/src/pages/lands/PageLands.vue',
-];
-
 export default defineConfig([
   {
     ignores: [
@@ -220,16 +168,4 @@ export default defineConfig([
       'no-restricted-syntax': 'off',
     },
   },
-  // ESLint rejects an empty `files`: no block once the list is empty.
-  ...(API_BOUNDARY_LEGACY.length > 0
-    ? [
-        {
-          files: API_BOUNDARY_LEGACY,
-          rules: {
-            'no-restricted-imports': 'off',
-            'no-restricted-syntax': 'off',
-          },
-        },
-      ]
-    : []),
 ]);

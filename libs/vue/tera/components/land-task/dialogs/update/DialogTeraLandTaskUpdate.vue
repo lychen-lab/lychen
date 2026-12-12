@@ -4,7 +4,7 @@
       <slot />
     </DialogTrigger>
     <DialogContent
-      :id="`dialog-content-${landTask.uuid}`"
+      :id="`dialog-content-${landTask.id}`"
       class="max-h-dvh w-full md:max-w-[70%]"
     >
       <div class="flex flex-col gap-4 overflow-y-auto">
@@ -24,11 +24,14 @@
             <Badge
               variant="outline"
               class="text-on-surface/60"
-              >{{ landTask.uuid }}</Badge
+              >{{ landTask.id }}</Badge
             >
           </div>
           <div class="flew-row flex items-center gap-4">
-            <DropdownMenuTeraLandTaskMain :land-task="landTask">
+            <DropdownMenuTeraLandTaskMain
+              :land-task="landTask"
+              @deleted="open = false"
+            >
               <Button
                 size="sm"
                 variant="ghost"
@@ -47,7 +50,7 @@
         <p v-if="landTask.createdAt">{{ d(landTask.createdAt, 'long') }}</p>
         <FormTeraLandTaskUpdate
           :land-task="landTask"
-          :land="land"
+          @updated="open = false"
         />
       </div>
     </DialogContent>
@@ -65,15 +68,11 @@ import {
 import IconEllipsisVertical from '@lychen/vue-icons/IconEllipsisVertical.vue';
 import { Badge } from '@lychen/vue-components-core/badge';
 import FormTeraLandTaskUpdate from '@lychen/vue-tera/components/land-task/forms/FormTeraLandTaskUpdate.vue';
-import { useEventBus } from '@vueuse/core';
-import {
-  EVENT_landTaskDeleteSucceeded,
-  EVENT_landTaskPatchSucceeded,
-} from '@lychen/vue-tera/events/LandTaskEvents';
 import { inject, watch } from 'vue';
 import { useLandTaskLabels } from '@lychen/vue-tera/composables/use-land-task-labels/useLandTaskLabels';
 import Button from '@lychen/vue-components-core/button/Button.vue';
-import type { LandTaskJsonld } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
+import type { LandTask } from '@lychen/typescript-front-model-business/land/LandTask';
+import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 import DropdownMenuTeraLandTaskMain from '../../dropdown-menu/DropdownMenuTeraLandTaskMain.vue';
 import { useRouter } from 'vue-router';
 import { INJECTKEY_DIALOG_LAND_TASK_UPDATE_LAND } from '.';
@@ -81,30 +80,20 @@ import { INJECTKEY_DIALOG_LAND_TASK_UPDATE_LAND } from '.';
 const { d } = useLandTaskLabels();
 
 const { landTask } = defineProps<{
-  landTask: LandTaskJsonld;
+  landTask: WithRequired<LandTask, 'id'>;
 }>();
 
 const open = defineModel<boolean>('open');
 
-const { on } = useEventBus(EVENT_landTaskPatchSucceeded);
-const { on: onDelete } = useEventBus(EVENT_landTaskDeleteSucceeded);
 const land = inject(INJECTKEY_DIALOG_LAND_TASK_UPDATE_LAND);
-
-on(() => {
-  open.value = false;
-});
-
-onDelete(() => {
-  open.value = false;
-});
 
 const router = useRouter();
 
 watch(
   open,
   (newValue) => {
-    if (newValue && landTask.uuid) {
-      router.push({ query: { taskId: landTask.uuid } });
+    if (newValue) {
+      router.push({ query: { taskId: landTask.id } });
     }
   },
   { immediate: true },
