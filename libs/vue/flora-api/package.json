@@ -1,6 +1,9 @@
 {
   "name": "@lychen/vue-flora-api",
   "type": "module",
+  "exports": {
+    "./endpoint/*": "./endpoint/*/index.ts"
+  },
   "dependencies": {
     "@lychen/typescript-api-client": "workspace:*",
     "@lychen/typescript-api-mapping": "workspace:*",

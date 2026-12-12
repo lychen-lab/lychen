@@ -1,6 +1,7 @@
 {% if description -%}
 # {{ description }}
 {% endif -%}
+# Its public API is package.json's `exports`: the index.ts of each folder, nothing else.
 id: vue-{{ name }}
 language: typescript
 layer: library
