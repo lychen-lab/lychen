@@ -14,6 +14,12 @@
 # shared Dockerfiles copy from (COPY --from=caddy-config). A project adds to it or
 # replaces it from its own build context: see libs/caddy/README.md.
 #
+# Any other build context the stack's Dockerfile copies from is set as an
+# environment variable BUILD_CONTEXT_<NAME>, its directory as the value: the
+# context is named after it, lowercased, `_` read as `-`
+# (BUILD_CONTEXT_PHPSTAN_TOOLS -> phpstan-tools). E.g. the Symfony APIs'
+# packages and phpstan-tools, in .moon/tasks/tag-symfony.yml.
+#
 # Takes the arguments of `docker buildx build`, the build context first.
 #
 # A push (docker-push) happens only with IMAGE_PUSH=true, which only the
@@ -69,6 +75,13 @@ fi
 if [[ -n "${SHARED_CADDY_CONFIG:-}" ]]; then
   options+=(--build-context "caddy-config=$SHARED_CADDY_CONFIG")
 fi
+other_contexts=""
+# ${!prefix@}: the names of the variables that start with it (bash 3.2 too).
+for variable in ${!BUILD_CONTEXT_@}; do
+  name="$(echo "${variable#BUILD_CONTEXT_}" | tr '[:upper:]_' '[:lower:]-')"
+  options+=(--build-context "$name=${!variable}")
+  other_contexts+=", $name: ${!variable}"
+done
 
-echo "Dockerfile: $dockerfile${shared_context:+, shared context: $shared_context}${SHARED_CADDY_CONFIG:+, Caddy config: $SHARED_CADDY_CONFIG}" >&2
+echo "Dockerfile: $dockerfile${shared_context:+, shared context: $shared_context}${SHARED_CADDY_CONFIG:+, Caddy config: $SHARED_CADDY_CONFIG}$other_contexts" >&2
 exec docker buildx build "${options[@]}" "$@"

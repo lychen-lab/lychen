@@ -84,16 +84,22 @@ dependencies only. The fixers (`lint-fix`, `format-fix`) keep the project's own 
 pre-commit hook never rewrites the projects that use a library.
 
 Every Symfony API is built from one Dockerfile, `libs/docker/symfony/Dockerfile` (dev, test and
-production stages), with its own directory as the build context: what differs per API stays in
-its `frankenphp/` (`conf.d`, entrypoint, additions to the Caddyfile). An API that needs something
-else puts its own `Dockerfile` at its root: `.moon/scripts/docker-buildx.sh` (`docker-build`,
-`docker-push`, `ci-test-image`) then takes it instead of the shared one (`SHARED_DOCKERFILE`, set
-in `tag-symfony.yml`), and the API drops `dockerfile` and the `docker-symfony` additional context
-from its `compose.override.yml` (that context only lets compose's bake read a Dockerfile outside
-the build context). The frontends tagged `docker` follow the same rule with
-`libs/docker/frontend/Dockerfile` (`SHARED_DOCKERFILE` in `frontend-docker.yml`), which copies
-its entrypoint from its own directory, passed by `docker-buildx.sh` as the `docker-frontend`
-build context.
+production stages), with its own directory as the build context. What the APIs share comes from
+named build contexts, which `.moon/scripts/docker-buildx.sh` passes and the API's compose files
+declare (`additional_contexts`). `docker-symfony` is the shared Dockerfile's own directory
+(`SHARED_DOCKERFILE`, set in `tag-symfony.yml`): PHP's `conf.d/` and the entrypoint, which an API
+adds to with `frankenphp/conf.d/30-*.ini` or replaces with its own
+`frankenphp/docker-entrypoint.sh`. `caddy-config` holds the Caddyfiles (below). Each
+`BUILD_CONTEXT_<NAME>` variable of `tag-symfony.yml` adds one more: `packages` (`libs/php`, the
+lychen/* bundles the test and production images bake in) and `phpstan-tools` (`tools/phpstan`,
+the one PHPStan toolset, which the APIs' lint runs in their dev or test image and the editor from
+its own; its composer files are inputs of `lint`, not a dependency, so a PHPStan bump reruns the
+lint and redeploys nothing). An API that needs something else puts its own `Dockerfile` at its
+root: `docker-buildx.sh` (`docker-build`, `docker-push`, `ci-test-image`) then takes it instead
+of the shared one, and the API drops `dockerfile` from its `compose.override.yml`. The frontends
+tagged `docker` follow the same rule with `libs/docker/frontend/Dockerfile` (`SHARED_DOCKERFILE`
+in `frontend-docker.yml`), which copies its entrypoint from its own directory, passed by
+`docker-buildx.sh` as the `docker-frontend` build context.
 
 Caddy follows the same rule (`libs/caddy/README.md`): one Caddyfile per kind of project
 (`libs/caddy/pwa`, `ssg`, `symfony`), passed to the image build as its `caddy-config` context
@@ -210,7 +216,7 @@ on a task that runs PHPUnit in CI outside the QG's test matrix.
 
 /tools             # Repository tooling
   /workspace-checks # Repository-wide checks (moon project, run by the QG Lint job)
-  /phpstan         # The PHPStan image (.moon/scripts/phpstan.sh)
+  /phpstan         # The one PHPStan toolset: the APIs' lint and the editor's image (.moon/scripts/phpstan.sh)
 
 /.moon             # Moonrepo configuration
   workspace.yml    # Workspace constraints, VCS hooks

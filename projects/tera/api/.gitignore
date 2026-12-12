@@ -31,11 +31,9 @@ docker-compose.override.yml
 ###< phpunit/phpunit ###
 
 /log/
-/tools/vendor
 
 .php-cs-fixer.cache
 
-/packages
 .cache
 .yarn
 

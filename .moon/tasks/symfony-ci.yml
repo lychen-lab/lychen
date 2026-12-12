@@ -29,15 +29,13 @@ tasks:
       internal: true
       runInCI: only
   ci-test-image:
-    # The test image (sources, dev vendors and tools/ baked in), loaded as
+    # The test image (sources, dev vendors and PHPStan baked in), loaded as
     # `<project>:latest`: the image compose.yml resolves the api service to when
     # IMAGES_PREFIX and IMAGE_TAG are unset. Each CI job builds it from the
     # registry caches: the test stage's own, and the production one for the
     # shared base stage. Exporting the cache needs packages:write, so a job
     # without it still builds.
     command: bash $workspaceRoot/.moon/scripts/docker-buildx.sh $projectRoot --target frankenphp_test --load --tag $project:latest --cache-from type=registry,ref=${TEST_IMAGE_NAME}:buildcache --cache-from type=registry,ref=${IMAGE_NAME}:buildcache --cache-to type=registry,ref=${TEST_IMAGE_NAME}:buildcache,mode=max,ignore-error=true
-    deps:
-      - copy-packages
     env:
       IMAGE_NAME: ghcr.io/lychen-lab/lychen/$project
       TEST_IMAGE_NAME: ghcr.io/lychen-lab/lychen/test/$project
@@ -52,10 +50,6 @@ tasks:
     deps: &image-and-db
       - ci-test-image
       - ci-create-db
-  install-tools:
-    # The test image already has tools/.
-    options:
-      runInCI: skip
   lint:
     deps:
       - ci-test-image

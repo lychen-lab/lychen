@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # PHPStan for the whole monorepo, from its own image (tools/phpstan/Dockerfile:
-# the official PHP image with PHPStan, its extensions and Rector installed). It
-# needs Docker, not PHP on the host nor the API's container, as php-cs-fixer
+# the official PHP image with PHPStan and its extensions installed). It needs
+# Docker, not PHP on the host nor the API's container, as php-cs-fixer
 # (.moon/scripts/php-cs-fixer.sh). Every API has its own phpstan.dist.neon and
 # baseline, which also cover the shared PHP libraries (a library has no config
 # of its own: one API's analyses it, see CLAUDE.md). The editor
 # (sanderronde.phpstan-vscode) runs this script with an absolute -c from the
-# workspace's root; the moon lint tasks run the same config with the PHPStan of
-# the API's container (tools/). Takes the arguments of phpstan itself.
+# workspace's root. The APIs' moon lint runs the same tools (tools/phpstan) in
+# the API's container instead (.moon/tasks/tag-symfony.yml), where the CI has
+# its vendor/. Takes the arguments of phpstan itself.
 #
 # The image is built on first use, and again when tools/phpstan changes (its tag
 # is a hash of the Dockerfile and composer.lock), replacing the previous build.
@@ -116,8 +117,8 @@ if [[ -f composer.json ]]; then
     exit 1
   fi
   # The path packages: in the container, /packages, libs/php mounted in
-  # development (compose.yml), a copy baked into the test and production
-  # images (copy-packages). Installed as links (symlink: true in
+  # development (compose.override.yml), baked into the test and production
+  # images (the packages build context). Installed as links (symlink: true in
   # .moon/toolchains.yml, written into every composer.json by moon's composer
   # toolchain: a library change is live in the API), vendor/ points to
   # ../packages, a folder of the container only: the host gets it too, next to

@@ -47,15 +47,13 @@ services:
   seed:
     build:
       context: .
-      # The Dockerfile of every API (libs/docker/symfony): drop dockerfile and
-      # the docker-symfony context for a Dockerfile of the API's own, at its
-      # root. That context is never used: it only lets compose (bake) read a
-      # Dockerfile from outside the build context. caddy-config holds the
-      # Caddyfiles of every API, which the Dockerfile copies (libs/caddy).
+      # The Dockerfile of every API (libs/docker/symfony) and the named build
+      # contexts its dev stage copies from, as in compose.override.yml.
       dockerfile: ../../../libs/docker/symfony/Dockerfile
       additional_contexts:
         caddy-config: ../../../libs/caddy/symfony
         docker-symfony: ../../../libs/docker/symfony
+        phpstan-tools: ../../../tools/phpstan
       target: frankenphp_dev
     command: php -d memory_limit=-1 bin/console foundry:load-fixtures load --append --no-debug
     depends_on:
@@ -72,15 +70,14 @@ services:
   api:
     build:
       context: .
-      # The Dockerfile of every API (libs/docker/symfony): drop dockerfile and
-      # the docker-symfony context for a Dockerfile of the API's own, at its
-      # root. That context is never used: it only lets compose (bake) read a
-      # Dockerfile from outside the build context. caddy-config holds the
-      # Caddyfiles of every API, which the Dockerfile copies (libs/caddy).
+      # The Dockerfile of every API (libs/docker/symfony) and the named build
+      # contexts its production stage copies from (see its header), the
+      # lychen/* bundles (packages) included.
       dockerfile: ../../../libs/docker/symfony/Dockerfile
       additional_contexts:
         caddy-config: ../../../libs/caddy/symfony
         docker-symfony: ../../../libs/docker/symfony
+        packages: ../../../libs/php
       target: frankenphp_prod
     depends_on:
       redis:
