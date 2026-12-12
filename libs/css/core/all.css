@@ -1,5 +1,10 @@
 @import 'tailwindcss';
-@source "../../../libs/";
+/* Every frontend imports this file: Tailwind scans its own sources and the frontend libraries',
+   not the rest of libs/ (PHP, Docker, Caddy, assets) nor the diagrams.net XML, whose words
+   would add utilities that no page uses. */
+@source "../../../libs/vue/";
+@source "../../../libs/typescript/";
+@source not "../../../libs/vue/drawio/diagrams/";
 
 @import './colors.css';
 @import './gradients.css';

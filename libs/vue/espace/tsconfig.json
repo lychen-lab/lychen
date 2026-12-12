@@ -3,6 +3,9 @@
   "include": ["**/*"],
   "references": [
     {
+      "path": "../../typescript/front-model-business"
+    },
+    {
       "path": "../components-core"
     },
     {
@@ -13,6 +16,6 @@
     }
   ],
   "compilerOptions": {
-    "outDir": "../../../.moon/cache/types/libs/vue/components-business"
+    "outDir": "../../../.moon/cache/types/libs/vue/espace"
   }
 }

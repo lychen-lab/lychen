@@ -11,3 +11,6 @@ language: typescript
 layer: library
 # Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
 stack: frontend
+# Its own layer (.moon/workspace.yml): its tests depend on an SDK, which foundation may not.
+tags:
+  - api-client

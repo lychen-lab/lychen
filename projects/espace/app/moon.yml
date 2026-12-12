@@ -6,8 +6,8 @@ dependsOn:
   - typescript-front-model-business
   - vite-pwa
   - vue-color-scheme
-  - vue-components-business
   - vue-components-core
+  - vue-espace
   - vue-espace-api
   - vue-i18n
   - vue-icons

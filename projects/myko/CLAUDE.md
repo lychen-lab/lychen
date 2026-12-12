@@ -164,7 +164,7 @@ in Flora.
 - Every string in `fr-FR` (default) and `en-US`, in the view's `i18n/` folder, as in Espace. Each
   `en-US` file is typed from its `fr-FR` (`satisfies typeof frFr`), so a missing key fails the
   type check.
-- Reuse `components-core`, `components-business` and `components-app` before writing a component.
+- Reuse `components-core` and `components-app` before writing a component.
   Myko-specific components go in `libs/vue/myko`.
 - Quick entries (journal, harvest, inoculation, transitions) open in a bottom sheet: three taps at
   most for a common entry.

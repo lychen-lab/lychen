@@ -31,11 +31,11 @@
       >
         <RouterLink
           v-for="request in requests"
-          :key="request.uuid"
-          :to="{ name: ROUTE_LAND_REQUEST.name, params: { uuid: request.uuid } }"
+          :key="request.id"
+          :to="{ name: ROUTE_LAND_REQUEST.name, params: { uuid: request.id } }"
         >
-          <Card
-            v-bind="request"
+          <LandRequestCard
+            :request="request"
             class="w-full max-w-full! min-w-0!"
           />
         </RouterLink>
@@ -56,12 +56,11 @@ import { keepPreviousData } from '@tanstack/vue-query';
 import { AREA_REQUEST_STATE } from '@lychen/typescript-front-model-business/area/AreaRequest';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { useGetAreaRequests } from '@lychen/vue-espace-api/endpoint/area-request/get-area-requests';
-import { Card } from '@lychen/vue-components-business/land-request/card';
+import LandRequestCard from '@lychen/vue-espace/components/land-request-card/LandRequestCard.vue';
 import CollectionFilters from '@/components/CollectionFilters.vue';
 import CollectionPagination from '@/components/CollectionPagination.vue';
 import QueryState from '@/components/QueryState.vue';
 import { useCollectionFilters } from '@/composables/useCollectionFilters';
-import { toLandRequestCard } from '@/helpers/cards';
 import { ROUTE_LAND_REQUEST } from '@/views/land-request';
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
 
@@ -77,7 +76,7 @@ const { data, isPending, isError, isPlaceholderData, refetch } = useGetAreaReque
   { placeholderData: keepPreviousData },
 );
 
-const requests = computed(() => data.value?.member.map(toLandRequestCard) ?? []);
+const requests = computed(() => data.value?.member ?? []);
 const totalItems = computed(() => data.value?.totalItems ?? 0);
 
 async function goToPage(page: number) {

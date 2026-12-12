@@ -22,3 +22,9 @@ variables:
     prompt: 'Library name ? (without vue-)'
     required: true
     type: 'string'
+  tag:
+    default: 'domain'
+    order: 3
+    prompt: 'Its layer (CLAUDE.md, "Component layers"), which .moon/workspace.yml constrains?'
+    type: 'enum'
+    values: ['foundation', 'ui-core', 'ui-shared', 'ui-website', 'api-front', 'domain']
