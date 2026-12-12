@@ -20,6 +20,8 @@ export default defineConfig([
       '*.snap',
       '**/build/**',
       '**/dist/**',
+      // vite-ssg's scratch directory, which a build creates and deletes while a lint may walk it.
+      '**/.vite-ssg-temp/**',
       '**/.nuxt/**',
       '**/cache/**',
       '.github',

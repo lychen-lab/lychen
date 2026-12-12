@@ -152,7 +152,8 @@ apart from forwarding the API's Symfony variables (end of step 3).
 
 ### Ready in the repository
 
-- **Images**: `moon myko-api:docker-push` and `moon myko-app:docker-push` push
+- **Images**: `moon myko-api:docker-push` and `moon myko-app:docker-push`, with `IMAGE_PUSH=true`
+  as only Deploy | Staging sets it (`.github/workflows/deploy.yml`), push
   `ghcr.io/lychen-lab/lychen/myko-api:<tag>` (the production stage of `libs/docker/symfony`) and
   `ghcr.io/lychen-lab/lychen/myko-app:<tag>` (Caddy serving `dist/`, `libs/docker/frontend`). Both
   serve the commit they were built from at `/version.txt`, which the staging pipeline polls to check

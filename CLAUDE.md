@@ -89,6 +89,14 @@ reruns the typecheck and lint of every frontend above it. `test` reruns for its 
 dependencies only. The fixers (`lint-fix`, `format-fix`) keep the project's own files, so the
 pre-commit hook never rewrites the projects that use a library.
 
+A PWA or SSG frontend's `build` follows the same chain (`tag-pwa.yml`, `tag-ssg.yml`: its own
+files, `project://^`, `^:changed`, and its asset libraries through `assets-sync`), and the QG's
+Build job runs with the Lint job's flags: a library change rebuilds, and checks the image of,
+only the frontends that use it. The build is never cached: moon leaves a dependency that has no
+outputs (`changed`, `assets-sync`) out of a task's hash unless the dependency sets
+`cacheStrategy: hash`, which every `changed`, `assets-sync` and asset link would need, and one
+left without it would silently serve a stale build. CI keeps no cache, and a build takes seconds.
+
 Every Symfony API is built from one Dockerfile, `libs/docker/symfony/Dockerfile` (dev, test and
 production stages), with its own directory as the build context. What the APIs share comes from
 named build contexts, which `.moon/scripts/docker-buildx.sh` passes and the API's compose files

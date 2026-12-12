@@ -49,9 +49,9 @@ jobs:
             # for it, even for the first level: --include-relations makes a
             # task affected through its dependencies' tasks, --downstream deep
             # adds the lint of the projects above. Without them, only the
-            # direct dependencies count (project://^). The other jobs have no
-            # such chain: a frontend's test reruns for its direct dependencies
-            # only.
+            # direct dependencies count (project://^). Build has the same chain;
+            # Format, Audit and the tests have none: a frontend's test reruns
+            # for its direct dependencies only.
             flags: '--include-relations --downstream deep'
           - name: Format
             tasks: ':format'
@@ -61,6 +61,13 @@ jobs:
           # its output is reused instead of built twice.
           - name: Build
             tasks: ':build :docker-build'
+            # The Lint job's flags, for the same chain: a frontend's build
+            # depends on ^:changed (.moon/tasks/tag-pwa.yml, tag-ssg.yml), so a
+            # change to a library reruns the build and the image of every
+            # frontend that uses it, directly or through other libraries, and
+            # of no other. moon ci also runs docker-push, a dependent of build:
+            # it pushes nothing here (IMAGE_PUSH, .moon/scripts/docker-buildx.sh).
+            flags: '--include-relations --downstream deep'
     steps:
       - uses: 'actions/checkout@v4'
         with:

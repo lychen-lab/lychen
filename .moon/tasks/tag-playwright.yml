@@ -36,8 +36,9 @@ tasks:
     # The suite's own files, plus the app it drives and what the app is built
     # from, so that `moon ci :test-e2e` selects it when one of them changes.
     # project://^ only covers the direct dependencies (the app), hence the
-    # libraries the app is built from, as in tag-pwa.yml's build. The root
-    # package.json too: the suite starts the app through Yarn.
+    # library folders: the Tests job runs moon ci without the ^:changed chain
+    # the app's build follows (tag-pwa.yml). The root package.json too: the
+    # suite starts the app through Yarn.
     inputs:
     - '**/*'
     - /libs/assets/**/*

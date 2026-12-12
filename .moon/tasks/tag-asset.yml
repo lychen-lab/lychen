@@ -20,16 +20,15 @@ tasks:
     options:
       cache: false
   build:
+    # A change to an asset library reruns the build of the frontends that link
+    # it, and only theirs: moon ci follows these deps (assets-sync, then the
+    # library's create-symlink-on-*, whose inputs are its files) with
+    # --include-relations --downstream deep, as the QG's Build job runs. Deploys
+    # follow the affected projects, which the same deps keep exact. The build is
+    # not cached (tag-pwa.yml, tag-ssg.yml): by default, its hash follows neither
+    # the links nor these deps.
     deps:
     - assets-sync
-    # The links in public/ are not followed by the hash, and a dependency's hash
-    # does not reach this task's: the asset libraries' files are inputs. All of
-    # them, not only those the project links: a change to one library reruns the
-    # build of every asset frontend, but no per-project list can go stale when a
-    # link is added. Deploys follow the affected projects, which the assets-sync
-    # deps keep exact.
-    inputs:
-    - /libs/assets/**/*
   dev:
     deps:
     - assets-sync
