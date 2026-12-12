@@ -88,10 +88,7 @@ import type { LandMemberInvitationJsonld } from '@lychen/typescript-tera-api-sdk
 import { defineAsyncComponent } from 'vue';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { TRANSLATION_KEY, messages } from './i18n';
-import {
-  TRANSLATION_KEY as LAND_MEMBER_INVITATION_TRANSLATION_KEY,
-  messages as messagesLandMemberInvitations,
-} from '@lychen/i18n-tera/land-member-invitation';
+import { useLandMemberInvitationLabels } from '@lychen/vue-tera/composables/use-land-member-invitation-labels/useLandMemberInvitationLabels';
 import { useMutation } from '@tanstack/vue-query';
 import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
 import { toast } from '@lychen/vue-components-core/toast';
@@ -118,11 +115,7 @@ const { variant = VARIANT.Settings, landMemberInvitation } = defineProps<{
 
 const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
 
-const { t: tLandMemberInvitation } = useI18nExtended({
-  messages: messagesLandMemberInvitations,
-  rootKey: LAND_MEMBER_INVITATION_TRANSLATION_KEY,
-  prefixed: true,
-});
+const { t: tLandMemberInvitation } = useLandMemberInvitationLabels();
 
 const { api } = useTeraApi();
 const { emit: emitAccept } = useEventBus(landMemberInvitationAcceptSucceededEvent);

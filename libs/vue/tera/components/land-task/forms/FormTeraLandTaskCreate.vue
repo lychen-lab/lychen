@@ -18,13 +18,12 @@
 import { toast } from '@lychen/vue-components-core/toast/use-toast';
 import Button from '@lychen/vue-components-core/button/Button.vue';
 import { Form } from '@lychen/vue-components-core/form';
-import { messages, TRANSLATION_KEY } from '@lychen/i18n-tera/land-task';
+import { useLandTaskLabels } from '@lychen/vue-tera/composables/use-land-task-labels/useLandTaskLabels';
 
 import { useForm } from '@tanstack/vue-form';
 
 import { useMutation } from '@tanstack/vue-query';
 import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
-import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { useEventBus } from '@vueuse/core';
 import FormFieldTeraLandTaskTitle from './fields/FormFieldTeraLandTaskTitle.vue';
 import type {
@@ -35,7 +34,7 @@ import { EVENT_landTaskPostSucceeded } from '@lychen/vue-tera/events/LandTaskEve
 
 const { land } = defineProps<{ land: LandJsonld }>();
 
-const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
+const { t } = useLandTaskLabels();
 
 // The land is the form's own, not a field.
 type FormType = Omit<ApiLandTasksPostData['body'], 'land'>;

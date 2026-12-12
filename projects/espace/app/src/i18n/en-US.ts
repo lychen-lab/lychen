@@ -1,3 +1,5 @@
+import type frFr from './fr-FR';
+
 export default {
   navigation: {
     home: 'Home',
@@ -46,4 +48,4 @@ export default {
   },
   back: 'Back',
   image_alt: 'Generic illustration: no photo is available',
-};
+} satisfies typeof frFr;

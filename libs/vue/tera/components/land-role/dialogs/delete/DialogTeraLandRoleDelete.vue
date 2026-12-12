@@ -21,10 +21,7 @@
 <script lang="ts" setup>
 import Button from '@lychen/vue-components-core/button/Button.vue';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import {
-  messages as landRoleMessages,
-  TRANSLATION_KEY as LAND_ROLE_TRANSLATION_KEY,
-} from '@lychen/i18n-tera/land-role';
+import { useLandRoleLabels } from '@lychen/vue-tera/composables/use-land-role-labels/useLandRoleLabels';
 import { messages, TRANSLATION_KEY } from './i18n';
 import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
 import { useMutation } from '@tanstack/vue-query';
@@ -34,11 +31,7 @@ import { landRoleDeleteSucceededEvent } from '@lychen/vue-tera/events/LandRoleEv
 import DialogWithCancelButton from '@lychen/vue-components-app/dialogs/with-cancel-button/DialogWithCancelButton.vue';
 import type { LandRoleJsonld } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
 
-const { t: tLandRole } = useI18nExtended({
-  messages: landRoleMessages,
-  rootKey: LAND_ROLE_TRANSLATION_KEY,
-  prefixed: true,
-});
+const { t: tLandRole } = useLandRoleLabels();
 
 const { t: t } = useI18nExtended({
   messages,

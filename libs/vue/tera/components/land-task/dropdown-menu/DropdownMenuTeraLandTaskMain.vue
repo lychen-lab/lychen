@@ -50,11 +50,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@lychen/vue-components-core/dropdown-menu';
-import {
-  messages as landTaskMessages,
-  TRANSLATION_KEY as LAND_TASK_TRANSLATION_KEY,
-} from '@lychen/i18n-tera/land-task';
-import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
+import { useLandTaskLabels } from '@lychen/vue-tera/composables/use-land-task-labels/useLandTaskLabels';
 import { defineAsyncComponent, computed, ref } from 'vue';
 import IconHash from '@lychen/vue-icons/IconHash.vue';
 import IconClipboardCopy from '@lychen/vue-icons/IconClipboardCopy.vue';
@@ -74,11 +70,7 @@ const { copy, isSupported } = useClipboard();
 
 const { landTask } = defineProps<{ landTask: LandTaskJsonld }>();
 
-const { t: tLandTask } = useI18nExtended({
-  messages: landTaskMessages,
-  rootKey: LAND_TASK_TRANSLATION_KEY,
-  prefixed: true,
-});
+const { t: tLandTask } = useLandTaskLabels();
 
 const openDeleteDialog = ref(false);
 </script>
