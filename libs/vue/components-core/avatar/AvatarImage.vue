@@ -1,7 +1,7 @@
 <template>
   <AvatarImage
     v-bind="props"
-    class="h-full w-full object-cover"
+    class="size-full object-cover"
   >
     <slot />
   </AvatarImage>

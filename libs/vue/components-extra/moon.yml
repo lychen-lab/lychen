@@ -1,6 +1,8 @@
 dependsOn:
-- typescript-utils
-- vue-components-core
+  - typescript-utils
+  - vue-components-core
 id: vue-components-extra
 language: typescript
 layer: library
+# Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
+stack: frontend

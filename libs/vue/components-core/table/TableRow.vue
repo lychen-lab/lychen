@@ -2,7 +2,7 @@
   <tr
     :class="
       cn(
-        'border-b transition-colors hover:bg-on-surface/10 data-[state=selected]:bg-primary-container/50 border-on-surface/15 data-[state=selected]:border-primary-container/80',
+        'border-b border-on-surface/15 transition-colors hover:bg-on-surface/10 data-[state=selected]:border-primary-container/80 data-[state=selected]:bg-primary-container/50',
         props.class,
       )
     "

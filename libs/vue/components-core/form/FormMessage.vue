@@ -2,7 +2,7 @@
   <p
     v-if="error"
     :id="formMessageId"
-    class="text-negative text-sm font-medium"
+    class="text-sm font-medium text-negative"
   >
     {{ error }}
   </p>
