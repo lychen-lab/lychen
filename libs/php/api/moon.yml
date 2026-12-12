@@ -1,3 +1,8 @@
+# The resources build on the Doctrine model: the entities they link by uuid fulfill
+# lychen/model's UuidIdentifiedInterface, the contract UuidContract checks. The
+# composer toolchain writes the edge into composer.json as a `require`.
+dependsOn:
+  - lychen-php-model
 id: lychen-php-api
 language: php
 layer: library

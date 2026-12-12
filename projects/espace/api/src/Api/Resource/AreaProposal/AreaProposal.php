@@ -19,9 +19,8 @@ use App\Api\Resource\AreaProposal\Dto\AreaProposalPost;
 use App\Api\Resource\AreaProposal\Dto\AreaProposalReject;
 use App\Api\State\DraftContentProcessor;
 use App\Api\Trait\ActivitiesAsStringTrait;
-use App\Api\Trait\CreatedAtTrait;
 use App\Api\Trait\PlaceTrait;
-use App\Api\Trait\UuidIdentifierTrait;
+use App\Api\Trait\UninitializedUuidIdentifierProperty;
 use App\Api\Transform\PersonName;
 use App\Doctrine\Filter\MineFilter;
 use App\Entity\AreaProposal as AreaProposalEntity;
@@ -31,6 +30,7 @@ use Lychen\Api\Output\WorkflowDiagram;
 use Lychen\Api\State\CountByProvider;
 use Lychen\Api\State\WorkflowDiagramProvider;
 use Lychen\Api\State\WorkflowTransitionProcessor;
+use Lychen\Api\Trait\CreatedAtProperty;
 use Symfony\Component\ObjectMapper\Attribute\Map;
 
 /**
@@ -153,8 +153,8 @@ use Symfony\Component\ObjectMapper\Attribute\Map;
 #[Map(source: AreaProposalEntity::class)]
 final class AreaProposal
 {
-    use UuidIdentifierTrait;
-    use CreatedAtTrait;
+    use UninitializedUuidIdentifierProperty;
+    use CreatedAtProperty;
     use PlaceTrait;
     use ActivitiesAsStringTrait;
 

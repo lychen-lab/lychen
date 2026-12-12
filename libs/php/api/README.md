@@ -7,14 +7,10 @@ written by uuid rather than by IRI.
 ## The uuid contract
 
 An entity linked by uuid needs an int id for the database, a mapped `uuid` field for the
-API, and the contract of `Interface\UuidIdentifiedInterface` (`getUuid(): Uuid`).
-
-lychen/api does not require lychen/model, and lychen/model does not require lychen/api:
-each declares its own, identical `UuidIdentifiedInterface`. `UuidContract` therefore checks
-the contract by its shape: an entity fulfills it when it implements this library's
-interface, or has a `getUuid()` returning a `Uuid`, whichever interface declares it. The
-entities built on lychen/model's `AbstractIdOrmAndUuidApiIdentified` fulfill it as they
-are.
+API, and lychen/model's `Lychen\UtilModel\Interface\UuidIdentifiedInterface`
+(`getUuid(): Uuid`), which `UuidContract` checks. lychen/api builds on lychen/model, the
+resources on the entities: the entities built on its `AbstractIdOrmAndUuidApiIdentified`
+fulfill the contract as they are.
 
 ## What it holds
 
@@ -29,9 +25,8 @@ are.
 | `State\WorkflowDefinitionProvider` | Exposes the places and transitions of the workflow of the entity behind a resource, the same for every item, as an `Output\WorkflowDefinition`. |
 | `State\WorkflowDiagramProvider` | Serves a resource's `/workflow_mermaid` operation: the Mermaid diagram of its entity's workflow, current places outlined (`Output\WorkflowDiagram`), the entity loaded like the resource's Get. |
 | `State\CountByProvider` | Counts the items of a resource's collection by the value of one field (a workflow place), under the list's filters and query extensions (`Output\Counts`): the subtotals of a list, without the list. |
-| `Trait\*` | Common properties of a resource class: `uuid` (identifier), `createdAt`, `updatedAt`, `code`, `state`. |
-| `Interface\UuidIdentifiedInterface` | The contract of an entity identified by uuid. |
-| `UuidContract` | Checks that contract by its shape (`isFulfilledBy()`), reads an entity's uuid (`uuidOf()`). |
+| `Trait\*Property` | Common properties of a resource class: `uuid` (identifier), `createdAt`, `updatedAt`, `code`, `state`. Named `*Property`, never like lychen/model's entity traits (`CreatedAtTrait`: a Doctrine column and its lifecycle callback). |
+| `UuidContract` | Checks the uuid contract (`isFulfilledBy()`), reads an entity's uuid (`uuidOf()`). |
 | `LychenApiBundle` | Registers the services, with the tags the validator factory and the object mapper need. |
 
 ## Usage
@@ -43,7 +38,7 @@ are.
 #[Map(source: SeedLotEntity::class)]
 final class SeedLot
 {
-    use UuidIdentifierTrait;
+    use UuidIdentifierProperty;
 
     #[Map(source: 'seedLibrary', transform: RelationToUuid::class)]
     public ?Uuid $seedLibrary = null;

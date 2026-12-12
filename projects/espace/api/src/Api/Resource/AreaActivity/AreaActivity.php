@@ -12,8 +12,8 @@ use ApiPlatform\Metadata\Post;
 use App\Api\Resource\AreaActivity\Dto\AreaActivityCollection;
 use App\Api\Resource\AreaActivity\Dto\AreaActivityPatch;
 use App\Api\Resource\AreaActivity\Dto\AreaActivityPost;
-use App\Api\Trait\CreatedAtTrait;
-use App\Api\Trait\UuidIdentifierTrait;
+use App\Api\Trait\UninitializedUuidIdentifierProperty;
+use Lychen\Api\Trait\CreatedAtProperty;
 
 #[ApiResource(
     stateOptions: new Options(entityClass: \App\Entity\AreaActivity::class)
@@ -27,6 +27,6 @@ use App\Api\Trait\UuidIdentifierTrait;
 #[Delete()]
 final class AreaActivity
 {
-    use UuidIdentifierTrait;
-    use CreatedAtTrait;
+    use UninitializedUuidIdentifierProperty;
+    use CreatedAtProperty;
 }

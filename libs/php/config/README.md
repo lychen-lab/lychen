@@ -56,7 +56,8 @@ in dev, test and prod.
   therefore declares its own chain, its providers first and `zitadel_user_provider`
   last, and points `firewalls.main.provider` at it, as
   `projects/tera/api/config/packages/security.php` does with `tera_users`.
-- **Its domain.** The `util_zitadel` user class, workflows, services.
+- **Its domain.** The `util_zitadel` user class (none in an API that keeps no user, as
+  flora: Zitadel's provider then gives a `ZitadelUser`, never stored), workflows, services.
 
 ## Writing a shared file
 
