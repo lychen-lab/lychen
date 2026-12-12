@@ -7,7 +7,6 @@ dependsOn:
   - vue-components-core
   - vue-components-extra
   - vue-components-website
-  - vue-drawio-tera
   - vue-i18n
   - vue-icons
   - vue-layouts

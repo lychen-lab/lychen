@@ -75,13 +75,7 @@
       "path": "./libs/vue/components-website"
     },
     {
-      "path": "./libs/vue/drawio/components"
-    },
-    {
-      "path": "./libs/vue/drawio/core"
-    },
-    {
-      "path": "./libs/vue/drawio/tera"
+      "path": "./libs/vue/drawio"
     },
     {
       "path": "./libs/vue/espace-api"
