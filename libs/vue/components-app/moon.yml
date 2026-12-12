@@ -1,9 +1,11 @@
 dependsOn:
-- typescript-utils
-- vue-color-scheme
-- vue-components-core
-- vue-i18n
-- vue-icons
+  - typescript-utils
+  - vue-color-scheme
+  - vue-components-core
+  - vue-i18n
+  - vue-icons
 id: vue-components-app
 language: typescript
 layer: library
+# Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
+stack: frontend

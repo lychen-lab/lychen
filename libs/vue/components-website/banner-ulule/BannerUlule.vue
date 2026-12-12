@@ -9,7 +9,7 @@
       :color="['var(--color-primary)', 'var(--color-secondary)', 'var(--color-tertiary)']"
     >
       <div
-        class="bg-surface-container flex flex-col gap-4 rounded-lg p-6 md:grid md:grid-cols-[1fr_30%_20%]"
+        class="flex flex-col gap-4 rounded-lg bg-surface-container p-6 md:grid md:grid-cols-[1fr_30%_20%]"
       >
         <div class="flex flex-col items-center md:items-start">
           <TextGenerateEffect

@@ -1,7 +1,7 @@
 <template>
   <div
     ref="containerRef"
-    :class="cn('w-full h-full', props.class)"
+    :class="cn('size-full', props.class)"
   >
     <canvas
       ref="canvasRef"

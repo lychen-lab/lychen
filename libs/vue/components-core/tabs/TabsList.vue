@@ -3,7 +3,7 @@
     v-bind="delegatedProps"
     :class="
       cn(
-        'inline-flex items-center justify-center rounded-md bg-surface-container p-1 text-on-surface-container',
+        'text-on-surface-container inline-flex items-center justify-center rounded-md bg-surface-container p-1',
         props.class,
       )
     "

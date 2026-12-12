@@ -1,35 +1,35 @@
 <template>
   <div
-    class="bg-surface-container-low border-on-surface/5 flex max-w-[275px] min-w-[275px] flex-col rounded-3xl border-1 p-2 text-left"
+    class="flex max-w-[275px] min-w-[275px] flex-col rounded-3xl border border-on-surface/5 bg-surface-container-low p-2 text-left"
     :data-uuid="uuid"
     :class="clickable ? 'cursor-pointer hover:shadow-md' : 'cursor-default'"
   >
-    <div class="relative aspect-[1/1] overflow-hidden rounded-2xl">
+    <div class="relative aspect-square overflow-hidden rounded-2xl">
       <img
         :src="image"
         :alt="title"
-        class="h-full w-full object-cover"
+        class="size-full object-cover"
         loading="lazy"
         decoding="async"
       />
       <Button
         v-if="displayFavoriteButton"
-        class="bg-surface text-on-surface absolute top-2 right-2"
+        class="absolute top-2 right-2 bg-surface text-on-surface"
         icon-only
         size="xs"
         @click.stop.prevent="emit('favorite')"
         ><template #icon
           ><IconHeart
             v-if="!isFavorite"
-            class="!size-3" /><IconHeartFilled
+            class="size-3!" /><IconHeartFilled
             v-else
-            class="!size-3 text-red-700" /></template
+            class="size-3! text-red-700" /></template
       ></Button>
       <div
         v-if="displayCity && city"
         class="absolute bottom-2 left-2 flex items-center gap-1 rounded-lg bg-lime-50 px-2 py-0.5 text-[0.8rem] text-lime-800"
       >
-        <IconMapPin class="!size-4" /> {{ city }}
+        <IconMapPin class="size-4!" /> {{ city }}
       </div>
     </div>
     <div class="flex grow flex-col justify-between gap-4 p-4">
@@ -39,12 +39,12 @@
       </div>
       <div class="flex items-center gap-4 text-xs">
         <div class="flex items-center gap-1">
-          <IconSquareDashed class="!size-4 text-lime-700 dark:text-lime-200" />{{
+          <IconSquareDashed class="size-4! text-lime-700 dark:text-lime-200" />{{
             n(surface, 'square-meter')
           }}
         </div>
         <div class="flex items-center gap-1">
-          <IconMountain class="!size-4 text-lime-700 dark:text-lime-200" />{{
+          <IconMountain class="size-4! text-lime-700 dark:text-lime-200" />{{
             n(altitude, 'meter')
           }}
         </div>

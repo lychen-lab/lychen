@@ -4,7 +4,7 @@
     :class="
       cn(
         'absolute right-1',
-        'size-7 bg-transparent p-0 opacity-50 hover:opacity-100 rounded-md cursor-pointer',
+        'size-7 cursor-pointer rounded-md bg-transparent p-0 opacity-50 hover:opacity-100',
         props.class,
       )
     "

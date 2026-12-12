@@ -1,7 +1,7 @@
 <template>
   <CalendarHeadCell
     data-slot="calendar-head-cell"
-    :class="cn('text-on-surface/60 rounded-md w-8 font-normal text-[0.8rem]', props.class)"
+    :class="cn('w-8 rounded-md text-[0.8rem] font-normal text-on-surface/60', props.class)"
     v-bind="forwardedProps"
   >
     <slot />

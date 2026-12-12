@@ -1,10 +1,10 @@
 <template>
   <TagsInputItemDelete
     v-bind="forwardedProps"
-    :class="cn('flex rounded bg-transparent mr-1 cursor-pointer', props.class)"
+    :class="cn('mr-1 flex cursor-pointer rounded bg-transparent', props.class)"
   >
     <slot>
-      <IconTimes class="h-4 w-4" />
+      <IconTimes class="size-4" />
     </slot>
   </TagsInputItemDelete>
 </template>

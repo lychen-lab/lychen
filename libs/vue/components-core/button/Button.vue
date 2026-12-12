@@ -2,8 +2,8 @@
   <button
     :class="
       cn(
-        'cursor-pointer inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-colors gap-2',
-        'disabled:opacity-50 disabled:cursor-not-allowed',
+        'inline-flex cursor-pointer items-center justify-center gap-2 text-sm font-medium whitespace-nowrap transition-colors',
+        'disabled:cursor-not-allowed disabled:opacity-50',
         PRESETS.FocusOutline,
         VARIANT_VALUES[variant],
         SIZE_VALUES[size],

@@ -3,13 +3,13 @@
     v-bind="forwardedProps"
     :class="
       cn(
-        'peer cursor-pointer aspect-square h-4 w-4 rounded-full border border-on-surface/50 text-primary focus:outline-none disabled:cursor-not-allowed disabled:opacity-50',
+        'peer aspect-square size-4 cursor-pointer rounded-full border border-on-surface/50 text-primary focus:outline-none disabled:cursor-not-allowed disabled:opacity-50',
         props.class,
       )
     "
   >
     <RadioGroupIndicator class="flex items-center justify-center">
-      <IconCheck class="h-2.5 w-2.5 fill-current text-current" />
+      <IconCheck class="size-2.5 fill-current text-current" />
     </RadioGroupIndicator>
   </RadioGroupItem>
 </template>

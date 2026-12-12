@@ -1,5 +1,8 @@
 <template>
-  <NavigationMenuLink v-bind="forwarded" :class="cn('hover:bg-tertiary/10', props.class)">
+  <NavigationMenuLink
+    v-bind="forwarded"
+    :class="cn('hover:bg-tertiary/10', props.class)"
+  >
     <slot />
   </NavigationMenuLink>
 </template>

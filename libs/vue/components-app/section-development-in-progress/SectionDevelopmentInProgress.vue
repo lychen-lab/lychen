@@ -2,7 +2,7 @@
   <PatternBackground
     :direction="PATTERN_BACKGROUND_DIRECTION.TopRight"
     :variant="PATTERN_BACKGROUND_VARIANT.Grid"
-    class="bg-surface-container flex size-full flex-col items-center justify-center gap-4 rounded-3xl p-20"
+    class="flex size-full flex-col items-center justify-center gap-4 rounded-3xl bg-surface-container p-20"
   >
     <IconPickaxe
       size="2xl"
@@ -10,7 +10,7 @@
     />
     <div class="flex flex-col items-center justify-center">
       <BaseHeading class="text-warning">{{ title }}</BaseHeading>
-      <p class="text-warning text-sm opacity-70">En cours de développement</p>
+      <p class="text-sm text-warning opacity-70">En cours de développement</p>
     </div>
   </PatternBackground>
 </template>

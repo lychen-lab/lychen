@@ -1,11 +1,13 @@
 dependsOn:
-- typescript-utils
-- vue-icons
+  - typescript-utils
+  - vue-icons
 id: vue-components-core
 language: typescript
+layer: library
+# Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
+stack: frontend
 tasks:
   shadcn-add:
     command: 'npx shadcn-vue@latest add '
     options:
       interactive: true
-layer: library

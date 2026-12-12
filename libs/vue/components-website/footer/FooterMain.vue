@@ -71,7 +71,11 @@ interface Props {
   displayPronunciation?: boolean;
 }
 
-const { displayPronunciation = false } = defineProps<Props>();
+const {
+  legalMenus = undefined,
+  seoParagraph = undefined,
+  displayPronunciation = false,
+} = defineProps<Props>();
 
 const year = new Date().getFullYear();
 </script>

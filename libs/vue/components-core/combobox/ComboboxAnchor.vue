@@ -1,7 +1,7 @@
 <template>
   <ComboboxAnchor
     v-bind="forwarded"
-    :class="cn('w-[200px]', props.class)"
+    :class="cn('w-50', props.class)"
   >
     <slot />
   </ComboboxAnchor>
