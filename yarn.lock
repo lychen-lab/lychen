@@ -3184,7 +3184,6 @@ __metadata:
   resolution: "@lychen/vue-zitadel@workspace:libs/vue/zitadel"
   dependencies:
     "@zitadel/vue": "npm:^1.1.7"
-    oidc-client: "npm:^1.11.5"
     vue-oidc-client: "npm:^1.0.0-alpha.5"
   languageName: unknown
   linkType: soft
