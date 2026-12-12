@@ -4,6 +4,8 @@ dependsOn:
 id: typescript-espace-api-sdk
 language: typescript
 layer: library
+# Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
+stack: frontend
 tags:
   - api-sdk
 tasks:

@@ -184,7 +184,7 @@ on a task that runs PHPUnit in CI outside the QG's test matrix.
   /caddy/          # Shared Caddyfiles (pwa, ssg, symfony), see its README
   /docker/         # Shared Dockerfiles (frontend image, Symfony APIs' image)
 
-/templates         # `moon generate` templates (api-sdk, php-api-sdk, typescript-lib, vue-lib, php-api)
+/templates         # `moon generate` templates (api-sdk, php-api-sdk, typescript-lib, vue-lib); no API template (see Backend)
 
 /tools             # Repository tooling
   /workspace-checks # Repository-wide checks (moon project, run by the QG Lint job)
@@ -242,6 +242,12 @@ on a task that runs PHPUnit in CI outside the QG's test matrix.
   major: `moon <api>:db-upgrade`, see `docs/deployment.md`); Redis for cache
 - Each API project has its own `compose.yml` (Postgres + Redis) for local
   development; RabbitMQ, Mercure and mailpit are shared via the `lychen-network`
+- A new API has no generator: copy the newest one (`projects/myko/api`) and rename it (its moon
+  id, the compose `name:` and every other `myko` value), with host ports in
+  `compose.override.yml` that no other API uses. Keep its `symfony.lock`: without it, Composer's
+  Flex re-applies every recipe over the `.php` config. Its broker user comes from
+  `RABBITMQ_SERVICES` (`projects/common/rabbitmq`), its deploy from a `<PROJECT>_DOKPLOY_ID`
+  secret (`docs/deployment.md`)
 
 ### API SDKs
 

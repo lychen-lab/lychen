@@ -5,8 +5,15 @@ description: 'Scaffolds the initial structure for a Vue library'
 destination: 'libs/vue/[name]'
 title: 'Vue Library'
 variables:
+  description:
+    default: ''
+    order: 2
+    prompt: 'What is it for? (one line, the comment at the top of its moon.yml)'
+    required: true
+    type: 'string'
   name:
     default: ''
+    order: 1
     prompt: 'Library name ? (without vue-)'
     required: true
     type: 'string'
