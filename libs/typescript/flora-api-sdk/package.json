@@ -1,6 +1,9 @@
 {
   "name": "@lychen/typescript-flora-api-sdk",
   "type": "module",
+  "exports": {
+    "./generated/*": "./generated/*/index.ts"
+  },
   "devDependencies": {
     "@lychen/typescript-api-sdk-config": "workspace:*",
     "typescript": "^6.0.3"

@@ -1,6 +1,9 @@
 # The front's only access to tera-api: one Tanstack Query composable per endpoint, in
 # endpoint/<resource>/<endpoint>/ with its own mapping (mapToModel, mapToRequest)
 # between the SDK's types and the front's business model (libs/typescript/front-model-business).
+# package.json's `exports` also lists client/useTeraApi, for the components and pages that still
+# call the SDK (API_BOUNDARY_LEGACY in eslint.config.js): the api-boundary-legacy workspace check
+# fails once none of them imports it, so it goes with the last.
 dependsOn:
   - typescript-api-client
   - typescript-api-mapping

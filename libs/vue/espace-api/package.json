@@ -1,6 +1,10 @@
 {
   "name": "@lychen/vue-espace-api",
   "type": "module",
+  "exports": {
+    "./endpoint/*": "./endpoint/*/index.ts",
+    "./mercure/*": "./mercure/*.ts"
+  },
   "dependencies": {
     "@lychen/typescript-api-client": "workspace:*",
     "@lychen/typescript-api-mapping": "workspace:*",

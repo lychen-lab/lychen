@@ -1,6 +1,10 @@
 {
   "name": "@lychen/vue-myko-api",
   "type": "module",
+  "exports": {
+    "./composables/*": "./composables/*.ts",
+    "./endpoint/*": "./endpoint/*/index.ts"
+  },
   "dependencies": {
     "@lychen/typescript-api-client": "workspace:*",
     "@lychen/typescript-api-mapping": "workspace:*",
