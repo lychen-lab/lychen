@@ -9,7 +9,7 @@ constraints:
   tagRelationships:
     # Framework-free libraries, the icons and UI-free infrastructure: css-core, the
     # typescript-* libraries but the SDKs, their client and api-sdk-config, vue-icons, vue-i18n,
-    # vue-unhead-composables, vue-router-configs, vue-zitadel and vue-api-query.
+    # vue-unhead, vue-router, vue-zitadel and vue-api-query.
     foundation: [foundation]
     ui-core: [foundation]
     ui-shared: [foundation, ui-core]

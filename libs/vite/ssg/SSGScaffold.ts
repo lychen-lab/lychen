@@ -3,7 +3,7 @@ import { ViteSSG } from 'vite-ssg';
 import { type RouteRecordRaw } from 'vue-router';
 import { useTrans } from '@lychen/vue-i18n/composables/useTrans';
 import { createI18n } from '@lychen/vue-i18n/configs/createI18n';
-import { buildConfigObject } from '@lychen/vue-router-configs/DefaultConfig';
+import { buildConfigObject } from '@lychen/vue-router/DefaultConfig';
 import { useRouteMiddleware } from '@lychen/vue-i18n/composables/useRouteMiddleware';
 import { AVAILABLE_LOCALES } from '@lychen/vue-i18n/configs/Default';
 

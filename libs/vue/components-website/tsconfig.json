@@ -30,7 +30,7 @@
       "path": "../icons"
     },
     {
-      "path": "../unhead/composables"
+      "path": "../unhead"
     }
   ],
   "compilerOptions": {

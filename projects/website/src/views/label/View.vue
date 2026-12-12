@@ -376,7 +376,7 @@ import Container from '@lychen/vue-components-website/container/Container.vue';
 import Title from '@lychen/vue-components-website/title/Title.vue';
 import Paragraph from '@lychen/vue-components-website/paragraph/Paragraph.vue';
 import Button from '@lychen/vue-components-core/button/Button.vue';
-import { useExtendedHead } from '@lychen/vue-unhead-composables/useExtendedHead';
+import { useExtendedHead } from '@lychen/vue-unhead/useExtendedHead';
 import { useWebPageSchema } from '@/composables/useWebPageSchema';
 import { ROUTE_MISSION } from '@/views/mission';
 import IconSprout from '@lychen/vue-icons/IconSprout.vue';

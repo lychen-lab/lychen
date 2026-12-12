@@ -1,5 +1,5 @@
 {
-  "name": "@lychen/vue-unhead-composables",
+  "name": "@lychen/vue-unhead",
   "private": true,
   "dependencies": {
     "@lychen/vue-i18n": "workspace:*",

@@ -16,7 +16,7 @@ dependsOn:
   - vue-icons
   - vue-layouts
   - vue-sustainable-development-goals
-  - vue-unhead-composables
+  - vue-unhead
 id: website
 language: typescript
 layer: application

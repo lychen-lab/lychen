@@ -60,8 +60,8 @@ import IconClock from '@lychen/vue-icons/IconClock.vue';
 import IconUser from '@lychen/vue-icons/IconUser.vue';
 import IconMapPin from '@lychen/vue-icons/IconMapPin.vue';
 import TeraLandProposalSharingConditions from '../../common/sharing-conditions-icons/TeraLandProposalSharingConditions.vue';
-import { type LandInteractionMode } from '@lychen/typescript-tera-core/constants/LandInteractionMode';
-import type { LandSharingCondition } from '@lychen/typescript-tera-core/constants/LandSharingCondition';
+import { type LandInteractionMode } from '@lychen/typescript-tera/constants/LandInteractionMode';
+import type { LandSharingCondition } from '@lychen/typescript-tera/constants/LandSharingCondition';
 import { LAND_INTERACTION_MODE_ICON } from '@lychen/vue-tera/components/icons/IconLandInteractionMode';
 import { useCloseToExpire } from '@lychen/vue-tera/composables/use-close-to-expire';
 
