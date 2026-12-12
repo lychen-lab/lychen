@@ -1,6 +1,6 @@
 <template>
   <div
-    class="active:bg-surface-container-highest flex flex-row items-center justify-between gap-4 p-4"
+    class="flex flex-row items-center justify-between gap-4 p-4 active:bg-surface-container-highest"
   >
     <div class="flex flex-col gap-1 overflow-hidden">
       <span class="truncate text-sm font-bold">{{ landTask.title }} </span>
@@ -33,8 +33,7 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
 
-import { messages, TRANSLATION_KEY } from '@lychen/i18n-tera/land';
-import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
+import { useLandLabels } from '@lychen/vue-tera/composables/use-land-labels/useLandLabels';
 import type { Variant } from '.';
 import BadgeTeraLandTaskState from '../badges/state/BadgeTeraLandTaskState.vue';
 import type { LandTaskJsonld } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
@@ -45,7 +44,7 @@ const { landTask, noState = false } = defineProps<{
   variant?: Variant;
 }>();
 
-const { d } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
+const { d } = useLandLabels();
 
 const overdue = computed<boolean>(() => {
   if (!landTask.dueDate) return false;

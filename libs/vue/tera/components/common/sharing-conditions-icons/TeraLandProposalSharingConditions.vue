@@ -7,7 +7,7 @@
     <div
       v-for="(condition, index) in [...sharingConditions].sort((a, b) => a.localeCompare(b))"
       :key="condition"
-      class="bg-surface-container-highest flex items-center gap-2 self-start rounded-2xl p-2"
+      class="flex items-center gap-2 self-start rounded-2xl bg-surface-container-highest p-2"
       :class="`z-${index} ${iconsBorderClass} ${display === DISPLAY.Horizontal ? '-ml-2' : ''}`"
       :style="{
         background: `oklch(from var(--color-surface-container-highest) l calc(c * ${index}) h)`,
@@ -22,8 +22,7 @@
 </template>
 
 <script lang="ts" setup>
-import { messages, TRANSLATION_KEY } from '@lychen/i18n-tera/land-proposal';
-import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
+import { useLandProposalLabels } from '@lychen/vue-tera/composables/use-land-proposal-labels/useLandProposalLabels';
 import { type Display, DISPLAY } from '.';
 import { type LandSharingCondition } from '@lychen/typescript-tera-core/constants/LandSharingCondition';
 import { LAND_SHARING_CONDITION_ICON } from '@lychen/vue-tera/components/icons/IconLandSharingCondition';
@@ -40,5 +39,5 @@ const {
   displayLabel?: boolean;
 }>();
 
-const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
+const { t } = useLandProposalLabels();
 </script>

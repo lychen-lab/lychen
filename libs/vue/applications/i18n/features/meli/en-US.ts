@@ -1,3 +1,5 @@
+import type frFr from './fr-FR';
+
 export default {
   beekeeper: {
     title: 'Beekeeper',
@@ -37,4 +39,4 @@ export default {
       },
     },
   },
-};
+} satisfies typeof frFr;

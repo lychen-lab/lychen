@@ -43,7 +43,6 @@ tasks:
     - '**/*'
     - /libs/assets/**/*
     - /libs/css/**/*
-    - /libs/i18n/**/*
     - /libs/typescript/**/*
     - /libs/vite/**/*
     - /libs/vue/**/*

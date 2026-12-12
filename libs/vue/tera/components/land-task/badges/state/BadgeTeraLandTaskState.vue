@@ -4,20 +4,19 @@
     class="uppercase"
   >
     <IconCircleDashed />
-    {{ t(state) }}
+    {{ t(`property.state.${state}`) }}
   </Badge>
 </template>
 
 <script lang="ts" setup>
-import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import { messages, TRANSLATION_KEY } from './i18n';
+import { useLandTaskLabels } from '@lychen/vue-tera/composables/use-land-task-labels/useLandTaskLabels';
 
 import Badge from '@lychen/vue-components-core/badge/Badge.vue';
 import IconCircleDashed from '@lychen/vue-icons/IconCircleDashed.vue';
 
 import { LandTaskState as State } from '@lychen/typescript-tera-api-sdk/enums';
 
-const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
+const { t } = useLandTaskLabels();
 defineProps<{ state: State }>();
 
 const classes = {

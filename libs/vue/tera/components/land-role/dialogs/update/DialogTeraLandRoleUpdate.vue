@@ -48,21 +48,14 @@ import {
   landRolePatchSucceededEvent,
 } from '@lychen/vue-tera/events/LandRoleEvents';
 import { ref } from 'vue';
-import {
-  messages as landRoleMessages,
-  TRANSLATION_KEY as LAND_ROLE_TRANSLATION_KEY,
-} from '@lychen/i18n-tera/land-role';
+import { useLandRoleLabels } from '@lychen/vue-tera/composables/use-land-role-labels/useLandRoleLabels';
 import Button from '@lychen/vue-components-core/button/Button.vue';
 import { Separator } from '@lychen/vue-components-core/separator';
 import DialogTeraLandRoleDelete from '../delete/DialogTeraLandRoleDelete.vue';
 import type { LandRoleJsonld } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
 
 const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
-const { t: tLandRole } = useI18nExtended({
-  messages: landRoleMessages,
-  rootKey: LAND_ROLE_TRANSLATION_KEY,
-  prefixed: true,
-});
+const { t: tLandRole } = useLandRoleLabels();
 
 const { landRole } = defineProps<{ landRole: LandRoleJsonld }>();
 

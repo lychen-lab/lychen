@@ -8,11 +8,10 @@
 </template>
 
 <script setup lang="ts">
-import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import { messages, TRANSLATION_KEY } from '@lychen/i18n-tera/land-member-invitation';
+import { useLandMemberInvitationLabels } from '@lychen/vue-tera/composables/use-land-member-invitation-labels/useLandMemberInvitationLabels';
 import { LandMemberInvitationState as State } from '@lychen/typescript-tera-api-sdk/enums';
 
-const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
+const { t } = useLandMemberInvitationLabels();
 defineProps<{ state: State }>();
 
 const classes = {

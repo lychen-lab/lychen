@@ -1,3 +1,5 @@
+import type frFr from './fr-FR';
+
 export default {
   citizen: {
     title: 'Citizen',
@@ -41,4 +43,4 @@ export default {
       },
     },
   },
-};
+} satisfies typeof frFr;

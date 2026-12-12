@@ -21,10 +21,7 @@
 <script lang="ts" setup>
 import Button from '@lychen/vue-components-core/button/Button.vue';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import {
-  messages as landMemberInvitationMessages,
-  TRANSLATION_KEY as LAND_MEMBER_INVITATION_TRANSLATION_KEY,
-} from '@lychen/i18n-tera/land-member-invitation';
+import { useLandMemberInvitationLabels } from '@lychen/vue-tera/composables/use-land-member-invitation-labels/useLandMemberInvitationLabels';
 import { messages, TRANSLATION_KEY } from './i18n';
 import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
 import { useMutation } from '@tanstack/vue-query';
@@ -34,11 +31,7 @@ import { landMemberInvitationDeleteSucceededEvent } from '@lychen/vue-tera/event
 import DialogWithCancelButton from '@lychen/vue-components-app/dialogs/with-cancel-button/DialogWithCancelButton.vue';
 import type { LandMemberInvitationJsonld } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
 
-const { t: tLandMemberInvitation } = useI18nExtended({
-  messages: landMemberInvitationMessages,
-  rootKey: LAND_MEMBER_INVITATION_TRANSLATION_KEY,
-  prefixed: true,
-});
+const { t: tLandMemberInvitation } = useLandMemberInvitationLabels();
 
 const { t: t } = useI18nExtended({
   messages,

@@ -51,10 +51,7 @@ import {
   landMemberPatchSucceededEvent,
 } from '@lychen/vue-tera/events/LandMemberEvents';
 import { ref } from 'vue';
-import {
-  messages as landMemberMessages,
-  TRANSLATION_KEY as LAND_MEMBER_TRANSLATION_KEY,
-} from '@lychen/i18n-tera/land-member';
+import { useLandMemberLabels } from '@lychen/vue-tera/composables/use-land-member-labels/useLandMemberLabels';
 import Button from '@lychen/vue-components-core/button/Button.vue';
 import { Separator } from '@lychen/vue-components-core/separator';
 import DialogTeraLandMemberDelete from '../delete/DialogTeraLandMemberDelete.vue';
@@ -64,11 +61,7 @@ import type {
 } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
 
 const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
-const { t: tLandMember } = useI18nExtended({
-  messages: landMemberMessages,
-  rootKey: LAND_MEMBER_TRANSLATION_KEY,
-  prefixed: true,
-});
+const { t: tLandMember } = useLandMemberLabels();
 
 const { landMember } = defineProps<{
   landMember: LandMemberJsonld;

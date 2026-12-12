@@ -77,8 +77,6 @@ const API_BOUNDARY_LEGACY = [
   'libs/vue/tera/components/land-role/forms/fields/FormFieldTeraLandRole.vue',
   'libs/vue/tera/components/land-role/forms/fields/index.ts',
   'libs/vue/tera/components/land-task/badges/state/BadgeTeraLandTaskState.vue',
-  'libs/vue/tera/components/land-task/badges/state/i18n/en-US.ts',
-  'libs/vue/tera/components/land-task/badges/state/i18n/fr-FR.ts',
   'libs/vue/tera/components/land-task/card/CardTeraLandTask.vue',
   'libs/vue/tera/components/land-task/data-table/DataTableTeraLandTask.vue',
   'libs/vue/tera/components/land-task/dialogs/create/DialogTeraLandTaskCreate.vue',

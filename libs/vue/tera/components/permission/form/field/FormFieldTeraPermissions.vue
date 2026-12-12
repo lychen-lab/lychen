@@ -33,7 +33,7 @@
               >
                 <TagsInputInput
                   placeholder="Permissions..."
-                  class="h-auto w-full min-w-[200px] border-none bg-transparent p-0 shadow-none focus-visible:ring-0"
+                  class="h-auto w-full min-w-50 border-none bg-transparent p-0 shadow-none focus-visible:ring-0"
                   @keydown.enter.prevent
                 />
               </ComboboxInput>
@@ -60,7 +60,7 @@
               {{ permission.label }}
 
               <ComboboxItemIndicator>
-                <IconCheck class="ml-auto h-4 w-4" />
+                <IconCheck class="ml-auto size-4" />
               </ComboboxItemIndicator>
             </ComboboxItem>
           </ComboboxGroup>
@@ -104,24 +104,16 @@ import {
   TagsInput,
   TagsInputInput,
 } from '@lychen/vue-components-core/tags-input';
-import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import { messages, TRANSLATION_KEY } from '@lychen/i18n-tera/permission';
-import {
-  messages as landRoleMessages,
-  TRANSLATION_KEY as LAND_ROLE_TRANSLATION_KEY,
-} from '@lychen/i18n-tera/land-role';
+import { usePermissionLabels } from '@lychen/vue-tera/composables/use-permission-labels/usePermissionLabels';
+import { useLandRoleLabels } from '@lychen/vue-tera/composables/use-land-role-labels/useLandRoleLabels';
 import Button from '@lychen/vue-components-core/button/Button.vue';
 
 import { LandRolePermission } from '@lychen/typescript-tera-api-sdk/enums';
 import IconCheck from '@lychen/vue-icons/IconCheck.vue';
 import IconShieldCheck from '@lychen/vue-icons/IconShieldCheck.vue';
 
-const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
-const { t: tLandRole } = useI18nExtended({
-  messages: landRoleMessages,
-  rootKey: LAND_ROLE_TRANSLATION_KEY,
-  prefixed: true,
-});
+const { t } = usePermissionLabels();
+const { t: tLandRole } = useLandRoleLabels();
 const allPermissions = Object.values(LandRolePermission);
 
 const permissionOptions = ref<{ label: string; value: string }[]>([]);

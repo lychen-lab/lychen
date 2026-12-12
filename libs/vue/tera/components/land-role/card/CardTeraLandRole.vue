@@ -15,7 +15,7 @@
         v-for="permission in landRole.permissions"
         :key="permission"
         :permission="permission"
-        class="bg-surface-container-high text-on-surface-container-high"
+        class="text-on-surface-container-high bg-surface-container-high"
       />
     </div>
   </Card>
@@ -23,12 +23,11 @@
 
 <script setup lang="ts">
 import Card from '@lychen/vue-components-core/card/Card.vue';
-import { messages, TRANSLATION_KEY } from '@lychen/i18n-tera/land-role';
-import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
+import { useLandRoleLabels } from '@lychen/vue-tera/composables/use-land-role-labels/useLandRoleLabels';
 import BadgeTeraPermission from '../../permission/badge/BadgeTeraPermission.vue';
 import type { LandRoleJsonld } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
 
-const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
+const { t } = useLandRoleLabels();
 
 defineProps<{ landRole: LandRoleJsonld }>();
 </script>

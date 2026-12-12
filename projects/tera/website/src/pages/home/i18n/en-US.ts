@@ -1,3 +1,5 @@
+import type frFr from './fr-FR';
+
 export default {
   meta: {
     title: 'Plan Your Crops and Connect with Tera',
@@ -14,4 +16,4 @@ export default {
       },
     },
   },
-};
+} satisfies typeof frFr;
