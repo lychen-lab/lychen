@@ -10,7 +10,7 @@ use App\Api\Resource\LandGreenhouseParameter\Dto\LandGreenhouseParameterPatch;
 use App\Api\Security\Subject;
 use App\Entity\LandGreenhouseParameter as LandGreenhouseParameterEntity;
 use App\Security\Voter\LandGreenhouseParameterVoter;
-use Lychen\Api\Trait\UuidIdentifierTrait;
+use Lychen\Api\Trait\UuidIdentifierProperty;
 use Lychen\Api\Transform\RelationToUuid;
 use Symfony\Component\ObjectMapper\Attribute\Map;
 use Symfony\Component\Uid\Uuid;
@@ -27,7 +27,7 @@ use Symfony\Component\Uid\Uuid;
 #[Map(source: LandGreenhouseParameterEntity::class)]
 final class LandGreenhouseParameter
 {
-    use UuidIdentifierTrait;
+    use UuidIdentifierProperty;
 
     #[Map(source: 'landGreenhouse', transform: RelationToUuid::class)]
     public ?Uuid $landGreenhouse = null;

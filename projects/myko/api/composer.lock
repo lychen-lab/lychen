@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e993e6ba1693b6552967cc59702516c0",
+    "content-hash": "9483ce038fb0cd8bd16a3ab01d711f64",
     "packages": [
         {
             "name": "api-platform/core",
@@ -303,179 +303,6 @@
             ],
             "time": "2026-10-29T09:13:34+00:00",
             "published-time": "2026-10-29T09:14:11+00:00"
-        },
-        {
-            "name": "doctrine/annotations",
-            "version": "2.0.2",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/doctrine/annotations.git",
-                "reference": "901c2ee5d26eb64ff43c47976e114bf00843acf7"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/doctrine/annotations/zipball/901c2ee5d26eb64ff43c47976e114bf00843acf7",
-                "reference": "901c2ee5d26eb64ff43c47976e114bf00843acf7",
-                "shasum": ""
-            },
-            "require": {
-                "doctrine/lexer": "^2 || ^3",
-                "ext-tokenizer": "*",
-                "php": "^7.2 || ^8.0",
-                "psr/cache": "^1 || ^2 || ^3"
-            },
-            "require-dev": {
-                "doctrine/cache": "^2.0",
-                "doctrine/coding-standard": "^10",
-                "phpstan/phpstan": "^1.10.28",
-                "phpunit/phpunit": "^7.5 || ^8.5 || ^9.5",
-                "symfony/cache": "^5.4 || ^6.4 || ^7",
-                "vimeo/psalm": "^4.30 || ^5.14"
-            },
-            "suggest": {
-                "php": "PHP 8.0 or higher comes with attributes, a native replacement for annotations"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "Doctrine\\Common\\Annotations\\": "lib/Doctrine/Common/Annotations"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Guilherme Blanco",
-                    "email": "guilhermeblanco@gmail.com"
-                },
-                {
-                    "name": "Roman Borschel",
-                    "email": "roman@code-factory.org"
-                },
-                {
-                    "name": "Benjamin Eberlei",
-                    "email": "kontakt@beberlei.de"
-                },
-                {
-                    "name": "Jonathan Wage",
-                    "email": "jonwage@gmail.com"
-                },
-                {
-                    "name": "Johannes Schmitt",
-                    "email": "schmittjoh@gmail.com"
-                }
-            ],
-            "description": "Docblock Annotations Parser",
-            "homepage": "https://www.doctrine-project.org/projects/annotations.html",
-            "keywords": [
-                "annotations",
-                "docblock",
-                "parser"
-            ],
-            "support": {
-                "issues": "https://github.com/doctrine/annotations/issues",
-                "source": "https://github.com/doctrine/annotations/tree/2.0.2"
-            },
-            "abandoned": true,
-            "time": "2024-09-05T10:17:24+00:00",
-            "published-time": "2024-09-05T14:54:52+00:00"
-        },
-        {
-            "name": "doctrine/cache",
-            "version": "2.2.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/doctrine/cache.git",
-                "reference": "1ca8f21980e770095a31456042471a57bc4c68fb"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/doctrine/cache/zipball/1ca8f21980e770095a31456042471a57bc4c68fb",
-                "reference": "1ca8f21980e770095a31456042471a57bc4c68fb",
-                "shasum": ""
-            },
-            "require": {
-                "php": "~7.1 || ^8.0"
-            },
-            "conflict": {
-                "doctrine/common": ">2.2,<2.4"
-            },
-            "require-dev": {
-                "cache/integration-tests": "dev-master",
-                "doctrine/coding-standard": "^9",
-                "phpunit/phpunit": "^7.5 || ^8.5 || ^9.5",
-                "psr/cache": "^1.0 || ^2.0 || ^3.0",
-                "symfony/cache": "^4.4 || ^5.4 || ^6",
-                "symfony/var-exporter": "^4.4 || ^5.4 || ^6"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "Doctrine\\Common\\Cache\\": "lib/Doctrine/Common/Cache"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Guilherme Blanco",
-                    "email": "guilhermeblanco@gmail.com"
-                },
-                {
-                    "name": "Roman Borschel",
-                    "email": "roman@code-factory.org"
-                },
-                {
-                    "name": "Benjamin Eberlei",
-                    "email": "kontakt@beberlei.de"
-                },
-                {
-                    "name": "Jonathan Wage",
-                    "email": "jonwage@gmail.com"
-                },
-                {
-                    "name": "Johannes Schmitt",
-                    "email": "schmittjoh@gmail.com"
-                }
-            ],
-            "description": "PHP Doctrine Cache library is a popular cache implementation that supports many different drivers such as redis, memcache, apc, mongodb and others.",
-            "homepage": "https://www.doctrine-project.org/projects/cache.html",
-            "keywords": [
-                "abstraction",
-                "apcu",
-                "cache",
-                "caching",
-                "couchdb",
-                "memcached",
-                "php",
-                "redis",
-                "xcache"
-            ],
-            "support": {
-                "issues": "https://github.com/doctrine/cache/issues",
-                "source": "https://github.com/doctrine/cache/tree/2.2.0"
-            },
-            "funding": [
-                {
-                    "url": "https://www.doctrine-project.org/sponsorship.html",
-                    "type": "custom"
-                },
-                {
-                    "url": "https://www.patreon.com/phpdoctrine",
-                    "type": "patreon"
-                },
-                {
-                    "url": "https://tidelift.com/funding/github/packagist/doctrine%2Fcache",
-                    "type": "tidelift"
-                }
-            ],
-            "abandoned": true,
-            "time": "2022-05-20T20:07:39+00:00",
-            "published-time": "2022-05-20T20:14:47+00:00"
         },
         {
             "name": "doctrine/collections",
@@ -1999,14 +1826,15 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/api",
-                "reference": "4eb5e8f2711e6ca952c4828998565472e444d62c"
+                "reference": "d8714158fecdb12cd86977c4fc750541016450fd"
             },
             "require": {
                 "api-platform/core": "^5.0",
                 "doctrine/dbal": "^4.0",
                 "doctrine/orm": "^3.0",
                 "doctrine/persistence": "^3.3 || ^4.0",
-                "php": "^8.4",
+                "lychen/model": "*",
+                "php": "^8.5",
                 "symfony/config": "^7.4 || ^8.0",
                 "symfony/dependency-injection": "^7.4 || ^8.0",
                 "symfony/http-kernel": "^7.4 || ^8.0",
@@ -2044,11 +1872,11 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/config",
-                "reference": "dfab5045bcbb3ef9d8856671c2f9210e4e866527"
+                "reference": "63972c05feb0dee3c3bfcf3fe13135440d9b6f0a"
             },
             "require": {
                 "lychen/zitadel": "*",
-                "php": "^8.4",
+                "php": "^8.5",
                 "symfony/dependency-injection": "^7.4 || ^8.0",
                 "symfony/http-kernel": "^7.4 || ^8.0",
                 "symfony/routing": "^7.4 || ^8.0"
@@ -2111,14 +1939,14 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/event-bus",
-                "reference": "b1dd13ced3a70ecc8e5c83503aad5b443646aa0f"
+                "reference": "cb4ef8a4583fdee62ca41a27bb78ff1cb8e39c5f"
             },
             "require": {
                 "doctrine/dbal": "^4.1",
                 "doctrine/doctrine-bundle": "^2.13 || ^3.0",
                 "doctrine/orm": "^3.0",
                 "doctrine/persistence": "^3.3 || ^4.0",
-                "php": "^8.4",
+                "php": "^8.5",
                 "psr/clock": "^1.0",
                 "psr/log": "^3.0",
                 "symfony/amqp-messenger": "^8.1",
@@ -2160,14 +1988,14 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/model",
-                "reference": "85efdfa7f5955ab4493a701ca731055b92b4e5b2"
+                "reference": "ddaac38805237b81648f88c299cbc6006cde7088"
             },
             "require": {
-                "api-platform/core": "^4.1 || ^5.0",
+                "api-platform/core": "^5.0",
                 "doctrine/dbal": "^4.0",
                 "doctrine/orm": "^3.0",
                 "gedmo/doctrine-extensions": "^3.17",
-                "php": "^8.4",
+                "php": "^8.5",
                 "symfony/doctrine-bridge": "^7.4 || ^8.0",
                 "symfony/uid": "^7.4 || ^8.0"
             },
@@ -2200,11 +2028,11 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/zitadel",
-                "reference": "4838c1e1799bd0c5e01e1858eeed2171ce9c043d"
+                "reference": "55827c6d8f7196e50a5b3c1befb4bce3973a8702"
             },
             "require": {
                 "doctrine/orm": "^3.0",
-                "php": "^8.4",
+                "php": "^8.5",
                 "symfony/dependency-injection": "^7.4 || ^8.0",
                 "symfony/http-client": "^7.4 || ^8.0",
                 "symfony/http-foundation": "^7.4 || ^8.0",
@@ -10578,13 +10406,13 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/test",
-                "reference": "69b371304e8b2864876a1a84e3b0d4451d7ca39e"
+                "reference": "5fca81fa6dfe39598f4308e8ac07f7fa955058c9"
             },
             "require": {
                 "api-platform/core": "^5.0",
                 "dama/doctrine-test-bundle": "^8.6",
                 "doctrine/persistence": "^3.3 || ^4.0",
-                "php": "^8.4",
+                "php": "^8.5",
                 "symfony/framework-bundle": "^7.4 || ^8.0",
                 "zenstruck/browser": "^1.10",
                 "zenstruck/foundry": "^2.9",
@@ -13614,7 +13442,7 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
-        "php": ">=8.4",
+        "php": ">=8.5",
         "ext-amqp": "*",
         "ext-ctype": "*",
         "ext-dom": "*",

@@ -16,9 +16,9 @@ use App\Api\Resource\Harvest\Dto\HarvestPatch;
 use App\Api\Resource\Harvest\Dto\HarvestPost;
 use App\Api\State\HarvestPostProcessor;
 use App\Entity\Harvest as HarvestEntity;
-use Lychen\Api\Trait\CreatedAtTrait;
-use Lychen\Api\Trait\UpdatedAtTrait;
-use Lychen\Api\Trait\UuidIdentifierTrait;
+use Lychen\Api\Trait\CreatedAtProperty;
+use Lychen\Api\Trait\UpdatedAtProperty;
+use Lychen\Api\Trait\UuidIdentifierProperty;
 use Lychen\Api\Transform\RelationToUuid;
 use Symfony\Component\ObjectMapper\Attribute\Map;
 use Symfony\Component\Serializer\Attribute\Context;
@@ -61,9 +61,9 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[Map(source: HarvestEntity::class)]
 final class Harvest
 {
-    use UuidIdentifierTrait;
-    use CreatedAtTrait;
-    use UpdatedAtTrait;
+    use UuidIdentifierProperty;
+    use CreatedAtProperty;
+    use UpdatedAtProperty;
 
     /**
      * ManyToOne: the uuid of the harvested mushroom log.

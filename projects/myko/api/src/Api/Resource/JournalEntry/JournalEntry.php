@@ -15,9 +15,9 @@ use App\Api\Resource\JournalEntry\Dto\JournalEntryPatch;
 use App\Api\Resource\JournalEntry\Dto\JournalEntryPost;
 use App\Api\State\JournalEntryDeleteProcessor;
 use App\Entity\JournalEntry as JournalEntryEntity;
-use Lychen\Api\Trait\CreatedAtTrait;
-use Lychen\Api\Trait\UpdatedAtTrait;
-use Lychen\Api\Trait\UuidIdentifierTrait;
+use Lychen\Api\Trait\CreatedAtProperty;
+use Lychen\Api\Trait\UpdatedAtProperty;
+use Lychen\Api\Trait\UuidIdentifierProperty;
 use Lychen\Api\Transform\RelationToUuid;
 use Symfony\Component\ObjectMapper\Attribute\Map;
 use Symfony\Component\Uid\Uuid;
@@ -57,9 +57,9 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[Map(source: JournalEntryEntity::class)]
 final class JournalEntry
 {
-    use UuidIdentifierTrait;
-    use CreatedAtTrait;
-    use UpdatedAtTrait;
+    use UuidIdentifierProperty;
+    use CreatedAtProperty;
+    use UpdatedAtProperty;
 
     /**
      * ManyToOne: the uuid of the entry's mushroom log.

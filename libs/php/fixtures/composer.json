@@ -15,7 +15,7 @@
   ],
   "minimum-stability": "stable",
   "require": {
-    "php": "^8.4"
+    "php": "^8.5"
   },
   "archive": {
     "exclude": [

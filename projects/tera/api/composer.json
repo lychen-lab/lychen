@@ -4,7 +4,7 @@
   "name": "lychen/tera-api",
   "description": "",
   "require": {
-    "php": ">=8.4",
+    "php": ">=8.5",
     "ext-amqp": "*",
     "ext-ctype": "*",
     "ext-dom": "*",
@@ -14,8 +14,6 @@
     "ext-xml": "*",
     "api-platform/core": "5.0.*",
     "aws/aws-sdk-php": "^3",
-    "doctrine/annotations": "2.0.*",
-    "doctrine/cache": "2.2.*",
     "doctrine/doctrine-bundle": "3.3.*",
     "doctrine/doctrine-migrations-bundle": "4.0.*",
     "doctrine/orm": "3.7.*",

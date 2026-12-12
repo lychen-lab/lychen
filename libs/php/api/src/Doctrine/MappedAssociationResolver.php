@@ -3,8 +3,8 @@
 namespace Lychen\Api\Doctrine;
 
 use Doctrine\Persistence\ManagerRegistry;
-use Lychen\Api\Interface\UuidIdentifiedInterface;
 use Lychen\Api\UuidContract;
+use Lychen\UtilModel\Interface\UuidIdentifiedInterface;
 use Symfony\Component\ObjectMapper\Attribute\Map;
 
 /**
@@ -45,7 +45,7 @@ final readonly class MappedAssociationResolver
 
         $targetMetadata = $this->registry->getManagerForClass($targetClass)?->getClassMetadata($targetClass);
         if (!UuidContract::isFulfilledBy($targetClass) || true !== $targetMetadata?->hasField('uuid')) {
-            throw new \LogicException(\sprintf('"%s::$%s" targets "%s", which is not identified by a uuid: it needs a mapped "uuid" field and the contract of %s (lychen/model\'s identical interface fulfills it).', $entityClass, $association, $targetClass, UuidIdentifiedInterface::class));
+            throw new \LogicException(\sprintf('"%s::$%s" targets "%s", which is not identified by a uuid: it needs a mapped "uuid" field and to implement %s.', $entityClass, $association, $targetClass, UuidIdentifiedInterface::class));
         }
 
         return $targetClass;

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6b3614a3740f569228dfa2c47ddf823e",
+    "content-hash": "1eecb1e80a2fa55af438ca96313bd54a",
     "packages": [
         {
             "name": "api-platform/core",
@@ -1900,14 +1900,15 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/api",
-                "reference": "cca8ae299e480ba48dd67710d60a788e3d78a477"
+                "reference": "aba62c2e6f4a835c39116feb79d853d8170e1d85"
             },
             "require": {
                 "api-platform/core": "^5.0",
                 "doctrine/dbal": "^4.0",
                 "doctrine/orm": "^3.0",
                 "doctrine/persistence": "^3.3 || ^4.0",
-                "php": "^8.4",
+                "lychen/model": "*",
+                "php": "^8.5",
                 "symfony/config": "^7.4 || ^8.0",
                 "symfony/dependency-injection": "^7.4 || ^8.0",
                 "symfony/http-kernel": "^7.4 || ^8.0",
@@ -1945,11 +1946,11 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/config",
-                "reference": "34254dd9e2556248738d8cad6920ac5810922172"
+                "reference": "bbfbced37f817b233fb7a0f85ad195e8a4827691"
             },
             "require": {
                 "lychen/zitadel": "*",
-                "php": "^8.4",
+                "php": "^8.5",
                 "symfony/dependency-injection": "^7.4 || ^8.0",
                 "symfony/http-kernel": "^7.4 || ^8.0",
                 "symfony/routing": "^7.4 || ^8.0"
@@ -2012,14 +2013,14 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/model",
-                "reference": "8c2bcc036e823d0156472d0549ec046a9e7fe043"
+                "reference": "fcd6cb28f5093b5df812874d06c3368ba5e0438a"
             },
             "require": {
-                "api-platform/core": "^4.1 || ^5.0",
+                "api-platform/core": "^5.0",
                 "doctrine/dbal": "^4.0",
                 "doctrine/orm": "^3.0",
                 "gedmo/doctrine-extensions": "^3.17",
-                "php": "^8.4",
+                "php": "^8.5",
                 "symfony/doctrine-bridge": "^7.4 || ^8.0",
                 "symfony/uid": "^7.4 || ^8.0"
             },
@@ -2052,11 +2053,11 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/zitadel",
-                "reference": "bb538500b0e88eb7ff3f02fcd64e4e6437437478"
+                "reference": "a120bd346e71c8bde25ae689ef1eafa01c290c61"
             },
             "require": {
                 "doctrine/orm": "^3.0",
-                "php": "^8.4",
+                "php": "^8.5",
                 "symfony/dependency-injection": "^7.4 || ^8.0",
                 "symfony/http-client": "^7.4 || ^8.0",
                 "symfony/http-foundation": "^7.4 || ^8.0",
@@ -10602,13 +10603,13 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/test",
-                "reference": "d25f4a3996119194da7feb56ded094dc006c072d"
+                "reference": "ffeb0d56ae952e77a3be1c185ab4ba9419fdf767"
             },
             "require": {
                 "api-platform/core": "^5.0",
                 "dama/doctrine-test-bundle": "^8.6",
                 "doctrine/persistence": "^3.3 || ^4.0",
-                "php": "^8.4",
+                "php": "^8.5",
                 "symfony/framework-bundle": "^7.4 || ^8.0",
                 "zenstruck/browser": "^1.10",
                 "zenstruck/foundry": "^2.9",
@@ -13227,49 +13228,6 @@
             "published-time": "2026-12-10T12:14:27+00:00"
         },
         {
-            "name": "symplify/config-transformer",
-            "version": "12.5.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/symplify/config-transformer.git",
-                "reference": "f4d7d5114db72e259f0dc09b70cc15eb01643256"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/symplify/config-transformer/zipball/f4d7d5114db72e259f0dc09b70cc15eb01643256",
-                "reference": "f4d7d5114db72e259f0dc09b70cc15eb01643256",
-                "shasum": ""
-            },
-            "require": {
-                "php": ">=7.2"
-            },
-            "bin": [
-                "bin/config-transformer"
-            ],
-            "type": "library",
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "description": "Prefixed version of Symfony YAML/XML to PHP/YAML config converter",
-            "support": {
-                "issues": "https://github.com/symplify/config-transformer/issues",
-                "source": "https://github.com/symplify/config-transformer/tree/12.5.0"
-            },
-            "funding": [
-                {
-                    "url": "https://www.paypal.me/rectorphp",
-                    "type": "custom"
-                },
-                {
-                    "url": "https://github.com/tomasvotruba",
-                    "type": "github"
-                }
-            ],
-            "time": "2026-05-25T12:03:50+00:00",
-            "published-time": "2026-05-25T12:01:53+00:00"
-        },
-        {
             "name": "zenstruck/assert",
             "version": "v1.7.1",
             "source": {
@@ -13681,7 +13639,7 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
-        "php": ">=8.4",
+        "php": ">=8.5",
         "ext-amqp": "*",
         "ext-ctype": "*",
         "ext-dom": "*",
