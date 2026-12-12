@@ -57,7 +57,15 @@ read_var() {
   eval "printf '%s' \"\${$1:-}\""
 }
 
-seeded=''
+# An https origin means a deployed hub, where a development key — public, it is in
+# this repo — would let anyone mint tokens for that tenant's topics: the hub
+# refuses to boot on one there. On an http origin (local dev) it only warns.
+case "$PUBLIC_ORIGIN" in
+  https://*) deployed=1 ;;
+  *) deployed='' ;;
+esac
+
+dev_keys=''
 
 # Pass 1 — validate the tenants and give their keys a dev-only default, so a
 # fresh checkout boots with no configuration at all. This has to happen in *this*
@@ -75,12 +83,24 @@ for tenant in $TENANTS; do
 
   for role in publisher subscriber; do
     key_var="$(env_name "$tenant" "$(printf '%s' "$role" | tr 'a-z' 'A-Z')_JWT_KEY")"
-    if [ -z "$(read_var "$key_var")" ]; then
-      export "$key_var=!ChangeThisDevKey-$tenant-$role!"
-      seeded="$seeded $tenant/$role"
+    dev_key="!ChangeThisDevKey-$tenant-$role!"
+    # Left empty, or set by hand to the in-repo value: either way the public key.
+    case "$(read_var "$key_var")" in
+      '') export "$key_var=$dev_key" ;;
+      "$dev_key") ;;
+      *) continue ;;
+    esac
+    dev_keys="$dev_keys $tenant/$role"
+    if [ -n "$deployed" ]; then
+      echo "lychen: tenant '$tenant' is on the built-in development $role key: set $key_var to a fresh random key" >&2
     fi
   done
 done
+
+if [ -n "$deployed" ] && [ -n "$dev_keys" ]; then
+  echo "lychen: refusing to start behind $PUBLIC_ORIGIN: development keys are public, anyone could mint tokens for those tenants' topics" >&2
+  exit 1
+fi
 
 # Pass 2 — render the Caddyfile.
 {
@@ -159,10 +179,11 @@ echo "lychen: serving mercure hubs for [$TENANTS]"
 for tenant in $TENANTS; do
   echo "lychen:   $PUBLIC_ORIGIN/$tenant/.well-known/mercure (iss urn:lychen:$tenant-api)"
 done
-if [ -n "$seeded" ]; then
-  # Loud on purpose: these are public, in-repo values. Anything but local dev
+if [ -n "$dev_keys" ]; then
+  # Loud on purpose: these are public, in-repo values. Only an http origin gets
+  # here (behind https the hub refused to boot above); anything but local dev
   # must set MERCURE_<TENANT>_PUBLISHER_JWT_KEY / _SUBSCRIBER_JWT_KEY.
-  echo "lychen: WARNING using built-in development JWT keys for:$seeded" >&2
+  echo "lychen: WARNING using built-in development JWT keys for:$dev_keys" >&2
 fi
 
 exec "$@"
