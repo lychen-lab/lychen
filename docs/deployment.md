@@ -325,7 +325,7 @@ variables:
 | `RABBITMQ_SERVICES` | `tera espace flora myko` | Space-separated services to provision. Each gets a user, a queue, a dead-letter queue and its bindings. |
 | `RABBITMQ_<SERVICE>_PASSWORD` | the service name | Password for that service's user, e.g. `RABBITMQ_TERA_PASSWORD`. |
 | `RABBITMQ_<SERVICE>_BINDING_KEYS` | `<service>.#` | Space-separated routing keys its queue subscribes to. Widen it to consume another domain's events. |
-| `RABBITMQ_VHOST` / `RABBITMQ_EXCHANGE` | `lychen` / `lychen.events` | Names of the shared vhost and bus. Changing either means changing `config/packages/messenger.php` in every API. |
+| `RABBITMQ_VHOST` / `RABBITMQ_EXCHANGE` | `lychen` / `lychen.events` | Names of the shared vhost and bus. Changing either means changing `config/packages/messenger.php` in `libs/php/config`, and in every API whose own `messenger.php` does not import it. |
 | `RABBITMQ_ADMIN_USER` / `RABBITMQ_ADMIN_PASSWORD` | `admin` / `admin` | Management-UI account, with access to everything. |
 | `RABBITMQ_VERSION` | `4.0.4` | Image tag (`rabbitmq:<version>-management-alpine`). |
 
@@ -372,7 +372,9 @@ with `docker compose -p common-rabbitmq down -v` before `moon common-rabbitmq:up
 > staging and production must set `MESSENGER_TRANSPORT_DSN` explicitly to the
 > deployed broker's host and the environment's real password. The DSN carries the
 > connection and the vhost only — the exchange and queue live in
-> `config/packages/messenger.php`.
+> `config/packages/messenger.php`: in `libs/php/config` for an API whose own
+> `messenger.php` imports it (the queue named after its `lychen.service`
+> parameter), in the API's own file otherwise.
 
 > **Runtime config (Dokploy, outside this repo):** the API composes resolve their
 > image as `${IMAGES_PREFIX:-}<project>:${IMAGE_TAG:-latest}`. After this change,
