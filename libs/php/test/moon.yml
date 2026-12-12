@@ -1,5 +1,7 @@
 id: lychen-php-test
 language: php
 layer: library
+project:
+  description: "The APIs' shared test tooling: PHPUnit base classes and Foundry data helpers"
 tags:
 - composer

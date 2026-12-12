@@ -1,5 +1,7 @@
 id: lychen-php-event-bus
 language: php
 layer: library
+project:
+  description: 'Events between the APIs over RabbitMQ: transactional outbox, idempotent inbox'
 tags:
 - composer

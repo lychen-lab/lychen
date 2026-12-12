@@ -1,5 +1,7 @@
 id: lychen-php-zitadel
 language: php
 layer: library
+project:
+  description: The APIs' Zitadel sign-in (authenticator, user provider, user entity) and API clients
 tags:
 - composer

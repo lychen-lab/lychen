@@ -1,10 +1,10 @@
-{% if description -%}
-# {{ description }}
-{% endif -%}
 # Its public API is package.json's `exports`: the index.ts of each folder, nothing else.
 id: vue-{{ name }}
 language: typescript
 layer: library
+{# Quoted, as some text needs in YAML: in double quotes when it holds an apostrophe and neither a double quote nor a backslash (an escape there), as Prettier writes it. -#}
+project:
+  description: {% if "'" in description and '"' not in description and '\' not in description %}"{{ description }}"{% else %}'{{ description | replace(from="'", to="''") }}'{% endif %}
 # Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
 stack: frontend
 tags:

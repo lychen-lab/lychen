@@ -8,5 +8,7 @@ dependsOn:
 id: lychen-php-config
 language: php
 layer: library
+project:
+  description: The Symfony configuration every API shares, imported file by file by each API
 tags:
 - composer

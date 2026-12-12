@@ -8,7 +8,7 @@ variables:
   description:
     default: ''
     order: 2
-    prompt: 'What is it for? (one line, the comment at the top of its moon.yml)'
+    prompt: 'What is it for? (one line: its moon.yml project description, listed in docs/projects.md)'
     required: true
     type: 'string'
   domain:

@@ -3,6 +3,8 @@ language: bash
 # `application` (rather than mailpit's `automation`) so the deploy workflows,
 # which filter on `--layer application --tags dokploy`, pick the broker up.
 layer: application
+project:
+  description: 'The central RabbitMQ broker of the event bus: a topic exchange, a queue per service'
 stack: backend
 tags:
   - compose-local

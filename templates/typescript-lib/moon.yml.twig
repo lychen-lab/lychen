@@ -1,6 +1,3 @@
-{% if description -%}
-# {{ description }}
-{% endif -%}
 {% if domain -%}
 # Its APP_ALIAS (constants/App.ts) comes from the applications catalog.
 dependsOn:
@@ -9,6 +6,9 @@ dependsOn:
 id: typescript-{{ name }}
 language: typescript
 layer: library
+{# Quoted, as some text needs in YAML: in double quotes when it holds an apostrophe and neither a double quote nor a backslash (an escape there), as Prettier writes it. -#}
+project:
+  description: {% if "'" in description and '"' not in description and '\' not in description %}"{{ description }}"{% else %}'{{ description | replace(from="'", to="''") }}'{% endif %}
 # Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
 stack: frontend
 # Its layer (.moon/workspace.yml, tagRelationships): framework-free.

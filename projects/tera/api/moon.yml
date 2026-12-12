@@ -20,6 +20,8 @@ dependsOn:
 id: tera-api
 language: php
 layer: application
+project:
+  description: "Tera's Symfony API: lands, areas, greenhouses, members, roles, tasks, harvests"
 stack: backend
 tags:
   - symfony

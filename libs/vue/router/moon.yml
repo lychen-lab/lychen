@@ -1,6 +1,8 @@
 id: vue-router
 language: typescript
 layer: library
+project:
+  description: "The SSG websites' router configuration: optional locale segment, scroll behaviour"
 # Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
 stack: frontend
 tags:

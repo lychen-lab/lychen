@@ -21,3 +21,5 @@
 /libs/typescript/*-api-sdk/generated/** linguist-generated
 /libs/php/*-api-sdk/generated/**        linguist-generated
 /projects/*/api/openapi_docs.json       linguist-generated
+# The project catalogue, generated from the moon.yml files (tools/workspace-checks).
+/docs/projects.md                       linguist-generated
