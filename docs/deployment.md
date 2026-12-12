@@ -58,7 +58,9 @@ nor failure — silently deployed nothing.
    drops a change: the next run rebuilds and redeploys it.
 2. **Build & push image** — one job per affected project with a `docker-push`
    task. It fails after 45 minutes instead of running into GitHub's 6-hour limit,
-   which cancels a job rather than failing it.
+   which cancels a job rather than failing it. It is the only job that pushes an
+   image: `docker-buildx.sh` pushes only under its `IMAGE_PUSH=true`, so the QG,
+   whose `moon ci` also runs docker-push after a frontend's build, pushes nothing.
 3. **Deploy to staging** — one job per affected `dokploy` project. It runs even
    when some builds failed, so the projects that built still ship, but each one
    first checks that its `:<sha>` image exists: a project whose build failed keeps
