@@ -1,5 +1,6 @@
 {
   "name": "lychen/model",
+  "description": "Shared Doctrine building blocks of the Lychen APIs' entities: identifiers, timestamps and position",
   "type": "library",
   "autoload": {
     "psr-4": {
@@ -15,6 +16,9 @@
   "require": {
     "php": "^8.4",
     "api-platform/core": "^4.1 || ^5.0",
+    "doctrine/dbal": "^4.0",
+    "doctrine/orm": "^3.0",
+    "symfony/doctrine-bridge": "^7.4 || ^8.0",
     "symfony/uid": "^7.4 || ^8.0",
     "gedmo/doctrine-extensions": "^3.17"
   },

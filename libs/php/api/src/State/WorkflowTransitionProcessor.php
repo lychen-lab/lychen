@@ -137,6 +137,6 @@ final readonly class WorkflowTransitionProcessor implements ProcessorInterface
             throw $exception;
         }
 
-        return $this->objectMapper->map(\is_object($persisted) ? $persisted : $data, $operation->getClass());
+        return $this->objectMapper->map($persisted, $operation->getClass());
     }
 }

@@ -12,8 +12,12 @@ use Symfony\Component\Security\Core\User\UserInterface;
 #[ORM\MappedSuperclass]
 class AbstractZitadelUser implements AuthIdIdentifiedInterface, UserInterface, NamedEntityInterface, HasEmailInterface, HasRolesInterface
 {
+    /**
+     * The Zitadel user id: NOT NULL in the database, so unset (rather than null) until the
+     * user is created from Zitadel.
+     */
     #[ORM\Column(length: 180)]
-    protected ?string $authId = null;
+    protected string $authId;
     /**
      * @var list<string> The user roles
      */
@@ -36,7 +40,7 @@ class AbstractZitadelUser implements AuthIdIdentifiedInterface, UserInterface, N
 
     public function getAuthId(): ?string
     {
-        return $this->authId;
+        return $this->authId ?? null;
     }
 
     public function setAuthId(string $authId): static
@@ -70,7 +74,7 @@ class AbstractZitadelUser implements AuthIdIdentifiedInterface, UserInterface, N
 
     public function getUserIdentifier(): string
     {
-        return (string) $this->authId;
+        return $this->authId ?? '';
     }
 
     public function getId(): ?int
