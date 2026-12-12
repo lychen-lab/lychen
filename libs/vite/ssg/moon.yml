@@ -1,6 +1,8 @@
 dependsOn:
-- vue-i18n
-- vue-router-configs
+  - vue-i18n
+  - vue-router-configs
 id: vite-ssg
 language: typescript
 layer: library
+# Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
+stack: frontend

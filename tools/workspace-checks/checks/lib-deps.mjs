@@ -31,10 +31,9 @@ const ALLOWED = [
   // the dependency makes a change to them rebuild and redeploy the image.
   { project: '*', dependency: 'docker-*' },
   { project: '*', dependency: 'caddy-*' },
-  // The E2E suites run against the app they test, started by Playwright's webServer (myko) or
-  // with its API (tera): a change to it reruns them.
+  // The E2E suites run against the app they test, started by Playwright's webServer: a change
+  // to it reruns them. (tera's suite takes tera-api through its test-e2e task, not dependsOn.)
   { project: '*-tests-e2e', dependency: '*-app' },
-  { project: '*-tests-e2e', dependency: '*-api' },
 ];
 
 const SOURCE = /\.(?:[cm]?[jt]s|tsx|vue|css)$/;

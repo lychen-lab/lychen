@@ -1,19 +1,32 @@
+# The app only, not tera-api: dependsOn feeds project://^ into the inputs of lint and
+# typecheck, whose result a change to the API cannot change. test-e2e takes tera-api below.
 dependsOn:
-- tera-api
-- tera-app
+  - tera-app
 id: tera-tests-e2e
 language: typescript
+layer: automation
+# Inherits lint, format and typecheck from .moon/tasks/frontend.yml.
+stack: frontend
 tags:
-- playwright
+  - playwright
 # test-e2e, open and report come from .moon/tasks/tag-playwright.yml.
 tasks:
   # playwright.config.ts also runs Firefox: locally, `npx playwright install chromium firefox`.
   install-browsers:
     args:
-    - firefox
+      - firefox
   test-e2e:
+    # Appended to tag-playwright.yml's inputs: the suite also drives tera-api, so that a
+    # change to the API selects it too. A path, as moon only takes project://<id> for a
+    # dependency.
+    inputs:
+      - /projects/tera/api/**/*
     options:
       # It logs in through a real Zitadel, against a running tera-app and tera-api
       # (playwright.config.ts): CI has neither.
       runInCI: false
-layer: automation
+workspace:
+  inheritedTasks:
+    # Not frontend.yml's vitest `test`: it would pick up the Playwright specs, run by test-e2e.
+    exclude:
+      - test

@@ -44,7 +44,7 @@ The `compose-local` tag marks projects that also run locally as a compose stack 
 | `dev` | `yarn dev` | `up` + mailpit, Mercure, RabbitMQ | `up` |
 | `lint` / `lint-fix` | ESLint, after `typecheck` (vue-tsc) | PHPStan, after `doctrine:schema:validate` | — |
 | `format` / `format-fix` | Prettier | php-cs-fixer (root config, Docker image) | — |
-| `audit` | — | Known vulnerabilities in `composer.lock` (`composer audit`, Docker image) | — |
+| `audit` | Known vulnerabilities in `yarn.lock` (`yarn npm audit --recursive`), applications only: theirs covers their libraries | Known vulnerabilities in `composer.lock` (`composer audit`, Docker image) | — |
 | `build` | `yarn build` | — | — |
 | `docker-build` | Image for the runner's platform | Production image for the runner's platform | — |
 | `docker-push` | Multi-platform image, pushed to ghcr (with `IMAGE_PUSH=true`, deploy.yml only) | Multi-platform image, pushed to ghcr (same) | — |
@@ -129,9 +129,10 @@ checks (`lint`, `format`, `audit`, `build` + `docker-build`), then the tests (`t
 ### Testing
 
 **E2E (Playwright):** one `projects/<domain>/tests-e2e` project per app, tagged `playwright`
-(`.moon/tasks/tag-playwright.yml`). QG runs every affected `test-e2e` but tera's, which needs a
-running stack and a real Zitadel (`runInCI: false`). Tera's suite also runs Firefox: install it
-with `npx playwright install chromium firefox`.
+(`.moon/tasks/tag-playwright.yml`), in the frontend stack for `lint`, `format` and `typecheck`
+but without its vitest `test` (`workspace.inheritedTasks.exclude`). QG runs every affected
+`test-e2e` but tera's, which needs a running stack and a real Zitadel (`runInCI: false`). Tera's
+suite also runs Firefox: install it with `npx playwright install chromium firefox`.
 
 ```bash
 moon run myko-tests-e2e:test-e2e                       # Run a suite (first: npx playwright install chromium)
@@ -203,7 +204,7 @@ on a task that runs PHPUnit in CI outside the QG's test matrix.
   workspace.yml    # Workspace constraints, VCS hooks
   toolchains.yml   # Node, Yarn, TypeScript, Composer settings
   hooks/           # Git hooks moon writes from workspace.yml (never edit them; their scripts sit in scripts/)
-  tasks/           # Shared task definitions (frontend.yml, frontend-docker.yml, php.yml, php-api-sdk.yml, php-library.yml, symfony-ci.yml, symfony-docker.yml, typescript.yml, tag-*.yml)
+  tasks/           # Shared task definitions (frontend.yml, frontend-application.yml, frontend-docker.yml, php.yml, php-api-sdk.yml, php-library.yml, symfony-ci.yml, symfony-docker.yml, typescript.yml, tag-*.yml)
 ```
 
 ## Architecture
