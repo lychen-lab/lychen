@@ -1,8 +1,8 @@
 dependsOn:
   - css-core
   - typescript-api-client
+  - typescript-tera
   - typescript-tera-api-sdk
-  - typescript-tera-core
   - vite-pwa
   - vue-color-scheme
   - vue-components-app

@@ -2,7 +2,7 @@
 # vite-ssg's options (ssgOptions) and its app's entry (ViteSSGScaffold).
 dependsOn:
   - vue-i18n
-  - vue-router-configs
+  - vue-router
 id: vite-ssg
 language: typescript
 layer: library

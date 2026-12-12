@@ -29,7 +29,7 @@ import { ToggleGroup, ToggleGroupItem } from '@lychen/vue-components-core/toggle
 import {
   LAND_INTERACTION_MODES,
   type LandInteractionMode,
-} from '@lychen/typescript-tera-core/constants/LandInteractionMode';
+} from '@lychen/typescript-tera/constants/LandInteractionMode';
 import { LAND_INTERACTION_MODE_ICON } from '@lychen/vue-tera/components/icons/IconLandInteractionMode';
 
 import { Tooltip, TooltipContent, TooltipTrigger } from '@lychen/vue-components-core/tooltip';

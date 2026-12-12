@@ -155,9 +155,9 @@ brand layer needs.
 
 ### 2.7 Documentation surfaces
 
-- `projects/robust/website` is the "design system" project, but in practice it is
-  a **marketing/SSG site** (home + ecosystem pages, `CardActor.vue`) — not an
-  interactive component/token gallery.
+- `projects/robust/website`, long described as the "design system" project, is the
+  **marketing/SSG site** (home + ecosystem pages, `CardActor.vue`) of Robust, an
+  application of the catalog — not an interactive component/token gallery.
 - `projects/storybook` (Storybook 10) exists but documents **only ~2 stories**
   and its `src/style.css` was the **default Vite scaffold stylesheet** with
   hardcoded colours (`#242424`, `#646cff`, `#1a1a1a`, …) that ignored the design
@@ -185,7 +185,7 @@ brand layer needs.
 | G3 | `--spacing` consumed but never defined in css-core | components, `grid.css` | Implicit scale; opaque dependency on Tailwind/Reka defaults |
 | G4 | No documented type scale | `components/fonts.css` | Sizing decided ad hoc per component |
 | G5 | Storybook `src/style.css` was leftover Vite scaffold with hardcoded colours | `projects/storybook/src/style.css` | Resolved: deleted, with the scaffold page that alone imported it |
-| G6 | Design-system documentation is thin (no token/brand gallery) | `robust/website`, `storybook` | Hard for contributors to discover tokens & brand rules |
+| G6 | Design-system documentation is thin (no token/brand gallery) | `storybook` | Hard for contributors to discover tokens & brand rules |
 | G7 | Dual naming (`--lychen-color-*` → `--color-*`) is undocumented | `colors.css` | New contributors unsure which layer to edit |
 | G8 | Per-app accents have no light/dark contrast contract documented | `colors.css` | Accessibility of `app-*` on surfaces unverified |
 
@@ -313,5 +313,5 @@ one source of truth.
 | Dark/light composable + toggle | `libs/vue/color-scheme/composables/usePreferredColorScheme.ts`, `components/ToggleColorScheme.vue` |
 | Example token usage in components | `libs/vue/components-core/button/index.ts`, `utils/Preset.ts` |
 | Per-app accent usage | `projects/website/src/views/home/PageHomeUseCases.vue` |
-| Design-system site | `projects/robust/website/` |
+| Component workshop | `projects/storybook/` |
 | Storybook stylesheet | `projects/storybook/.storybook/storybook.css` |

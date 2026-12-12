@@ -45,7 +45,7 @@
       "path": "../../libs/vue/sustainable-development-goals"
     },
     {
-      "path": "../../libs/vue/unhead/composables"
+      "path": "../../libs/vue/unhead"
     }
   ],
   "compilerOptions": {

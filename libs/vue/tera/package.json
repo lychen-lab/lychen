@@ -4,8 +4,8 @@
   "dependencies": {
     "@internationalized/date": "catalog:",
     "@lychen/typescript-front-model-business": "workspace:*",
+    "@lychen/typescript-tera": "workspace:*",
     "@lychen/typescript-tera-api-sdk": "workspace:*",
-    "@lychen/typescript-tera-core": "workspace:*",
     "@lychen/typescript-utils": "workspace:*",
     "@lychen/vue-applications": "workspace:*",
     "@lychen/vue-components-app": "workspace:*",

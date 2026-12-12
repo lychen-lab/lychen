@@ -1,7 +1,7 @@
 import {
   LAND_INTERACTION_MODE,
   type LandInteractionMode,
-} from '@lychen/typescript-tera-core/constants/LandInteractionMode';
+} from '@lychen/typescript-tera/constants/LandInteractionMode';
 
 export const LAND_INTERACTION_MODE_ICON: {
   [key in LandInteractionMode]: string;

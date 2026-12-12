@@ -12,8 +12,8 @@
   "dependencies": {
     "@lychen/css-core": "workspace:*",
     "@lychen/typescript-api-client": "workspace:*",
+    "@lychen/typescript-tera": "workspace:*",
     "@lychen/typescript-tera-api-sdk": "workspace:*",
-    "@lychen/typescript-tera-core": "workspace:*",
     "@lychen/vite-pwa": "workspace:*",
     "@lychen/vue-color-scheme": "workspace:*",
     "@lychen/vue-components-app": "workspace:*",

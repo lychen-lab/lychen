@@ -1,7 +1,7 @@
 dependsOn:
   - typescript-front-model-business
+  - typescript-tera
   - typescript-tera-api-sdk
-  - typescript-tera-core
   - typescript-utils
   - vue-applications
   - vue-components-app

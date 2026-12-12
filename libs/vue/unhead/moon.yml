@@ -1,7 +1,6 @@
 dependsOn:
-  - typescript-applications
-  - typescript-utils
-id: typescript-tera-core
+  - vue-i18n
+id: vue-unhead
 language: typescript
 layer: library
 # Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.

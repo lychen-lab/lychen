@@ -89,7 +89,7 @@ import { SOCIAL_LINK } from '@lychen/typescript-constants/Social';
 import Badge from '@lychen/vue-components-core/badge/Badge.vue';
 import LychenEcosystem from '@lychen/vue-drawio/LychenEcosystem.vue';
 import { BentoSummary } from '@/components/bento-summary';
-import { useExtendedHead } from '@lychen/vue-unhead-composables/useExtendedHead';
+import { useExtendedHead } from '@lychen/vue-unhead/useExtendedHead';
 import { useWebPageSchema } from '@/composables/useWebPageSchema';
 
 const { t } = usePrefixedI18n(CONFIG);

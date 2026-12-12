@@ -36,7 +36,7 @@
       "path": "../../../libs/vue/tera"
     },
     {
-      "path": "../../../libs/vue/unhead/composables"
+      "path": "../../../libs/vue/unhead"
     }
   ],
   "compilerOptions": {

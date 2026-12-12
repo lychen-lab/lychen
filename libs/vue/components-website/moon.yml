@@ -8,7 +8,7 @@ dependsOn:
   - vue-components-extra
   - vue-i18n
   - vue-icons
-  - vue-unhead-composables
+  - vue-unhead
 id: vue-components-website
 language: typescript
 layer: library

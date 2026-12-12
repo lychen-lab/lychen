@@ -1,5 +1,5 @@
 {
-  "name": "@lychen/typescript-tera-core",
+  "name": "@lychen/typescript-tera",
   "private": true,
   "dependencies": {
     "@lychen/typescript-applications": "workspace:*",

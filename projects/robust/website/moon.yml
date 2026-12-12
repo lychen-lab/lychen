@@ -10,7 +10,7 @@ dependsOn:
   - vue-i18n
   - vue-icons
   - vue-layouts
-  - vue-unhead-composables
+  - vue-unhead
 id: robust-website
 language: typescript
 layer: application

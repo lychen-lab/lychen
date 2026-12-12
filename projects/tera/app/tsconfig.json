@@ -6,7 +6,7 @@
       "path": "../../../libs/typescript/api-client"
     },
     {
-      "path": "../../../libs/typescript/tera/core"
+      "path": "../../../libs/typescript/tera"
     },
     {
       "path": "../../../libs/typescript/tera-api-sdk"

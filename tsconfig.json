@@ -36,7 +36,7 @@
       "path": "./libs/typescript/myko-api-sdk"
     },
     {
-      "path": "./libs/typescript/tera/core"
+      "path": "./libs/typescript/tera"
     },
     {
       "path": "./libs/typescript/tera-api-sdk"
@@ -99,7 +99,7 @@
       "path": "./libs/vue/myko-api"
     },
     {
-      "path": "./libs/vue/router/configs"
+      "path": "./libs/vue/router"
     },
     {
       "path": "./libs/vue/sustainable-development-goals"
@@ -111,7 +111,7 @@
       "path": "./libs/vue/tera-api"
     },
     {
-      "path": "./libs/vue/unhead/composables"
+      "path": "./libs/vue/unhead"
     },
     {
       "path": "./libs/vue/zitadel"

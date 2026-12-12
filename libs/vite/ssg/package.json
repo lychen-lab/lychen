@@ -4,7 +4,7 @@
   "type": "module",
   "dependencies": {
     "@lychen/vue-i18n": "workspace:*",
-    "@lychen/vue-router-configs": "workspace:*",
+    "@lychen/vue-router": "workspace:*",
     "@tailwindcss/vite": "catalog:",
     "@unhead/vue": "catalog:",
     "@vitejs/plugin-vue": "catalog:",

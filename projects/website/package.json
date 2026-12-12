@@ -24,7 +24,7 @@
     "@lychen/vue-icons": "workspace:*",
     "@lychen/vue-layouts": "workspace:*",
     "@lychen/vue-sustainable-development-goals": "workspace:*",
-    "@lychen/vue-unhead-composables": "workspace:*",
+    "@lychen/vue-unhead": "workspace:*",
     "@unhead/schema-org": "catalog:",
     "@unhead/vue": "catalog:",
     "@vueuse/core": "catalog:",

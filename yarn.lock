@@ -2359,7 +2359,7 @@ __metadata:
     "@lychen/vue-i18n": "workspace:*"
     "@lychen/vue-icons": "workspace:*"
     "@lychen/vue-layouts": "workspace:*"
-    "@lychen/vue-unhead-composables": "workspace:*"
+    "@lychen/vue-unhead": "workspace:*"
     "@unhead/schema-org": "catalog:"
     "@unhead/vue": "catalog:"
     unhead: "catalog:"
@@ -2428,7 +2428,7 @@ __metadata:
     "@lychen/vue-i18n": "workspace:*"
     "@lychen/vue-icons": "workspace:*"
     "@lychen/vue-layouts": "workspace:*"
-    "@lychen/vue-unhead-composables": "workspace:*"
+    "@lychen/vue-unhead": "workspace:*"
     "@unhead/schema-org": "catalog:"
     "@unhead/vue": "catalog:"
     unhead: "catalog:"
@@ -2473,8 +2473,8 @@ __metadata:
   dependencies:
     "@lychen/css-core": "workspace:*"
     "@lychen/typescript-api-client": "workspace:*"
+    "@lychen/typescript-tera": "workspace:*"
     "@lychen/typescript-tera-api-sdk": "workspace:*"
-    "@lychen/typescript-tera-core": "workspace:*"
     "@lychen/vite-pwa": "workspace:*"
     "@lychen/vue-color-scheme": "workspace:*"
     "@lychen/vue-components-app": "workspace:*"
@@ -2526,7 +2526,7 @@ __metadata:
     "@lychen/vue-icons": "workspace:*"
     "@lychen/vue-layouts": "workspace:*"
     "@lychen/vue-tera": "workspace:*"
-    "@lychen/vue-unhead-composables": "workspace:*"
+    "@lychen/vue-unhead": "workspace:*"
     "@unhead/schema-org": "catalog:"
     "@unhead/vue": "catalog:"
     unhead: "catalog:"
@@ -2635,9 +2635,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@lychen/typescript-tera-core@workspace:*, @lychen/typescript-tera-core@workspace:libs/typescript/tera/core":
+"@lychen/typescript-tera@workspace:*, @lychen/typescript-tera@workspace:libs/typescript/tera":
   version: 0.0.0-use.local
-  resolution: "@lychen/typescript-tera-core@workspace:libs/typescript/tera/core"
+  resolution: "@lychen/typescript-tera@workspace:libs/typescript/tera"
   dependencies:
     "@lychen/typescript-applications": "workspace:*"
     "@lychen/typescript-utils": "workspace:*"
@@ -2673,7 +2673,7 @@ __metadata:
   resolution: "@lychen/vite-ssg@workspace:libs/vite/ssg"
   dependencies:
     "@lychen/vue-i18n": "workspace:*"
-    "@lychen/vue-router-configs": "workspace:*"
+    "@lychen/vue-router": "workspace:*"
     "@tailwindcss/vite": "catalog:"
     "@unhead/vue": "catalog:"
     "@vitejs/plugin-vue": "catalog:"
@@ -2788,7 +2788,7 @@ __metadata:
     "@lychen/vue-components-extra": "workspace:*"
     "@lychen/vue-i18n": "workspace:*"
     "@lychen/vue-icons": "workspace:*"
-    "@lychen/vue-unhead-composables": "workspace:*"
+    "@lychen/vue-unhead": "workspace:*"
     "@vueuse/core": "catalog:"
     class-variance-authority: "catalog:"
     reka-ui: "catalog:"
@@ -2920,9 +2920,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@lychen/vue-router-configs@workspace:*, @lychen/vue-router-configs@workspace:libs/vue/router/configs":
+"@lychen/vue-router@workspace:*, @lychen/vue-router@workspace:libs/vue/router":
   version: 0.0.0-use.local
-  resolution: "@lychen/vue-router-configs@workspace:libs/vue/router/configs"
+  resolution: "@lychen/vue-router@workspace:libs/vue/router"
   dependencies:
     vue: "catalog:"
     vue-router: "catalog:"
@@ -2958,8 +2958,8 @@ __metadata:
   dependencies:
     "@internationalized/date": "catalog:"
     "@lychen/typescript-front-model-business": "workspace:*"
+    "@lychen/typescript-tera": "workspace:*"
     "@lychen/typescript-tera-api-sdk": "workspace:*"
-    "@lychen/typescript-tera-core": "workspace:*"
     "@lychen/typescript-utils": "workspace:*"
     "@lychen/vue-applications": "workspace:*"
     "@lychen/vue-components-app": "workspace:*"
@@ -2978,9 +2978,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@lychen/vue-unhead-composables@workspace:*, @lychen/vue-unhead-composables@workspace:libs/vue/unhead/composables":
+"@lychen/vue-unhead@workspace:*, @lychen/vue-unhead@workspace:libs/vue/unhead":
   version: 0.0.0-use.local
-  resolution: "@lychen/vue-unhead-composables@workspace:libs/vue/unhead/composables"
+  resolution: "@lychen/vue-unhead@workspace:libs/vue/unhead"
   dependencies:
     "@lychen/vue-i18n": "workspace:*"
     "@unhead/vue": "catalog:"
@@ -3019,7 +3019,7 @@ __metadata:
     "@lychen/vue-icons": "workspace:*"
     "@lychen/vue-layouts": "workspace:*"
     "@lychen/vue-sustainable-development-goals": "workspace:*"
-    "@lychen/vue-unhead-composables": "workspace:*"
+    "@lychen/vue-unhead": "workspace:*"
     "@unhead/schema-org": "catalog:"
     "@unhead/vue": "catalog:"
     "@vueuse/core": "catalog:"
