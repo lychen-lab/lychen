@@ -1,5 +1,4 @@
 dependsOn:
-  - caddy-ssg
   - css-core
   - typescript-utils
   - vue-components-business
@@ -11,6 +10,13 @@ id: storybook
 language: typescript
 layer: application
 stack: frontend
+# A local component workshop (README.md), not deployed (docs/deployment.md,
+# "Not deployed"). Serving it would take the `docker`, `dokploy` and `version`
+# tags; caddy-ssg in dependsOn and, as it has no `ssg` tag,
+# `env: SHARED_CADDY_CONFIG: $workspaceRoot/libs/caddy/ssg`; its build in
+# dist/ (where the shared frontend Dockerfile looks, storybook writes
+# storybook-static/); and a Dokploy compose whose STORYBOOK_DOKPLOY_ID secret
+# deploy.yml and deploy-prod.yml name.
 tasks:
   build:
     command: yarn build

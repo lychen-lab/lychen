@@ -44,6 +44,16 @@ below, and [`projects/zitadel/README.md`](../projects/zitadel/README.md).
 [`projects/common/README.md`](../projects/common/README.md) lists which shared
 services are deployed and which only run locally.
 
+**Not deployed**: the applications (`layer: application`) without the `dokploy`
+tag. Each one's `moon.yml` says why, and what shipping it takes:
+
+| Project                          | Why                                                                                                                                                                                                         |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tera-app`                       | Parked since the pipeline became build-once (#94). It also bakes its configuration into the build, where the one image promoted from staging to production needs it read at runtime (as `espace-app` does). |
+| `tera-website`, `robust-website` | Parked since the pipeline became build-once (#94).                                                                                                                                                          |
+| `storybook`                      | A local component workshop (`moon run storybook:dev`), not meant to be served.                                                                                                                              |
+| `myko-api`, `myko-app`           | Not yet: M35 deploys them ([projects/myko/README.md](../projects/myko/README.md), "Deploying to staging").                                                                                                  |
+
 ## Staging (continuous)
 
 Every push to `main` that touches `libs/**`, `projects/**` or `yarn.lock` runs

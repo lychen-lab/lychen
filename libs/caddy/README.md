@@ -3,11 +3,11 @@
 One Caddyfile per kind of project, which every project of that kind is served with by default.
 A project adds to it, or replaces it, from its own directory: it never copies it.
 
-| Config                                          | Projects                                                     | Copied by                                                          |
-| ----------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------ |
-| `pwa/Caddyfile`                                 | Frontends tagged `pwa` (an app shell and its service worker) | `libs/docker/frontend/Dockerfile`                                  |
-| `ssg/Caddyfile`                                 | Frontends tagged `ssg` (vite-ssg websites), storybook        | `libs/docker/frontend/Dockerfile`, `projects/storybook/Dockerfile` |
-| `symfony/Caddyfile`, `symfony/worker.Caddyfile` | Symfony APIs (FrankenPHP)                                    | `libs/docker/symfony/Dockerfile`                                   |
+| Config                                          | Projects                                                     | Copied by                         |
+| ----------------------------------------------- | ------------------------------------------------------------ | --------------------------------- |
+| `pwa/Caddyfile`                                 | Frontends tagged `pwa` (an app shell and its service worker) | `libs/docker/frontend/Dockerfile` |
+| `ssg/Caddyfile`                                 | Frontends tagged `ssg` (vite-ssg websites)                   | `libs/docker/frontend/Dockerfile` |
+| `symfony/Caddyfile`, `symfony/worker.Caddyfile` | Symfony APIs (FrankenPHP)                                    | `libs/docker/symfony/Dockerfile`  |
 
 ## Default, addition, replacement
 
