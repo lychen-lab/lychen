@@ -3,22 +3,34 @@ $schema: https://moonrepo.dev/schemas/tasks.json
 # common services). Deploying through a compose file is the `dokploy` tag's
 # business: a project whose compose.yml only serves Dokploy (the frontends,
 # which run locally with `yarn dev`) must not get this tag.
+#
+# These tasks only drive the local Docker: none runs in CI (`runInCI: false`).
+# moon turns a dependency on another project's task into a project dependency
+# (every `up` on common-network's create-network, an API's `dev` on
+# common-mailpit's `up`…). The CI's affected projects
+# (.github/actions/moon-affected-projects-list) skip such a dependency when every
+# task it targets has `runInCI: false`, so a change to a local service rebuilds
+# and redeploys nothing (deploy-deps workspace check).
 inheritedBy:
   tag: compose-local
 tasks:
   dev:
-    # Shortcut to `up`, so `moon <project>:dev` works for local compose stacks.
+    # Shortcut to `up`, so `moon run <project>:dev` works for local compose stacks.
     deps:
     - up
+    options:
+      runInCI: false
   # Neither task may be cached: its effect lives in Docker, not in the files moon
   # hashes, so a cache hit replays the last run's logs and starts or stops nothing.
   down:
     command: docker compose -p $project down
     options:
       cache: false
+      runInCI: false
   up:
     command: docker compose -p $project up -d
     deps:
     - common-network:create-network
     options:
       cache: false
+      runInCI: false
