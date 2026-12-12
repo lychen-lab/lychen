@@ -20,7 +20,7 @@ the source of truth for what the app does. This file is the source of truth for 
 | Domain components | `libs/vue/myko` (exists) | `vue-myko` | `@lychen/vue-myko` |
 | Constants | `libs/typescript/myko` (exists) | `typescript-myko` | `@lychen/typescript-myko` |
 | Brand assets | `libs/assets/myko` (exists) | `assets-myko` | |
-| End-to-end tests (Playwright, fake login, mocked API) | `projects/myko/tests-e2e` | `myko-tests-e2e` | |
+| End-to-end tests (Playwright, fake login, mocked API) | `projects/myko/tests-e2e` | `myko-tests-e2e` | `@lychen/myko-tests-e2e` |
 
 Local ports: API HTTP `8082` (HTTPS `32443`, HTTP/3 `42443`), API PostgreSQL `23432`, app dev
 server `5820` (Flora, Tera and Espace already use 8080, 8081, 8089, 21432, 22432, 19432, 5800 and
@@ -189,8 +189,6 @@ M01, M02…), mostly by a night agent that merges its own PRs. To keep that safe
 - This file and `docs/myko/spec.fr.md` are Nathan's. A feature PR may add or correct a factual line
   here (a port, a command, a path) when its issue asks for it; any other change to them goes in a
   PR of its own, left open for his review. Never describe the code here: it says it itself.
-- `Myko | E2E` (`.github/workflows/myko-e2e.yml`) is not part of `QG | Gate`: read its result
-  before merging a PR that touches the app or its libraries.
 - Every PR gets a cold review by two larger models before it is merged (see "Keep it simple" for
   what they look for).
 

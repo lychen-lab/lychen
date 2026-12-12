@@ -1,0 +1,54 @@
+$schema: https://moonrepo.dev/schemas/tasks.json
+# End-to-end test projects (Playwright): projects/<domain>/tests-e2e, each with its
+# own package.json declaring @playwright/test and its app in dependsOn. QG runs
+# `test-e2e` with `moon ci :test-e2e`, so a suite that needs a live stack (an
+# API, a Zitadel) sets `runInCI: false` on it.
+inheritedBy:
+  tag: playwright
+tasks:
+  # Chromium and its system libraries, installed on a CI runner before a suite
+  # runs, so only when one is affected. Not cached between runs, as Playwright
+  # advises: restoring them takes as long as downloading them, and the system
+  # libraries cannot be cached.
+  # A suite that needs another browser appends it to the args (tera: firefox).
+  # Locally it is skipped: install them once with `npx playwright install chromium`.
+  install-browsers:
+    command: playwright install --with-deps chromium
+    options:
+      # The browsers live outside the workspace: a cache hit would install nothing.
+      cache: false
+      runInCI: only
+  open:
+    command: playwright test --ui
+    options:
+      cache: false
+      persistent: true
+      runInCI: false
+  report:
+    command: playwright show-report
+    options:
+      cache: false
+      runInCI: false
+  test-e2e:
+    command: playwright test
+    deps:
+    - install-browsers
+    # The suite's own files, plus the app it drives and what the app is built
+    # from, so that `moon ci :test-e2e` selects it when one of them changes.
+    # project://^ only covers the direct dependencies (the app), hence the
+    # libraries the app is built from, as in tag-pwa.yml's build. The root
+    # package.json too: the suite starts the app through Yarn.
+    inputs:
+    - '**/*'
+    - /libs/assets/**/*
+    - /libs/css/**/*
+    - /libs/i18n/**/*
+    - /libs/typescript/**/*
+    - /libs/vite/**/*
+    - /libs/vue/**/*
+    - /package.json
+    - /yarn.lock
+    - project://^
+    # Never cached: the result depends on a running app, which moon does not hash.
+    options:
+      cache: false

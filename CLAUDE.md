@@ -51,6 +51,7 @@ The `compose-local` tag marks projects that also run locally as a compose stack 
 | `test` | Vitest | Every PHPUnit testsuite (local only) | — |
 | `test-functional` | — | PHPUnit testsuites `functional` and `unit` | — |
 | `test-security` | — | PHPUnit testsuite `security` | — |
+| `test-e2e` | Playwright, in a `tests-e2e` project (`tag-playwright.yml`) | — | — |
 
 The same tasks run locally and in CI. A Symfony API's tasks (`tag-symfony.yml`) run as they are
 locally, in its dev container or from a tool's image (`audit`: Composer's), and know nothing
@@ -123,16 +124,20 @@ PHPStan debt is frozen in each API's `phpstan-baseline.neon`: new code must pass
 clean, fixing an error means deleting its baseline entry, and CI rejects a PR whose
 baseline grows. A PR needs the `QG | Gate` check green: the QG workflow runs the static
 checks (`lint`, `format`, `audit`, `build` + `docker-build`), then the tests (`test`,
-`test-functional`, `test-security`), each with `moon ci`.
+`test-functional`, `test-security`, `test-e2e`), each with `moon ci`.
 
 ### Testing
 
-**E2E (Playwright):**
+**E2E (Playwright):** one `projects/<domain>/tests-e2e` project per app, tagged `playwright`
+(`.moon/tasks/tag-playwright.yml`). QG runs every affected `test-e2e` but tera's, which needs a
+running stack and a real Zitadel (`runInCI: false`). Tera's suite also runs Firefox: install it
+with `npx playwright install chromium firefox`.
 
 ```bash
-moon tera-tests-e2e:run                               # Run all E2E tests
-moon tera-tests-e2e:open                              # Open Playwright UI
-moon tera-tests-e2e:run -- tests/some.spec.ts         # Run a single test file
+moon run myko-tests-e2e:test-e2e                       # Run a suite (first: npx playwright install chromium)
+moon run myko-tests-e2e:test-e2e -- tests/some.spec.ts # Run a single test file
+moon run myko-tests-e2e:open                           # Open Playwright UI
+moon run myko-tests-e2e:report                         # Open the last HTML report
 ```
 
 **PHP (PHPUnit)**, in the API's dev container (`.moon/tasks/tag-symfony.yml`), from anywhere in
