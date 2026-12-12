@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "512331cf39abcd5e600e436c2fab37ff",
+    "content-hash": "255d3ba6b2df82fc7248eec168729e97",
     "packages": [
         {
             "name": "api-platform/core",
@@ -1999,7 +1999,7 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/api",
-                "reference": "29df93043e25c4d25a4e74d79d90270ef5c2e9a5"
+                "reference": "4eb5e8f2711e6ca952c4828998565472e444d62c"
             },
             "require": {
                 "api-platform/core": "^5.0",
@@ -2039,12 +2039,52 @@
             }
         },
         {
+            "name": "lychen/config",
+            "version": "0.0.0",
+            "dist": {
+                "type": "path",
+                "url": "../packages/config",
+                "reference": "65e06f0ef8f6290863b2124893995cbba6bad9be"
+            },
+            "require": {
+                "php": "^8.4",
+                "symfony/dependency-injection": "^7.4 || ^8.0",
+                "symfony/http-kernel": "^7.4 || ^8.0",
+                "symfony/routing": "^7.4 || ^8.0"
+            },
+            "conflict": {
+                "symfony/mercure-bundle": "<0.6"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Lychen\\Config\\": "src/"
+                }
+            },
+            "archive": {
+                "exclude": [
+                    "/moon.yml"
+                ]
+            },
+            "authors": [
+                {
+                    "name": "Lychen",
+                    "email": "bonjour@lychen.org"
+                }
+            ],
+            "description": "Shared Symfony configuration of the Lychen APIs",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
             "name": "lychen/event-bus",
             "version": "0.0.0",
             "dist": {
                 "type": "path",
                 "url": "../packages/event-bus",
-                "reference": "1d812e03ceeec00d437cf4ce2b382f968ae2132f"
+                "reference": "b1dd13ced3a70ecc8e5c83503aad5b443646aa0f"
             },
             "require": {
                 "doctrine/dbal": "^4.1",
@@ -2093,7 +2133,7 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/model",
-                "reference": "1185d26101d342c83b98572b2ade1af8389b33e5"
+                "reference": "d3acb5e37509cd6690327c243312fdc005281ee1"
             },
             "require": {
                 "api-platform/core": "^4.1 || ^5.0",
@@ -2129,7 +2169,7 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/zitadel",
-                "reference": "69a2f59ddc0188d852996ce728d21dddd1664ebb"
+                "reference": "ea07aff1d66f7169b23d9511123417a64001aded"
             },
             "require": {
                 "symfony/dependency-injection": "^7.4 || ^8.0",
@@ -10504,7 +10544,7 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/test",
-                "reference": "c25b9d5bb571723f1e5839fa95aa305bb99f8d96"
+                "reference": "69b371304e8b2864876a1a84e3b0d4451d7ca39e"
             },
             "require": {
                 "api-platform/core": "^5.0",
