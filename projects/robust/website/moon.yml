@@ -9,7 +9,6 @@ dependsOn:
   - vue-components-website
   - vue-i18n
   - vue-layouts
-  - vue-robust
   - vue-router-configs
   - vue-unhead-composables
 env:

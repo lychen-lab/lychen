@@ -46,7 +46,8 @@ libs/css/core/                     → published as @lychen/css-core
     scrollbar.css    ← scrollbar styling
     icon.css         ← Lucide icon sizing (18×18)
 
-every app  →  src/stylesheet/main.css  →  @import '@lychen/css-core/all';
+every website  →  src/stylesheet/main.css  →  @import '@lychen/css-core/all';
+every app      →  src/main.ts              →  import '@lychen/css-core/all.css';
 ```
 
 Tailwind v4 is wired purely through the `@tailwindcss/vite` plugin; there is **no

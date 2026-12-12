@@ -19,7 +19,6 @@
     "@lychen/vue-components-website": "workspace:*",
     "@lychen/vue-i18n": "workspace:*",
     "@lychen/vue-layouts": "workspace:*",
-    "@lychen/vue-robust": "workspace:*",
     "@lychen/vue-router-configs": "workspace:*",
     "@lychen/vue-unhead-composables": "workspace:*",
     "@unhead/schema-org": "^3.5.5",

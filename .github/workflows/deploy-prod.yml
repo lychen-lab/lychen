@@ -127,6 +127,6 @@ jobs:
           # each image `:<version>` from the build that shipped this release, so
           # this resolves to an immutable, reproducible image.
           IMAGE_TAG: ${{ needs.define-matrix.outputs.version }}
-        # The script directly, not `moon run <project>:dokploy-compose-deploy`: for
-        # a frontend, moon would first run a full `yarn install` for this curl script.
+        # The script directly, not through a moon task: for a frontend, moon would
+        # first run a full `yarn install` for this curl script.
         run: bash .moon/scripts/dokploy-compose-deploy.sh

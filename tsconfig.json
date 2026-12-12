@@ -144,9 +144,6 @@
       "path": "./libs/vue/novi"
     },
     {
-      "path": "./libs/vue/robust"
-    },
-    {
       "path": "./libs/vue/router/configs"
     },
     {
@@ -157,9 +154,6 @@
     },
     {
       "path": "./libs/vue/tera-api"
-    },
-    {
-      "path": "./libs/vue/tiptap"
     },
     {
       "path": "./libs/vue/unhead/composables"
