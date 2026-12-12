@@ -109,10 +109,10 @@ case "$PWD/" in "$root"/*) ;; *) cd "$root" ;; esac
 if [[ -f composer.json ]]; then
   project="${PWD#"$root"/}"
   id="$(basename "$(dirname "$PWD")")-$(basename "$PWD")"
-  restart="moon $id:down, then moon $id:dev"
+  restart="moon run $id:down, then moon run $id:dev"
   if [[ ! -f vendor/autoload.php ]]; then
     echo "PHPStan not run: $project has no vendor/. Its container installs it" \
-      "when it starts with an empty vendor/: start it with moon $id:dev (if" \
+      "when it starts with an empty vendor/: start it with moon run $id:dev (if" \
       "it already runs: $restart)." >&2
     exit 1
   fi

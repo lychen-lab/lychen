@@ -21,7 +21,7 @@ services:
         # the 18+ layout, on which an older image would initialise an empty
         # database next to the existing data. PostgreSQL 18 refuses a data
         # directory from an older major: upgrade it once with
-        # `moon <api>:db-upgrade` (see docs/deployment.md).
+        # `moon run <api>:db-upgrade` (see docs/deployment.md).
         image: postgres:18-alpine
         volumes:
             # PostgreSQL 18+ images keep their data in a major-specific directory

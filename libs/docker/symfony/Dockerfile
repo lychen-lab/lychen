@@ -66,7 +66,7 @@ RUN set -eux; \
     docker-php-ext-enable amqp; \
     rm -rf /tmp/php-amqp;
 
-# The espace Temporal worker (same image, see docs/architecture-espace.md) will need
+# The espace Temporal worker (same image, see docs/espace/architecture.md) will need
 # the grpc + protobuf extensions. Add them together with the worker, not before, and
 # to espace's image only: they are huge C++ builds — compiled under QEMU for arm64
 # they pushed every API image build past GitHub's 6 h job limit.

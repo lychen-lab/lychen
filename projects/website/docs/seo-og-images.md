@@ -57,6 +57,6 @@ Two complementary options, from lightest to most automated:
    placement. The connector handles pixels; Claude handles per-page intent and
    keeps the logo overlay consistent.
 
-A practical path: ship option 1 as a `moon website:generate-og-images` task that
+A practical path: ship option 1 as a `moon run website:generate-og-images` task that
 templates every route, and reach for option 2 only for pages that lack a hero
 photo.

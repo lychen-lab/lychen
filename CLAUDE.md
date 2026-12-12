@@ -43,7 +43,8 @@ workspace elsewhere needs its glob.
 
 ## Key Commands
 
-All tasks run through Moon. Use `moon <project-id>:<task>` or `moon :<task>` (colon prefix) for workspace-wide tasks.
+All tasks run through Moon. Use `moon run <project-id>:<task>`, or `moon run :<task>` (colon
+prefix) for workspace-wide tasks: moon 2.6 has no `moon <project-id>:<task>` shorthand.
 
 ### Common task interface
 
@@ -144,12 +145,12 @@ in an API's compose files). A project adds to it with fragments in its
 and `docker-frontend`, so that a change to it redeploys them.
 
 ```bash
-moon tera-app:dev        # Start dev server for a project
-moon storybook:dev       # Component workshop
-moon :build              # Build all projects
-moon :lint               # Check all projects
-moon :format-fix         # Auto-fix formatting
-moon tera-api:lint       # PHPStan (and schema validation) for one API
+moon run tera-app:dev        # Start dev server for a project
+moon run storybook:dev       # Component workshop
+moon run :build              # Build all projects
+moon run :lint               # Check all projects
+moon run :format-fix         # Auto-fix formatting
+moon run tera-api:lint       # PHPStan (and schema validation) for one API
 ```
 
 The pre-commit hook (`.moon/scripts/pre-commit-fix.sh`, `vcs.hooks` in `.moon/workspace.yml`) runs
@@ -222,13 +223,15 @@ on a task that runs PHPUnit in CI outside the QG's test matrix.
 ```
 /projects          # Applications (the things that run)
   /tera            # Main agricultural platform
-    /api           # Symfony REST API (PHP, ports in its compose.override.yml). Read docs/architecture-tera.md (DTO resources, voters, uuids) before changing it.
+    /CLAUDE.md     # Tera's projects and libraries, and what to read before changing them
+    /api           # Symfony REST API (PHP, ports in its compose.override.yml). Read docs/tera/architecture.md (DTO resources, voters, uuids) before changing it.
     /app           # Vue 3 SPA (PWA, ~port 5800)
     /website       # Static marketing site (SSG)
     /tests-e2e     # Playwright E2E tests
   /espace          # Another domain product (api/app/website, same structure as tera)
-    /CLAUDE.md     # Project-specific context: Temporal workflows, shared DEV infra (Temporal, Novu, Zitadel, Minio). Read this before working in this project — see /docs/architecture-espace.md and architecture-espace.fr.md for details.
+    /CLAUDE.md     # Project-specific context, read it before working in this project. It points to docs/espace/architecture.md: what is built (DTO resources, listing lifecycle and moderation, Mercure), then the target Temporal/Novu/Minio design, not implemented yet.
   /flora           # Flora domain (API only)
+    /CLAUDE.md     # Flora's projects and libraries, and what to read before changing them
   /myko            # Mushroom cultivation (api/app). Read projects/myko/CLAUDE.md and docs/myko/spec.fr.md first.
   /robust          # Robust, a catalog application (a territory's local actors): its marketing site only (SSG, parked)
   /storybook       # Component workshop (Storybook 10)
@@ -247,6 +250,8 @@ on a task that runs PHPUnit in CI outside the QG's test matrix.
   /caddy/          # Shared Caddyfiles (pwa, ssg, symfony), see its README
   /docker/         # Shared Dockerfiles (frontend image, Symfony APIs' image)
 
+/docs              # Long-form docs (deployment, decisions, audits) and one folder per domain, docs/<domain>/ (tera, espace, myko). In English, with the exceptions CONTRIBUTING.md lists
+
 /templates         # `moon generate` templates (api-sdk, php-api-sdk, typescript-lib, vue-lib); no API template (see Backend)
 
 /tools             # Repository tooling
@@ -257,7 +262,7 @@ on a task that runs PHPUnit in CI outside the QG's test matrix.
   workspace.yml    # Workspace constraints, VCS hooks
   toolchains.yml   # Node, Yarn, TypeScript, Composer settings
   hooks/           # Git hooks moon writes from workspace.yml (never edit them; their scripts sit in scripts/)
-  tasks/           # Shared task definitions (frontend.yml, frontend-docker.yml, php.yml, php-api-sdk.yml, symfony-ci.yml, symfony-docker.yml, typescript.yml, tag-*.yml)
+  tasks/           # Shared task definitions (assets-library.yml, frontend.yml, frontend-docker.yml, php.yml, php-api-sdk.yml, symfony-ci.yml, symfony-docker.yml, typescript.yml, tag-*.yml)
 
 /.github           # GitHub configuration: workflows, their composite actions (actions/)
   /scripts         # The workflows' Node scripts (moon project github-scripts: Myko's scope check, linted and formatted like any JS project)
@@ -331,11 +336,12 @@ A path gives the moon id, so that each can be found from the other:
   that domain's vue lib, one composable per family: `libs/vue/<domain>/composables/use-<x>-labels/`.
   A new one gives a typed function per code, which returns an empty string for a value the front
   does not know (undefined), as myko's `useMushroomLabels` does (`mushroomLogStateLabel(state?)`);
-  tera's (`useLandLabels`…) still return the prefixed `t`. Espace has no domain lib yet, so its
-  labels stay in its app's `src/i18n/`. Every `en-US.ts` is typed from the French map next to it
-  (`import type frFr from './fr-FR'`, `export default { … } satisfies typeof frFr`), so a missing
-  or extra key fails the typecheck. A new map is `.ts`: the older JSON maps cannot carry the
-  type, so the `locale-parity` workspace check, which requires it, compares their keys instead
+  tera's (`useLandLabels`…) still return the prefixed `t`. Espace's labels still sit in its app's
+  `src/i18n/`: its domain lib (`libs/vue/espace`) holds no label composable yet. Every `en-US.ts`
+  is typed from the French map next to it (`import type frFr from './fr-FR'`,
+  `export default { … } satisfies typeof frFr`), so a missing or extra key fails the typecheck. A
+  new map is `.ts`: the older JSON maps cannot carry the type, so the `locale-parity` workspace
+  check, which requires it, compares their keys instead
 - **Websites** use Vite-SSG for static generation
 - **Vite config**: a website's `vite.config.ts` calls `defineSsgViteConfig` (`libs/vite/ssg`), a
   PWA app's `definePwaViteConfig` (`libs/vite/pwa`), and passes only what is its own (`dirname`,
@@ -370,7 +376,7 @@ A path gives the moon id, so that each can be found from the other:
   (`projects/common/mercure`) shared by every API, each on its own path prefix
   with its own JWT keys
 - FrankenPHP as PHP runtime in Docker; PostgreSQL 18 for storage (a local volume from an older
-  major: `moon <api>:db-upgrade`, see `docs/deployment.md`); Redis for cache
+  major: `moon run <api>:db-upgrade`, see `docs/deployment.md`); Redis for cache
 - Each API project has its own `compose.yml` (Postgres + Redis) for local
   development; RabbitMQ, Mercure and mailpit are shared via the `lychen-network`
 - A new API has no generator: copy the newest one (`projects/myko/api`) and rename it (its moon

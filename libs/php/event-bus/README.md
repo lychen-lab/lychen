@@ -212,16 +212,16 @@ service publishes under, not what the message claims to be.
 
 flora-api (producer) and tera-api (consumer and producer) are wired this way.
 
-1. `composer.json`: require `"lychen/event-bus": "*"` and add it to the `versions` of the
-   `../packages/*` path repository, then `composer update lychen/event-bus`.
-2. `moon.yml`: add `lychen-php-event-bus` to `dependsOn`.
-3. `config/bundles.php`: `Lychen\EventBus\LychenEventBusBundle::class => ['all' => true]`.
-4. `config/packages/lychen_event_bus.php`: `'producer' => '<domain>'`, and `'transport'` if
+1. `moon.yml`: add `lychen-php-event-bus` to `dependsOn`. `moon sync projects` writes it into
+   `composer.json`, in `require` and in the `versions` of the `../packages/*` path repository:
+   never add it there by hand. Then run the `composer update lychen/event-bus` the sync prints.
+2. `config/bundles.php`: `Lychen\EventBus\LychenEventBusBundle::class => ['all' => true]`.
+3. `config/packages/lychen_event_bus.php`: `'producer' => '<domain>'`, and `'transport'` if
    the service's queue transport is not `async`.
-5. `config/packages/doctrine.php`: map `%kernel.project_dir%/vendor/lychen/event-bus/src/Entity`
+4. `config/packages/doctrine.php`: map `%kernel.project_dir%/vendor/lychen/event-bus/src/Entity`
    (prefix `Lychen\EventBus\Entity`), then generate the migration (`outbox_event`,
    `processed_event`).
-6. `config/packages/messenger.php`, on the transport of the service's queue and its bus:
+5. `config/packages/messenger.php`, on the transport of the service's queue and its bus:
    - `'default_serializer' => 'lychen_event_bus.serializer'`, with the Symfony serializer in
      JSON;
    - `'confirm_timeout' => 5` in the transport's options: without it the sender returns
@@ -231,9 +231,9 @@ flora-api (producer) and tera-api (consumer and producer) are wired this way.
      'doctrine_transaction', 'lychen_event_bus.middleware.inbox']`, in that order: the guard
      refuses before anything runs, the worker's connection is checked before the transaction,
      and the inbox needs the transaction.
-7. `compose.yml`: the `worker` (`messenger:consume async`) and `outbox-relay`
+6. `compose.yml`: the `worker` (`messenger:consume async`) and `outbox-relay`
    (`lychen:event-bus:relay`) services, on the api's image and environment, with `init: true`.
-8. `projects/common/rabbitmq/subscriptions.conf`: one line per event the service consumes.
+7. `projects/common/rabbitmq/subscriptions.conf`: one line per event the service consumes.
 
 ## Running it
 
@@ -264,5 +264,8 @@ flora-api (producer) and tera-api (consumer and producer) are wired this way.
   and the queues dead-letter what is rejected. `messenger:failed:*` is the reliable view of
   definitive failures.
 
-Locally, changes to this library reach an API only after `composer reinstall lychen/event-bus`
-in it: the path repository mirrors the files rather than symlinking them.
+Locally, an API installs this library as a link to `libs/php/event-bus`
+(`pathRepositorySymlink: true` in `.moon/toolchains.yml`), so a change to its files reaches the
+API at once; the worker and the relay pick it up once restarted
+([Running it](#running-it)). A change to its `composer.json` still needs the API's
+`composer update lychen/event-bus`.

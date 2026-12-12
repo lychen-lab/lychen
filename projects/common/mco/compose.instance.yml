@@ -61,9 +61,9 @@ services:
       timeout: 5s
     image: lychen-local/mco-postgres:18
     # Built when missing. After a change to postgres/Dockerfile:
-    # `moon <api>:mco-up -- --build` (not `pull_policy: build`: a rebuild, even
-    # from cache, gives a new image ID, which would recreate the database on
-    # every `up`).
+    # `moon run <api>:mco-up -- --build` (not `pull_policy: build`: a rebuild,
+    # even from cache, gives a new image ID, which would recreate the database
+    # on every `up`).
     # No `volumes` here: each overlay replaces the API's own mounts with its
     # list (`volumes: !override`), which would drop any listed here.
 

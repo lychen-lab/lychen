@@ -60,6 +60,21 @@ Use clear, descriptive branch names:
 moon run <project-id>:dev
 ```
 
+## Documentation language
+
+The repository's documentation is in English: the `CLAUDE.md` files, `docs/` and the READMEs.
+Where two versions of a document exist, the English one prevails.
+
+- A French translation of an English document may sit next to it as `<name>.fr.md`
+  (`docs/espace/architecture.fr.md`, `projects/espace/CLAUDE.fr.md`). Its first lines say that it
+  is a translation and that the English version prevails. Change the English version first, then
+  the translation.
+- A product spec owned by the product owner may be written in French, as
+  `docs/<product>/spec.fr.md` (`docs/myko/spec.fr.md`).
+- Two older documents stay in French: `docs/decouple-apis-from-frontends.md`, which opens with an
+  English summary of its decision, and `projects/common/mco/README.md`, the guide of the
+  PostgreSQL MCO demo.
+
 ## 📦 Creating a new library
 
 New TypeScript and Vue libraries can be scaffolded with the Moon generator:

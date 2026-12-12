@@ -4,6 +4,28 @@
 > déclencher un redéploiement des fronts ; les fronts doivent pouvoir s'adapter
 > progressivement (dépréciations, nouveautés) à leur rythme. »
 
+## Summary of the decision (English)
+
+This document is in French; this summary of its decision ([§7](#7-implémentation-retenue--découpler-la-génération-du-sdk-de-lapi)),
+which the root `CLAUDE.md` relies on, is in English and prevails.
+
+- **The SDK → frontend coupling stays.** A frontend depends on its API's SDK library
+  (`workspace:*` and `dependsOn`), never on the API project: a committed SDK change rebuilds and
+  redeploys the frontends that use it, as a new contract they must follow.
+- **The API → SDK coupling is cut.** An API change no longer regenerates its SDKs. Generation is
+  manual (`moon run typescript-<api>-api-sdk:generate-api`,
+  `moon run lychen-php-<api>-api-sdk:generate-api`): commit the regenerated SDK when the
+  frontends and the APIs that call it should adopt the new contract.
+- **Drift is reported, not blocking.** `OpenAPI | SDK sync` (`.github/workflows/openapi-sdk-sync.yml`)
+  regenerates the spec and the SDKs of every API a pull request affects, and reports a drift as a
+  warning.
+- **Accepted trade-off.** The committed types may lag behind the API, so a frontend can build
+  against a stale contract; the warning keeps the gap visible. The target stays a versioned SDK
+  (axis A), breaking-change detection on the spec (axis B) and a deprecation cycle (axis C).
+- **Known gap.** Each SDK's `generate-api` depends on its API's `export-openapi`, which runs in
+  CI, so an API change still marks its SDKs, and the frontends and APIs that use them, affected
+  (`ci-affected.jq` counts that edge, the `deploy-deps` check exempts it).
+
 ## 1. Contexte : comment le couplage existe aujourd'hui
 
 Dans le monorepo, chaque frontend dépend du SDK TypeScript généré à partir de la

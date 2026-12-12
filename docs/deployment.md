@@ -302,17 +302,18 @@ server on the same volume.
 
 ## Central RabbitMQ
 
-All three APIs share **one** broker ([`projects/common/rabbitmq`](../projects/common/rabbitmq/)),
-the way they already share `common/mailpit`, and they share a single vhost on it.
+Every API shares **one** broker ([`projects/common/rabbitmq`](../projects/common/rabbitmq/)),
+as with `common/mailpit`, and a single vhost on it.
 The topology is an event bus: one durable **topic exchange** every service
 publishes to, and **one queue per service** bound to the routing keys it cares
 about.
 
 ```
 exchange lychen.events (topic, durable)          <- every service publishes here
-  |-- tera.#   --> queue tera.events   (quorum, DLX)
-  |-- espace.# --> queue espace.events (quorum, DLX)
-  |-- flora.#  --> queue flora.events  (quorum, DLX)
+  |-- tera.internal.#          --> queue tera.events   (quorum, DLX)
+  |-- flora.seed_lot.given.v1  --> queue tera.events   (a subscription)
+  |-- espace.internal.#        --> queue espace.events (quorum, DLX)
+  |-- ...                          one queue per service
 
 exchange lychen.events.dlx (topic, durable)      <- definitive failures
   |-- tera.events.dlq --> queue tera.events.dlq  (quorum)
@@ -322,9 +323,10 @@ exchange lychen.events.delays (direct, durable)  <- Symfony Messenger retries
 ```
 
 Routing keys read `<domain>.<aggregate>.<action>.v<n>`, e.g.
-`tera.garden.created.v1`. A service listens to its own domain by default
-(`<service>.#`); to have it consume another domain's events, add those routing
-keys to `RABBITMQ_<SERVICE>_BINDING_KEYS`.
+`flora.seed_lot.given.v1`. A service's queue receives its own background work
+(`<service>.internal.#`) and the events listed for it in
+[`subscriptions.conf`](../projects/common/rabbitmq/subscriptions.conf), never its
+own events. To have it consume another domain's events, add a line there.
 
 There are no per-API vhosts any more. Isolation comes from per-service users
 instead:
@@ -355,7 +357,7 @@ variables:
 | --- | --- | --- |
 | `RABBITMQ_SERVICES` | `tera espace flora myko` | Space-separated services to provision. Each gets a user, a queue, a dead-letter queue and its bindings. |
 | `RABBITMQ_<SERVICE>_PASSWORD` | the service name | Password for that service's user, e.g. `RABBITMQ_TERA_PASSWORD`. |
-| `RABBITMQ_<SERVICE>_BINDING_KEYS` | `<service>.#` | Space-separated routing keys its queue subscribes to. Widen it to consume another domain's events. |
+| `RABBITMQ_<SERVICE>_BINDING_KEYS` | none | Space-separated routing keys its queue also receives, for a binding specific to one environment. Subscriptions common to every environment go in `subscriptions.conf`. |
 | `RABBITMQ_VHOST` / `RABBITMQ_EXCHANGE` | `lychen` / `lychen.events` | Names of the shared vhost and bus. Changing either means changing `config/packages/messenger.php` in `libs/php/config`, and in every API whose own `messenger.php` does not import it. |
 | `RABBITMQ_ADMIN_USER` / `RABBITMQ_ADMIN_PASSWORD` | `admin` / `admin` | Management-UI account, with access to everything. |
 | `RABBITMQ_VERSION` | `4.0.4` | Image tag (`rabbitmq:<version>-management-alpine`). |
@@ -379,7 +381,7 @@ Definitions are only ever added to, never subtracted: a broker that already ran
 the previous per-API topology keeps its `tera` / `espace` / `flora` vhosts after
 this change, alongside the new `lychen` one. They hold nothing (no API dispatched
 a message), so delete them from the management UI — or, locally, drop the volume
-with `docker compose -p common-rabbitmq down -v` before `moon common-rabbitmq:up`.
+with `docker compose -p common-rabbitmq down -v` before `moon run common-rabbitmq:up`.
 
 **To deploy it, first (outside this repo):**
 
@@ -499,7 +501,7 @@ and set its two keys, in the environment. Locally, put overrides in
 
 ### Dev
 
-`moon <api>:dev` starts the hub alongside mailpit and the broker. It is permissive
+`moon run <api>:dev` starts the hub alongside mailpit and the broker. It is permissive
 there and only there — the `playground` directive turns on `anonymous`,
 `subscriptions`, the debugger and `cors_origins *` — set from
 [`compose.override.yml`](../projects/common/mercure/compose.override.yml), which also
