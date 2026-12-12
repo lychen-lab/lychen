@@ -38,6 +38,7 @@
       <DialogTeraLandDelete
         v-if="land"
         :land="land"
+        @deleted="router.push({ name: RoutePageLands.name })"
         ><Button
           variant="ghost"
           class="border border-negative text-negative"
@@ -59,8 +60,6 @@ import DialogTeraLandDelete from '@lychen/vue-tera/components/land/dialogs/delet
 import { messages, TRANSLATION_KEY } from './i18n';
 import { inject } from 'vue';
 import { INJECTION_KEY_LAND } from '@/layouts/land-layout';
-import { useEventBus } from '@vueuse/core';
-import { landDeleteSucceededEvent } from '@lychen/vue-tera/events/LandEvents';
 import { useRouter } from 'vue-router';
 import { RoutePageLands } from '@/pages/lands';
 import FormTeraLandUpdate from '@lychen/vue-tera/components/land/forms/FormTeraLandUpdate.vue';
@@ -74,10 +73,4 @@ const { t } = useI18nExtended({
 });
 
 const router = useRouter();
-
-const { on } = useEventBus(landDeleteSucceededEvent);
-
-on(() => {
-  router.push({ name: RoutePageLands.name });
-});
 </script>

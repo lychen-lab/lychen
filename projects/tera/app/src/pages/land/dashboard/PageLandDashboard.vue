@@ -17,9 +17,7 @@
             </template>
           </Button>
         </DialogTeraLandMemberDelete>
-        <RouterLink
-          :to="{ name: RoutePageLandMemberSettings.name, params: { landUuid: land.uuid } }"
-        >
+        <RouterLink :to="{ name: RoutePageLandMemberSettings.name, params: { landUuid: land.id } }">
           <Button variant="ghost">
             <template #icon>
               <IconUserGear />
@@ -28,7 +26,7 @@
         </RouterLink>
         <RouterLink
           v-if="settingsButtonAllowed"
-          :to="{ name: RoutePageLandSettings.name, params: { landUuid: land.uuid } }"
+          :to="{ name: RoutePageLandSettings.name, params: { landUuid: land.id } }"
         >
           <Button variant="ghost">
             <template #icon>
@@ -262,7 +260,7 @@ import IconUserPlus from '@lychen/vue-icons/IconUserPlus.vue';
 import IconCalendarCirclePlus from '@lychen/vue-icons/IconCalendarCirclePlus.vue';
 import IconTasks from '@lychen/vue-icons/IconTasks.vue';
 import IconRightFromBracket from '@lychen/vue-icons/IconRightFromBracket.vue';
-import { LandRolePermission } from '@lychen/typescript-tera-api-sdk/enums';
+import { LAND_MEMBER_PERMISSION } from '@lychen/typescript-front-model-business/land/LandMemberPermission';
 
 const Title = defineAsyncComponent(() => import('@lychen/vue-components-website/title/Title.vue'));
 
@@ -274,12 +272,12 @@ const land = inject(INJECTION_KEY_LAND);
 const landMember = inject(INJECTION_KEY_LAND_MEMBER);
 
 const { allowed: settingsButtonAllowed } = useLandGuard(landMember, [
-  LandRolePermission['land_member:land:patch'],
+  LAND_MEMBER_PERMISSION.LandPatch,
 ]);
 
 const landMemberForDelete = computed(() => landMember?.value);
 
-const landUuid = computed(() => land?.value?.uuid);
+const landUuid = computed(() => land?.value?.id);
 const enabled = computed(() => !!landUuid.value);
 
 const { data: landAreas } = useQuery({

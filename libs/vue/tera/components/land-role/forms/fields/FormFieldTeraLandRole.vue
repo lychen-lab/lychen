@@ -36,7 +36,7 @@
               >
                 <TagsInputInput
                   placeholder="Rechercher un rôle..."
-                  class="h-auto w-full min-w-[200px] border-none bg-transparent p-0 shadow-none focus-visible:ring-0"
+                  class="h-auto w-full min-w-50 border-none bg-transparent p-0 shadow-none focus-visible:ring-0"
                   @keydown.enter.prevent
                 />
               </ComboboxInput>
@@ -57,7 +57,7 @@
               {{ landRole.label }}
 
               <ComboboxItemIndicator>
-                <IconCheck class="ml-auto h-4 w-4" />
+                <IconCheck class="ml-auto size-4" />
               </ComboboxItemIndicator>
             </ComboboxItem>
           </ComboboxGroup>
@@ -103,19 +103,20 @@ import {
   TagsInput,
   TagsInputInput,
 } from '@lychen/vue-components-core/tags-input';
-import type { LandJsonld } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
+import type { Land } from '@lychen/typescript-front-model-business/land/Land';
+import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 import IconCheck from '@lychen/vue-icons/IconCheck.vue';
 import type { LandRoleOption } from '.';
 
 const props = defineProps<{
-  land: LandJsonld;
+  land: WithRequired<Land, 'id'>;
 }>();
 
 const fieldSchema = z.array(z.object({ uuid: z.string() })).min(1, {
   message: 'Please select at least one land role.',
 });
 
-const landUuid = computed(() => props.land?.uuid);
+const landUuid = computed(() => props.land?.id);
 
 const { api } = useTeraApi();
 
