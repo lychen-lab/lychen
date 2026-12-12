@@ -9,6 +9,17 @@ env:
 tasks:
   build:
     command: yarn build
+    # A library change rebuilds the frontends that use it, directly or through
+    # other libraries, and no other (the same chain as typecheck, frontend.yml):
+    # - project://^ (inputs): the files of the direct dependencies, among them
+    #   css-core and the shared Vite config (vite-pwa).
+    # - ^:changed (deps, typescript.yml): the libraries further down. moon ci
+    #   follows it with --include-relations --downstream deep, as the QG's
+    #   Build job runs.
+    # css-core's Tailwind @source also scans the other libraries, but a class
+    # only they use styles nothing here: they need no rebuild.
+    deps:
+    - ^:changed
     inputs:
     - .env*
     - index.html
@@ -17,11 +28,8 @@ tasks:
     - src/**/*
     - tsconfig.json
     - vite.config.ts
-    - /libs/css/**/*
-    - /libs/i18n/**/*
-    - /libs/typescript/**/*
-    - /libs/vite/**/*
-    - /libs/vue/**/*
+    # Vite reads the compiler options through tsconfig.json's extends.
+    - /tsconfig.options.json
     - /yarn.lock
     - project://^
     - $APP_ID
@@ -33,6 +41,14 @@ tasks:
     - $ZITADEL_PROJECT_RESOURCE_ID
     outputs:
     - dist
+    # Never cached, so that a cache hit never returns a stale build. moon leaves
+    # a dependency that has no outputs (changed, assets-sync) out of the hash
+    # unless the dependency sets `cacheStrategy: hash`: every changed,
+    # assets-sync (whose default inputs take in this dist/) and each asset link
+    # of each frontend's moon.yml would need it, and a link added without it
+    # would go unnoticed. CI keeps no cache, and the build takes seconds.
+    options:
+      cache: false
   dev:
     command: yarn dev
     options:
