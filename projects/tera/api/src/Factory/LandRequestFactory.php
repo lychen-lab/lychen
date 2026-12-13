@@ -6,7 +6,7 @@ use App\Constant\GardeningLevel;
 use App\Constant\LandInteractionMode;
 use App\Constant\LandSharingCondition;
 use App\Entity\LandRequest;
-use Lychen\UtilTiptap\Service\TipTapFaker;
+use Lychen\Test\TipTapFaker;
 use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 
 /**

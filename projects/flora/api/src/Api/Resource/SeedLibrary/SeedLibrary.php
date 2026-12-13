@@ -12,9 +12,9 @@ use ApiPlatform\Metadata\Post;
 use App\Api\Resource\SeedLibrary\Dto\SeedLibraryPatch;
 use App\Api\Resource\SeedLibrary\Dto\SeedLibraryPost;
 use App\Entity\SeedLibrary as SeedLibraryEntity;
-use Lychen\Api\Trait\CreatedAtTrait;
-use Lychen\Api\Trait\UpdatedAtTrait;
-use Lychen\Api\Trait\UuidIdentifierTrait;
+use Lychen\Api\Trait\CreatedAtProperty;
+use Lychen\Api\Trait\UpdatedAtProperty;
+use Lychen\Api\Trait\UuidIdentifierProperty;
 use Lychen\Api\Transform\RelationToUuid;
 use Symfony\Component\ObjectMapper\Attribute\Map;
 use Symfony\Component\Uid\Uuid;
@@ -44,9 +44,9 @@ use Symfony\Component\Uid\Uuid;
 #[Map(source: SeedLibraryEntity::class)]
 final class SeedLibrary
 {
-    use UuidIdentifierTrait;
-    use CreatedAtTrait;
-    use UpdatedAtTrait;
+    use UuidIdentifierProperty;
+    use CreatedAtProperty;
+    use UpdatedAtProperty;
 
     public ?string $name = null;
 

@@ -14,7 +14,7 @@ use App\Api\Security\Subject;
 use App\Entity\PersonApiKey as PersonApiKeyEntity;
 use App\Security\Constant\PersonPermission;
 use App\Security\Voter\PersonApiKeyVoter;
-use Lychen\Api\Trait\UuidIdentifierTrait;
+use Lychen\Api\Trait\UuidIdentifierProperty;
 use Symfony\Component\ObjectMapper\Attribute\Map;
 
 /**
@@ -31,7 +31,7 @@ use Symfony\Component\ObjectMapper\Attribute\Map;
 #[Map(source: PersonApiKeyEntity::class)]
 final class PersonApiKey
 {
-    use UuidIdentifierTrait;
+    use UuidIdentifierProperty;
 
     public ?string $name = null;
 

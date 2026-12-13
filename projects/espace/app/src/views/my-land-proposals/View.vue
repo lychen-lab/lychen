@@ -105,7 +105,7 @@ import {
   AREA_PROPOSAL_STATE,
   type AreaProposalState,
 } from '@lychen/typescript-front-model-business/area/AreaProposal';
-import { StateBadge } from '@lychen/vue-components-business/land-proposal/state-badge';
+import { StateBadge } from '@lychen/vue-espace/components/land-proposal-state-badge';
 import { Button } from '@lychen/vue-components-core/button';
 import { Tabs, TabsList, TabsTrigger } from '@lychen/vue-components-core/tabs';
 import { useGetAreaProposalStateCounts } from '@lychen/vue-espace-api/endpoint/area-proposal/get-area-proposal-state-counts';

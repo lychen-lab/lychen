@@ -1,0 +1,10 @@
+{
+  "name": "@lychen/vue-unhead",
+  "private": true,
+  "dependencies": {
+    "@lychen/vue-i18n": "workspace:*",
+    "@unhead/vue": "catalog:",
+    "vue": "catalog:",
+    "vue-router": "catalog:"
+  }
+}

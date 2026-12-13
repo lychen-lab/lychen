@@ -1,5 +1,6 @@
 {
   "name": "@lychen/typescript-api-client",
+  "private": true,
   "type": "module",
   "devDependencies": {
     "@lychen/typescript-espace-api-sdk": "workspace:*"

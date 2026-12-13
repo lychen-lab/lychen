@@ -12,9 +12,9 @@ use ApiPlatform\Metadata\Post;
 use App\Api\Resource\Address\Dto\AddressPatch;
 use App\Api\Resource\Address\Dto\AddressPost;
 use App\Entity\Address as AddressEntity;
-use Lychen\Api\Trait\CreatedAtTrait;
-use Lychen\Api\Trait\UpdatedAtTrait;
-use Lychen\Api\Trait\UuidIdentifierTrait;
+use Lychen\Api\Trait\CreatedAtProperty;
+use Lychen\Api\Trait\UpdatedAtProperty;
+use Lychen\Api\Trait\UuidIdentifierProperty;
 use Symfony\Component\ObjectMapper\Attribute\Map;
 
 /**
@@ -33,9 +33,9 @@ use Symfony\Component\ObjectMapper\Attribute\Map;
 #[Map(source: AddressEntity::class)]
 final class Address
 {
-    use UuidIdentifierTrait;
-    use CreatedAtTrait;
-    use UpdatedAtTrait;
+    use UuidIdentifierProperty;
+    use CreatedAtProperty;
+    use UpdatedAtProperty;
 
     public ?string $streetLine = null;
 

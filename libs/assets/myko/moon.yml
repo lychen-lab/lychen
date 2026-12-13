@@ -1,3 +1,5 @@
 id: assets-myko
 language: assets
 layer: library
+project:
+  description: Myko's favicon and PWA icons, linked into myko-app's public/icons

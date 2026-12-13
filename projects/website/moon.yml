@@ -1,24 +1,27 @@
 dependsOn:
   - caddy-ssg
   - css-core
+  - docker-frontend
   - typescript-applications
   - typescript-constants
+  - typescript-utils
   - vite-ssg
   - vue-applications
   - vue-color-scheme
   - vue-components-core
   - vue-components-extra
   - vue-components-website
-  - vue-drawio-core
+  - vue-drawio
   - vue-i18n
   - vue-icons
   - vue-layouts
-  - vue-router-configs
   - vue-sustainable-development-goals
-  - vue-unhead-composables
+  - vue-unhead
 id: website
 language: typescript
 layer: application
+project:
+  description: "Lychen's main website (SSG): mission, charter, team, partnerships, careers, apps"
 stack: frontend
 tags:
   - ssg
@@ -30,41 +33,8 @@ tasks:
   assets-sync:
     deps:
       - args:
-          - $projectRoot/public/fonts
-        target: assets-fonts:create-symlink-on-content
-      - args:
-          - $projectRoot/public/vara
-        target: assets-vara:create-symlink-on-content
-      - args:
-          - $projectRoot/public/humu
-        target: assets-humu:create-symlink-on-content
-      - args:
-          - $projectRoot/public/myko
-        target: assets-myko:create-symlink-on-content
-      - args:
-          - $projectRoot/public/kiro
-        target: assets-kiro:create-symlink-on-content
-      - args:
-          - $projectRoot/public/kolo
-        target: assets-kolo:create-symlink-on-content
-      - args:
-          - $projectRoot/public/novi
-        target: assets-novi:create-symlink-on-content
-      - args:
-          - $projectRoot/public/robust
-        target: assets-robust:create-symlink-on-content
-      - args:
-          - $projectRoot/public/meli
-        target: assets-meli:create-symlink-on-content
-      - args:
-          - $projectRoot/public/tera
-        target: assets-tera:create-symlink-on-content
+          - $projectRoot/public/applications
+        target: assets-applications:create-symlink-on-content
       - args:
           - $projectRoot/public/sustainable-development-goals
         target: assets-sustainable-development-goals:create-symlink-on-content
-  build:
-    deps:
-      - assets-sync
-  dev:
-    deps:
-      - assets-sync

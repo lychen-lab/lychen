@@ -1,3 +1,5 @@
+import type frFr from './fr-FR';
+
 export default {
   title: 'Herbarium',
   global: {
@@ -15,4 +17,4 @@ export default {
     description:
       'The goal is to create a global herbarium made by users. You are free to create your own plant records, and ideally submit them to the global database. A single shared herbarium lets us consolidate accurate data that scientists can analyze.',
   },
-};
+} satisfies typeof frFr;

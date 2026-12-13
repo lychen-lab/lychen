@@ -15,7 +15,7 @@
   ],
   "minimum-stability": "stable",
   "require": {
-    "php": "^8.4",
+    "php": "^8.5",
     "jane-php/json-schema-runtime": "^8.1",
     "jane-php/open-api-runtime": "^8.1",
     "symfony/http-client": "^7.4 || ^8.0",

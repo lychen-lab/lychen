@@ -1,5 +1,9 @@
-dependsOn:
-- typescript-utils
 id: typescript-espace
 language: typescript
 layer: library
+project:
+  description: "Espace's domain constants: the links of its land request and land proposal forms"
+# Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
+stack: frontend
+tags:
+  - foundation

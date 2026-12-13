@@ -17,13 +17,16 @@ projects/myko/api                   Symfony + API Platform + PostgreSQL: resourc
 
 ## Running it locally, with the demo data
 
+[Getting started](../../docs/getting-started.md) gives the steps that every product shares (tools,
+`/etc/hosts`, certificates, where the Zitadel values are). Myko's own:
+
 1. Set the Zitadel variables of both sides. The API's `ZITADEL_*` and `CORS_ALLOW_ORIGIN` (locally
    `^https://localhost:5820$`) go in `projects/myko/api/.env.local`, the app's `VITE_*` variables in
    `projects/myko/app/.env.development.local` (tables below), with the two Zitadel applications of
    "To create, in this order" (step 1, `https://localhost:5820` URIs). The API checks a Zitadel token on every endpoint but `/api/docs`, so the app
    shows data only for a real sign-in: the fake login ("Signing in without Zitadel") sends no token
    and the API answers 401.
-2. `moon myko-api:dev` starts the API (address and ports below). It answers at
+2. `moon run myko-api:dev` starts the API (address and ports below). It answers at
    `https://api.myko.lychen.local:32443` only (its `SERVER_NAME`; `localhost` is refused), the
    address the app calls in development (`.env.development`), so `/etc/hosts` needs
    `127.0.0.1 api.myko.lychen.local`. Its certificate comes from the container's own Caddy
@@ -39,15 +42,15 @@ projects/myko/api                   Symfony + API Platform + PostgreSQL: resourc
    `person-1`: sign in as `person-1@fake.lychen.org`, whose password is `TestAccounts::PASSWORD`
    (`libs/php/zitadel`). Without them it goes to a fictional `demo` person nobody can sign in as.
 
-4. `moon myko-app:dev` starts the app (address below).
+4. `moon run myko-app:dev` starts the app (address below).
 
 ## API (`projects/myko/api`, `myko-api`)
 
 ```bash
-moon myko-api:dev             # https://api.myko.lychen.local:32443, PostgreSQL on localhost:23432
-moon myko-api:lint            # Doctrine schema validation, then PHPStan
-moon myko-api:format          # php-cs-fixer (root config)
-moon myko-api:test            # whole PHPUnit suite
+moon run myko-api:dev         # https://api.myko.lychen.local:32443, PostgreSQL on localhost:23432
+moon run myko-api:lint        # Doctrine schema validation, then PHPStan
+moon run myko-api:format      # php-cs-fixer (root config)
+moon run myko-api:test        # whole PHPUnit suite
 ```
 
 ### Environment variables
@@ -81,14 +84,14 @@ few others it reads, `TRUSTED_*` and `POSTGRES_VERSION`/`POSTGRES_CHARSET`, keep
 ## App (`projects/myko/app`, moon id `myko-app`)
 
 ```bash
-moon myko-app:dev      # https://localhost:5820
-moon myko-app:lint     # vue-tsc, then ESLint
-moon myko-app:build
-moon myko-app:docker-build
-moon myko-tests-e2e:run   # the main journey (Playwright), on http://localhost:5821
+moon run myko-app:dev      # https://localhost:5820
+moon run myko-app:lint     # vue-tsc, then ESLint
+moon run myko-app:build
+moon run myko-app:docker-build
+moon run myko-tests-e2e:test-e2e   # the main journey (Playwright), on http://localhost:5821
 ```
 
-The main journey (`projects/myko/tests-e2e`, also run by the `Myko | E2E` workflow) starts the app's
+The main journey (`projects/myko/tests-e2e`, also run by `QG | Gate` when affected) starts the app's
 dev server itself, with the fake login, and answers the API in memory: it needs neither the API nor
 a Zitadel. From `projects/myko/tests-e2e`, `npx playwright test` does the same (the first time,
 `npx playwright install chromium`).
@@ -106,7 +109,7 @@ sign-in is not configured.
 | Variable (container)          | In the app                         | What it is for                                                                    | Example (staging)                     |
 | ----------------------------- | ---------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------- |
 | `APP_ID`                      | `VITE_APP_ID`                      | The application's id in the Lychen ecosystem.                                     | `myko-app`                            |
-| `MYKO_API_HOST`               | `VITE_MYKO_API_HOST`               | Base URL of the Myko API (`projects/myko/api`), in `.env.development` locally.    | `https://staging.api.myko.lychen.org` |
+| `MYKO_API_HOST`               | `VITE_MYKO_API_URL`                | Base URL of the Myko API (`projects/myko/api`), in `.env.development` locally.    | `https://staging.api.myko.lychen.org` |
 | `MYKO_APP_URL`                | `VITE_MYKO_APP_URL`                | Origin of the QR codes' address. Required in production. See below.               | unset (production only)               |
 | `ZITADEL_ISSUER`              | `VITE_ZITADEL_ISSUER`              | URL of the Zitadel instance (OIDC issuer).                                        | `https://staging.account.lychen.org`  |
 | `ZITADEL_CLIENT_ID`           | `VITE_ZITADEL_CLIENT_ID`           | Client id of Myko's Zitadel application (PKCE, user agent).                       | `<client id from Zitadel>`            |
@@ -123,17 +126,17 @@ holds the origin alone, and `/l/<log uuid>` must be one of the app's routes ther
 Unset (or not an http(s) address), a production build has no origin for the QR codes:
 `getMushroomLogQrOrigin()` (`src/config/mushroomLogQrOrigin.ts`) is `undefined`, and a screen that
 prints labels must print none, as a label printed with the wrong address would be lost for good.
-Only `moon myko-app:dev` falls back to the origin the app runs on, for local runs.
+Only `moon run myko-app:dev` falls back to the origin the app runs on, for local runs.
 
 ### Signing in without Zitadel
 
-`VITE_MYKO_FAKE_AUTH=true moon myko-app:dev` (or the line in `.env.development.local`) swaps
+`VITE_MYKO_FAKE_AUTH=true moon run myko-app:dev` (or the line in `.env.development.local`) swaps
 Zitadel for a fake login: "Se connecter" on the sign-in screen (every other screen sends an anonymous
 visitor there) signs in a fake "Dev Myko" user, kept in the browser's local storage, and sends no
 token to the API; signing out goes back to the sign-in screen. The switch is read behind
 `import.meta.env.DEV` (`src/auth/createAuth.ts`) and excluded from the runtime configuration
 (`vite.config.ts`), and `vite build` fails outright when it is `true`, so a production bundle
-contains neither the fake login nor the variable: after `moon myko-app:build`,
+contains neither the fake login nor the variable: after `moon run myko-app:build`,
 `grep -rniE --include='*.js' 'fake|MYKO_FAKE_AUTH' projects/myko/app/dist` finds nothing. The source
 maps carry the source of `src/auth/createAuth.ts` (the condition and the variable's name), never
 that of `src/auth/fake/`.
@@ -141,7 +144,7 @@ that of `src/auth/fake/`.
 ### Icons
 
 The PWA icons live in `libs/assets/myko/content/icons` (`myko.svg` and what
-`moon myko-app:generate-pwa-assets` makes from it); `assets-sync` links that folder to the app's
+`moon run myko-app:generate-pwa-assets` makes from it); `assets-sync` links that folder to the app's
 `public/icons`.
 
 ## Deploying to staging
@@ -152,7 +155,8 @@ apart from forwarding the API's Symfony variables (end of step 3).
 
 ### Ready in the repository
 
-- **Images**: `moon myko-api:docker-push` and `moon myko-app:docker-push` push
+- **Images**: `moon run myko-api:docker-push` and `moon run myko-app:docker-push`, with
+  `IMAGE_PUSH=true` as only Deploy | Staging sets it (`.github/workflows/deploy.yml`), push
   `ghcr.io/lychen-lab/lychen/myko-api:<tag>` (the production stage of `libs/docker/symfony`) and
   `ghcr.io/lychen-lab/lychen/myko-app:<tag>` (Caddy serving `dist/`, `libs/docker/frontend`). Both
   serve the commit they were built from at `/version.txt`, which the staging pipeline polls to check

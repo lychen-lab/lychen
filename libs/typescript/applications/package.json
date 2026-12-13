@@ -1,8 +1,7 @@
 {
   "name": "@lychen/typescript-applications",
+  "private": true,
   "dependencies": {
-    "@lychen/typescript-robust": "workspace:*",
-    "@lychen/typescript-tera-core": "workspace:*",
     "@lychen/typescript-utils": "workspace:*"
   }
 }

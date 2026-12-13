@@ -1,5 +1,0 @@
-dependsOn:
-- typescript-utils
-id: typescript-kolo
-language: typescript
-layer: library

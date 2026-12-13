@@ -505,7 +505,7 @@ import { useHead } from '@unhead/vue';
 import { useIntersectionObserver } from '@vueuse/core';
 
 import { usePrefixedI18n } from '@lychen/vue-i18n/composables/useI18nExtended';
-import { useExtendedHead } from '@lychen/vue-unhead-composables/useExtendedHead';
+import { useExtendedHead } from '@lychen/vue-unhead/useExtendedHead';
 import { useWebPageSchema } from '@/composables/useWebPageSchema';
 import { CONFIG } from './i18n';
 import { ROUTE_APPLICATIONS } from '@/views/applications';

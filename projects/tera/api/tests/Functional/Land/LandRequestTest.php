@@ -8,7 +8,7 @@ use App\Constant\LandSharingCondition;
 use App\Tests\Utils\Abstract\AbstractApiTestCase;
 use App\Workflow\LandRequest\LandRequestWorkflowPlace;
 use App\Workflow\LandRequest\LandRequestWorkflowTransition;
-use Lychen\UtilTiptap\Service\TipTapFaker;
+use Lychen\Test\TipTapFaker;
 use Zenstruck\Browser\Json;
 
 class LandRequestTest extends AbstractApiTestCase

@@ -1,3 +1,5 @@
+import type frFr from './fr-FR';
+
 export default {
   propose: 'Offer a space',
   title: 'Spaces on offer',
@@ -5,4 +7,4 @@ export default {
   empty: 'No space available at the moment.',
   empty_filtered: 'No space matches this search.',
   error: 'Unable to load the spaces.',
-};
+} satisfies typeof frFr;

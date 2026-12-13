@@ -1,0 +1,17 @@
+{
+  "name": "@lychen/vue-espace",
+  "private": true,
+  "dependencies": {
+    "@lychen/typescript-front-model-business": "workspace:*",
+    "@lychen/vue-components-core": "workspace:*",
+    "@lychen/vue-i18n": "workspace:*",
+    "@lychen/vue-icons": "workspace:*",
+    "@tanstack/vue-form": "catalog:",
+    "vue": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "catalog:",
+    "vite": "catalog:"
+  }
+}

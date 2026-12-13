@@ -1,7 +1,11 @@
 dependsOn:
-- typescript-robust
-- typescript-tera-core
-- typescript-utils
+  - typescript-utils
 id: typescript-applications
 language: typescript
 layer: library
+project:
+  description: "The applications catalog: every Lychen application's alias and state, its types"
+# Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
+stack: frontend
+tags:
+  - foundation

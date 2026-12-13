@@ -1,0 +1,54 @@
+name: 'Set up moon'
+description: >-
+  Set up a job that runs moon, right after the checkout: restore Yarn's cache, install moon,
+  the toolchain of .prototools (proto install) and Corepack. With docker, also Buildx and the
+  login to GHCR; with qemu, QEMU first, for the multi-platform images of docker-push. A job that
+  only queries moon's graphs (moon query) sets toolchain to 'false': moon alone.
+inputs:
+  toolchain:
+    description: "'false': moon alone, without the Yarn cache, proto install and Corepack."
+    required: false
+    default: 'true'
+  docker:
+    description: "'true': Buildx and the login to GHCR, with the job's GITHUB_TOKEN."
+    required: false
+    default: 'false'
+  qemu:
+    description: "'true': QEMU, to build images for another platform than the runner's."
+    required: false
+    default: 'false'
+runs:
+  using: 'composite'
+  steps:
+    - name: Restore the Yarn cache
+      if: ${{ inputs.toolchain == 'true' }}
+      uses: ./.github/actions/yarn-cache
+
+    - name: Set up Moon Toolchain
+      uses: 'moonrepo/setup-toolchain@v0'
+
+    - name: Install proto tools
+      if: ${{ inputs.toolchain == 'true' }}
+      shell: bash
+      run: proto install
+
+    - name: Enable Corepack
+      if: ${{ inputs.toolchain == 'true' }}
+      shell: bash
+      run: corepack enable
+
+    - name: Set up QEMU
+      if: ${{ inputs.qemu == 'true' }}
+      uses: docker/setup-qemu-action@v3
+
+    - name: Set up Docker Buildx
+      if: ${{ inputs.docker == 'true' }}
+      uses: docker/setup-buildx-action@v3
+
+    - name: Login to GHCR
+      if: ${{ inputs.docker == 'true' }}
+      uses: docker/login-action@v3
+      with:
+        registry: ghcr.io
+        username: ${{ github.actor }}
+        password: ${{ github.token }}

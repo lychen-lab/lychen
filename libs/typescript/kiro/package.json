@@ -1,6 +1,0 @@
-{
-  "name": "@lychen/typescript-kiro",
-  "dependencies": {
-    "@lychen/typescript-utils": "workspace:*"
-  }
-}

@@ -1,3 +1,5 @@
+import type frFr from './fr-FR';
+
 export default {
   title: 'Favorites',
   count: 'No saved space | 1 saved space | {count} saved spaces',
@@ -13,4 +15,4 @@ export default {
       'One of your favorites is no longer available. | {count} of your favorites are no longer available.',
     action: 'Remove them from my favorites',
   },
-};
+} satisfies typeof frFr;

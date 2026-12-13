@@ -6,7 +6,7 @@
   >
     <div
       v-if="overlay"
-      :class="cn('overlay absolute top-0 left-0 size-full z-1', overlayClass)"
+      :class="cn('overlay absolute top-0 left-0 z-1 size-full', overlayClass)"
     ></div>
     <slot />
   </component>

@@ -13,29 +13,23 @@
     "@lychen/css-core": "workspace:*",
     "@lychen/typescript-api-client": "workspace:*",
     "@lychen/typescript-front-model-business": "workspace:*",
+    "@lychen/vite-pwa": "workspace:*",
     "@lychen/vue-color-scheme": "workspace:*",
-    "@lychen/vue-components-app": "workspace:*",
-    "@lychen/vue-components-business": "workspace:*",
     "@lychen/vue-components-core": "workspace:*",
-    "@lychen/vue-components-extra": "workspace:*",
+    "@lychen/vue-espace": "workspace:*",
     "@lychen/vue-espace-api": "workspace:*",
     "@lychen/vue-i18n": "workspace:*",
     "@lychen/vue-icons": "workspace:*",
-    "@lychen/vue-layouts": "workspace:*",
     "@lychen/vue-zitadel": "workspace:*",
-    "@tanstack/vue-query": "^5.108.7",
-    "@vueuse/core": "^15.1.0",
-    "vue": "^3.5.47",
-    "vue-router": "^5.6.1"
+    "@tanstack/vue-query": "catalog:",
+    "@vueuse/core": "catalog:",
+    "vue": "catalog:",
+    "vue-router": "catalog:"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.3.5",
-    "@vite-pwa/assets-generator": "^2.0.0",
-    "tailwindcss": "^4.3.5",
-    "vite": "^8.4.2",
-    "vite-plugin-env-runtime": "^0.3.7",
-    "vite-plugin-mkcert": "^2.1.0",
-    "vite-plugin-pwa": "^2.0.0",
-    "vite-plugin-vue-devtools": "^8.2.1"
+    "@vite-pwa/assets-generator": "catalog:",
+    "@vitejs/plugin-vue": "catalog:",
+    "tailwindcss": "catalog:",
+    "vite": "catalog:"
   }
 }

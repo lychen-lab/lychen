@@ -13,6 +13,7 @@ use Lychen\EventBus\Outbox\Outbox;
 use Lychen\EventBus\Outbox\OutboxMessage;
 use Lychen\EventBus\Outbox\OutboxRelay;
 use Lychen\Test\AbstractApiTestCase;
+use Lychen\Test\EventExample;
 use Symfony\Component\Messenger\Bridge\Amqp\Transport\AmqpStamp;
 use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\Transport\Serialization\SerializerInterface;
@@ -45,6 +46,10 @@ class SeedLotGivenEventTest extends AbstractApiTestCase
         self::assertNull($events[0]->getPublishedAt());
         self::assertSame('application/json', $events[0]->getHeaders()['Content-Type'] ?? null);
 
+        $payload = json_decode($events[0]->getPayload(), true, flags: \JSON_THROW_ON_ERROR);
+        self::assertIsArray($payload);
+        // The format the consumers read: the example in libs/events/flora, which their tests feed them.
+        EventExample::assertMatches('flora.seed_lot.given.v1', $payload);
         self::assertSame([
             'seedLot' => (string) $lot->getUuid(),
             'seedLibrary' => (string) $lot->getSeedLibrary()->getUuid(),
@@ -52,7 +57,7 @@ class SeedLotGivenEventTest extends AbstractApiTestCase
             'harvestYear' => 2025,
             'quantityInGrams' => 120,
             'recipient' => 'member-1',
-        ], array_diff_key(json_decode($events[0]->getPayload(), true, flags: \JSON_THROW_ON_ERROR), ['givenAt' => true]));
+        ], array_diff_key($payload, ['givenAt' => true]));
 
         // Published by the relay, later: nothing reached the transport during the request.
         $this->transport('async')->queue()->assertEmpty();

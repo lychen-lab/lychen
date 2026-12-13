@@ -1,30 +1,26 @@
 dependsOn:
   - css-core
-  - typescript-constants
-  - typescript-robust
+  - typescript-applications
   - vite-ssg
   - vue-applications
   - vue-color-scheme
   - vue-components-core
+  - vue-components-extra
   - vue-components-website
   - vue-i18n
+  - vue-icons
   - vue-layouts
-  - vue-robust
-  - vue-router-configs
-  - vue-unhead-composables
-env:
-  PRODUCTION_DOKPLOY_COMPOSE_ID: 3rKOlYtb1unLJ4SyZ9FxD
-  STAGING_DOKPLOY_COMPOSE_ID: 9Y63cSyEdXcqY7jJHCunV
+  - vue-unhead
 id: robust-website
 language: typescript
 layer: application
+project:
+  description: Robust's static website (SSG); parked, not deployed
 stack: frontend
+# Parked, not deployed (docs/deployment.md, "Not deployed"). Shipping it takes
+# the `docker`, `dokploy` and `version` tags, caddy-ssg in dependsOn, and a
+# Dokploy compose whose ROBUST_WEBSITE_DOKPLOY_ID secret deploy.yml and
+# deploy-prod.yml name.
 tags:
   - ssg
   - asset
-tasks:
-  asset-sync:
-    deps:
-      - args:
-          - $projectRoot/public/fonts
-        target: assets-fonts:create-symlink-on-content

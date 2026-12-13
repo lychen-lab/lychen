@@ -75,6 +75,6 @@ export default defineConfig({
     // },
   ],
 
-  /* No webServer: start the stack first (`moon tera-api:dev`, then `moon tera-app:dev`), or point
-   * BASE_URL at a deployed app. */
+  /* No webServer: start the stack first (`moon run tera-api:dev`, then `moon run tera-app:dev`),
+   * or point BASE_URL at a deployed app. */
 });

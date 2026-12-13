@@ -147,7 +147,7 @@ import { computed, ref } from 'vue';
 import { RouterLink, useRoute, useRouter } from 'vue-router';
 import { readApiStatus } from '@lychen/typescript-api-client/readApiStatus';
 import { AREA_PROPOSAL_STATE } from '@lychen/typescript-front-model-business/area/AreaProposal';
-import { StateBadge } from '@lychen/vue-components-business/land-proposal/state-badge';
+import { StateBadge } from '@lychen/vue-espace/components/land-proposal-state-badge';
 import { Button } from '@lychen/vue-components-core/button';
 import { Skeleton } from '@lychen/vue-components-core/skeleton';
 import { useArchiveAreaProposal } from '@lychen/vue-espace-api/endpoint/area-proposal/archive-area-proposal';

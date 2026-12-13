@@ -1,13 +1,14 @@
 # syntax=docker/dockerfile:1
 # The monorepo's PHPStan, on its own: the official PHP image with the tools of
-# composer.json (PHPStan, its Symfony, Doctrine and PHPUnit extensions, Rector)
+# composer.json (PHPStan, its Symfony, Doctrine and PHPUnit extensions)
 # installed in it. .moon/scripts/phpstan.sh builds it on first use, again when
 # this file or composer.lock changes, and runs it with the repository mounted:
-# nothing on the host but Docker, as for php-cs-fixer. It shares nothing with
-# the APIs' image (libs/docker/symfony/Dockerfile): only the PHP minor has to be
-# theirs, so that PHPStan reads the code as they run it. The patch follows the
-# official image. PHPStan needs none of the APIs' extensions: it reads their
-# stubs.
+# nothing on the host but Docker, as for php-cs-fixer. The APIs' image
+# (libs/docker/symfony/Dockerfile) installs the same composer.json and
+# composer.lock for their lint, and shares nothing else with this one: only the
+# PHP minor has to be theirs, so that PHPStan reads the code as they run it. The
+# patch follows the official image. PHPStan needs none of the APIs' extensions:
+# it reads their stubs.
 FROM php:8.5-cli-alpine
 
 WORKDIR /opt/phpstan

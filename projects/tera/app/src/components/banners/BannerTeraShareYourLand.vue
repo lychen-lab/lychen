@@ -34,8 +34,7 @@ import IconShare2 from '@lychen/vue-icons/IconShare2.vue';
 
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { messages, TRANSLATION_KEY } from './i18n';
-import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
-import { useQuery } from '@tanstack/vue-query';
+import { useGetPublicLandRequests } from '@lychen/vue-tera-api/endpoint/land-request/get-public-land-requests';
 import DialogTeraLandProposalManage from '@lychen/vue-tera/components/land-proposal/dialogs/manage/DialogTeraLandProposalManage.vue';
 
 const { t } = useI18nExtended({
@@ -44,13 +43,5 @@ const { t } = useI18nExtended({
   prefixed: true,
 });
 
-const { api } = useTeraApi();
-
-const { data: landRequests } = useQuery({
-  queryKey: ['landRequestsPublic'],
-  queryFn: async () => {
-    const response = await api.apiLandRequestspublicGetCollection();
-    return response.data;
-  },
-});
+const { data: landRequests } = useGetPublicLandRequests();
 </script>

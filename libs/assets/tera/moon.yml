@@ -1,3 +1,5 @@
 id: assets-tera
 language: assets
 layer: library
+project:
+  description: Tera's favicon and PWA icons, linked into tera-app's public/icons

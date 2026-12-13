@@ -4,7 +4,7 @@ namespace App\Factory;
 
 use App\Entity\LandTask;
 use App\Workflow\LandTask\LandTaskWorkflowPlace;
-use Lychen\UtilTiptap\Service\TipTapFaker;
+use Lychen\Test\TipTapFaker;
 use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 
 /**

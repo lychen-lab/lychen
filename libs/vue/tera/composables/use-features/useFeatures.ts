@@ -4,11 +4,11 @@ import {
   FEATURES_LIST,
   type FeatureAlias,
   type FeatureGroup,
-} from '@lychen/typescript-tera-core/constants/Feature';
+} from '@lychen/typescript-tera/constants/Feature';
 import {
   useGenericApplicationsFeatures,
   type UseGenericApplicationsFeatures,
-} from '@lychen/vue-composables/useGenericApplicationsFeatures';
+} from '@lychen/vue-applications/composables/useGenericApplicationsFeatures';
 import { TRANSLATION_KEY, messages } from './i18n';
 
 export function useFeatures(): UseGenericApplicationsFeatures<FeatureGroup> {

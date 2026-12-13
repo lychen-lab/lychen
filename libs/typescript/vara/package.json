@@ -1,6 +1,0 @@
-{
-  "name": "@lychen/typescript-vara",
-  "dependencies": {
-    "@lychen/typescript-utils": "workspace:*"
-  }
-}

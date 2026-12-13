@@ -1,7 +1,12 @@
 dependsOn:
+  - typescript-applications
   - typescript-utils
 id: typescript-myko
 language: typescript
 layer: library
+project:
+  description: "Myko's framework-free domain logic: species, harvests, labels, QR codes, scanning"
 # Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
 stack: frontend
+tags:
+  - foundation

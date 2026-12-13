@@ -40,11 +40,10 @@ import {
   NumberFieldIncrement,
 } from '@lychen/vue-components-core/number-field';
 import NumberFieldInput from '@lychen/vue-components-core/number-field/NumberFieldInput.vue';
-import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import { messages, TRANSLATION_KEY } from '@lychen/i18n-tera/land';
+import { useLandLabels } from '@lychen/vue-tera/composables/use-land-labels/useLandLabels';
 import * as z from 'zod';
 
-const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
+const { t } = useLandLabels();
 
 const fieldSchema = z.number();
 </script>

@@ -2,7 +2,7 @@
   <div
     :class="
       cn(
-        'flex flex-row items-center justify-center rounded-md px-2 py-1 text-xs gap-2 cursor-default',
+        'flex cursor-default flex-row items-center justify-center gap-2 rounded-md px-2 py-1 text-xs',
         VARIANT_VALUES[variant],
         propsClass,
       )
@@ -18,7 +18,7 @@ import type { HTMLAttributes } from 'vue';
 import { cn } from '@lychen/typescript-utils/tailwind/Cn';
 import { VARIANT_VALUES, type VariantKey } from '.';
 
-const { class: propsClass, variant = 'default' } = defineProps<{
+const { class: propsClass = undefined, variant = 'default' } = defineProps<{
   /**
    * Predefined variants
    */

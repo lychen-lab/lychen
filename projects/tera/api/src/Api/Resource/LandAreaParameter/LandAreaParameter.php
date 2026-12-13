@@ -10,7 +10,7 @@ use App\Api\Resource\LandAreaParameter\Dto\LandAreaParameterPatch;
 use App\Api\Security\Subject;
 use App\Entity\LandAreaParameter as LandAreaParameterEntity;
 use App\Security\Voter\LandAreaParameterVoter;
-use Lychen\Api\Trait\UuidIdentifierTrait;
+use Lychen\Api\Trait\UuidIdentifierProperty;
 use Lychen\Api\Transform\RelationToUuid;
 use Symfony\Component\ObjectMapper\Attribute\Map;
 use Symfony\Component\Uid\Uuid;
@@ -26,7 +26,7 @@ use Symfony\Component\Uid\Uuid;
 #[Map(source: LandAreaParameterEntity::class)]
 final class LandAreaParameter
 {
-    use UuidIdentifierTrait;
+    use UuidIdentifierProperty;
 
     #[Map(source: 'landArea', transform: RelationToUuid::class)]
     public ?Uuid $landArea = null;

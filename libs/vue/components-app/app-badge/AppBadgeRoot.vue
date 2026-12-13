@@ -1,5 +1,5 @@
 <template>
-  <div :class="cn('app-badge-root flex flex-row gap-2 items-center justify-start', props.class)">
+  <div :class="cn('app-badge-root flex flex-row items-center justify-start gap-2', props.class)">
     <slot />
   </div>
 </template>

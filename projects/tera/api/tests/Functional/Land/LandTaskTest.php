@@ -8,7 +8,7 @@ use App\Security\Voter\LandTaskVoter;
 use App\Tests\Utils\Abstract\AbstractApiTestCase;
 use App\Workflow\LandTask\LandTaskWorkflowPlace;
 use App\Workflow\LandTask\LandTaskWorkflowTransition;
-use Lychen\UtilTiptap\Service\TipTapFaker;
+use Lychen\Test\TipTapFaker;
 use Zenstruck\Browser\Json;
 
 use function Zenstruck\Foundry\faker;

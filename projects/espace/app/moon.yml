@@ -1,23 +1,24 @@
 dependsOn:
   - caddy-pwa
   - css-core
+  - docker-frontend
   - typescript-api-client
   - typescript-front-model-business
+  - vite-pwa
   - vue-color-scheme
-  - vue-components-app
-  - vue-components-business
   - vue-components-core
-  - vue-components-extra
+  - vue-espace
   - vue-espace-api
   - vue-i18n
   - vue-icons
-  - vue-layouts
   - vue-zitadel
 env:
   HOST: ${ESPACE_APP_HOST}
 id: espace-app
 language: typescript
 layer: application
+project:
+  description: "Espace's Vue PWA: find, propose or request a cultivation space"
 stack: frontend
 tags:
   - pwa
@@ -25,15 +26,3 @@ tags:
   - docker
   - dokploy
   - version
-tasks:
-  assets-sync:
-    deps:
-      - args:
-          - $projectRoot/public/fonts
-        target: assets-fonts:create-symlink-on-content
-  build:
-    deps:
-      - assets-sync
-  dev:
-    deps:
-      - assets-sync

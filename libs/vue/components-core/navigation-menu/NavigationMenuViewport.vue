@@ -4,7 +4,7 @@
       v-bind="forwardedProps"
       :class="
         cn(
-          'origin-top-center relative mt-3 h-[var(--reka-navigation-menu-viewport-height)] w-full overflow-hidden rounded-3xl shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-90 md:w-[var(--reka-navigation-menu-viewport-width)]',
+          'origin-top-center data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-90 relative mt-3 h-(--reka-navigation-menu-viewport-height) w-full overflow-hidden rounded-3xl shadow-lg md:w-(--reka-navigation-menu-viewport-width)',
           props.class,
         )
       "
