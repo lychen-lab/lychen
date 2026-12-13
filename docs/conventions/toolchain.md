@@ -2,7 +2,6 @@
 
 Toolchain versions are enforced via [proto](https://moonrepo.dev/proto) (`.prototools`):
 
-- Node 26.15.0, Yarn 4.19.0, Moon 2.6.9
 - No PHP on the host: the APIs run in their containers, php-cs-fixer runs from its official
   image and PHPStan from the monorepo's own (`tools/phpstan/Dockerfile`, built on first use by
   `.moon/scripts/phpstan.sh`, the editor's runner).

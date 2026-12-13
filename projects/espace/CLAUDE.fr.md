@@ -2,7 +2,7 @@
 
 > **Traduction** de [`CLAUDE.md`](CLAUDE.md), pour les lecteurs francophones. Elle n'est **pas** chargée automatiquement par Claude Code, qui lit `CLAUDE.md`. La version anglaise fait foi : en cas de divergence, c'est elle qui s'applique, et toute modification se fait d'abord en anglais.
 
-Ce fichier complète le `CLAUDE.md` racine du monorepo. Il s'applique à tout travail dans `projects/espace/` (`api`, `app`, `website`).
+Ce fichier complète le `CLAUDE.md` racine du monorepo. Il s'applique à tout travail dans `projects/espace/` (`api`, `app`, `website`). Ses bibliothèques : `libs/vue/espace` (composants du domaine), `libs/vue/espace-api` (composables d'endpoint), `libs/typescript/espace` (constantes), et les SDK générés `libs/typescript/espace-api-sdk` et `libs/php/espace-api-sdk`.
 
 ## Contexte à charger obligatoirement
 
@@ -16,16 +16,3 @@ Ce document a deux parties :
 - **Architecture cible (non implémentée)** : le processus de validation et de mise en relation sur Temporal, Novu et Minio, avec ses 4 workflows (`ValidationAreaRequestWorkflow`, `ValidationAreaProposalWorkflow`, `MatchingWorkflow`, `MatchLifecycleWorkflow`) et ses conventions Temporal (IDs uniquement entre workflows/activities, statut dupliqué en base, notifications via activities uniquement, images servies directement depuis Minio). Rien n'en existe encore : aucune dépendance Temporal, Novu ou Minio, pas de worker
 
 **Ne pas s'écarter de ces conventions sans validation explicite** — elles conditionnent la cohérence de tout le domaine `espace`. Les conventions de la cible s'appliquent au code qui la construira.
-
-## Structure du projet
-
-```
-projects/espace/
-├── api/          # Symfony + API Platform (espace-api)
-├── app/          # PWA Vue 3 (espace-app)
-├── website/      # Site statique, Vite-SSG (espace-website)
-├── CLAUDE.md     # version anglaise (référence, lue par Claude Code)
-└── CLAUDE.fr.md  # ce fichier (traduction)
-```
-
-Ses bibliothèques : `libs/vue/espace` (composants du domaine), `libs/vue/espace-api` (composables d'endpoint), `libs/typescript/espace` (constantes), et les SDK générés `libs/typescript/espace-api-sdk` et `libs/php/espace-api-sdk`.
