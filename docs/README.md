@@ -33,9 +33,10 @@ or a library, see [projects.md](projects.md), the generated catalogue of every m
 
 ### Conventions
 
-Norms, all current, for people and agents alike. The root `CLAUDE.md` imports each one, except the
-two on the API SDKs: only a few tasks need them, and the
-[`api-sdks` skill](../.claude/skills/api-sdks/SKILL.md) tells Claude Code to read them then.
+Norms, all current, for people and agents alike. The root `CLAUDE.md` imports the ones every task
+needs. `tasks.md`, `frontend.md`, `api-front-libs.md` and `backend.md` load only for the files they
+rule, through a rule of [`.claude/rules/`](../.claude/rules) that imports them, and the two on the
+API SDKs through the [`api-sdks` skill](../.claude/skills/api-sdks/SKILL.md).
 
 | Document                                                       | What it rules                                                                               |
 | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
@@ -85,7 +86,8 @@ two on the API SDKs: only a few tasks need them, and the
 ## Where a document goes
 
 - A rule of the whole repository: `docs/conventions/`, one file per topic, imported by the root
-  `CLAUDE.md` with an `@docs/conventions/<file>.md`.
+  `CLAUDE.md` with an `@docs/conventions/<file>.md`, or by a rule of `.claude/rules/` when it only
+  matters for some files (its `paths`).
 - A document on the whole repository: `docs/`.
 - A product's architecture or spec: `docs/<product>/`. What to read before changing it:
   `projects/<product>/CLAUDE.md`. How to run it, when it differs from

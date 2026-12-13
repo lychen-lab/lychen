@@ -9,19 +9,29 @@ Lychen is an environmental and agricultural symbiosis platform connecting food p
 ## Conventions
 
 The rules of the repository, for people and agents alike, sit in `docs/conventions/`, one file per
-topic. Claude Code reads each one through its import below, except the two on the API SDKs, which
-only a few tasks need ([API SDKs](#api-sdks)): change a rule in its file, never here, and give a new
-file its import.
+topic: change a rule in its file, never here. Claude Code reads the ones every task needs through
+their import below:
 
-- How to run moon, the tasks every project has, what CI runs and redoes: @docs/conventions/tasks.md
 - Where the tool versions are pinned, `yarn.lock`, the catalog and the Yarn constraints: @docs/conventions/toolchain.md
 - Playwright and PHPUnit: @docs/conventions/testing.md
 - Where a project or a library goes, its moon id and its package name: @docs/conventions/naming-and-placement.md
-- The Vue side: component layers, forms, auth, translations, Vite: @docs/conventions/frontend.md
-- The Symfony side: API Platform, events, fixtures, Mercure, databases, a new API: @docs/conventions/backend.md
-- The front's business model and the endpoint composables: @docs/conventions/api-front-libs.md
 - Where a dependency is declared, and what moon writes from it: @docs/conventions/monorepo-wiring.md
 - Where the code style is configured, and the types of props and emits: @docs/conventions/code-style.md
+
+The others load only for the files they rule, through a rule of `.claude/rules/` that imports them
+(its `paths`): `tasks.md` (moon tasks, CI, images, the pre-commit hook), `frontend.md`,
+`api-front-libs.md` and `backend.md`. The two on the API SDKs load through a skill
+([API SDKs](#api-sdks)). A new file gets an import here or a rule there. Always (a summary of
+`tasks.md` and `frontend.md`: change a rule there first, then here):
+
+- Run a task with `moon run <project-id>:<task>`, or `moon run :<task>` for every project: moon
+  2.6 has no `moon <project-id>:<task>` shorthand.
+- The pre-commit hook skips PHP projects: run `moon run <project>:format-fix` by hand. Never set
+  php-cs-fixer rules or paths on the command line, and never edit `.moon/hooks/` (moon writes it).
+- PHPStan debt is frozen in each API's `phpstan-baseline.neon`: new code passes clean, and the
+  baseline never grows. A PR needs the `QG | Gate` check green.
+- The `myko/` branch prefix belongs to Myko's night agent: never use it for other work.
+- Vue: Composition API with `<script setup lang="ts">`, no Options API.
 
 `docs/README.md` indexes every document, with what each one is worth (norm, runbook, proposal…).
 `docs/getting-started.md` runs the stack locally and holds the one registry of local ports,
