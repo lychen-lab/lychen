@@ -12,9 +12,6 @@
       "path": "../components-core"
     },
     {
-      "path": "../composables"
-    },
-    {
       "path": "../i18n"
     }
   ],

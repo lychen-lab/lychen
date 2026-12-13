@@ -1,0 +1,15 @@
+{
+  "name": "@lychen/vite-pwa",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@tailwindcss/vite": "catalog:",
+    "@vitejs/plugin-vue": "catalog:",
+    "vite": "catalog:",
+    "vite-plugin-env-runtime": "catalog:",
+    "vite-plugin-mkcert": "catalog:",
+    "vite-plugin-pwa": "^2.0.0",
+    "vite-plugin-vue-devtools": "catalog:",
+    "vue": "catalog:"
+  }
+}

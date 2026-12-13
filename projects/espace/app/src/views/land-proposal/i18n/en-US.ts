@@ -1,3 +1,5 @@
+import type frFr from './fr-FR';
+
 export default {
   not_found: 'This space does not exist or is no longer available.',
   error: 'Unable to load this space.',
@@ -9,4 +11,4 @@ export default {
   activities: 'Possible activities',
   proposed_by: 'Offered by {name}',
   created_at: 'Listing created on {date}',
-};
+} satisfies typeof frFr;

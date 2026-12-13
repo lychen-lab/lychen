@@ -5,8 +5,8 @@
 </template>
 
 <script setup lang="ts">
-import type { LandRoleJsonld } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
+import type { LandRole } from '@lychen/typescript-front-model-business/land/LandRole';
 import Badge from '@lychen/vue-components-core/badge/Badge.vue';
 
-defineProps<{ landRole: Pick<LandRoleJsonld, 'name'> }>();
+defineProps<{ landRole: Pick<LandRole, 'name'> }>();
 </script>

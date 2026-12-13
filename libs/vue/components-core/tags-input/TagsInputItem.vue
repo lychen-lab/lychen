@@ -3,7 +3,7 @@
     v-bind="forwardedProps"
     :class="
       cn(
-        'flex items-center rounded-md pl-2 py-1 text-xs gap-2 cursor-default bg-surface-container text-on-surface-container data-[state=active]:ring-ring data-[state=active]:ring-2 data-[state=active]:ring-offset-2 ring-offset-background',
+        'text-on-surface-container data-[state=active]:ring-ring ring-offset-background flex cursor-default items-center gap-2 rounded-md bg-surface-container py-1 pl-2 text-xs data-[state=active]:ring-2 data-[state=active]:ring-offset-2',
         props.class,
       )
     "

@@ -3,7 +3,7 @@
     <slot>
       <span
         :class="
-          cn('font-lexend font-bold text-lg transition-all duration-100 ease-in-out', nameClass)
+          cn('font-lexend text-lg font-bold transition-all duration-100 ease-in-out', nameClass)
         "
         >{{ name }}</span
       >
@@ -24,9 +24,9 @@ import { cn } from '@lychen/typescript-utils/tailwind/Cn';
 import type { HTMLAttributes } from 'vue';
 
 const {
-  name,
+  name = undefined,
   nameOnly = false,
-  nameClass,
+  nameClass = undefined,
 } = defineProps<{
   name?: string;
   nameOnly?: boolean;

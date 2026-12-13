@@ -19,9 +19,9 @@ use App\Entity\Inoculation;
 use App\Entity\MushroomLog as MushroomLogEntity;
 use App\Workflow\MushroomLog\MushroomLogWorkflow;
 use Lychen\Api\State\WorkflowTransitionProcessor;
-use Lychen\Api\Trait\CreatedAtTrait;
-use Lychen\Api\Trait\UpdatedAtTrait;
-use Lychen\Api\Trait\UuidIdentifierTrait;
+use Lychen\Api\Trait\CreatedAtProperty;
+use Lychen\Api\Trait\UpdatedAtProperty;
+use Lychen\Api\Trait\UuidIdentifierProperty;
 use Lychen\Api\Transform\RelationToUuid;
 use Symfony\Component\ObjectMapper\Attribute\Map;
 use Symfony\Component\Serializer\Attribute\Context;
@@ -105,9 +105,9 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[Map(source: MushroomLogEntity::class)]
 final class MushroomLog
 {
-    use UuidIdentifierTrait;
-    use CreatedAtTrait;
-    use UpdatedAtTrait;
+    use UuidIdentifierProperty;
+    use CreatedAtProperty;
+    use UpdatedAtProperty;
 
     public ?string $label = null;
 

@@ -1,8 +1,0 @@
-{
-  "name": "@lychen/vue-kolo",
-  "dependencies": {
-    "@lychen/typescript-kolo": "workspace:*",
-    "@lychen/vue-composables": "workspace:*",
-    "@lychen/vue-i18n": "workspace:*"
-  }
-}

@@ -3,22 +3,13 @@
   "include": ["**/*"],
   "references": [
     {
-      "path": "../../../libs/typescript/constants"
-    },
-    {
       "path": "../../../libs/typescript/espace"
     },
     {
       "path": "../../../libs/vite/ssg"
     },
     {
-      "path": "../../../libs/vue/applications"
-    },
-    {
       "path": "../../../libs/vue/color-scheme"
-    },
-    {
-      "path": "../../../libs/vue/components-business"
     },
     {
       "path": "../../../libs/vue/components-core"
@@ -30,13 +21,13 @@
       "path": "../../../libs/vue/i18n"
     },
     {
+      "path": "../../../libs/vue/icons"
+    },
+    {
       "path": "../../../libs/vue/layouts"
     },
     {
-      "path": "../../../libs/vue/router/configs"
-    },
-    {
-      "path": "../../../libs/vue/unhead/composables"
+      "path": "../../../libs/vue/unhead"
     }
   ],
   "compilerOptions": {

@@ -1,11 +1,12 @@
 import { createRouter, createWebHistory } from 'vue-router';
 
-import zitadelAuth from '@lychen/vue-zitadel/ZitadelAuth';
+import type { ZitadelAuth } from '@lychen/vue-zitadel/createZitadelAuth';
 
-import routes from './routes';
+import { createRoutes } from './routes';
 
-const router = createRouter({ history: createWebHistory(import.meta.env.BASE_URL), routes });
-
-zitadelAuth.oidcAuth.useRouter(router);
-
-export default router;
+export function createAppRouter(auth: ZitadelAuth) {
+  return createRouter({
+    history: createWebHistory(import.meta.env.BASE_URL),
+    routes: createRoutes(auth),
+  });
+}

@@ -5,17 +5,17 @@
   >
     <p class="font-medium">{{ landRole.name }}</p>
     <p
-      v-if="landRole.landMembers"
+      v-if="landRole.landMemberIds"
       class="text-sm opacity-70"
     >
-      {{ t('property.land_members.default', landRole.landMembers?.length || 0) }}
+      {{ t('property.land_members.default', landRole.landMemberIds.length) }}
     </p>
     <div class="flex flex-row flex-wrap gap-2">
       <BadgeTeraPermission
         v-for="permission in landRole.permissions"
         :key="permission"
         :permission="permission"
-        class="bg-surface-container-high text-on-surface-container-high"
+        class="text-on-surface-container-high bg-surface-container-high"
       />
     </div>
   </Card>
@@ -23,12 +23,12 @@
 
 <script setup lang="ts">
 import Card from '@lychen/vue-components-core/card/Card.vue';
-import { messages, TRANSLATION_KEY } from '@lychen/i18n-tera/land-role';
-import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
+import { useLandRoleLabels } from '@lychen/vue-tera/composables/use-land-role-labels/useLandRoleLabels';
 import BadgeTeraPermission from '../../permission/badge/BadgeTeraPermission.vue';
-import type { LandRoleJsonld } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
+import type { LandRole } from '@lychen/typescript-front-model-business/land/LandRole';
+import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 
-const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
+const { t } = useLandRoleLabels();
 
-defineProps<{ landRole: LandRoleJsonld }>();
+defineProps<{ landRole: WithRequired<LandRole, 'name'> }>();
 </script>

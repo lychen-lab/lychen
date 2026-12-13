@@ -15,16 +15,16 @@ the source of truth for what the app does. This file is the source of truth for 
 | API (Symfony + API Platform) | `projects/myko/api` | `myko-api` | |
 | App (Vue 3 PWA) | `projects/myko/app` | `myko-app` | `@lychen/myko-app` |
 | API SDK (generated) | `libs/typescript/myko-api-sdk` | `typescript-myko-api-sdk` | `@lychen/typescript-myko-api-sdk` |
+| PHP API SDK (generated, for the APIs that call Myko) | `libs/php/myko-api-sdk` | `lychen-php-myko-api-sdk` | `lychen/myko-api-sdk` |
 | API front lib (endpoint composables) | `libs/vue/myko-api` | `vue-myko-api` | `@lychen/vue-myko-api` |
 | Front concepts | `libs/typescript/front-model-business/mushroom/` | `typescript-front-model-business` | |
 | Domain components | `libs/vue/myko` (exists) | `vue-myko` | `@lychen/vue-myko` |
-| Constants | `libs/typescript/myko` (exists) | `typescript-myko` | `@lychen/typescript-myko` |
+| Domain logic and reference data | `libs/typescript/myko` (exists) | `typescript-myko` | `@lychen/typescript-myko` |
 | Brand assets | `libs/assets/myko` (exists) | `assets-myko` | |
-| End-to-end tests (Playwright, fake login, mocked API) | `projects/myko/tests-e2e` | `myko-tests-e2e` | |
+| End-to-end tests (Playwright, fake login, mocked API) | `projects/myko/tests-e2e` | `myko-tests-e2e` | `@lychen/myko-tests-e2e` |
 
-Local ports: API HTTP `8082` (HTTPS `32443`, HTTP/3 `42443`), API PostgreSQL `23432`, app dev
-server `5820` (Flora, Tera and Espace already use 8080, 8081, 8089, 21432, 22432, 19432, 5800 and
-5810).
+Local ports: the registry of every project's, in
+[`docs/getting-started.md`](../../docs/getting-started.md#local-ports).
 
 Demo data, for local runs only, from `projects/myko/api`:
 `docker compose -p myko-api run --rm api bin/console foundry:load-fixtures demo --append`.
@@ -36,8 +36,7 @@ Demo data, for local runs only, from `projects/myko/api`:
   `src/Api/Resource/<Name>/` with its input DTOs (`Dto/<Name>Post`, `Dto/<Name>Patch`) and the
   object mapper; uuids in URLs, the int id never leaves the database; Foundry factories and stories;
   functional tests on `Lychen\Test\AbstractApiTestCase`; workflows in `src/Workflow/<Name>/` and
-  `config/packages/workflow/`. Scaffold with `moon generate php-api` (name `myko`), then align on
-  Flora where the template lags behind.
+  `config/packages/workflow/`.
 - **Current user**: a `Person` entity extending `AbstractZitadelUser`, as
   `projects/espace/api/src/Entity/Person.php`.
 - **Ownership**: as Tera's `Land`. A Doctrine listener sets the owner on creation
@@ -45,7 +44,8 @@ Demo data, for local runs only, from `projects/myko/api`:
   (`LandRequestExtension`), voters guard writes.
 - **App**: `projects/espace/app` (`views/<name>/View.vue` with its `i18n/` folder, `router/`,
   `layouts/`). Endpoint composables: `libs/vue/espace-api`. Concepts:
-  `libs/typescript/front-model-business` (see the root CLAUDE.md, "API front libs").
+  `libs/typescript/front-model-business` (see
+  [`docs/conventions/api-front-libs.md`](../../docs/conventions/api-front-libs.md)).
 
 ## Glossary
 
@@ -164,7 +164,7 @@ in Flora.
 - Every string in `fr-FR` (default) and `en-US`, in the view's `i18n/` folder, as in Espace. Each
   `en-US` file is typed from its `fr-FR` (`satisfies typeof frFr`), so a missing key fails the
   type check.
-- Reuse `components-core`, `components-business` and `components-app` before writing a component.
+- Reuse `components-core` and `components-app` before writing a component.
   Myko-specific components go in `libs/vue/myko`.
 - Quick entries (journal, harvest, inoculation, transitions) open in a bottom sheet: three taps at
   most for a common entry.
@@ -174,13 +174,27 @@ in Flora.
 Myko is built from the GitHub issues labelled `myko` (milestone "Myko v0", one issue per ticket
 M01, M02…), mostly by a night agent that merges its own PRs. To keep that safe:
 
-- Change only `projects/myko/**`, the Myko libraries above, `libs/typescript/front-model-business/mushroom/**`,
-  `docs/myko/**` and Myko's own workflow files (`.github/workflows/*myko*`).
-- Pure additions to shared registration files are fine: a reference in the root `tsconfig.json`,
-  `yarn.lock` changes coming only from new Myko workspaces or new dependencies, a Myko line in
-  `projects/common/rabbitmq/subscriptions.conf` or in the root `CLAUDE.md`.
+- Open every PR from a `myko/<ticket>` branch: QG's `Scope | Myko agent` job only checks the PRs
+  of that prefix.
+- Change only what [`agent-scope.json`](agent-scope.json) allows, as on the base branch (it lists
+  the exact globs). Its `paths` are Myko's own files: this project, the Myko libraries above and
+  `docs/myko/`, plus `yarn.lock`. Its `additionsOnly` take added lines only, even under `paths`:
+  the shared registration files (the root `tsconfig.json` and `CLAUDE.md`, RabbitMQ's
+  `subscriptions.conf`) and the spec. Check before pushing:
+  `node .github/scripts/agent-scope.mjs projects/myko/agent-scope.json origin/main`.
+- The check sees paths and removed lines, not what a line says: a `yarn.lock` change still comes
+  only from new Myko workspaces or new dependencies, and a line added to a shared file is a Myko
+  line (a reference, a subscription). Once merged, a `yarn.lock` change redeploys every deployed
+  frontend, those of the other products included.
+- A new npm dependency stays within the scope in two cases: the package is already in the
+  `catalog` of the root `.yarnrc.yml` (write `"<package>": "catalog:"`), or the workspace that
+  adds it is the only one of the monorepo to declare it (write its range). Otherwise
+  `workspace-checks:lint` requires a catalog line in `.yarnrc.yml`, outside the scope: leave the
+  PR open for Nathan.
 - Any other change to existing shared code (components-core, api-client, PHP libraries, other
-  products, CI) is left as an open PR for Nathan's review.
+  products, CI), to the shared docs (`docs/conventions/`, `docs/getting-started.md`…) or to
+  `agent-scope.json` is left as an open PR for Nathan's review: never merge a PR whose scope check
+  fails.
 - Myko is not deployed: never add the `dokploy` tag or Dokploy ids, a dedicated ticket does it.
 - PR titles are Conventional Commits, scoped by project: `feat(myko-api): …`,
   `feat(myko-app): …`, `feat(vue-myko-api): …`, `docs(myko): …`. A PR body says `Closes #<issue>`,
@@ -188,10 +202,9 @@ M01, M02…), mostly by a night agent that merges its own PRs. To keep that safe
 - Library code ships with its first consumer: the screen or endpoint that uses it, in the same PR.
   No code for a screen or an endpoint that does not exist yet.
 - This file and `docs/myko/spec.fr.md` are Nathan's. A feature PR may add or correct a factual line
-  here (a port, a command, a path) when its issue asks for it; any other change to them goes in a
-  PR of its own, left open for his review. Never describe the code here: it says it itself.
-- `Myko | E2E` (`.github/workflows/myko-e2e.yml`) is not part of `QG | Gate`: read its result
-  before merging a PR that touches the app or its libraries.
+  here (a command, a path) when its issue asks for it; any other change to them goes in a PR of
+  its own, left open for his review (the scope check fails a change to a line of the spec).
+  Never describe the code here: it says it itself.
 - Every PR gets a cold review by two larger models before it is merged (see "Keep it simple" for
   what they look for).
 
@@ -205,8 +218,9 @@ needed, not what might be needed one day.
   helper the third time the same thing appears.
 - No abstraction for a future that no issue asks for: no generic base classes, plugin systems,
   strategy patterns, options nobody sets, or layers that only forward a call.
-- Follow the repository's patterns as they are (the front lib rules of the root CLAUDE.md,
-  Flora's API layout); never add a layer on top of them.
+- Follow the repository's patterns as they are (the front lib rules of
+  [`docs/conventions/api-front-libs.md`](../../docs/conventions/api-front-libs.md), Flora's API
+  layout); never add a layer on top of them.
 - Small files, explicit names, few dependencies. A new dependency is justified in the PR's
   `## Why`.
 - Tests prove behaviour, not implementation details, and stay simpler than the code they test.
@@ -252,18 +266,20 @@ reachable, `000` when it is blocked.
 **Full network**: work as on a laptop. Install proto
 (`curl -fsSL https://moonrepo.dev/install/proto.sh | bash -s -- --yes`, then put `~/.proto/bin` and
 `~/.proto/shims` on `PATH`), run `proto install`, then `yarn install`, and use the moon tasks:
-`moon myko-api:lint`, `moon myko-api:format`, `moon myko-api:test`, `moon myko-app:lint`,
-`moon myko-app:test`… The session has a Docker daemon: the APIs' dev containers and the PHP tools'
-images run there. Push only what passes locally. GitHub's GraphQL API stays closed (last point
+`moon run myko-api:lint`, `moon run myko-api:format`, `moon run myko-api:test`,
+`moon run myko-app:lint`, `moon run myko-app:test`… The session has a Docker daemon: the APIs' dev
+containers and the PHP tools' images run there. Push only what passes locally. GitHub's GraphQL API stays closed (last point
 below).
 
 **Restricted network** (the check answers `000`): only GitHub and the npm registry. In practice:
 
 - Yarn: `export COREPACK_NPM_REGISTRY=https://registry.npmjs.org`, then `corepack enable` and
-  `yarn install` (about 30 s). Node is 22 there instead of 24: fine for installs, lint and tests.
-- Moon: `npx -p @moonrepo/cli@2.5.4 moon …` installs, but its toolchain plugins come from ghcr.io,
-  so tasks usually fail. Run the tools directly instead (ESLint, Prettier, vue-tsc, Vitest, as the
-  task commands in `.moon/tasks/*.yml` call them), from the project's folder.
+  `yarn install` (about 30 s). Node is 22 there, not the version `.prototools` pins: fine for
+  installs, lint and tests.
+- Moon: `npx -p @moonrepo/cli@<version> moon …` (`<version>` is the `moon` line of
+  `.prototools`) installs, but its toolchain plugins come from ghcr.io, so tasks usually fail.
+  Run the tools directly instead (ESLint, Prettier, vue-tsc, Vitest, as the task commands in
+  `.moon/tasks/*.yml` call them), from the project's folder.
 - PHP: no Packagist and no Docker images, so nothing PHP runs locally. Write the code with care, then
   let CI judge: the QG workflow takes 3 to 7 minutes. Read a failed job's log through the REST API
   (`gh api repos/lychen-lab/lychen/actions/runs/<run>/jobs`, then

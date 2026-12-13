@@ -1,25 +1,27 @@
 dependsOn:
   - css-core
-  - typescript-constants
-  - typescript-tera-core
+  - typescript-applications
   - vite-ssg
   - vue-applications
   - vue-color-scheme
   - vue-components-core
+  - vue-components-extra
   - vue-components-website
-  - vue-drawio-tera
   - vue-i18n
+  - vue-icons
   - vue-layouts
-  - vue-router-configs
   - vue-tera
-  - vue-unhead-composables
-env:
-  PRODUCTION_DOKPLOY_COMPOSE_ID: LulVMVE94GbMfcW4RLo7s
-  STAGING_DOKPLOY_COMPOSE_ID: 1XUUxxSsvm8GRr2g7W3ic
+  - vue-unhead
 id: tera-website
 language: typescript
 layer: application
+project:
+  description: Tera's static website (SSG); parked, not deployed
 stack: frontend
+# Parked, not deployed (docs/deployment.md, "Not deployed"). Shipping it takes
+# the `docker`, `dokploy` and `version` tags, caddy-ssg in dependsOn, and a
+# Dokploy compose whose TERA_WEBSITE_DOKPLOY_ID secret deploy.yml and
+# deploy-prod.yml name.
 tags:
   - ssg
   - asset

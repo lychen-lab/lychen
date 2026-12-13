@@ -46,10 +46,10 @@ export const patternBackgroundVariants = cva('relative text-clip', {
       [PATTERN_BACKGROUND_VARIANT.BigDot]: 'bigdot-pattern',
     },
     size: {
-      xs: 'bg-[size:8px_8px]',
-      sm: 'bg-[size:16px_16px]',
-      md: 'bg-[size:24px_24px]',
-      lg: 'bg-[size:32px_32px]',
+      xs: 'bg-size-[8px_8px]',
+      sm: 'bg-size-[16px_16px]',
+      md: 'bg-size-[24px_24px]',
+      lg: 'bg-size-[32px_32px]',
     },
   },
   defaultVariants: {
@@ -70,7 +70,7 @@ export const patternBackgroundMaskVariants = cva('', {
     mask: {
       [PATTERN_BACKGROUND_MASK.Ellipse]: 'mask-radial-[100%_100%] mask-radial-at-center',
       [PATTERN_BACKGROUND_MASK.EllipseTop]:
-        '[mask-image:radial-gradient(ellipse_at_top,transparent,black_80%)]',
+        'mask-[radial-gradient(ellipse_at_top,transparent,black_80%)]',
     },
   },
   defaultVariants: {

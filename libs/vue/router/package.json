@@ -1,0 +1,8 @@
+{
+  "name": "@lychen/vue-router",
+  "private": true,
+  "dependencies": {
+    "vue": "catalog:",
+    "vue-router": "catalog:"
+  }
+}

@@ -2,7 +2,7 @@
   <th
     :class="
       cn(
-        'p-0.5 text-left align-middle font-medium text-on-surface/50 [&:has([role=checkbox])]:pr-0',
+        'p-0.5 text-left align-middle font-medium text-on-surface/50 has-[[role=checkbox]]:pr-0',
         props.class,
       )
     "

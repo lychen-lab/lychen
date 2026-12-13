@@ -17,5 +17,5 @@ interface Props {
   class?: HTMLAttributes['class'];
 }
 
-const { class: classProp, variant = 'h1' } = defineProps<Props>();
+const { class: classProp = undefined, variant = 'h1' } = defineProps<Props>();
 </script>

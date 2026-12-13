@@ -1,3 +1,5 @@
+import type frFr from './fr-FR';
+
 export default {
   meta: {
     title: 'Connect, enhance, and engage the actors of your territory with Robust',
@@ -70,4 +72,4 @@ export default {
     companies: 'Businesses',
     cities: 'Communities',
   },
-};
+} satisfies typeof frFr;

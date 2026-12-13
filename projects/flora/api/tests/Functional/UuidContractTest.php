@@ -3,30 +3,27 @@
 namespace App\Tests\Functional;
 
 use App\Entity\SeedLibrary;
-use Lychen\Api\Interface\UuidIdentifiedInterface;
 use Lychen\Api\UuidContract;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Uid\Uuid;
 
 /**
- * lychen/api checks its uuid contract by shape: flora's entities implement lychen/model's
- * UuidIdentifiedInterface, not lychen/api's, and still fulfill it.
+ * lychen/api's uuid contract is lychen/model's UuidIdentifiedInterface, which flora's
+ * entities implement through AbstractIdOrmAndUuidApiIdentified.
  */
 class UuidContractTest extends TestCase
 {
-    public function testAnEntityImplementingLychenModelsInterfaceFulfillsIt(): void
+    public function testAnEntityBuiltOnLychenModelFulfillsIt(): void
     {
-        self::assertFalse((new \ReflectionClass(SeedLibrary::class))->implementsInterface(UuidIdentifiedInterface::class));
         self::assertTrue(UuidContract::isFulfilledBy(SeedLibrary::class));
 
         $library = new SeedLibrary();
         self::assertSame($library->getUuid(), UuidContract::uuidOf($library));
     }
 
-    public function testAnyClassWithAUuidGetterFulfillsIt(): void
+    public function testAUuidGetterWithoutTheInterfaceDoesNot(): void
     {
-        $uuid = Uuid::v7();
-        $entity = new class($uuid) {
+        $entity = new class(Uuid::v7()) {
             public function __construct(private readonly Uuid $uuid)
             {
             }
@@ -37,8 +34,10 @@ class UuidContractTest extends TestCase
             }
         };
 
-        self::assertTrue(UuidContract::isFulfilledBy($entity::class));
-        self::assertSame($uuid, UuidContract::uuidOf($entity));
+        self::assertFalse(UuidContract::isFulfilledBy($entity::class));
+
+        $this->expectException(\LogicException::class);
+        UuidContract::uuidOf($entity);
     }
 
     public function testAClassWithoutUuidDoesNot(): void

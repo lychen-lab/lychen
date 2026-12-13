@@ -4,7 +4,7 @@
       <slot />
     </DialogTrigger>
     <DialogContent
-      class="bg-surface-container-high/90 text-on-surface-container max-h-dvh w-full md:max-w-[50%]"
+      class="text-on-surface-container max-h-dvh w-full bg-surface-container-high/90 md:max-w-[50%]"
     >
       <DialogHeader class="flex flex-row items-center justify-between gap-10">
         <div class="flex flex-col gap-2">
@@ -34,29 +34,8 @@ import {
 } from '@lychen/vue-components-core/dialog';
 import DialogDescription from '@lychen/vue-components-core/dialog/DialogDescription.vue';
 import DialogClose from '@lychen/vue-components-core/dialog/DialogClose.vue';
-import { ref, computed } from 'vue';
+import { ref } from 'vue';
 import Button from '@lychen/vue-components-core/button/Button.vue';
-import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
-import { useQuery } from '@tanstack/vue-query';
 
 const open = ref(false);
-
-const land = ref<{ uuid: string }>();
-const landUuid = computed(() => land?.value?.uuid);
-const enabled = computed(() => !!landUuid.value);
-const { api } = useTeraApi();
-
-useQuery({
-  queryKey: ['landProposalsCollection', land],
-  queryFn: async () => {
-    if (!landUuid.value) {
-      throw new Error('missing.uuid');
-    }
-    const response = await api.apiLandProposalsGetCollection({
-      query: { land: landUuid.value },
-    });
-    return response.data;
-  },
-  enabled,
-});
 </script>

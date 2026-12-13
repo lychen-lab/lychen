@@ -12,8 +12,10 @@
       <excludeFolder url="file://$MODULE_DIR$/tmp" />
       <excludeFolder url="file://$MODULE_DIR$/.yarn" />
       <excludeFolder url="file://$MODULE_DIR$/.moon/cache" />
-      <excludeFolder url="file://$MODULE_DIR$/libs/tailwind" />
-      <excludeFolder url="file://$MODULE_DIR$/libs/constants" />
+      <excludeFolder url="file://$MODULE_DIR$/.claude/worktrees" />
+      <excludeFolder url="file://$MODULE_DIR$/projects/espace/api/var" />
+      <excludeFolder url="file://$MODULE_DIR$/projects/flora/api/var" />
+      <excludeFolder url="file://$MODULE_DIR$/projects/myko/api/var" />
       <excludeFolder url="file://$MODULE_DIR$/projects/tera/api/var" />
     </content>
     <content url="file://$MODULE_DIR$/node_modules" />

@@ -1,3 +1,9 @@
 id: vue-icons
 language: typescript
 layer: library
+project:
+  description: The icon components (Icon*.vue) of every frontend
+# Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
+stack: frontend
+tags:
+  - foundation

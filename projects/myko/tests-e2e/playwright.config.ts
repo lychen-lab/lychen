@@ -1,16 +1,15 @@
 import { defineConfig, devices } from '@playwright/test';
 
 // The app's dev server, started for the run on its own port, so that it never meets a
-// `moon myko-app:dev` left running on 5820.
+// `moon run myko-app:dev` left running on 5820.
 const APP_URL = 'http://localhost:5821';
 
 export default defineConfig({
   testDir: './tests',
   outputDir: './test-results',
   forbidOnly: !!process.env.CI,
-  reporter: process.env.CI
-    ? [['list'], ['html', { open: 'never', outputFolder: 'playwright-report' }]]
-    : 'list',
+  // The HTML report is what `moon run myko-tests-e2e:report` opens, and what QG uploads on failure.
+  reporter: [['list'], ['html', { open: 'never', outputFolder: 'playwright-report' }]],
   use: {
     baseURL: APP_URL,
     locale: 'fr-FR',
@@ -25,8 +24,8 @@ export default defineConfig({
       // The fake login ("Never blocked", projects/myko/CLAUDE.md), in development only.
       VITE_MYKO_FAKE_AUTH: 'true',
       // The app calls its own origin: the tests answer `/api/` there (fakeApi.ts).
-      VITE_MYKO_API_HOST: APP_URL,
-      // No mkcert certificate (vite.config.ts): plain HTTP.
+      VITE_MYKO_API_URL: APP_URL,
+      // No mkcert certificate (definePwaViteConfig, libs/vite/pwa): plain HTTP.
       CI: 'true',
     },
   },

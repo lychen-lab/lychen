@@ -8,16 +8,19 @@
 </template>
 
 <script setup lang="ts">
-import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import { messages, TRANSLATION_KEY } from '@lychen/i18n-tera/land-member-invitation';
-import { LandMemberInvitationState as State } from '@lychen/typescript-tera-api-sdk/enums';
+import { useLandMemberInvitationLabels } from '@lychen/vue-tera/composables/use-land-member-invitation-labels/useLandMemberInvitationLabels';
+import {
+  LAND_MEMBER_INVITATION_STATE,
+  type LandMemberInvitationState,
+} from '@lychen/typescript-front-model-business/land/LandMemberInvitation';
 
-const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
-defineProps<{ state: State }>();
+const { t } = useLandMemberInvitationLabels();
+defineProps<{ state: LandMemberInvitationState }>();
 
 const classes = {
-  [State.pending]: 'bg-surface-container-high text-on-surface-container-high',
-  [State.refused]: 'bg-negative text-on-negative',
-  [State.accepted]: 'bg-positive text-on-positive',
+  [LAND_MEMBER_INVITATION_STATE.Pending]:
+    'bg-surface-container-high text-on-surface-container-high',
+  [LAND_MEMBER_INVITATION_STATE.Refused]: 'bg-negative text-on-negative',
+  [LAND_MEMBER_INVITATION_STATE.Accepted]: 'bg-positive text-on-positive',
 };
 </script>

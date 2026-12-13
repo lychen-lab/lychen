@@ -12,10 +12,10 @@ use ApiPlatform\Metadata\Post;
 use App\Api\Resource\Characteristic\Dto\CharacteristicPatch;
 use App\Api\Resource\Characteristic\Dto\CharacteristicPost;
 use App\Entity\Characteristic as CharacteristicEntity;
-use Lychen\Api\Trait\CodeTrait;
-use Lychen\Api\Trait\CreatedAtTrait;
-use Lychen\Api\Trait\UpdatedAtTrait;
-use Lychen\Api\Trait\UuidIdentifierTrait;
+use Lychen\Api\Trait\CodeProperty;
+use Lychen\Api\Trait\CreatedAtProperty;
+use Lychen\Api\Trait\UpdatedAtProperty;
+use Lychen\Api\Trait\UuidIdentifierProperty;
 use Symfony\Component\ObjectMapper\Attribute\Map;
 
 /**
@@ -34,10 +34,10 @@ use Symfony\Component\ObjectMapper\Attribute\Map;
 #[Map(source: CharacteristicEntity::class)]
 final class Characteristic
 {
-    use UuidIdentifierTrait;
-    use CreatedAtTrait;
-    use UpdatedAtTrait;
-    use CodeTrait;
+    use UuidIdentifierProperty;
+    use CreatedAtProperty;
+    use UpdatedAtProperty;
+    use CodeProperty;
 
     public ?string $label = null;
 }

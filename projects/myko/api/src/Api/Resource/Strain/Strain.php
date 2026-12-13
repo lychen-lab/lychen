@@ -15,9 +15,9 @@ use App\Api\Resource\Strain\Dto\StrainPatch;
 use App\Api\Resource\Strain\Dto\StrainPost;
 use App\Api\State\StrainDeleteProcessor;
 use App\Entity\Strain as StrainEntity;
-use Lychen\Api\Trait\CreatedAtTrait;
-use Lychen\Api\Trait\UpdatedAtTrait;
-use Lychen\Api\Trait\UuidIdentifierTrait;
+use Lychen\Api\Trait\CreatedAtProperty;
+use Lychen\Api\Trait\UpdatedAtProperty;
+use Lychen\Api\Trait\UuidIdentifierProperty;
 use Lychen\Api\Transform\RelationToUuid;
 use Symfony\Component\ObjectMapper\Attribute\Map;
 use Symfony\Component\Uid\Uuid;
@@ -55,9 +55,9 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[Map(source: StrainEntity::class)]
 final class Strain
 {
-    use UuidIdentifierTrait;
-    use CreatedAtTrait;
-    use UpdatedAtTrait;
+    use UuidIdentifierProperty;
+    use CreatedAtProperty;
+    use UpdatedAtProperty;
 
     public ?string $name = null;
 

@@ -4,15 +4,19 @@ $schema: https://moonrepo.dev/schemas/tasks.json
 inheritedBy:
   stack: frontend
   tag: docker
+# The Dockerfile of a frontend without one of its own (.moon/scripts/docker-buildx.sh).
+# Like any file-level env, it reaches every task of the frontend.
+env:
+  SHARED_DOCKERFILE: $workspaceRoot/libs/docker/frontend/Dockerfile
 tasks:
   docker-build:
     deps: &image-deps
     - build
-    - get-dockerfiles
+    # Appended to tag-docker.yml's: the projects the frontend depends on, among
+    # them the shared Dockerfile and Caddyfile (docker-frontend, caddy-pwa or
+    # caddy-ssg), so that a change to them reruns the check.
+    inputs: &image-inputs
+    - project://^
   docker-push:
     deps: *image-deps
-  get-dockerfiles:
-    options:
-      cache: false
-      internal: true
-    script: cp -R $workspaceRoot/libs/docker/frontend/* .
+    inputs: *image-inputs

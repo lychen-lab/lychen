@@ -14,7 +14,7 @@ use Doctrine\DBAL\Exception\NotNullConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
 use Gedmo\Loggable\LogEntryInterface;
 use Gedmo\Loggable\LoggableListener as GedmoLoggableListener;
-use Lychen\UtilTiptap\Service\TipTapFaker;
+use Lychen\Test\TipTapFaker;
 use Symfony\Component\Security\Core\User\UserInterface;
 
 /**

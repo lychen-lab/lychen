@@ -6,7 +6,7 @@ name: flora-api-load
 x-env: &env
   APP_SECRET: load-test-secret
   CORS_ALLOW_ORIGIN: '^https?://localhost(:[0-9]+)?$$'
-  DATABASE_URL: postgresql://load:load@database:5432/app?serverVersion=${POSTGRES_VERSION:-16}&charset=utf8
+  DATABASE_URL: postgresql://load:load@database:5432/app?serverVersion=${POSTGRES_VERSION:-18}&charset=utf8
   JWT_ALGORITHM: HS256
   JWT_SECRET: load-test-secret
   MAILER_DSN: null://null
@@ -30,12 +30,15 @@ services:
       interval: 2s
       retries: 30
       test: [ 'CMD', 'pg_isready', '-d', 'app', '-U', 'load' ]
-    image: postgres:${POSTGRES_VERSION:-16}-alpine
+    # The APIs' PostgreSQL (compose.yml). The major is fixed, not taken from
+    # POSTGRES_VERSION: the mount below is the 18+ layout, on which an older
+    # image would initialise an empty database next to the existing data.
+    image: postgres:18-alpine
     volumes:
-      - database_data:/var/lib/postgresql/data
+      - database_data:/var/lib/postgresql
 
   redis:
-    image: redis:alpine
+    image: redis:8.12-alpine
 
   # One shot, before any instance starts: the entrypoint migrates the database,
   # then the command fills it (src/Story/LoadTestStory.php). It is the dev image
@@ -44,15 +47,13 @@ services:
   seed:
     build:
       context: .
-      # The Dockerfile of every API (libs/docker/symfony): drop dockerfile and
-      # the docker-symfony context for a Dockerfile of the API's own, at its
-      # root. That context is never used: it only lets compose (bake) read a
-      # Dockerfile from outside the build context. caddy-config holds the
-      # Caddyfiles of every API, which the Dockerfile copies (libs/caddy).
+      # The Dockerfile of every API (libs/docker/symfony) and the named build
+      # contexts its dev stage copies from, as in compose.override.yml.
       dockerfile: ../../../libs/docker/symfony/Dockerfile
       additional_contexts:
         caddy-config: ../../../libs/caddy/symfony
         docker-symfony: ../../../libs/docker/symfony
+        phpstan-tools: ../../../tools/phpstan
       target: frankenphp_dev
     command: php -d memory_limit=-1 bin/console foundry:load-fixtures load --append --no-debug
     depends_on:
@@ -69,15 +70,14 @@ services:
   api:
     build:
       context: .
-      # The Dockerfile of every API (libs/docker/symfony): drop dockerfile and
-      # the docker-symfony context for a Dockerfile of the API's own, at its
-      # root. That context is never used: it only lets compose (bake) read a
-      # Dockerfile from outside the build context. caddy-config holds the
-      # Caddyfiles of every API, which the Dockerfile copies (libs/caddy).
+      # The Dockerfile of every API (libs/docker/symfony) and the named build
+      # contexts its production stage copies from (see its header), the
+      # lychen/* bundles (packages) included.
       dockerfile: ../../../libs/docker/symfony/Dockerfile
       additional_contexts:
         caddy-config: ../../../libs/caddy/symfony
         docker-symfony: ../../../libs/docker/symfony
+        packages: ../../../libs/php
       target: frankenphp_prod
     depends_on:
       redis:

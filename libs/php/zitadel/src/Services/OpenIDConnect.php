@@ -10,6 +10,9 @@ readonly class OpenIDConnect
     {
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function introspectToken(string $token, string $scope): array
     {
         $response = $this->client->request(
@@ -32,7 +35,10 @@ readonly class OpenIDConnect
         return $response->toArray();
     }
 
-    public function userinfo(string $token)
+    /**
+     * @return array<string, mixed>
+     */
+    public function userinfo(string $token): array
     {
         $response = $this->client->request(
             'GET',

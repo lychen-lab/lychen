@@ -4,13 +4,13 @@ name: 'QG'
 # then tests. Each job runs one task of the common interface with `moon ci`,
 # which runs it in every affected project that defines it. A project with
 # nothing to do for a task simply does not define it, so nothing here knows
-# which stack a project uses.
+# which stack a project uses. Beside them, the scope job keeps the PRs of Myko's
+# night agent within the paths it may change.
 #
 # moon ci compares against the PR's base branch, so a stacked PR only checks
 # what it changes on top of the PR below it.
 
 env:
-  REGISTRY: ghcr.io
   # Compose stacks run from compose.yml alone: the compose.override.yml picked
   # up by default swaps in the dev build and its bind mounts. The Symfony APIs'
   # tasks build their test image first (ci-test-image) and run against it.
@@ -42,6 +42,17 @@ jobs:
         include:
           - name: Lint
             tasks: ':lint'
+            # A change to a TypeScript library reruns the typecheck and lint of
+            # every frontend that uses it, directly or through other libraries:
+            # their typecheck depends on ^:changed and ^:typecheck
+            # (.moon/tasks/frontend.yml, typescript.yml). Both flags are needed
+            # for it, even for the first level: --include-relations makes a
+            # task affected through its dependencies' tasks, --downstream deep
+            # adds the lint of the projects above. Without them, only the
+            # direct dependencies count (project://^). Build has the same chain;
+            # Format, Audit and the tests have none: a frontend's test reruns
+            # for its direct dependencies only.
+            flags: '--include-relations --downstream deep'
           - name: Format
             tasks: ':format'
           - name: Audit
@@ -50,35 +61,25 @@ jobs:
           # its output is reused instead of built twice.
           - name: Build
             tasks: ':build :docker-build'
+            # The Lint job's flags, for the same chain: a frontend's build
+            # depends on ^:changed (.moon/tasks/tag-pwa.yml, tag-ssg.yml), so a
+            # change to a library reruns the build and the image of every
+            # frontend that uses it, directly or through other libraries, and
+            # of no other. moon ci also runs docker-push, a dependent of build:
+            # it pushes nothing here (IMAGE_PUSH, .moon/scripts/docker-buildx.sh).
+            flags: '--include-relations --downstream deep'
     steps:
       - uses: 'actions/checkout@v4'
         with:
           fetch-depth: 0
 
-      - name: Restore the Yarn cache
-        uses: ./.github/actions/yarn-cache
-
-      - name: Set up Moon Toolchain
-        uses: 'moonrepo/setup-toolchain@v0'
-
-      - name: Install proto tools
-        run: proto install
-
-      - name: Enable Corepack
-        run: corepack enable
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
-
-      - name: Login to GHCR
-        uses: docker/login-action@v3
+      - name: Set up moon, Buildx and the GHCR login
+        uses: ./.github/actions/setup-moon
         with:
-          registry: ${{ env.REGISTRY }}
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+          docker: 'true'
 
       - name: Run ${{ matrix.tasks }}
-        run: moon ci ${{ matrix.tasks }}
+        run: moon ci ${{ matrix.tasks }} ${{ matrix.flags }}
 
   tests:
     name: 'Tests | ${{ matrix.task }}'
@@ -92,35 +93,59 @@ jobs:
           - test
           - test-functional
           - test-security
+          # The Playwright suites (tag-playwright.yml) that run without a live stack.
+          - test-e2e
     steps:
       - uses: 'actions/checkout@v4'
         with:
           fetch-depth: 0
 
-      - name: Restore the Yarn cache
-        uses: ./.github/actions/yarn-cache
-
-      - name: Set up Moon Toolchain
-        uses: 'moonrepo/setup-toolchain@v0'
-
-      - name: Install proto tools
-        run: proto install
-
-      - name: Enable Corepack
-        run: corepack enable
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
-
-      - name: Login to GHCR
-        uses: docker/login-action@v3
+      - name: Set up moon, Buildx and the GHCR login
+        uses: ./.github/actions/setup-moon
         with:
-          registry: ${{ env.REGISTRY }}
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+          docker: 'true'
 
+      # test-e2e installs its browsers itself (install-browsers), only when a
+      # suite is affected.
       - name: Run ${{ matrix.task }}
         run: moon ci :${{ matrix.task }}
+
+      - name: Upload the Playwright reports
+        if: ${{ failure() && matrix.task == 'test-e2e' }}
+        uses: 'actions/upload-artifact@v4'
+        with:
+          name: playwright-reports
+          path: projects/*/tests-e2e/playwright-report/
+          retention-days: 7
+
+  # Myko's night agent merges its own PRs on QG's result (projects/myko/CLAUDE.md,
+  # "Scope rules for agents"): its PRs, opened from a `myko/` branch, may only
+  # change what projects/myko/agent-scope.json allows. The job runs on every PR
+  # and only its check depends on the branch, since the gate counts a skipped job
+  # as a failure.
+  scope:
+    name: 'Scope | Myko agent'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: 'actions/checkout@v4'
+        with:
+          # The PR's merge commit and its parents: HEAD^1 is the base branch.
+          fetch-depth: 2
+
+      - name: Test the scope check
+        run: node --test .github/scripts/agent-scope.test.mjs
+
+      # The script and the scope as on the base branch, so a PR cannot widen its
+      # scope. This job itself runs as the PR has it: a PR that removes or
+      # weakens it is only caught by review.
+      - name: Check the changed files are within Myko's scope
+        if: ${{ startsWith(github.head_ref, 'myko/') }}
+        run: |
+          git show HEAD^1:.github/scripts/agent-scope.mjs > "$RUNNER_TEMP/agent-scope.mjs"
+          node "$RUNNER_TEMP/agent-scope.mjs" projects/myko/agent-scope.json HEAD^1
 
   # The one required check of this workflow (branch ruleset). It fails when a job
   # failed, was cancelled or was skipped (the tests are skipped when a static
@@ -132,6 +157,7 @@ jobs:
     needs:
       - static
       - tests
+      - scope
     runs-on: ubuntu-latest
     steps:
       - name: 'Check every job passed'

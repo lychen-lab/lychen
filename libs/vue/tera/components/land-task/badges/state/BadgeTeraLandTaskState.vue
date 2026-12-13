@@ -4,25 +4,27 @@
     class="uppercase"
   >
     <IconCircleDashed />
-    {{ t(state) }}
+    {{ t(`property.state.${state}`) }}
   </Badge>
 </template>
 
 <script lang="ts" setup>
-import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import { messages, TRANSLATION_KEY } from './i18n';
+import { useLandTaskLabels } from '@lychen/vue-tera/composables/use-land-task-labels/useLandTaskLabels';
 
 import Badge from '@lychen/vue-components-core/badge/Badge.vue';
 import IconCircleDashed from '@lychen/vue-icons/IconCircleDashed.vue';
 
-import { LandTaskState as State } from '@lychen/typescript-tera-api-sdk/enums';
+import {
+  LAND_TASK_STATE,
+  type LandTaskState,
+} from '@lychen/typescript-front-model-business/land/LandTask';
 
-const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
-defineProps<{ state: State }>();
+const { t } = useLandTaskLabels();
+defineProps<{ state: LandTaskState }>();
 
 const classes = {
-  [State.to_be_done]: 'bg-surface-container-high text-on-surface-container-high',
-  [State.in_progress]: 'bg-secondary text-on-secondary',
-  [State.done]: 'bg-positive text-on-positive',
+  [LAND_TASK_STATE.ToBeDone]: 'bg-surface-container-high text-on-surface-container-high',
+  [LAND_TASK_STATE.InProgress]: 'bg-secondary text-on-secondary',
+  [LAND_TASK_STATE.Done]: 'bg-positive text-on-positive',
 };
 </script>
