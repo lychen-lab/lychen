@@ -19,8 +19,8 @@ export const toastVariants = cva(
     variants: {
       variant: {
         default: 'bg-surface text-on-surface',
-        negative: 'bg-negative text-on-negative border-negative-container/30 border-1',
-        positive: 'bg-positive text-on-positive border-positive-container/30 border-1',
+        negative: 'border border-negative-container/30 bg-negative text-on-negative',
+        positive: 'border border-positive-container/30 bg-positive text-on-positive',
       },
     },
     defaultVariants: {

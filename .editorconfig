@@ -1,0 +1,40 @@
+# How the editors indent and save a file, the one source for both: PhpStorm reads it natively,
+# VSCode through editorconfig.editorconfig (.vscode/extensions.json). Each kind of file follows
+# the tool that writes it: Prettier (prettier.config.js, whose options win over the ones it reads
+# here), php-cs-fixer (.php-cs-fixer.php, @Symfony), PHPStan, caddy fmt and make. The files no
+# tool formats (shell scripts, .env, Dockerfiles…) follow the style they already have.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# php-cs-fixer's 4 spaces, which the PHP files without the extension (bin/console, bin/phpunit),
+# the PHP tools' configs and the Symfony skeleton's Twig templates use too.
+[{*.php,*.php.twig,*.html.twig,console,phpunit,*.neon,phpunit.xml.dist}]
+indent_size = 4
+
+# PHPStan writes the baseline with tabs, and NEON refuses tabs and spaces mixed in one block.
+[phpstan-baseline.neon]
+indent_style = tab
+
+# Written by each API's export-openapi task (API Platform's JSON).
+[openapi_docs.json]
+indent_size = 4
+
+# make needs tabs, caddy fmt writes them, and the APIs' entrypoints (Symfony's Docker skeleton)
+# are indented with them.
+[{Makefile,Caddyfile,*.Caddyfile,docker-entrypoint.sh}]
+indent_style = tab
+
+# The shared images' Dockerfiles, from Symfony's Docker skeleton too. The others use spaces.
+[libs/docker/*/Dockerfile]
+indent_style = tab
+
+# Two trailing spaces are a line break.
+[*.md]
+trim_trailing_whitespace = false

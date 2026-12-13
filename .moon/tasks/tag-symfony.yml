@@ -2,39 +2,48 @@ $schema: https://moonrepo.dev/schemas/tasks.json
 # The Symfony APIs' side of the common task interface (lint, audit, dev, test,
 # test-functional, test-security), plus a few API utilities. Every task here
 # runs locally as is, in the dev container (compose.yml +
-# compose.override.yml), and knows nothing about the CI. The QG workflow runs
-# these same tasks: symfony-ci.yml adds what a CI runner lacks (the test image
-# and its database) under them. format and format-fix come from php.yml (no
+# compose.override.yml) or from a tool's image (audit: Composer's), and knows
+# nothing about the CI. The QG workflow runs these same tasks: symfony-ci.yml
+# adds what a CI runner lacks (the test image and its database) under those
+# that run in the container. format and format-fix come from php.yml (no
 # container: the whole monorepo's php-cs-fixer), docker-build and docker-push
 # from tag-docker.yml and symfony-docker.yml.
 inheritedBy:
   tag: symfony
 # The Dockerfile of an API without one of its own (.moon/scripts/docker-buildx.sh):
-# its dev, test (symfony-ci.yml) and production (symfony-docker.yml) images, and
-# the Caddyfiles they copy (libs/caddy/README.md). Like implicitInputs below, a
-# file-level env reaches every task of the API.
+# its dev, test (symfony-ci.yml) and production (symfony-docker.yml) images, the
+# Caddyfiles they copy (libs/caddy/README.md), and its other build contexts (see
+# its header): the lychen/* bundles, PHPStan and the event examples the test
+# image copies (libs/events/README.md). Like implicitInputs below, a file-level
+# env reaches every task of the API.
 env:
+  BUILD_CONTEXT_PACKAGES: $workspaceRoot/libs/php
+  BUILD_CONTEXT_PHPSTAN_TOOLS: $workspaceRoot/tools/phpstan
+  BUILD_CONTEXT_EVENTS: $workspaceRoot/libs/events
   SHARED_CADDY_CONFIG: $workspaceRoot/libs/caddy/symfony
   SHARED_DOCKERFILE: $workspaceRoot/libs/docker/symfony/Dockerfile
-# The image bakes in the lychen/* bundles (copy-packages), so a change to a PHP
-# library the API depends on reruns its checks, and so does a change to the
-# shared Dockerfile or Caddyfiles (the docker-symfony and caddy-symfony projects,
-# in every API's dependsOn). Like a file-level taskOptions, this applies to
-# every task of the API, not just the ones below.
+# The image bakes in the lychen/* bundles (the packages build context), so a
+# change to a PHP library the API depends on reruns its checks, and so does a
+# change to the shared Dockerfile or Caddyfiles (the docker-symfony and
+# caddy-symfony projects, in every API's dependsOn). Like a file-level
+# taskOptions, this applies to every task of the API, not just the ones below.
 implicitInputs:
   - project://^
 tasks:
   audit:
-    # Known vulnerabilities in the locked Composer dependencies (Symfony's
-    # local-php-security-checker). A static check: it reads composer.lock only.
-    command: docker compose -p $project run --rm api ./local-php-security-checker
-  copy-packages:
-    # The Docker build context needs the lychen/* path packages next to the
-    # sources (composer.json references ../packages/*).
-    script: rm -rf $projectRoot/packages && cp -R $workspaceRoot/libs/php $projectRoot/packages && find $projectRoot/packages -name "moon.yml" -type f -delete
+    # Known vulnerabilities in the locked Composer dependencies: `composer
+    # audit` from Composer's image (.moon/scripts/composer-audit.sh). A static
+    # check: it reads composer.json and composer.lock only, so it needs neither
+    # the API's container nor, in CI, its test image.
+    command: bash $workspaceRoot/.moon/scripts/composer-audit.sh
+    inputs:
+      - composer.json
+      - composer.lock
+      - /.moon/scripts/composer-audit.sh
+    # Never cached, like the frontends' audit: new advisories are published
+    # without any input changing, and a cache hit would replay an old pass.
     options:
       cache: false
-      internal: true
   db-upgrade:
     # Local, one-shot: upgrades the API's PostgreSQL volume in place to the major
     # of compose.yml's image (16 -> 18), which the official image refuses to
@@ -58,16 +67,26 @@ tasks:
     options:
       # As generate-api: a cache hit would replay the logs and write nothing.
       cache: false
-  install-tools:
-    command: docker compose -p $project run --rm api composer install --no-interaction --working-dir=tools/
   lint:
     # PHPStan, after checking that the Doctrine mapping is valid and in sync
     # with the migrations. Errors listed in phpstan-baseline.neon are known debt.
     # Fixing one means deleting its entry; never regenerate the baseline to
     # absorb new errors (phpstan-baseline-guard rejects a baseline that grows).
-    command: docker compose -p $project run --rm api tools/vendor/bin/phpstan analyse --memory-limit=-1
+    # PHPStan is the monorepo's (tools/phpstan), which the dev and test images
+    # bake in /opt/phpstan. --build rebuilds the dev image first, so that the
+    # local lint runs the PHPStan of the checkout, not the one of an older
+    # image: from the layer cache when nothing changed. In CI it does nothing:
+    # compose.yml has no build, the test image is built by ci-test-image.
+    command: docker compose -p $project run --build --rm api /opt/phpstan/vendor/bin/phpstan analyse --memory-limit=-1
+    # The API's own files (moon's default, which a list replaces), and
+    # PHPStan's composer files in place of a dependsOn: a PHPStan bump reruns
+    # every API's lint, but marks no project affected, so it rebuilds and
+    # redeploys nothing (the production image has no PHPStan).
+    inputs:
+      - '**/*'
+      - /tools/phpstan/composer.json
+      - /tools/phpstan/composer.lock
     deps:
-      - install-tools
       - phpstan-baseline-guard
       - validate-db-schema
     options:
@@ -86,20 +105,24 @@ tasks:
       cache: false
       internal: true
   test:
-    # The whole suite in one run: the CI runs test-functional and test-security
-    # as separate jobs instead, and running both at once here would share the
-    # test database.
+    # Every testsuite of phpunit.xml.dist in one run: the CI runs test-functional
+    # and test-security as separate jobs instead, and running both at once here
+    # would share the test database.
     command: &phpunit docker compose -p $project run --rm api php -d memory_limit=-1 ./vendor/bin/phpunit
     options:
       runInCI: false
   test-functional:
+    # The functional suite, plus the unit one (tests/Unit), which needs no
+    # database. PHPUnit skips a suite name the API does not declare. The CI runs
+    # tests by suite only: the phpunit-suites workspace check fails on a test
+    # that none of the suites run here covers.
     command: *phpunit
     args:
-      - tests/Functional
+      - --testsuite=functional,unit
   test-security:
     # Access-control tests.
     command: *phpunit
     args:
-      - tests/Security
+      - --testsuite=security
   validate-db-schema:
     command: docker compose -p $project run --rm api bin/console doctrine:schema:validate -n

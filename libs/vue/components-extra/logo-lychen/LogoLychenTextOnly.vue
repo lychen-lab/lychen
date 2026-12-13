@@ -1,6 +1,6 @@
 <template>
   <span
-    :class="cn('font-lexend text-xl font-bold leading-5 tracking-wide antialiased', props.class)"
+    :class="cn('font-lexend text-xl leading-5 font-bold tracking-wide antialiased', props.class)"
     >lychen</span
   >
 </template>

@@ -15,7 +15,7 @@ done < <(git diff --cached --name-only --diff-filter=ACMR -z)
 echo '> Run fixers on affected files'
 # PHP projects are left out: their fixer runs in Docker, and a commit must not
 # need Docker. The editor formats PHP on save (.vscode/settings.json); otherwise
-# run `moon <project>:format-fix` by hand.
+# run `moon run <project>:format-fix` by hand.
 moon run :format-fix --affected --query 'language!=php'
 moon run :lint-fix --affected --query 'language!=php'
 

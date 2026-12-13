@@ -46,18 +46,19 @@
         <div class="grid grid-cols-2 gap-3">
           <RouterLink
             v-for="proposal in proposals"
-            :key="proposal.uuid"
-            :to="{ name: ROUTE_LAND_PROPOSAL.name, params: { uuid: proposal.uuid } }"
+            :key="proposal.id"
+            :to="{ name: ROUTE_LAND_PROPOSAL.name, params: { uuid: proposal.id } }"
             class="contents"
           >
-            <Card
-              v-bind="proposal"
+            <LandProposalCard
+              :proposal="proposal"
+              :image="AREA_PLACEHOLDER_IMAGE"
               :clickable="true"
               :display-city="true"
               :display-favorite-button="true"
               :is-favorite="true"
               class="w-full max-w-full! min-w-0!"
-              @favorite="removeFavorite(proposal.uuid)"
+              @favorite="removeFavorite(proposal.id)"
             />
           </RouterLink>
         </div>
@@ -71,12 +72,12 @@ import { computed } from 'vue';
 import { RouterLink } from 'vue-router';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { useGetEachAreaProposal } from '@lychen/vue-espace-api/endpoint/area-proposal/get-area-proposal';
-import { Card } from '@lychen/vue-components-business/land-proposal/card';
+import LandProposalCard from '@lychen/vue-espace/components/land-proposal-card/LandProposalCard.vue';
 import Button from '@lychen/vue-components-core/button/Button.vue';
 import IconHeart from '@lychen/vue-icons/IconHeart.vue';
 import QueryState from '@/components/QueryState.vue';
 import { useFavorites } from '@/composables/useFavorites';
-import { toLandProposalCard } from '@/helpers/cards';
+import { AREA_PLACEHOLDER_IMAGE } from '@/helpers/cards';
 import { isNotFoundError } from '@/helpers/errors';
 import { ROUTE_LAND_PROPOSAL } from '@/views/land-proposal';
 import { ROUTE_LAND_PROPOSALS } from '@/views/land-proposals';
@@ -94,9 +95,7 @@ const queries = useGetEachAreaProposal(favorites, {
   retry: (failureCount, failure) => !isNotFoundError(failure) && failureCount < 3,
 });
 
-const proposals = computed(() =>
-  queries.value.flatMap(({ data }) => (data ? [toLandProposalCard(data)] : [])),
-);
+const proposals = computed(() => queries.value.flatMap(({ data }) => (data ? [data] : [])));
 
 // Favorites whose proposal answers 404: deleted, or no longer published.
 const unavailable = computed(() =>

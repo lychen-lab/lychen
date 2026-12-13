@@ -13,8 +13,8 @@
 
   // ─── Files ───────────────────────────────────────────────────────────────────
   "files.autoSave": "onFocusChange",
-  // Prettier already does this for the files it formats; these cover the others
-  // (Dockerfile, Makefile, .env, neon, shell scripts…).
+  // The root .editorconfig is the source for both editors (with its indentation per kind of
+  // file); these repeat it for a VSCode without the EditorConfig extension.
   "files.eol": "\n",
   "files.insertFinalNewline": true,
   "files.trimFinalNewlines": true,
@@ -65,9 +65,8 @@
     "**/config/reference.php": true,
     // PHPStan debt, every class name many times over: open the file to find an entry.
     "**/phpstan-baseline.neon": true,
-    // Diagrams: the draw.io sources and the Vue components that embed their XML.
+    // Diagrams: the draw.io sources.
     "**/*.drawio": true,
-    "libs/vue/drawio/{core,tera}/*.vue": true,
     // PhpStorm project files, release notes, license.
     "**/.idea": true,
     "CHANGELOG.md": true,
@@ -118,7 +117,8 @@
   "css.lint.unknownAtRules": "ignore",
 
   // ─── ESLint / Prettier ───────────────────────────────────────────────────────
-  // Same languages as `moon :lint` (eslint.config.js): markdown is linted through its code blocks.
+  // Same languages as `moon run :lint` (eslint.config.js): markdown is linted through its code
+  // blocks.
   "eslint.validate": ["javascript", "javascriptreact", "typescript", "vue", "yaml", "markdown"],
   "eslint.options": {
     "overrideConfigFile": "eslint.config.js"

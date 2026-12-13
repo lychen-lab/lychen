@@ -10,6 +10,11 @@ readonly class Role
     {
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     *
+     * @return array<string, mixed>
+     */
     public function create(string $projectId, array $attributes): array
     {
         $response = $this->client->request(
@@ -28,6 +33,9 @@ readonly class Role
         return $response->toArray();
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function search(string $projectId, string $roleKey): array
     {
         $response = $this->client->request(

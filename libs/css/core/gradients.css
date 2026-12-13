@@ -1,16 +1,4 @@
 :root {
-  --linear-gradient-primary-to-secondary: linear-gradient(
-    -45deg,
-    var(--color-primary) 0%,
-    var(--color-secondary) 100%
-  );
-
-  --linear-gradient-surface-to-surface-container-highest: linear-gradient(
-    -45deg,
-    var(--color-surface) 0%,
-    var(--color-surface-container-highest) 100%
-  );
-
   --linear-gradient-primary-to-tertiary: linear-gradient(
     45deg,
     var(--color-primary) 0%,

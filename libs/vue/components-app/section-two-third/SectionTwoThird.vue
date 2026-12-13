@@ -9,7 +9,7 @@
     <div
       :class="
         cn(
-          'rounded-xl min-h-[200px] md:min-h-full bg-secondary-container text-on-secondary-container p-4',
+          'min-h-50 rounded-xl bg-secondary-container p-4 text-on-secondary-container md:min-h-full',
           sideClass,
         )
       "

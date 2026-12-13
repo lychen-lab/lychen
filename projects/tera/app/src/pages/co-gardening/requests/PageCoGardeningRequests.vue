@@ -9,7 +9,7 @@
     >
       <DialogTeraLandRequestView
         v-for="landRequest in landRequests.member"
-        :key="landRequest['@id']"
+        :key="landRequest.id"
         :title="landRequest.title"
         :description="landRequest.message"
         :sharing-conditions="landRequest.sharingConditions"
@@ -28,8 +28,7 @@
 <script lang="ts" setup>
 import { BaseHeading } from '@lychen/vue-components-app/base-heading';
 
-import { useQuery } from '@tanstack/vue-query';
-import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
+import { useGetPublicLandRequests } from '@lychen/vue-tera-api/endpoint/land-request/get-public-land-requests';
 import CardTeraLandRequest from '@lychen/vue-tera/components/land-request/card/CardTeraLandRequest.vue';
 import DialogTeraLandRequestView from '@lychen/vue-tera/components/land-request/dialogs/view/DialogTeraLandRequestView.vue';
 
@@ -42,15 +41,7 @@ const { t } = useI18nExtended({
   prefixed: true,
 });
 
-const { api } = useTeraApi();
-
-const { data: landRequests } = useQuery({
-  queryKey: ['landRequestsPublic'],
-  queryFn: async () => {
-    const response = await api.apiLandRequestspublicGetCollection();
-    return response.data;
-  },
-});
+const { data: landRequests } = useGetPublicLandRequests();
 </script>
 
 <style lang="css" scoped></style>

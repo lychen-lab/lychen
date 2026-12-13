@@ -1,0 +1,8 @@
+{
+  "name": "@lychen/vue-drawio",
+  "private": true,
+  "dependencies": {
+    "@lychen/vue-i18n": "workspace:*",
+    "vue": "catalog:"
+  }
+}

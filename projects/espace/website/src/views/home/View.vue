@@ -108,7 +108,7 @@ import HomeVideo from './HomeVideo.vue';
 import heroImage from './assets/hero-market-garden.webp';
 import videoThumbnail from './assets/video-gardening-differently.webp';
 import { LINK } from '@lychen/typescript-espace/constants/App';
-import { useExtendedHead } from '@lychen/vue-unhead-composables/useExtendedHead';
+import { useExtendedHead } from '@lychen/vue-unhead/useExtendedHead';
 
 const { t } = usePrefixedI18n(CONFIG);
 

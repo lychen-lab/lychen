@@ -8,7 +8,7 @@ use App\Constant\LandSharingCondition;
 use App\Constant\Orientation;
 use App\Constant\SoilType;
 use App\Entity\LandProposal;
-use Lychen\UtilTiptap\Service\TipTapFaker;
+use Lychen\Test\TipTapFaker;
 use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 
 /**

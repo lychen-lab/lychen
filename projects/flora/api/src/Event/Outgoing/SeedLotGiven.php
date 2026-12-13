@@ -15,8 +15,8 @@ use Symfony\Component\Uid\Uuid;
  * a consumer declares its own copy. On the wire:
  *
  *     headers: type=flora.seed_lot.given.v1, event_id=<uuid>, event_producer=flora, ...
- *     body:    {"seedLot":"0199...","seedLibrary":"0199...","variety":"Fève","harvestYear":2025,
- *               "quantityInGrams":120,"recipient":"312987...","givenAt":"2026-11-08T10:00:00+00:00"}
+ *     body:    libs/events/flora/flora.seed_lot.given.v1.json, the example its consumers' tests
+ *              read, and SeedLotGivenEventTest holds this class's payload to
  *
  * A change that breaks consumers (a field removed, renamed or retyped) is a new version,
  * `flora.seed_lot.given.v2`, published alongside v1 until no service reads v1 any more.

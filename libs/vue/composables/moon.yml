@@ -1,6 +1,0 @@
-dependsOn:
-- typescript-applications
-- vue-i18n
-id: vue-composables
-language: typescript
-layer: library

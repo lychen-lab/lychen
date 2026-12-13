@@ -13,9 +13,9 @@ use App\Api\Resource\Zone\Dto\ZonePatch;
 use App\Api\Resource\Zone\Dto\ZonePost;
 use App\Api\State\ZoneDeleteProcessor;
 use App\Entity\Zone as ZoneEntity;
-use Lychen\Api\Trait\CreatedAtTrait;
-use Lychen\Api\Trait\UpdatedAtTrait;
-use Lychen\Api\Trait\UuidIdentifierTrait;
+use Lychen\Api\Trait\CreatedAtProperty;
+use Lychen\Api\Trait\UpdatedAtProperty;
+use Lychen\Api\Trait\UuidIdentifierProperty;
 use Symfony\Component\ObjectMapper\Attribute\Map;
 
 /**
@@ -37,9 +37,9 @@ use Symfony\Component\ObjectMapper\Attribute\Map;
 #[Map(source: ZoneEntity::class)]
 final class Zone
 {
-    use UuidIdentifierTrait;
-    use CreatedAtTrait;
-    use UpdatedAtTrait;
+    use UuidIdentifierProperty;
+    use CreatedAtProperty;
+    use UpdatedAtProperty;
 
     public ?string $name = null;
 

@@ -16,9 +16,9 @@ use App\Api\Resource\Inoculation\Dto\InoculationPost;
 use App\Api\State\InoculationDeleteProcessor;
 use App\Api\State\InoculationPostProcessor;
 use App\Entity\Inoculation as InoculationEntity;
-use Lychen\Api\Trait\CreatedAtTrait;
-use Lychen\Api\Trait\UpdatedAtTrait;
-use Lychen\Api\Trait\UuidIdentifierTrait;
+use Lychen\Api\Trait\CreatedAtProperty;
+use Lychen\Api\Trait\UpdatedAtProperty;
+use Lychen\Api\Trait\UuidIdentifierProperty;
 use Lychen\Api\Transform\RelationToUuid;
 use Symfony\Component\ObjectMapper\Attribute\Map;
 use Symfony\Component\Serializer\Attribute\Context;
@@ -58,9 +58,9 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[Map(source: InoculationEntity::class)]
 final class Inoculation
 {
-    use UuidIdentifierTrait;
-    use CreatedAtTrait;
-    use UpdatedAtTrait;
+    use UuidIdentifierProperty;
+    use CreatedAtProperty;
+    use UpdatedAtProperty;
 
     /**
      * OneToOne: the uuid of the inoculated mushroom log.

@@ -1,6 +1,11 @@
 {
   "name": "@lychen/vue-myko-api",
+  "private": true,
   "type": "module",
+  "exports": {
+    "./composables/*": "./composables/*.ts",
+    "./endpoint/*": "./endpoint/*/index.ts"
+  },
   "dependencies": {
     "@lychen/typescript-api-client": "workspace:*",
     "@lychen/typescript-api-mapping": "workspace:*",
@@ -8,8 +13,7 @@
     "@lychen/typescript-myko": "workspace:*",
     "@lychen/typescript-myko-api-sdk": "workspace:*",
     "@lychen/vue-api-query": "workspace:*",
-    "@lychen/vue-zitadel": "workspace:*",
-    "@tanstack/vue-query": "^5.108.7",
-    "vue": "^3.5.47"
+    "@tanstack/vue-query": "catalog:",
+    "vue": "catalog:"
   }
 }

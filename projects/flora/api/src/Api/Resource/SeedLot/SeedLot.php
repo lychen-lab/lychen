@@ -17,10 +17,10 @@ use App\Workflow\SeedLot\SeedLotWorkflow;
 use Lychen\Api\Output\WorkflowDefinition;
 use Lychen\Api\State\WorkflowDefinitionProvider;
 use Lychen\Api\State\WorkflowTransitionProcessor;
-use Lychen\Api\Trait\CreatedAtTrait;
-use Lychen\Api\Trait\StateTrait;
-use Lychen\Api\Trait\UpdatedAtTrait;
-use Lychen\Api\Trait\UuidIdentifierTrait;
+use Lychen\Api\Trait\CreatedAtProperty;
+use Lychen\Api\Trait\StateProperty;
+use Lychen\Api\Trait\UpdatedAtProperty;
+use Lychen\Api\Trait\UuidIdentifierProperty;
 use Lychen\Api\Transform\RelationToUuid;
 use Symfony\Component\ObjectMapper\Attribute\Map;
 use Symfony\Component\Uid\Uuid;
@@ -87,10 +87,10 @@ use Symfony\Component\Uid\Uuid;
 #[Map(source: SeedLotEntity::class)]
 final class SeedLot
 {
-    use UuidIdentifierTrait;
-    use CreatedAtTrait;
-    use UpdatedAtTrait;
-    use StateTrait;
+    use UuidIdentifierProperty;
+    use CreatedAtProperty;
+    use UpdatedAtProperty;
+    use StateProperty;
 
     public ?string $variety = null;
 

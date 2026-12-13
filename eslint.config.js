@@ -12,6 +12,39 @@ import { defineConfig } from 'eslint/config';
 import tailwind from 'eslint-plugin-tailwindcss';
 import path from 'node:path';
 
+// The API front-lib boundary (docs/conventions/api-front-libs.md): an API's SDK and its client
+// belong to its front lib, libs/vue/<api>-api; everything else imports an endpoint composable from
+// its folder. Each front lib's package.json `exports` makes Vite, vue-tsc and Vitest refuse any
+// other path into it, but eslint-plugin-import ignores `exports`, so ESLint names them here.
+const SDK_MESSAGE =
+  "Only libs/vue/<api>-api uses an API's SDK: import an endpoint composable from it (docs/conventions/api-front-libs.md).";
+const CLIENT_MESSAGE =
+  "An API's client is its front lib's own: import an endpoint composable from @lychen/vue-<api>-api/endpoint/<resource>/<endpoint>.";
+const API_BOUNDARY = {
+  patterns: [
+    {
+      group: ['@lychen/typescript-*-api-sdk', '@lychen/typescript-*-api-sdk/**'],
+      message: SDK_MESSAGE,
+    },
+    {
+      group: ['@lychen/vue-*-api/client', '@lychen/vue-*-api/client/**'],
+      message: CLIENT_MESSAGE,
+    },
+  ],
+};
+// no-restricted-imports skips dynamic imports: the same specifiers in an `import()`, for
+// no-restricted-syntax. An esquery regex cannot hold a `/`, hence `\u002F`.
+const API_BOUNDARY_DYNAMIC = [
+  {
+    selector: String.raw`ImportExpression[source.value=/^@lychen\u002Ftypescript-[a-z0-9-]+-api-sdk(\u002F|$)/]`,
+    message: SDK_MESSAGE,
+  },
+  {
+    selector: String.raw`ImportExpression[source.value=/^@lychen\u002Fvue-[a-z0-9-]+-api\u002Fclient(\u002F|$)/]`,
+    message: CLIENT_MESSAGE,
+  },
+];
+
 export default defineConfig([
   {
     ignores: [
@@ -20,9 +53,13 @@ export default defineConfig([
       '*.snap',
       '**/build/**',
       '**/dist/**',
+      // vite-ssg's scratch directory, which a build creates and deletes while a lint may walk it.
+      '**/.vite-ssg-temp/**',
       '**/.nuxt/**',
       '**/cache/**',
-      '.github',
+      // The workflows, not the scripts they run (the github-scripts project).
+      '.github/*',
+      '!.github/scripts/',
       '**/*.mts',
       '**/generated/**',
       '**/tests-examples/**',
@@ -114,6 +151,30 @@ export default defineConfig([
       'yml/sort-sequence-values': ['error', { order: { type: 'asc' }, pathPattern: '^dependsOn$' }],
       'yml/no-empty-sequence-entry': ['error'],
       'tailwindcss/no-custom-classname': 'off',
+      // Its fixer, which the pre-commit hook runs, takes the brackets off any unitless number
+      // without checking the result: leading-[1.04] and scale-[1.04] become leading-1.04 and
+      // scale-1.04, for which Tailwind generates no CSS, and opacity-[0.5] becomes opacity-0.5,
+      // 0.5%. It has no option, and 4.4.1-beta.1 still does it:
+      // https://github.com/francoismassart/eslint-plugin-tailwindcss/issues/469
+      // enforces-canonical-classname, on Tailwind's own canonicalisation, keeps the rewrites that
+      // give the same CSS (z-[123] to z-123, aspect-[16/9] to aspect-video). Pixel sizes on the
+      // spacing scale (w-[60px] to w-15) are no longer suggested: they change the unit to rem.
+      'tailwindcss/no-unnecessary-arbitrary-value': 'off',
+      'no-restricted-imports': ['error', API_BOUNDARY],
+      'no-restricted-syntax': ['error', ...API_BOUNDARY_DYNAMIC],
+    },
+  },
+  {
+    // The boundary itself: each API's front lib and SDK, and createApiClient's tests, which run
+    // it against a generated client.
+    files: [
+      'libs/vue/*-api/**',
+      'libs/typescript/*-api-sdk/**',
+      'libs/typescript/api-client/**/*.test.ts',
+    ],
+    rules: {
+      'no-restricted-imports': 'off',
+      'no-restricted-syntax': 'off',
     },
   },
 ]);

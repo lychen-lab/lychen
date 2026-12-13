@@ -1,19 +1,29 @@
 dependsOn:
-  - caddy-ssg
   - css-core
-  - typescript-utils
-  - vue-components-business
   - vue-components-core
-  - vue-components-extra
+  - vue-espace
   - vue-i18n
-  - vue-icons
 id: storybook
 language: typescript
 layer: application
+project:
+  description: Storybook, the workshop of the Vue component libraries; local only, not deployed
 stack: frontend
+# A local component workshop (README.md), not deployed (docs/deployment.md,
+# "Not deployed"). Serving it would take the `docker`, `dokploy` and `version`
+# tags; caddy-ssg in dependsOn and, as it has no `ssg` tag,
+# `env: SHARED_CADDY_CONFIG: $workspaceRoot/libs/caddy/ssg`; its build in
+# dist/ (where the shared frontend Dockerfile looks, storybook writes
+# storybook-static/); and a Dokploy compose whose STORYBOOK_DOKPLOY_ID secret
+# deploy.yml and deploy-prod.yml name.
 tasks:
   build:
     command: yarn build
+    # The project's own files (the default, which a list replaces) and yarn.lock:
+    # a bump in the Yarn catalog changes no file of the project.
+    inputs:
+      - '**/*'
+      - /yarn.lock
     options:
       cache: false
   dev:

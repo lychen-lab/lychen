@@ -10,8 +10,10 @@
 # Hubs, keys and transports are rendered from the environment at boot by
 # `entrypoint.sh` — set `MERCURE_PUBLIC_ORIGIN`, `MERCURE_<TENANT>_PUBLISHER_JWT_KEY`
 # and `MERCURE_<TENANT>_SUBSCRIBER_JWT_KEY` per environment, and add a domain to
-# `MERCURE_TENANTS` to provision it. A new tenant also needs its variables listed
-# below: Compose only forwards the ones it is told about.
+# `MERCURE_TENANTS` to provision it — in the environment only, nothing here needs
+# editing. Behind an https origin the hub refuses to boot while a tenant is left
+# on its in-repo development key. The deploy still looks done while the container
+# restarts in a loop, so read its logs after changing its env.
 #
 # The hub speaks the Mercure 1.0 protocol: its clients must too (see the
 # `espace` API and `useEspaceMercure` for one that does).
@@ -25,29 +27,24 @@ services:
     # default command has to be restated here — pointed at the rendered config.
     command: caddy run --config /etc/caddy/lychen.Caddyfile --adapter caddyfile
     entrypoint: /usr/local/bin/lychen-entrypoint.sh
-    environment:
-      # Extra `mercure` directives, applied to every hub and then per tenant.
-      # Production needs at least a `cors_origins` per tenant, naming that
-      # domain's app origin — the default (no CORS origin) blocks browsers.
-      MERCURE_ESPACE_EXTRA_DIRECTIVES: ${MERCURE_ESPACE_EXTRA_DIRECTIVES:-}
-      # An empty key means "use the development key baked into entrypoint.sh",
-      # which the hub warns about at boot. Every environment but local dev must
-      # set its own.
-      MERCURE_ESPACE_PUBLISHER_JWT_KEY: ${MERCURE_ESPACE_PUBLISHER_JWT_KEY:-}
-      MERCURE_ESPACE_SUBSCRIBER_JWT_KEY: ${MERCURE_ESPACE_SUBSCRIBER_JWT_KEY:-}
-      MERCURE_EXTRA_DIRECTIVES: ${MERCURE_EXTRA_DIRECTIVES:-}
-      MERCURE_FLORA_EXTRA_DIRECTIVES: ${MERCURE_FLORA_EXTRA_DIRECTIVES:-}
-      MERCURE_FLORA_PUBLISHER_JWT_KEY: ${MERCURE_FLORA_PUBLISHER_JWT_KEY:-}
-      MERCURE_FLORA_SUBSCRIBER_JWT_KEY: ${MERCURE_FLORA_SUBSCRIBER_JWT_KEY:-}
-      # Where browsers reach the hub, e.g. `https://mercure.lychen.org`: each tenant's
-      # tokens must name `<origin>/<tenant>/.well-known/mercure` as their audience,
-      # which is what the APIs' `MERCURE_PUBLIC_URL` holds. Required — the hub
-      # refuses to boot without it.
-      MERCURE_PUBLIC_ORIGIN: ${MERCURE_PUBLIC_ORIGIN:-}
-      MERCURE_TENANTS: ${MERCURE_TENANTS:-tera espace flora}
-      MERCURE_TERA_EXTRA_DIRECTIVES: ${MERCURE_TERA_EXTRA_DIRECTIVES:-}
-      MERCURE_TERA_PUBLISHER_JWT_KEY: ${MERCURE_TERA_PUBLISHER_JWT_KEY:-}
-      MERCURE_TERA_SUBSCRIBER_JWT_KEY: ${MERCURE_TERA_SUBSCRIBER_JWT_KEY:-}
+    # The whole environment, not a list of variables: entrypoint.sh reads a
+    # `MERCURE_<TENANT>_PUBLISHER_JWT_KEY`, `_SUBSCRIBER_JWT_KEY` and
+    # `_EXTRA_DIRECTIVES` for each entry of `MERCURE_TENANTS`, and `environment:`
+    # can only forward names it spells out — a tenant added in the environment
+    # alone booted on its in-repo dev keys. Dokploy writes the compose's env to a
+    # `.env` next to this file (and injects none of it by itself), as for
+    # common/rabbitmq. Locally the `.env` is optional and only overrides the dev
+    # defaults of entrypoint.sh: compose.override.yml sets the dev origin and
+    # directives, and its `environment:` wins over anything in that `.env`.
+    #
+    # Staging and production need `MERCURE_PUBLIC_ORIGIN` (e.g.
+    # `https://mercure.lychen.org`, the origin of the APIs' `MERCURE_PUBLIC_URL`),
+    # both keys of every tenant, and a `MERCURE_<TENANT>_EXTRA_DIRECTIVES` with at
+    # least a `cors_origins` naming that domain's app origin — the default (no
+    # CORS origin) blocks browsers.
+    env_file:
+      - path: .env
+        required: false
     healthcheck:
       # Transport-aware, unlike the deprecated `/healthz`. Caddy's admin API
       # binds to the container's own loopback, so it is never reachable from

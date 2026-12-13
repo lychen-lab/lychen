@@ -21,9 +21,18 @@
         <server name="KERNEL_BROWSER_CLASS" value="Lychen\Test\TestBrowser"/>
     </php>
 
+    <!-- CI runs these suites by name (.moon/tasks/tag-symfony.yml): unit and functional, then
+         security. A test directory outside them never runs in CI (workspace check phpunit-suites).
+         Declare a suite once its directory exists: PHPUnit 13 stops on a missing one. -->
     <testsuites>
-        <testsuite name="Project Test Suite">
-            <directory>tests</directory>
+        <testsuite name="unit">
+            <directory>tests/Unit</directory>
+        </testsuite>
+        <testsuite name="functional">
+            <directory>tests/Functional</directory>
+        </testsuite>
+        <testsuite name="security">
+            <directory>tests/Security</directory>
         </testsuite>
     </testsuites>
 

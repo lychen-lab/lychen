@@ -4,7 +4,7 @@
     "name": "lychen/espace-api",
     "description": "",
     "require": {
-        "php": ">=8.4",
+        "php": ">=8.5",
         "ext-amqp": "*",
         "ext-ctype": "*",
         "ext-dom": "*",
@@ -19,7 +19,6 @@
         "gedmo/doctrine-extensions": "3.22.*",
         "lcobucci/jwt": "5.6.*",
         "lychen/api": "*",
-        "lychen/core": "*",
         "lychen/model": "*",
         "lychen/config": "*",
         "lychen/zitadel": "*",
@@ -68,7 +67,6 @@
         "justinrainbow/json-schema": "6.13.*",
         "lychen/test": "*",
         "mtdowling/jmespath.php": "2.9.*",
-        "phpstan/phpstan-doctrine": "2.0.*",
         "phpunit/phpunit": "13.4.*",
         "symfony/browser-kit": "8.1.*",
         "symfony/css-selector": "8.1.*",
@@ -77,7 +75,6 @@
         "symfony/phpunit-bridge": "8.1.*",
         "symfony/stopwatch": "8.1.*",
         "symfony/web-profiler-bundle": "8.1.*",
-        "symplify/config-transformer": "^12.4",
         "zenstruck/browser": "1.13.*",
         "zenstruck/foundry": "2.14.*",
         "zenstruck/messenger-test": "1.15.*"
@@ -93,7 +90,6 @@
                     "lychen/model": "0.0.0",
                     "lychen/test": "0.0.0",
                     "lychen/zitadel": "0.0.0",
-                    "lychen/core": "0.0.0",
                     "lychen/config": "0.0.0"
                 }
             }
