@@ -19,7 +19,9 @@ use function Symfony\Component\DependencyInjection\Loader\Configurator\service;
 return static function (ContainerConfigurator $containerConfigurator): void {
     $parameters = $containerConfigurator->parameters();
 
-    $parameters->set('locale', 'fr');
+    // The API's domain: lychen/config names its RabbitMQ queue and routing keys
+    // (`tera.events`, `tera.internal.message.v1`) after it.
+    $parameters->set('lychen.service', 'tera');
 
     $parameters->set('uploads_base_url', 'https://%env(AWS_S3_BUCKET_NAME)%.s3.amazonaws.com/');
 

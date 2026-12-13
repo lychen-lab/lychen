@@ -1,27 +1,29 @@
 # CLAUDE.md — espace.lychen
 
-This file complements the monorepo root `CLAUDE.md`. It applies to all work in `projects/espace/` (`api`, `app`, `worker`).
+This file complements the monorepo root `CLAUDE.md`. It applies to all work in `projects/espace/` (`api`, `app`, `website`).
 
 ## Required reading before implementation
 
 Before implementing anything in this project, read in full:
 
-- [`architecture-espace.md`](../../docs/architecture-espace.md) — infrastructure, Temporal workflows, conventions
+- [`docs/espace/architecture.md`](../../docs/espace/architecture.md) — what is built, and the target architecture
 
-This document describes:
+This document has two parts:
 
-- the shared infrastructure (Temporal, Novu, Zitadel, Minio) and the DEV environment
-- the 4 business workflows (`ValidationAreaRequestWorkflow`, `ValidationAreaProposalWorkflow`, `MatchingWorkflow`, `MatchLifecycleWorkflow`)
-- the non-negotiable Temporal conventions (IDs only between workflows/activities, status duplicated in the database, notifications via activities only, images served directly from Minio)
+- **As built**: the three projects and the shared services they use (Zitadel, the central Mercure hub), the API's DTO resources, the listings' lifecycle and moderation (Symfony workflows, one `PATCH` per transition, 404 or 409 but never 403), and the real-time updates through Mercure
+- **Target architecture (not implemented)**: the validation and matching process on Temporal, Novu and Minio, with its 4 workflows (`ValidationAreaRequestWorkflow`, `ValidationAreaProposalWorkflow`, `MatchingWorkflow`, `MatchLifecycleWorkflow`) and its Temporal conventions (IDs only between workflows/activities, status duplicated in the database, notifications via activities only, images served directly from Minio). None of it exists yet: no Temporal, Novu or Minio dependency, no worker
 
-**Do not deviate from these conventions without explicit validation** — they underpin the consistency of the entire `espace` domain.
+**Do not deviate from these conventions without explicit validation** — they underpin the consistency of the entire `espace` domain. The target's conventions apply to the code that builds it.
 
 ## Project structure
 
 ```
 projects/espace/
-├── api/          # Symfony + API Platform
-├── app/          # Vue 3 SPA
-├── worker/       # Temporal worker entrypoint (bin/worker.php) — same Docker image as api/
-└── CLAUDE.md     # this file
+├── api/          # Symfony + API Platform (espace-api)
+├── app/          # Vue 3 PWA (espace-app)
+├── website/      # Static site, Vite-SSG (espace-website)
+├── CLAUDE.md     # this file
+└── CLAUDE.fr.md  # French translation
 ```
+
+Its libraries: `libs/vue/espace` (domain components), `libs/vue/espace-api` (endpoint composables), `libs/typescript/espace` (constants), and the generated SDKs `libs/typescript/espace-api-sdk` and `libs/php/espace-api-sdk`.

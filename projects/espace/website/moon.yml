@@ -1,20 +1,21 @@
 dependsOn:
   - caddy-ssg
   - css-core
-  - typescript-constants
+  - docker-frontend
   - typescript-espace
   - vite-ssg
   - vue-color-scheme
-  - vue-components-business
   - vue-components-core
   - vue-components-website
   - vue-i18n
+  - vue-icons
   - vue-layouts
-  - vue-router-configs
-  - vue-unhead-composables
+  - vue-unhead
 id: espace-website
 language: typescript
 layer: application
+project:
+  description: Espace's static website (SSG)
 stack: frontend
 tags:
   - ssg

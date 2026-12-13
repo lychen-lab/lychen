@@ -6,377 +6,80 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Lychen is an environmental and agricultural symbiosis platform connecting food producers, consumers, researchers, and local communities. It is a **monorepo managed by [Moonrepo](https://moonrepo.dev/)** with multiple frontend apps and backend APIs organized by domain.
 
-## Toolchain Setup
+## Conventions
 
-Toolchain versions are enforced via [proto](https://moonrepo.dev/proto) (`.prototools`):
+The rules of the repository, for people and agents alike, sit in `docs/conventions/`, one file per
+topic. Claude Code reads each one through its import below: change a rule in its file, never here,
+and give a new file its import.
 
-- Node 26.15.0, Yarn 4.19.0, Moon 2.6.9
-- No PHP on the host: the APIs run in their containers, php-cs-fixer runs from its official
-  image and PHPStan from the monorepo's own (`tools/phpstan/Dockerfile`, built on first use by
-  `.moon/scripts/phpstan.sh`, the editor's runner).
-- `.prototools` is the single source of truth: `.moon/toolchains.yml` leaves `node` and `yarn`
-  unpinned so moon inherits them, and `package.json#packageManager` must match the Yarn version.
+- How to run moon, the tasks every project has, what CI runs and redoes: @docs/conventions/tasks.md
+- Tool versions, `yarn.lock`, the catalog and the Yarn constraints: @docs/conventions/toolchain.md
+- Playwright and PHPUnit: @docs/conventions/testing.md
+- Where a project or a library goes, its moon id and its package name: @docs/conventions/naming-and-placement.md
+- The Vue side: component layers, server state, forms, auth, translations, Vite: @docs/conventions/frontend.md
+- The Symfony side: API Platform, events, fixtures, Mercure, databases, a new API: @docs/conventions/backend.md
+- The TypeScript SDKs, and the client they share: @docs/conventions/api-sdks.md
+- The PHP SDKs, through which an API calls another: @docs/conventions/php-api-sdks.md
+- The front's business model and the endpoint composables: @docs/conventions/api-front-libs.md
+- Where a dependency is declared, and what moon writes from it: @docs/conventions/monorepo-wiring.md
+- TypeScript, YAML, Prettier, the order of a Vue component: @docs/conventions/code-style.md
 
-```bash
-proto install    # Install all required toolchain versions
-```
-
-`yarn.lock` must be committed in sync with the `package.json` files: CI installs with Yarn's
-default immutable mode and fails on any lockfile drift. After changing a dependency, run
-`yarn install` (moon also runs `yarn dedupe`) and commit the resulting `yarn.lock`.
-
-## Key Commands
-
-All tasks run through Moon. Use `moon <project-id>:<task>` or `moon :<task>` (colon prefix) for workspace-wide tasks.
-
-### Common task interface
-
-Every project implements the same task names, whatever its stack, so CI never needs to know
-which stack a project uses. A project only defines the tasks that apply to it (a Symfony API has
-no `build`, a local compose service has no `lint`).
-
-The `compose-local` tag marks projects that also run locally as a compose stack (`up`, `down`,
-`dev`): the APIs and the common services. The `dokploy` tag is the deployment one. A frontend's
-`compose.yml` only serves Dokploy, so frontends never get `compose-local`.
-
-| Task | Vue / TypeScript | Symfony API | Local compose service |
-| --- | --- | --- | --- |
-| `dev` | `yarn dev` | `up` + mailpit, Mercure, RabbitMQ | `up` |
-| `lint` / `lint-fix` | ESLint, after `typecheck` (vue-tsc) | PHPStan, after `doctrine:schema:validate` | — |
-| `format` / `format-fix` | Prettier | php-cs-fixer (root config, Docker image) | — |
-| `audit` | — | Known vulnerabilities in `composer.lock` | — |
-| `build` | `yarn build` | — | — |
-| `docker-build` | Image for the runner's platform | Production image for the runner's platform | — |
-| `docker-push` | Multi-platform image, pushed to ghcr | Multi-platform image, pushed to ghcr | — |
-| `test` | Vitest | Whole PHPUnit suite (local only) | — |
-| `test-functional` | — | PHPUnit `tests/Functional` | — |
-| `test-security` | — | PHPUnit `tests/Security` | — |
-
-The same tasks run locally and in CI. A Symfony API's tasks (`tag-symfony.yml`) run as they are
-in its dev container locally and know nothing about CI; `symfony-ci.yml` adds the test image
-and the test database under them in CI (`ci-*` helpers, `runInCI: only`).
-
-A tasks file reaches the projects that match all of its `inheritedBy` conditions (tag, stack,
-layer, language…; moon has no condition on a single task). Stack-specific additions to a shared
-task go in their own file under the same task id, e.g. `tag-docker.yml` builds any image and
-`frontend-docker.yml` (`tag: docker` + `stack: frontend`) adds the frontends' `build` and
-shared Dockerfile. Files merge in `inheritedBy.order` (default 500 for a tag condition, +100 for
-a stack, then by file name): set `order` when the merge order matters.
-
-Every Symfony API is built from one Dockerfile, `libs/docker/symfony/Dockerfile` (dev, test and
-production stages), with its own directory as the build context: what differs per API stays in
-its `frankenphp/` (`conf.d`, entrypoint, additions to the Caddyfile). An API that needs something
-else puts its own `Dockerfile` at its root: `.moon/scripts/docker-buildx.sh` (`docker-build`,
-`docker-push`, `ci-test-image`) then takes it instead of the shared one (`SHARED_DOCKERFILE`, set
-in `tag-symfony.yml`), and the API drops `dockerfile` and the `docker-symfony` additional context
-from its `compose.override.yml` (that context only lets compose's bake read a Dockerfile outside
-the build context).
-
-Caddy follows the same rule (`libs/caddy/README.md`): one Caddyfile per kind of project
-(`libs/caddy/pwa`, `ssg`, `symfony`), passed to the image build as its `caddy-config` context
-(`SHARED_CADDY_CONFIG` in `tag-pwa.yml`, `tag-ssg.yml`, `tag-symfony.yml`; `additional_contexts`
-in an API's compose files). A project adds to it with fragments in its
-`Caddyfile.d/{global,site,extra}/` (an API's under `frankenphp/`), or replaces it with its own
-`Caddyfile`: it never copies it. Each config is a moon project (`caddy-pwa`, `caddy-ssg`,
-`caddy-symfony`) in the `dependsOn` of the projects whose image uses it, like `docker-symfony`,
-so that a change to it redeploys them.
-
-```bash
-moon tera-app:dev        # Start dev server for a project
-moon storybook:dev       # Component workshop
-moon :build              # Build all projects
-moon :lint               # Check all projects
-moon :format-fix         # Auto-fix formatting
-moon tera-api:lint       # PHPStan (and schema validation) for one API
-```
-
-Pre-commit hooks automatically run `format-fix` and `lint-fix` on affected files, except in PHP
-projects (their fixer needs Docker): run `moon <project>:format-fix` by hand.
-
-PHP has one code style for the whole monorepo, as ESLint and Prettier do: `/.php-cs-fixer.php`.
-Every PHP project (APIs and `libs/php/*`) inherits `format` / `format-fix` from
-`.moon/tasks/php.yml`, which runs `.moon/scripts/php-cs-fixer.sh`: php-cs-fixer from its official
-Docker image (version pinned there), so it needs neither PHP on the host nor the API's container.
-VSCode formats PHP on save with the same script and config (`junstyle.php-cs-fixer`). Never set
-rules or paths on the command line, only in the root config.
-
-PHPStan debt is frozen in each API's `phpstan-baseline.neon`: new code must pass
-clean, fixing an error means deleting its baseline entry, and CI rejects a PR whose
-baseline grows. A PR needs the `QG | Gate` check green: the QG workflow runs the static
-checks (`lint`, `format`, `audit`, `build` + `docker-build`), then the tests (`test`,
-`test-functional`, `test-security`), each with `moon ci`.
-
-### Testing
-
-**E2E (Playwright):**
-
-```bash
-moon tera-tests-e2e:run                               # Run all E2E tests
-moon tera-tests-e2e:open                              # Open Playwright UI
-moon tera-tests-e2e:run -- tests/some.spec.ts         # Run a single test file
-```
-
-**PHP (PHPUnit) — run from the API project directory:**
-
-```bash
-make phpunit                                          # Run all PHP tests
-make phpunit c="tests/SomeTest.php"                  # Run a single test file
-make phpunit c="--filter testMethodName"             # Run a single test method
-make phpunit c="--group e2e"                         # Run by group
-```
+`docs/README.md` indexes every document, with what each one is worth (norm, runbook, proposal…).
+`docs/getting-started.md` runs the stack locally and holds the one registry of local ports,
+`docs/adding-an-api.md` every step of a new API.
 
 ## Repository Structure
+
+Every moon project, with what it is for, its layer, stack and tags, is listed in
+[`docs/projects.md`](docs/projects.md), generated from each moon.yml's `project.description` by
+`moon run workspace-checks:project-catalogue` (the `project-catalogue` workspace check fails when
+it is out of date or a project has no description). The map below gives the folders:
 
 ```
 /projects          # Applications (the things that run)
   /tera            # Main agricultural platform
-    /api           # Symfony REST API (PHP, ~port 3000). Read docs/architecture-tera.md (DTO resources, voters, uuids) before changing it.
-    /app           # Vue 3 SPA (PWA, ~port 5800)
+    /CLAUDE.md     # Tera's projects and libraries, and what to read before changing them
+    /api           # Symfony REST API (PHP). Read docs/tera/architecture.md (DTO resources, voters, uuids) before changing it.
+    /app           # Vue 3 SPA (PWA)
     /website       # Static marketing site (SSG)
     /tests-e2e     # Playwright E2E tests
   /espace          # Another domain product (api/app/website, same structure as tera)
-    /CLAUDE.md     # Project-specific context: Temporal workflows, shared DEV infra (Temporal, Novu, Zitadel, Minio). Read this before working in this project — see /docs/architecture-espace.md and architecture-espace.fr.md for details.
+    /CLAUDE.md     # Project-specific context, read it before working in this project. It points to docs/espace/architecture.md: what is built (DTO resources, listing lifecycle and moderation, Mercure), then the target Temporal/Novu/Minio design, not implemented yet.
   /flora           # Flora domain (API only)
+    /CLAUDE.md     # Flora's projects and libraries, and what to read before changing them
   /myko            # Mushroom cultivation (api/app). Read projects/myko/CLAUDE.md and docs/myko/spec.fr.md first.
-  /robust          # Design system project
+  /robust          # Robust, a catalog application (a territory's local actors): its marketing site only (SSG, parked)
   /storybook       # Component workshop (Storybook 10)
   /website         # Main Lychen website (SSG)
   /zitadel         # Self-hosted Zitadel identity provider (Dokploy-deployed)
-  /common          # Shared infra: central RabbitMQ, central Mercure hub, mailpit, lychen-network
+  /common          # Shared infra: central RabbitMQ, central Mercure hub, mailpit, MCO, lychen-network (README.md: deployed or local only)
 
 /libs              # Reusable libraries
-  /css/core        # Tailwind design tokens
-  /typescript/     # 20 TypeScript libraries, incl. the API SDKs (<api>-api-sdk), their client (api-client), the front's business model (front-model-business) and api-mapping
-  /vue/            # 30 Vue component/composable libraries, incl. each API's front lib (<api>-api) and api-query
-  /php/            # 8 PHP/Symfony bundle libraries, the APIs' PHP SDKs (<api>-api-sdk) and their generator's configuration (api-sdk-config)
-  /i18n/           # Translation files (per domain, e.g. tera)
-  /assets/         # Shared brand/content assets per domain (fonts, logos, icons)
-  /drawio/         # Architecture diagrams (.drawio) per domain
-  /vite/           # Shared Vite plugins/config (e.g. SSG scaffold)
+  /css/core        # Tailwind design tokens, and the fonts (emitted by each frontend's Vite build)
+  /typescript/     # TypeScript libraries, incl. the API SDKs (<api>-api-sdk), their client (api-client), the front's business model (front-model-business), api-mapping and the applications catalog (applications: every application's alias and the catalog's types)
+  /vue/            # Vue component/composable libraries, incl. each domain's lib (tera, myko: its components and the labels of its codes), each API's front lib (<api>-api), api-query, the catalog's UI (applications, with the feature lists no frontend shows yet) and drawio (the sites' diagrams, rendered from their diagrams/*.drawio sources)
+  /php/            # PHP/Symfony bundles and libraries, the APIs' PHP SDKs (<api>-api-sdk) and their generator's configuration (api-sdk-config)
+  /assets/         # Shared brand/content assets per domain (logos, icons) and the catalog's covers (applications), linked into the public/ of `asset` frontends by assets-sync (.moon/tasks/tag-asset.yml)
+  /events/         # Example body (JSON) of each event a domain publishes on the bus, read by the tests of its producer and consumers, see its README
+  /vite/           # The frontends' Vite configs, called from each vite.config.ts: ssg (defineSsgViteConfig, SSG scaffold), pwa (definePwaViteConfig)
   /caddy/          # Shared Caddyfiles (pwa, ssg, symfony), see its README
   /docker/         # Shared Dockerfiles (frontend image, Symfony APIs' image)
 
-/templates         # `moon generate` templates (api-sdk, php-api-sdk, typescript-lib, vue-lib, php-api)
+/docs              # Long-form docs (deployment, decisions, audits) and one folder per domain, docs/<domain>/ (tera, espace, myko). README.md is their index and says in which language they are written
+  /conventions     # The rules of the repository, imported above
+
+/templates         # `moon generate` templates (api-sdk, php-api-sdk, typescript-lib, vue-lib); no API template (docs/adding-an-api.md)
+
+/tools             # Repository tooling
+  /workspace-checks # Repository-wide checks (moon project, run by the QG Lint job) and the docs/projects.md generator
+  /phpstan         # The one PHPStan toolset: the APIs' lint and the editor's image (.moon/scripts/phpstan.sh)
 
 /.moon             # Moonrepo configuration
   workspace.yml    # Workspace constraints, VCS hooks
   toolchains.yml   # Node, Yarn, TypeScript, Composer settings
-  hooks/           # Pre-commit hook scripts
-  tasks/           # Shared task definitions (all.yml, frontend.yml, frontend-docker.yml, php.yml, php-api-sdk.yml, php-library.yml, symfony-ci.yml, symfony-docker.yml, tag-*.yml)
+  hooks/           # Git hooks moon writes from workspace.yml (never edit them; their scripts sit in scripts/)
+  tasks/           # Shared task definitions (assets-library.yml, frontend.yml, frontend-docker.yml, php.yml, php-api-sdk.yml, symfony-ci.yml, symfony-docker.yml, typescript.yml, tag-*.yml)
+
+/.github           # GitHub configuration: workflows, their composite actions (actions/)
+  /scripts         # The workflows' Node scripts (moon project github-scripts: Myko's scope check, linted and formatted like any JS project)
 ```
-
-## Architecture
-
-### Frontend (Vue 3 + Vite + Tailwind CSS)
-
-- **Composition API** with `<script setup lang="ts">` — no Options API
-- **Component layers** (import order matters):
-  - `libs/vue/components-core` → Base UI (buttons, inputs, dialogs, tables)
-  - `libs/vue/components-business` → Domain-agnostic business components
-  - `libs/vue/components-app` → Application-level composed components
-  - `libs/vue/[domain]-*` → Domain-specific components (tera, espace, etc.)
-- **Headless components** via Reka UI, styled with Tailwind CSS v4
-- **Server state** managed by Tanstack Query; table logic via Tanstack Table
-- **Forms** via TanStack Form (`@tanstack/vue-form`): `useForm` in the form, its fields from
-  `libs/vue/components-core/form` inside `<Form :form="form">` (`<FormField name>` binds its
-  control to `field.state.value`, `field.handleChange`, `field.handleBlur`). A zod schema is a
-  validator as is (Standard Schema); TanStack Form never gives its output, so `onSubmit` parses
-  the values with it. An error shows once its field is touched or the form submitted
-- **Routing** via Vue Router 5; **auth** via Zitadel OIDC
-- **Websites** use Vite-SSG for static generation
-
-### Backend (Symfony 8.1 + API Platform 4.3 + PHP 8.5)
-
-- API Platform auto-generates REST APIs from Doctrine entities
-- Each API's OpenAPI spec generates its TypeScript SDK (`libs/typescript/<api>-api-sdk`, see
-  API SDKs below) and its PHP SDK (`libs/php/<api>-api-sdk`), through which another API calls
-  it (see PHP API SDKs below)
-- State management via Symfony Workflow; messaging via RabbitMQ — one **central**
-  broker (`projects/common/rabbitmq`) shared by every API: a single durable topic
-  exchange (`lychen.events`), one queue per service, routing keys shaped
-  `<domain>.<aggregate>.<action>.v<n>`
-- Events between APIs go through `libs/php/event-bus` (lychen/event-bus): recorded in an
-  outbox in the transaction of the change, published by `lychen:event-bus:relay` under their
-  type as routing key, handled once per service behind an inbox (`worker` and
-  `outbox-relay` compose services). A service's queue receives its own `<domain>.internal.#`
-  work and the event types listed for it in `projects/common/rabbitmq/subscriptions.conf`
-- Fixtures that refer to another API's data (tera's harvests of flora's plants) use the frozen
-  ids of `libs/php/fixtures` (lychen/fixtures, a development dependency): the owner's fixtures
-  create the entity with its id, the other API's store it. See its README before adding one.
-- Real-time updates via Mercure (SSE) — one **central** hub
-  (`projects/common/mercure`) shared by every API, each on its own path prefix
-  with its own JWT keys
-- FrankenPHP as PHP runtime in Docker; PostgreSQL 18 for storage (a local volume from an older
-  major: `moon <api>:db-upgrade`, see `docs/deployment.md`); Redis for cache
-- Each API project has its own `compose.yml` (Postgres + Redis) for local
-  development; RabbitMQ, Mercure and mailpit are shared via the `lychen-network`
-
-### API SDKs
-
-Every API's TypeScript SDK follows one norm, so that they all expose the same client:
-
-- `libs/typescript/<api>-api-sdk`, project `typescript-<api>-api-sdk`, package
-  `@lychen/typescript-<api>-api-sdk`, tag `api-sdk` (tasks in `.moon/tasks/tag-api-sdk.yml`).
-- `@hey-api/openapi-ts` generates it in `generated/<api>-api/` (never edit it): the types, one
-  `<Api>Api` class holding every operation, and the bundled fetch client. Hand-written additions
-  sit next to `generated/` (e.g. tera's `enums.ts`).
-- Its `openapi-ts.config.ts` only calls `defineApiSdkConfig({ api, input })` from
-  `libs/typescript/api-sdk-config`: the one configuration of every SDK (plugins, spec patches) and
-  the only place `@hey-api/openapi-ts` is pinned. Change the generator there, never in one SDK.
-- Its front lib's `use<Api>Api()` (`libs/vue/<api>-api`, see API front libs below) sets up its
-  client with `createApiClient(createClient, { baseUrl, bearerToken? })` (`libs/typescript/api-client`).
-  Every API's client therefore rejects on non-2xx responses and runs the same default
-  interceptors (`defaultInterceptors()`): the JSON-LD / Merge Patch `Content-Type` of a write
-  without one, and an `Error` naming the URL and status, the response's body as its `cause`. A
-  caller reads that body with `readApiStatus(error)` and `readApiViolations(error)` /
-  `readApiFieldErrors(error, byCode)` (a 422's violations) from the same lib, never from the message.
-- The bearer token is opt-in and knows no identity provider: `bearerToken` takes any function
-  that gives the token, or undefined to send none, and adds `Authorization: Bearer <token>`
-  (`bearerToken.ts`). The apps pass `getAccessToken` from `libs/vue/zitadel`.
-- An API changes its own interceptors with
-  `interceptors: (defaults) => ({ request: [...defaults.request, mine] })` (complete, filter or
-  replace a list) and passes any other client option in `config`. Change a default in
-  `libs/typescript/api-client`, for every API, never in one `use<Api>Api()`.
-
-```bash
-moon run typescript-tera-api-sdk:generate-api                        # From the monorepo API (export-openapi first)
-moon run typescript-tera-api-sdk:generate-api-from-url -- <spec URL> # From a running API, e.g. https://<host>/api/docs.jsonopenapi
-moon generate api-sdk -- --api flora                                 # New SDK of the monorepo project flora-api
-moon generate api-sdk -- --api <name> --url <spec URL>               # New SDK of an API outside the monorepo
-```
-
-After `moon generate api-sdk`, `moon run typescript-<api>-api-sdk:generate-api` installs the new
-workspace and generates the SDK. Add a `.github/workflows/openapi-sdk-sync-<api>.yml` caller for a
-monorepo API, and scaffold its PHP SDK too (below): the caller checks both. Generation stays
-manual (`docs/decouple-apis-from-frontends.md`): commit the regenerated SDK when the frontends
-should adopt the new contract.
-
-### PHP API SDKs
-
-An API calls another through that API's PHP SDK, never by hand-written HTTP, with the norm of the
-TypeScript SDKs:
-
-- `libs/php/<api>-api-sdk`, project `lychen-php-<api>-api-sdk`, package `lychen/<api>-api-sdk`,
-  tag `api-sdk` (tasks in `.moon/tasks/php-api-sdk.yml`: `generate-api`, `generate-api-from-url`).
-- JanePHP generates it in `generated/` (never edit it), namespace `Lychen\<Api>ApiSdk\Generated`:
-  one `Client` holding every operation, named as in the TypeScript SDK (`apiPlantsUlidGet()`),
-  the models of the schemas with their Symfony Serializer normalizers, and the exceptions. A
-  hand-written addition sits in `src/`, under `Lychen\<Api>ApiSdk\` (add it to the autoload).
-- Its `jane-openapi.php` only calls `defineApiSdkConfig(api: …, input: …)` from
-  `libs/php/api-sdk-config`: the one configuration of every PHP SDK (options, spec patches) and the
-  only place JanePHP is pinned, in the image it runs from (`Dockerfile`, `composer.lock`,
-  `.moon/scripts/jane-openapi.sh`: Docker, no PHP on the host). Change the generator there, never
-  in one SDK. Its spec patches are the PHP side's: OpenAPI 3.2 read as 3.1, array filters written
-  `city[0]=a&city[1]=b`, no documented default sent.
-- Every call answers or throws, at the call: a documented error status throws its own exception
-  (`ApiPlantsUlidGetNotFoundException`, a `NotFoundException`), any other non-2xx a
-  `BadResponseException`, all an `ApiException` holding the response. Writes send the
-  `Content-Type` of their spec (JSON-LD, Merge Patch). A property a response leaves out stays
-  uninitialized: read it with `??` or `isset()`.
-- The calling API gives the SDK its Symfony HttpClient: a scoped client (`framework.php`:
-  `base_uri` from an env var, headers, a fixed `auth_bearer`), and the `Client` as a service on it,
-  `->factory([Client::class, 'create'])->args([service('flora.client')])` (tera-api's
-  `services.php`). `create()` takes decorators of that client as its second argument.
-- One class of the calling API wraps the SDK and maps its models to its own, as the frontends'
-  endpoint composables do: tera-api's `Service/Flora/FloraPlantClient`, the seam its tests mock.
-  The API declares the SDK in its `moon.yml` `dependsOn`, as any PHP library (Monorepo Wiring).
-
-```bash
-moon run lychen-php-tera-api-sdk:generate-api                        # From the monorepo API (export-openapi first)
-moon run lychen-php-tera-api-sdk:generate-api-from-url -- <spec URL> # From a running API, the URL fetched on the host
-moon generate php-api-sdk -- --api flora                             # New PHP SDK of the monorepo project flora-api
-moon generate php-api-sdk -- --api <name> --url <spec URL>           # New PHP SDK of an API outside the monorepo
-```
-
-An SDK's change marks the APIs that depend on it affected: committing a regenerated SDK is what
-makes them adopt the new contract (and redeploy), as for the frontends.
-
-### API front libs
-
-The frontends never call an SDK, so that an API's contract stops at the endpoint composables
-and the components know no API at all:
-
-- `libs/typescript/front-model-business` (`typescript-front-model-business`): the front's
-  business model, one for every API, framework-free: its concepts (`area/AreaProposal`,
-  `land/Land`, `person/PersonName`…), their states and the inputs of their forms. A concept is
-  the front's own and follows no API representation: it may come from several endpoints, of
-  several APIs. Every field of a concept is optional, as no endpoint gives them all, and it is
-  identified by `id`, whatever the API calls it (uuid, ulid). An input types its fields from its
-  concept (`title: NonNullable<AreaProposal['title']>`, `name?: Land['name']`). A state is an
-  object of constants, `AREA_PROPOSAL_STATE = { Draft: 'draft', … } as const`, its type
-  `ObjectValues<typeof AREA_PROPOSAL_STATE>` (`typescript-utils/transformers/ObjectValues`).
-- Components type against these concepts only, and say which fields they need:
-  `defineProps<{ proposal: WithRequired<AreaProposal, 'id' | 'title'> }>()`
-  (`front-model-business/WithRequired`).
-- `libs/vue/<api>-api` (`vue-<api>-api`), one per API: the client (`client/use<Api>Api.ts`) and
-  one composable per endpoint, whatever it does (reads, pages of a list, writes, workflow
-  transitions, custom actions), in `endpoint/<resource>/<endpoint>/`, next to the resource's
-  `queryKeys.ts`. Apps and components import a composable from its folder (`index.ts`), never
-  the SDK or `use<Api>Api()`.
-
-An endpoint's folder holds its composable and its own mapping, one file each:
-
-```
-endpoint/area-activity/get-area-activities/   endpoint/area-activity/create-area-activity/
-  useGetAreaActivities.ts                       useCreateAreaActivity.ts
-  mapToModel.ts                                 mapToModel.ts
-  index.ts                                      mapToRequest.ts
-                                                index.ts
-```
-
-- `mapToModel` takes the SDK's response type (`ApiAreaActivitiesGetCollectionResponse`) and gives
-  a concept, its fields listed one by one, never a spread. Its type, next to it, says which fields
-  the endpoint always gives: `export type Model = WithRequired<AreaActivity, 'id'>` (a list's
-  `Member`). Where a page passes an endpoint's data to a component, TypeScript checks that
-  the one gives what the other needs. `mapToRequest` takes the concept's input and gives the
-  SDK's request type (`Omit<ApiAreaActivitiesPostData, 'url'>`); an endpoint whose request is
-  only a path builds it in the composable. A page's filters are the SDK's own
-  (`ApiAreaActivitiesGetCollectionData['query']`).
-- The composable calls `useQuery` or `useMutation` itself. It owns the URL (the SDK operation) and
-  the mappers, in `queryFn` / `mutationFn`; its caller may change everything else. Its options are
-  typed `ApiQueryOptions<Model>` / `ApiMutationOptions<Model, Variables>` (`libs/vue/api-query`):
-  every Tanstack option but `queryFn` / `mutationFn`. The composable's `queryKey` and callbacks are
-  defaults the options replace; its `enabled` is combined with what it waits for (an id). A
-  mutation's cache upkeep is its default `onSuccess`, which refetches what the change makes stale
-  (`detail(id)`, `lists()`, other resources a transition touches); a caller that only reacts
-  to a success passes its callback to `mutate(variables, { onSuccess })` and keeps the upkeep.
-- A list loaded page after page is a second composable in its endpoint's folder, with the same
-  `mapToModel` (espace's `useGetInfiniteAreaProposals`): `useInfiniteQuery`, options typed
-  `ApiInfiniteQueryOptions<Collection<Member>>`, the next page being `page + 1` while the API
-  gives `view.next`. Its `queryFn` passes its `signal` to the SDK: a refetch asks for the pages
-  one by one, and must stop when the filters change.
-- Keys: `createResourceQueryKeys<Filters>(api, resource)` gives `all`, `lists()`, `list(filters)`,
-  `infiniteList(filters)` (its cached data has another shape than `list`'s), `details()` and
-  `detail(id)`: every resource identifies its items by one string id. A read of an item's own
-  goes under its key (`[...detail(id), 'workflow']`).
-- Mappers build on `libs/typescript/api-mapping`: `optional`, `required`, `toDate`,
-  `oneOf(AREA_PROPOSAL_STATE, data.place)` (one of the constants, undefined for any other),
-  `withoutUndefined`, `toArray` (a list, each item mapped, empty when the API sends none) and
-  `toCollection` (API Platform's Hydra collection as given, `member` mapped). Live data:
-  `useMercure(subscribe, matchers, onUpdate)` (`libs/vue/api-query/mercure`), which an API's lib
-  wraps with the request for its subscriber token, as `useEspaceMercure` does.
-
-### Monorepo Wiring
-
-- Workspace dependencies use `@lychen/<lib-name>` with `workspace:*` protocol
-- Each project/lib has a `moon.yml` declaring `dependsOn` and `tasks`
-- In a PHP project, the `lychen/*` packages of `composer.json` are written by moon from `dependsOn`
-  (the `composer` toolchain, on `moon sync projects` and before any task): `require`, `require-dev`
-  for a dependency of `scope: development`, and the `versions` of the `../packages/*` repository.
-  Declare a PHP library in `moon.yml`, never in `composer.json`, then update `composer.lock` with
-  the `composer update <package>` the sync prints. The packages install as links
-  (`pathRepositorySymlink: true` in `.moon/toolchains.yml`): the dev container mounts `libs/php` at
-  `/packages`, so a library change is live in the API; on the host, `.moon/scripts/phpstan.sh` links
-  `projects/<domain>/packages` to `libs/php`, so that `vendor/` resolves there too
-- Global task definitions in `.moon/tasks/` are inherited by projects based on tags/layer
-- Frontend and backend code are strictly separated — libs do not cross layers
-
-## Code Conventions
-
-- **TypeScript strict mode** everywhere; ESLint flat config with Vue + TS rules
-- **No `console.log`** in production code (ESLint error)
-- **YAML files** must use `.yml` extension (enforced)
-- **Prettier**: 100-char line width, single quotes, trailing commas
-- **Vue SFC order**: `<template>` → `<script>` → `<style>`
-- **Props/emits**: `defineProps<T>()` and `defineEmits<E>()` with full TypeScript types
-- **Library naming**: domain-driven (`tera`, `espace`, `flora`, `humu`, `kiro`, `kolo`, `meli`, `myko`, `novi`, `vara`, `robust`)

@@ -3,7 +3,7 @@
     hoverable
     class="grid items-center gap-4 md:grid-cols-[auto_1fr_auto_auto]"
   >
-    <div class="bg-surface-container-high flex size-12 items-center justify-center rounded-full">
+    <div class="flex size-12 items-center justify-center rounded-full bg-surface-container-high">
       <IconUser class="p-2" />
     </div>
     <div class="flex flex-col">
@@ -53,16 +53,15 @@
 <script lang="ts" setup>
 import { defineAsyncComponent } from 'vue';
 
-import { messages, TRANSLATION_KEY } from '@lychen/i18n-tera/land-proposal';
-import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
+import { useLandProposalLabels } from '@lychen/vue-tera/composables/use-land-proposal-labels/useLandProposalLabels';
 
 import { Tooltip, TooltipContent, TooltipTrigger } from '@lychen/vue-components-core/tooltip';
 import IconClock from '@lychen/vue-icons/IconClock.vue';
 import IconUser from '@lychen/vue-icons/IconUser.vue';
 import IconMapPin from '@lychen/vue-icons/IconMapPin.vue';
 import TeraLandProposalSharingConditions from '../../common/sharing-conditions-icons/TeraLandProposalSharingConditions.vue';
-import { type LandInteractionMode } from '@lychen/typescript-tera-core/constants/LandInteractionMode';
-import type { LandSharingCondition } from '@lychen/typescript-tera-core/constants/LandSharingCondition';
+import { type LandInteractionMode } from '@lychen/typescript-front-model-business/land/LandInteractionMode';
+import type { LandSharingCondition } from '@lychen/typescript-front-model-business/land/LandSharingCondition';
 import { LAND_INTERACTION_MODE_ICON } from '@lychen/vue-tera/components/icons/IconLandInteractionMode';
 import { useCloseToExpire } from '@lychen/vue-tera/composables/use-close-to-expire';
 
@@ -84,9 +83,9 @@ const props = defineProps<{
    */
   city?: string | null;
   /**
-   * The expiration date of the request in ISO format.
+   * The expiration date of the request.
    */
-  expirationDate?: string | null;
+  expirationDate?: Date;
   /**
    * The preferred mode of interaction for the request.
    */
@@ -97,7 +96,7 @@ const props = defineProps<{
   sharingConditions?: LandSharingCondition[] | null;
 }>();
 
-const { t, d } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
+const { t, d } = useLandProposalLabels();
 
 const { isCloseToExpire } = useCloseToExpire(props.expirationDate);
 </script>

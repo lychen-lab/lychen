@@ -4,6 +4,29 @@
 > déclencher un redéploiement des fronts ; les fronts doivent pouvoir s'adapter
 > progressivement (dépréciations, nouveautés) à leur rythme. »
 
+## Summary of the decision (English)
+
+This document is in French; this summary of its decision ([§7](#7-implémentation-retenue--découpler-la-génération-du-sdk-de-lapi)),
+which [the API SDKs' norm](conventions/api-sdks.md) relies on, is in English and prevails.
+
+- **The SDK → frontend coupling stays.** A frontend depends on its API's front lib
+  (`vue-<api>-api`), which depends on the API's SDK library (`workspace:*` and `dependsOn`), never
+  on the API project: a committed SDK change rebuilds and redeploys the frontends above it, as a
+  new contract they must follow.
+- **The API → SDK coupling is cut.** An API change no longer regenerates its SDKs. Generation is
+  manual (`moon run typescript-<api>-api-sdk:generate-api`,
+  `moon run lychen-php-<api>-api-sdk:generate-api`): commit the regenerated SDK when the
+  frontends and the APIs that call it should adopt the new contract.
+- **Drift is reported, not blocking.** `OpenAPI | SDK sync` (`.github/workflows/openapi-sdk-sync.yml`)
+  regenerates the spec and the SDKs of every API a pull request affects, and reports a drift as a
+  warning.
+- **Accepted trade-off.** The committed types may lag behind the API, so a frontend can build
+  against a stale contract; the warning keeps the gap visible. The target stays a versioned SDK
+  (axis A), breaking-change detection on the spec (axis B) and a deprecation cycle (axis C).
+- **Known gap.** Each SDK's `generate-api` depends on its API's `export-openapi`, which runs in
+  CI, so an API change still marks its SDKs, and the frontends and APIs that use them, affected
+  (`ci-affected.jq` counts that edge, the `deploy-deps` check exempts it).
+
 ## 1. Contexte : comment le couplage existe aujourd'hui
 
 Dans le monorepo, chaque frontend dépend du SDK TypeScript généré à partir de la
@@ -13,14 +36,16 @@ spec OpenAPI de l'API correspondante. Pour `tera` :
   `projects/tera/api/openapi_docs.json` par `@hey-api/openapi-ts`
   (`moon run typescript-tera-api-sdk:generate-api`, avec la configuration commune à
   tous les SDK de `libs/typescript/api-sdk-config`).
-- `projects/tera/app/moon.yml` déclare `dependsOn: [… typescript-tera-api-sdk …]`
-  et `projects/tera/app/package.json` la consomme via
-  `"@lychen/typescript-tera-api-sdk": "workspace:*"`.
+- `libs/vue/tera-api/moon.yml` déclare `dependsOn: [… typescript-tera-api-sdk …]`
+  et `libs/vue/tera-api/package.json` la consomme via
+  `"@lychen/typescript-tera-api-sdk": "workspace:*"`. `projects/tera/app` ne dépend
+  que de cette lib front (`vue-tera-api`), jamais du SDK directement.
 
 La chaîne de redéploiement qui en découle :
 
-1. **L'API change** → un PR doit régénérer la spec et le SDK. Le workflow
-   `.github/workflows/openapi-sdk-sync-tera.yml` **échoue tant que le SDK committé
+1. **L'API change** → un PR doit régénérer la spec et le SDK. Le workflow de synchro
+   SDK de tera (alors `.github/workflows/openapi-sdk-sync-tera.yml`, aujourd'hui
+   `openapi-sdk-sync.yml` pour toutes les API) **échoue tant que le SDK committé
    n'est pas régénéré et committé** (`git diff --exit-code` sur
    `openapi_docs.json` et `libs/typescript/tera-api-sdk/generated/`).
 2. **Le fichier généré du SDK change** dans `libs/**`.
@@ -29,8 +54,8 @@ La chaîne de redéploiement qui en découle :
    `.github/actions/moon-affected-projects-list` avec
    `moon query projects --affected --downstream deep`.
 4. `--downstream deep` remonte **tous** les projets en aval du SDK : comme les
-   fronts en `dependsOn`, ils sont marqués **affected** et rebuildés
-   (`docker-push`).
+   fronts en dépendent par leur lib front, ils sont marqués **affected** et
+   rebuildés (`docker-push`).
 5. Le même workflow redéploie alors chaque projet affecté.
 
 **Conséquence** : toute évolution de l'API — même purement additive, voire un
@@ -209,8 +234,8 @@ jour que lorsqu'on régénère puis committe le SDK volontairement.
 
 ### Mécanisme
 
-Le forçage venait des workflows de synchro SDK (aujourd'hui `openapi-sdk-sync.yml`, appelé
-par un `openapi-sdk-sync-<api>.yml` par API),
+Le forçage venait des workflows de synchro SDK (aujourd'hui un seul, `openapi-sdk-sync.yml`,
+pour toutes les API),
 qui **échouaient** le PR tant que la spec + le SDK committés n'étaient pas
 régénérés pour coller à l'API. On les rend **non bloquants** : ils régénèrent la
 spec/le SDK et, en cas d'écart, émettent un simple `::warning::` rappelant de
@@ -221,6 +246,14 @@ Aucune autre modification : l'action `moon-affected-projects-list` et le
 workflow `deploy.yml` retrouvent leur
 comportement standard (`--affected --downstream deep`), donc le couplage
 SDK → front est préservé.
+
+Depuis, l'action retire de cette liste les projets que moon n'atteint que par des
+dépendances vers des tâches `runInCI: false` d'un autre projet (l'orchestration
+locale des services partagés, voir
+[`ci-affected.jq`](../.github/actions/moon-affected-projects-list/ci-affected.jq)).
+Elle compte aussi comme modifié un projet dont une entrée du `build` change hors de son
+dossier, comme `yarn.lock` pour un front (voir [`deployment.md`](deployment.md), « Staging »).
+Le reste suit toujours `--affected --downstream deep`.
 
 ### Compromis assumé (« pour l'instant »)
 
@@ -233,14 +266,23 @@ détection de breaking changes (axe B) + cycle de dépréciation (axe C).
 ### Validation (graphe de dépendances)
 
 Les deux propriétés visées se lisent directement dans le graphe moon, sans
-exécution : un front déclare en `dependsOn` la **lib SDK**
+exécution : un front déclare en `dependsOn` la lib front de son API
+(`vue-tera-api` / `vue-espace-api`), qui déclare la **lib SDK**
 (`typescript-tera-api-sdk` / `typescript-espace-api-sdk`), **pas** le projet API
 (`tera-api` / `espace-api`).
 
-- **SDK → front conservé** : la lib SDK étant en amont du front,
+- **SDK → front conservé** : la lib SDK étant en amont du front, via sa lib front,
   `--affected --downstream deep` (comportement standard, inchangé) remonte le
   front quand le SDK régénéré est committé → le front se redéploie.
 - **API → front coupé** : aucun front ne dépend du projet API. Un changement
   `projects/*/api/**` n'affecte donc que l'API ; tant que le SDK n'est pas
   régénéré (génération désormais manuelle, sync non bloquant), les fronts ne sont
   pas marqués « affected » et ne sont pas redéployés.
+
+  **Pas vrai aujourd'hui** : le `generate-api` de chaque SDK dépend de
+  `<api>:export-openapi`, une tâche lancée en CI, et moon en fait une dépendance
+  du SDK sur l'API. Un changement d'API marque donc encore le SDK « affected »,
+  puis les fronts et les API qui l'utilisent, qui sont rebuildés et redéployés
+  (`ci-affected.jq` compte cette arête, le check `deploy-deps` l'exempte
+  explicitement). `openapi-sdk-sync.yml` s'appuie sur elle pour choisir les SDK à
+  vérifier : la couper demande son propre changement.

@@ -31,16 +31,28 @@ A deploy is therefore always a specific, reproducible build — never a moving
 
 Projects in the automated pipeline (tagged `dokploy`): `website`, `espace-app`,
 `espace-website`, `tera-api`, `espace-api`, `flora-api`, `common-rabbitmq`,
-`common-mercure`.
+`common-mercure`, `zitadel`.
 
-`common-rabbitmq` and `common-mercure` are the odd ones out: they run upstream
-images rather than ones we build, so they are absent from the build matrix of
-**Deploy | Staging** (it selects on the `docker-push` task) and from the release
-`image-promote` step (tag `version`). They are deployed like the rest — the
-`IMAGE_TAG` a deploy pins is simply ignored by their composes, which pin
-`RABBITMQ_VERSION` and `MERCURE_VERSION` instead. See
+`common-rabbitmq`, `common-mercure` and `zitadel` are the odd ones out: they run
+upstream images rather than ones we build, so they are absent from the build
+matrix of **Deploy | Staging** (it selects on the `docker-push` task) and from the
+release `image-promote` step (tag `version`). They are deployed like the rest —
+the `IMAGE_TAG` a deploy pins is simply ignored by their composes, which pin
+`RABBITMQ_VERSION`, `MERCURE_VERSION` and `ZITADEL_VERSION` instead. See
 [Central RabbitMQ](#central-rabbitmq) and [Central Mercure hub](#central-mercure-hub)
-below.
+below, and [`projects/zitadel/README.md`](../projects/zitadel/README.md).
+[`projects/common/README.md`](../projects/common/README.md) lists which shared
+services are deployed and which only run locally.
+
+**Not deployed**: the applications (`layer: application`) without the `dokploy`
+tag. Each one's `moon.yml` says why, and what shipping it takes:
+
+| Project                          | Why                                                                                                                                                                                                         |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tera-app`                       | Parked since the pipeline became build-once (#94).                                                                                                                                                          |
+| `tera-website`, `robust-website` | Parked since the pipeline became build-once (#94).                                                                                                                                                          |
+| `storybook`                      | A local component workshop (`moon run storybook:dev`), not meant to be served.                                                                                                                              |
+| `myko-api`, `myko-app`           | Not yet: M35 deploys them ([projects/myko/README.md](../projects/myko/README.md), "Deploying to staging").                                                                                                  |
 
 ## Staging (continuous)
 
@@ -55,10 +67,23 @@ nor failure — silently deployed nothing.
 1. **Gather affected projects** — the projects changed since the last commit this
    workflow **fully delivered** (its last successful run), not since the previous
    commit. A run that failed, timed out or was queued behind another one never
-   drops a change: the next run rebuilds and redeploys it.
+   drops a change: the next run rebuilds and redeploys it. A frontend also counts
+   as changed when an input of its `build` outside its directory does: a bump in
+   the Yarn catalog changes `.yarnrc.yml` and `yarn.lock` only, and redeploys every
+   deployed frontend. The other such inputs (`tsconfig.options.json`,
+   `.moon/toolchains.yml`, the `.moon/tasks` files that define the `build`) start no
+   run by themselves, but the next run redeploys the frontends they reach. With the
+   changed projects come those that depend on one, recursively, except through
+   dependencies on another project's tasks that all have `runInCI: false`: moon
+   counts an API's local `dev` and `mco-up`, which start mailpit, the MCO stack, the
+   shared services and their network through their `up`, as dependencies of the API,
+   but a change to these rebuilds and redeploys no API
+   ([`ci-affected.jq`](../.github/actions/moon-affected-projects-list/ci-affected.jq)).
 2. **Build & push image** — one job per affected project with a `docker-push`
    task. It fails after 45 minutes instead of running into GitHub's 6-hour limit,
-   which cancels a job rather than failing it.
+   which cancels a job rather than failing it. It is the only job that pushes an
+   image: `docker-buildx.sh` pushes only under its `IMAGE_PUSH=true`, so the QG,
+   whose `moon ci` also runs docker-push after a frontend's build, pushes nothing.
 3. **Deploy to staging** — one job per affected `dokploy` project. It runs even
    when some builds failed, so the projects that built still ship, but each one
    first checks that its `:<sha>` image exists: a project whose build failed keeps
@@ -71,10 +96,11 @@ nor failure — silently deployed nothing.
    to 10 minutes and fails if the deployed commit never answers.
 
 **Configure the check per project:** add a `<PROJECT>_URL` *variable* (not a
-secret) to the `staging` GitHub Environment, named like the `<PROJECT>_DOKPLOY_ID`
-secrets — e.g. `ESPACE_APP_URL=https://<espace-app staging host>`,
+secret) to the `staging` (and `production`) GitHub Environment, named like the
+`<PROJECT>_DOKPLOY_ID` secrets — e.g. `ESPACE_APP_URL=https://<espace-app staging host>`,
 `TERA_API_URL=https://staging.api.tera.lychen.org`. A project without one is
-deployed but not verified, and the run says so with a warning.
+deployed but not verified, and the run says so with a warning. Both workflows run
+the same check, [`.moon/scripts/deploy-verify-live.sh`](../.moon/scripts/deploy-verify-live.sh).
 
 **Give a project its compose id:** a `<PROJECT>_DOKPLOY_ID` secret in the `staging`
 (and `production`) GitHub Environment, its moon id in upper case with `_` for `-`
@@ -86,6 +112,24 @@ either fails its deploy job. The workflows name every secret they read, never
 every secret of the repository and the environment, and it blocks such a workflow
 as possibly malicious until someone approves the run (every run of
 **Deploy | Staging** waited from 12 November to 11 December 2026).
+
+The `deploy-tags` workspace check
+([`tools/workspace-checks/checks/deploy-tags.mjs`](../tools/workspace-checks/checks/deploy-tags.mjs),
+run by `moon run workspace-checks:lint` and by the QG's Lint job) fails when a
+`dokploy` project's secret is missing from either workflow, when a workflow names
+one for a project without the tag, when a `docker` + `dokploy` project lacks the
+`version` tag, when a `version` project does not build an image (`docker`), or
+when an image's project does not depend on the shared Dockerfile and Caddyfile it
+is built from (`docker-symfony`, `caddy-pwa`…; a project with its own Dockerfile
+needs them only if it copies from them). The `deploy-deps` check
+([`deploy-deps.mjs`](../tools/workspace-checks/checks/deploy-deps.mjs)) follows the
+dependencies of each `docker` or `dokploy` project that CI counts, directly or
+through libraries and configuration projects, and fails on any other project they
+reach, unless only through tasks with `runInCI: false` (as the local compose `up`):
+a change to that local service, test suite or application would rebuild and
+redeploy the project. It exempts one edge on purpose: an SDK's `generate-api` on
+its API's `export-openapi`, which runs in CI, so a change to an API still rebuilds
+and redeploys the projects that use its SDK (a known gap).
 
 Runs never cancel each other, since a deploy may be mid-flight: a newer push
 waits, and as it computes its affected projects from the last delivered commit,
@@ -111,17 +155,18 @@ Production is a **two-step**, release-gated flow.
 
 Merge the rolling **release-please** PR. This bumps the version, tags `vX.Y.Z`,
 creates the GitHub Release, and runs the `promote-images` job in
-[`release.yml`](../.github/workflows/release.yml): it re-tags **every** dokploy
-project's current `:latest` image as `:vX.Y.Z` (and `:stable`), copying the
-multi-arch manifest registry-side — **no rebuild, no layer transfer**.
+[`release.yml`](../.github/workflows/release.yml): it re-tags the current `:latest`
+image of **every** `version`-tagged project (the `dokploy` projects that build an
+image) as `:vX.Y.Z` (and `:stable`), copying the multi-arch manifest
+registry-side — **no rebuild, no layer transfer**.
 
 `:latest` is the last image that *built*, so it only matches the release when
 `main` was fully delivered. `promote-images` therefore first waits for the last
 **Deploy | Staging** run on `main` and fails if that run did not succeed. Fix the
 delivery, then re-run the job.
 
-All six projects get the version tag, even those unchanged since the last
-release: their `:vX.Y.Z` simply points at the same image (same digest) as the
+Every `version` project gets the version tag, even one unchanged since the last
+release: its `:vX.Y.Z` simply points at the same image (same digest) as the
 previous version. That keeps the version namespace coherent — `vX.Y.Z` is
 deployable for the whole set.
 
@@ -136,9 +181,21 @@ Run the [**Deploy | Production**](../.github/workflows/deploy-prod.yml) workflow
 It pins every production compose to that version and redeploys. Cut a release,
 let it bake on staging, and ship it to production whenever you choose.
 
-**No-op deploys are skipped.** A release re-tags *every* dokploy project as
-`:vX.Y.Z`, so a project unchanged since the previous release gets a `:vX.Y.Z`
-that points at the **same digest** as what is already running — redeploying it
+**Each image is checked, as on staging.** Before anything changes, a project that
+builds an image must have its `:vX.Y.Z`: otherwise its job fails and that project
+keeps its current production version (pinned to a missing tag, only Dokploy's
+queued pull would have failed, with the run green). The other projects still
+deploy, so that a rollback to a release older than a project rolls back the rest.
+After the deploy, the job polls `/version.txt` until it serves the commit
+`:vX.Y.Z` was built from — its `GIT_SHA` build arg, which BuildKit records in the
+image's history; an image without one (built before `/version.txt`) deploys
+unverified, with a warning. It also runs when the deploy was skipped as a no-op
+(below), since production must already serve that commit. Set the `<PROJECT>_URL`
+variables in the `production` environment.
+
+**No-op deploys are skipped.** A release re-tags the image of *every* `version`
+project as `:vX.Y.Z`, so a project unchanged since the previous release gets a
+`:vX.Y.Z` that points at the **same digest** as what is already running — redeploying it
 would just restart the container (a brief blip) for an identical image. Before
 deploying each project, the workflow compares the target tag's multi-arch index
 digest against the tag the project's Dokploy compose is **currently pinned to**
@@ -147,7 +204,7 @@ production skipped a release) and **skips** the deploy when they match. Every
 decision is logged with the digests compared — no silent skips. The check is
 fail-safe: a first deploy (no current tag), an unreachable registry, or any
 unresolvable digest falls through to a normal deploy. The promote step is
-untouched — all six projects still get the `:vX.Y.Z` tag — the optimisation
+untouched — every `version` project still gets the `:vX.Y.Z` tag — the optimisation
 lives only in the deploy. See
 [`.moon/scripts/dokploy-prod-image-changed.sh`](../.moon/scripts/dokploy-prod-image-changed.sh).
 
@@ -245,17 +302,18 @@ server on the same volume.
 
 ## Central RabbitMQ
 
-All three APIs share **one** broker ([`projects/common/rabbitmq`](../projects/common/rabbitmq/)),
-the way they already share `common/mailpit`, and they share a single vhost on it.
+Every API shares **one** broker ([`projects/common/rabbitmq`](../projects/common/rabbitmq/)),
+as with `common/mailpit`, and a single vhost on it.
 The topology is an event bus: one durable **topic exchange** every service
 publishes to, and **one queue per service** bound to the routing keys it cares
 about.
 
 ```
 exchange lychen.events (topic, durable)          <- every service publishes here
-  |-- tera.#   --> queue tera.events   (quorum, DLX)
-  |-- espace.# --> queue espace.events (quorum, DLX)
-  |-- flora.#  --> queue flora.events  (quorum, DLX)
+  |-- tera.internal.#          --> queue tera.events   (quorum, DLX)
+  |-- flora.seed_lot.given.v1  --> queue tera.events   (a subscription)
+  |-- espace.internal.#        --> queue espace.events (quorum, DLX)
+  |-- ...                          one queue per service
 
 exchange lychen.events.dlx (topic, durable)      <- definitive failures
   |-- tera.events.dlq --> queue tera.events.dlq  (quorum)
@@ -265,9 +323,10 @@ exchange lychen.events.delays (direct, durable)  <- Symfony Messenger retries
 ```
 
 Routing keys read `<domain>.<aggregate>.<action>.v<n>`, e.g.
-`tera.garden.created.v1`. A service listens to its own domain by default
-(`<service>.#`); to have it consume another domain's events, add those routing
-keys to `RABBITMQ_<SERVICE>_BINDING_KEYS`.
+`flora.seed_lot.given.v1`. A service's queue receives its own background work
+(`<service>.internal.#`) and the events listed for it in
+[`subscriptions.conf`](../projects/common/rabbitmq/subscriptions.conf), never its
+own events. To have it consume another domain's events, add a line there.
 
 There are no per-API vhosts any more. Isolation comes from per-service users
 instead:
@@ -298,8 +357,8 @@ variables:
 | --- | --- | --- |
 | `RABBITMQ_SERVICES` | `tera espace flora myko` | Space-separated services to provision. Each gets a user, a queue, a dead-letter queue and its bindings. |
 | `RABBITMQ_<SERVICE>_PASSWORD` | the service name | Password for that service's user, e.g. `RABBITMQ_TERA_PASSWORD`. |
-| `RABBITMQ_<SERVICE>_BINDING_KEYS` | `<service>.#` | Space-separated routing keys its queue subscribes to. Widen it to consume another domain's events. |
-| `RABBITMQ_VHOST` / `RABBITMQ_EXCHANGE` | `lychen` / `lychen.events` | Names of the shared vhost and bus. Changing either means changing `config/packages/messenger.php` in every API. |
+| `RABBITMQ_<SERVICE>_BINDING_KEYS` | none | Space-separated routing keys its queue also receives, for a binding specific to one environment. Subscriptions common to every environment go in `subscriptions.conf`. |
+| `RABBITMQ_VHOST` / `RABBITMQ_EXCHANGE` | `lychen` / `lychen.events` | Names of the shared vhost and bus. Changing either means changing `config/packages/messenger.php` in `libs/php/config`, and in every API whose own `messenger.php` does not import it. |
 | `RABBITMQ_ADMIN_USER` / `RABBITMQ_ADMIN_PASSWORD` | `admin` / `admin` | Management-UI account, with access to everything. |
 | `RABBITMQ_VERSION` | `4.0.4` | Image tag (`rabbitmq:<version>-management-alpine`). |
 
@@ -322,7 +381,7 @@ Definitions are only ever added to, never subtracted: a broker that already ran
 the previous per-API topology keeps its `tera` / `espace` / `flora` vhosts after
 this change, alongside the new `lychen` one. They hold nothing (no API dispatched
 a message), so delete them from the management UI — or, locally, drop the volume
-with `docker compose -p common-rabbitmq down -v` before `moon common-rabbitmq:up`.
+with `docker compose -p common-rabbitmq down -v` before `moon run common-rabbitmq:up`.
 
 **To deploy it, first (outside this repo):**
 
@@ -346,7 +405,9 @@ with `docker compose -p common-rabbitmq down -v` before `moon common-rabbitmq:up
 > staging and production must set `MESSENGER_TRANSPORT_DSN` explicitly to the
 > deployed broker's host and the environment's real password. The DSN carries the
 > connection and the vhost only — the exchange and queue live in
-> `config/packages/messenger.php`.
+> `config/packages/messenger.php`: in `libs/php/config` for an API whose own
+> `messenger.php` imports it (the queue named after its `lychen.service`
+> parameter), in the API's own file otherwise.
 
 > **Runtime config (Dokploy, outside this repo):** the API composes resolve their
 > image as `${IMAGES_PREFIX:-}<project>:${IMAGE_TAG:-latest}`. After this change,
@@ -404,8 +465,8 @@ variables:
 | --- | --- | --- |
 | `MERCURE_PUBLIC_ORIGIN` | — (dev: `http://localhost:8800`) | **Required.** Where browsers reach the hub, e.g. `https://mercure.lychen.org`. Each tenant's resource identifier is built from it, so it must agree with the APIs' `MERCURE_PUBLIC_URL`. |
 | `MERCURE_TENANTS` | `tera espace flora` | Space-separated hubs to provision. One per API, `[a-z0-9-]`. |
-| `MERCURE_<TENANT>_PUBLISHER_JWT_KEY` | a dev key | HMAC key validating that tenant's *publisher* tokens, e.g. `MERCURE_TERA_PUBLISHER_JWT_KEY`. |
-| `MERCURE_<TENANT>_SUBSCRIBER_JWT_KEY` | a dev key | Same, for *subscriber* tokens. |
+| `MERCURE_<TENANT>_PUBLISHER_JWT_KEY` | a dev key (`http` origin only) | HMAC key validating that tenant's *publisher* tokens, e.g. `MERCURE_TERA_PUBLISHER_JWT_KEY`. |
+| `MERCURE_<TENANT>_SUBSCRIBER_JWT_KEY` | a dev key (`http` origin only) | Same, for *subscriber* tokens. |
 | `MERCURE_EXTRA_DIRECTIVES` | — | Extra `mercure` directives applied to every hub. The 1.x hub refuses unknown directives instead of ignoring them. |
 | `MERCURE_<TENANT>_EXTRA_DIRECTIVES` | — | Extra directives for that hub alone — this is where production `cors_origins` goes. |
 | `MERCURE_JWT_ALG` | `HS256` | Signing algorithm for every key. |
@@ -413,25 +474,34 @@ variables:
 
 The rendered Caddyfile holds **no secrets** — it references keys as
 `{env.MERCURE_TERA_PUBLISHER_JWT_KEY}`, which Caddy resolves at runtime. When a
-key is left empty the hub falls back to an in-repo development key and says so
-loudly at boot:
+key is left empty the hub falls back to an in-repo development key. Those keys are
+public, and anyone holding one can publish to, and subscribe to, everything on
+that hub, so they only ever serve an `http` origin (local dev), where the hub says
+so loudly at boot:
 
 ```
 lychen: WARNING using built-in development JWT keys for: tera/publisher …
 ```
 
-**Treat that warning as a deploy failure anywhere but local dev** — those keys are
-public, and anyone holding one can publish to, and subscribe to, everything on
-that hub.
+Behind an `https` `MERCURE_PUBLIC_ORIGIN` the hub **refuses to start** instead: it
+names each tenant and variable still on a development key (left empty, or set to
+the in-repo value) and exits rather than serving them. Nothing else reports it:
+the deploy job only queues the Dokploy deploy and checks nothing afterwards for a
+service running an upstream image, so the deploy looks done while the container
+exits and restarts in a loop (`restart: unless-stopped`). **Read the hub's logs
+after changing its env.** One process serves every tenant, so a single tenant
+left on a dev key stops live updates for all of them.
 
-Adding a tenant takes two edits: append it to `MERCURE_TENANTS`, and declare its
-two key variables in
-[`compose.yml`](../projects/common/mercure/compose.yml) — Compose only forwards
-the variables it is told about.
+The compose hands its whole environment to the container (`env_file: .env`,
+which Dokploy writes from the compose env), as `common-rabbitmq`'s does, so
+adding a tenant needs no change to `compose.yml`: append it to `MERCURE_TENANTS`
+and set its two keys, in the environment. Locally, put overrides in
+`projects/common/mercure/.env`; the dev values of `compose.override.yml`
+(`MERCURE_PUBLIC_ORIGIN`, `MERCURE_EXTRA_DIRECTIVES`) win over it.
 
 ### Dev
 
-`moon <api>:dev` starts the hub alongside mailpit and the broker. It is permissive
+`moon run <api>:dev` starts the hub alongside mailpit and the broker. It is permissive
 there and only there — the `playground` directive turns on `anonymous`,
 `subscriptions`, the debugger and `cors_origins *` — set from
 [`compose.override.yml`](../projects/common/mercure/compose.override.yml), which also
@@ -444,7 +514,9 @@ sets `MERCURE_PUBLIC_ORIGIN`. The Mercure debugger is at
    `MERCURE_PUBLIC_ORIGIN` to the hub's public origin (step 3), a **fresh random key**
    for every `MERCURE_<TENANT>_{PUBLISHER,SUBSCRIBER}_JWT_KEY` in its env, and a
    `MERCURE_<TENANT>_EXTRA_DIRECTIVES` naming that app's origin, e.g.
-   `cors_origins https://app.tera.lychen.org`.
+   `cors_origins https://app.tera.lychen.org`. Every tenant of `MERCURE_TENANTS`
+   (`tera espace flora` when unset) needs both keys, or the hub refuses to start:
+   narrow it to the APIs that use the hub, only `espace` today.
 2. Add its compose id as the `COMMON_MERCURE_DOKPLOY_ID` secret in the `staging`
    and `production` GitHub Environments — the deploy workflows already name it (see
    [Staging](#staging-continuous)). Without it the deploy job fails.

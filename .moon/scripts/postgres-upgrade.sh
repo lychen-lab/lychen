@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Upgrades an API's local PostgreSQL volume in place to the major of its
-# compose.yml image (moon <api>:db-upgrade): the official PostgreSQL 18 image
-# refuses a data directory from an older major. pgautoupgrade, in one-shot
+# compose.yml image (moon run <api>:db-upgrade): the official PostgreSQL 18
+# image refuses a data directory from an older major. pgautoupgrade, in one-shot
 # mode, runs pg_upgrade --link, moves the data to the 18+ layout (18/docker)
 # and reindexes, then exits; on an empty or an already upgraded volume it does
 # nothing. One way: dump the database first if its data matters.
@@ -29,4 +29,4 @@ docker run --rm \
   -v "${volume}:/var/lib/postgresql" \
   "$image"
 
-echo "${volume} is ready for ${image#*:}: moon ${project}:up"
+echo "${volume} is ready for ${image#*:}: moon run ${project}:up"

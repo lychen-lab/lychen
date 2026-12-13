@@ -103,6 +103,10 @@ Plain JSON and plain headers, readable whatever the consumer's language. The ser
 this format, never PHP code: each one declares its own class for the events it publishes,
 and its own copy, limited to the fields it reads, of those it consumes.
 
+The format of each event is written down by its producer, as an example body:
+`libs/events/<domain>/<type>.json` (see [libs/events](../../events/README.md)). The producer's
+tests hold the payload it records to it, and its consumers' tests feed it to their worker.
+
 ## Naming and versions
 
 An event's type is its routing key: `<domain>.<aggregate>.<action>.v<n>`, in snake_case,
@@ -112,8 +116,8 @@ only let a service publish under its own domain. `<domain>.internal.*` is reserv
 service's own background work.
 
 Adding a field is compatible: consumers ignore what they do not declare. Removing, renaming
-or retyping one is a new version, `flora.seed_lot.given.v2`, published alongside v1 until no
-service is bound to v1 any more.
+or retyping one is a new version, `flora.seed_lot.given.v2`, with an example of its own,
+published alongside v1 until no service is bound to v1 any more.
 
 ## Publishing an event
 
@@ -149,6 +153,10 @@ lychen/api's `WorkflowTransitionProcessor` runs in one transaction. Elsewhere, r
 the same unit of work as the change: a handler (`doctrine_transaction` flushes it), a state
 processor, or your own `wrapInTransaction()`.
 
+Then write its example body, `libs/events/<domain>/<type>.json`, have the test of the change
+check the payload it records against it (`Lychen\Test\EventExample::assertMatches()`), and
+list `events-<domain>` in the API's `dependsOn` (see [libs/events](../../events/README.md)).
+
 ## Consuming an event
 
 1. Declare tera's copy of the event, with the producer's type, and the fields tera reads:
@@ -168,6 +176,10 @@ processor, or your own `wrapInTransaction()`.
 
 3. Subscribe the service's queue to it in `projects/common/rabbitmq/subscriptions.conf`
    (`tera flora.seed_lot.given.v1`), and restart the broker.
+
+4. Test the handler with the producer's example (`Lychen\Test\EventExample::body()`), and
+   list the producer's `events-<domain>` in the API's `dependsOn`, so that a change to the
+   format reruns the consumer's tests (see [libs/events](../../events/README.md)).
 
 An event that reaches the queue without a class to read it (a broader binding, a version
 the service does not read yet) is acknowledged with a warning instead of failing forever
@@ -200,16 +212,16 @@ service publishes under, not what the message claims to be.
 
 flora-api (producer) and tera-api (consumer and producer) are wired this way.
 
-1. `composer.json`: require `"lychen/event-bus": "*"` and add it to the `versions` of the
-   `../packages/*` path repository, then `composer update lychen/event-bus`.
-2. `moon.yml`: add `lychen-php-event-bus` to `dependsOn`.
-3. `config/bundles.php`: `Lychen\EventBus\LychenEventBusBundle::class => ['all' => true]`.
-4. `config/packages/lychen_event_bus.php`: `'producer' => '<domain>'`, and `'transport'` if
+1. `moon.yml`: add `lychen-php-event-bus` to `dependsOn`. `moon sync projects` writes it into
+   `composer.json`, in `require` and in the `versions` of the `../packages/*` path repository:
+   never add it there by hand. Then run the `composer update lychen/event-bus` the sync prints.
+2. `config/bundles.php`: `Lychen\EventBus\LychenEventBusBundle::class => ['all' => true]`.
+3. `config/packages/lychen_event_bus.php`: `'producer' => '<domain>'`, and `'transport'` if
    the service's queue transport is not `async`.
-5. `config/packages/doctrine.php`: map `%kernel.project_dir%/vendor/lychen/event-bus/src/Entity`
+4. `config/packages/doctrine.php`: map `%kernel.project_dir%/vendor/lychen/event-bus/src/Entity`
    (prefix `Lychen\EventBus\Entity`), then generate the migration (`outbox_event`,
    `processed_event`).
-6. `config/packages/messenger.php`, on the transport of the service's queue and its bus:
+5. `config/packages/messenger.php`, on the transport of the service's queue and its bus:
    - `'default_serializer' => 'lychen_event_bus.serializer'`, with the Symfony serializer in
      JSON;
    - `'confirm_timeout' => 5` in the transport's options: without it the sender returns
@@ -219,9 +231,9 @@ flora-api (producer) and tera-api (consumer and producer) are wired this way.
      'doctrine_transaction', 'lychen_event_bus.middleware.inbox']`, in that order: the guard
      refuses before anything runs, the worker's connection is checked before the transaction,
      and the inbox needs the transaction.
-7. `compose.yml`: the `worker` (`messenger:consume async`) and `outbox-relay`
+6. `compose.yml`: the `worker` (`messenger:consume async`) and `outbox-relay`
    (`lychen:event-bus:relay`) services, on the api's image and environment, with `init: true`.
-8. `projects/common/rabbitmq/subscriptions.conf`: one line per event the service consumes.
+7. `projects/common/rabbitmq/subscriptions.conf`: one line per event the service consumes.
 
 ## Running it
 
@@ -252,5 +264,8 @@ flora-api (producer) and tera-api (consumer and producer) are wired this way.
   and the queues dead-letter what is rejected. `messenger:failed:*` is the reliable view of
   definitive failures.
 
-Locally, changes to this library reach an API only after `composer reinstall lychen/event-bus`
-in it: the path repository mirrors the files rather than symlinking them.
+Locally, an API installs this library as a link to `libs/php/event-bus`
+(`pathRepositorySymlink: true` in `.moon/toolchains.yml`), so a change to its files reaches the
+API at once; the worker and the relay pick it up once restarted
+([Running it](#running-it)). A change to its `composer.json` still needs the API's
+`composer update lychen/event-bus`.

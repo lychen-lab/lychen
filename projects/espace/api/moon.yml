@@ -2,7 +2,6 @@ dependsOn:
   - caddy-symfony
   - docker-symfony
   - lychen-php-api
-  - lychen-php-core
   - lychen-php-model
   - lychen-php-config
   - id: lychen-php-test
@@ -11,6 +10,8 @@ dependsOn:
 id: espace-api
 language: php
 layer: application
+project:
+  description: "Espace's Symfony API: cultivation area proposals and requests, and their activities"
 stack: backend
 tags:
   - symfony

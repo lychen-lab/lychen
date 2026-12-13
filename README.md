@@ -68,6 +68,10 @@ OTHER
 
 Please make sure to read the [Contributing Guide](https://github.com/lychen-lab/lychen/tree/main?tab=contributing-ov-file) before making a pull request.
 
+- [Getting started](docs/getting-started.md): from a fresh clone to a running application
+- [Documentation](docs/README.md): the index of every document, the conventions among them
+- [Projects](docs/projects.md): every application and library of the monorepo
+
 Thank you to everyone who has contributed or will contribute to Lychen!🙏🏽🫰🏽
 
 ## License

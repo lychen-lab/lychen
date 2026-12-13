@@ -14,7 +14,7 @@ use App\Security\Voter\LandRequestVoter;
 use App\Tests\Utils\Abstract\AbstractApiTestCase;
 use App\Workflow\LandRequest\LandRequestWorkflowPlace;
 use App\Workflow\LandRequest\LandRequestWorkflowTransition;
-use Lychen\UtilTiptap\Service\TipTapFaker;
+use Lychen\Test\TipTapFaker;
 
 class LandRequestSecurityTest extends AbstractApiTestCase
 {

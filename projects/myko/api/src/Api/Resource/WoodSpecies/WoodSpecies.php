@@ -7,8 +7,8 @@ use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use App\Entity\WoodSpecies as WoodSpeciesEntity;
-use Lychen\Api\Trait\CodeTrait;
-use Lychen\Api\Trait\UuidIdentifierTrait;
+use Lychen\Api\Trait\CodeProperty;
+use Lychen\Api\Trait\UuidIdentifierProperty;
 use Symfony\Component\ObjectMapper\Attribute\Map;
 
 /**
@@ -22,8 +22,8 @@ use Symfony\Component\ObjectMapper\Attribute\Map;
 #[Map(source: WoodSpeciesEntity::class)]
 final class WoodSpecies
 {
-    use UuidIdentifierTrait;
-    use CodeTrait;
+    use UuidIdentifierProperty;
+    use CodeProperty;
 
     public ?string $scientificName = null;
 }

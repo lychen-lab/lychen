@@ -19,9 +19,6 @@
     },
     {
       "path": "../api-query"
-    },
-    {
-      "path": "../zitadel"
     }
   ],
   "compilerOptions": {

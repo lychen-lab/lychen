@@ -1,3 +1,5 @@
+import type frFr from './fr-FR';
+
 export default {
   title: 'Settings',
   tabs: {
@@ -62,4 +64,4 @@ export default {
       title: 'API',
     },
   },
-};
+} satisfies typeof frFr;

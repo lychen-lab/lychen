@@ -20,7 +20,7 @@
               <div class="flex flex-wrap items-center gap-2">
                 <TagsInputItem
                   v-for="item in selectedRoles(field)"
-                  :key="item.uuid"
+                  :key="item.id"
                   :value="item"
                 >
                   <TagsInputItemText class="px-2">
@@ -36,7 +36,7 @@
               >
                 <TagsInputInput
                   placeholder="Rechercher un rôle..."
-                  class="h-auto w-full min-w-[200px] border-none bg-transparent p-0 shadow-none focus-visible:ring-0"
+                  class="h-auto w-full min-w-50 border-none bg-transparent p-0 shadow-none focus-visible:ring-0"
                   @keydown.enter.prevent
                 />
               </ComboboxInput>
@@ -50,14 +50,14 @@
           <ComboboxGroup>
             <ComboboxItem
               v-for="landRole in filteredOptions(selectedRoles(field))"
-              :key="landRole.value.uuid"
+              :key="landRole.value.id"
               :value="landRole.value"
               @select.prevent="handleSelect(field, landRole.value)"
             >
               {{ landRole.label }}
 
               <ComboboxItemIndicator>
-                <IconCheck class="ml-auto h-4 w-4" />
+                <IconCheck class="ml-auto size-4" />
               </ComboboxItemIndicator>
             </ComboboxItem>
           </ComboboxGroup>
@@ -94,8 +94,7 @@ import type { AnyFieldApi } from '@tanstack/vue-form';
 import { useFilter } from 'reka-ui';
 import { computed, ref } from 'vue';
 
-import { useQuery } from '@tanstack/vue-query';
-import { useTeraApi } from '@lychen/vue-tera-api/client/useTeraApi';
+import { useGetLandRoles } from '@lychen/vue-tera-api/endpoint/land-role/get-land-roles';
 import { z } from 'zod';
 import {
   TagsInputItem,
@@ -103,50 +102,25 @@ import {
   TagsInput,
   TagsInputInput,
 } from '@lychen/vue-components-core/tags-input';
-import type { LandJsonld } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
 import IconCheck from '@lychen/vue-icons/IconCheck.vue';
-import type { LandRoleOption } from '.';
+import { toLandRoleOptions, type LandRoleOption } from '.';
 
-const props = defineProps<{
-  land: LandJsonld;
-}>();
+const { landId } = defineProps<{ landId: string }>();
 
-const fieldSchema = z.array(z.object({ uuid: z.string() })).min(1, {
+const fieldSchema = z.array(z.object({ id: z.string() })).min(1, {
   message: 'Please select at least one land role.',
 });
 
-const landUuid = computed(() => props.land?.uuid);
-
-const { api } = useTeraApi();
-
-const { data: landRoles } = useQuery({
-  queryKey: ['landRoles', landUuid],
-  queryFn: async () => {
-    if (!landUuid.value) {
-      throw new Error('missing.uuid');
-    }
-    const response = await api.apiLandRolesGetCollection({
-      query: {
-        land: landUuid.value,
-      },
-    });
-    return response.data;
-  },
-  enabled: !!landUuid.value,
-});
+const { data: landRoles } = useGetLandRoles(() => ({ land: landId }));
 
 const landRoleOptions = computed(() =>
-  (landRoles.value?.member || []).flatMap((landRole) =>
-    landRole.uuid
-      ? [{ label: landRole.name ?? '', value: { uuid: landRole.uuid, name: landRole.name } }]
-      : [],
-  ),
+  toLandRoleOptions(landRoles.value?.member).map((value) => ({ label: value.name ?? '', value })),
 );
 const searchTerm = ref('');
 const open = ref(false);
 const { contains } = useFilter({ sensitivity: 'base' });
 
-// The form holds the chosen roles as its `landRoles` value: their uuids are what it sends, their
+// The form holds the chosen roles as its `landRoles` value: their ids are what it sends, their
 // names what this field shows. An update form's defaults are the member's or invitation's own
 // roles (toLandRoleOptions), the options the land's roles.
 function selectedRoles(field: AnyFieldApi): LandRoleOption[] {
@@ -155,9 +129,7 @@ function selectedRoles(field: AnyFieldApi): LandRoleOption[] {
 
 // The roles not chosen yet that match the search.
 function filteredOptions(selected: LandRoleOption[]) {
-  const options = landRoleOptions.value.filter(
-    (i) => !selected.some((m) => m.uuid === i.value.uuid),
-  );
+  const options = landRoleOptions.value.filter((i) => !selected.some((m) => m.id === i.value.id));
   return searchTerm.value
     ? options.filter((option) => contains(option.label, searchTerm.value))
     : options;

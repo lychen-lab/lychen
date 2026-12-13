@@ -10,6 +10,9 @@ export interface Land {
   surface?: number;
   /** In metres. */
   altitude?: number;
+  /** Its members, the owner included. */
+  landMemberIds?: string[];
+  landAreaIds?: string[];
   createdAt?: Date;
   updatedAt?: Date;
 }

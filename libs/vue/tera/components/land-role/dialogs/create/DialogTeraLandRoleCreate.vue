@@ -4,7 +4,7 @@
       <slot />
     </DialogTrigger>
     <DialogContent
-      class="bg-surface-container-high/90 text-on-surface-container max-h-dvh w-full md:max-w-[50%]"
+      class="text-on-surface-container max-h-dvh w-full bg-surface-container-high/90 md:max-w-[50%]"
     >
       <div class="flex flex-col gap-4 overflow-y-auto">
         <DialogHeader class="flex flex-row items-start justify-between gap-10">
@@ -16,7 +16,10 @@
           </div>
           <DialogClose />
         </DialogHeader>
-        <FormTeraLandRoleCreate :land />
+        <FormTeraLandRoleCreate
+          :land-id="landId"
+          @created="open = false"
+        />
       </div>
     </DialogContent>
   </Dialog>
@@ -35,19 +38,11 @@ import FormTeraLandRoleCreate from '@lychen/vue-tera/components/land-role/forms/
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { messages, TRANSLATION_KEY } from './i18n';
 import DialogClose from '@lychen/vue-components-core/dialog/DialogClose.vue';
-import { useEventBus } from '@vueuse/core';
-import { landRolePostSucceededEvent } from '@lychen/vue-tera/events/LandRoleEvents';
 import { ref } from 'vue';
-import type { LandJsonld } from '@lychen/typescript-tera-api-sdk/generated/tera-api';
 
 const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
 
-const { land } = defineProps<{ land: LandJsonld }>();
+const { landId } = defineProps<{ landId: string }>();
 
 const open = ref(false);
-
-const { on } = useEventBus(landRolePostSucceededEvent);
-on(() => {
-  open.value = false;
-});
 </script>

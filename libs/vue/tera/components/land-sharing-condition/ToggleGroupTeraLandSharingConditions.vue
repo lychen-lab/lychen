@@ -4,7 +4,7 @@
     type="multiple"
   >
     <Tooltip
-      v-for="(sharingConditionOption, index) in [...LAND_SHARING_CONDITIONS].sort((a, b) =>
+      v-for="(sharingConditionOption, index) in [...sharingConditions].sort((a, b) =>
         a.localeCompare(b),
       )"
       :key="sharingConditionOption"
@@ -42,15 +42,16 @@
 import { ToggleGroup, ToggleGroupItem } from '@lychen/vue-components-core/toggle-group';
 
 import {
-  LAND_SHARING_CONDITIONS,
+  LAND_SHARING_CONDITION,
   type LandSharingCondition,
-} from '@lychen/typescript-tera-core/constants/LandSharingCondition';
+} from '@lychen/typescript-front-model-business/land/LandSharingCondition';
 import { LAND_SHARING_CONDITION_ICON } from '@lychen/vue-tera/components/icons/IconLandSharingCondition';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@lychen/vue-components-core/tooltip';
-import { messages, TRANSLATION_KEY } from '@lychen/i18n-tera/land-proposal';
-import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
+import { useLandProposalLabels } from '@lychen/vue-tera/composables/use-land-proposal-labels/useLandProposalLabels';
 
 const model = defineModel<LandSharingCondition[]>({ default: () => [] });
 
-const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
+const sharingConditions = Object.values(LAND_SHARING_CONDITION);
+
+const { t } = useLandProposalLabels();
 </script>

@@ -1,0 +1,86 @@
+# The checks run as this project's lint: the QG's Lint job (`moon ci :lint`) runs them with
+# every project's lint. Its audit is the whole workspace's npm audit, which the QG's Audit job
+# runs with the APIs' composer audits. Registered by path in .moon/workspace.yml
+# (projects.sources), and a Yarn workspace (tools/*), so that moon installs the dependencies
+# before its tasks.
+id: workspace-checks
+language: javascript
+layer: tool
+project:
+  description: Repository-wide structural checks (its lint) and the docs/projects.md generator
+# Its own code takes format, format-fix and lint-fix from .moon/tasks/frontend.yml,
+# and frontend.yml's lint as `eslint` (see workspace below).
+stack: frontend
+tasks:
+  audit:
+    # The monorepo's one npm audit, run by the QG's Audit job (`moon ci :audit`):
+    # known vulnerabilities in every package of yarn.lock, that is the
+    # dependencies of every workspace (--all: the applications, the libraries,
+    # the E2E suites, the Node tooling and the root's tools), development ones
+    # included, and their own dependencies (--recursive). A static check: it
+    # reads yarn.lock only, so it runs from any directory. Accepted advisories
+    # are listed, with the reason, in .yarnrc.yml (npmAuditIgnoreAdvisories).
+    command:
+      - yarn
+      - npm
+      - audit
+      - --all
+      - --recursive
+      - --no-deprecations
+    # A dependency change always changes yarn.lock (a workspace's own
+    # dependencies, a catalog range, a resolution); .yarnrc.yml also holds the
+    # accepted advisories.
+    inputs:
+      - /package.json
+      - /yarn.lock
+      - /.yarnrc.yml
+    options:
+      # Never cached: new advisories are published without any input changing,
+      # and a cache hit would replay an old pass.
+      cache: false
+  lint:
+    command: node run.mjs $workspaceRoot
+    # ESLint on the checks' own code, as typecheck is part of a frontend's lint.
+    # An accepted cost: this lint runs on every PR, so every QG Lint job installs
+    # the JavaScript dependencies (about 15 s with Yarn's cache restored) and
+    # runs ESLint (about 1 s), even for a PR that changes no JavaScript. The
+    # install comes with the Yarn workspace, with or without this dependency.
+    # Selecting `eslint` in QG instead would make QG name a task outside the
+    # common interface. As with a frontend's typecheck, an ESLint error here
+    # stops the checks from running.
+    deps:
+      - eslint
+    # The whole workspace, on purpose: blob-size reads every tracked file, so
+    # the task is affected by any change (CI only runs affected tasks) and a new
+    # check needs no input of its own. Affected detection matches git's changed
+    # files against these globs, so gitignored files never trigger it. moon still
+    # hashes the inputs on each run, but nothing uses the hash (cache: false).
+    inputs:
+      - '*.mjs'
+      - 'checks/**/*'
+      - /**/*
+    options:
+      # A check may read more than files: blob-size reads git's index, which a
+      # `git add` changes without changing any file, so a cache hit could replay
+      # an old pass. The checks take well under a second.
+      cache: false
+  # Writes docs/projects.md (project-catalogue.mjs), which the project-catalogue check compares
+  # with the moon.yml files: run it after adding a project or changing its description, layer,
+  # stack or tags.
+  project-catalogue:
+    command: node project-catalogue.mjs $workspaceRoot
+    options:
+      # It reads moon's project graph and writes outside the project: never replayed.
+      cache: false
+      # Run by hand, as a fixer: CI checks the file (the lint above), never rewrites it.
+      runInCI: false
+workspace:
+  inheritedTasks:
+    # Plain Node scripts: no tsconfig.json for vue-tsc, no Vitest test.
+    exclude:
+      - test
+      - typecheck
+    # frontend.yml's lint (ESLint) would merge into the checks' lint above.
+    # Renamed, it runs as a dependency of it, so `moon ci :lint` runs both.
+    rename:
+      lint: eslint

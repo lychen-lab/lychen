@@ -4,7 +4,7 @@
   "name": "lychen/tera-api",
   "description": "",
   "require": {
-    "php": ">=8.4",
+    "php": ">=8.5",
     "ext-amqp": "*",
     "ext-ctype": "*",
     "ext-dom": "*",
@@ -14,19 +14,16 @@
     "ext-xml": "*",
     "api-platform/core": "5.0.*",
     "aws/aws-sdk-php": "^3",
-    "doctrine/annotations": "2.0.*",
-    "doctrine/cache": "2.2.*",
     "doctrine/doctrine-bundle": "3.3.*",
     "doctrine/doctrine-migrations-bundle": "4.0.*",
     "doctrine/orm": "3.7.*",
     "firebase/php-jwt": "^7.1",
     "gedmo/doctrine-extensions": "3.22.*",
     "lychen/api": "*",
-    "lychen/core": "*",
+    "lychen/config": "*",
     "lychen/event-bus": "*",
     "lychen/flora-api-sdk": "*",
     "lychen/model": "*",
-    "lychen/tiptap": "*",
     "lychen/zitadel": "*",
     "martin-georgiev/postgresql-for-doctrine": "4.10.*",
     "nelmio/cors-bundle": "2.6.*",
@@ -74,7 +71,6 @@
     "lychen/fixtures": "*",
     "lychen/test": "*",
     "mtdowling/jmespath.php": "2.9.*",
-    "phpstan/phpstan-doctrine": "2.0.*",
     "phpunit/phpunit": "13.4.*",
     "symfony/browser-kit": "8.1.*",
     "symfony/css-selector": "8.1.*",
@@ -98,11 +94,10 @@
           "lychen/model": "0.0.0",
           "lychen/test": "0.0.0",
           "lychen/zitadel": "0.0.0",
-          "lychen/tiptap": "0.0.0",
-          "lychen/core": "0.0.0",
           "lychen/event-bus": "0.0.0",
           "lychen/flora-api-sdk": "0.0.0",
-          "lychen/fixtures": "0.0.0"
+          "lychen/fixtures": "0.0.0",
+          "lychen/config": "0.0.0"
         }
       }
     }

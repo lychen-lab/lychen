@@ -1,11 +1,5 @@
 id: assets-sustainable-development-goals
 language: assets
-tasks:
-  sync-icons:
-    command:
-    - ln
-    - -sfn
-    - $projectRoot/icons
-    inputs:
-    - $projectRoot/icons/
 layer: library
+project:
+  description: The icons of the 17 UN Sustainable Development Goals (en, fr), linked by the website

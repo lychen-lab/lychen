@@ -1,13 +1,19 @@
 dependsOn:
-- i18n-tera
-- typescript-tera-api-sdk
-- typescript-tera-core
-- typescript-utils
-- vue-components-core
-- vue-composables
-- vue-i18n
-- vue-icons
-- vue-tera-api
+  - typescript-front-model-business
+  - typescript-tera
+  - typescript-utils
+  - vue-applications
+  - vue-components-app
+  - vue-components-core
+  - vue-i18n
+  - vue-icons
+  - vue-tera-api
 id: vue-tera
 language: typescript
 layer: library
+project:
+  description: Tera's domain components (lands, members, roles, tasks…) and the labels of its codes
+# Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
+stack: frontend
+tags:
+  - domain

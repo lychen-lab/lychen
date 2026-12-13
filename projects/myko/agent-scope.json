@@ -1,0 +1,21 @@
+{
+  "$comment": "What a PR of Myko's night agent may change, checked by QG (.github/scripts/agent-scope.mjs). Why: projects/myko/CLAUDE.md, Scope rules for agents. paths: any change. additionsOnly: added lines only, even under paths.",
+  "paths": [
+    "projects/myko/**",
+    "libs/assets/myko/**",
+    "libs/php/myko-api-sdk/**",
+    "libs/typescript/front-model-business/mushroom/**",
+    "libs/typescript/myko/**",
+    "libs/typescript/myko-api-sdk/**",
+    "libs/vue/myko/**",
+    "libs/vue/myko-api/**",
+    "docs/myko/**",
+    "yarn.lock"
+  ],
+  "additionsOnly": [
+    "docs/myko/spec.fr.md",
+    "CLAUDE.md",
+    "tsconfig.json",
+    "projects/common/rabbitmq/subscriptions.conf"
+  ]
+}

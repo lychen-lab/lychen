@@ -1,12 +1,20 @@
 dependsOn:
-- typescript-constants
-- vue-applications
-- vue-components-app
-- vue-components-core
-- vue-components-extra
-- vue-components-website
-- vue-i18n
-- vue-icons
+  - typescript-applications
+  - typescript-constants
+  - typescript-utils
+  - vue-applications
+  - vue-color-scheme
+  - vue-components-app
+  - vue-components-core
+  - vue-components-extra
+  - vue-components-website
+  - vue-icons
 id: vue-layouts
 language: typescript
 layer: library
+project:
+  description: 'Page layouts: in-app with side navigation, main website, application websites'
+# Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
+stack: frontend
+tags:
+  - ui-website

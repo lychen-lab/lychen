@@ -5,7 +5,7 @@
   >
     <img
       :src="`/logos/${id}/logo.png`"
-      class="h-12 w-12 rounded-xl"
+      class="size-12 rounded-xl"
     />
     <span class="text-xs font-bold">{{ name }}</span>
   </RouterLink>

@@ -1,10 +1,11 @@
 {
   "name": "@lychen/typescript-api-sdk-config",
+  "private": true,
   "type": "module",
   "dependencies": {
     "@hey-api/openapi-ts": "0.99.0"
   },
   "devDependencies": {
-    "typescript": "^6.0.3"
+    "typescript": "catalog:"
   }
 }

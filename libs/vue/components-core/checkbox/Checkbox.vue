@@ -3,14 +3,14 @@
     v-bind="forwarded"
     :class="
       cn(
-        'peer h-4 w-4 shrink-0 rounded-sm border border-on-surface/40 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=checked]:text-on-primary',
+        'peer ring-offset-background focus-visible:ring-ring size-4 shrink-0 rounded-sm border border-on-surface/40 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=checked]:text-on-primary',
         props.class,
       )
     "
   >
-    <CheckboxIndicator class="flex h-full w-full items-center justify-center text-current">
+    <CheckboxIndicator class="flex size-full items-center justify-center text-current">
       <slot>
-        <IconCheck class="h-4 w-4" />
+        <IconCheck class="size-4" />
       </slot>
     </CheckboxIndicator>
   </CheckboxRoot>

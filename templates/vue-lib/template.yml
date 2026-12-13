@@ -5,8 +5,26 @@ description: 'Scaffolds the initial structure for a Vue library'
 destination: 'libs/vue/[name]'
 title: 'Vue Library'
 variables:
+  description:
+    default: ''
+    order: 2
+    prompt: 'What is it for? (one line: its moon.yml project description, listed in docs/projects.md)'
+    required: true
+    type: 'string'
+  i18n:
+    default: false
+    order: 3
+    prompt: 'Does it render text? (an i18n/ folder with its fr-FR and en-US maps)'
+    type: 'boolean'
   name:
     default: ''
+    order: 1
     prompt: 'Library name ? (without vue-)'
     required: true
     type: 'string'
+  tag:
+    default: 'domain'
+    order: 3
+    prompt: 'Its layer (docs/conventions/frontend.md, "Component layers"), which .moon/workspace.yml constrains?'
+    type: 'enum'
+    values: ['foundation', 'ui-core', 'ui-shared', 'ui-website', 'api-front', 'domain']

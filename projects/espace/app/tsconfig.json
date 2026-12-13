@@ -3,22 +3,22 @@
   "include": ["**/*"],
   "references": [
     {
+      "path": "../../../libs/typescript/api-client"
+    },
+    {
       "path": "../../../libs/typescript/front-model-business"
+    },
+    {
+      "path": "../../../libs/vite/pwa"
     },
     {
       "path": "../../../libs/vue/color-scheme"
     },
     {
-      "path": "../../../libs/vue/components-app"
-    },
-    {
-      "path": "../../../libs/vue/components-business"
-    },
-    {
       "path": "../../../libs/vue/components-core"
     },
     {
-      "path": "../../../libs/vue/components-extra"
+      "path": "../../../libs/vue/espace"
     },
     {
       "path": "../../../libs/vue/espace-api"
@@ -28,9 +28,6 @@
     },
     {
       "path": "../../../libs/vue/icons"
-    },
-    {
-      "path": "../../../libs/vue/layouts"
     },
     {
       "path": "../../../libs/vue/zitadel"

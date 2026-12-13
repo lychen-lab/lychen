@@ -4,7 +4,7 @@ namespace App\Factory;
 
 use App\Constant\HarvestQuality;
 use App\Entity\LandHarvestEntry;
-use Lychen\UtilTiptap\Service\TipTapFaker;
+use Lychen\Test\TipTapFaker;
 use Symfony\Component\Uid\Uuid;
 use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 
