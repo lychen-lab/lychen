@@ -67,7 +67,7 @@ import {
   AREA_PROPOSAL_STATE,
   type AreaProposalCreateInput,
 } from '@lychen/typescript-front-model-business/area/AreaProposal';
-import { LandProposalForm } from '@lychen/vue-espace/components/land-proposal-form';
+import LandProposalForm from '@lychen/vue-espace/components/land-proposal-form/LandProposalForm.vue';
 import { Button } from '@lychen/vue-components-core/button';
 import { Skeleton } from '@lychen/vue-components-core/skeleton';
 import { useCreateAreaProposal } from '@lychen/vue-espace-api/endpoint/area-proposal/create-area-proposal';

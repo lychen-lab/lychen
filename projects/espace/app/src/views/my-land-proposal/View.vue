@@ -23,7 +23,7 @@
       <div class="flex flex-col gap-2">
         <div class="flex flex-row items-start justify-between gap-3">
           <h1 class="text-2xl font-bold">{{ proposal.title }}</h1>
-          <StateBadge :state="proposal.state" />
+          <LandProposalStateBadge :state="proposal.state" />
         </div>
         <p
           v-if="proposal.state"
@@ -147,7 +147,7 @@ import { computed, ref } from 'vue';
 import { RouterLink, useRoute, useRouter } from 'vue-router';
 import { readApiStatus } from '@lychen/typescript-api-client/readApiStatus';
 import { AREA_PROPOSAL_STATE } from '@lychen/typescript-front-model-business/area/AreaProposal';
-import { StateBadge } from '@lychen/vue-espace/components/land-proposal-state-badge';
+import LandProposalStateBadge from '@lychen/vue-espace/components/land-proposal-state-badge/LandProposalStateBadge.vue';
 import { Button } from '@lychen/vue-components-core/button';
 import { Skeleton } from '@lychen/vue-components-core/skeleton';
 import { useArchiveAreaProposal } from '@lychen/vue-espace-api/endpoint/area-proposal/archive-area-proposal';

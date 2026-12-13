@@ -67,7 +67,7 @@
         >
           <div class="flex flex-row items-start justify-between gap-3">
             <h2 class="font-bold">{{ proposal.title }}</h2>
-            <StateBadge :state="proposal.state" />
+            <LandProposalStateBadge :state="proposal.state" />
           </div>
           <p class="line-clamp-2 text-sm text-on-surface/70">{{ proposal.description }}</p>
           <p
@@ -105,7 +105,7 @@ import {
   AREA_PROPOSAL_STATE,
   type AreaProposalState,
 } from '@lychen/typescript-front-model-business/area/AreaProposal';
-import { StateBadge } from '@lychen/vue-espace/components/land-proposal-state-badge';
+import LandProposalStateBadge from '@lychen/vue-espace/components/land-proposal-state-badge/LandProposalStateBadge.vue';
 import { Button } from '@lychen/vue-components-core/button';
 import { Tabs, TabsList, TabsTrigger } from '@lychen/vue-components-core/tabs';
 import { useGetAreaProposalStateCounts } from '@lychen/vue-espace-api/endpoint/area-proposal/get-area-proposal-state-counts';
