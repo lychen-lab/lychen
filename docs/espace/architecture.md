@@ -15,10 +15,10 @@ exists yet.
 
 - **`espace-api`** (`projects/espace/api`): Symfony + API Platform, with its own PostgreSQL and
   Redis (`compose.yml`). No worker container.
-- **`espace-app`** (`projects/espace/app`): Vue 3 PWA, for signed-in users only, and read-only
-  today: it lists the land proposals and requests, shows one, and keeps favourites in the
-  browser's `localStorage` (not tied to the account). It has no screen to create or submit a
-  listing, to follow one's own, or to moderate.
+- **`espace-app`** (`projects/espace/app`): Vue 3 PWA, for signed-in users only: it lists the
+  land proposals and requests, shows one, and keeps favourites in the browser's `localStorage`
+  (not tied to the account). Moderators also review the submitted listings there, its only
+  writes today: it has no screen to create or submit a listing, or to follow one's own.
 - **`espace-website`** (`projects/espace/website`): static site (SSG), a home page and the terms
   of use.
 
@@ -93,9 +93,10 @@ own Symfony workflow, with the same shape:
   shows both queues and applies the transitions through `usePublishAreaProposal`,
   `useRejectAreaProposal`, `useApproveAreaRequest` and `useRejectAreaRequest`
   (`libs/vue/espace-api`). The app reads the role from the user profile's
-  `urn:zitadel:iam:org:project:roles` claim (`hasRole` in `libs/vue/zitadel`) only to show the
-  entry and guard the route. A transition on a listing another moderator handled first is a 409
-  (or a 404 once it is a draft again): `isAlreadyModerated` reads both.
+  `urn:zitadel:iam:org:project:roles` claim (`hasRole()` of the auth that `createZitadelAuth`
+  gives, `libs/vue/zitadel`) only to show the entry and guard the routes. A transition on a
+  listing another moderator handled first is a 409 (or a 404 once it is a draft again):
+  `isAlreadyModerated` reads both.
   Unlike the other mutations, a transition puts its answer in the listing's cache instead of
   refetching it: the answer is the listing as a GET now gives it, and after a rejection the
   moderator could not refetch it (a draft again, a 404).

@@ -1,3 +1,5 @@
+import type frFr from './fr-FR';
+
 export default {
   title: 'Moderation',
   subtitle: 'The submitted listings and requests, waiting for your decision.',
@@ -52,4 +54,4 @@ export default {
     cancel: 'Cancel',
     confirm: 'Reject',
   },
-};
+} satisfies typeof frFr;

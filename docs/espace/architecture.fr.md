@@ -19,10 +19,11 @@ et Minio : rien n'en existe encore.
 
 - **`espace-api`** (`projects/espace/api`) : Symfony + API Platform, avec sa propre base
   PostgreSQL et son Redis (`compose.yml`). Pas de conteneur worker.
-- **`espace-app`** (`projects/espace/app`) : PWA Vue 3, réservée aux utilisateurs connectés, et
-  en lecture seule aujourd'hui : elle liste les propositions et les demandes de terrain, en
-  affiche une, et garde des favoris dans le `localStorage` du navigateur (non liés au compte).
-  Elle n'a pas d'écran pour créer ou soumettre une annonce, suivre les siennes, ou modérer.
+- **`espace-app`** (`projects/espace/app`) : PWA Vue 3, réservée aux utilisateurs connectés :
+  elle liste les propositions et les demandes de terrain, en affiche une, et garde des favoris
+  dans le `localStorage` du navigateur (non liés au compte). Les modérateurs y examinent aussi
+  les annonces soumises, ses seules écritures aujourd'hui : elle n'a pas d'écran pour créer ou
+  soumettre une annonce, ni pour suivre les siennes.
 - **`espace-website`** (`projects/espace/website`) : site statique (SSG), une page d'accueil et
   les conditions d'utilisation.
 
@@ -99,9 +100,10 @@ ou renvoyées par la modération. Chacune a son workflow Symfony, de même forme
   montre les deux files et applique les transitions via `usePublishAreaProposal`,
   `useRejectAreaProposal`, `useApproveAreaRequest` et `useRejectAreaRequest`
   (`libs/vue/espace-api`). L'app lit le rôle dans le claim `urn:zitadel:iam:org:project:roles`
-  du profil utilisateur (`hasRole` dans `libs/vue/zitadel`), seulement pour afficher l'entrée et
-  protéger la route. Une transition sur un listing qu'un autre modérateur a déjà traité est un
-  409 (ou un 404 une fois redevenu brouillon) : `isAlreadyModerated` reconnaît les deux.
+  du profil utilisateur (`hasRole()` de l'auth que donne `createZitadelAuth`,
+  `libs/vue/zitadel`), seulement pour afficher l'entrée et protéger les routes. Une transition
+  sur un listing qu'un autre modérateur a déjà traité est un 409 (ou un 404 une fois redevenu
+  brouillon) : `isAlreadyModerated` reconnaît les deux.
   Contrairement aux autres mutations, une transition met sa réponse dans le cache du listing
   au lieu de le recharger : la réponse est le listing tel qu'un GET le donne désormais, et après
   un rejet le modérateur ne pourrait plus le recharger (redevenu brouillon, un 404).

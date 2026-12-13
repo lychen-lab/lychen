@@ -1,17 +1,14 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { createApp, ref } from 'vue';
 import type { RouteLocationNormalized } from 'vue-router';
-import { MODERATOR_ROLE, requireModerator } from './useModerator';
+import type { ZitadelAuth } from '@lychen/vue-zitadel/createZitadelAuth';
+import { ZITADEL_AUTH_KEY } from '@lychen/vue-zitadel/useZitadelAuth';
+import { MODERATOR_ROLE, requireModerator, useIsModerator } from './useModerator';
 
-const auth = vi.hoisted(() => ({ startup: vi.fn(), roles: [] as string[] }));
-vi.mock('@lychen/vue-zitadel/ZitadelAuth', () => ({
-  default: { oidcAuth: { startup: auth.startup } },
-}));
-vi.mock('@lychen/vue-zitadel/hasRole', () => ({
-  hasRole: (role: string) => auth.roles.includes(role),
-}));
+const roles = ref<string[]>([]);
+const auth = { hasRole: (role: string) => roles.value.includes(role) } as ZitadelAuth;
 
-function enter() {
-  const guard = requireModerator('home');
+function enter(guard = requireModerator(auth, 'home')) {
   const route = {} as RouteLocationNormalized;
   return (guard as (to: RouteLocationNormalized, from: RouteLocationNormalized) => unknown)(
     route,
@@ -20,29 +17,38 @@ function enter() {
 }
 
 beforeEach(() => {
-  auth.roles = [];
-  auth.startup.mockReset().mockResolvedValue(true);
+  roles.value = [];
 });
 
 describe('requireModerator', () => {
-  it('lets a moderator in', async () => {
-    auth.roles = [MODERATOR_ROLE];
-    await expect(enter()).resolves.toBe(true);
+  it('lets a moderator in', () => {
+    roles.value = [MODERATOR_ROLE];
+    expect(enter()).toBe(true);
   });
 
-  it('sends anyone else to the redirect', async () => {
-    auth.roles = ['ROLE_OTHER'];
-    await expect(enter()).resolves.toEqual({ name: 'home', replace: true });
+  it('sends anyone else to the redirect', () => {
+    roles.value = ['ROLE_OTHER'];
+    expect(enter()).toEqual({ name: 'home', replace: true });
   });
 
-  it('reads the role only once the user is loaded from storage', async () => {
-    const { promise, resolve } = Promise.withResolvers<boolean>();
-    auth.startup.mockReturnValue(promise);
-    const entering = enter();
+  it('reads the role as the screen is entered, not as the routes are created', () => {
+    const guard = requireModerator(auth, 'home');
 
-    auth.roles = [MODERATOR_ROLE];
-    resolve(true);
+    roles.value = [MODERATOR_ROLE];
 
-    await expect(entering).resolves.toBe(true);
+    expect(enter(guard)).toBe(true);
+  });
+});
+
+describe('useIsModerator', () => {
+  it('follows the role of the user of the auth main.ts provides', () => {
+    const app = createApp({});
+    app.provide(ZITADEL_AUTH_KEY, auth);
+    const isModerator = app.runWithContext(() => useIsModerator());
+    expect(isModerator.value).toBe(false);
+
+    roles.value = [MODERATOR_ROLE];
+
+    expect(isModerator.value).toBe(true);
   });
 });
