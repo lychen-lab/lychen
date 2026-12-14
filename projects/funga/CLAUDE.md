@@ -24,7 +24,9 @@ myko-api still holds a `FungusSpecies` list of its own, the same twelve species 
   The entity is in `src/Entity/`, its API representation in `src/Api/Resource/FungusSpecies/`.
 - Adding a species means adding it to `DefaultFungusSpeciesStory` (development and tests) and to a
   new migration, which is what production runs.
-- Every endpoint but `/api/docs` needs a signed-in user (`config/packages/security.php`).
+- Every endpoint but `/api/docs` needs a signed-in user (`config/packages/security.php`). Funga's
+  Zitadel application does not exist yet: until it is created ([step 3 of Adding an
+  API](../../docs/adding-an-api.md#3-sign-in)), only the tests can sign in, with `actingAs()`.
 - Wired to the event bus ([lychen/event-bus](../../libs/php/event-bus/README.md)), as every API but
   Espace's: it publishes no event and subscribes to none yet.
 - Not deployed yet: [step 8 of Adding an API](../../docs/adding-an-api.md#8-deploy-it) says what it

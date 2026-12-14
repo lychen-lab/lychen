@@ -14,8 +14,9 @@ layer: application
 project:
   description: "Funga's Symfony API: the reference of the fungus species; not deployed yet"
 stack: backend
-# No `dokploy` (nor `version`, which promotes released images) until Funga is
-# deployed, and no `mco` until it joins the MCO stack.
+# Not deployed yet: a first version, which no app or API reads. Shipping it
+# takes step 8 of docs/adding-an-api.md, which adds the `dokploy` and `version`
+# tags. No `mco` until it joins the MCO stack.
 tags:
   - symfony
   - docker

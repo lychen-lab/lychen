@@ -47,8 +47,9 @@ back to. Tera's end-to-end tests open `app.tera.lychen.local`, which
 Most of what is set by hand is for the sign-in, which goes through one Zitadel instance shared by
 every developer ([`projects/zitadel`](../projects/zitadel/README.md)): none runs locally. Ask a
 maintainer for access to its console. The Zitadel values below are there, in the Lychen project,
-which holds one "API" application per API and one "User Agent" application per app. No secret is
-ever committed: the files below are git-ignored, and the committed `.env` only names the variables.
+which holds one "API" application per API and one "User Agent" application per app (Funga's is still
+[to create](adding-an-api.md#3-sign-in)). No secret is ever committed: the files below are
+git-ignored, and the committed `.env` only names the variables.
 
 **The API**, in `projects/<domain>/api/.env.local`. The other variables that its `.env` names either
 have a local default, in its `compose.yml` (database, Redis, RabbitMQ, Mercure) or its image
