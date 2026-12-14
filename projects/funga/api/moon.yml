@@ -1,0 +1,22 @@
+dependsOn:
+  - caddy-symfony
+  - docker-symfony
+  - lychen-php-api
+  - lychen-php-config
+  - lychen-php-event-bus
+  - lychen-php-model
+  - id: lychen-php-test
+    scope: development
+  - lychen-php-zitadel
+id: funga-api
+language: php
+layer: application
+project:
+  description: "Funga's Symfony API: the reference of the fungus species; not deployed yet"
+stack: backend
+# No `dokploy` (nor `version`, which promotes released images) until Funga is
+# deployed, and no `mco` until it joins the MCO stack.
+tags:
+  - symfony
+  - docker
+  - compose-local

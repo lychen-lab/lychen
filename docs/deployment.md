@@ -53,6 +53,7 @@ tag. Each one's `moon.yml` says why, and what shipping it takes:
 | `tera-website`, `robust-website` | Parked since the pipeline became build-once (#94).                                                                                                                                                          |
 | `storybook`                      | A local component workshop (`moon run storybook:dev`), not meant to be served.                                                                                                                              |
 | `myko-api`, `myko-app`           | Not yet: M35 deploys them ([projects/myko/README.md](../projects/myko/README.md), "Deploying to staging").                                                                                                  |
+| `funga-api`                      | Not yet: a first version, which no app or API reads ([adding-an-api.md](adding-an-api.md#8-deploy-it), "Deploy it").                                                                                        |
 
 ## Staging (continuous)
 
@@ -355,7 +356,7 @@ variables:
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `RABBITMQ_SERVICES` | `tera espace flora myko` | Space-separated services to provision. Each gets a user, a queue, a dead-letter queue and its bindings. |
+| `RABBITMQ_SERVICES` | `tera espace flora myko funga` | Space-separated services to provision. Each gets a user, a queue, a dead-letter queue and its bindings. |
 | `RABBITMQ_<SERVICE>_PASSWORD` | the service name | Password for that service's user, e.g. `RABBITMQ_TERA_PASSWORD`. |
 | `RABBITMQ_<SERVICE>_BINDING_KEYS` | none | Space-separated routing keys its queue also receives, for a binding specific to one environment. Subscriptions common to every environment go in `subscriptions.conf`. |
 | `RABBITMQ_VHOST` / `RABBITMQ_EXCHANGE` | `lychen` / `lychen.events` | Names of the shared vhost and bus. Changing either means changing `config/packages/messenger.php` in `libs/php/config`, and in every API whose own `messenger.php` does not import it. |

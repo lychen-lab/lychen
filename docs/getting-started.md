@@ -1,8 +1,9 @@
 # Getting started
 
 From a fresh clone to a product running on your machine, in this order. It works the same way for
-each of them: `<domain>` below is `tera`, `espace`, `flora` (an API alone) or `myko`, and `<api>`
-the moon id of its API (`tera-api`). [The registry of local ports](#local-ports) is at the end.
+each of them: `<domain>` below is `tera`, `espace`, `myko`, `flora` or `funga` (the last two an API
+alone), and `<api>` the moon id of its API (`tera-api`). [The registry of local
+ports](#local-ports) is at the end.
 
 To work on a website, on the component workshop or on a library, the [installation](#1-install) is
 enough: see [Without an API](#without-an-api).
@@ -33,7 +34,7 @@ A moon task is always written `moon run <project>:<task>`, from anywhere in the 
 Each API answers on its own host name only, not on `localhost`. Add every one to `/etc/hosts`:
 
 ```
-127.0.0.1 api.tera.lychen.local api.espace.lychen.local api.flora.lychen.local api.myko.lychen.local
+127.0.0.1 api.tera.lychen.local api.espace.lychen.local api.flora.lychen.local api.myko.lychen.local api.funga.lychen.local
 127.0.0.1 app.tera.lychen.local app.espace.lychen.local app.myko.lychen.local
 ```
 
@@ -148,8 +149,8 @@ moon run tera-api:load-fixtures    # empties the API's database first
 They belong to test accounts shared by every API, created on Zitadel the first time
 (`person-1@fake.lychen.org` and others, with the password `TestAccounts::PASSWORD`:
 `libs/php/zitadel/src/Fixtures/TestAccounts.php`): sign in with one of them. Tera's and Espace's
-fixtures need `ZITADEL_DOMAIN` and `ZITADEL_MTOM_PAT`; Flora's and Myko's skip the accounts without
-them. Tera's also need `ZITADEL_PROJECT_ID`, and `JWT_ALGORITHM` and `JWT_SECRET` to sign the API
+fixtures need `ZITADEL_DOMAIN` and `ZITADEL_MTOM_PAT`; Flora's, Myko's and Funga's skip the accounts
+without them. Tera's also need `ZITADEL_PROJECT_ID`, and `JWT_ALGORITHM` and `JWT_SECRET` to sign the API
 keys they create and print: without these two they stop at `PersonApiKeyFixtures`
 (`Algorithm not supported`, or `Provided key is too short`). Myko's demo data is loaded apart
 ([its README](../projects/myko/README.md#running-it-locally-with-the-demo-data)).
@@ -192,6 +193,7 @@ published: `docker compose -p <api> exec redis redis-cli`.
 | `flora-api`  | `api.flora.lychen.local`  | 8080 | 30443 | 40443        | 21432      |
 | `tera-api`   | `api.tera.lychen.local`   | 8081 | 31443 | 41443        | 22432      |
 | `myko-api`   | `api.myko.lychen.local`   | 8082 | 32443 | 42443        | 23432      |
+| `funga-api`  | `api.funga.lychen.local`  | 8083 | 33443 | 43443        | 24432      |
 | `espace-api` | `api.espace.lychen.local` | 8089 | 19443 | 29443        | 19432      |
 
 **Frontends** (their `vite.config.ts`), over HTTPS but for the last two:

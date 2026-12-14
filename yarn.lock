@@ -2605,6 +2605,15 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@lychen/typescript-funga-api-sdk@workspace:libs/typescript/funga-api-sdk":
+  version: 0.0.0-use.local
+  resolution: "@lychen/typescript-funga-api-sdk@workspace:libs/typescript/funga-api-sdk"
+  dependencies:
+    "@lychen/typescript-api-sdk-config": "workspace:*"
+    typescript: "catalog:"
+  languageName: unknown
+  linkType: soft
+
 "@lychen/typescript-myko-api-sdk@workspace:*, @lychen/typescript-myko-api-sdk@workspace:libs/typescript/myko-api-sdk":
   version: 0.0.0-use.local
   resolution: "@lychen/typescript-myko-api-sdk@workspace:libs/typescript/myko-api-sdk"
