@@ -32,6 +32,16 @@
         <IconHeart />
       </template>
     </LayoutNavigationItem>
+    <!-- Moderators only: the route checks the role too, and the API on every request. -->
+    <LayoutNavigationItem
+      v-if="isModerator"
+      :label="t('navigation.moderation')"
+      :route-name="ROUTE_MODERATION.name"
+    >
+      <template #icon>
+        <IconShieldCheck />
+      </template>
+    </LayoutNavigationItem>
   </nav>
 </template>
 
@@ -41,11 +51,15 @@ import IconHouse from '@lychen/vue-icons/IconHouse.vue';
 import IconFence from '@lychen/vue-icons/IconFence.vue';
 import IconHeart from '@lychen/vue-icons/IconHeart.vue';
 import IconSearch from '@lychen/vue-icons/IconSearch.vue';
+import IconShieldCheck from '@lychen/vue-icons/IconShieldCheck.vue';
+import { useIsModerator } from '@/composables/useModerator';
 import { useAppI18n } from '@/i18n';
 import { ROUTE_HOME } from '@/views/home';
 import { ROUTE_LAND_PROPOSALS } from '@/views/land-proposals';
 import { ROUTE_LAND_REQUESTS } from '@/views/land-requests';
 import { ROUTE_FAVORITES } from '@/views/favorites';
+import { ROUTE_MODERATION } from '@/views/moderation';
 
 const { t } = useAppI18n();
+const isModerator = useIsModerator();
 </script>

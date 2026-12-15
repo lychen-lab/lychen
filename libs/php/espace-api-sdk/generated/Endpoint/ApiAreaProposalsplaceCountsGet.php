@@ -8,7 +8,7 @@ class ApiAreaProposalsplaceCountsGet extends \Lychen\EspaceApiSdk\Generated\Runt
     /**
      * Counts the AreaProposals the user may see by workflow place, under the filters of the collection.
      * @param array{
-     *    "mine"?: bool, //true: only the current user's own, whatever their place
+     *    "mine"?: bool, //true: only the current user's own, whatever their place; false: all but theirs
      *    "activity"?: string, //Filter by activity code
      *    "activity[]"?: array, //Filter by activity code
      *    "city"?: string, //Filter by city (partial, case-insensitive)

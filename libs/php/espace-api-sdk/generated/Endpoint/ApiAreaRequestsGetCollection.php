@@ -12,13 +12,12 @@ class ApiAreaRequestsGetCollection extends \Lychen\EspaceApiSdk\Generated\Runtim
      *    "pagination"?: bool, //Enable or disable pagination
      *    "place"?: string, //Filter by workflow place
      *    "place[]"?: array, //Filter by workflow place
-     *    "mine"?: bool, //true: only the current user's own, whatever their place
+     *    "mine"?: bool, //true: only the current user's own, whatever their place; false: all but theirs
      *    "activity"?: string, //Filter by activity code
      *    "activity[]"?: array, //Filter by activity code
      *    "city"?: string, //Filter by city (partial, case-insensitive)
      *    "city[]"?: array, //Filter by city (partial, case-insensitive)
      *    "order[createdAt]"?: string, //AreaRequest order[createdAt]
-     *    "order[createdAt][]"?: array, //AreaRequest order[createdAt]
      * } $queryParameters
      */
     public function __construct(array $queryParameters = [])
@@ -59,12 +58,11 @@ class ApiAreaRequestsGetCollection extends \Lychen\EspaceApiSdk\Generated\Runtim
         $optionsResolver->addAllowedTypes('city', ['string']);
         $optionsResolver->addAllowedTypes('city', ['array']);
         $optionsResolver->addAllowedTypes('order[createdAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[createdAt]', ['array']);
         return $optionsResolver;
     }
     protected function getQueryStyles(): array
     {
-        return ['page' => ['style' => 'form', 'explode' => true], 'itemsPerPage' => ['style' => 'form', 'explode' => true], 'pagination' => ['style' => 'form', 'explode' => true], 'place' => ['style' => 'deepObject', 'explode' => true], 'mine' => ['style' => 'form', 'explode' => true], 'activity' => ['style' => 'deepObject', 'explode' => true], 'city' => ['style' => 'deepObject', 'explode' => true], 'order[createdAt]' => ['style' => 'deepObject', 'explode' => true]];
+        return ['page' => ['style' => 'form', 'explode' => true], 'itemsPerPage' => ['style' => 'form', 'explode' => true], 'pagination' => ['style' => 'form', 'explode' => true], 'place' => ['style' => 'deepObject', 'explode' => true], 'mine' => ['style' => 'form', 'explode' => true], 'activity' => ['style' => 'deepObject', 'explode' => true], 'city' => ['style' => 'deepObject', 'explode' => true], 'order[createdAt]' => ['style' => 'form', 'explode' => true]];
     }
     /**
      * {@inheritdoc}
