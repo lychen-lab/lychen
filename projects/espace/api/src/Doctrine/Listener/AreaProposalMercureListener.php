@@ -5,6 +5,7 @@ namespace App\Doctrine\Listener;
 use App\Api\Resource\AreaProposal\AreaProposal as AreaProposalResource;
 use App\Entity\AreaProposal;
 use App\Mercure\ResourceUpdatePublisher;
+use App\Workflow\AreaProposal\AreaProposalWorkflow;
 use Doctrine\Bundle\DoctrineBundle\Attribute\AsDoctrineListener;
 use Doctrine\Bundle\DoctrineBundle\Attribute\AsEntityListener;
 use Doctrine\ORM\Events;
@@ -18,6 +19,13 @@ use Symfony\Contracts\Service\ResetInterface;
  * Hooked on Doctrine rather than on the API processors so that any write is published:
  * the API's, but also those of fixtures, commands and — once they exist — the Temporal
  * activities that move a proposal through its workflow.
+ *
+ * Every signed-in user may hear every proposal's topic (MercureSubscriptionProvider), so
+ * an update never carries more than a GET would give any of them: a published proposal
+ * goes out whole, any other (a draft, one in verification, an archived one) as its IRI
+ * alone. That tells its owner's and the moderators' screens to refetch it, through the
+ * visibility rules of AreaVisibilityExtension, and tells anyone else nothing but that an
+ * id they cannot read changed.
  */
 #[AsEntityListener(event: Events::postPersist, method: 'onWrite', entity: AreaProposal::class)]
 #[AsEntityListener(event: Events::postUpdate, method: 'onWrite', entity: AreaProposal::class)]
@@ -59,16 +67,22 @@ final class AreaProposalMercureListener implements ResetInterface
         $this->reset();
 
         foreach ($written as $areaProposal) {
+            if (AreaProposalWorkflow::PLACE_PUBLISHED !== $areaProposal->getPlace()) {
+                $this->publisher->publishIri(AreaProposalResource::class, ['uuid' => (string) $areaProposal->getUuid()]);
+
+                continue;
+            }
+
             $resource = $this->objectMapper->map($areaProposal, AreaProposalResource::class);
-            // The hub delivers a proposal's updates to every signed-in subscriber, whereas
-            // the rejection reason is for the proposer alone: they read it with a GET.
+            // Only ever set on a draft, but the reason is for the proposer alone whatever
+            // happens: they read it with a GET.
             $resource->rejectionReason = null;
 
             $this->publisher->publish($resource);
         }
 
         foreach ($removed as $uuid) {
-            $this->publisher->publishDeletion(AreaProposalResource::class, ['uuid' => (string) $uuid]);
+            $this->publisher->publishIri(AreaProposalResource::class, ['uuid' => (string) $uuid]);
         }
     }
 
