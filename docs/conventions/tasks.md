@@ -111,6 +111,7 @@ moon run tera-api:lint       # PHPStan (and schema validation) for one API
 The pre-commit hook (`.moon/scripts/pre-commit-fix.sh`, `vcs.hooks` in `.moon/workspace.yml`) runs
 `format-fix` and `lint-fix` on the affected projects, then restages the files that were staged.
 It skips PHP projects (their fixer needs Docker): run `moon run <project>:format-fix` by hand.
+moon writes the hook files in `.moon/hooks/` from `vcs.hooks`: never edit them.
 
 PHP has one code style for the whole monorepo, as ESLint and Prettier do: `/.php-cs-fixer.php`.
 Every PHP project (APIs and `libs/php/*`) inherits `format` / `format-fix` from

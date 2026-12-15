@@ -1,6 +1,6 @@
 # CLAUDE.md — espace.lychen
 
-This file complements the monorepo root `CLAUDE.md`. It applies to all work in `projects/espace/` (`api`, `app`, `website`).
+This file complements the monorepo root `CLAUDE.md`. It applies to all work in `projects/espace/` (`api`, `app`, `website`). Its libraries: `libs/vue/espace` (domain components), `libs/vue/espace-api` (endpoint composables), `libs/typescript/espace` (constants), and the generated SDKs `libs/typescript/espace-api-sdk` and `libs/php/espace-api-sdk`.
 
 ## Required reading before implementation
 
@@ -14,16 +14,3 @@ This document has two parts:
 - **Target architecture (not implemented)**: the validation and matching process on Temporal, Novu and Minio, with its 4 workflows (`ValidationAreaRequestWorkflow`, `ValidationAreaProposalWorkflow`, `MatchingWorkflow`, `MatchLifecycleWorkflow`) and its Temporal conventions (IDs only between workflows/activities, status duplicated in the database, notifications via activities only, images served directly from Minio). None of it exists yet: no Temporal, Novu or Minio dependency, no worker
 
 **Do not deviate from these conventions without explicit validation** — they underpin the consistency of the entire `espace` domain. The target's conventions apply to the code that builds it.
-
-## Project structure
-
-```
-projects/espace/
-├── api/          # Symfony + API Platform (espace-api)
-├── app/          # Vue 3 PWA (espace-app)
-├── website/      # Static site, Vite-SSG (espace-website)
-├── CLAUDE.md     # this file
-└── CLAUDE.fr.md  # French translation
-```
-
-Its libraries: `libs/vue/espace` (domain components), `libs/vue/espace-api` (endpoint composables), `libs/typescript/espace` (constants), and the generated SDKs `libs/typescript/espace-api-sdk` and `libs/php/espace-api-sdk`.
