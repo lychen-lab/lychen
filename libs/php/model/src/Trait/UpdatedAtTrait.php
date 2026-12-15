@@ -7,7 +7,7 @@ use Doctrine\ORM\Mapping as ORM;
 
 trait UpdatedAtTrait
 {
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATETIME_UTC_MUTABLE, nullable: true)]
     protected ?\DateTimeInterface $updatedAt = null;
 
     public function getUpdatedAt(): ?\DateTimeInterface

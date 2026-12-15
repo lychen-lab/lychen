@@ -32,7 +32,7 @@ class LogEntry implements LogEntryInterface
     #[ORM\Column(length: 8)]
     private string $action; // @phpstan-ignore doctrine.columnType (LoggableListener only writes these)
 
-    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
+    #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE)]
     private \DateTimeImmutable $loggedAt;
 
     // Null until the entity being inserted has an id.
