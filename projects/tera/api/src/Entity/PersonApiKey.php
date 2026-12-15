@@ -29,7 +29,7 @@ class PersonApiKey extends AbstractIdOrmAndUuidApiIdentified implements Permissi
     #[ORM\JoinColumn(nullable: false)]
     private Person $person;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATETIME_UTC_MUTABLE, nullable: true)]
     private ?\DateTimeInterface $lastUsedDate = null;
 
     #[ORM\Column(length: 255)]
@@ -40,7 +40,7 @@ class PersonApiKey extends AbstractIdOrmAndUuidApiIdentified implements Permissi
 
     private ?string $token = null;
 
-    #[ORM\Column(nullable: true)]
+    #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $expirationDate = null;
 
     public function getPerson(): ?Person
