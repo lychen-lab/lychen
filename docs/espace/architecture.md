@@ -15,10 +15,11 @@ exists yet.
 
 - **`espace-api`** (`projects/espace/api`): Symfony + API Platform, with its own PostgreSQL and
   Redis (`compose.yml`). No worker container.
-- **`espace-app`** (`projects/espace/app`): Vue 3 PWA, for signed-in users only, and read-only
-  today: it lists the land proposals and requests, shows one, and keeps favourites in the
-  browser's `localStorage` (not tied to the account). It has no screen to create or submit a
-  listing, to follow one's own, or to moderate.
+- **`espace-app`** (`projects/espace/app`): Vue 3 PWA, for signed-in users only. It lists the
+  land proposals and requests, shows one, and keeps favourites in the browser's `localStorage`
+  (not tied to the account). Under "My spaces" (`/my-land-proposals`), an owner creates a land
+  proposal, edits it as a draft, submits it to moderation, follows its state, archives or deletes
+  it. Requests have no such screens yet, and there is none to moderate.
 - **`espace-website`** (`projects/espace/website`): static site (SSG), a home page and the terms
   of use.
 
@@ -83,9 +84,10 @@ own Symfony workflow, with the same shape:
   transition answers 404, their own listings included.
 - **404, 409, never 403**: what the user may not reach is a 404 (the restriction is in the
   SQL query); what they reach but whose place does not allow the operation is a 409.
-- **The API already serves the two screens that espace-app does not have yet**, with plain
-  collection queries: "my listings" is `?mine=true` (optionally with `&place=`), the moderation
-  queue is `?place=verification` (`?place=pending_validation` for requests) as a moderator.
+- **One's own listings and the moderation queue are plain collection queries**: "my listings" is
+  `?mine=true` (optionally with `&place=`), which espace-app's "My spaces" uses for proposals;
+  the moderation queue is `?place=verification` (`?place=pending_validation` for requests) as a
+  moderator. espace-app has no screen yet for one's own requests nor for the moderation queue.
 - **The rules live in the domain, not in the API**: `AreaLifecycleSubscriber` binds them to the
   workflows' events (a rejection needs a reason, submitting clears it, archiving dates the
   listing), so they hold whoever applies a transition. `AreaLifecycle`

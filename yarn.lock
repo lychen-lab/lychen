@@ -2828,7 +2828,11 @@ __metadata:
     "@lychen/vue-components-core": "workspace:*"
     "@lychen/vue-i18n": "workspace:*"
     "@lychen/vue-icons": "workspace:*"
+    "@tanstack/vue-form": "catalog:"
+    "@vitejs/plugin-vue": "catalog:"
+    vite: "catalog:"
     vue: "catalog:"
+    zod: "catalog:"
   languageName: unknown
   linkType: soft
 

@@ -19,10 +19,12 @@ et Minio : rien n'en existe encore.
 
 - **`espace-api`** (`projects/espace/api`) : Symfony + API Platform, avec sa propre base
   PostgreSQL et son Redis (`compose.yml`). Pas de conteneur worker.
-- **`espace-app`** (`projects/espace/app`) : PWA Vue 3, réservée aux utilisateurs connectés, et
-  en lecture seule aujourd'hui : elle liste les propositions et les demandes de terrain, en
-  affiche une, et garde des favoris dans le `localStorage` du navigateur (non liés au compte).
-  Elle n'a pas d'écran pour créer ou soumettre une annonce, suivre les siennes, ou modérer.
+- **`espace-app`** (`projects/espace/app`) : PWA Vue 3, réservée aux utilisateurs connectés.
+  Elle liste les propositions et les demandes de terrain, en affiche une, et garde des favoris
+  dans le `localStorage` du navigateur (non liés au compte). Dans « Mes espaces »
+  (`/my-land-proposals`), un propriétaire crée une proposition, la modifie tant qu'elle est en
+  brouillon, la soumet à la modération, suit son état, l'archive ou la supprime. Les demandes
+  n'ont pas encore ces écrans, et il n'y en a pas pour modérer.
 - **`espace-website`** (`projects/espace/website`) : site statique (SSG), une page d'accueil et
   les conditions d'utilisation.
 
@@ -89,10 +91,11 @@ ou renvoyées par la modération. Chacune a son workflow Symfony, de même forme
 - **404, 409, jamais 403** : ce que l'utilisateur ne peut pas atteindre répond 404 (la
   restriction est dans la requête SQL) ; ce qu'il atteint mais dont l'état n'autorise pas
   l'opération répond 409.
-- **L'API sert déjà les deux écrans qu'espace-app n'a pas encore**, par de simples requêtes de
-  collection : « mes annonces » est `?mine=true` (avec `&place=` au besoin), la file de
-  modération est `?place=verification` (`?place=pending_validation` pour les demandes) en tant
-  que modérateur.
+- **Ses propres annonces et la file de modération sont de simples requêtes de collection** :
+  « mes annonces » est `?mine=true` (avec `&place=` au besoin), que « Mes espaces » d'espace-app
+  utilise pour les propositions ; la file de modération est `?place=verification`
+  (`?place=pending_validation` pour les demandes) en tant que modérateur. espace-app n'a pas
+  encore d'écran pour ses propres demandes ni pour la file de modération.
 - **Les règles vivent dans le domaine, pas dans l'API** : `AreaLifecycleSubscriber` les
   attache aux événements des workflows (un refus exige un motif, soumettre l'efface, archiver
   date l'annonce), elles valent donc quel que soit l'appelant. `AreaLifecycle`

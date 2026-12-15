@@ -9,7 +9,7 @@ import { TRANSLATION_KEY, useAppI18n } from '@/i18n';
 export function useActivities() {
   const { t, te } = useAppI18n();
 
-  const { data } = useGetAreaActivities({ pagination: false }, { staleTime: Infinity });
+  const { data, isPending } = useGetAreaActivities({ pagination: false }, { staleTime: Infinity });
 
   function activityLabel(code: string): string {
     return te(`${TRANSLATION_KEY}.activities.${code}`) ? t(`activities.${code}`) : code;
@@ -21,5 +21,5 @@ export function useActivities() {
       .sort((a, b) => a.label.localeCompare(b.label)),
   );
 
-  return { activities, activityLabel };
+  return { activities, activityLabel, isPending };
 }
