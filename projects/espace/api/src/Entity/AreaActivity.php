@@ -8,7 +8,6 @@ use Lychen\UtilModel\Abstract\AbstractIdOrmAndUuidApiIdentified;
 use Lychen\UtilModel\Trait\CreatedAtTrait;
 
 #[ORM\Entity(repositoryClass: AreaActivityRepository::class)]
-#[ORM\HasLifecycleCallbacks]
 class AreaActivity extends AbstractIdOrmAndUuidApiIdentified
 {
     use CreatedAtTrait;

@@ -9,7 +9,9 @@ use Aws\S3\S3Client;
 use Doctrine\ORM\Events;
 use Gedmo\Blameable\BlameableListener;
 use Gedmo\Mapping\Driver\AttributeReader;
+use Gedmo\Timestampable\TimestampableListener;
 use Lychen\FloraApiSdk\Generated\Client as FloraClient;
+use Psr\Clock\ClockInterface;
 use Stripe\StripeClient;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 
@@ -56,6 +58,16 @@ return static function (ContainerConfigurator $containerConfigurator): void {
                 'version' => '2006-03-01',
             ],
         ]);
+
+    // Sets the createdAt and updatedAt of lychen/model's traits. Gedmo's extensions do nothing
+    // until their listener is registered, and createdAt is NOT NULL: without this one, every
+    // insert fails.
+    $services->set(TimestampableListener::class)
+        ->call('setAnnotationReader', [inline_service(AttributeReader::class)])
+        ->call('setClock', [service(ClockInterface::class)])
+        ->tag('doctrine.event_listener', ['event' => Events::loadClassMetadata])
+        ->tag('doctrine.event_listener', ['event' => Events::prePersist])
+        ->tag('doctrine.event_listener', ['event' => Events::onFlush]);
 
     // Gedmo's extensions do nothing until their listener is registered. Blameable's is Gedmo's
     // own, Loggable's is App\Doctrine\Listener\LoggableListener.

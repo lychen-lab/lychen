@@ -14,7 +14,6 @@ use Symfony\Component\Validator\Constraints\Choice;
 use Symfony\Component\Validator\Constraints\Positive;
 
 #[ORM\Entity(repositoryClass: AreaRequestRepository::class)]
-#[ORM\HasLifecycleCallbacks]
 class AreaRequest extends AbstractIdOrmAndUuidApiIdentified implements AreaListingInterface
 {
     use CreatedAtTrait;

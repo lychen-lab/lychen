@@ -68,7 +68,7 @@ class LandMemberInvitationTest extends AbstractApiTestCase
             ->assertJsonMatches('state', $landMemberInvitation->getState())
             ->use(function (Json $json) {
                 $json->assertThat('createdAt', fn (Json $json) => $json->isNotNull());
-                $json->assertThat('updatedAt', fn (Json $json) => $json->isNull());
+                $json->assertMissing('updatedAt');
             });
 
         // Member with permissions
@@ -83,7 +83,7 @@ class LandMemberInvitationTest extends AbstractApiTestCase
             ->assertJsonMatches('state', $landMemberInvitation->getState())
             ->use(function (Json $json) {
                 $json->assertThat('createdAt', fn (Json $json) => $json->isNotNull());
-                $json->assertThat('updatedAt', fn (Json $json) => $json->isNull());
+                $json->assertMissing('updatedAt');
             });
     }
 

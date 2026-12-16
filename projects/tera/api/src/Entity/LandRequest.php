@@ -15,7 +15,6 @@ use Lychen\UtilModel\Trait\CreatedAtTrait;
 use Lychen\UtilModel\Trait\UpdatedAtTrait;
 
 #[ORM\Entity(repositoryClass: LandRequestRepository::class)]
-#[ORM\HasLifecycleCallbacks]
 #[UniqueStatePerPerson(states: [LandRequestWorkflowPlace::DRAFT, LandRequestWorkflowPlace::PUBLISHED])]
 class LandRequest extends AbstractIdOrmAndUuidApiIdentified implements StatePersonInterface
 {

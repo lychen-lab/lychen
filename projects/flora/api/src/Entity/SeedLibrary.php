@@ -19,7 +19,6 @@ use Lychen\UtilModel\Trait\UpdatedAtTrait;
  * identifies the resource in the API.
  */
 #[ORM\Entity(repositoryClass: SeedLibraryRepository::class)]
-#[ORM\HasLifecycleCallbacks]
 class SeedLibrary extends AbstractIdOrmAndUuidApiIdentified
 {
     use CreatedAtTrait;

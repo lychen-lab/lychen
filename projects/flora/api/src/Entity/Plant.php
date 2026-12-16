@@ -34,7 +34,6 @@ use Symfony\Component\Uid\Ulid;
 #[GetCollection(
     normalizationContext: ['groups' => ['plant:collection']],
 )]
-#[ORM\HasLifecycleCallbacks]
 class Plant extends AbstractIdOrmAndUlidApiIdentified
 {
     use CreatedAtTrait;

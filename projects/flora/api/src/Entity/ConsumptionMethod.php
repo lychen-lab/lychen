@@ -32,7 +32,6 @@ use Symfony\Component\Serializer\Attribute\Groups;
 #[GetCollection(
     normalizationContext: ['groups' => ['consumption_method:collection']],
 )]
-#[ORM\HasLifecycleCallbacks]
 class ConsumptionMethod extends AbstractIdOrmAndUlidApiIdentified
 {
     use CreatedAtTrait;
