@@ -8,7 +8,7 @@ class PlantPartJsonldPlantPartPostPlantPartPostOutput implements AdditionalPrope
 {
     use AdditionalAndPatternProperties;
     /**
-     * @var mixed
+     * @var string|HydraItemBaseSchemaContextOneOf1
      */
     public $context;
     /**

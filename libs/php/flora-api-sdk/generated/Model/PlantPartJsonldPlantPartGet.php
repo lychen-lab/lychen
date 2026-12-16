@@ -8,7 +8,7 @@ class PlantPartJsonldPlantPartGet implements AdditionalPropertiesInterface
 {
     use AdditionalAndPatternProperties;
     /**
-     * @var mixed
+     * @var string|HydraItemBaseSchemaContextOneOf1
      */
     public $context;
     /**

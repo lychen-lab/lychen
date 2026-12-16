@@ -10,8 +10,7 @@ class ApiStrainsGetCollection extends \Lychen\MykoApiSdk\Generated\Runtime\Clien
      *    "page"?: int, //The collection page number
      *    "itemsPerPage"?: int, //The number of items per page
      *    "pagination"?: bool, //Enable or disable pagination
-     *    "fungusSpecies"?: string, //Filter by fungus species uuid
-     *    "fungusSpecies[]"?: array, //Filter by fungus species uuid
+     *    "fungusSpecies"?: string|array, //Filter by fungus species uuid
      * } $queryParameters
      */
     public function __construct(array $queryParameters = [])
@@ -44,8 +43,7 @@ class ApiStrainsGetCollection extends \Lychen\MykoApiSdk\Generated\Runtime\Clien
         $optionsResolver->addAllowedTypes('page', ['int']);
         $optionsResolver->addAllowedTypes('itemsPerPage', ['int']);
         $optionsResolver->addAllowedTypes('pagination', ['bool']);
-        $optionsResolver->addAllowedTypes('fungusSpecies', ['string']);
-        $optionsResolver->addAllowedTypes('fungusSpecies', ['array']);
+        $optionsResolver->addAllowedTypes('fungusSpecies', ['string', 'array']);
         return $optionsResolver;
     }
     protected function getQueryStyles(): array
@@ -64,13 +62,13 @@ class ApiStrainsGetCollection extends \Lychen\MykoApiSdk\Generated\Runtime\Clien
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/ld+json') !== false)) {
-            return $serializer->deserialize($body, 'Lychen\MykoApiSdk\Generated\Model\ApiStrainsGetResponse200', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Lychen\MykoApiSdk\Generated\Model\ApiStrainsGetResponse200', 'json');
         }
         throw new \Lychen\MykoApiSdk\Generated\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['apiKey'];
+        return [['apiKey']];
     }
     public function getFetchMode(): string
     {

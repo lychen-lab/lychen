@@ -52,6 +52,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \Lychen\MykoApiSdk\Generated\Model\HydraItemBaseSchema::class => \Lychen\MykoApiSdk\Generated\Normalizer\HydraItemBaseSchemaNormalizer::class,
         
+        \Lychen\MykoApiSdk\Generated\Model\HydraItemBaseSchemaContextOneOf1::class => \Lychen\MykoApiSdk\Generated\Normalizer\HydraItemBaseSchemaContextOneOf1Normalizer::class,
+        
         \Lychen\MykoApiSdk\Generated\Model\InoculationInoculationPatchJsonMergePatch::class => \Lychen\MykoApiSdk\Generated\Normalizer\InoculationInoculationPatchJsonMergePatchNormalizer::class,
         
         \Lychen\MykoApiSdk\Generated\Model\InoculationInoculationPost::class => \Lychen\MykoApiSdk\Generated\Normalizer\InoculationInoculationPostNormalizer::class,
@@ -104,6 +106,16 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \Jane\Component\JsonSchemaRuntime\Reference::class => \Lychen\MykoApiSdk\Generated\Runtime\Normalizer\ReferenceNormalizer::class,
     ], $normalizersCache = [];
+    public function setNormalizer(NormalizerInterface $normalizer): void
+    {
+        $this->normalizer = $normalizer;
+        $this->normalizersCache = [];
+    }
+    public function setDenormalizer(DenormalizerInterface $denormalizer): void
+    {
+        $this->denormalizer = $denormalizer;
+        $this->normalizersCache = [];
+    }
     public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return array_key_exists($type, $this->normalizers);
@@ -148,6 +160,7 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \Lychen\MykoApiSdk\Generated\Normalizer\HydraCollectionBaseSchemaNoPaginationSearchNormalizer::class => new \Lychen\MykoApiSdk\Generated\Normalizer\HydraCollectionBaseSchemaNoPaginationSearchNormalizer(),
             \Lychen\MykoApiSdk\Generated\Normalizer\HydraCollectionBaseSchemaNoPaginationSearchMappingItemNormalizer::class => new \Lychen\MykoApiSdk\Generated\Normalizer\HydraCollectionBaseSchemaNoPaginationSearchMappingItemNormalizer(),
             \Lychen\MykoApiSdk\Generated\Normalizer\HydraItemBaseSchemaNormalizer::class => new \Lychen\MykoApiSdk\Generated\Normalizer\HydraItemBaseSchemaNormalizer(),
+            \Lychen\MykoApiSdk\Generated\Normalizer\HydraItemBaseSchemaContextOneOf1Normalizer::class => new \Lychen\MykoApiSdk\Generated\Normalizer\HydraItemBaseSchemaContextOneOf1Normalizer(),
             \Lychen\MykoApiSdk\Generated\Normalizer\InoculationInoculationPatchJsonMergePatchNormalizer::class => new \Lychen\MykoApiSdk\Generated\Normalizer\InoculationInoculationPatchJsonMergePatchNormalizer(),
             \Lychen\MykoApiSdk\Generated\Normalizer\InoculationInoculationPostNormalizer::class => new \Lychen\MykoApiSdk\Generated\Normalizer\InoculationInoculationPostNormalizer(),
             \Lychen\MykoApiSdk\Generated\Normalizer\InoculationJsonldNormalizer::class => new \Lychen\MykoApiSdk\Generated\Normalizer\InoculationJsonldNormalizer(),

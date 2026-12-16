@@ -31,14 +31,20 @@ class LandMemberJsonldNormalizer implements DenormalizerInterface, NormalizerInt
         if (null === $data || false === \is_array($data)) {
             return $object;
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('@context', $data)) {
-            $object->context = $data['@context'];
+            $value = $data['@context'];
+            if (is_string($data['@context'])) {
+                $value = $data['@context'];
+            } elseif (is_array($data['@context']) and \array_key_exists('@vocab', $data['@context']) and (\array_key_exists('hydra', $data['@context']) and $data['@context']['hydra'] == 'http://www.w3.org/ns/hydra/core#')) {
+                $value = $this->denormalizer->denormalize($data['@context'], \Lychen\TeraApiSdk\Generated\Model\HydraItemBaseSchemaContextOneOf1::class, 'json', $context);
+            }
+            $object->context = $value;
             unset($data['@context']);
         }
         if (\array_key_exists('@id', $data)) {
@@ -52,7 +58,7 @@ class LandMemberJsonldNormalizer implements DenormalizerInterface, NormalizerInt
         if (\array_key_exists('joinedAt', $data) && $data['joinedAt'] !== null) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['joinedAt']);
             if (false === $date) {
-                if (is_string($data['joinedAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['joinedAt'])) {
+                if (is_string($data['joinedAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['joinedAt'])) {
                     try {
                         $date = new \DateTime($data['joinedAt']);
                     } catch (\Exception) {
@@ -70,13 +76,13 @@ class LandMemberJsonldNormalizer implements DenormalizerInterface, NormalizerInt
             unset($data['joinedAt']);
         }
         if (\array_key_exists('owner', $data) && $data['owner'] !== null) {
-            $value = $data['owner'];
+            $value_1 = $data['owner'];
             if (is_bool($data['owner'])) {
-                $value = $data['owner'];
+                $value_1 = $data['owner'];
             } elseif (is_null($data['owner'])) {
-                $value = $data['owner'];
+                $value_1 = $data['owner'];
             }
-            $object->owner = $value;
+            $object->owner = $value_1;
             unset($data['owner']);
         }
         elseif (\array_key_exists('owner', $data)) {
@@ -84,13 +90,13 @@ class LandMemberJsonldNormalizer implements DenormalizerInterface, NormalizerInt
             unset($data['owner']);
         }
         if (\array_key_exists('land', $data) && $data['land'] !== null) {
-            $value_1 = $data['land'];
+            $value_2 = $data['land'];
             if (is_string($data['land'])) {
-                $value_1 = $data['land'];
+                $value_2 = $data['land'];
             } elseif (is_null($data['land'])) {
-                $value_1 = $data['land'];
+                $value_2 = $data['land'];
             }
-            $object->land = $value_1;
+            $object->land = $value_2;
             unset($data['land']);
         }
         elseif (\array_key_exists('land', $data)) {
@@ -98,13 +104,13 @@ class LandMemberJsonldNormalizer implements DenormalizerInterface, NormalizerInt
             unset($data['land']);
         }
         if (\array_key_exists('personGivenName', $data) && $data['personGivenName'] !== null) {
-            $value_2 = $data['personGivenName'];
+            $value_3 = $data['personGivenName'];
             if (is_string($data['personGivenName'])) {
-                $value_2 = $data['personGivenName'];
+                $value_3 = $data['personGivenName'];
             } elseif (is_null($data['personGivenName'])) {
-                $value_2 = $data['personGivenName'];
+                $value_3 = $data['personGivenName'];
             }
-            $object->personGivenName = $value_2;
+            $object->personGivenName = $value_3;
             unset($data['personGivenName']);
         }
         elseif (\array_key_exists('personGivenName', $data)) {
@@ -112,13 +118,13 @@ class LandMemberJsonldNormalizer implements DenormalizerInterface, NormalizerInt
             unset($data['personGivenName']);
         }
         if (\array_key_exists('personFamilyName', $data) && $data['personFamilyName'] !== null) {
-            $value_3 = $data['personFamilyName'];
+            $value_4 = $data['personFamilyName'];
             if (is_string($data['personFamilyName'])) {
-                $value_3 = $data['personFamilyName'];
+                $value_4 = $data['personFamilyName'];
             } elseif (is_null($data['personFamilyName'])) {
-                $value_3 = $data['personFamilyName'];
+                $value_4 = $data['personFamilyName'];
             }
-            $object->personFamilyName = $value_3;
+            $object->personFamilyName = $value_4;
             unset($data['personFamilyName']);
         }
         elseif (\array_key_exists('personFamilyName', $data)) {
@@ -126,13 +132,13 @@ class LandMemberJsonldNormalizer implements DenormalizerInterface, NormalizerInt
             unset($data['personFamilyName']);
         }
         if (\array_key_exists('landMemberSetting', $data) && $data['landMemberSetting'] !== null) {
-            $value_4 = $data['landMemberSetting'];
+            $value_5 = $data['landMemberSetting'];
             if (is_string($data['landMemberSetting'])) {
-                $value_4 = $data['landMemberSetting'];
+                $value_5 = $data['landMemberSetting'];
             } elseif (is_null($data['landMemberSetting'])) {
-                $value_4 = $data['landMemberSetting'];
+                $value_5 = $data['landMemberSetting'];
             }
-            $object->landMemberSetting = $value_4;
+            $object->landMemberSetting = $value_5;
             unset($data['landMemberSetting']);
         }
         elseif (\array_key_exists('landMemberSetting', $data)) {
@@ -141,45 +147,45 @@ class LandMemberJsonldNormalizer implements DenormalizerInterface, NormalizerInt
         }
         if (\array_key_exists('landRoles', $data)) {
             $values = [];
-            foreach ($data['landRoles'] as $value_5) {
-                $values[] = $value_5;
+            foreach ($data['landRoles'] as $value_6) {
+                $values[] = $value_6;
             }
             $object->landRoles = $values;
             unset($data['landRoles']);
         }
         if (\array_key_exists('landRoleNames', $data)) {
             $values_1 = [];
-            foreach ($data['landRoleNames'] as $value_6) {
-                $values_1[] = $value_6;
+            foreach ($data['landRoleNames'] as $value_7) {
+                $values_1[] = $value_7;
             }
             $object->landRoleNames = $values_1;
             unset($data['landRoleNames']);
         }
         if (\array_key_exists('permissions', $data)) {
             $values_2 = [];
-            foreach ($data['permissions'] as $value_7) {
-                $values_2[] = $value_7;
+            foreach ($data['permissions'] as $value_8) {
+                $values_2[] = $value_8;
             }
             $object->permissions = $values_2;
             unset($data['permissions']);
         }
         if (\array_key_exists('uuid', $data) && $data['uuid'] !== null) {
-            $value_8 = $data['uuid'];
+            $value_9 = $data['uuid'];
             if (is_string($data['uuid'])) {
-                $value_8 = $data['uuid'];
+                $value_9 = $data['uuid'];
             } elseif (is_null($data['uuid'])) {
-                $value_8 = $data['uuid'];
+                $value_9 = $data['uuid'];
             }
-            $object->uuid = $value_8;
+            $object->uuid = $value_9;
             unset($data['uuid']);
         }
         elseif (\array_key_exists('uuid', $data)) {
             $object->uuid = null;
             unset($data['uuid']);
         }
-        foreach ($data as $key => $value_9) {
+        foreach ($data as $key => $value_10) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_9;
+                $object[$key] = $value_10;
             }
         }
         return $object;
@@ -188,91 +194,104 @@ class LandMemberJsonldNormalizer implements DenormalizerInterface, NormalizerInt
     {
         $dataArray = [];
         if (array_key_exists('context', get_object_vars($data)) && null !== ($data->context ?? null)) {
-            $dataArray['@context'] = $data->context;
+            $value = $data->context;
+            if (is_string($data->context)) {
+                $value = $data->context;
+            } elseif (is_object($data->context)) {
+                $normalized = $this->normalizer->normalize($data->context, 'json', $context);
+                $value = \is_iterable($normalized) ? new \Lychen\TeraApiSdk\Generated\Runtime\JsonObject($normalized) : $normalized;
+            }
+            $dataArray['@context'] = $value;
+        }
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Lychen\TeraApiSdk\Generated\Model\LandMemberJsonld::class, 'id');
         }
         $dataArray['@id'] = $data->id;
+        if (!array_key_exists('type', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Lychen\TeraApiSdk\Generated\Model\LandMemberJsonld::class, 'type');
+        }
         $dataArray['@type'] = $data->type;
         if (array_key_exists('joinedAt', get_object_vars($data)) && null !== ($data->joinedAt ?? null)) {
-            $dataArray['joinedAt'] = $data->joinedAt?->format('Y-m-d\TH:i:sP');
+            $dataArray['joinedAt'] = $data->joinedAt?->format('000000' === $data->joinedAt?->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('owner', get_object_vars($data)) && null !== ($data->owner ?? null)) {
-            $value = $data->owner;
+            $value_1 = $data->owner;
             if (is_bool($data->owner)) {
-                $value = $data->owner;
+                $value_1 = $data->owner;
             } elseif (is_null($data->owner)) {
-                $value = $data->owner;
+                $value_1 = $data->owner;
             }
-            $dataArray['owner'] = $value;
+            $dataArray['owner'] = $value_1;
         }
         if (array_key_exists('land', get_object_vars($data)) && null !== ($data->land ?? null)) {
-            $value_1 = $data->land;
+            $value_2 = $data->land;
             if (is_string($data->land)) {
-                $value_1 = $data->land;
+                $value_2 = $data->land;
             } elseif (is_null($data->land)) {
-                $value_1 = $data->land;
+                $value_2 = $data->land;
             }
-            $dataArray['land'] = $value_1;
+            $dataArray['land'] = $value_2;
         }
         if (array_key_exists('personGivenName', get_object_vars($data)) && null !== ($data->personGivenName ?? null)) {
-            $value_2 = $data->personGivenName;
+            $value_3 = $data->personGivenName;
             if (is_string($data->personGivenName)) {
-                $value_2 = $data->personGivenName;
+                $value_3 = $data->personGivenName;
             } elseif (is_null($data->personGivenName)) {
-                $value_2 = $data->personGivenName;
+                $value_3 = $data->personGivenName;
             }
-            $dataArray['personGivenName'] = $value_2;
+            $dataArray['personGivenName'] = $value_3;
         }
         if (array_key_exists('personFamilyName', get_object_vars($data)) && null !== ($data->personFamilyName ?? null)) {
-            $value_3 = $data->personFamilyName;
+            $value_4 = $data->personFamilyName;
             if (is_string($data->personFamilyName)) {
-                $value_3 = $data->personFamilyName;
+                $value_4 = $data->personFamilyName;
             } elseif (is_null($data->personFamilyName)) {
-                $value_3 = $data->personFamilyName;
+                $value_4 = $data->personFamilyName;
             }
-            $dataArray['personFamilyName'] = $value_3;
+            $dataArray['personFamilyName'] = $value_4;
         }
         if (array_key_exists('landMemberSetting', get_object_vars($data)) && null !== ($data->landMemberSetting ?? null)) {
-            $value_4 = $data->landMemberSetting;
+            $value_5 = $data->landMemberSetting;
             if (is_string($data->landMemberSetting)) {
-                $value_4 = $data->landMemberSetting;
+                $value_5 = $data->landMemberSetting;
             } elseif (is_null($data->landMemberSetting)) {
-                $value_4 = $data->landMemberSetting;
+                $value_5 = $data->landMemberSetting;
             }
-            $dataArray['landMemberSetting'] = $value_4;
+            $dataArray['landMemberSetting'] = $value_5;
         }
         if (array_key_exists('landRoles', get_object_vars($data)) && null !== ($data->landRoles ?? null)) {
             $values = [];
-            foreach ($data->landRoles as $value_5) {
-                $values[] = $value_5;
+            foreach ($data->landRoles as $value_6) {
+                $values[] = $value_6;
             }
             $dataArray['landRoles'] = $values;
         }
         if (array_key_exists('landRoleNames', get_object_vars($data)) && null !== ($data->landRoleNames ?? null)) {
             $values_1 = [];
-            foreach ($data->landRoleNames as $value_6) {
-                $values_1[] = $value_6;
+            foreach ($data->landRoleNames as $value_7) {
+                $values_1[] = $value_7;
             }
             $dataArray['landRoleNames'] = $values_1;
         }
         if (array_key_exists('permissions', get_object_vars($data)) && null !== ($data->permissions ?? null)) {
             $values_2 = [];
-            foreach ($data->permissions as $value_7) {
-                $values_2[] = $value_7;
+            foreach ($data->permissions as $value_8) {
+                $values_2[] = $value_8;
             }
             $dataArray['permissions'] = $values_2;
         }
         if (array_key_exists('uuid', get_object_vars($data)) && null !== ($data->uuid ?? null)) {
-            $value_8 = $data->uuid;
+            $value_9 = $data->uuid;
             if (is_string($data->uuid)) {
-                $value_8 = $data->uuid;
+                $value_9 = $data->uuid;
             } elseif (is_null($data->uuid)) {
-                $value_8 = $data->uuid;
+                $value_9 = $data->uuid;
             }
-            $dataArray['uuid'] = $value_8;
+            $dataArray['uuid'] = $value_9;
         }
-        foreach ($data->additionalPropertyEntries() as $key => $value_9) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_10) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_9;
+                $dataArray[$key] = $value_10;
             }
         }
         return $dataArray;

@@ -34,7 +34,7 @@ class ApiHarvestsPost extends \Lychen\MykoApiSdk\Generated\Runtime\Client\BaseEn
     public function getExtraHeaders(): array
     {
         if (empty($this->accept)) {
-            return ['Accept' => ['application/ld+json', 'application/problem+json', 'application/json']];
+            return ['Accept' => 'application/ld+json, application/problem+json, application/json'];
         }
         return $this->accept;
     }
@@ -52,35 +52,35 @@ class ApiHarvestsPost extends \Lychen\MykoApiSdk\Generated\Runtime\Client\BaseEn
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (201 === $status && stripos(strtolower($contentType), 'application/ld+json') !== false)) {
-            return $serializer->deserialize($body, 'Lychen\MykoApiSdk\Generated\Model\HarvestJsonld', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Lychen\MykoApiSdk\Generated\Model\HarvestJsonld', 'json');
         }
         if (400 === $status) {
             if (stripos(strtolower((string) $contentType), 'application/ld+json') !== false) {
-                throw new \Lychen\MykoApiSdk\Generated\Exception\ApiHarvestsPostBadRequestException($serializer->deserialize($body, 'Lychen\MykoApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
+                throw new \Lychen\MykoApiSdk\Generated\Exception\ApiHarvestsPostBadRequestException($this->deserializeResponse($serializer, $body, 'Lychen\MykoApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
-                throw new \Lychen\MykoApiSdk\Generated\Exception\ApiHarvestsPostBadRequestException($serializer->deserialize($body, 'Lychen\MykoApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\MykoApiSdk\Generated\Exception\ApiHarvestsPostBadRequestException($this->deserializeResponse($serializer, $body, 'Lychen\MykoApiSdk\Generated\Model\Error', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Lychen\MykoApiSdk\Generated\Exception\ApiHarvestsPostBadRequestException($serializer->deserialize($body, 'Lychen\MykoApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\MykoApiSdk\Generated\Exception\ApiHarvestsPostBadRequestException($this->deserializeResponse($serializer, $body, 'Lychen\MykoApiSdk\Generated\Model\Error', 'json'), $response);
             }
         }
         if (422 === $status) {
             if (stripos(strtolower((string) $contentType), 'application/ld+json') !== false) {
-                throw new \Lychen\MykoApiSdk\Generated\Exception\ApiHarvestsPostUnprocessableEntityException($serializer->deserialize($body, 'Lychen\MykoApiSdk\Generated\Model\ConstraintViolationJsonld', 'json'), $response);
+                throw new \Lychen\MykoApiSdk\Generated\Exception\ApiHarvestsPostUnprocessableEntityException($this->deserializeResponse($serializer, $body, 'Lychen\MykoApiSdk\Generated\Model\ConstraintViolationJsonld', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
-                throw new \Lychen\MykoApiSdk\Generated\Exception\ApiHarvestsPostUnprocessableEntityException($serializer->deserialize($body, 'Lychen\MykoApiSdk\Generated\Model\ConstraintViolation', 'json'), $response);
+                throw new \Lychen\MykoApiSdk\Generated\Exception\ApiHarvestsPostUnprocessableEntityException($this->deserializeResponse($serializer, $body, 'Lychen\MykoApiSdk\Generated\Model\ConstraintViolation', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Lychen\MykoApiSdk\Generated\Exception\ApiHarvestsPostUnprocessableEntityException($serializer->deserialize($body, 'Lychen\MykoApiSdk\Generated\Model\ConstraintViolation', 'json'), $response);
+                throw new \Lychen\MykoApiSdk\Generated\Exception\ApiHarvestsPostUnprocessableEntityException($this->deserializeResponse($serializer, $body, 'Lychen\MykoApiSdk\Generated\Model\ConstraintViolation', 'json'), $response);
             }
         }
         throw new \Lychen\MykoApiSdk\Generated\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['apiKey'];
+        return [['apiKey']];
     }
     public function getFetchMode(): string
     {

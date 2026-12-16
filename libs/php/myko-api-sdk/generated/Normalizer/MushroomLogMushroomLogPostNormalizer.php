@@ -29,12 +29,15 @@ class MushroomLogMushroomLogPostNormalizer implements DenormalizerInterface, Nor
     {
         $object = new \Lychen\MykoApiSdk\Generated\Model\MushroomLogMushroomLogPost();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Lychen\MykoApiSdk\Generated\Model\MushroomLogMushroomLogPost::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('zone', $data)) {
@@ -62,7 +65,7 @@ class MushroomLogMushroomLogPostNormalizer implements DenormalizerInterface, Nor
         if (\array_key_exists('cutAt', $data) && $data['cutAt'] !== null) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['cutAt']);
             if (false === $date) {
-                if (is_string($data['cutAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['cutAt'])) {
+                if (is_string($data['cutAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['cutAt'])) {
                     try {
                         $date = new \DateTime($data['cutAt']);
                     } catch (\Exception) {
@@ -131,7 +134,13 @@ class MushroomLogMushroomLogPostNormalizer implements DenormalizerInterface, Nor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('zone', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Lychen\MykoApiSdk\Generated\Model\MushroomLogMushroomLogPost::class, 'zone');
+        }
         $dataArray['zone'] = $data->zone;
+        if (!array_key_exists('label', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Lychen\MykoApiSdk\Generated\Model\MushroomLogMushroomLogPost::class, 'label');
+        }
         $dataArray['label'] = $data->label;
         if (array_key_exists('woodSpecies', get_object_vars($data)) && null !== ($data->woodSpecies ?? null)) {
             $value = $data->woodSpecies;
@@ -143,7 +152,7 @@ class MushroomLogMushroomLogPostNormalizer implements DenormalizerInterface, Nor
             $dataArray['woodSpecies'] = $value;
         }
         if (array_key_exists('cutAt', get_object_vars($data)) && null !== ($data->cutAt ?? null)) {
-            $dataArray['cutAt'] = $data->cutAt?->format('Y-m-d\TH:i:sP');
+            $dataArray['cutAt'] = $data->cutAt?->format('000000' === $data->cutAt?->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('diameterCm', get_object_vars($data)) && null !== ($data->diameterCm ?? null)) {
             $value_1 = $data->diameterCm;

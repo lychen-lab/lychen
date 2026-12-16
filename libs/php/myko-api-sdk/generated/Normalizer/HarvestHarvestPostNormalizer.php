@@ -29,12 +29,15 @@ class HarvestHarvestPostNormalizer implements DenormalizerInterface, NormalizerI
     {
         $object = new \Lychen\MykoApiSdk\Generated\Model\HarvestHarvestPost();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Lychen\MykoApiSdk\Generated\Model\HarvestHarvestPost::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('mushroomLog', $data)) {
@@ -44,7 +47,7 @@ class HarvestHarvestPostNormalizer implements DenormalizerInterface, NormalizerI
         if (\array_key_exists('harvestedAt', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['harvestedAt']);
             if (false === $date) {
-                if (is_string($data['harvestedAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['harvestedAt'])) {
+                if (is_string($data['harvestedAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['harvestedAt'])) {
                     try {
                         $date = new \DateTime($data['harvestedAt']);
                     } catch (\Exception) {
@@ -85,8 +88,17 @@ class HarvestHarvestPostNormalizer implements DenormalizerInterface, NormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('mushroomLog', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Lychen\MykoApiSdk\Generated\Model\HarvestHarvestPost::class, 'mushroomLog');
+        }
         $dataArray['mushroomLog'] = $data->mushroomLog;
-        $dataArray['harvestedAt'] = $data->harvestedAt->format('Y-m-d\TH:i:sP');
+        if (!array_key_exists('harvestedAt', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Lychen\MykoApiSdk\Generated\Model\HarvestHarvestPost::class, 'harvestedAt');
+        }
+        $dataArray['harvestedAt'] = $data->harvestedAt->format('000000' === $data->harvestedAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
+        if (!array_key_exists('weightGrams', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Lychen\MykoApiSdk\Generated\Model\HarvestHarvestPost::class, 'weightGrams');
+        }
         $dataArray['weightGrams'] = $data->weightGrams;
         if (array_key_exists('notes', get_object_vars($data)) && null !== ($data->notes ?? null)) {
             $value = $data->notes;

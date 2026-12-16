@@ -38,8 +38,7 @@ class Client extends \Lychen\MykoApiSdk\Generated\Runtime\Client\Client
      *    "page"?: int, //The collection page number
      *    "itemsPerPage"?: int, //The number of items per page
      *    "pagination"?: bool, //Enable or disable pagination
-     *    "mushroomLog"?: string, //Filter by mushroom log uuid
-     *    "mushroomLog[]"?: array, //Filter by mushroom log uuid
+     *    "mushroomLog"?: string|array, //Filter by mushroom log uuid
      *    "harvestedAt[after]"?: string, //Filter by harvest day
      *    "harvestedAt[before]"?: string, //Filter by harvest day
      *    "harvestedAt[strictly_after]"?: string, //Filter by harvest day
@@ -131,8 +130,7 @@ class Client extends \Lychen\MykoApiSdk\Generated\Runtime\Client\Client
      *    "page"?: int, //The collection page number
      *    "itemsPerPage"?: int, //The number of items per page
      *    "pagination"?: bool, //Enable or disable pagination
-     *    "mushroomLog"?: string, //Filter by mushroom log uuid
-     *    "mushroomLog[]"?: array, //Filter by mushroom log uuid
+     *    "mushroomLog"?: string|array, //Filter by mushroom log uuid
      * } $queryParameters
      * @throws \Lychen\MykoApiSdk\Generated\Exception\BadResponseException
      *
@@ -204,10 +202,8 @@ class Client extends \Lychen\MykoApiSdk\Generated\Runtime\Client\Client
      *    "page"?: int, //The collection page number
      *    "itemsPerPage"?: int, //The number of items per page
      *    "pagination"?: bool, //Enable or disable pagination
-     *    "mushroomLog"?: string, //Filter by mushroom log uuid
-     *    "mushroomLog[]"?: array, //Filter by mushroom log uuid
-     *    "kind"?: string, //Filter by kind
-     *    "kind[]"?: array, //Filter by kind
+     *    "mushroomLog"?: string|array, //Filter by mushroom log uuid
+     *    "kind"?: string|array, //Filter by kind
      * } $queryParameters
      * @throws \Lychen\MykoApiSdk\Generated\Exception\BadResponseException
      *
@@ -279,18 +275,12 @@ class Client extends \Lychen\MykoApiSdk\Generated\Runtime\Client\Client
      *    "page"?: int, //The collection page number
      *    "itemsPerPage"?: int, //The number of items per page
      *    "pagination"?: bool, //Enable or disable pagination
-     *    "zone"?: string, //Filter by zone uuid
-     *    "zone[]"?: array, //Filter by zone uuid
-     *    "woodSpecies"?: string, //Filter by wood species uuid
-     *    "woodSpecies[]"?: array, //Filter by wood species uuid
-     *    "inoculation.strain"?: string, //Filter by the strain uuid of the inoculation
-     *    "inoculation.strain[]"?: array, //Filter by the strain uuid of the inoculation
-     *    "inoculation.strain.fungusSpecies"?: string, //Filter by the fungus species uuid of the inoculation's strain
-     *    "inoculation.strain.fungusSpecies[]"?: array, //Filter by the fungus species uuid of the inoculation's strain
-     *    "state"?: string, //Filter by state
-     *    "state[]"?: array, //Filter by state
-     *    "label"?: string, //Search in the label
-     *    "label[]"?: array, //Search in the label
+     *    "zone"?: string|array, //Filter by zone uuid
+     *    "woodSpecies"?: string|array, //Filter by wood species uuid
+     *    "inoculation.strain"?: string|array, //Filter by the strain uuid of the inoculation
+     *    "inoculation.strain.fungusSpecies"?: string|array, //Filter by the fungus species uuid of the inoculation's strain
+     *    "state"?: string|array, //Filter by state
+     *    "label"?: string|array, //Search in the label
      * } $queryParameters
      * @throws \Lychen\MykoApiSdk\Generated\Exception\BadResponseException
      *
@@ -392,8 +382,7 @@ class Client extends \Lychen\MykoApiSdk\Generated\Runtime\Client\Client
      *    "page"?: int, //The collection page number
      *    "itemsPerPage"?: int, //The number of items per page
      *    "pagination"?: bool, //Enable or disable pagination
-     *    "fungusSpecies"?: string, //Filter by fungus species uuid
-     *    "fungusSpecies[]"?: array, //Filter by fungus species uuid
+     *    "fungusSpecies"?: string|array, //Filter by fungus species uuid
      * } $queryParameters
      * @throws \Lychen\MykoApiSdk\Generated\Exception\BadResponseException
      *
@@ -574,7 +563,7 @@ class Client extends \Lychen\MykoApiSdk\Generated\Runtime\Client\Client
         foreach ($plugins as $plugin) {
             $httpClient = $plugin($httpClient);
         }
-        $normalizers = [new \Symfony\Component\Serializer\Normalizer\ArrayDenormalizer(), new \Lychen\MykoApiSdk\Generated\Normalizer\JaneObjectNormalizer()];
+        $normalizers = [new \Symfony\Component\Serializer\Normalizer\ArrayDenormalizer(), new \Lychen\MykoApiSdk\Generated\Normalizer\JaneObjectNormalizer(), new \Symfony\Component\Serializer\Normalizer\BackedEnumNormalizer(), new \Jane\Component\JsonSchemaRuntime\Normalizer\StdClassNormalizer()];
         if (count($additionalNormalizers) > 0) {
             $normalizers = array_merge($normalizers, $additionalNormalizers);
         }

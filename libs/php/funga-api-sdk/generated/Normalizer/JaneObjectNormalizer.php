@@ -36,10 +36,22 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \Lychen\FungaApiSdk\Generated\Model\HydraItemBaseSchema::class => \Lychen\FungaApiSdk\Generated\Normalizer\HydraItemBaseSchemaNormalizer::class,
         
+        \Lychen\FungaApiSdk\Generated\Model\HydraItemBaseSchemaContextOneOf1::class => \Lychen\FungaApiSdk\Generated\Normalizer\HydraItemBaseSchemaContextOneOf1Normalizer::class,
+        
         \Lychen\FungaApiSdk\Generated\Model\ApiFungusSpeciesGetResponse200::class => \Lychen\FungaApiSdk\Generated\Normalizer\ApiFungusSpeciesGetResponse200Normalizer::class,
         
         \Jane\Component\JsonSchemaRuntime\Reference::class => \Lychen\FungaApiSdk\Generated\Runtime\Normalizer\ReferenceNormalizer::class,
     ], $normalizersCache = [];
+    public function setNormalizer(NormalizerInterface $normalizer): void
+    {
+        $this->normalizer = $normalizer;
+        $this->normalizersCache = [];
+    }
+    public function setDenormalizer(DenormalizerInterface $denormalizer): void
+    {
+        $this->denormalizer = $denormalizer;
+        $this->normalizersCache = [];
+    }
     public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return array_key_exists($type, $this->normalizers);
@@ -76,6 +88,7 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \Lychen\FungaApiSdk\Generated\Normalizer\HydraCollectionBaseSchemaNoPaginationSearchNormalizer::class => new \Lychen\FungaApiSdk\Generated\Normalizer\HydraCollectionBaseSchemaNoPaginationSearchNormalizer(),
             \Lychen\FungaApiSdk\Generated\Normalizer\HydraCollectionBaseSchemaNoPaginationSearchMappingItemNormalizer::class => new \Lychen\FungaApiSdk\Generated\Normalizer\HydraCollectionBaseSchemaNoPaginationSearchMappingItemNormalizer(),
             \Lychen\FungaApiSdk\Generated\Normalizer\HydraItemBaseSchemaNormalizer::class => new \Lychen\FungaApiSdk\Generated\Normalizer\HydraItemBaseSchemaNormalizer(),
+            \Lychen\FungaApiSdk\Generated\Normalizer\HydraItemBaseSchemaContextOneOf1Normalizer::class => new \Lychen\FungaApiSdk\Generated\Normalizer\HydraItemBaseSchemaContextOneOf1Normalizer(),
             \Lychen\FungaApiSdk\Generated\Normalizer\ApiFungusSpeciesGetResponse200Normalizer::class => new \Lychen\FungaApiSdk\Generated\Normalizer\ApiFungusSpeciesGetResponse200Normalizer(),
             \Lychen\FungaApiSdk\Generated\Runtime\Normalizer\ReferenceNormalizer::class => new \Lychen\FungaApiSdk\Generated\Runtime\Normalizer\ReferenceNormalizer(),
             default => throw new \InvalidArgumentException('Unknown normalizer class: ' . $normalizerClass),

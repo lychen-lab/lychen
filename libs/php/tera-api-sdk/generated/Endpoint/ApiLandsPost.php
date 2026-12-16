@@ -34,7 +34,7 @@ class ApiLandsPost extends \Lychen\TeraApiSdk\Generated\Runtime\Client\BaseEndpo
     public function getExtraHeaders(): array
     {
         if (empty($this->accept)) {
-            return ['Accept' => ['application/ld+json', 'application/problem+json', 'application/json']];
+            return ['Accept' => 'application/ld+json, application/problem+json, application/json'];
         }
         return $this->accept;
     }
@@ -53,46 +53,46 @@ class ApiLandsPost extends \Lychen\TeraApiSdk\Generated\Runtime\Client\BaseEndpo
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (201 === $status && stripos(strtolower($contentType), 'application/ld+json') !== false)) {
-            return $serializer->deserialize($body, 'Lychen\TeraApiSdk\Generated\Model\LandJsonld', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Lychen\TeraApiSdk\Generated\Model\LandJsonld', 'json');
         }
         if (400 === $status) {
             if (stripos(strtolower((string) $contentType), 'application/ld+json') !== false) {
-                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandsPostBadRequestException($serializer->deserialize($body, 'Lychen\TeraApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
+                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandsPostBadRequestException($this->deserializeResponse($serializer, $body, 'Lychen\TeraApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
-                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandsPostBadRequestException($serializer->deserialize($body, 'Lychen\TeraApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandsPostBadRequestException($this->deserializeResponse($serializer, $body, 'Lychen\TeraApiSdk\Generated\Model\Error', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandsPostBadRequestException($serializer->deserialize($body, 'Lychen\TeraApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandsPostBadRequestException($this->deserializeResponse($serializer, $body, 'Lychen\TeraApiSdk\Generated\Model\Error', 'json'), $response);
             }
         }
         if (422 === $status) {
             if (stripos(strtolower((string) $contentType), 'application/ld+json') !== false) {
-                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandsPostUnprocessableEntityException($serializer->deserialize($body, 'Lychen\TeraApiSdk\Generated\Model\ConstraintViolationJsonld', 'json'), $response);
+                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandsPostUnprocessableEntityException($this->deserializeResponse($serializer, $body, 'Lychen\TeraApiSdk\Generated\Model\ConstraintViolationJsonld', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
-                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandsPostUnprocessableEntityException($serializer->deserialize($body, 'Lychen\TeraApiSdk\Generated\Model\ConstraintViolation', 'json'), $response);
+                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandsPostUnprocessableEntityException($this->deserializeResponse($serializer, $body, 'Lychen\TeraApiSdk\Generated\Model\ConstraintViolation', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandsPostUnprocessableEntityException($serializer->deserialize($body, 'Lychen\TeraApiSdk\Generated\Model\ConstraintViolation', 'json'), $response);
+                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandsPostUnprocessableEntityException($this->deserializeResponse($serializer, $body, 'Lychen\TeraApiSdk\Generated\Model\ConstraintViolation', 'json'), $response);
             }
         }
         if (403 === $status) {
             if (stripos(strtolower((string) $contentType), 'application/ld+json') !== false) {
-                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandsPostForbiddenException($serializer->deserialize($body, 'Lychen\TeraApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
+                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandsPostForbiddenException($this->deserializeResponse($serializer, $body, 'Lychen\TeraApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
-                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandsPostForbiddenException($serializer->deserialize($body, 'Lychen\TeraApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandsPostForbiddenException($this->deserializeResponse($serializer, $body, 'Lychen\TeraApiSdk\Generated\Model\Error', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandsPostForbiddenException($serializer->deserialize($body, 'Lychen\TeraApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandsPostForbiddenException($this->deserializeResponse($serializer, $body, 'Lychen\TeraApiSdk\Generated\Model\Error', 'json'), $response);
             }
         }
         throw new \Lychen\TeraApiSdk\Generated\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['apiKey'];
+        return [['apiKey']];
     }
     public function getFetchMode(): string
     {

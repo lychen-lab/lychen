@@ -10,18 +10,12 @@ class ApiMushroomLogsGetCollection extends \Lychen\MykoApiSdk\Generated\Runtime\
      *    "page"?: int, //The collection page number
      *    "itemsPerPage"?: int, //The number of items per page
      *    "pagination"?: bool, //Enable or disable pagination
-     *    "zone"?: string, //Filter by zone uuid
-     *    "zone[]"?: array, //Filter by zone uuid
-     *    "woodSpecies"?: string, //Filter by wood species uuid
-     *    "woodSpecies[]"?: array, //Filter by wood species uuid
-     *    "inoculation.strain"?: string, //Filter by the strain uuid of the inoculation
-     *    "inoculation.strain[]"?: array, //Filter by the strain uuid of the inoculation
-     *    "inoculation.strain.fungusSpecies"?: string, //Filter by the fungus species uuid of the inoculation's strain
-     *    "inoculation.strain.fungusSpecies[]"?: array, //Filter by the fungus species uuid of the inoculation's strain
-     *    "state"?: string, //Filter by state
-     *    "state[]"?: array, //Filter by state
-     *    "label"?: string, //Search in the label
-     *    "label[]"?: array, //Search in the label
+     *    "zone"?: string|array, //Filter by zone uuid
+     *    "woodSpecies"?: string|array, //Filter by wood species uuid
+     *    "inoculation.strain"?: string|array, //Filter by the strain uuid of the inoculation
+     *    "inoculation.strain.fungusSpecies"?: string|array, //Filter by the fungus species uuid of the inoculation's strain
+     *    "state"?: string|array, //Filter by state
+     *    "label"?: string|array, //Search in the label
      * } $queryParameters
      */
     public function __construct(array $queryParameters = [])
@@ -54,18 +48,12 @@ class ApiMushroomLogsGetCollection extends \Lychen\MykoApiSdk\Generated\Runtime\
         $optionsResolver->addAllowedTypes('page', ['int']);
         $optionsResolver->addAllowedTypes('itemsPerPage', ['int']);
         $optionsResolver->addAllowedTypes('pagination', ['bool']);
-        $optionsResolver->addAllowedTypes('zone', ['string']);
-        $optionsResolver->addAllowedTypes('zone', ['array']);
-        $optionsResolver->addAllowedTypes('woodSpecies', ['string']);
-        $optionsResolver->addAllowedTypes('woodSpecies', ['array']);
-        $optionsResolver->addAllowedTypes('inoculation.strain', ['string']);
-        $optionsResolver->addAllowedTypes('inoculation.strain', ['array']);
-        $optionsResolver->addAllowedTypes('inoculation.strain.fungusSpecies', ['string']);
-        $optionsResolver->addAllowedTypes('inoculation.strain.fungusSpecies', ['array']);
-        $optionsResolver->addAllowedTypes('state', ['string']);
-        $optionsResolver->addAllowedTypes('state', ['array']);
-        $optionsResolver->addAllowedTypes('label', ['string']);
-        $optionsResolver->addAllowedTypes('label', ['array']);
+        $optionsResolver->addAllowedTypes('zone', ['string', 'array']);
+        $optionsResolver->addAllowedTypes('woodSpecies', ['string', 'array']);
+        $optionsResolver->addAllowedTypes('inoculation.strain', ['string', 'array']);
+        $optionsResolver->addAllowedTypes('inoculation.strain.fungusSpecies', ['string', 'array']);
+        $optionsResolver->addAllowedTypes('state', ['string', 'array']);
+        $optionsResolver->addAllowedTypes('label', ['string', 'array']);
         return $optionsResolver;
     }
     protected function getQueryStyles(): array
@@ -84,13 +72,13 @@ class ApiMushroomLogsGetCollection extends \Lychen\MykoApiSdk\Generated\Runtime\
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/ld+json') !== false)) {
-            return $serializer->deserialize($body, 'Lychen\MykoApiSdk\Generated\Model\ApiMushroomLogsGetResponse200', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Lychen\MykoApiSdk\Generated\Model\ApiMushroomLogsGetResponse200', 'json');
         }
         throw new \Lychen\MykoApiSdk\Generated\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['apiKey'];
+        return [['apiKey']];
     }
     public function getFetchMode(): string
     {

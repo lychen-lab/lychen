@@ -29,12 +29,15 @@ class InoculationInoculationPatchJsonMergePatchNormalizer implements Denormalize
     {
         $object = new \Lychen\MykoApiSdk\Generated\Model\InoculationInoculationPatchJsonMergePatch();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Lychen\MykoApiSdk\Generated\Model\InoculationInoculationPatchJsonMergePatch::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('strain', $data)) {
@@ -44,7 +47,7 @@ class InoculationInoculationPatchJsonMergePatchNormalizer implements Denormalize
         if (\array_key_exists('inoculatedAt', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['inoculatedAt']);
             if (false === $date) {
-                if (is_string($data['inoculatedAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['inoculatedAt'])) {
+                if (is_string($data['inoculatedAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['inoculatedAt'])) {
                     try {
                         $date = new \DateTime($data['inoculatedAt']);
                     } catch (\Exception) {
@@ -103,7 +106,7 @@ class InoculationInoculationPatchJsonMergePatchNormalizer implements Denormalize
             $dataArray['strain'] = $data->strain;
         }
         if (array_key_exists('inoculatedAt', get_object_vars($data)) && null !== ($data->inoculatedAt ?? null)) {
-            $dataArray['inoculatedAt'] = $data->inoculatedAt->format('Y-m-d\TH:i:sP');
+            $dataArray['inoculatedAt'] = $data->inoculatedAt->format('000000' === $data->inoculatedAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('method', get_object_vars($data)) && null !== ($data->method ?? null)) {
             $dataArray['method'] = $data->method;

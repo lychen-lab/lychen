@@ -10,8 +10,7 @@ class ApiInoculationsGetCollection extends \Lychen\MykoApiSdk\Generated\Runtime\
      *    "page"?: int, //The collection page number
      *    "itemsPerPage"?: int, //The number of items per page
      *    "pagination"?: bool, //Enable or disable pagination
-     *    "mushroomLog"?: string, //Filter by mushroom log uuid
-     *    "mushroomLog[]"?: array, //Filter by mushroom log uuid
+     *    "mushroomLog"?: string|array, //Filter by mushroom log uuid
      * } $queryParameters
      */
     public function __construct(array $queryParameters = [])
@@ -44,8 +43,7 @@ class ApiInoculationsGetCollection extends \Lychen\MykoApiSdk\Generated\Runtime\
         $optionsResolver->addAllowedTypes('page', ['int']);
         $optionsResolver->addAllowedTypes('itemsPerPage', ['int']);
         $optionsResolver->addAllowedTypes('pagination', ['bool']);
-        $optionsResolver->addAllowedTypes('mushroomLog', ['string']);
-        $optionsResolver->addAllowedTypes('mushroomLog', ['array']);
+        $optionsResolver->addAllowedTypes('mushroomLog', ['string', 'array']);
         return $optionsResolver;
     }
     protected function getQueryStyles(): array
@@ -64,13 +62,13 @@ class ApiInoculationsGetCollection extends \Lychen\MykoApiSdk\Generated\Runtime\
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/ld+json') !== false)) {
-            return $serializer->deserialize($body, 'Lychen\MykoApiSdk\Generated\Model\ApiInoculationsGetResponse200', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Lychen\MykoApiSdk\Generated\Model\ApiInoculationsGetResponse200', 'json');
         }
         throw new \Lychen\MykoApiSdk\Generated\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['apiKey'];
+        return [['apiKey']];
     }
     public function getFetchMode(): string
     {

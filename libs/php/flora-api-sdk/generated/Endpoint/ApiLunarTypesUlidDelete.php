@@ -32,7 +32,7 @@ class ApiLunarTypesUlidDelete extends \Lychen\FloraApiSdk\Generated\Runtime\Clie
     public function getExtraHeaders(): array
     {
         if (empty($this->accept)) {
-            return ['Accept' => ['application/ld+json', 'application/problem+json', 'application/json']];
+            return ['Accept' => 'application/ld+json, application/problem+json, application/json'];
         }
         return $this->accept;
     }
@@ -53,20 +53,20 @@ class ApiLunarTypesUlidDelete extends \Lychen\FloraApiSdk\Generated\Runtime\Clie
         }
         if (404 === $status) {
             if (stripos(strtolower((string) $contentType), 'application/ld+json') !== false) {
-                throw new \Lychen\FloraApiSdk\Generated\Exception\ApiLunarTypesUlidDeleteNotFoundException($serializer->deserialize($body, 'Lychen\FloraApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
+                throw new \Lychen\FloraApiSdk\Generated\Exception\ApiLunarTypesUlidDeleteNotFoundException($this->deserializeResponse($serializer, $body, 'Lychen\FloraApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
-                throw new \Lychen\FloraApiSdk\Generated\Exception\ApiLunarTypesUlidDeleteNotFoundException($serializer->deserialize($body, 'Lychen\FloraApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\FloraApiSdk\Generated\Exception\ApiLunarTypesUlidDeleteNotFoundException($this->deserializeResponse($serializer, $body, 'Lychen\FloraApiSdk\Generated\Model\Error', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Lychen\FloraApiSdk\Generated\Exception\ApiLunarTypesUlidDeleteNotFoundException($serializer->deserialize($body, 'Lychen\FloraApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\FloraApiSdk\Generated\Exception\ApiLunarTypesUlidDeleteNotFoundException($this->deserializeResponse($serializer, $body, 'Lychen\FloraApiSdk\Generated\Model\Error', 'json'), $response);
             }
         }
         throw new \Lychen\FloraApiSdk\Generated\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['apiKey'];
+        return [['apiKey']];
     }
     public function getFetchMode(): string
     {

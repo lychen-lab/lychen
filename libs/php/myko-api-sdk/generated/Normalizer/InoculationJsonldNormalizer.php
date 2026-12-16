@@ -31,14 +31,20 @@ class InoculationJsonldNormalizer implements DenormalizerInterface, NormalizerIn
         if (null === $data || false === \is_array($data)) {
             return $object;
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('@context', $data)) {
-            $object->context = $data['@context'];
+            $value = $data['@context'];
+            if (is_string($data['@context'])) {
+                $value = $data['@context'];
+            } elseif (is_array($data['@context']) and \array_key_exists('@vocab', $data['@context']) and (\array_key_exists('hydra', $data['@context']) and $data['@context']['hydra'] == 'http://www.w3.org/ns/hydra/core#')) {
+                $value = $this->denormalizer->denormalize($data['@context'], \Lychen\MykoApiSdk\Generated\Model\HydraItemBaseSchemaContextOneOf1::class, 'json', $context);
+            }
+            $object->context = $value;
             unset($data['@context']);
         }
         if (\array_key_exists('@id', $data)) {
@@ -50,13 +56,13 @@ class InoculationJsonldNormalizer implements DenormalizerInterface, NormalizerIn
             unset($data['@type']);
         }
         if (\array_key_exists('mushroomLog', $data) && $data['mushroomLog'] !== null) {
-            $value = $data['mushroomLog'];
+            $value_1 = $data['mushroomLog'];
             if (is_string($data['mushroomLog'])) {
-                $value = $data['mushroomLog'];
+                $value_1 = $data['mushroomLog'];
             } elseif (is_null($data['mushroomLog'])) {
-                $value = $data['mushroomLog'];
+                $value_1 = $data['mushroomLog'];
             }
-            $object->mushroomLog = $value;
+            $object->mushroomLog = $value_1;
             unset($data['mushroomLog']);
         }
         elseif (\array_key_exists('mushroomLog', $data)) {
@@ -64,13 +70,13 @@ class InoculationJsonldNormalizer implements DenormalizerInterface, NormalizerIn
             unset($data['mushroomLog']);
         }
         if (\array_key_exists('strain', $data) && $data['strain'] !== null) {
-            $value_1 = $data['strain'];
+            $value_2 = $data['strain'];
             if (is_string($data['strain'])) {
-                $value_1 = $data['strain'];
+                $value_2 = $data['strain'];
             } elseif (is_null($data['strain'])) {
-                $value_1 = $data['strain'];
+                $value_2 = $data['strain'];
             }
-            $object->strain = $value_1;
+            $object->strain = $value_2;
             unset($data['strain']);
         }
         elseif (\array_key_exists('strain', $data)) {
@@ -80,7 +86,7 @@ class InoculationJsonldNormalizer implements DenormalizerInterface, NormalizerIn
         if (\array_key_exists('inoculatedAt', $data) && $data['inoculatedAt'] !== null) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['inoculatedAt']);
             if (false === $date) {
-                if (is_string($data['inoculatedAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['inoculatedAt'])) {
+                if (is_string($data['inoculatedAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['inoculatedAt'])) {
                     try {
                         $date = new \DateTime($data['inoculatedAt']);
                     } catch (\Exception) {
@@ -98,13 +104,13 @@ class InoculationJsonldNormalizer implements DenormalizerInterface, NormalizerIn
             unset($data['inoculatedAt']);
         }
         if (\array_key_exists('method', $data) && $data['method'] !== null) {
-            $value_2 = $data['method'];
+            $value_3 = $data['method'];
             if (is_string($data['method'])) {
-                $value_2 = $data['method'];
+                $value_3 = $data['method'];
             } elseif (is_null($data['method'])) {
-                $value_2 = $data['method'];
+                $value_3 = $data['method'];
             }
-            $object->method = $value_2;
+            $object->method = $value_3;
             unset($data['method']);
         }
         elseif (\array_key_exists('method', $data)) {
@@ -112,13 +118,13 @@ class InoculationJsonldNormalizer implements DenormalizerInterface, NormalizerIn
             unset($data['method']);
         }
         if (\array_key_exists('quantity', $data) && $data['quantity'] !== null) {
-            $value_3 = $data['quantity'];
+            $value_4 = $data['quantity'];
             if (is_int($data['quantity'])) {
-                $value_3 = $data['quantity'];
+                $value_4 = $data['quantity'];
             } elseif (is_null($data['quantity'])) {
-                $value_3 = $data['quantity'];
+                $value_4 = $data['quantity'];
             }
-            $object->quantity = $value_3;
+            $object->quantity = $value_4;
             unset($data['quantity']);
         }
         elseif (\array_key_exists('quantity', $data)) {
@@ -126,13 +132,13 @@ class InoculationJsonldNormalizer implements DenormalizerInterface, NormalizerIn
             unset($data['quantity']);
         }
         if (\array_key_exists('notes', $data) && $data['notes'] !== null) {
-            $value_4 = $data['notes'];
+            $value_5 = $data['notes'];
             if (is_string($data['notes'])) {
-                $value_4 = $data['notes'];
+                $value_5 = $data['notes'];
             } elseif (is_null($data['notes'])) {
-                $value_4 = $data['notes'];
+                $value_5 = $data['notes'];
             }
-            $object->notes = $value_4;
+            $object->notes = $value_5;
             unset($data['notes']);
         }
         elseif (\array_key_exists('notes', $data)) {
@@ -140,13 +146,13 @@ class InoculationJsonldNormalizer implements DenormalizerInterface, NormalizerIn
             unset($data['notes']);
         }
         if (\array_key_exists('uuid', $data) && $data['uuid'] !== null) {
-            $value_5 = $data['uuid'];
+            $value_6 = $data['uuid'];
             if (is_string($data['uuid'])) {
-                $value_5 = $data['uuid'];
+                $value_6 = $data['uuid'];
             } elseif (is_null($data['uuid'])) {
-                $value_5 = $data['uuid'];
+                $value_6 = $data['uuid'];
             }
-            $object->uuid = $value_5;
+            $object->uuid = $value_6;
             unset($data['uuid']);
         }
         elseif (\array_key_exists('uuid', $data)) {
@@ -156,7 +162,7 @@ class InoculationJsonldNormalizer implements DenormalizerInterface, NormalizerIn
         if (\array_key_exists('createdAt', $data) && $data['createdAt'] !== null) {
             $date_1 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['createdAt']);
             if (false === $date_1) {
-                if (is_string($data['createdAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['createdAt'])) {
+                if (is_string($data['createdAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['createdAt'])) {
                     try {
                         $date_1 = new \DateTime($data['createdAt']);
                     } catch (\Exception) {
@@ -176,7 +182,7 @@ class InoculationJsonldNormalizer implements DenormalizerInterface, NormalizerIn
         if (\array_key_exists('updatedAt', $data) && $data['updatedAt'] !== null) {
             $date_2 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['updatedAt']);
             if (false === $date_2) {
-                if (is_string($data['updatedAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['updatedAt'])) {
+                if (is_string($data['updatedAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['updatedAt'])) {
                     try {
                         $date_2 = new \DateTime($data['updatedAt']);
                     } catch (\Exception) {
@@ -193,9 +199,9 @@ class InoculationJsonldNormalizer implements DenormalizerInterface, NormalizerIn
             $object->updatedAt = null;
             unset($data['updatedAt']);
         }
-        foreach ($data as $key => $value_6) {
+        foreach ($data as $key => $value_7) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_6;
+                $object[$key] = $value_7;
             }
         }
         return $object;
@@ -204,76 +210,89 @@ class InoculationJsonldNormalizer implements DenormalizerInterface, NormalizerIn
     {
         $dataArray = [];
         if (array_key_exists('context', get_object_vars($data)) && null !== ($data->context ?? null)) {
-            $dataArray['@context'] = $data->context;
+            $value = $data->context;
+            if (is_string($data->context)) {
+                $value = $data->context;
+            } elseif (is_object($data->context)) {
+                $normalized = $this->normalizer->normalize($data->context, 'json', $context);
+                $value = \is_iterable($normalized) ? new \Lychen\MykoApiSdk\Generated\Runtime\JsonObject($normalized) : $normalized;
+            }
+            $dataArray['@context'] = $value;
+        }
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Lychen\MykoApiSdk\Generated\Model\InoculationJsonld::class, 'id');
         }
         $dataArray['@id'] = $data->id;
+        if (!array_key_exists('type', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Lychen\MykoApiSdk\Generated\Model\InoculationJsonld::class, 'type');
+        }
         $dataArray['@type'] = $data->type;
         if (array_key_exists('mushroomLog', get_object_vars($data)) && null !== ($data->mushroomLog ?? null)) {
-            $value = $data->mushroomLog;
+            $value_1 = $data->mushroomLog;
             if (is_string($data->mushroomLog)) {
-                $value = $data->mushroomLog;
+                $value_1 = $data->mushroomLog;
             } elseif (is_null($data->mushroomLog)) {
-                $value = $data->mushroomLog;
+                $value_1 = $data->mushroomLog;
             }
-            $dataArray['mushroomLog'] = $value;
+            $dataArray['mushroomLog'] = $value_1;
         }
         if (array_key_exists('strain', get_object_vars($data)) && null !== ($data->strain ?? null)) {
-            $value_1 = $data->strain;
+            $value_2 = $data->strain;
             if (is_string($data->strain)) {
-                $value_1 = $data->strain;
+                $value_2 = $data->strain;
             } elseif (is_null($data->strain)) {
-                $value_1 = $data->strain;
+                $value_2 = $data->strain;
             }
-            $dataArray['strain'] = $value_1;
+            $dataArray['strain'] = $value_2;
         }
         if (array_key_exists('inoculatedAt', get_object_vars($data)) && null !== ($data->inoculatedAt ?? null)) {
-            $dataArray['inoculatedAt'] = $data->inoculatedAt?->format('Y-m-d\TH:i:sP');
+            $dataArray['inoculatedAt'] = $data->inoculatedAt?->format('000000' === $data->inoculatedAt?->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('method', get_object_vars($data)) && null !== ($data->method ?? null)) {
-            $value_2 = $data->method;
+            $value_3 = $data->method;
             if (is_string($data->method)) {
-                $value_2 = $data->method;
+                $value_3 = $data->method;
             } elseif (is_null($data->method)) {
-                $value_2 = $data->method;
+                $value_3 = $data->method;
             }
-            $dataArray['method'] = $value_2;
+            $dataArray['method'] = $value_3;
         }
         if (array_key_exists('quantity', get_object_vars($data)) && null !== ($data->quantity ?? null)) {
-            $value_3 = $data->quantity;
+            $value_4 = $data->quantity;
             if (is_int($data->quantity)) {
-                $value_3 = $data->quantity;
+                $value_4 = $data->quantity;
             } elseif (is_null($data->quantity)) {
-                $value_3 = $data->quantity;
+                $value_4 = $data->quantity;
             }
-            $dataArray['quantity'] = $value_3;
+            $dataArray['quantity'] = $value_4;
         }
         if (array_key_exists('notes', get_object_vars($data)) && null !== ($data->notes ?? null)) {
-            $value_4 = $data->notes;
+            $value_5 = $data->notes;
             if (is_string($data->notes)) {
-                $value_4 = $data->notes;
+                $value_5 = $data->notes;
             } elseif (is_null($data->notes)) {
-                $value_4 = $data->notes;
+                $value_5 = $data->notes;
             }
-            $dataArray['notes'] = $value_4;
+            $dataArray['notes'] = $value_5;
         }
         if (array_key_exists('uuid', get_object_vars($data)) && null !== ($data->uuid ?? null)) {
-            $value_5 = $data->uuid;
+            $value_6 = $data->uuid;
             if (is_string($data->uuid)) {
-                $value_5 = $data->uuid;
+                $value_6 = $data->uuid;
             } elseif (is_null($data->uuid)) {
-                $value_5 = $data->uuid;
+                $value_6 = $data->uuid;
             }
-            $dataArray['uuid'] = $value_5;
+            $dataArray['uuid'] = $value_6;
         }
         if (array_key_exists('createdAt', get_object_vars($data)) && null !== ($data->createdAt ?? null)) {
-            $dataArray['createdAt'] = $data->createdAt?->format('Y-m-d\TH:i:sP');
+            $dataArray['createdAt'] = $data->createdAt?->format('000000' === $data->createdAt?->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('updatedAt', get_object_vars($data)) && null !== ($data->updatedAt ?? null)) {
-            $dataArray['updatedAt'] = $data->updatedAt?->format('Y-m-d\TH:i:sP');
+            $dataArray['updatedAt'] = $data->updatedAt?->format('000000' === $data->updatedAt?->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
-        foreach ($data->additionalPropertyEntries() as $key => $value_6) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_7) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_6;
+                $dataArray[$key] = $value_7;
             }
         }
         return $dataArray;

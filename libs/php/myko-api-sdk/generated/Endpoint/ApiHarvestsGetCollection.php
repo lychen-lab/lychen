@@ -10,8 +10,7 @@ class ApiHarvestsGetCollection extends \Lychen\MykoApiSdk\Generated\Runtime\Clie
      *    "page"?: int, //The collection page number
      *    "itemsPerPage"?: int, //The number of items per page
      *    "pagination"?: bool, //Enable or disable pagination
-     *    "mushroomLog"?: string, //Filter by mushroom log uuid
-     *    "mushroomLog[]"?: array, //Filter by mushroom log uuid
+     *    "mushroomLog"?: string|array, //Filter by mushroom log uuid
      *    "harvestedAt[after]"?: string, //Filter by harvest day
      *    "harvestedAt[before]"?: string, //Filter by harvest day
      *    "harvestedAt[strictly_after]"?: string, //Filter by harvest day
@@ -48,8 +47,7 @@ class ApiHarvestsGetCollection extends \Lychen\MykoApiSdk\Generated\Runtime\Clie
         $optionsResolver->addAllowedTypes('page', ['int']);
         $optionsResolver->addAllowedTypes('itemsPerPage', ['int']);
         $optionsResolver->addAllowedTypes('pagination', ['bool']);
-        $optionsResolver->addAllowedTypes('mushroomLog', ['string']);
-        $optionsResolver->addAllowedTypes('mushroomLog', ['array']);
+        $optionsResolver->addAllowedTypes('mushroomLog', ['string', 'array']);
         $optionsResolver->addAllowedTypes('harvestedAt[after]', ['string']);
         $optionsResolver->addAllowedTypes('harvestedAt[before]', ['string']);
         $optionsResolver->addAllowedTypes('harvestedAt[strictly_after]', ['string']);
@@ -72,13 +70,13 @@ class ApiHarvestsGetCollection extends \Lychen\MykoApiSdk\Generated\Runtime\Clie
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/ld+json') !== false)) {
-            return $serializer->deserialize($body, 'Lychen\MykoApiSdk\Generated\Model\ApiHarvestsGetResponse200', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Lychen\MykoApiSdk\Generated\Model\ApiHarvestsGetResponse200', 'json');
         }
         throw new \Lychen\MykoApiSdk\Generated\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['apiKey'];
+        return [['apiKey']];
     }
     public function getFetchMode(): string
     {

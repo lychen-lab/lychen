@@ -37,7 +37,7 @@ class ApiAreaProposalsUuidPatch extends \Lychen\EspaceApiSdk\Generated\Runtime\C
     public function getExtraHeaders(): array
     {
         if (empty($this->accept)) {
-            return ['Accept' => ['application/ld+json', 'application/problem+json', 'application/json']];
+            return ['Accept' => 'application/ld+json, application/problem+json, application/json'];
         }
         return $this->accept;
     }
@@ -56,46 +56,46 @@ class ApiAreaProposalsUuidPatch extends \Lychen\EspaceApiSdk\Generated\Runtime\C
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/ld+json') !== false)) {
-            return $serializer->deserialize($body, 'Lychen\EspaceApiSdk\Generated\Model\AreaProposalJsonld', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Lychen\EspaceApiSdk\Generated\Model\AreaProposalJsonld', 'json');
         }
         if (400 === $status) {
             if (stripos(strtolower((string) $contentType), 'application/ld+json') !== false) {
-                throw new \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidPatchBadRequestException($serializer->deserialize($body, 'Lychen\EspaceApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
+                throw new \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidPatchBadRequestException($this->deserializeResponse($serializer, $body, 'Lychen\EspaceApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
-                throw new \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidPatchBadRequestException($serializer->deserialize($body, 'Lychen\EspaceApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidPatchBadRequestException($this->deserializeResponse($serializer, $body, 'Lychen\EspaceApiSdk\Generated\Model\Error', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidPatchBadRequestException($serializer->deserialize($body, 'Lychen\EspaceApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidPatchBadRequestException($this->deserializeResponse($serializer, $body, 'Lychen\EspaceApiSdk\Generated\Model\Error', 'json'), $response);
             }
         }
         if (422 === $status) {
             if (stripos(strtolower((string) $contentType), 'application/ld+json') !== false) {
-                throw new \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidPatchUnprocessableEntityException($serializer->deserialize($body, 'Lychen\EspaceApiSdk\Generated\Model\ConstraintViolationJsonld', 'json'), $response);
+                throw new \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidPatchUnprocessableEntityException($this->deserializeResponse($serializer, $body, 'Lychen\EspaceApiSdk\Generated\Model\ConstraintViolationJsonld', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
-                throw new \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidPatchUnprocessableEntityException($serializer->deserialize($body, 'Lychen\EspaceApiSdk\Generated\Model\ConstraintViolation', 'json'), $response);
+                throw new \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidPatchUnprocessableEntityException($this->deserializeResponse($serializer, $body, 'Lychen\EspaceApiSdk\Generated\Model\ConstraintViolation', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidPatchUnprocessableEntityException($serializer->deserialize($body, 'Lychen\EspaceApiSdk\Generated\Model\ConstraintViolation', 'json'), $response);
+                throw new \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidPatchUnprocessableEntityException($this->deserializeResponse($serializer, $body, 'Lychen\EspaceApiSdk\Generated\Model\ConstraintViolation', 'json'), $response);
             }
         }
         if (404 === $status) {
             if (stripos(strtolower((string) $contentType), 'application/ld+json') !== false) {
-                throw new \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidPatchNotFoundException($serializer->deserialize($body, 'Lychen\EspaceApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
+                throw new \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidPatchNotFoundException($this->deserializeResponse($serializer, $body, 'Lychen\EspaceApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
-                throw new \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidPatchNotFoundException($serializer->deserialize($body, 'Lychen\EspaceApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidPatchNotFoundException($this->deserializeResponse($serializer, $body, 'Lychen\EspaceApiSdk\Generated\Model\Error', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidPatchNotFoundException($serializer->deserialize($body, 'Lychen\EspaceApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidPatchNotFoundException($this->deserializeResponse($serializer, $body, 'Lychen\EspaceApiSdk\Generated\Model\Error', 'json'), $response);
             }
         }
         throw new \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['apiKey'];
+        return [['apiKey']];
     }
     public function getFetchMode(): string
     {
