@@ -7,7 +7,7 @@ use Doctrine\ORM\Mapping as ORM;
 
 trait CreatedAtTrait
 {
-    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
+    #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE)]
     protected \DateTimeImmutable $createdAt;
 
     public function getCreatedAt(): \DateTimeImmutable

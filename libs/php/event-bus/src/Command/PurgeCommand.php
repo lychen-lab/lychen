@@ -58,12 +58,12 @@ final class PurgeCommand extends Command
         $outbox = $connection->executeStatement(
             'DELETE FROM outbox_event WHERE published_at < :before',
             ['before' => $publishedBefore],
-            ['before' => Types::DATETIME_IMMUTABLE],
+            ['before' => Types::DATETIME_UTC_IMMUTABLE],
         );
         $inbox = $connection->executeStatement(
             'DELETE FROM processed_event WHERE processed_at < :before',
             ['before' => $processedBefore],
-            ['before' => Types::DATETIME_IMMUTABLE],
+            ['before' => Types::DATETIME_UTC_IMMUTABLE],
         );
 
         $io->success(\sprintf(

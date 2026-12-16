@@ -25,6 +25,13 @@
 - Real-time updates via Mercure (SSE) — one **central** hub
   (`projects/common/mercure`) shared by every API, each on its own path prefix
   with its own JWT keys
+- **Dates** are stored in UTC: a date-time column is typed `Types::DATETIME_UTC_IMMUTABLE`
+  (`DATETIME_UTC_MUTABLE` for a `\DateTime`), always written, as is the type a DBAL query binds
+  a date with. The type converts the value to UTC before writing it and reads it back in UTC,
+  whatever its offset or PHP's time zone, in a column without time zone (`TIMESTAMP(0)`).
+  `datetime`, the type Doctrine infers from a `\DateTimeImmutable` property, keeps the wall clock
+  and drops the offset; `datetimetz` depends on the session's time zone. A day without a time
+  stays `Types::DATE_IMMUTABLE`. The `utc-dates` workspace check fails on any other date-time type
 - FrankenPHP as PHP runtime in Docker; PostgreSQL 18 for storage (a local volume from an older
   major: `moon run <api>:db-upgrade`, see `docs/deployment.md`); Redis for cache
 - Each API project has its own `compose.yml` (Postgres + Redis) for local

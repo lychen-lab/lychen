@@ -27,7 +27,7 @@ class ProcessedEvent
         private Uuid $eventId,
         #[ORM\Column(name: 'type', length: 255)]
         private string $type,
-        #[ORM\Column(name: 'processed_at', type: Types::DATETIME_IMMUTABLE)]
+        #[ORM\Column(name: 'processed_at', type: Types::DATETIME_UTC_IMMUTABLE)]
         private \DateTimeImmutable $processedAt,
     ) {
     }

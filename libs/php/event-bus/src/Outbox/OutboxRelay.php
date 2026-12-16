@@ -88,7 +88,7 @@ final readonly class OutboxRelay
                     'outbox_event',
                     ['published_at' => $this->clock->now()],
                     ['id' => $message->id],
-                    ['published_at' => Types::DATETIME_IMMUTABLE],
+                    ['published_at' => Types::DATETIME_UTC_IMMUTABLE],
                 );
                 ++$published;
 
@@ -126,7 +126,8 @@ final readonly class OutboxRelay
             self::string($row, 'type'),
             self::string($row, 'payload'),
             $headers,
-            new \DateTimeImmutable(self::string($row, 'occurred_at')),
+            // A UTC column (OutboxEvent): its value has no offset of its own.
+            new \DateTimeImmutable(self::string($row, 'occurred_at'), new \DateTimeZone('UTC')),
             $this->producer,
         );
     }

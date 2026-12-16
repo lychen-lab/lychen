@@ -26,7 +26,7 @@ class LandApiKey extends AbstractIdOrmAndUuidApiIdentified implements Permission
     #[ORM\Column(nullable: true, options: ['jsonb' => true])]
     private ?array $permissions = [];
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATETIME_UTC_MUTABLE, nullable: true)]
     private ?\DateTimeInterface $lastUsedDate = null;
 
     #[ORM\Column(length: 255)]
@@ -41,7 +41,7 @@ class LandApiKey extends AbstractIdOrmAndUuidApiIdentified implements Permission
 
     private ?string $token = null;
 
-    #[ORM\Column(nullable: true)]
+    #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $expirationDate = null;
 
     public function getPermissions(): array
