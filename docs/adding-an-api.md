@@ -5,10 +5,10 @@ kebab-case (`kolo`), which makes `<domain>-api` its moon id, and `<DOMAIN>` the 
 with `_` for `-`. The rules behind each step are in the [conventions](conventions/backend.md); this
 page only says where they apply.
 
-No template exists: the newest API, `projects/myko/api`, is the one to copy. Its SDKs do have
-generators. Steps 1 to 5 give an API that runs locally and passes the CI, 6 and 7 what the frontends
-and the other APIs need, 8 its deployment, which can come later. Only the lists of the broker and of
-the Mercure hub, in step 2, [touch what is already deployed](#before-merging-step-2).
+No template exists: `projects/myko/api` is the one to copy. Its SDKs do have generators. Steps 1 to
+5 give an API that runs locally and passes the CI, 6 and 7 what the frontends and the other APIs
+need, 8 its deployment, which can come later. Only the lists of the broker and of the Mercure hub,
+in step 2, [touch what is already deployed](#before-merging-step-2).
 
 ## 1. Copy the project
 
