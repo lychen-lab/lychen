@@ -15,6 +15,7 @@
       <excludeFolder url="file://$MODULE_DIR$/.claude/worktrees" />
       <excludeFolder url="file://$MODULE_DIR$/projects/espace/api/var" />
       <excludeFolder url="file://$MODULE_DIR$/projects/flora/api/var" />
+      <excludeFolder url="file://$MODULE_DIR$/projects/funga/api/var" />
       <excludeFolder url="file://$MODULE_DIR$/projects/myko/api/var" />
       <excludeFolder url="file://$MODULE_DIR$/projects/tera/api/var" />
     </content>
