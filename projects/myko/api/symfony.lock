@@ -300,18 +300,6 @@
             "config/packages/sentry.yaml"
         ]
     },
-    "snc/redis-bundle": {
-        "version": "4.4",
-        "recipe": {
-            "repo": "github.com/symfony/recipes-contrib",
-            "branch": "main",
-            "version": "2.0",
-            "ref": "36b3d9ab65be62de4e085a25e6ca899efa96b1f3"
-        },
-        "files": [
-            "config/packages/snc_redis.yaml"
-        ]
-    },
     "spatie/browsershot": {
         "version": "3.50.0"
     },
@@ -558,9 +546,6 @@
     },
     "symfony/rate-limiter": {
         "version": "v5.3.4"
-    },
-    "symfony/redis-messenger": {
-        "version": "v5.4.6"
     },
     "symfony/routing": {
         "version": "7.1",

@@ -13,8 +13,8 @@ exists yet.
 
 ### Projects and shared services
 
-- **`espace-api`** (`projects/espace/api`): Symfony + API Platform, with its own PostgreSQL and
-  Redis (`compose.yml`). No worker container.
+- **`espace-api`** (`projects/espace/api`): Symfony + API Platform, with its own PostgreSQL
+  (`compose.yml`). No worker container.
 - **`espace-app`** (`projects/espace/app`): Vue 3 PWA, for signed-in users only, and read-only
   today: it lists the land proposals and requests, shows one, and keeps favourites in the
   browser's `localStorage` (not tied to the account). It has no screen to create or submit a
