@@ -63,7 +63,6 @@ staging values, with the hosts suggested in "Deploying to staging" below.
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
 | `APP_ENV`, `APP_SECRET`                      | Symfony environment and secret.                                                                                                                                                      | `prod`, 32 random hex characters (`openssl rand -hex 16`)        |
 | `DATABASE_URL`                               | PostgreSQL. Built by `compose.yml` from `POSTGRES_*` below.                                                                                                                          | —                                                                |
-| `REDIS_URL`                                  | Cache. Set by `compose.yml` (its own `redis` service).                                                                                                                               | —                                                                |
 | `MESSENGER_TRANSPORT_DSN`                    | Central RabbitMQ (`projects/common/rabbitmq`), as the `myko` user: queue `myko.events`, routing keys `myko.*`. Defaults to `amqp://myko:myko@rabbitmq:5672/lychen` in `compose.yml`. | `amqp://myko:<RABBITMQ_MYKO_PASSWORD>@<broker host>:5672/lychen` |
 | `CORS_ALLOW_ORIGIN`                          | Origins allowed to call the API (the Myko app), a regular expression.                                                                                                                | `^https://staging\.myko\.lychen\.org$`                           |
 | `MAILER_DSN`                                 | Outgoing mail (mailpit locally). Myko sends none yet.                                                                                                                                | `null://null`                                                    |
@@ -196,7 +195,7 @@ apart from forwarding the API's Symfony variables (end of step 3).
    `MESSENGER_TRANSPORT_DSN`, `ZITADEL_CLIENT_SECRET`.
 
    The API's `compose.yml` is Tera's as is: it hands the containers only `DATABASE_URL`,
-   `MESSENGER_TRANSPORT_DSN`, `REDIS_URL`, `SERVER_NAME` and `TRUSTED_*` (nothing in Myko reads the
+   `MESSENGER_TRANSPORT_DSN`, `SERVER_NAME` and `TRUSTED_*` (nothing in Myko reads the
    last ones), and the image bakes in empty values for the other Symfony variables. So the other
    variables of the first table (`APP_SECRET`, `CORS_ALLOW_ORIGIN`, `ZITADEL_*`…) set in Dokploy do
    not reach the API. M35 adds them to the compose's `api-environment`, taking care that an empty
