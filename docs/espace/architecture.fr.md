@@ -11,9 +11,10 @@ renvoie ici.
 Le document a deux parties. [Tel que construit](#tel-que-construit) décrit le code tel qu'il
 est : à lire avant de modifier espace. [Architecture cible (non implémentée)](#architecture-cible-non-implémentée)
 est la conception visée du processus de validation et de mise en relation, sur Temporal et
-Novu : rien n'en existe encore. Sa part Minio, les photos des propositions, est construite (voir
-[Photos](#exposition-api-espace-api)), comme le cycle de vie d'une mise en relation, en workflow
-Symfony (voir [Mises en relation](#mises-en-relation)).
+Novu. Des parties en sont construites : sa part Minio, les photos des propositions (voir
+[Photos](#exposition-api-espace-api)), le socle sur lequel tournent ses workflows, la validation
+des propositions et le cycle de vie d'une mise en relation (voir
+[Temporal et Novu : le socle](#temporal-et-novu--le-socle) et ce qui le suit).
 
 ## Tel que construit
 
@@ -138,14 +139,14 @@ relation (B4) : l'entité `AreaMatch`, dont le cycle de vie est la state machine
 `MatchLifecycleWorkflow` de la cible ([architecture cible](#4-matchlifecycleworkflow)) :
 Temporal ne la fait pas encore tourner, les opérations de l'API si.
 
-| Place       | Atteinte par                         | Qui                                       |
-| ----------- | ------------------------------------ | ----------------------------------------- |
-| `requested` | `POST /api/area_matches`             | le demandeur                              |
-| `accepted`  | `PATCH …/{uuid}/accept`              | le propriétaire de la proposition         |
-| `declined`  | `PATCH …/{uuid}/decline`             | le propriétaire de la proposition         |
-| `cancelled` | `PATCH …/{uuid}/cancel`              | le demandeur, demandée ou acceptée        |
-| `agreed`    | `PATCH …/{uuid}/agree`               | le demandeur, une fois acceptée           |
-| `expired`   | `app:area-matches:expire` (commande) | personne : sans réponse passé `respondBy` |
+| Place       | Atteinte par                        | Qui                                       |
+| ----------- | ----------------------------------- | ----------------------------------------- |
+| `requested` | `POST /api/area_matches`            | le demandeur                              |
+| `accepted`  | `PATCH …/{uuid}/accept`             | le propriétaire de la proposition         |
+| `declined`  | `PATCH …/{uuid}/decline`            | le propriétaire de la proposition         |
+| `cancelled` | `PATCH …/{uuid}/cancel`             | le demandeur, demandée ou acceptée        |
+| `agreed`    | `PATCH …/{uuid}/agree`              | le demandeur, une fois acceptée           |
+| `expired`   | `MatchLifecycleWorkflow` (Temporal) | personne : sans réponse passé `respondBy` |
 
 - **La demande** : `{proposal, request?, introduction}`, la proposition publiée et d'un autre,
   la demande d'espace (facultative) une des siennes encore ouverte, l'introduction de 20 à 1 000
@@ -172,8 +173,8 @@ Temporal ne la fait pas encore tourner, les opérations de l'API si.
   de réponse, une réponse date `answeredAt` et une fin `endedAt`, et l'accord archive la demande
   d'espace à laquelle il répond. `AreaMatchLifecycle` (`request`, `apply`, `expire`) est le point
   d'entrée du code qui n'est pas une opération d'API : les activités de `MatchLifecycleWorkflow`
-  l'appelleront tel quel. D'ici là, planifier `app:area-matches:expire` toutes les heures ;
-  aucune notification n'est envoyée (Novu, B5).
+  ([Cycle de vie d'une mise en relation](#cycle-de-vie-dune-mise-en-relation-matchlifecycleworkflow))
+  l'appellent tel quel, comme `app:area-matches:expire`, un filet quotidien.
 
 ### Mises à jour en temps réel
 
@@ -204,14 +205,15 @@ du monorepo, sur le tenant `espace` — voir [deployment.md](../deployment.md#ce
   topics des propositions, donc une mise à jour porte la proposition sans son
   `rejectionReason`, ni son `mine` (si l'utilisateur l'a proposée, que donne un GET : l'app ne propose de contacter que le propriétaire de celle d'un autre). Un écran qui voit sa propre proposition revenir en `draft` lit le motif
   par un `GET`.
-- **Pas un canal de notification.** Mercure reflète les données sur les écrans ouverts.
-  espace n'envoie encore aucune notification : l'architecture cible les envoie depuis les
-  activités Temporal, via Novu.
+- **Pas un canal de notification.** Mercure reflète les données sur les écrans ouverts. Les
+  notifications d'espace partent des activités Temporal, via Novu (voir
+  [Temporal et Novu : le socle](#temporal-et-novu--le-socle)).
 
 ### Temporal et Novu : le socle
 
 Ce sur quoi tournent les workflows de l'[architecture cible](#architecture-cible-non-implémentée)
-(B5a). Le premier : [Validation des propositions](#validation-des-propositions-validationareaproposalworkflow).
+(B5a). Ses workflows : [Validation des propositions](#validation-des-propositions-validationareaproposalworkflow)
+et [Cycle de vie d'une mise en relation](#cycle-de-vie-dune-mise-en-relation-matchlifecycleworkflow).
 
 - **Le worker** : `bin/worker.php` (`App\Temporal\Worker\TemporalWorker`) sous RoadRunner
   (`.rr.yml`), le service `temporal-worker` de `compose.yml` : l'image et l'environnement de
@@ -260,7 +262,8 @@ proposition soumise est vérifiée, attend la modération, et son propriétaire 
   qu'en soit l'auteur) et, une fois validées en base (`postFlush` de Doctrine), démarre le
   workflow avec l'UUID de la proposition, ou lui envoie le signal `decided` (sans argument)
   après `publish` ou `reject`, par signal-with-start : une décision atteint un workflow même
-  si son démarrage a été perdu. Temporal injoignable ne fait échouer aucune requête, le
+  si son démarrage a été perdu (`App\Temporal\CommittedTemporalCalls` envoie ce que les
+  déclencheurs ont relevé). Temporal injoignable ne fait échouer aucune requête, le
   changement étant déjà écrit : c'est journalisé.
 - **Ses étapes** : l'activity `check` (la proposition attend-elle encore la modération, et ses
   coordonnées, géocodées une nouvelle fois si le géocodeur a échoué à l'écriture), puis
@@ -283,12 +286,47 @@ proposition soumise est vérifiée, attend la modération, et son propriétaire 
   jouée deux fois), `ValidationAreaProposalTriggerTest` (les démarrages et signaux de l'API,
   relevés par `RecordingTemporalClient`).
 
+### Cycle de vie d'une mise en relation (`MatchLifecycleWorkflow`)
+
+Le deuxième workflow de l'[architecture cible](#architecture-cible-non-implémentée) (B5c) : les
+parties d'une mise en relation en sont prévenues, et son échéance est un timer de Temporal.
+
+| Workflow                 | Classes PHP (`App\Temporal\AreaMatch`)                                        | Queue    | ID de workflow                |
+| ------------------------ | ----------------------------------------------------------------------------- | -------- | ----------------------------- |
+| `MatchLifecycleWorkflow` | `MatchLifecycleWorkflow`, `MatchLifecycleActivities`, `MatchLifecycleTrigger` | `espace` | `area-match-lifecycle-{uuid}` |
+
+- **Démarré par la demande, signalé par la réponse** : `MatchLifecycleTrigger` démarre le
+  workflow quand une `AreaMatch` est enregistrée, et lui envoie le signal `answered` (sans
+  argument) après `accept` ou `decline`, ou un `cancel` avant toute réponse, par
+  signal-with-start. Ce qui suit la réponse (la conversation, `agree`, un `cancel` ultérieur) ne
+  le concerne plus. Comme pour les propositions, les appels partent une fois le changement validé
+  en base (`App\Temporal\CommittedTemporalCalls`), et Temporal injoignable ne fait échouer
+  aucune requête.
+- **Ses étapes** : l'activity `notifyOwner`, puis l'attente d'`answered`, 14 jours au plus
+  (`AreaMatchLifecycle::RESPONSE_DAYS`, le délai de `respondBy`), puis :
+  - sans réponse, l'activity `expire` applique `expire` par `AreaMatchLifecycle` (elle échoue,
+    pour que Temporal la rejoue, tant que la mise en relation n'a pas passé son `respondBy` :
+    les horloges de Temporal et de l'API peuvent différer) ;
+  - avec réponse, l'activity `notifyRequesterOfAcceptance`, qui prévient le demandeur si le
+    propriétaire a accepté, et personne sinon : un refus ou un retrait se termine en silence.
+- **Notifications** (Novu) : `area-match-requested`, au propriétaire (`matchId`, `proposalId`,
+  `proposalTitle`, `requesterFirstName`, `introduction`), et `area-match-accepted`, au
+  demandeur (les trois mêmes IDs et `ownerFirstName`), chacune avec un `transactionId` de son
+  exécution. Les parties voient déjà ces prénoms dans la mise en relation. Un nouveau message ne
+  prévient encore personne.
+- **`app:area-matches:expire` reste**, plus nécessaire toutes les heures : un passage quotidien
+  rattrape les mises en relation dont le workflow n'a jamais démarré (demandées avant son
+  déploiement, ou Temporal injoignable alors et aucune réponse depuis).
+- **Tests** : `MatchLifecycleWorkflowTest` (les 14 jours sautés), `MatchLifecycleActivitiesTest`,
+  `MatchLifecycleTriggerTest`.
+
 ## Architecture cible (non implémentée)
 
 > **Statut : non implémentée.** Cette partie est la conception visée du processus de
 > validation et de mise en relation d'espace. Le monorepo en a les photos des propositions sur
-> Minio, le socle sur lequel tournent les workflows et la validation des propositions (voir Tel
-> que construit) ; rien d'autre. Aujourd'hui, la validation, ce sont les
+> Minio, le socle sur lequel tournent les workflows, la validation des propositions et le cycle
+> de vie d'une mise en relation (voir Tel que construit) ; ni `ValidationAreaRequestWorkflow` ni
+> `MatchingWorkflow`. Aujourd'hui, la validation, ce sont les
 > workflows Symfony de [Cycle de vie des annonces et modération](#cycle-de-vie-des-annonces-et-modération),
 > appliqués par des opérations d'API. Les conventions ci-dessous sont celles à suivre quand
 > cette architecture sera construite ; d'ici là, elles ne décrivent aucun code.
@@ -356,9 +394,12 @@ Dokploy
 - **Fin (succès)** : accord des deux côtés → création de l'accord + clôture de la `AreaRequest`
 - **Fin (échec)** : timeout ou refus → terminaison silencieuse
 - **Déjà construit** : l'état de la paire, l'entité `AreaMatch` et son workflow Symfony
-  ([Mises en relation](#mises-en-relation)) : ses activités appliquent ses transitions par
-  `AreaMatchLifecycle`, son timer remplace `app:area-matches:expire`. Une mise en relation existe
-  aussi sans demande d'espace (le demandeur la demande depuis une proposition) : le workflow n'a
+  ([Mises en relation](#mises-en-relation)), et le workflow lui-même, un par mise en relation
+  ([Cycle de vie d'une mise en relation](#cycle-de-vie-dune-mise-en-relation-matchlifecycleworkflow)) :
+  il prévient le propriétaire de la demande et le demandeur de l'acceptation, et fait expirer
+  les demandes sans réponse. Non construits : les notifications de l'accord et la clôture de la
+  demande, que fait le `agree` des parties dans l'API. Une mise en relation existe aussi sans
+  demande d'espace (le demandeur la demande depuis une proposition) : le workflow n'a
   alors pas d'`AreaRequest` à clore.
 
 ### Conventions Temporal — non négociables
