@@ -15,7 +15,8 @@ so is the lifecycle of a contact, as a Symfony workflow (see [Contacts](#contact
 ### Projects and shared services
 
 - **`espace-api`** (`projects/espace/api`): Symfony + API Platform, with its own PostgreSQL and
-  Redis (`compose.yml`). No worker container.
+  Redis (`compose.yml`), and its Temporal worker, which runs no workflow yet (`temporal-worker`,
+  see [Temporal and Novu: the foundation](#temporal-and-novu-the-foundation)).
 - **`espace-app`** (`projects/espace/app`): Vue 3 PWA, for signed-in users only. It lists the
   land proposals and requests, shows one, and keeps favourites in the browser's `localStorage`
   (not tied to the account). Under "My spaces" (`/my-land-proposals`), an owner creates a land
@@ -37,7 +38,8 @@ All three are deployed through Dokploy by the monorepo's pipeline
   `espace.events` queue and lychen/config points Messenger at it, but the API dispatches no
   message, and neither publishes nor subscribes to an event of the bus.
 
-Locally, `moon run espace-api:dev` starts the API with mailpit, Mercure and RabbitMQ, and
+Locally, `moon run espace-api:dev` starts the API with mailpit, Mercure and RabbitMQ, Temporal's
+development server and the worker, and
 `moon run espace-app:dev` the app.
 
 ### API exposure (espace-api)
@@ -193,12 +195,48 @@ on the `espace` tenant — see [deployment.md](../deployment.md#central-mercure-
   sends no notification yet: the target design sends them from Temporal activities, through
   Novu.
 
+### Temporal and Novu: the foundation
+
+What the [target](#target-architecture-not-implemented)'s workflows will run on (B5a). No
+workflow exists yet.
+
+- **The worker**: `bin/worker.php` (`App\Temporal\Worker\TemporalWorker`) under RoadRunner
+  (`.rr.yml`), the `temporal-worker` service of `compose.yml`: the API's image and environment,
+  on the task queue `espace` (`TEMPORAL_TASK_QUEUE`). A class with Temporal's
+  `#[WorkflowInterface]` or `#[ActivityInterface]` is one of its workflows or activities
+  (`Kernel::build()`), an activity being a service of the container, whose services are reset
+  after each activity (`ResetServicesInterceptor`).
+- **The API starts and signals the workflows over Temporal's HTTP API** (`TemporalClient`:
+  `HttpTemporalClient`, at `TEMPORAL_HTTP_URL`; a Temporal server 1.22 or later), with ids only.
+  Starting a workflow that is already running does nothing more (`USE_EXISTING`); a signal to no
+  running workflow throws `WorkflowNotFound`. Not the SDK's gRPC client: its grpc extension
+  cannot be in the production image (compiled under QEMU for arm64, it pushed every API image
+  build past GitHub's 6 h limit). espace-api therefore has its own `Dockerfile`: the shared one,
+  plus `sockets` and RoadRunner in every image, and `grpc` and Temporal's test server in the dev
+  and test images only.
+- **Notifications**: `Notifier` (`NovuNotifier`, at `NOVU_API_URL` with `NOVU_API_KEY`), called
+  from activities only: a trigger of a Novu workflow, to the subscriber that is the person's
+  Zitadel id, with a `transactionId` that a retry repeats. Without a key, the notification is
+  only logged. Novu's templates are not in the monorepo.
+- **Locally**, `moon run espace-api:dev` also starts Temporal's development server (`temporal`,
+  its web UI on http://localhost:19233) and the worker: the `temporal` compose profile, which
+  espace-api's `up` and `down` set. TODO: the shared DEV instances of Temporal and Novu (their
+  addresses, namespace and key). A Dokploy environment runs the worker once its compose sets
+  `COMPOSE_PROFILES=temporal` and the Temporal variables.
+- **Tests**: the Temporal Test Framework (`tests/Utils/Temporal/WorkflowTestCase`). The first
+  workflow test starts, in the container, the time-skipping test server and RoadRunner with the
+  worker in the test environment (`.rr.test.yml`). An activity that touches PostgreSQL is mocked
+  there (`$this->activityMocks`) and tested on its own as a service: the worker is another
+  process, out of the tests' transaction. `InMemoryNotifier` stands for Novu.
+  `TemporalHarnessTest` runs the harness on a workflow of its own
+  (`tests/Functional/Temporal/Fixture`, registered in the test environment only).
+
 ## Target architecture (not implemented)
 
 > **Status: not implemented.** This part is the intended design of espace's validation and
 > matching process. Nothing of it exists in the monorepo yet but the proposals' photos on Minio
-> (see As built): espace-api has no Temporal or Novu dependency and `projects/espace` has no
-> worker. Today the
+> and the foundation the workflows will run on (see As built: the worker, the Temporal and Novu
+> clients, the test harness): no workflow, no notification. Today the
 > validation is the Symfony workflows of
 > [Listing lifecycle and moderation](#listing-lifecycle-and-moderation), applied through API
 > operations. The conventions below are the ones to follow when this design is built; until
@@ -231,7 +269,7 @@ Dokploy
     └── Temporal Worker (same Docker image as the API, entrypoint bin/worker.php)
 ```
 
-**DEV environment**: Temporal and Novu are to run on **shared instances**, not locally, as Zitadel already does (Minio has no shared instance: it runs locally, in espace-api's `compose.override.yml`). Goal: avoid running these services on every developer's machine. Only the API, the front, and the worker for `espace.lychen` would run locally, pointing to these shared instances.
+**DEV environment**: Temporal and Novu are to run on **shared instances**, not locally, as Zitadel already does (Minio has no shared instance: it runs locally, in espace-api's `compose.override.yml`; until Temporal's shared instance exists, its development server runs there too). Goal: avoid running these services on every developer's machine. Only the API, the front, and the worker for `espace.lychen` would run locally, pointing to these shared instances.
 
 > To be documented separately once available: shared DEV instance URLs, procedure for obtaining credentials/namespaces for Temporal, Zitadel, Novu.
 

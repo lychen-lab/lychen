@@ -44,7 +44,7 @@ it is out of date or a project has no description). The map below gives the fold
     /website       # Static marketing site (SSG)
     /tests-e2e     # Playwright E2E tests
   /espace          # Another domain product (api/app/website, same structure as tera)
-    /CLAUDE.md     # Project-specific context, read it before working in this project. It points to docs/espace/architecture.md: what is built (DTO resources, listing lifecycle and moderation, Mercure, the photos on Minio), then the target Temporal/Novu design, not implemented yet.
+    /CLAUDE.md     # Project-specific context, read it before working in this project. It points to docs/espace/architecture.md: what is built (DTO resources, listing lifecycle and moderation, Mercure, the photos on Minio, the Temporal worker and Novu foundation), then the target Temporal/Novu design, whose workflows are not implemented yet.
   /flora           # Flora domain (API only)
     /CLAUDE.md     # Flora's projects and libraries, and what to read before changing them
   /funga           # Funga domain, the fungus species (API only)

@@ -198,7 +198,8 @@ published: `docker compose -p <api> exec redis redis-cli`.
 | `espace-api` | `api.espace.lychen.local` | 8089 | 19443 | 29443        | 19432      |
 
 `espace-api` also runs MinIO, the proposals' photo storage: its S3 API on 19900, which the
-browser reaches through the signed URLs, and its console on 19901.
+browser reaches through the signed URLs, and its console on 19901. It also runs Temporal's
+development server, whose web UI is on 19233.
 
 **Frontends** (their `vite.config.ts`), over HTTPS but for the last two:
 

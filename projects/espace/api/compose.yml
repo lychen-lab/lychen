@@ -1,3 +1,41 @@
+# The environment of the API and of its Temporal worker (temporal-worker), which runs the
+# same code from the same image.
+x-api-environment: &api-environment
+    DATABASE_URL: postgresql://${POSTGRES_USER:-userlocal}:${POSTGRES_PASSWORD:-PasswordForLocal!}@database:5432/${POSTGRES_DB:-app}?serverVersion=${POSTGRES_VERSION:-18}&charset=${POSTGRES_CHARSET:-utf8}
+    # Central Mercure hub (projects/common/mercure), `espace` tenant, reached over
+    # lychen-network in dev: the API publishes to MERCURE_URL, browsers connect to
+    # MERCURE_PUBLIC_URL, which every token also names as its audience — it must be
+    # the hub's MERCURE_PUBLIC_ORIGIN + /espace/.well-known/mercure. The secrets are
+    # that tenant's publisher and subscriber keys, 32 bytes at least. Staging and
+    # production set all four on the Dokploy compose.
+    MERCURE_JWT_SECRET: ${MERCURE_JWT_SECRET:-!ChangeThisDevKey-espace-publisher!}
+    MERCURE_PUBLIC_URL: ${MERCURE_PUBLIC_URL:-http://localhost:8800/espace/.well-known/mercure}
+    MERCURE_SUBSCRIBER_JWT_SECRET: ${MERCURE_SUBSCRIBER_JWT_SECRET:-!ChangeThisDevKey-espace-subscriber!}
+    MERCURE_URL: ${MERCURE_URL:-http://mercure/espace/.well-known/mercure}
+    # Central broker (projects/common/rabbitmq), reached over lychen-network in
+    # dev. Staging and production set MESSENGER_TRANSPORT_DSN on the Dokploy
+    # compose so it points at the deployed broker.
+    MESSENGER_TRANSPORT_DSN: ${MESSENGER_TRANSPORT_DSN:-amqp://espace:espace@rabbitmq:5672/lychen}
+    REDIS_URL: redis://redis:6379
+    # The proposals' photos (S3PhotoStorage): the storage's address from the API, the one
+    # the browser sees (signed into every URL), the region, the keys and the bucket.
+    S3_ACCESS_KEY: ${S3_ACCESS_KEY:-}
+    S3_BUCKET_AREA_PROPOSALS: ${S3_BUCKET_AREA_PROPOSALS:-espace-lychen-area-proposals}
+    S3_ENDPOINT: ${S3_ENDPOINT:-http://minio:9000}
+    S3_PUBLIC_ENDPOINT: ${S3_PUBLIC_ENDPOINT:-http://localhost:19900}
+    S3_REGION: ${S3_REGION:-us-east-1}
+    S3_SECRET_KEY: ${S3_SECRET_KEY:-}
+    # The workflows (bin/worker.php, HttpTemporalClient; see .env): Temporal's gRPC address
+    # for the worker, its HTTP API for the API, the namespace and espace's task queue, then
+    # Novu, which the activities notify through. Staging and production set them on the
+    # Dokploy compose, TODO: the shared instances'.
+    NOVU_API_KEY: ${NOVU_API_KEY:-}
+    NOVU_API_URL: ${NOVU_API_URL:-https://api.novu.co}
+    TEMPORAL_ADDRESS: ${TEMPORAL_ADDRESS:-temporal:7233}
+    TEMPORAL_HTTP_URL: ${TEMPORAL_HTTP_URL:-http://temporal:7243}
+    TEMPORAL_NAMESPACE: ${TEMPORAL_NAMESPACE:-default}
+    TEMPORAL_TASK_QUEUE: ${TEMPORAL_TASK_QUEUE:-espace}
+
 services:
     database:
         environment:
@@ -35,30 +73,7 @@ services:
             redis:
                 condition: service_started
         environment:
-            DATABASE_URL: postgresql://${POSTGRES_USER:-userlocal}:${POSTGRES_PASSWORD:-PasswordForLocal!}@database:5432/${POSTGRES_DB:-app}?serverVersion=${POSTGRES_VERSION:-18}&charset=${POSTGRES_CHARSET:-utf8}
-            # Central Mercure hub (projects/common/mercure), `espace` tenant, reached over
-            # lychen-network in dev: the API publishes to MERCURE_URL, browsers connect to
-            # MERCURE_PUBLIC_URL, which every token also names as its audience — it must be
-            # the hub's MERCURE_PUBLIC_ORIGIN + /espace/.well-known/mercure. The secrets are
-            # that tenant's publisher and subscriber keys, 32 bytes at least. Staging and
-            # production set all four on the Dokploy compose.
-            MERCURE_JWT_SECRET: ${MERCURE_JWT_SECRET:-!ChangeThisDevKey-espace-publisher!}
-            MERCURE_PUBLIC_URL: ${MERCURE_PUBLIC_URL:-http://localhost:8800/espace/.well-known/mercure}
-            MERCURE_SUBSCRIBER_JWT_SECRET: ${MERCURE_SUBSCRIBER_JWT_SECRET:-!ChangeThisDevKey-espace-subscriber!}
-            MERCURE_URL: ${MERCURE_URL:-http://mercure/espace/.well-known/mercure}
-            # Central broker (projects/common/rabbitmq), reached over lychen-network in
-            # dev. Staging and production set MESSENGER_TRANSPORT_DSN on the Dokploy
-            # compose so it points at the deployed broker.
-            MESSENGER_TRANSPORT_DSN: ${MESSENGER_TRANSPORT_DSN:-amqp://espace:espace@rabbitmq:5672/lychen}
-            REDIS_URL: redis://redis:6379
-            # The proposals' photos (S3PhotoStorage): the storage's address from the API, the one
-            # the browser sees (signed into every URL), the region, the keys and the bucket.
-            S3_ACCESS_KEY: ${S3_ACCESS_KEY:-}
-            S3_BUCKET_AREA_PROPOSALS: ${S3_BUCKET_AREA_PROPOSALS:-espace-lychen-area-proposals}
-            S3_ENDPOINT: ${S3_ENDPOINT:-http://minio:9000}
-            S3_PUBLIC_ENDPOINT: ${S3_PUBLIC_ENDPOINT:-http://localhost:19900}
-            S3_REGION: ${S3_REGION:-us-east-1}
-            S3_SECRET_KEY: ${S3_SECRET_KEY:-}
+            <<: *api-environment
             SERVER_NAME: ${SERVER_NAME:-localhost}, php:80
             TRUSTED_HOSTS: ${TRUSTED_HOSTS:-^${SERVER_NAME:-example\.com|localhost}|php$$}
             TRUSTED_PROXIES: ${TRUSTED_PROXIES:-127.0.0.0/8,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16}
@@ -70,6 +85,23 @@ services:
             # No libs/php mount here: CI and Dokploy run the lychen/* bundles the
             # image bakes in /packages. The dev stack mounts them (compose.override.yml).
 
+    # The Temporal worker: RoadRunner and bin/worker.php (.rr.yml), from the API's image
+    # and environment. Only with the `temporal` profile, which the local up and down set
+    # (moon.yml), and an environment sets on its Dokploy compose (COMPOSE_PROFILES=temporal)
+    # once it has a Temporal instance: without one, the worker cannot start.
+    temporal-worker:
+        command: ["rr", "serve", "-c", ".rr.yml"]
+        depends_on:
+            database:
+                condition: service_healthy
+        environment:
+            <<: *api-environment
+        healthcheck:
+            test: ["CMD", "rr", "workers", "-c", ".rr.yml"]
+        image: ${IMAGES_PREFIX:-}espace-api:${IMAGE_TAG:-latest}
+        profiles:
+            - temporal
+        restart: unless-stopped
     redis:
         healthcheck:
             retries: 5

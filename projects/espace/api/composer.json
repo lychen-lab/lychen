@@ -60,7 +60,8 @@
         "symfony/uid": "8.2.*",
         "symfony/validator": "8.2.*",
         "symfony/workflow": "8.2.*",
-        "symfony/yaml": "8.2.*"
+        "symfony/yaml": "8.2.*",
+        "temporal/sdk": "^2.21"
     },
     "require-dev": {
         "dama/doctrine-test-bundle": "8.7.*",

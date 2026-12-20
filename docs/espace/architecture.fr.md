@@ -20,7 +20,8 @@ Symfony (voir [Mises en relation](#mises-en-relation)).
 ### Projets et services partagés
 
 - **`espace-api`** (`projects/espace/api`) : Symfony + API Platform, avec sa propre base
-  PostgreSQL et son Redis (`compose.yml`). Pas de conteneur worker.
+  PostgreSQL et son Redis (`compose.yml`), et son worker Temporal, qui ne fait encore tourner
+  aucun workflow (`temporal-worker`, voir [Temporal et Novu : le socle](#temporal-et-novu--le-socle)).
 - **`espace-app`** (`projects/espace/app`) : PWA Vue 3, réservée aux utilisateurs connectés.
   Elle liste les propositions et les demandes de terrain, en affiche une, et garde des favoris
   dans le `localStorage` du navigateur (non liés au compte). Dans « Mes espaces »
@@ -43,7 +44,8 @@ Les trois sont déployés via Dokploy par le pipeline du monorepo
   `espace.events` et lychen/config y branche Messenger, mais l'API ne dispatche aucun message,
   et ne publie ni ne consomme aucun événement du bus.
 
-En local, `moon run espace-api:dev` démarre l'API avec mailpit, Mercure et RabbitMQ, et
+En local, `moon run espace-api:dev` démarre l'API avec mailpit, Mercure et RabbitMQ, le serveur
+de développement de Temporal et le worker, et
 `moon run espace-app:dev` l'app.
 
 ### Exposition API (espace-api)
@@ -205,12 +207,51 @@ du monorepo, sur le tenant `espace` — voir [deployment.md](../deployment.md#ce
   espace n'envoie encore aucune notification : l'architecture cible les envoie depuis les
   activités Temporal, via Novu.
 
+### Temporal et Novu : le socle
+
+Ce sur quoi tourneront les workflows de l'[architecture cible](#architecture-cible-non-implémentée)
+(B5a). Aucun workflow n'existe encore.
+
+- **Le worker** : `bin/worker.php` (`App\Temporal\Worker\TemporalWorker`) sous RoadRunner
+  (`.rr.yml`), le service `temporal-worker` de `compose.yml` : l'image et l'environnement de
+  l'API, sur la task queue `espace` (`TEMPORAL_TASK_QUEUE`). Une classe portant
+  `#[WorkflowInterface]` ou `#[ActivityInterface]` de Temporal est l'un de ses workflows ou de
+  ses activities (`Kernel::build()`), une activity étant un service du conteneur, dont les
+  services sont réinitialisés après chaque activity (`ResetServicesInterceptor`).
+- **L'API démarre et signale les workflows par l'API HTTP de Temporal** (`TemporalClient` :
+  `HttpTemporalClient`, à `TEMPORAL_HTTP_URL` ; un serveur Temporal 1.22 ou plus récent), avec
+  des IDs uniquement. Démarrer un workflow déjà en cours ne fait rien de plus (`USE_EXISTING`) ;
+  un signal à un workflow qui ne tourne pas lève `WorkflowNotFound`. Pas le client gRPC du SDK :
+  son extension grpc ne peut pas être dans l'image de production (compilée sous QEMU pour arm64,
+  elle faisait dépasser à chaque build d'image d'API la limite de 6 h de GitHub). espace-api a
+  donc son propre `Dockerfile` : celui partagé, plus `sockets` et RoadRunner dans toutes les
+  images, et `grpc` et le serveur de test de Temporal dans les seules images de dev et de test.
+- **Notifications** : `Notifier` (`NovuNotifier`, à `NOVU_API_URL` avec `NOVU_API_KEY`), appelé
+  depuis les activities uniquement : un déclenchement d'un workflow Novu, pour le subscriber
+  qu'est l'ID Zitadel de la personne, avec un `transactionId` qu'une nouvelle tentative répète.
+  Sans clé, la notification est seulement journalisée. Les templates Novu ne sont pas dans le
+  monorepo.
+- **En local**, `moon run espace-api:dev` démarre aussi le serveur de développement de Temporal
+  (`temporal`, son interface web sur http://localhost:19233) et le worker : le profil compose
+  `temporal`, que posent les tâches `up` et `down` d'espace-api. TODO : les instances partagées
+  DEV de Temporal et de Novu (leurs adresses, namespace et clé). Un environnement Dokploy fait
+  tourner le worker dès que son compose pose `COMPOSE_PROFILES=temporal` et les variables
+  Temporal.
+- **Tests** : le Temporal Test Framework (`tests/Utils/Temporal/WorkflowTestCase`). Le premier
+  test de workflow démarre, dans le conteneur, le serveur de test à saut de temps et RoadRunner
+  avec le worker en environnement de test (`.rr.test.yml`). Une activity qui touche PostgreSQL y
+  est simulée (`$this->activityMocks`) et testée seule, comme service : le worker est un autre
+  processus, hors de la transaction des tests. `InMemoryNotifier` tient lieu de Novu.
+  `TemporalHarnessTest` éprouve le harnais sur un workflow à lui
+  (`tests/Functional/Temporal/Fixture`, enregistré en environnement de test seulement).
+
 ## Architecture cible (non implémentée)
 
 > **Statut : non implémentée.** Cette partie est la conception visée du processus de
-> validation et de mise en relation d'espace. Rien n'en existe encore dans le monorepo :
-> que les photos des propositions sur Minio (voir Tel que construit) : espace-api n'a aucune
-> dépendance Temporal ou Novu et `projects/espace` n'a pas de worker. Aujourd'hui, la validation, ce sont les
+> validation et de mise en relation d'espace. Rien n'en existe encore dans le monorepo hors
+> les photos des propositions sur Minio et le socle sur lequel tourneront les workflows (voir
+> Tel que construit : le worker, les clients Temporal et Novu, le harnais de tests) : aucun
+> workflow, aucune notification. Aujourd'hui, la validation, ce sont les
 > workflows Symfony de [Cycle de vie des annonces et modération](#cycle-de-vie-des-annonces-et-modération),
 > appliqués par des opérations d'API. Les conventions ci-dessous sont celles à suivre quand
 > cette architecture sera construite ; d'ici là, elles ne décrivent aucun code.
@@ -243,7 +284,7 @@ Dokploy
     └── Worker Temporal (même image Docker que l'API, entrypoint bin/worker.php)
 ```
 
-**Environnement DEV** : Temporal et Novu doivent tourner sur des **instances partagées**, pas en local, comme Zitadel aujourd'hui (Minio n'a pas d'instance partagée : il tourne en local, dans le `compose.override.yml` d'espace-api). Objectif : ne pas avoir à faire tourner ces services sur les machines de dev. Seuls l'API, le front et le worker de `espace.lychen` seraient lancés localement, pointant vers ces instances partagées.
+**Environnement DEV** : Temporal et Novu doivent tourner sur des **instances partagées**, pas en local, comme Zitadel aujourd'hui (Minio n'a pas d'instance partagée : il tourne en local, dans le `compose.override.yml` d'espace-api ; tant que l'instance partagée de Temporal n'existe pas, son serveur de développement y tourne aussi). Objectif : ne pas avoir à faire tourner ces services sur les machines de dev. Seuls l'API, le front et le worker de `espace.lychen` seraient lancés localement, pointant vers ces instances partagées.
 
 > À documenter séparément quand disponible : URLs des instances partagées DEV, procédure d'obtention des credentials/namespaces Temporal, Zitadel, Novu.
 

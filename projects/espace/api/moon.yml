@@ -20,3 +20,12 @@ tags:
   - version
   - compose-local
   - mco
+tasks:
+  # The local stack runs the Temporal server and worker too (compose.override.yml's
+  # `temporal` profile): `up` starts them, `down` stops them with the rest.
+  up:
+    env:
+      COMPOSE_PROFILES: temporal
+  down:
+    env:
+      COMPOSE_PROFILES: temporal

@@ -4,12 +4,21 @@ declare(strict_types=1);
 
 use App\Geocoding\ApiAdresseGeocoder;
 use App\Geocoding\Geocoder;
+use App\Notification\Notifier;
+use App\Notification\NovuNotifier;
 use App\Storage\PhotoStorage;
 use App\Storage\S3PhotoStorage;
+use App\Temporal\HttpTemporalClient;
+use App\Temporal\TemporalClient;
+use App\Temporal\Worker\TemporalWorker;
+use App\Tests\Utils\InMemoryNotifier;
 use App\Tests\Utils\InMemoryPhotoStorage;
 use App\Tests\Utils\StubGeocoder;
 use AsyncAws\S3\S3Client;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
+use Temporal\Testing\WorkerFactory as TestingWorkerFactory;
+use Temporal\Worker\WorkerFactoryInterface;
+use Temporal\WorkerFactory;
 
 return static function (ContainerConfigurator $containerConfigurator): void {
     $parameters = $containerConfigurator->parameters();
@@ -44,12 +53,27 @@ return static function (ContainerConfigurator $containerConfigurator): void {
     }
     $services->alias(PhotoStorage::class, S3PhotoStorage::class);
 
+    // Temporal: the API starts and signals the workflows over the HTTP API, the worker
+    // (bin/worker.php, which gets it from the container) runs them under RoadRunner.
+    $services->alias(TemporalClient::class, HttpTemporalClient::class);
+    $services->set(WorkerFactoryInterface::class)->factory([WorkerFactory::class, 'create']);
+    $services->get(TemporalWorker::class)->public();
+
+    // Notifications, sent from Temporal activities only.
+    $services->alias(Notifier::class, NovuNotifier::class);
+
     // The tests call no outside service: a few known postal codes stand for the geocoder, an
-    // array for the photos' bucket.
+    // array for the photos' bucket and for the notifications. The workflow tests' worker is
+    // the Temporal Test Framework's, which serves the activities' mocked results, and runs
+    // their own workflows and activities too (tests/Functional/Temporal/Fixture).
     if ('test' === $containerConfigurator->env()) {
         $services->set(StubGeocoder::class);
         $services->alias(Geocoder::class, StubGeocoder::class);
         $services->set(InMemoryPhotoStorage::class);
         $services->alias(PhotoStorage::class, InMemoryPhotoStorage::class);
+        $services->set(InMemoryNotifier::class);
+        $services->alias(Notifier::class, InMemoryNotifier::class);
+        $services->set(WorkerFactoryInterface::class)->factory([TestingWorkerFactory::class, 'create']);
+        $services->load('App\\Tests\\Functional\\Temporal\\Fixture\\', __DIR__.'/../tests/Functional/Temporal/Fixture/');
     }
 };
