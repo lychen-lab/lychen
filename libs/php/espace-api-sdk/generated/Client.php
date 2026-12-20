@@ -516,6 +516,46 @@ class Client extends \Lychen\EspaceApiSdk\Generated\Runtime\Client\Client
         return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiMercureSubscriptionGet($accept));
     }
     /**
+     * Retrieves the published AreaProposals, as anyone may read them (no authentication).
+     * @param array{
+     *    "page"?: int, //The collection page number
+     *    "itemsPerPage"?: int, //The number of items per page
+     *    "pagination"?: bool, //Enable or disable pagination
+     *    "activity"?: string|array, //Filter by activity code
+     *    "city"?: string|array, //Filter by city (partial, case-insensitive)
+     *    "areaType"?: string|array, //Filter by kind of space
+     *    "surfaceToShare[gt]"?: string, //Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)
+     *    "surfaceToShare[gte]"?: string, //Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)
+     *    "surfaceToShare[lt]"?: string, //Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)
+     *    "surfaceToShare[lte]"?: string, //Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)
+     *    "surfaceToShare[ne]"?: string, //Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)
+     *    "surfaceToShare[between]"?: string, //Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)
+     *    "near"?: string, //latitude,longitude: only the listings within radius km of this point, each with its distance
+     *    "radius"?: int, //The radius of near, in km
+     *    "order[createdAt]"?: string, //PublicAreaProposal order[createdAt]
+     * } $queryParameters
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\ApiPublicAreaProposalsGetResponse200
+     */
+    public function apiPublicareaProposalsGetCollection(array $queryParameters = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiPublicareaProposalsGetCollection($queryParameters));
+    }
+    /**
+     * Retrieves a published AreaProposal, as anyone may read it (no authentication).
+     * @param string $uuid PublicAreaProposal identifier
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiPublicareaProposalsUuidGetNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\PublicAreaProposalJsonld
+     */
+    public function apiPublicareaProposalsUuidGet(string $uuid, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiPublicareaProposalsUuidGet($uuid, $accept));
+    }
+    /**
      * @param list<callable(\Symfony\Contracts\HttpClient\HttpClientInterface): \Symfony\Contracts\HttpClient\HttpClientInterface> $additionalPlugins HttpClientInterface decorator factories, applied left-to-right after the server URL decorator
      * @param list<\Symfony\Component\Serializer\Normalizer\NormalizerInterface|\Symfony\Component\Serializer\Normalizer\DenormalizerInterface> $additionalNormalizers
      */
