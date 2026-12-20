@@ -6,9 +6,10 @@ points here.
 
 It has two parts. [As built](#as-built) describes the code as it is: read it before changing
 espace. [Target architecture (not implemented)](#target-architecture-not-implemented) is the
-intended design of the validation and matching process, on Temporal and Novu: none of it exists
-yet. Its Minio part, the proposals' photos, is built (see [Photos](#api-exposure-espace-api)), and
-so is the lifecycle of a contact, as a Symfony workflow (see [Contacts](#contacts)).
+intended design of the validation and matching process, on Temporal and Novu. Parts of it are
+built: its Minio part, the proposals' photos (see [Photos](#api-exposure-espace-api)), the
+foundation its workflows run on, the proposals' validation and a contact's lifecycle (see
+[Temporal and Novu: the foundation](#temporal-and-novu-the-foundation) and what follows it).
 
 ## As built
 
@@ -135,7 +136,7 @@ does not run it yet, the API's operations do.
 | `declined`  | `PATCH …/{uuid}/decline`            | the proposal's owner                 |
 | `cancelled` | `PATCH …/{uuid}/cancel`             | the requester, requested or accepted |
 | `agreed`    | `PATCH …/{uuid}/agree`              | the requester, once accepted         |
-| `expired`   | `app:area-matches:expire` (command) | nobody: unanswered past `respondBy`  |
+| `expired`   | `MatchLifecycleWorkflow` (Temporal) | nobody: unanswered past `respondBy`  |
 
 - **The request**: `{proposal, request?, introduction}`, the proposal published and someone
   else's, the request (optional) one of the requester's own still open, the introduction 20 to
@@ -159,8 +160,9 @@ does not run it yet, the API's operations do.
   days, `AreaMatchLifecycle::RESPONSE_DELAY`) can no longer be answered, an answer dates
   `answeredAt` and an end `endedAt`, and the agreement archives the request it answers.
   `AreaMatchLifecycle` (`request`, `apply`, `expire`) is the entry point of code that is not an
-  API operation: the activities of `MatchLifecycleWorkflow` will call it as it is. Until then,
-  schedule `app:area-matches:expire` hourly; no notification is sent (Novu, B5).
+  API operation: the activities of `MatchLifecycleWorkflow`
+  ([Contact lifecycle](#contact-lifecycle-matchlifecycleworkflow)) call it as it is, and so
+  does `app:area-matches:expire`, a daily backstop.
 
 ### Real-time updates
 
@@ -192,14 +194,15 @@ on the `espace` tenant — see [deployment.md](../deployment.md#central-mercure-
   `mine` (whether the user proposed it, which a GET gives: the app offers to contact the owner of
   someone else's only). A
   screen that sees its own proposal come back to `draft` reads the reason with a `GET`.
-- **Not a notification channel.** Mercure mirrors data to screens that are open. espace
-  sends no notification yet: the target design sends them from Temporal activities, through
-  Novu.
+- **Not a notification channel.** Mercure mirrors data to screens that are open. espace's
+  notifications leave from Temporal activities, through Novu (see
+  [Temporal and Novu: the foundation](#temporal-and-novu-the-foundation)).
 
 ### Temporal and Novu: the foundation
 
-What the [target](#target-architecture-not-implemented)'s workflows run on (B5a). The first
-of them: [Proposal validation](#proposal-validation-validationareaproposalworkflow).
+What the [target](#target-architecture-not-implemented)'s workflows run on (B5a). Its
+workflows: [Proposal validation](#proposal-validation-validationareaproposalworkflow) and
+[Contact lifecycle](#contact-lifecycle-matchlifecycleworkflow).
 
 - **The worker**: `bin/worker.php` (`App\Temporal\Worker\TemporalWorker`) under RoadRunner
   (`.rr.yml`), the `temporal-worker` service of `compose.yml`: the API's image and environment,
@@ -246,7 +249,8 @@ proposal is checked, waits for moderation, and its owner is told of the decision
   applies them) and, once they are committed (Doctrine's `postFlush`), starts the workflow with
   the proposal's UUID, or sends it the signal `decided` (no argument) after `publish` or
   `reject`, through signal-with-start: a decision reaches a workflow even when its start was
-  lost. Temporal out of reach fails no request, as the change is already written: it is logged.
+  lost (`App\Temporal\CommittedTemporalCalls` sends what the triggers noted). Temporal out
+  of reach fails no request, as the change is already written: it is logged.
 - **Its steps**: the activity `check` (whether the proposal still waits for moderation, and its
   coordinates, geocoded once more if the geocoder failed when the owner wrote it), then the wait
   for `decided`, 30 days at most (`MODERATION_DAYS`: past them the run ends, and a later
@@ -266,11 +270,44 @@ proposal is checked, waits for moderation, and its owner is told of the decision
   twice), `ValidationAreaProposalTriggerTest` (the API's starts and signals, recorded by
   `RecordingTemporalClient`).
 
+### Contact lifecycle (`MatchLifecycleWorkflow`)
+
+The second workflow of the [target](#target-architecture-not-implemented) (B5c): a contact's
+parties are told of it, and its deadline is Temporal's timer.
+
+| Workflow                 | PHP classes (`App\Temporal\AreaMatch`)                                        | Queue    | Workflow id                   |
+| ------------------------ | ----------------------------------------------------------------------------- | -------- | ----------------------------- |
+| `MatchLifecycleWorkflow` | `MatchLifecycleWorkflow`, `MatchLifecycleActivities`, `MatchLifecycleTrigger` | `espace` | `area-match-lifecycle-{uuid}` |
+
+- **Started by the request, signalled by the answer**: `MatchLifecycleTrigger` starts the
+  workflow when an `AreaMatch` is persisted, and sends it the signal `answered` (no argument)
+  after `accept` or `decline`, or a `cancel` before any answer, through signal-with-start.
+  What follows the answer (the conversation, `agree`, a later `cancel`) is no longer its
+  concern. As for the proposals, the calls leave once the change is committed
+  (`App\Temporal\CommittedTemporalCalls`), and Temporal out of reach fails no request.
+- **Its steps**: the activity `notifyOwner`, then the wait for `answered`, 14 days at most
+  (`AreaMatchLifecycle::RESPONSE_DAYS`, the delay of `respondBy`), then:
+  - unanswered, the activity `expire` applies `expire` through `AreaMatchLifecycle` (it fails,
+    for Temporal to retry it, while the contact is not yet past its `respondBy`: the clocks of
+    Temporal and the API may differ);
+  - answered, the activity `notifyRequesterOfAcceptance`, which tells the requester if the owner
+    accepted, and nobody otherwise: a refusal or a withdrawal ends silently.
+- **Notifications** (Novu): `area-match-requested`, to the owner (`matchId`, `proposalId`,
+  `proposalTitle`, `requesterFirstName`, `introduction`), and `area-match-accepted`, to the
+  requester (the same three ids and `ownerFirstName`), each with a `transactionId` of its run.
+  The parties see these first names in the contact already. A new message notifies nobody yet.
+- **`app:area-matches:expire` stays**, no longer needed hourly: a daily run catches the contacts
+  whose workflow never started (requested before it was deployed, or Temporal out of reach
+  then and no answer since).
+- **Tests**: `MatchLifecycleWorkflowTest` (the 14 days skipped), `MatchLifecycleActivitiesTest`,
+  `MatchLifecycleTriggerTest`.
+
 ## Target architecture (not implemented)
 
 > **Status: not implemented.** This part is the intended design of espace's validation and
 > matching process. Of it, the monorepo has the proposals' photos on Minio, the foundation the
-> workflows run on and the proposals' validation (see As built); nothing else. Today the
+> workflows run on, the proposals' validation and a contact's lifecycle (see As built); not
+> `ValidationAreaRequestWorkflow` nor `MatchingWorkflow`. Today the
 > validation is the Symfony workflows of
 > [Listing lifecycle and moderation](#listing-lifecycle-and-moderation), applied through API
 > operations. The conventions below are the ones to follow when this design is built; until
@@ -338,9 +375,12 @@ Dokploy
 - **Ends (success)**: both parties agree → creates the agreement + closes the `AreaRequest`
 - **Ends (failure)**: timeout or refusal → terminates silently
 - **Built so far**: the pair's state, the `AreaMatch` entity and its Symfony workflow
-  ([Contacts](#contacts)): its activities apply its transitions through `AreaMatchLifecycle`,
-  its timer replaces `app:area-matches:expire`. A contact also exists without a request (the
-  requester asks from a proposal): the workflow then has no `AreaRequest` to close.
+  ([Contacts](#contacts)), and the workflow itself, one per contact
+  ([Contact lifecycle](#contact-lifecycle-matchlifecycleworkflow)): it tells the owner of the
+  request and the requester of the acceptance, and expires the unanswered. Not built: the
+  agreement's notifications and closing the request, which the parties' `agree` does in the
+  API. A contact also exists without a request (the requester asks from a proposal): the
+  workflow then has no `AreaRequest` to close.
 
 ### Temporal conventions — non-negotiable
 
