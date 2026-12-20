@@ -44,6 +44,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \Lychen\EspaceApiSdk\Generated\Model\AreaRequestAreaRequestRejectJsonMergePatch::class => \Lychen\EspaceApiSdk\Generated\Normalizer\AreaRequestAreaRequestRejectJsonMergePatchNormalizer::class,
         
+        \Lychen\EspaceApiSdk\Generated\Model\AreaRequestCountsJsonld::class => \Lychen\EspaceApiSdk\Generated\Normalizer\AreaRequestCountsJsonldNormalizer::class,
+        
         \Lychen\EspaceApiSdk\Generated\Model\AreaRequestWorkflowDiagramJsonld::class => \Lychen\EspaceApiSdk\Generated\Normalizer\AreaRequestWorkflowDiagramJsonldNormalizer::class,
         
         \Lychen\EspaceApiSdk\Generated\Model\AreaRequestJsonld::class => \Lychen\EspaceApiSdk\Generated\Normalizer\AreaRequestJsonldNormalizer::class,
@@ -134,6 +136,7 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \Lychen\EspaceApiSdk\Generated\Normalizer\AreaRequestAreaRequestPatchJsonMergePatchNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\AreaRequestAreaRequestPatchJsonMergePatchNormalizer(),
             \Lychen\EspaceApiSdk\Generated\Normalizer\AreaRequestAreaRequestPostNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\AreaRequestAreaRequestPostNormalizer(),
             \Lychen\EspaceApiSdk\Generated\Normalizer\AreaRequestAreaRequestRejectJsonMergePatchNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\AreaRequestAreaRequestRejectJsonMergePatchNormalizer(),
+            \Lychen\EspaceApiSdk\Generated\Normalizer\AreaRequestCountsJsonldNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\AreaRequestCountsJsonldNormalizer(),
             \Lychen\EspaceApiSdk\Generated\Normalizer\AreaRequestWorkflowDiagramJsonldNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\AreaRequestWorkflowDiagramJsonldNormalizer(),
             \Lychen\EspaceApiSdk\Generated\Normalizer\AreaRequestJsonldNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\AreaRequestJsonldNormalizer(),
             \Lychen\EspaceApiSdk\Generated\Normalizer\ConstraintViolationNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\ConstraintViolationNormalizer(),

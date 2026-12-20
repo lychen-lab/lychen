@@ -4,6 +4,7 @@ namespace App\Tests\Security;
 
 use App\Factory\AreaRequestFactory;
 use App\Factory\PersonFactory;
+use App\Security\Role;
 use App\Workflow\AreaRequest\AreaRequestWorkflow;
 use Lychen\Test\AbstractApiTestCase;
 
@@ -17,6 +18,10 @@ class AreaRequestSecurityTest extends AbstractApiTestCase
 
         $this->browser()
             ->get('/api/area_requests/'.AreaRequestFactory::createOne()->getUuid().'/workflow_mermaid')
+            ->assertStatus(401);
+
+        $this->browser()
+            ->get('/api/area_requests/place_counts')
             ->assertStatus(401);
     }
 
@@ -35,6 +40,32 @@ class AreaRequestSecurityTest extends AbstractApiTestCase
             ->get('/api/area_requests')
             ->assertStatus(200)
             ->assertJsonMatches('totalItems', 2);
+    }
+
+    public function testPlaceCountsOnlyCountWhatTheCollectionLists(): void
+    {
+        $user = PersonFactory::createOne();
+        $other = PersonFactory::createOne();
+        AreaRequestFactory::createOne(['requester' => $user, 'place' => AreaRequestWorkflow::PLACE_DRAFT]);
+        AreaRequestFactory::createOne(['requester' => $other, 'place' => AreaRequestWorkflow::PLACE_ACTIVE]);
+        AreaRequestFactory::createOne(['requester' => $other, 'place' => AreaRequestWorkflow::PLACE_DRAFT]);
+        AreaRequestFactory::createOne(['requester' => $other, 'place' => AreaRequestWorkflow::PLACE_PENDING_VALIDATION]);
+        AreaRequestFactory::createOne(['requester' => $other, 'place' => AreaRequestWorkflow::PLACE_ARCHIVED]);
+
+        $this->browser()
+            ->actingAs($user)
+            ->get('/api/area_requests/place_counts')
+            ->assertStatus(200)
+            ->assertJsonMatches('counts', ['draft' => 1, 'active' => 1])
+            ->assertJsonMatches('total', 2);
+
+        // A moderator also sees what waits for validation, never the drafts of others.
+        $this->browser()
+            ->actingAs(PersonFactory::createOne(['roles' => [Role::MODERATOR]]))
+            ->get('/api/area_requests/place_counts')
+            ->assertStatus(200)
+            ->assertJsonMatches('counts', ['active' => 1, 'pending_validation' => 1])
+            ->assertJsonMatches('total', 2);
     }
 
     public function testInactiveRequestOfAnotherUserIsNotReachable(): void

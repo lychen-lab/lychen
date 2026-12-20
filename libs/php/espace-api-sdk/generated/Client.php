@@ -277,6 +277,23 @@ class Client extends \Lychen\EspaceApiSdk\Generated\Runtime\Client\Client
         return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaRequestsPost($requestBody, $accept));
     }
     /**
+     * Counts the AreaRequests the user may see by workflow place, under the filters of the collection.
+     * @param array{
+     *    "mine"?: bool, //true: only the current user's own, whatever their place; false: all but theirs
+     *    "activity"?: string|array, //Filter by activity code
+     *    "city"?: string|array, //Filter by city (partial, case-insensitive)
+     * } $queryParameters
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaRequestsplaceCountsGetNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaRequestCountsJsonld
+     */
+    public function apiAreaRequestsplaceCountsGet(array $queryParameters = [], array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaRequestsplaceCountsGet($queryParameters, $accept));
+    }
+    /**
      * Removes the AreaRequest resource.
      * @param string $uuid AreaRequest identifier
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
