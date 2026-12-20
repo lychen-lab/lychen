@@ -99,12 +99,56 @@ function patchSpec(\stdClass $spec): void
     }
 
     foreach ($spec->paths ?? [] as $item) {
-        patchParameters($item->parameters ?? []);
+        if (isset($item->parameters)) {
+            $item->parameters = mergeArrayFilterTwins($item->parameters);
+            patchParameters($item->parameters);
+        }
         foreach (['get', 'put', 'post', 'delete', 'options', 'head', 'patch', 'trace'] as $method) {
-            patchParameters($item->{$method}->parameters ?? []);
+            if (isset($item->{$method}->parameters)) {
+                $item->{$method}->parameters = mergeArrayFilterTwins($item->{$method}->parameters);
+                patchParameters($item->{$method}->parameters);
+            }
         }
     }
     patchParameters($spec->components->parameters ?? []);
+}
+
+/**
+ * API Platform documents each filter twice, `city` for one value and `city[]` for several. Jane
+ * folds the two into one `city` argument but sends any value as `city[]` (`city[]=a`), which a
+ * filter that only reads a string ignores: the sort of `order[createdAt]`. Both become the one
+ * `city` parameter here, of either type, which patchParameters has sent as `city=a` or
+ * `city[0]=a&city[1]=b`, what every filter reads.
+ *
+ * @param list<\stdClass> $parameters the parameters of an operation or a path item
+ *
+ * @return list<\stdClass>
+ */
+function mergeArrayFilterTwins(array $parameters): array
+{
+    $isQuery = static fn (\stdClass $parameter): bool => 'query' === ($parameter->in ?? null) && isset($parameter->schema);
+    $isArray = static fn (\stdClass $parameter): bool => 'array' === ($parameter->schema->type ?? null);
+
+    $single = [];
+    foreach ($parameters as $parameter) {
+        if ($isQuery($parameter) && !$isArray($parameter)) {
+            $single[$parameter->name ?? ''] = $parameter;
+        }
+    }
+
+    $merged = [];
+    foreach ($parameters as $parameter) {
+        $name = (string) ($parameter->name ?? '');
+        $twin = str_ends_with($name, '[]') ? ($single[substr($name, 0, -2)] ?? null) : null;
+        if (null !== $twin && $isQuery($parameter) && $isArray($parameter)) {
+            $twin->schema->type = array_values(array_unique([...(array) ($twin->schema->type ?? 'string'), 'array']));
+            $twin->schema->items = $parameter->schema->items ?? new \stdClass();
+            continue;
+        }
+        $merged[] = $parameter;
+    }
+
+    return $merged;
 }
 
 /**
@@ -116,12 +160,13 @@ function patchParameters(array|\stdClass $parameters): void
         if ('query' !== ($parameter->in ?? null)) {
             continue;
         }
-        // Jane names an array filter `city[]` as `city`, and writes an exploded `form` array as
-        // `city=a&city=b`, of which PHP keeps the last only. As deepObject, it writes
-        // `city[0]=a&city[1]=b`, which API Platform reads as the array. (The TypeScript SDKs need
-        // the opposite patch: their client rejects deepObject arrays.)
-        if ('array' === ($parameter->schema->type ?? null)) {
-            $parameter->style = 'deepObject';
+        // An array filter must reach PHP as a list. Jane writes an exploded `form` array as
+        // `city=a&city=b`, of which PHP keeps the last only, and a `deepObject` one as
+        // `city[0]=a&city[1]=b` (one value as `city=a`). Under a name that ends with `[]` (a
+        // filter without its twin), `form` gives `city[]=a&city[]=b` and `deepObject` would add an
+        // index after the `[]`.
+        if (\in_array('array', (array) ($parameter->schema->type ?? []), true)) {
+            $parameter->style = str_ends_with((string) ($parameter->name ?? ''), '[]') ? 'form' : 'deepObject';
             $parameter->explode = true;
         }
         // Jane sends the documented default of every query parameter the caller leaves out. The

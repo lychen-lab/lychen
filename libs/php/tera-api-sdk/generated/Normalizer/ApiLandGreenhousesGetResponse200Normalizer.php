@@ -29,12 +29,15 @@ class ApiLandGreenhousesGetResponse200Normalizer implements DenormalizerInterfac
     {
         $object = new \Lychen\TeraApiSdk\Generated\Model\ApiLandGreenhousesGetResponse200();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Lychen\TeraApiSdk\Generated\Model\ApiLandGreenhousesGetResponse200::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('totalItems', $data)) {
@@ -77,6 +80,9 @@ class ApiLandGreenhousesGetResponse200Normalizer implements DenormalizerInterfac
         if (array_key_exists('view', get_object_vars($data)) && null !== ($data->view ?? null)) {
             $normalized_1 = $this->normalizer->normalize($data->view, 'json', $context);
             $dataArray['view'] = \is_iterable($normalized_1) ? new \Lychen\TeraApiSdk\Generated\Runtime\JsonObject($normalized_1) : $normalized_1;
+        }
+        if (!array_key_exists('member', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Lychen\TeraApiSdk\Generated\Model\ApiLandGreenhousesGetResponse200::class, 'member');
         }
         $values = null;
         if (null !== $data->member) {

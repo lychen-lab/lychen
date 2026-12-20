@@ -29,12 +29,15 @@ class LandHarvestEntryLandHarvestEntryPatchJsonMergePatchNormalizer implements D
     {
         $object = new \Lychen\TeraApiSdk\Generated\Model\LandHarvestEntryLandHarvestEntryPatchJsonMergePatch();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Lychen\TeraApiSdk\Generated\Model\LandHarvestEntryLandHarvestEntryPatchJsonMergePatch::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('weight', $data)) {
@@ -52,7 +55,7 @@ class LandHarvestEntryLandHarvestEntryPatchJsonMergePatchNormalizer implements D
         if (\array_key_exists('harvestedAt', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['harvestedAt']);
             if (false === $date) {
-                if (is_string($data['harvestedAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['harvestedAt'])) {
+                if (is_string($data['harvestedAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['harvestedAt'])) {
                     try {
                         $date = new \DateTime($data['harvestedAt']);
                     } catch (\Exception) {
@@ -94,7 +97,7 @@ class LandHarvestEntryLandHarvestEntryPatchJsonMergePatchNormalizer implements D
             $dataArray['notes'] = $values;
         }
         if (array_key_exists('harvestedAt', get_object_vars($data)) && null !== ($data->harvestedAt ?? null)) {
-            $dataArray['harvestedAt'] = $data->harvestedAt->format('Y-m-d\TH:i:sP');
+            $dataArray['harvestedAt'] = $data->harvestedAt->format('000000' === $data->harvestedAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('quality', get_object_vars($data)) && null !== ($data->quality ?? null)) {
             $dataArray['quality'] = $data->quality;

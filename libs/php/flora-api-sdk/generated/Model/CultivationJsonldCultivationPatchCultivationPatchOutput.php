@@ -8,7 +8,7 @@ class CultivationJsonldCultivationPatchCultivationPatchOutput implements Additio
 {
     use AdditionalAndPatternProperties;
     /**
-     * @var mixed
+     * @var string|HydraItemBaseSchemaContextOneOf1
      */
     public $context;
     /**

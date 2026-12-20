@@ -31,14 +31,20 @@ class AreaActivityAreaActivityCollectionJsonldNormalizer implements Denormalizer
         if (null === $data || false === \is_array($data)) {
             return $object;
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('@context', $data)) {
-            $object->context = $data['@context'];
+            $value = $data['@context'];
+            if (is_string($data['@context'])) {
+                $value = $data['@context'];
+            } elseif (is_array($data['@context']) and \array_key_exists('@vocab', $data['@context']) and (\array_key_exists('hydra', $data['@context']) and $data['@context']['hydra'] == 'http://www.w3.org/ns/hydra/core#')) {
+                $value = $this->denormalizer->denormalize($data['@context'], \Lychen\EspaceApiSdk\Generated\Model\HydraItemBaseSchemaContextOneOf1::class, 'json', $context);
+            }
+            $object->context = $value;
             unset($data['@context']);
         }
         if (\array_key_exists('@id', $data)) {
@@ -50,13 +56,13 @@ class AreaActivityAreaActivityCollectionJsonldNormalizer implements Denormalizer
             unset($data['@type']);
         }
         if (\array_key_exists('code', $data) && $data['code'] !== null) {
-            $value = $data['code'];
+            $value_1 = $data['code'];
             if (is_string($data['code'])) {
-                $value = $data['code'];
+                $value_1 = $data['code'];
             } elseif (is_null($data['code'])) {
-                $value = $data['code'];
+                $value_1 = $data['code'];
             }
-            $object->code = $value;
+            $object->code = $value_1;
             unset($data['code']);
         }
         elseif (\array_key_exists('code', $data)) {
@@ -64,22 +70,22 @@ class AreaActivityAreaActivityCollectionJsonldNormalizer implements Denormalizer
             unset($data['code']);
         }
         if (\array_key_exists('uuid', $data) && $data['uuid'] !== null) {
-            $value_1 = $data['uuid'];
+            $value_2 = $data['uuid'];
             if (is_string($data['uuid'])) {
-                $value_1 = $data['uuid'];
+                $value_2 = $data['uuid'];
             } elseif (is_null($data['uuid'])) {
-                $value_1 = $data['uuid'];
+                $value_2 = $data['uuid'];
             }
-            $object->uuid = $value_1;
+            $object->uuid = $value_2;
             unset($data['uuid']);
         }
         elseif (\array_key_exists('uuid', $data)) {
             $object->uuid = null;
             unset($data['uuid']);
         }
-        foreach ($data as $key => $value_2) {
+        foreach ($data as $key => $value_3) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_2;
+                $object[$key] = $value_3;
             }
         }
         return $object;
@@ -88,31 +94,44 @@ class AreaActivityAreaActivityCollectionJsonldNormalizer implements Denormalizer
     {
         $dataArray = [];
         if (array_key_exists('context', get_object_vars($data)) && null !== ($data->context ?? null)) {
-            $dataArray['@context'] = $data->context;
+            $value = $data->context;
+            if (is_string($data->context)) {
+                $value = $data->context;
+            } elseif (is_object($data->context)) {
+                $normalized = $this->normalizer->normalize($data->context, 'json', $context);
+                $value = \is_iterable($normalized) ? new \Lychen\EspaceApiSdk\Generated\Runtime\JsonObject($normalized) : $normalized;
+            }
+            $dataArray['@context'] = $value;
+        }
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Lychen\EspaceApiSdk\Generated\Model\AreaActivityAreaActivityCollectionJsonld::class, 'id');
         }
         $dataArray['@id'] = $data->id;
+        if (!array_key_exists('type', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Lychen\EspaceApiSdk\Generated\Model\AreaActivityAreaActivityCollectionJsonld::class, 'type');
+        }
         $dataArray['@type'] = $data->type;
         if (array_key_exists('code', get_object_vars($data)) && null !== ($data->code ?? null)) {
-            $value = $data->code;
+            $value_1 = $data->code;
             if (is_string($data->code)) {
-                $value = $data->code;
+                $value_1 = $data->code;
             } elseif (is_null($data->code)) {
-                $value = $data->code;
+                $value_1 = $data->code;
             }
-            $dataArray['code'] = $value;
+            $dataArray['code'] = $value_1;
         }
         if (array_key_exists('uuid', get_object_vars($data)) && null !== ($data->uuid ?? null)) {
-            $value_1 = $data->uuid;
+            $value_2 = $data->uuid;
             if (is_string($data->uuid)) {
-                $value_1 = $data->uuid;
+                $value_2 = $data->uuid;
             } elseif (is_null($data->uuid)) {
-                $value_1 = $data->uuid;
+                $value_2 = $data->uuid;
             }
-            $dataArray['uuid'] = $value_1;
+            $dataArray['uuid'] = $value_2;
         }
-        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_3) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_2;
+                $dataArray[$key] = $value_3;
             }
         }
         return $dataArray;
