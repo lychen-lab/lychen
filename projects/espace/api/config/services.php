@@ -13,6 +13,7 @@ use App\Temporal\TemporalClient;
 use App\Temporal\Worker\TemporalWorker;
 use App\Tests\Utils\InMemoryNotifier;
 use App\Tests\Utils\InMemoryPhotoStorage;
+use App\Tests\Utils\RecordingTemporalClient;
 use App\Tests\Utils\StubGeocoder;
 use AsyncAws\S3\S3Client;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
@@ -63,7 +64,7 @@ return static function (ContainerConfigurator $containerConfigurator): void {
     $services->alias(Notifier::class, NovuNotifier::class);
 
     // The tests call no outside service: a few known postal codes stand for the geocoder, an
-    // array for the photos' bucket and for the notifications. The workflow tests' worker is
+    // array for the photos' bucket, for the notifications and for the API's calls to Temporal. The workflow tests' worker is
     // the Temporal Test Framework's, which serves the activities' mocked results, and runs
     // their own workflows and activities too (tests/Functional/Temporal/Fixture).
     if ('test' === $containerConfigurator->env()) {
@@ -73,6 +74,8 @@ return static function (ContainerConfigurator $containerConfigurator): void {
         $services->alias(PhotoStorage::class, InMemoryPhotoStorage::class);
         $services->set(InMemoryNotifier::class);
         $services->alias(Notifier::class, InMemoryNotifier::class);
+        $services->set(RecordingTemporalClient::class);
+        $services->alias(TemporalClient::class, RecordingTemporalClient::class);
         $services->set(WorkerFactoryInterface::class)->factory([TestingWorkerFactory::class, 'create']);
         $services->load('App\\Tests\\Functional\\Temporal\\Fixture\\', __DIR__.'/../tests/Functional/Temporal/Fixture/');
     }

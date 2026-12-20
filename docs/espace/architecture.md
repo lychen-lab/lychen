@@ -15,8 +15,8 @@ so is the lifecycle of a contact, as a Symfony workflow (see [Contacts](#contact
 ### Projects and shared services
 
 - **`espace-api`** (`projects/espace/api`): Symfony + API Platform, with its own PostgreSQL and
-  Redis (`compose.yml`), and its Temporal worker, which runs no workflow yet (`temporal-worker`,
-  see [Temporal and Novu: the foundation](#temporal-and-novu-the-foundation)).
+  Redis (`compose.yml`), and its Temporal worker (`temporal-worker`, see
+  [Temporal and Novu: the foundation](#temporal-and-novu-the-foundation)).
 - **`espace-app`** (`projects/espace/app`): Vue 3 PWA, for signed-in users only. It lists the
   land proposals and requests, shows one, and keeps favourites in the browser's `localStorage`
   (not tied to the account). Under "My spaces" (`/my-land-proposals`), an owner creates a land
@@ -114,10 +114,11 @@ own Symfony workflow, with the same shape:
   workflows' events (a rejection needs a reason, submitting clears it, archiving dates the
   listing), so they hold whoever applies a transition. `AreaLifecycle`
   (`submit`, `accept`, `reject`, `archive`, `isEditable`) is the entry point of code that is not
-  an API operation: the activities of `ValidationAreaProposalWorkflow` and
-  `ValidationAreaRequestWorkflow` ([target architecture](#target-architecture-not-implemented))
-  will call it as it is, then persist. Temporal does not orchestrate the validation yet: until
-  it does, the transitions above are the whole process.
+  an API operation, such as the activities of the
+  [target architecture](#target-architecture-not-implemented)'s workflows, which call it as it
+  is, then persist. A proposal's transitions start and signal its validation
+  workflow ([Proposal validation](#proposal-validation-validationareaproposalworkflow)), which
+  tells its owner; a request's are still the whole process.
 
 ### Contacts
 
@@ -197,8 +198,8 @@ on the `espace` tenant — see [deployment.md](../deployment.md#central-mercure-
 
 ### Temporal and Novu: the foundation
 
-What the [target](#target-architecture-not-implemented)'s workflows will run on (B5a). No
-workflow exists yet.
+What the [target](#target-architecture-not-implemented)'s workflows run on (B5a). The first
+of them: [Proposal validation](#proposal-validation-validationareaproposalworkflow).
 
 - **The worker**: `bin/worker.php` (`App\Temporal\Worker\TemporalWorker`) under RoadRunner
   (`.rr.yml`), the `temporal-worker` service of `compose.yml`: the API's image and environment,
@@ -231,12 +232,45 @@ workflow exists yet.
   `TemporalHarnessTest` runs the harness on a workflow of its own
   (`tests/Functional/Temporal/Fixture`, registered in the test environment only).
 
+### Proposal validation (`ValidationAreaProposalWorkflow`)
+
+The first workflow of the [target](#target-architecture-not-implemented) (B5b): a submitted
+proposal is checked, waits for moderation, and its owner is told of the decision.
+
+| Workflow                         | PHP classes (`App\Temporal\AreaProposal`)                                                             | Queue    | Workflow id                       |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------- | -------- | --------------------------------- |
+| `ValidationAreaProposalWorkflow` | `ValidationAreaProposalWorkflow`, `ValidationAreaProposalActivities`, `ValidationAreaProposalTrigger` | `espace` | `area-proposal-validation-{uuid}` |
+
+- **Started by the owner's `submit`, signalled by moderation's decision**:
+  `ValidationAreaProposalTrigger` notes the transitions of `area_proposal_publishing` (whoever
+  applies them) and, once they are committed (Doctrine's `postFlush`), starts the workflow with
+  the proposal's UUID, or sends it the signal `decided` (no argument) after `publish` or
+  `reject`, through signal-with-start: a decision reaches a workflow even when its start was
+  lost. Temporal out of reach fails no request, as the change is already written: it is logged.
+- **Its steps**: the activity `check` (whether the proposal still waits for moderation, and its
+  coordinates, geocoded once more if the geocoder failed when the owner wrote it), then the wait
+  for `decided`, 30 days at most (`MODERATION_DAYS`: past them the run ends, and a later
+  decision starts a new one), then the activity `notifyOwner`. One run per submission: a
+  proposal sent back and submitted again starts a new one.
+- **The decision itself stays the API's**: the moderator's `PATCH …/publish` or `…/reject`
+  applies the transition through `AreaLifecycle` as before, and answers with the listing as it
+  now is (or a 409), which the moderation screen relies on. The workflow orchestrates around
+  it: it does not apply it. (The ticket had an activity apply it after the signal, which would
+  have made the moderator's answer asynchronous.)
+- **Notifications** (Novu, to the owner's Zitadel id): `area-proposal-published` (`proposalId`,
+  `title`) and `area-proposal-rejected` (the same and `rejectionReason`). Their templates are
+  Novu's, to be created there. Each run's notification has one `transactionId` (the run's
+  workflow and run ids): an activity run again sends nothing more.
+- **Tests**: `ValidationAreaProposalWorkflowTest` (the orchestration, activities mocked, the
+  30 days skipped), `ValidationAreaProposalActivitiesTest` (each activity on PostgreSQL, run
+  twice), `ValidationAreaProposalTriggerTest` (the API's starts and signals, recorded by
+  `RecordingTemporalClient`).
+
 ## Target architecture (not implemented)
 
 > **Status: not implemented.** This part is the intended design of espace's validation and
-> matching process. Nothing of it exists in the monorepo yet but the proposals' photos on Minio
-> and the foundation the workflows will run on (see As built: the worker, the Temporal and Novu
-> clients, the test harness): no workflow, no notification. Today the
+> matching process. Of it, the monorepo has the proposals' photos on Minio, the foundation the
+> workflows run on and the proposals' validation (see As built); nothing else. Today the
 > validation is the Symfony workflows of
 > [Listing lifecycle and moderation](#listing-lifecycle-and-moderation), applied through API
 > operations. The conventions below are the ones to follow when this design is built; until
@@ -285,6 +319,7 @@ Dokploy
 
 #### 2. `ValidationAreaProposalWorkflow`
 
+- **Built**: see [Proposal validation](#proposal-validation-validationareaproposalworkflow), triggered by `submit`; the moderator's transitions stay the API's, and nothing signals a `MatchingWorkflow` yet
 - **Trigger**: `POST` of a `AreaProposal`
 - **Role**: checks area/property information; same moderation logic as above
 - **Outcome**: if approved → signals all open `MatchingWorkflow` instances so they re-evaluate their candidates
