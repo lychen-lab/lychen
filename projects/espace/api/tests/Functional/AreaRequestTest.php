@@ -178,4 +178,74 @@ class AreaRequestTest extends AbstractApiTestCase
 
         AreaRequestFactory::assert()->empty();
     }
+
+    public function testPlaceCountsGroupTheCollectionByPlace(): void
+    {
+        $user = PersonFactory::createOne();
+        AreaRequestFactory::createMany(2, ['requester' => $user, 'place' => AreaRequestWorkflow::PLACE_DRAFT]);
+        AreaRequestFactory::createOne(['requester' => $user, 'place' => AreaRequestWorkflow::PLACE_PENDING_VALIDATION]);
+        AreaRequestFactory::createMany(3, ['requester' => PersonFactory::createOne(), 'place' => AreaRequestWorkflow::PLACE_ACTIVE]);
+
+        $this->browser()
+            ->actingAs($user)
+            ->get('/api/area_requests/place_counts')
+            ->assertStatus(200)
+            ->assertJsonMatches('counts', ['draft' => 2, 'pending_validation' => 1, 'active' => 3])
+            ->assertJsonMatches('total', 6);
+    }
+
+    public function testPlaceCountsApplyTheCollectionFilters(): void
+    {
+        $user = PersonFactory::createOne();
+        $beehives = AreaActivityFactory::createOne(['code' => 'beehives']);
+        $gardening = AreaActivityFactory::createOne(['code' => 'gardening']);
+        AreaRequestFactory::createOne(['requester' => $user, 'place' => AreaRequestWorkflow::PLACE_DRAFT, 'city' => 'Grenoble', 'activities' => [$beehives, $gardening]]);
+        AreaRequestFactory::createOne(['requester' => $user, 'place' => AreaRequestWorkflow::PLACE_ACTIVE, 'city' => 'Lyon', 'activities' => [$gardening]]);
+        AreaRequestFactory::createOne(['requester' => PersonFactory::createOne(), 'place' => AreaRequestWorkflow::PLACE_ACTIVE, 'city' => 'Grenoble', 'activities' => [$beehives]]);
+        // Matches no filter: it is counted only when none applies.
+        AreaRequestFactory::createOne(['requester' => PersonFactory::createOne(), 'place' => AreaRequestWorkflow::PLACE_ACTIVE, 'city' => 'Annecy', 'activities' => [AreaActivityFactory::createOne(['code' => 'compost'])]]);
+
+        $expectations = [
+            '' => ['draft' => 1, 'active' => 3],
+            'city=GRENO' => ['draft' => 1, 'active' => 1],
+            'mine=true' => ['draft' => 1, 'active' => 1],
+            'activity=gardening' => ['draft' => 1, 'active' => 1],
+            // Two matching activities join the first request twice: it is still counted once.
+            'activity[]=beehives&activity[]=gardening' => ['draft' => 1, 'active' => 2],
+            'mine=true&city=lyon' => ['active' => 1],
+            // All but the user's own; an empty value filters nothing.
+            'mine=false' => ['active' => 2],
+            'mine=' => ['draft' => 1, 'active' => 3],
+        ];
+
+        foreach ($expectations as $query => $counts) {
+            $total = $this->browser()
+                ->actingAs($user)
+                ->get('/api/area_requests?'.$query)
+                ->assertStatus(200)
+                ->json()->decoded()['totalItems'];
+
+            $this->browser()
+                ->actingAs($user)
+                ->get('/api/area_requests/place_counts?'.$query)
+                ->assertStatus(200)
+                ->assertJsonMatches('counts', $counts)
+                // The subtotals add up to what the collection lists with the same filters.
+                ->assertJsonMatches('total', $total);
+        }
+    }
+
+    public function testPlaceCountsCountEveryPlaceWhateverThePlaceFilter(): void
+    {
+        $user = PersonFactory::createOne();
+        AreaRequestFactory::createOne(['requester' => $user, 'place' => AreaRequestWorkflow::PLACE_DRAFT]);
+        AreaRequestFactory::createOne(['requester' => $user, 'place' => AreaRequestWorkflow::PLACE_ACTIVE]);
+
+        $this->browser()
+            ->actingAs($user)
+            ->get('/api/area_requests/place_counts?place=draft&order[createdAt]=desc')
+            ->assertStatus(200)
+            ->assertJsonMatches('counts', ['draft' => 1, 'active' => 1])
+            ->assertJsonMatches('total', 2);
+    }
 }
