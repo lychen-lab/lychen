@@ -91,6 +91,8 @@ projects/**/public/*
 # Allow some files
 !projects/**/public/static/
 !projects/**/public/robots.txt
+# An API's front controller (Symfony)
+!projects/**/public/index.php
 
 # Env files
 projects/**/*.local

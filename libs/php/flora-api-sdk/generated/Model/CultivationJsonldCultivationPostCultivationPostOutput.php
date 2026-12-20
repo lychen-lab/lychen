@@ -8,7 +8,7 @@ class CultivationJsonldCultivationPostCultivationPostOutput implements Additiona
 {
     use AdditionalAndPatternProperties;
     /**
-     * @var mixed
+     * @var string|HydraItemBaseSchemaContextOneOf1
      */
     public $context;
     /**

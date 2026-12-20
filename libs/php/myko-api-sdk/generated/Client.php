@@ -33,13 +33,356 @@ class Client extends \Lychen\MykoApiSdk\Generated\Runtime\Client\Client
         return $this->executeEndpoint(new \Lychen\MykoApiSdk\Generated\Endpoint\ApiFungusSpeciesUuidGet($uuid, $accept));
     }
     /**
+     * Retrieves the collection of Harvest resources.
+     * @param array{
+     *    "page"?: int, //The collection page number
+     *    "itemsPerPage"?: int, //The number of items per page
+     *    "pagination"?: bool, //Enable or disable pagination
+     *    "mushroomLog"?: string|array, //Filter by mushroom log uuid
+     *    "harvestedAt[after]"?: string, //Filter by harvest day
+     *    "harvestedAt[before]"?: string, //Filter by harvest day
+     *    "harvestedAt[strictly_after]"?: string, //Filter by harvest day
+     *    "harvestedAt[strictly_before]"?: string, //Filter by harvest day
+     * } $queryParameters
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\MykoApiSdk\Generated\Model\ApiHarvestsGetResponse200
+     */
+    public function apiHarvestsGetCollection(array $queryParameters = [])
+    {
+        return $this->executeEndpoint(new \Lychen\MykoApiSdk\Generated\Endpoint\ApiHarvestsGetCollection($queryParameters));
+    }
+    /**
+     * Creates a Harvest resource.
+     * @param \Lychen\MykoApiSdk\Generated\Model\HarvestHarvestPost $requestBody
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\ApiHarvestsPostBadRequestException
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\ApiHarvestsPostUnprocessableEntityException
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\MykoApiSdk\Generated\Model\HarvestJsonld
+     */
+    public function apiHarvestsPost(\Lychen\MykoApiSdk\Generated\Model\HarvestHarvestPost $requestBody, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\MykoApiSdk\Generated\Endpoint\ApiHarvestsPost($requestBody, $accept));
+    }
+    /**
+     * Removes the Harvest resource.
+     * @param string $uuid Harvest identifier
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\ApiHarvestsUuidDeleteNotFoundException
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return null
+     */
+    public function apiHarvestsUuidDelete(string $uuid, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\MykoApiSdk\Generated\Endpoint\ApiHarvestsUuidDelete($uuid, $accept));
+    }
+    /**
+     * Retrieves a Harvest resource.
+     * @param string $uuid Harvest identifier
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\ApiHarvestsUuidGetNotFoundException
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\MykoApiSdk\Generated\Model\HarvestJsonld
+     */
+    public function apiHarvestsUuidGet(string $uuid, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\MykoApiSdk\Generated\Endpoint\ApiHarvestsUuidGet($uuid, $accept));
+    }
+    /**
+     * Updates the Harvest resource.
+     * @param string $uuid Harvest identifier
+     * @param \Lychen\MykoApiSdk\Generated\Model\HarvestHarvestPatchJsonMergePatch $requestBody
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\ApiHarvestsUuidPatchBadRequestException
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\ApiHarvestsUuidPatchUnprocessableEntityException
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\ApiHarvestsUuidPatchNotFoundException
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\MykoApiSdk\Generated\Model\HarvestJsonld
+     */
+    public function apiHarvestsUuidPatch(string $uuid, \Lychen\MykoApiSdk\Generated\Model\HarvestHarvestPatchJsonMergePatch $requestBody, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\MykoApiSdk\Generated\Endpoint\ApiHarvestsUuidPatch($uuid, $requestBody, $accept));
+    }
+    /**
+     * Retrieves the collection of HarvestStat resources.
+     * @param array{
+     *    "pagination"?: bool, //Enable or disable pagination
+     *    "groupBy": string, //What the harvests are totalled by
+     *    "from"?: string, //First harvest day, inclusive (YYYY-MM-DD)
+     *    "to"?: string, //Last harvest day, inclusive (YYYY-MM-DD)
+     * } $queryParameters
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\MykoApiSdk\Generated\Model\ApiHarvestStatsGetResponse200
+     */
+    public function apiHarvestStatsGetCollection(array $queryParameters)
+    {
+        return $this->executeEndpoint(new \Lychen\MykoApiSdk\Generated\Endpoint\ApiHarvestStatsGetCollection($queryParameters));
+    }
+    /**
+     * Retrieves the collection of Inoculation resources.
+     * @param array{
+     *    "page"?: int, //The collection page number
+     *    "itemsPerPage"?: int, //The number of items per page
+     *    "pagination"?: bool, //Enable or disable pagination
+     *    "mushroomLog"?: string|array, //Filter by mushroom log uuid
+     * } $queryParameters
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\MykoApiSdk\Generated\Model\ApiInoculationsGetResponse200
+     */
+    public function apiInoculationsGetCollection(array $queryParameters = [])
+    {
+        return $this->executeEndpoint(new \Lychen\MykoApiSdk\Generated\Endpoint\ApiInoculationsGetCollection($queryParameters));
+    }
+    /**
+     * Creates a Inoculation resource.
+     * @param \Lychen\MykoApiSdk\Generated\Model\InoculationInoculationPost $requestBody
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\ApiInoculationsPostBadRequestException
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\ApiInoculationsPostUnprocessableEntityException
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\MykoApiSdk\Generated\Model\InoculationJsonld
+     */
+    public function apiInoculationsPost(\Lychen\MykoApiSdk\Generated\Model\InoculationInoculationPost $requestBody, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\MykoApiSdk\Generated\Endpoint\ApiInoculationsPost($requestBody, $accept));
+    }
+    /**
+     * Removes the Inoculation resource.
+     * @param string $uuid Inoculation identifier
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\ApiInoculationsUuidDeleteNotFoundException
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return null
+     */
+    public function apiInoculationsUuidDelete(string $uuid, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\MykoApiSdk\Generated\Endpoint\ApiInoculationsUuidDelete($uuid, $accept));
+    }
+    /**
+     * Retrieves a Inoculation resource.
+     * @param string $uuid Inoculation identifier
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\ApiInoculationsUuidGetNotFoundException
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\MykoApiSdk\Generated\Model\InoculationJsonld
+     */
+    public function apiInoculationsUuidGet(string $uuid, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\MykoApiSdk\Generated\Endpoint\ApiInoculationsUuidGet($uuid, $accept));
+    }
+    /**
+     * Updates the Inoculation resource.
+     * @param string $uuid Inoculation identifier
+     * @param \Lychen\MykoApiSdk\Generated\Model\InoculationInoculationPatchJsonMergePatch $requestBody
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\ApiInoculationsUuidPatchBadRequestException
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\ApiInoculationsUuidPatchUnprocessableEntityException
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\ApiInoculationsUuidPatchNotFoundException
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\MykoApiSdk\Generated\Model\InoculationJsonld
+     */
+    public function apiInoculationsUuidPatch(string $uuid, \Lychen\MykoApiSdk\Generated\Model\InoculationInoculationPatchJsonMergePatch $requestBody, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\MykoApiSdk\Generated\Endpoint\ApiInoculationsUuidPatch($uuid, $requestBody, $accept));
+    }
+    /**
+     * Retrieves the collection of JournalEntry resources.
+     * @param array{
+     *    "page"?: int, //The collection page number
+     *    "itemsPerPage"?: int, //The number of items per page
+     *    "pagination"?: bool, //Enable or disable pagination
+     *    "mushroomLog"?: string|array, //Filter by mushroom log uuid
+     *    "kind"?: string|array, //Filter by kind
+     * } $queryParameters
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\MykoApiSdk\Generated\Model\ApiJournalEntriesGetResponse200
+     */
+    public function apiJournalEntriesGetCollection(array $queryParameters = [])
+    {
+        return $this->executeEndpoint(new \Lychen\MykoApiSdk\Generated\Endpoint\ApiJournalEntriesGetCollection($queryParameters));
+    }
+    /**
+     * Creates a JournalEntry resource.
+     * @param \Lychen\MykoApiSdk\Generated\Model\JournalEntryJournalEntryPost $requestBody
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\ApiJournalEntriesPostBadRequestException
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\ApiJournalEntriesPostUnprocessableEntityException
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\MykoApiSdk\Generated\Model\JournalEntryJsonld
+     */
+    public function apiJournalEntriesPost(\Lychen\MykoApiSdk\Generated\Model\JournalEntryJournalEntryPost $requestBody, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\MykoApiSdk\Generated\Endpoint\ApiJournalEntriesPost($requestBody, $accept));
+    }
+    /**
+     * Removes the JournalEntry resource.
+     * @param string $uuid JournalEntry identifier
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\ApiJournalEntriesUuidDeleteNotFoundException
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return null
+     */
+    public function apiJournalEntriesUuidDelete(string $uuid, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\MykoApiSdk\Generated\Endpoint\ApiJournalEntriesUuidDelete($uuid, $accept));
+    }
+    /**
+     * Retrieves a JournalEntry resource.
+     * @param string $uuid JournalEntry identifier
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\ApiJournalEntriesUuidGetNotFoundException
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\MykoApiSdk\Generated\Model\JournalEntryJsonld
+     */
+    public function apiJournalEntriesUuidGet(string $uuid, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\MykoApiSdk\Generated\Endpoint\ApiJournalEntriesUuidGet($uuid, $accept));
+    }
+    /**
+     * Updates the JournalEntry resource.
+     * @param string $uuid JournalEntry identifier
+     * @param \Lychen\MykoApiSdk\Generated\Model\JournalEntryJournalEntryPatchJsonMergePatch $requestBody
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\ApiJournalEntriesUuidPatchBadRequestException
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\ApiJournalEntriesUuidPatchUnprocessableEntityException
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\ApiJournalEntriesUuidPatchNotFoundException
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\MykoApiSdk\Generated\Model\JournalEntryJsonld
+     */
+    public function apiJournalEntriesUuidPatch(string $uuid, \Lychen\MykoApiSdk\Generated\Model\JournalEntryJournalEntryPatchJsonMergePatch $requestBody, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\MykoApiSdk\Generated\Endpoint\ApiJournalEntriesUuidPatch($uuid, $requestBody, $accept));
+    }
+    /**
+     * Retrieves the collection of MushroomLog resources.
+     * @param array{
+     *    "page"?: int, //The collection page number
+     *    "itemsPerPage"?: int, //The number of items per page
+     *    "pagination"?: bool, //Enable or disable pagination
+     *    "zone"?: string|array, //Filter by zone uuid
+     *    "woodSpecies"?: string|array, //Filter by wood species uuid
+     *    "inoculation.strain"?: string|array, //Filter by the strain uuid of the inoculation
+     *    "inoculation.strain.fungusSpecies"?: string|array, //Filter by the fungus species uuid of the inoculation's strain
+     *    "state"?: string|array, //Filter by state
+     *    "label"?: string|array, //Search in the label
+     * } $queryParameters
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\MykoApiSdk\Generated\Model\ApiMushroomLogsGetResponse200
+     */
+    public function apiMushroomLogsGetCollection(array $queryParameters = [])
+    {
+        return $this->executeEndpoint(new \Lychen\MykoApiSdk\Generated\Endpoint\ApiMushroomLogsGetCollection($queryParameters));
+    }
+    /**
+     * Creates a MushroomLog resource.
+     * @param \Lychen\MykoApiSdk\Generated\Model\MushroomLogMushroomLogPost $requestBody
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\ApiMushroomLogsPostBadRequestException
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\ApiMushroomLogsPostUnprocessableEntityException
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\MykoApiSdk\Generated\Model\MushroomLogJsonld
+     */
+    public function apiMushroomLogsPost(\Lychen\MykoApiSdk\Generated\Model\MushroomLogMushroomLogPost $requestBody, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\MykoApiSdk\Generated\Endpoint\ApiMushroomLogsPost($requestBody, $accept));
+    }
+    /**
+     * Removes the MushroomLog resource.
+     * @param string $uuid MushroomLog identifier
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\ApiMushroomLogsUuidDeleteNotFoundException
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return null
+     */
+    public function apiMushroomLogsUuidDelete(string $uuid, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\MykoApiSdk\Generated\Endpoint\ApiMushroomLogsUuidDelete($uuid, $accept));
+    }
+    /**
+     * Retrieves a MushroomLog resource.
+     * @param string $uuid MushroomLog identifier
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\ApiMushroomLogsUuidGetNotFoundException
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\MykoApiSdk\Generated\Model\MushroomLogJsonld
+     */
+    public function apiMushroomLogsUuidGet(string $uuid, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\MykoApiSdk\Generated\Endpoint\ApiMushroomLogsUuidGet($uuid, $accept));
+    }
+    /**
+     * Updates the MushroomLog resource.
+     * @param string $uuid MushroomLog identifier
+     * @param \Lychen\MykoApiSdk\Generated\Model\MushroomLogMushroomLogPatchJsonMergePatch $requestBody
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\ApiMushroomLogsUuidPatchBadRequestException
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\ApiMushroomLogsUuidPatchUnprocessableEntityException
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\ApiMushroomLogsUuidPatchNotFoundException
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\MykoApiSdk\Generated\Model\MushroomLogJsonld
+     */
+    public function apiMushroomLogsUuidPatch(string $uuid, \Lychen\MykoApiSdk\Generated\Model\MushroomLogMushroomLogPatchJsonMergePatch $requestBody, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\MykoApiSdk\Generated\Endpoint\ApiMushroomLogsUuidPatch($uuid, $requestBody, $accept));
+    }
+    /**
+     * Updates the MushroomLog resource.
+     * @param string $uuid MushroomLog identifier
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\ApiMushroomLogsUuidretirePatchBadRequestException
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\ApiMushroomLogsUuidretirePatchUnprocessableEntityException
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\ApiMushroomLogsUuidretirePatchNotFoundException
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\MykoApiSdk\Generated\Model\MushroomLogJsonld
+     */
+    public function apiMushroomLogsUuidretirePatch(string $uuid, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\MykoApiSdk\Generated\Endpoint\ApiMushroomLogsUuidretirePatch($uuid, $accept));
+    }
+    /**
+     * Updates the MushroomLog resource.
+     * @param string $uuid MushroomLog identifier
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\ApiMushroomLogsUuidstartFruitingPatchBadRequestException
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\ApiMushroomLogsUuidstartFruitingPatchUnprocessableEntityException
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\ApiMushroomLogsUuidstartFruitingPatchNotFoundException
+     * @throws \Lychen\MykoApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\MykoApiSdk\Generated\Model\MushroomLogJsonld
+     */
+    public function apiMushroomLogsUuidstartFruitingPatch(string $uuid, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\MykoApiSdk\Generated\Endpoint\ApiMushroomLogsUuidstartFruitingPatch($uuid, $accept));
+    }
+    /**
      * Retrieves the collection of Strain resources.
      * @param array{
      *    "page"?: int, //The collection page number
      *    "itemsPerPage"?: int, //The number of items per page
      *    "pagination"?: bool, //Enable or disable pagination
-     *    "fungusSpecies"?: string, //Filter by fungus species uuid
-     *    "fungusSpecies[]"?: array, //Filter by fungus species uuid
+     *    "fungusSpecies"?: string|array, //Filter by fungus species uuid
      * } $queryParameters
      * @throws \Lychen\MykoApiSdk\Generated\Exception\BadResponseException
      *
@@ -220,7 +563,7 @@ class Client extends \Lychen\MykoApiSdk\Generated\Runtime\Client\Client
         foreach ($plugins as $plugin) {
             $httpClient = $plugin($httpClient);
         }
-        $normalizers = [new \Symfony\Component\Serializer\Normalizer\ArrayDenormalizer(), new \Lychen\MykoApiSdk\Generated\Normalizer\JaneObjectNormalizer()];
+        $normalizers = [new \Symfony\Component\Serializer\Normalizer\ArrayDenormalizer(), new \Lychen\MykoApiSdk\Generated\Normalizer\JaneObjectNormalizer(), new \Symfony\Component\Serializer\Normalizer\BackedEnumNormalizer(), new \Jane\Component\JsonSchemaRuntime\Normalizer\StdClassNormalizer()];
         if (count($additionalNormalizers) > 0) {
             $normalizers = array_merge($normalizers, $additionalNormalizers);
         }

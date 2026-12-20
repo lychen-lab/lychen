@@ -8,7 +8,7 @@ class SpeciesJsonldSpeciesPostSpeciesPostOutput implements AdditionalPropertiesI
 {
     use AdditionalAndPatternProperties;
     /**
-     * @var mixed
+     * @var string|HydraItemBaseSchemaContextOneOf1
      */
     public $context;
     /**

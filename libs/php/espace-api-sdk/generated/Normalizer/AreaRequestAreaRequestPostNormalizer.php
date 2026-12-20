@@ -29,12 +29,15 @@ class AreaRequestAreaRequestPostNormalizer implements DenormalizerInterface, Nor
     {
         $object = new \Lychen\EspaceApiSdk\Generated\Model\AreaRequestAreaRequestPost();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Lychen\EspaceApiSdk\Generated\Model\AreaRequestAreaRequestPost::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('uuid', $data)) {
@@ -78,9 +81,21 @@ class AreaRequestAreaRequestPostNormalizer implements DenormalizerInterface, Nor
         if (array_key_exists('uuid', get_object_vars($data)) && null !== ($data->uuid ?? null)) {
             $dataArray['uuid'] = $data->uuid;
         }
+        if (!array_key_exists('title', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Lychen\EspaceApiSdk\Generated\Model\AreaRequestAreaRequestPost::class, 'title');
+        }
         $dataArray['title'] = $data->title;
+        if (!array_key_exists('description', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Lychen\EspaceApiSdk\Generated\Model\AreaRequestAreaRequestPost::class, 'description');
+        }
         $dataArray['description'] = $data->description;
+        if (!array_key_exists('minimalSurfaceRequested', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Lychen\EspaceApiSdk\Generated\Model\AreaRequestAreaRequestPost::class, 'minimalSurfaceRequested');
+        }
         $dataArray['minimalSurfaceRequested'] = $data->minimalSurfaceRequested;
+        if (!array_key_exists('city', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Lychen\EspaceApiSdk\Generated\Model\AreaRequestAreaRequestPost::class, 'city');
+        }
         $dataArray['city'] = $data->city;
         if (array_key_exists('activities', get_object_vars($data)) && null !== ($data->activities ?? null)) {
             $values = [];

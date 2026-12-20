@@ -32,7 +32,7 @@ class ApiSeedLotsUuidGet extends \Lychen\FloraApiSdk\Generated\Runtime\Client\Ba
     public function getExtraHeaders(): array
     {
         if (empty($this->accept)) {
-            return ['Accept' => ['application/ld+json', 'application/problem+json', 'application/json']];
+            return ['Accept' => 'application/ld+json, application/problem+json, application/json'];
         }
         return $this->accept;
     }
@@ -49,24 +49,24 @@ class ApiSeedLotsUuidGet extends \Lychen\FloraApiSdk\Generated\Runtime\Client\Ba
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/ld+json') !== false)) {
-            return $serializer->deserialize($body, 'Lychen\FloraApiSdk\Generated\Model\SeedLotJsonld', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Lychen\FloraApiSdk\Generated\Model\SeedLotJsonld', 'json');
         }
         if (404 === $status) {
             if (stripos(strtolower((string) $contentType), 'application/ld+json') !== false) {
-                throw new \Lychen\FloraApiSdk\Generated\Exception\ApiSeedLotsUuidGetNotFoundException($serializer->deserialize($body, 'Lychen\FloraApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
+                throw new \Lychen\FloraApiSdk\Generated\Exception\ApiSeedLotsUuidGetNotFoundException($this->deserializeResponse($serializer, $body, 'Lychen\FloraApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
-                throw new \Lychen\FloraApiSdk\Generated\Exception\ApiSeedLotsUuidGetNotFoundException($serializer->deserialize($body, 'Lychen\FloraApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\FloraApiSdk\Generated\Exception\ApiSeedLotsUuidGetNotFoundException($this->deserializeResponse($serializer, $body, 'Lychen\FloraApiSdk\Generated\Model\Error', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Lychen\FloraApiSdk\Generated\Exception\ApiSeedLotsUuidGetNotFoundException($serializer->deserialize($body, 'Lychen\FloraApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\FloraApiSdk\Generated\Exception\ApiSeedLotsUuidGetNotFoundException($this->deserializeResponse($serializer, $body, 'Lychen\FloraApiSdk\Generated\Model\Error', 'json'), $response);
             }
         }
         throw new \Lychen\FloraApiSdk\Generated\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['apiKey'];
+        return [['apiKey']];
     }
     public function getFetchMode(): string
     {

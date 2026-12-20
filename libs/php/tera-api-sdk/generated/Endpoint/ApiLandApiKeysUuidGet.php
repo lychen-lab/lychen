@@ -32,7 +32,7 @@ class ApiLandApiKeysUuidGet extends \Lychen\TeraApiSdk\Generated\Runtime\Client\
     public function getExtraHeaders(): array
     {
         if (empty($this->accept)) {
-            return ['Accept' => ['application/ld+json', 'application/problem+json', 'application/json']];
+            return ['Accept' => 'application/ld+json, application/problem+json, application/json'];
         }
         return $this->accept;
     }
@@ -50,35 +50,35 @@ class ApiLandApiKeysUuidGet extends \Lychen\TeraApiSdk\Generated\Runtime\Client\
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/ld+json') !== false)) {
-            return $serializer->deserialize($body, 'Lychen\TeraApiSdk\Generated\Model\LandApiKeyJsonld', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Lychen\TeraApiSdk\Generated\Model\LandApiKeyJsonld', 'json');
         }
         if (403 === $status) {
             if (stripos(strtolower((string) $contentType), 'application/ld+json') !== false) {
-                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandApiKeysUuidGetForbiddenException($serializer->deserialize($body, 'Lychen\TeraApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
+                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandApiKeysUuidGetForbiddenException($this->deserializeResponse($serializer, $body, 'Lychen\TeraApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
-                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandApiKeysUuidGetForbiddenException($serializer->deserialize($body, 'Lychen\TeraApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandApiKeysUuidGetForbiddenException($this->deserializeResponse($serializer, $body, 'Lychen\TeraApiSdk\Generated\Model\Error', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandApiKeysUuidGetForbiddenException($serializer->deserialize($body, 'Lychen\TeraApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandApiKeysUuidGetForbiddenException($this->deserializeResponse($serializer, $body, 'Lychen\TeraApiSdk\Generated\Model\Error', 'json'), $response);
             }
         }
         if (404 === $status) {
             if (stripos(strtolower((string) $contentType), 'application/ld+json') !== false) {
-                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandApiKeysUuidGetNotFoundException($serializer->deserialize($body, 'Lychen\TeraApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
+                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandApiKeysUuidGetNotFoundException($this->deserializeResponse($serializer, $body, 'Lychen\TeraApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
-                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandApiKeysUuidGetNotFoundException($serializer->deserialize($body, 'Lychen\TeraApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandApiKeysUuidGetNotFoundException($this->deserializeResponse($serializer, $body, 'Lychen\TeraApiSdk\Generated\Model\Error', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandApiKeysUuidGetNotFoundException($serializer->deserialize($body, 'Lychen\TeraApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandApiKeysUuidGetNotFoundException($this->deserializeResponse($serializer, $body, 'Lychen\TeraApiSdk\Generated\Model\Error', 'json'), $response);
             }
         }
         throw new \Lychen\TeraApiSdk\Generated\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['apiKey'];
+        return [['apiKey']];
     }
     public function getFetchMode(): string
     {

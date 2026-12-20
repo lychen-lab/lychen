@@ -72,6 +72,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \Lychen\EspaceApiSdk\Generated\Model\HydraItemBaseSchema::class => \Lychen\EspaceApiSdk\Generated\Normalizer\HydraItemBaseSchemaNormalizer::class,
         
+        \Lychen\EspaceApiSdk\Generated\Model\HydraItemBaseSchemaContextOneOf1::class => \Lychen\EspaceApiSdk\Generated\Normalizer\HydraItemBaseSchemaContextOneOf1Normalizer::class,
+        
         \Lychen\EspaceApiSdk\Generated\Model\MercureSubscriptionJsonld::class => \Lychen\EspaceApiSdk\Generated\Normalizer\MercureSubscriptionJsonldNormalizer::class,
         
         \Lychen\EspaceApiSdk\Generated\Model\ApiAreaActivitiesGetResponse200::class => \Lychen\EspaceApiSdk\Generated\Normalizer\ApiAreaActivitiesGetResponse200Normalizer::class,
@@ -82,6 +84,16 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \Jane\Component\JsonSchemaRuntime\Reference::class => \Lychen\EspaceApiSdk\Generated\Runtime\Normalizer\ReferenceNormalizer::class,
     ], $normalizersCache = [];
+    public function setNormalizer(NormalizerInterface $normalizer): void
+    {
+        $this->normalizer = $normalizer;
+        $this->normalizersCache = [];
+    }
+    public function setDenormalizer(DenormalizerInterface $denormalizer): void
+    {
+        $this->denormalizer = $denormalizer;
+        $this->normalizersCache = [];
+    }
     public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return array_key_exists($type, $this->normalizers);
@@ -136,6 +148,7 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \Lychen\EspaceApiSdk\Generated\Normalizer\HydraCollectionBaseSchemaNoPaginationSearchNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\HydraCollectionBaseSchemaNoPaginationSearchNormalizer(),
             \Lychen\EspaceApiSdk\Generated\Normalizer\HydraCollectionBaseSchemaNoPaginationSearchMappingItemNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\HydraCollectionBaseSchemaNoPaginationSearchMappingItemNormalizer(),
             \Lychen\EspaceApiSdk\Generated\Normalizer\HydraItemBaseSchemaNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\HydraItemBaseSchemaNormalizer(),
+            \Lychen\EspaceApiSdk\Generated\Normalizer\HydraItemBaseSchemaContextOneOf1Normalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\HydraItemBaseSchemaContextOneOf1Normalizer(),
             \Lychen\EspaceApiSdk\Generated\Normalizer\MercureSubscriptionJsonldNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\MercureSubscriptionJsonldNormalizer(),
             \Lychen\EspaceApiSdk\Generated\Normalizer\ApiAreaActivitiesGetResponse200Normalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\ApiAreaActivitiesGetResponse200Normalizer(),
             \Lychen\EspaceApiSdk\Generated\Normalizer\ApiAreaProposalsGetResponse200Normalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\ApiAreaProposalsGetResponse200Normalizer(),

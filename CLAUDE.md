@@ -65,6 +65,7 @@ Before working on a product, its libraries included, read its `CLAUDE.md` when i
   yet.
 - `projects/myko`: `docs/myko/spec.fr.md` first.
 - `projects/flora`: the READMEs its `CLAUDE.md` lists (the APIs' shared conventions, its events).
+- `projects/funga`: the README its `CLAUDE.md` lists (the APIs' shared conventions).
 - `projects/common`, the shared services: its `README.md` (which are deployed, which only run
   locally).
 

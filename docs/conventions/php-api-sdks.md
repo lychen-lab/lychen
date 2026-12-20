@@ -13,8 +13,9 @@ TypeScript SDKs:
   `libs/php/api-sdk-config`: the one configuration of every PHP SDK (options, spec patches) and the
   only place JanePHP is pinned, in the image it runs from (`Dockerfile`, `composer.lock`,
   `.moon/scripts/jane-openapi.sh`: Docker, no PHP on the host). Change the generator there, never
-  in one SDK. Its spec patches are the PHP side's: OpenAPI 3.2 read as 3.1, array filters written
-  `city[0]=a&city[1]=b`, no documented default sent.
+  in one SDK. Its spec patches are the PHP side's: OpenAPI 3.2 read as 3.1, a filter and its array
+  twin (`city`, `city[]`) one argument written `city=a` or `city[0]=a&city[1]=b`, no documented
+  default sent.
 - Every call answers or throws, at the call: a documented error status throws its own exception
   (`ApiPlantsUlidGetNotFoundException`, a `NotFoundException`), any other non-2xx a
   `BadResponseException`, all an `ApiException` holding the response. Writes send the

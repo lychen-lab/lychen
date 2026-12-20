@@ -29,12 +29,15 @@ class SeedLotSeedLotPostNormalizer implements DenormalizerInterface, NormalizerI
     {
         $object = new \Lychen\FloraApiSdk\Generated\Model\SeedLotSeedLotPost();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Lychen\FloraApiSdk\Generated\Model\SeedLotSeedLotPost::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('variety', $data)) {
@@ -81,6 +84,9 @@ class SeedLotSeedLotPostNormalizer implements DenormalizerInterface, NormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('variety', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Lychen\FloraApiSdk\Generated\Model\SeedLotSeedLotPost::class, 'variety');
+        }
         $dataArray['variety'] = $data->variety;
         if (array_key_exists('harvestYear', get_object_vars($data)) && null !== ($data->harvestYear ?? null)) {
             $value = $data->harvestYear;
@@ -91,8 +97,11 @@ class SeedLotSeedLotPostNormalizer implements DenormalizerInterface, NormalizerI
             }
             $dataArray['harvestYear'] = $value;
         }
-        if (array_key_exists('quantityInGrams', get_object_vars($data)) && null !== ($data->quantityInGrams ?? null)) {
+        if (array_key_exists('quantityInGrams', get_object_vars($data)) && null !== ($data->quantityInGrams ?? null) && $data->quantityInGrams !== 0) {
             $dataArray['quantityInGrams'] = $data->quantityInGrams;
+        }
+        if (!array_key_exists('seedLibrary', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Lychen\FloraApiSdk\Generated\Model\SeedLotSeedLotPost::class, 'seedLibrary');
         }
         $dataArray['seedLibrary'] = $data->seedLibrary;
         if (array_key_exists('characteristics', get_object_vars($data)) && null !== ($data->characteristics ?? null)) {

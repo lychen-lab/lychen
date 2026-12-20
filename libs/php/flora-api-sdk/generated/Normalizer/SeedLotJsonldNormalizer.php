@@ -31,14 +31,20 @@ class SeedLotJsonldNormalizer implements DenormalizerInterface, NormalizerInterf
         if (null === $data || false === \is_array($data)) {
             return $object;
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('@context', $data)) {
-            $object->context = $data['@context'];
+            $value = $data['@context'];
+            if (is_string($data['@context'])) {
+                $value = $data['@context'];
+            } elseif (is_array($data['@context']) and \array_key_exists('@vocab', $data['@context']) and (\array_key_exists('hydra', $data['@context']) and $data['@context']['hydra'] == 'http://www.w3.org/ns/hydra/core#')) {
+                $value = $this->denormalizer->denormalize($data['@context'], \Lychen\FloraApiSdk\Generated\Model\HydraItemBaseSchemaContextOneOf1::class, 'json', $context);
+            }
+            $object->context = $value;
             unset($data['@context']);
         }
         if (\array_key_exists('@id', $data)) {
@@ -50,13 +56,13 @@ class SeedLotJsonldNormalizer implements DenormalizerInterface, NormalizerInterf
             unset($data['@type']);
         }
         if (\array_key_exists('variety', $data) && $data['variety'] !== null) {
-            $value = $data['variety'];
+            $value_1 = $data['variety'];
             if (is_string($data['variety'])) {
-                $value = $data['variety'];
+                $value_1 = $data['variety'];
             } elseif (is_null($data['variety'])) {
-                $value = $data['variety'];
+                $value_1 = $data['variety'];
             }
-            $object->variety = $value;
+            $object->variety = $value_1;
             unset($data['variety']);
         }
         elseif (\array_key_exists('variety', $data)) {
@@ -64,13 +70,13 @@ class SeedLotJsonldNormalizer implements DenormalizerInterface, NormalizerInterf
             unset($data['variety']);
         }
         if (\array_key_exists('harvestYear', $data) && $data['harvestYear'] !== null) {
-            $value_1 = $data['harvestYear'];
+            $value_2 = $data['harvestYear'];
             if (is_int($data['harvestYear'])) {
-                $value_1 = $data['harvestYear'];
+                $value_2 = $data['harvestYear'];
             } elseif (is_null($data['harvestYear'])) {
-                $value_1 = $data['harvestYear'];
+                $value_2 = $data['harvestYear'];
             }
-            $object->harvestYear = $value_1;
+            $object->harvestYear = $value_2;
             unset($data['harvestYear']);
         }
         elseif (\array_key_exists('harvestYear', $data)) {
@@ -78,13 +84,13 @@ class SeedLotJsonldNormalizer implements DenormalizerInterface, NormalizerInterf
             unset($data['harvestYear']);
         }
         if (\array_key_exists('quantityInGrams', $data) && $data['quantityInGrams'] !== null) {
-            $value_2 = $data['quantityInGrams'];
+            $value_3 = $data['quantityInGrams'];
             if (is_int($data['quantityInGrams'])) {
-                $value_2 = $data['quantityInGrams'];
+                $value_3 = $data['quantityInGrams'];
             } elseif (is_null($data['quantityInGrams'])) {
-                $value_2 = $data['quantityInGrams'];
+                $value_3 = $data['quantityInGrams'];
             }
-            $object->quantityInGrams = $value_2;
+            $object->quantityInGrams = $value_3;
             unset($data['quantityInGrams']);
         }
         elseif (\array_key_exists('quantityInGrams', $data)) {
@@ -92,13 +98,13 @@ class SeedLotJsonldNormalizer implements DenormalizerInterface, NormalizerInterf
             unset($data['quantityInGrams']);
         }
         if (\array_key_exists('seedLibrary', $data) && $data['seedLibrary'] !== null) {
-            $value_3 = $data['seedLibrary'];
+            $value_4 = $data['seedLibrary'];
             if (is_string($data['seedLibrary'])) {
-                $value_3 = $data['seedLibrary'];
+                $value_4 = $data['seedLibrary'];
             } elseif (is_null($data['seedLibrary'])) {
-                $value_3 = $data['seedLibrary'];
+                $value_4 = $data['seedLibrary'];
             }
-            $object->seedLibrary = $value_3;
+            $object->seedLibrary = $value_4;
             unset($data['seedLibrary']);
         }
         elseif (\array_key_exists('seedLibrary', $data)) {
@@ -107,20 +113,20 @@ class SeedLotJsonldNormalizer implements DenormalizerInterface, NormalizerInterf
         }
         if (\array_key_exists('characteristics', $data)) {
             $values = [];
-            foreach ($data['characteristics'] as $value_4) {
-                $values[] = $value_4;
+            foreach ($data['characteristics'] as $value_5) {
+                $values[] = $value_5;
             }
             $object->characteristics = $values;
             unset($data['characteristics']);
         }
         if (\array_key_exists('uuid', $data) && $data['uuid'] !== null) {
-            $value_5 = $data['uuid'];
+            $value_6 = $data['uuid'];
             if (is_string($data['uuid'])) {
-                $value_5 = $data['uuid'];
+                $value_6 = $data['uuid'];
             } elseif (is_null($data['uuid'])) {
-                $value_5 = $data['uuid'];
+                $value_6 = $data['uuid'];
             }
-            $object->uuid = $value_5;
+            $object->uuid = $value_6;
             unset($data['uuid']);
         }
         elseif (\array_key_exists('uuid', $data)) {
@@ -130,7 +136,7 @@ class SeedLotJsonldNormalizer implements DenormalizerInterface, NormalizerInterf
         if (\array_key_exists('createdAt', $data) && $data['createdAt'] !== null) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['createdAt']);
             if (false === $date) {
-                if (is_string($data['createdAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['createdAt'])) {
+                if (is_string($data['createdAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['createdAt'])) {
                     try {
                         $date = new \DateTime($data['createdAt']);
                     } catch (\Exception) {
@@ -150,7 +156,7 @@ class SeedLotJsonldNormalizer implements DenormalizerInterface, NormalizerInterf
         if (\array_key_exists('updatedAt', $data) && $data['updatedAt'] !== null) {
             $date_1 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['updatedAt']);
             if (false === $date_1) {
-                if (is_string($data['updatedAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['updatedAt'])) {
+                if (is_string($data['updatedAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['updatedAt'])) {
                     try {
                         $date_1 = new \DateTime($data['updatedAt']);
                     } catch (\Exception) {
@@ -168,22 +174,22 @@ class SeedLotJsonldNormalizer implements DenormalizerInterface, NormalizerInterf
             unset($data['updatedAt']);
         }
         if (\array_key_exists('state', $data) && $data['state'] !== null) {
-            $value_6 = $data['state'];
+            $value_7 = $data['state'];
             if (is_string($data['state'])) {
-                $value_6 = $data['state'];
+                $value_7 = $data['state'];
             } elseif (is_null($data['state'])) {
-                $value_6 = $data['state'];
+                $value_7 = $data['state'];
             }
-            $object->state = $value_6;
+            $object->state = $value_7;
             unset($data['state']);
         }
         elseif (\array_key_exists('state', $data)) {
             $object->state = null;
             unset($data['state']);
         }
-        foreach ($data as $key => $value_7) {
+        foreach ($data as $key => $value_8) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_7;
+                $object[$key] = $value_8;
             }
         }
         return $object;
@@ -192,80 +198,93 @@ class SeedLotJsonldNormalizer implements DenormalizerInterface, NormalizerInterf
     {
         $dataArray = [];
         if (array_key_exists('context', get_object_vars($data)) && null !== ($data->context ?? null)) {
-            $dataArray['@context'] = $data->context;
+            $value = $data->context;
+            if (is_string($data->context)) {
+                $value = $data->context;
+            } elseif (is_object($data->context)) {
+                $normalized = $this->normalizer->normalize($data->context, 'json', $context);
+                $value = \is_iterable($normalized) ? new \Lychen\FloraApiSdk\Generated\Runtime\JsonObject($normalized) : $normalized;
+            }
+            $dataArray['@context'] = $value;
+        }
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Lychen\FloraApiSdk\Generated\Model\SeedLotJsonld::class, 'id');
         }
         $dataArray['@id'] = $data->id;
+        if (!array_key_exists('type', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Lychen\FloraApiSdk\Generated\Model\SeedLotJsonld::class, 'type');
+        }
         $dataArray['@type'] = $data->type;
         if (array_key_exists('variety', get_object_vars($data)) && null !== ($data->variety ?? null)) {
-            $value = $data->variety;
+            $value_1 = $data->variety;
             if (is_string($data->variety)) {
-                $value = $data->variety;
+                $value_1 = $data->variety;
             } elseif (is_null($data->variety)) {
-                $value = $data->variety;
+                $value_1 = $data->variety;
             }
-            $dataArray['variety'] = $value;
+            $dataArray['variety'] = $value_1;
         }
         if (array_key_exists('harvestYear', get_object_vars($data)) && null !== ($data->harvestYear ?? null)) {
-            $value_1 = $data->harvestYear;
+            $value_2 = $data->harvestYear;
             if (is_int($data->harvestYear)) {
-                $value_1 = $data->harvestYear;
+                $value_2 = $data->harvestYear;
             } elseif (is_null($data->harvestYear)) {
-                $value_1 = $data->harvestYear;
+                $value_2 = $data->harvestYear;
             }
-            $dataArray['harvestYear'] = $value_1;
+            $dataArray['harvestYear'] = $value_2;
         }
         if (array_key_exists('quantityInGrams', get_object_vars($data)) && null !== ($data->quantityInGrams ?? null)) {
-            $value_2 = $data->quantityInGrams;
+            $value_3 = $data->quantityInGrams;
             if (is_int($data->quantityInGrams)) {
-                $value_2 = $data->quantityInGrams;
+                $value_3 = $data->quantityInGrams;
             } elseif (is_null($data->quantityInGrams)) {
-                $value_2 = $data->quantityInGrams;
+                $value_3 = $data->quantityInGrams;
             }
-            $dataArray['quantityInGrams'] = $value_2;
+            $dataArray['quantityInGrams'] = $value_3;
         }
         if (array_key_exists('seedLibrary', get_object_vars($data)) && null !== ($data->seedLibrary ?? null)) {
-            $value_3 = $data->seedLibrary;
+            $value_4 = $data->seedLibrary;
             if (is_string($data->seedLibrary)) {
-                $value_3 = $data->seedLibrary;
+                $value_4 = $data->seedLibrary;
             } elseif (is_null($data->seedLibrary)) {
-                $value_3 = $data->seedLibrary;
+                $value_4 = $data->seedLibrary;
             }
-            $dataArray['seedLibrary'] = $value_3;
+            $dataArray['seedLibrary'] = $value_4;
         }
         if (array_key_exists('characteristics', get_object_vars($data)) && null !== ($data->characteristics ?? null)) {
             $values = [];
-            foreach ($data->characteristics as $value_4) {
-                $values[] = $value_4;
+            foreach ($data->characteristics as $value_5) {
+                $values[] = $value_5;
             }
             $dataArray['characteristics'] = $values;
         }
         if (array_key_exists('uuid', get_object_vars($data)) && null !== ($data->uuid ?? null)) {
-            $value_5 = $data->uuid;
+            $value_6 = $data->uuid;
             if (is_string($data->uuid)) {
-                $value_5 = $data->uuid;
+                $value_6 = $data->uuid;
             } elseif (is_null($data->uuid)) {
-                $value_5 = $data->uuid;
+                $value_6 = $data->uuid;
             }
-            $dataArray['uuid'] = $value_5;
+            $dataArray['uuid'] = $value_6;
         }
         if (array_key_exists('createdAt', get_object_vars($data)) && null !== ($data->createdAt ?? null)) {
-            $dataArray['createdAt'] = $data->createdAt?->format('Y-m-d\TH:i:sP');
+            $dataArray['createdAt'] = $data->createdAt?->format('000000' === $data->createdAt?->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('updatedAt', get_object_vars($data)) && null !== ($data->updatedAt ?? null)) {
-            $dataArray['updatedAt'] = $data->updatedAt?->format('Y-m-d\TH:i:sP');
+            $dataArray['updatedAt'] = $data->updatedAt?->format('000000' === $data->updatedAt?->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('state', get_object_vars($data)) && null !== ($data->state ?? null)) {
-            $value_6 = $data->state;
+            $value_7 = $data->state;
             if (is_string($data->state)) {
-                $value_6 = $data->state;
+                $value_7 = $data->state;
             } elseif (is_null($data->state)) {
-                $value_6 = $data->state;
+                $value_7 = $data->state;
             }
-            $dataArray['state'] = $value_6;
+            $dataArray['state'] = $value_7;
         }
-        foreach ($data->additionalPropertyEntries() as $key => $value_7) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_8) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_7;
+                $dataArray[$key] = $value_8;
             }
         }
         return $dataArray;

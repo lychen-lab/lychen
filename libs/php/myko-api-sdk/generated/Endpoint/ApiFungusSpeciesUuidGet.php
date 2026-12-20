@@ -32,7 +32,7 @@ class ApiFungusSpeciesUuidGet extends \Lychen\MykoApiSdk\Generated\Runtime\Clien
     public function getExtraHeaders(): array
     {
         if (empty($this->accept)) {
-            return ['Accept' => ['application/ld+json', 'application/problem+json', 'application/json']];
+            return ['Accept' => 'application/ld+json, application/problem+json, application/json'];
         }
         return $this->accept;
     }
@@ -49,24 +49,24 @@ class ApiFungusSpeciesUuidGet extends \Lychen\MykoApiSdk\Generated\Runtime\Clien
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/ld+json') !== false)) {
-            return $serializer->deserialize($body, 'Lychen\MykoApiSdk\Generated\Model\FungusSpeciesJsonld', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Lychen\MykoApiSdk\Generated\Model\FungusSpeciesJsonld', 'json');
         }
         if (404 === $status) {
             if (stripos(strtolower((string) $contentType), 'application/ld+json') !== false) {
-                throw new \Lychen\MykoApiSdk\Generated\Exception\ApiFungusSpeciesUuidGetNotFoundException($serializer->deserialize($body, 'Lychen\MykoApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
+                throw new \Lychen\MykoApiSdk\Generated\Exception\ApiFungusSpeciesUuidGetNotFoundException($this->deserializeResponse($serializer, $body, 'Lychen\MykoApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
-                throw new \Lychen\MykoApiSdk\Generated\Exception\ApiFungusSpeciesUuidGetNotFoundException($serializer->deserialize($body, 'Lychen\MykoApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\MykoApiSdk\Generated\Exception\ApiFungusSpeciesUuidGetNotFoundException($this->deserializeResponse($serializer, $body, 'Lychen\MykoApiSdk\Generated\Model\Error', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Lychen\MykoApiSdk\Generated\Exception\ApiFungusSpeciesUuidGetNotFoundException($serializer->deserialize($body, 'Lychen\MykoApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\MykoApiSdk\Generated\Exception\ApiFungusSpeciesUuidGetNotFoundException($this->deserializeResponse($serializer, $body, 'Lychen\MykoApiSdk\Generated\Model\Error', 'json'), $response);
             }
         }
         throw new \Lychen\MykoApiSdk\Generated\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['apiKey'];
+        return [['apiKey']];
     }
     public function getFetchMode(): string
     {

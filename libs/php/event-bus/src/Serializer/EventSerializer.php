@@ -7,7 +7,6 @@ use Lychen\EventBus\Outbox\OutboxMessage;
 use Lychen\EventBus\Stamp\IntegrationEventStamp;
 use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\Exception\MessageDecodingFailedException;
-use Symfony\Component\Messenger\Transport\Serialization\MessageTypeAwareSerializerInterface;
 use Symfony\Component\Messenger\Transport\Serialization\SerializerInterface;
 use Symfony\Component\Uid\Uuid;
 
@@ -33,11 +32,20 @@ use Symfony\Component\Uid\Uuid;
  *
  * Messages without an `event_id` header (the service's own background work) go through the
  * inner serializer untouched.
+ *
+ * The class of an event comes from the inner serializer's own map of serialized type names,
+ * which the bundle copies once Messenger has built it (TypeToClassMapPass): Messenger's
+ * getMessageType() is deprecated since Symfony 8.2.
  */
-final readonly class EventSerializer implements SerializerInterface, MessageTypeAwareSerializerInterface
+final readonly class EventSerializer implements SerializerInterface
 {
+    /**
+     * @param array<string, class-string> $typeToClassMap the serialized type names of the service's messages
+     *                                                    and their classes, as the inner serializer maps them
+     */
     public function __construct(
-        private SerializerInterface&MessageTypeAwareSerializerInterface $inner,
+        private SerializerInterface $inner,
+        private array $typeToClassMap = [],
     ) {
     }
 
@@ -54,8 +62,8 @@ final readonly class EventSerializer implements SerializerInterface, MessageType
             return MessageDecodingFailedException::wrap($encodedEnvelope, \sprintf('The "%s" header of event "%s" is not a UUID: "%s".', IntegrationEventStamp::ID_HEADER, $stamp->type, $stamp->eventId));
         }
 
-        $class = $this->getMessageType($encodedEnvelope);
-        if (null === $class || !class_exists($class)) {
+        $class = $this->typeToClassMap[$stamp->type] ?? $stamp->type;
+        if (!class_exists($class)) {
             return new Envelope(new UnknownEvent($stamp->type, $stamp->eventId, $stamp->producer));
         }
 
@@ -87,10 +95,5 @@ final readonly class EventSerializer implements SerializerInterface, MessageType
         }
 
         return $encoded;
-    }
-
-    public function getMessageType(array $encodedEnvelope): ?string
-    {
-        return $this->inner->getMessageType($encodedEnvelope);
     }
 }
