@@ -36,6 +36,18 @@ export type AreaProposalAreaProposalPatchJsonMergePatch = {
     surfaceToShare?: number;
     city?: string;
     altitude?: number;
+    postalCode?: string | null;
+    areaType?: 'garden' | 'field' | 'orchard' | 'cellar' | 'greenhouse' | 'rooftop' | 'other' | null;
+    waterAccess?: boolean | null;
+    toolsAvailable?: boolean | null;
+    storageAvailable?: boolean | null;
+    accessibleForReducedMobility?: boolean | null;
+    sunExposure?: 'full_sun' | 'partial_shade' | 'shade' | null;
+    soilType?: 'clay' | 'sandy' | 'loamy' | 'chalky' | 'stony' | 'humus' | null;
+    rules?: Array<string>;
+    compensation?: 'free' | 'harvest_sharing' | 'maintenance' | null;
+    availableFrom?: string | null;
+    availableUntil?: string | null;
     activities?: Array<string> | null;
 };
 
@@ -52,6 +64,18 @@ export type AreaProposalAreaProposalPost = {
     surfaceToShare: number;
     city: string;
     altitude: number;
+    postalCode?: string | null;
+    areaType?: 'garden' | 'field' | 'orchard' | 'cellar' | 'greenhouse' | 'rooftop' | 'other' | null;
+    waterAccess?: boolean | null;
+    toolsAvailable?: boolean | null;
+    storageAvailable?: boolean | null;
+    accessibleForReducedMobility?: boolean | null;
+    sunExposure?: 'full_sun' | 'partial_shade' | 'shade' | null;
+    soilType?: 'clay' | 'sandy' | 'loamy' | 'chalky' | 'stony' | 'humus' | null;
+    rules?: Array<string>;
+    compensation?: 'free' | 'harvest_sharing' | 'maintenance' | null;
+    availableFrom?: string | null;
+    availableUntil?: string | null;
     activities?: Array<string>;
 };
 
@@ -116,6 +140,27 @@ export type AreaProposalJsonld = HydraItemBaseSchema & {
     surfaceToShare?: number | null;
     city?: string | null;
     altitude?: number | null;
+    postalCode?: string | null;
+    /**
+     * Rounded to about a kilometre (PublicLocation): never the precise coordinates.
+     */
+    latitude?: number | null;
+    longitude?: number | null;
+    /**
+     * In km, from the point of `?near=`: null without one.
+     */
+    distance?: number | null;
+    availableFrom?: string | null;
+    availableUntil?: string | null;
+    areaType?: 'garden' | 'field' | 'orchard' | 'cellar' | 'greenhouse' | 'rooftop' | 'other' | null;
+    waterAccess?: boolean | null;
+    toolsAvailable?: boolean | null;
+    storageAvailable?: boolean | null;
+    accessibleForReducedMobility?: boolean | null;
+    sunExposure?: 'full_sun' | 'partial_shade' | 'shade' | null;
+    soilType?: 'clay' | 'sandy' | 'loamy' | 'chalky' | 'stony' | 'humus' | null;
+    rules?: Array<string>;
+    compensation?: 'free' | 'harvest_sharing' | 'maintenance' | null;
     proposerFirstName?: string | null;
     proposerLastName?: string | null;
     uuid?: string | null;
@@ -134,6 +179,11 @@ export type AreaRequestAreaRequestPatchJsonMergePatch = {
     description?: string;
     minimalSurfaceRequested?: number;
     city?: string;
+    postalCode?: string | null;
+    areaTypes?: Array<string>;
+    searchRadius?: number | null;
+    availableFrom?: string | null;
+    availableUntil?: string | null;
     activities?: Array<string> | null;
 };
 
@@ -148,6 +198,17 @@ export type AreaRequestAreaRequestPost = {
     description: string;
     minimalSurfaceRequested: number;
     city: string;
+    postalCode?: string | null;
+    /**
+     * The kinds of space the requester would take: none, any kind.
+     */
+    areaTypes?: Array<string>;
+    /**
+     * How far from the postal code the requester would go, in km.
+     */
+    searchRadius?: number | null;
+    availableFrom?: string | null;
+    availableUntil?: string | null;
     activities?: Array<string>;
 };
 
@@ -210,6 +271,20 @@ export type AreaRequestJsonld = HydraItemBaseSchema & {
     rejectionReason?: string | null;
     minimalSurfaceRequested?: number | null;
     city?: string | null;
+    postalCode?: string | null;
+    /**
+     * Rounded to about a kilometre (PublicLocation): never the precise coordinates.
+     */
+    latitude?: number | null;
+    longitude?: number | null;
+    /**
+     * In km, from the point of `?near=`: null without one.
+     */
+    distance?: number | null;
+    availableFrom?: string | null;
+    availableUntil?: string | null;
+    areaTypes?: Array<string>;
+    searchRadius?: number | null;
     requesterFirstName?: string | null;
     requesterLastName?: string | null;
     uuid?: string | null;
@@ -672,6 +747,46 @@ export type ApiAreaProposalsGetCollectionData = {
          */
         'city[]'?: Array<string>;
         /**
+         * Filter by kind of space
+         */
+        areaType?: 'garden' | 'field' | 'orchard' | 'cellar' | 'greenhouse' | 'rooftop' | 'other';
+        /**
+         * Filter by kind of space
+         */
+        'areaType[]'?: Array<'garden' | 'field' | 'orchard' | 'cellar' | 'greenhouse' | 'rooftop' | 'other'>;
+        /**
+         * Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)
+         */
+        'surfaceToShare[gt]'?: string;
+        /**
+         * Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)
+         */
+        'surfaceToShare[gte]'?: string;
+        /**
+         * Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)
+         */
+        'surfaceToShare[lt]'?: string;
+        /**
+         * Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)
+         */
+        'surfaceToShare[lte]'?: string;
+        /**
+         * Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)
+         */
+        'surfaceToShare[ne]'?: string;
+        /**
+         * Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)
+         */
+        'surfaceToShare[between]'?: string;
+        /**
+         * latitude,longitude: only the listings within radius km of this point, each with its distance
+         */
+        near?: string;
+        /**
+         * The radius of near, in km
+         */
+        radius?: number;
+        /**
          * AreaProposal order[createdAt]
          */
         'order[createdAt]'?: 'asc' | 'desc' | 'ASC' | 'DESC';
@@ -746,6 +861,46 @@ export type ApiAreaProposalsplaceCountsGetData = {
          * Filter by city (partial, case-insensitive)
          */
         'city[]'?: Array<string>;
+        /**
+         * Filter by kind of space
+         */
+        areaType?: 'garden' | 'field' | 'orchard' | 'cellar' | 'greenhouse' | 'rooftop' | 'other';
+        /**
+         * Filter by kind of space
+         */
+        'areaType[]'?: Array<'garden' | 'field' | 'orchard' | 'cellar' | 'greenhouse' | 'rooftop' | 'other'>;
+        /**
+         * Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)
+         */
+        'surfaceToShare[gt]'?: string;
+        /**
+         * Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)
+         */
+        'surfaceToShare[gte]'?: string;
+        /**
+         * Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)
+         */
+        'surfaceToShare[lt]'?: string;
+        /**
+         * Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)
+         */
+        'surfaceToShare[lte]'?: string;
+        /**
+         * Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)
+         */
+        'surfaceToShare[ne]'?: string;
+        /**
+         * Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)
+         */
+        'surfaceToShare[between]'?: string;
+        /**
+         * latitude,longitude: only the listings within radius km of this point, each with its distance
+         */
+        near?: string;
+        /**
+         * The radius of near, in km
+         */
+        radius?: number;
     };
     url: '/api/area_proposals/place_counts';
 };
@@ -1099,6 +1254,14 @@ export type ApiAreaRequestsGetCollectionData = {
          */
         'city[]'?: Array<string>;
         /**
+         * latitude,longitude: only the listings within radius km of this point, each with its distance
+         */
+        near?: string;
+        /**
+         * The radius of near, in km
+         */
+        radius?: number;
+        /**
          * AreaRequest order[createdAt]
          */
         'order[createdAt]'?: 'asc' | 'desc' | 'ASC' | 'DESC';
@@ -1173,6 +1336,14 @@ export type ApiAreaRequestsplaceCountsGetData = {
          * Filter by city (partial, case-insensitive)
          */
         'city[]'?: Array<string>;
+        /**
+         * latitude,longitude: only the listings within radius km of this point, each with its distance
+         */
+        near?: string;
+        /**
+         * The radius of near, in km
+         */
+        radius?: number;
     };
     url: '/api/area_requests/place_counts';
 };

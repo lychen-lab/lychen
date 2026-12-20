@@ -14,6 +14,8 @@ class ApiAreaRequestsGetCollection extends \Lychen\EspaceApiSdk\Generated\Runtim
      *    "mine"?: bool, //true: only the current user's own, whatever their place; false: all but theirs
      *    "activity"?: string|array, //Filter by activity code
      *    "city"?: string|array, //Filter by city (partial, case-insensitive)
+     *    "near"?: string, //latitude,longitude: only the listings within radius km of this point, each with its distance
+     *    "radius"?: int, //The radius of near, in km
      *    "order[createdAt]"?: string, //AreaRequest order[createdAt]
      * } $queryParameters
      */
@@ -41,7 +43,7 @@ class ApiAreaRequestsGetCollection extends \Lychen\EspaceApiSdk\Generated\Runtim
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
         $optionsResolver = parent::getQueryOptionsResolver();
-        $optionsResolver->setDefined(['page', 'itemsPerPage', 'pagination', 'place', 'mine', 'activity', 'city', 'order[createdAt]']);
+        $optionsResolver->setDefined(['page', 'itemsPerPage', 'pagination', 'place', 'mine', 'activity', 'city', 'near', 'radius', 'order[createdAt]']);
         $optionsResolver->setRequired([]);
         $optionsResolver->setDefaults([]);
         $optionsResolver->addAllowedTypes('page', ['int']);
@@ -51,12 +53,14 @@ class ApiAreaRequestsGetCollection extends \Lychen\EspaceApiSdk\Generated\Runtim
         $optionsResolver->addAllowedTypes('mine', ['bool']);
         $optionsResolver->addAllowedTypes('activity', ['string', 'array']);
         $optionsResolver->addAllowedTypes('city', ['string', 'array']);
+        $optionsResolver->addAllowedTypes('near', ['string']);
+        $optionsResolver->addAllowedTypes('radius', ['int']);
         $optionsResolver->addAllowedTypes('order[createdAt]', ['string']);
         return $optionsResolver;
     }
     protected function getQueryStyles(): array
     {
-        return ['page' => ['style' => 'form', 'explode' => true], 'itemsPerPage' => ['style' => 'form', 'explode' => true], 'pagination' => ['style' => 'form', 'explode' => true], 'place' => ['style' => 'deepObject', 'explode' => true], 'mine' => ['style' => 'form', 'explode' => true], 'activity' => ['style' => 'deepObject', 'explode' => true], 'city' => ['style' => 'deepObject', 'explode' => true], 'order[createdAt]' => ['style' => 'form', 'explode' => true]];
+        return ['page' => ['style' => 'form', 'explode' => true], 'itemsPerPage' => ['style' => 'form', 'explode' => true], 'pagination' => ['style' => 'form', 'explode' => true], 'place' => ['style' => 'deepObject', 'explode' => true], 'mine' => ['style' => 'form', 'explode' => true], 'activity' => ['style' => 'deepObject', 'explode' => true], 'city' => ['style' => 'deepObject', 'explode' => true], 'near' => ['style' => 'form', 'explode' => true], 'radius' => ['style' => 'form', 'explode' => true], 'order[createdAt]' => ['style' => 'form', 'explode' => true]];
     }
     /**
      * {@inheritdoc}

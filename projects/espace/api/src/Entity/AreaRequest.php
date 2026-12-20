@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Entity\Enum\AreaType;
 use App\Repository\AreaRequestRepository;
 use App\Workflow\AreaRequest\AreaRequestWorkflow;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -15,9 +16,11 @@ use Symfony\Component\Validator\Constraints\Positive;
 
 #[ORM\Entity(repositoryClass: AreaRequestRepository::class)]
 #[ORM\HasLifecycleCallbacks]
-class AreaRequest extends AbstractIdOrmAndUuidApiIdentified implements AreaListingInterface
+class AreaRequest extends AbstractIdOrmAndUuidApiIdentified implements AreaListingInterface, GeolocatedInterface
 {
+    use AvailabilityTrait;
     use CreatedAtTrait;
+    use GeolocatedTrait;
 
     #[ORM\Column(length: 255)]
     private string $title;
@@ -48,6 +51,20 @@ class AreaRequest extends AbstractIdOrmAndUuidApiIdentified implements AreaListi
      */
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $rejectionReason = null;
+
+    /**
+     * The kinds of space the requester would take, any of them: none said, any kind.
+     *
+     * @var list<value-of<AreaType>>
+     */
+    #[ORM\Column(type: Types::JSON, options: ['jsonb' => true])]
+    private array $areaTypes = [];
+
+    /**
+     * How far from its postal code the requester would go, in km.
+     */
+    #[ORM\Column(nullable: true)]
+    private ?int $searchRadius = null;
 
     /**
      * @var Collection<int, AreaActivity>
@@ -153,6 +170,36 @@ class AreaRequest extends AbstractIdOrmAndUuidApiIdentified implements AreaListi
     public function setRejectionReason(?string $rejectionReason): static
     {
         $this->rejectionReason = $rejectionReason;
+
+        return $this;
+    }
+
+    /**
+     * @return list<value-of<AreaType>>
+     */
+    public function getAreaTypes(): array
+    {
+        return $this->areaTypes;
+    }
+
+    /**
+     * @param list<value-of<AreaType>> $areaTypes
+     */
+    public function setAreaTypes(array $areaTypes): static
+    {
+        $this->areaTypes = array_values(array_unique($areaTypes));
+
+        return $this;
+    }
+
+    public function getSearchRadius(): ?int
+    {
+        return $this->searchRadius;
+    }
+
+    public function setSearchRadius(?int $searchRadius): static
+    {
+        $this->searchRadius = $searchRadius;
 
         return $this;
     }

@@ -28,11 +28,35 @@ class AreaRequestAreaRequestPost implements AdditionalPropertiesInterface
      */
     public string $city;
     /**
+     * @var string|null
+     */
+    public ?string $postalCode;
+    /**
+     * The kinds of space the requester would take: none, any kind.
+     *
+     * @var list<string>
+     */
+    public array $areaTypes;
+    /**
+     * How far from the postal code the requester would go, in km.
+     *
+     * @var int|null
+     */
+    public ?int $searchRadius;
+    /**
+     * @var \DateTime|null
+     */
+    public ?\DateTime $availableFrom;
+    /**
+     * @var \DateTime|null
+     */
+    public ?\DateTime $availableUntil;
+    /**
      * @var list<string>
      */
     public array $activities;
     public function definedProperties(): array
     {
-        return ['uuid' => 'uuid', 'title' => 'title', 'description' => 'description', 'minimalSurfaceRequested' => 'minimalSurfaceRequested', 'city' => 'city', 'activities' => 'activities'];
+        return ['uuid' => 'uuid', 'title' => 'title', 'description' => 'description', 'minimalSurfaceRequested' => 'minimalSurfaceRequested', 'city' => 'city', 'postalCode' => 'postalCode', 'areaTypes' => 'areaTypes', 'searchRadius' => 'searchRadius', 'availableFrom' => 'availableFrom', 'availableUntil' => 'availableUntil', 'activities' => 'activities'];
     }
 }

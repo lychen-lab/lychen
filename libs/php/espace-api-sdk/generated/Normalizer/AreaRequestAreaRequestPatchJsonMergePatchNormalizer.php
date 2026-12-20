@@ -56,21 +56,81 @@ class AreaRequestAreaRequestPatchJsonMergePatchNormalizer implements Denormalize
             $object->city = $data['city'];
             unset($data['city']);
         }
-        if (\array_key_exists('activities', $data) && $data['activities'] !== null) {
-            $values = [];
-            foreach ($data['activities'] as $value) {
-                $values[] = $value;
+        if (\array_key_exists('postalCode', $data) && $data['postalCode'] !== null) {
+            $value = $data['postalCode'];
+            if (is_string($data['postalCode'])) {
+                $value = $data['postalCode'];
+            } elseif (is_null($data['postalCode'])) {
+                $value = $data['postalCode'];
             }
-            $object->activities = $values;
+            $object->postalCode = $value;
+            unset($data['postalCode']);
+        }
+        elseif (\array_key_exists('postalCode', $data)) {
+            $object->postalCode = null;
+            unset($data['postalCode']);
+        }
+        if (\array_key_exists('areaTypes', $data)) {
+            $values = [];
+            foreach ($data['areaTypes'] as $value_1) {
+                $values[] = $value_1;
+            }
+            $object->areaTypes = $values;
+            unset($data['areaTypes']);
+        }
+        if (\array_key_exists('searchRadius', $data) && $data['searchRadius'] !== null) {
+            $value_2 = $data['searchRadius'];
+            if (is_int($data['searchRadius'])) {
+                $value_2 = $data['searchRadius'];
+            } elseif (is_null($data['searchRadius'])) {
+                $value_2 = $data['searchRadius'];
+            }
+            $object->searchRadius = $value_2;
+            unset($data['searchRadius']);
+        }
+        elseif (\array_key_exists('searchRadius', $data)) {
+            $object->searchRadius = null;
+            unset($data['searchRadius']);
+        }
+        if (\array_key_exists('availableFrom', $data) && $data['availableFrom'] !== null) {
+            $date = \DateTime::createFromFormat('Y-m-d', $data['availableFrom']);
+            if (false === $date) {
+                throw new \Lychen\EspaceApiSdk\Generated\Runtime\Normalizer\InvalidDateException($data['availableFrom'], 'Y-m-d');
+            }
+            $object->availableFrom = $date->setTime(0, 0, 0);
+            unset($data['availableFrom']);
+        }
+        elseif (\array_key_exists('availableFrom', $data)) {
+            $object->availableFrom = null;
+            unset($data['availableFrom']);
+        }
+        if (\array_key_exists('availableUntil', $data) && $data['availableUntil'] !== null) {
+            $date_1 = \DateTime::createFromFormat('Y-m-d', $data['availableUntil']);
+            if (false === $date_1) {
+                throw new \Lychen\EspaceApiSdk\Generated\Runtime\Normalizer\InvalidDateException($data['availableUntil'], 'Y-m-d');
+            }
+            $object->availableUntil = $date_1->setTime(0, 0, 0);
+            unset($data['availableUntil']);
+        }
+        elseif (\array_key_exists('availableUntil', $data)) {
+            $object->availableUntil = null;
+            unset($data['availableUntil']);
+        }
+        if (\array_key_exists('activities', $data) && $data['activities'] !== null) {
+            $values_1 = [];
+            foreach ($data['activities'] as $value_3) {
+                $values_1[] = $value_3;
+            }
+            $object->activities = $values_1;
             unset($data['activities']);
         }
         elseif (\array_key_exists('activities', $data)) {
             $object->activities = null;
             unset($data['activities']);
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data as $key => $value_4) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_1;
+                $object[$key] = $value_4;
             }
         }
         return $object;
@@ -90,16 +150,47 @@ class AreaRequestAreaRequestPatchJsonMergePatchNormalizer implements Denormalize
         if (array_key_exists('city', get_object_vars($data)) && null !== ($data->city ?? null)) {
             $dataArray['city'] = $data->city;
         }
-        if (array_key_exists('activities', get_object_vars($data)) && null !== ($data->activities ?? null)) {
-            $values = [];
-            foreach ($data->activities as $value) {
-                $values[] = $value;
+        if (array_key_exists('postalCode', get_object_vars($data)) && null !== ($data->postalCode ?? null)) {
+            $value = $data->postalCode;
+            if (is_string($data->postalCode)) {
+                $value = $data->postalCode;
+            } elseif (is_null($data->postalCode)) {
+                $value = $data->postalCode;
             }
-            $dataArray['activities'] = $values;
+            $dataArray['postalCode'] = $value;
         }
-        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
+        if (array_key_exists('areaTypes', get_object_vars($data)) && null !== ($data->areaTypes ?? null)) {
+            $values = [];
+            foreach ($data->areaTypes as $value_1) {
+                $values[] = $value_1;
+            }
+            $dataArray['areaTypes'] = $values;
+        }
+        if (array_key_exists('searchRadius', get_object_vars($data)) && null !== ($data->searchRadius ?? null)) {
+            $value_2 = $data->searchRadius;
+            if (is_int($data->searchRadius)) {
+                $value_2 = $data->searchRadius;
+            } elseif (is_null($data->searchRadius)) {
+                $value_2 = $data->searchRadius;
+            }
+            $dataArray['searchRadius'] = $value_2;
+        }
+        if (array_key_exists('availableFrom', get_object_vars($data)) && null !== ($data->availableFrom ?? null)) {
+            $dataArray['availableFrom'] = $data->availableFrom?->format('Y-m-d');
+        }
+        if (array_key_exists('availableUntil', get_object_vars($data)) && null !== ($data->availableUntil ?? null)) {
+            $dataArray['availableUntil'] = $data->availableUntil?->format('Y-m-d');
+        }
+        if (array_key_exists('activities', get_object_vars($data)) && null !== ($data->activities ?? null)) {
+            $values_1 = [];
+            foreach ($data->activities as $value_3) {
+                $values_1[] = $value_3;
+            }
+            $dataArray['activities'] = $values_1;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value_4) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_1;
+                $dataArray[$key] = $value_4;
             }
         }
         return $dataArray;

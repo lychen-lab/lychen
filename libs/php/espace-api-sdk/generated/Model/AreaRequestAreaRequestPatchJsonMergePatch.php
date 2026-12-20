@@ -24,11 +24,31 @@ class AreaRequestAreaRequestPatchJsonMergePatch implements AdditionalPropertiesI
      */
     public string $city;
     /**
+     * @var string|null
+     */
+    public ?string $postalCode;
+    /**
+     * @var list<string>
+     */
+    public array $areaTypes;
+    /**
+     * @var int|null
+     */
+    public ?int $searchRadius;
+    /**
+     * @var \DateTime|null
+     */
+    public ?\DateTime $availableFrom;
+    /**
+     * @var \DateTime|null
+     */
+    public ?\DateTime $availableUntil;
+    /**
      * @var list<string>|null
      */
     public ?array $activities;
     public function definedProperties(): array
     {
-        return ['title' => 'title', 'description' => 'description', 'minimalSurfaceRequested' => 'minimalSurfaceRequested', 'city' => 'city', 'activities' => 'activities'];
+        return ['title' => 'title', 'description' => 'description', 'minimalSurfaceRequested' => 'minimalSurfaceRequested', 'city' => 'city', 'postalCode' => 'postalCode', 'areaTypes' => 'areaTypes', 'searchRadius' => 'searchRadius', 'availableFrom' => 'availableFrom', 'availableUntil' => 'availableUntil', 'activities' => 'activities'];
     }
 }
