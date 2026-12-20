@@ -1,8 +1,11 @@
+dependsOn:
+  - typescript-front-model-business
+  - typescript-utils
 id: typescript-espace
 language: typescript
 layer: library
 project:
-  description: "Espace's domain constants: the links of its land request and land proposal forms"
+  description: "Espace's domain constants and logic: the links of its forms, the rules of a contact (mise en relation)"
 # Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
 stack: frontend
 tags:

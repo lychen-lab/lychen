@@ -1,7 +1,14 @@
 {
   "extends": "../../../tsconfig.options.json",
   "include": ["**/*"],
-  "references": [],
+  "references": [
+    {
+      "path": "../front-model-business"
+    },
+    {
+      "path": "../utils"
+    }
+  ],
   "compilerOptions": {
     "outDir": "../../../.moon/cache/types/libs/typescript/espace"
   }

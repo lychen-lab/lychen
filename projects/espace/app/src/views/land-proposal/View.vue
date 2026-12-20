@@ -1,12 +1,11 @@
 <template>
   <div class="flex flex-col">
-    <!-- Full-bleed illustration, with the controls that must stay reachable in every state -->
+    <!-- Full-bleed photos, with the controls that must stay reachable in every state -->
     <div class="relative -mx-4 -mt-4 aspect-4/3 w-screen">
-      <img
-        :src="AREA_PLACEHOLDER_IMAGE"
-        :alt="tApp('image_alt')"
-        class="size-full object-cover"
-        decoding="async"
+      <LandProposalGallery
+        :photos="proposal?.photos ?? []"
+        :title="proposal?.title ?? ''"
+        :placeholder="AREA_PLACEHOLDER_IMAGE"
       />
       <div class="absolute inset-x-0 top-0 flex items-center justify-between p-4">
         <button
@@ -70,7 +69,7 @@
             class="flex items-center gap-1.5 text-sm text-on-surface/60"
           >
             <IconMapPin class="size-4 shrink-0" />
-            {{ proposal.city }}
+            {{ [proposal.postalCode, proposal.city].filter(Boolean).join(' ') }}
           </p>
         </header>
 
@@ -108,6 +107,8 @@
           </p>
         </section>
 
+        <LandProposalCharacteristics :proposal="proposal" />
+
         <section
           v-if="proposal.activityCodes.length"
           class="flex flex-col gap-3"
@@ -124,60 +125,72 @@
           </ul>
         </section>
 
-        <footer class="flex items-center gap-3 rounded-2xl bg-surface-container p-4">
-          <div class="flex size-10 shrink-0 items-center justify-center rounded-full bg-lime-100">
-            <IconUser class="size-5 text-lime-700" />
-          </div>
-          <div class="flex flex-col gap-0.5 text-sm">
-            <p
-              v-if="proposerName"
-              class="font-semibold"
-            >
-              {{ t('proposed_by', { name: proposerName }) }}
-            </p>
-            <p
-              v-if="proposal.createdAt"
-              class="text-xs text-on-surface/60"
-            >
-              {{ t('created_at', { date: d(proposal.createdAt, 'short') }) }}
-            </p>
-          </div>
-        </footer>
+        <LandProposalRules :rules="proposal.rules" />
+
+        <LandProposalHost
+          :proposer="proposal.proposer"
+          :created-at="proposal.createdAt"
+        />
+
+        <!-- Someone else's published proposal only: the API refuses the others (422). -->
+        <template v-if="canContact">
+          <Button
+            class="w-full"
+            :label="t('contact.action')"
+            data-contact
+            @click="contacting = true"
+          >
+            <template #icon>
+              <IconMessagesSquare class="size-4" />
+            </template>
+          </Button>
+          <ContactDialog
+            v-model:open="contacting"
+            :proposal-id="proposal.id"
+            :owner-name="proposal.proposer?.firstName"
+          />
+        </template>
       </article>
     </QueryState>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { AREA_PROPOSAL_STATE } from '@lychen/typescript-front-model-business/area/AreaProposal';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
+import LandProposalCharacteristics from '@lychen/vue-espace/components/land-proposal-characteristics/LandProposalCharacteristics.vue';
+import LandProposalGallery from '@lychen/vue-espace/components/land-proposal-gallery/LandProposalGallery.vue';
+import LandProposalHost from '@lychen/vue-espace/components/land-proposal-host/LandProposalHost.vue';
+import LandProposalRules from '@lychen/vue-espace/components/land-proposal-rules/LandProposalRules.vue';
+import { Button } from '@lychen/vue-components-core/button';
 import { useGetAreaProposal } from '@lychen/vue-espace-api/endpoint/area-proposal/get-area-proposal';
 import IconArrowLeft from '@lychen/vue-icons/IconArrowLeft.vue';
 import IconFence from '@lychen/vue-icons/IconFence.vue';
 import IconHeart from '@lychen/vue-icons/IconHeart.vue';
 import IconHeartFilled from '@lychen/vue-icons/IconHeartFilled.vue';
 import IconMapPin from '@lychen/vue-icons/IconMapPin.vue';
+import IconMessagesSquare from '@lychen/vue-icons/IconMessagesSquare.vue';
 import IconMountain from '@lychen/vue-icons/IconMountain.vue';
 import IconShare2 from '@lychen/vue-icons/IconShare2.vue';
 import IconSquareDashed from '@lychen/vue-icons/IconSquareDashed.vue';
-import IconUser from '@lychen/vue-icons/IconUser.vue';
 import QueryState from '@/components/QueryState.vue';
 import { useActivities } from '@/composables/useActivities';
 import { useFavorites } from '@/composables/useFavorites';
 import { useShare } from '@/composables/useShare';
-import { AREA_PLACEHOLDER_IMAGE, fullName } from '@/helpers/cards';
+import { AREA_PLACEHOLDER_IMAGE } from '@/helpers/cards';
 import { isNotFoundError } from '@/helpers/errors';
 import { useAppI18n } from '@/i18n';
 import { ROUTE_LAND_PROPOSALS } from '@/views/land-proposals';
+import ContactDialog from './ContactDialog.vue';
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
 
 const CONTROL =
   'flex size-10 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm transition hover:bg-black/60';
 const FIGURE = 'bg-surface-container flex flex-col items-center gap-1 rounded-2xl p-3 text-center';
 
-const { t, n, d } = useI18nExtended({
+const { t, n } = useI18nExtended({
   messages: MESSAGES,
   rootKey: TRANSLATION_KEY,
   prefixed: true,
@@ -208,7 +221,12 @@ const {
 });
 
 const isNotFound = computed(() => isNotFoundError(error.value));
-const proposerName = computed(() => fullName(proposal.value?.proposer));
+
+// `mine` is false for someone else's, undefined while the API has not said.
+const canContact = computed(
+  () => proposal.value?.state === AREA_PROPOSAL_STATE.Published && proposal.value.mine === false,
+);
+const contacting = ref(false);
 
 // Opened from a shared link, there is no previous screen to go back to.
 function goBack() {

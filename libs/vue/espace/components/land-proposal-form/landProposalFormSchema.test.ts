@@ -27,7 +27,48 @@ describe('landProposalFormSchema', () => {
       city: 'Lille',
       altitude: -2,
       activityCodes: ['gardening'],
+      // The details left out are unsaid.
+      postalCode: null,
+      areaType: null,
+      sunExposure: null,
+      soilType: null,
+      compensation: null,
+      waterAccess: null,
+      toolsAvailable: null,
+      storageAvailable: null,
+      accessibleForReducedMobility: null,
+      rules: [],
+      availableFrom: null,
+      availableUntil: null,
     });
+  });
+
+  it('takes the details, and leaves out a code it does not know', () => {
+    expect(
+      schema.parse({
+        ...valid,
+        postalCode: ' 59000 ',
+        areaType: 'greenhouse',
+        soilType: 'moon_dust',
+        waterAccess: 'no',
+        rules: 'Pas de feu.\n',
+        availableFrom: '2027-03-01',
+        availableUntil: '2027-03-01',
+      }),
+    ).toMatchObject({
+      postalCode: '59000',
+      areaType: 'greenhouse',
+      soilType: null,
+      waterAccess: false,
+      rules: ['Pas de feu.'],
+      availableFrom: '2027-03-01',
+      availableUntil: '2027-03-01',
+    });
+  });
+
+  it('refuses more than 20 rules', () => {
+    const rules = Array.from({ length: 21 }, (_, index) => `Règle ${index}`).join('\n');
+    expect(schema.safeParse({ ...valid, rules }).success).toBe(false);
   });
 
   it('takes no activity as none chosen', () => {

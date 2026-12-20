@@ -7,6 +7,24 @@ export default {
   altitude: "d'altitude",
   about: 'À propos du terrain',
   activities: 'Activités possibles',
-  proposed_by: 'Proposé par {name}',
-  created_at: 'Annonce créée le {date}',
+  contact: {
+    action: 'Contacter le propriétaire',
+    title: 'Écrire à {name}',
+    owner: 'au propriétaire',
+    description:
+      'Présentez-vous et dites ce que vous aimeriez cultiver : {name} lit ce message avant de répondre. La conversation s’ouvre s’il accepte.',
+    introduction: 'Votre message',
+    placeholder: 'Bonjour, je cherche un potager pour…',
+    too_short: '{min} caractères au moins.',
+    too_long: '{max} caractères au plus.',
+    cancel: 'Annuler',
+    send: 'Envoyer la demande',
+    see_messages: 'Voir mes messages',
+    error: {
+      already: 'Vous êtes déjà en contact au sujet de cet espace.',
+      too_many: "Vous avez envoyé beaucoup de demandes aujourd'hui : réessayez demain.",
+      unavailable: "Cet espace n'est plus disponible.",
+      error: "Votre demande n'est pas partie. Réessayez.",
+    },
+  },
 };

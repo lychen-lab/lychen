@@ -23,9 +23,16 @@ Symfony (voir [Mises en relation](#mises-en-relation)).
   PostgreSQL et son Redis (`compose.yml`). Pas de conteneur worker.
 - **`espace-app`** (`projects/espace/app`) : PWA Vue 3, réservée aux utilisateurs connectés.
   Elle liste les propositions et les demandes de terrain, en affiche une, et garde des favoris
-  dans le `localStorage` du navigateur (non liés au compte). Dans « Mes espaces »
-  (`/my-land-proposals`), un propriétaire crée une proposition, la modifie tant qu'elle est en
-  brouillon, la soumet à la modération, suit son état, l'archive ou la supprime. Les modérateurs
+  dans le `localStorage` du navigateur (non liés au compte). La page d'une proposition montre ses
+  photos, ses caractéristiques, ses règles et son hôte (`LandProposalGallery`,
+  `LandProposalCharacteristics`, `LandProposalRules`, `LandProposalHost` de `libs/vue/espace`),
+  une carte sa première photo. La liste des propositions se cherche par ville, activité, type
+  d'espace, surface minimale et autour de la personne (la position du navigateur, gardée à deux
+  décimales, avec un rayon ; chaque carte donne alors sa distance), chaque filtre dans l'URL
+  (`views/land-proposals/proposalFilters.ts`, `LandProposalFilters`). Dans « Mes espaces » (`/my-land-proposals`), un propriétaire crée
+  une proposition avec ses détails, la modifie tant qu'elle est en brouillon, ajoute, ordonne et
+  supprime ses photos sur la page du brouillon (`LandProposalPhotosEditor`), la soumet à la
+  modération, suit son état, l'archive ou la supprime. Les modérateurs
   examinent les annonces soumises sous `/moderation`. Les demandes n'ont pas encore d'écrans
   pour leur auteur.
 - **`espace-website`** (`projects/espace/website`) : site statique (SSG), une page d'accueil et
@@ -171,6 +178,18 @@ Temporal ne la fait pas encore tourner, les opérations de l'API si.
   d'entrée du code qui n'est pas une opération d'API : les activités de `MatchLifecycleWorkflow`
   l'appelleront tel quel. D'ici là, planifier `app:area-matches:expire` toutes les heures ;
   aucune notification n'est envoyée (Novu, B5).
+- **Front** (F7) : une proposition publiée qui est celle d'un autre (`mine: false`) propose
+  « Contacter le propriétaire » (`views/land-proposal/ContactDialog.vue` : l'introduction, puis la
+  conversation). `/chats` liste les mises en relation de l'utilisateur (toutes, reçues, envoyées ;
+  `AreaMatchCard`), `/chat/:uuid` en est une conversation : son état vu de son côté, ses actions
+  (`availableTransitions`, `libs/typescript/espace/area-match/areaMatchRules.ts` ; refuser,
+  retirer et confirmer l'accord demandés deux fois), l'introduction puis les messages, les plus
+  anciens à la demande, les nouveaux annoncés (`aria-live`) et lus une fois à l'écran
+  (`useMarkAreaMatchRead`). Le « Messages » de la navigation compte ce qui attend l'utilisateur
+  parmi ses 30 dernières mises en relation (`useAreaMatchAttention` : demandes à traiter,
+  messages non lus). Toutes les lectures sont en direct : les composables de
+  `libs/vue/espace-api/endpoint/area-match*` relisent sur les mises à jour Mercure, qui omettent
+  le côté du lecteur.
 
 ### Mises à jour en temps réel
 

@@ -8,6 +8,8 @@ export default {
     mine: 'My spaces',
     favorites: 'Favorites',
     moderation: 'Moderation',
+    messages: 'Messages',
+    messages_waiting: '{count} waiting | {count} waiting',
   },
   // The codes are those of the API's AreaActivity resource.
   activities: {
@@ -49,5 +51,4 @@ export default {
     failed: 'Unable to share or copy the link.',
   },
   back: 'Back',
-  image_alt: 'Generic illustration: no photo is available',
 } satisfies typeof frFr;

@@ -1,6 +1,7 @@
-import type { AreaProposalPhoto } from './AreaProposalPhoto';
 import { type ObjectValues } from '@lychen/typescript-utils/transformers/ObjectValues';
 import type { PersonName } from '../person/PersonName';
+import type { AreaProposalPhoto } from './AreaProposalPhoto';
+import type { AreaType } from './AreaType';
 
 /** Where a proposal stands, from its draft to its publication. */
 export const AREA_PROPOSAL_STATE = {
@@ -11,6 +12,36 @@ export const AREA_PROPOSAL_STATE = {
 } as const;
 
 export type AreaProposalState = ObjectValues<typeof AREA_PROPOSAL_STATE>;
+
+/** How much sun the space gets. */
+export const SUN_EXPOSURE = {
+  FullSun: 'full_sun',
+  PartialShade: 'partial_shade',
+  Shade: 'shade',
+} as const;
+
+export type SunExposure = ObjectValues<typeof SUN_EXPOSURE>;
+
+/** What its soil is mostly made of. */
+export const SOIL_TYPE = {
+  Clay: 'clay',
+  Sandy: 'sandy',
+  Loamy: 'loamy',
+  Chalky: 'chalky',
+  Stony: 'stony',
+  Humus: 'humus',
+} as const;
+
+export type SoilType = ObjectValues<typeof SOIL_TYPE>;
+
+/** What its owner expects in return. */
+export const COMPENSATION = {
+  Free: 'free',
+  HarvestSharing: 'harvest_sharing',
+  Maintenance: 'maintenance',
+} as const;
+
+export type Compensation = ObjectValues<typeof COMPENSATION>;
 
 /**
  * An area someone offers to share. Every field is optional: an endpoint says which ones it
@@ -27,12 +58,36 @@ export interface AreaProposal {
   city?: string;
   /** In metres. */
   altitude?: number;
+  postalCode?: string;
+  /**
+   * Where it lies, rounded by the API to about a kilometre: no more precise position leaves it.
+   */
+  latitude?: number;
+  longitude?: number;
+  /** In km, from the point a search was made around, to about a kilometre. */
+  distance?: number;
+  /** Undefined for a kind this front does not know yet, as for the other codes. */
+  areaType?: AreaType;
+  waterAccess?: boolean;
+  toolsAvailable?: boolean;
+  storageAvailable?: boolean;
+  accessibleForReducedMobility?: boolean;
+  sunExposure?: SunExposure;
+  soilType?: SoilType;
+  /** What one agrees to when using it, one sentence each. */
+  rules?: string[];
+  compensation?: Compensation;
+  /** A calendar day, `YYYY-MM-DD`: when it can be used from, and until. */
+  availableFrom?: string;
+  availableUntil?: string;
   /** Undefined for a state this front does not know yet. */
   state?: AreaProposalState;
   activityCodes?: string[];
   /** Its ready photos in their order, the first its cover. */
   photos?: AreaProposalPhoto[];
   proposer?: PersonName;
+  /** Whether the user proposed it; undefined in a live update, which reaches everyone. */
+  mine?: boolean;
   createdAt?: Date;
   archivedAt?: Date;
   /**
@@ -53,6 +108,20 @@ export interface AreaProposalCreateInput {
   city: NonNullable<AreaProposal['city']>;
   altitude: NonNullable<AreaProposal['altitude']>;
   activityCodes?: AreaProposal['activityCodes'];
+  /** The details below are optional; `null` leaves one unset, or clears it on an edit. */
+  postalCode?: AreaProposal['postalCode'] | null;
+  areaType?: AreaProposal['areaType'] | null;
+  waterAccess?: AreaProposal['waterAccess'] | null;
+  toolsAvailable?: AreaProposal['toolsAvailable'] | null;
+  storageAvailable?: AreaProposal['storageAvailable'] | null;
+  accessibleForReducedMobility?: AreaProposal['accessibleForReducedMobility'] | null;
+  sunExposure?: AreaProposal['sunExposure'] | null;
+  soilType?: AreaProposal['soilType'] | null;
+  /** An empty list clears them. */
+  rules?: AreaProposal['rules'];
+  compensation?: AreaProposal['compensation'] | null;
+  availableFrom?: AreaProposal['availableFrom'] | null;
+  availableUntil?: AreaProposal['availableUntil'] | null;
 }
 
 /** The fields to change; those left out are kept. */

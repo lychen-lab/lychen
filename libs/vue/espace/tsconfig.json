@@ -3,6 +3,9 @@
   "include": ["**/*"],
   "references": [
     {
+      "path": "../../typescript/espace"
+    },
+    {
       "path": "../../typescript/front-model-business"
     },
     {

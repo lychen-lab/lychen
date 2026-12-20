@@ -18,9 +18,15 @@ so is the lifecycle of a contact, as a Symfony workflow (see [Contacts](#contact
   Redis (`compose.yml`). No worker container.
 - **`espace-app`** (`projects/espace/app`): Vue 3 PWA, for signed-in users only. It lists the
   land proposals and requests, shows one, and keeps favourites in the browser's `localStorage`
-  (not tied to the account). Under "My spaces" (`/my-land-proposals`), an owner creates a land
-  proposal, edits it as a draft, submits it to moderation, follows its state, archives or deletes
-  it. Moderators review the submitted listings under `/moderation`. Requests have no screens of
+  (not tied to the account). A proposal's page shows its photos, characteristics, rules and host
+  (`libs/vue/espace`'s `LandProposalGallery`, `LandProposalCharacteristics`, `LandProposalRules`,
+  `LandProposalHost`), a card its first photo. The list of proposals searches by city, activity,
+  kind of space, smallest surface and around the person (the browser's location, kept to two
+  decimals, with a radius; each card then gives its distance), every filter in the URL
+  (`views/land-proposals/proposalFilters.ts`, `LandProposalFilters`). Under "My spaces" (`/my-land-proposals`), an owner
+  creates a land proposal with its details, edits it as a draft, adds, orders and removes its
+  photos on the draft's page (`LandProposalPhotosEditor`), submits it to moderation, follows its
+  state, archives or deletes it. Moderators review the submitted listings under `/moderation`. Requests have no screens of
   their owner's yet.
 - **`espace-website`** (`projects/espace/website`): static site (SSG), a home page and the terms
   of use.
@@ -158,6 +164,17 @@ does not run it yet, the API's operations do.
   `AreaMatchLifecycle` (`request`, `apply`, `expire`) is the entry point of code that is not an
   API operation: the activities of `MatchLifecycleWorkflow` will call it as it is. Until then,
   schedule `app:area-matches:expire` hourly; no notification is sent (Novu, B5).
+- **Front** (F7): a published proposal that is someone else's (`mine: false`) offers
+  "Contacter le propriétaire" (`views/land-proposal/ContactDialog.vue`: the introduction, then
+  the conversation). `/chats` lists the user's contacts (all, received, sent; `AreaMatchCard`),
+  `/chat/:uuid` is one conversation: its state from the user's side, their actions
+  (`availableTransitions`, `libs/typescript/espace/area-match/areaMatchRules.ts`; declining,
+  withdrawing and agreeing asked twice), the introduction then the messages, the older ones on
+  demand, the new ones announced (`aria-live`) and read once on screen (`useMarkAreaMatchRead`).
+  The navigation's "Messages" counts what waits on the user among their 30 latest contacts
+  (`useAreaMatchAttention`: requests to answer, unread messages). Every read is live: the
+  composables of `libs/vue/espace-api/endpoint/area-match*` refetch on the Mercure updates,
+  which leave out the reader's side.
 
 ### Real-time updates
 

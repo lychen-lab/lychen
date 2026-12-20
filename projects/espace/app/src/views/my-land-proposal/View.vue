@@ -51,6 +51,16 @@
       <p class="text-sm leading-relaxed whitespace-pre-line text-on-surface/80">
         {{ proposal.description }}
       </p>
+      <LandProposalPhotosEditor
+        :photos="proposal.photos"
+        :editable="proposal.state === AREA_PROPOSAL_STATE.Draft"
+        :uploading="uploading"
+        :busy="photoMove.isPending.value || photoRemoval.isPending.value"
+        :error-message="photoError"
+        @add="addPhotos"
+        @move="movePhoto"
+        @remove="removePhoto"
+      />
 
       <dl class="grid grid-cols-2 gap-2">
         <div
@@ -63,6 +73,8 @@
         </div>
       </dl>
 
+      <LandProposalCharacteristics :proposal="proposal" />
+      <LandProposalRules :rules="proposal.rules" />
       <div class="flex flex-col gap-2">
         <h2 class="font-semibold">{{ t('activities') }}</h2>
         <p
@@ -147,7 +159,13 @@ import { computed, ref } from 'vue';
 import { RouterLink, useRoute, useRouter } from 'vue-router';
 import { readApiStatus } from '@lychen/typescript-api-client/readApiStatus';
 import { AREA_PROPOSAL_STATE } from '@lychen/typescript-front-model-business/area/AreaProposal';
+import LandProposalCharacteristics from '@lychen/vue-espace/components/land-proposal-characteristics/LandProposalCharacteristics.vue';
+import LandProposalPhotosEditor from '@lychen/vue-espace/components/land-proposal-photos-editor/LandProposalPhotosEditor.vue';
+import LandProposalRules from '@lychen/vue-espace/components/land-proposal-rules/LandProposalRules.vue';
 import LandProposalStateBadge from '@lychen/vue-espace/components/land-proposal-state-badge/LandProposalStateBadge.vue';
+import { useUploadAreaProposalPhoto } from '@lychen/vue-espace-api/composables/use-upload-area-proposal-photo/useUploadAreaProposalPhoto';
+import { useDeleteAreaProposalPhoto } from '@lychen/vue-espace-api/endpoint/area-proposal-photo/delete-area-proposal-photo';
+import { useMoveAreaProposalPhoto } from '@lychen/vue-espace-api/endpoint/area-proposal-photo/move-area-proposal-photo';
 import { Button } from '@lychen/vue-components-core/button';
 import { Skeleton } from '@lychen/vue-components-core/skeleton';
 import { useArchiveAreaProposal } from '@lychen/vue-espace-api/endpoint/area-proposal/archive-area-proposal';
@@ -162,7 +180,7 @@ import { ROUTE_LAND_PROPOSAL_EDIT } from '@/views/land-proposal-form';
 import { ROUTE_MY_LAND_PROPOSALS } from '@/views/my-land-proposals';
 import ConfirmDialog from './ConfirmDialog.vue';
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
-import { actionErrorKey, canArchiveIn, canDeleteIn } from './ownerActions';
+import { actionErrorKey, canArchiveIn, canDeleteIn, photoErrorKey } from './ownerActions';
 
 const { t, n } = useI18nExtended({
   messages: MESSAGES,
@@ -203,7 +221,7 @@ const details = computed(() => {
   return [
     { label: t('surface_total'), value: area(data.surfaceTotal) },
     { label: t('surface_to_share'), value: area(data.surfaceToShare) },
-    { label: t('city'), value: data.city ?? '–' },
+    { label: t('city'), value: [data.postalCode, data.city].filter(Boolean).join(' ') || '–' },
     { label: t('altitude'), value: data.altitude === undefined ? '–' : n(data.altitude, 'meter') },
   ];
 });
@@ -227,5 +245,53 @@ function remove(id: string) {
     onSuccess: () => void router.replace({ name: ROUTE_MY_LAND_PROPOSALS.name }),
     onError: (error) => (lastError.value = error),
   });
+}
+
+// The photos: each upload runs its three steps (`useUploadAreaProposalPhoto`), one file after the
+// other, so that they take their places in the order chosen. The upkeep refetches the proposal.
+const upload = useUploadAreaProposalPhoto();
+const photoMove = useMoveAreaProposalPhoto();
+const photoRemoval = useDeleteAreaProposalPhoto();
+const uploading = ref(0);
+const photoFailure = ref<unknown>();
+const photoError = computed(() =>
+  photoFailure.value === undefined ? undefined : t(photoErrorKey(photoFailure.value)),
+);
+
+async function addPhotos(files: File[]) {
+  const proposalId = proposal.value?.id;
+  if (!proposalId) {
+    return;
+  }
+  photoFailure.value = undefined;
+  uploading.value += files.length;
+  for (const file of files) {
+    try {
+      await upload.mutateAsync({ proposalId, file });
+    } catch (error) {
+      photoFailure.value = error;
+    } finally {
+      uploading.value -= 1;
+    }
+  }
+}
+
+function movePhoto(id: string, position: number) {
+  const proposalId = proposal.value?.id;
+  if (proposalId) {
+    photoFailure.value = undefined;
+    photoMove.mutate(
+      { id, proposalId, position },
+      { onError: (error) => (photoFailure.value = error) },
+    );
+  }
+}
+
+function removePhoto(id: string) {
+  const proposalId = proposal.value?.id;
+  if (proposalId) {
+    photoFailure.value = undefined;
+    photoRemoval.mutate({ id, proposalId }, { onError: (error) => (photoFailure.value = error) });
+  }
 }
 </script>

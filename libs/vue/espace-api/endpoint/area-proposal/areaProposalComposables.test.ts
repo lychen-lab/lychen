@@ -125,14 +125,21 @@ describe('a live proposal', () => {
   }
 
   it('takes a pushed update as it is, without asking the API again', async () => {
-    api.apiAreaProposalsUuidGet.mockResolvedValue({ data: proposal({ place: 'verification' }) });
+    api.apiAreaProposalsUuidGet.mockResolvedValue({
+      data: proposal({ place: 'verification', mine: true }),
+    });
     const { query } = await liveProposal();
     expect(api.apiAreaProposalsUuidGet).toHaveBeenCalledTimes(1);
 
+    // An update never says whose it is: it reaches everyone.
     mercure.onUpdate?.(proposal({ place: 'published', title: 'Potager publié' }) as MercureUpdate);
     await settle();
 
-    expect(query.data.value).toMatchObject({ state: 'published', title: 'Potager publié' });
+    expect(query.data.value).toMatchObject({
+      state: 'published',
+      title: 'Potager publié',
+      mine: true,
+    });
     expect(api.apiAreaProposalsUuidGet).toHaveBeenCalledTimes(1);
   });
 
