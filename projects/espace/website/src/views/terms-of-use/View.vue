@@ -3,7 +3,7 @@
     <div class="flex flex-col items-center gap-2 text-center">
       <Title variant="h1">{{ t('title') }}</Title>
       <Paragraph class="opacity-60">
-        {{ t('last_update', { date: d(new Date(), 'long') }) }}
+        {{ t('last_update') }}
       </Paragraph>
     </div>
   </Container>
@@ -31,7 +31,7 @@ import Paragraph from '@lychen/vue-components-website/paragraph/Paragraph.vue';
 import { useExtendedHead } from '@lychen/vue-unhead/useExtendedHead';
 import { computed } from 'vue';
 
-const { t, d, tm, rt } = usePrefixedI18n(CONFIG);
+const { t, tm, rt } = usePrefixedI18n(CONFIG);
 
 // `tm` returns vue-i18n's deeply-recursive LocaleMessage type; flattening it here to the
 // known section shape keeps the template iteration from tripping TS2589.

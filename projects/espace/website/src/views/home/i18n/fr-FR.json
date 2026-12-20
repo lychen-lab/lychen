@@ -12,7 +12,8 @@
   "search": {
     "title": "Trouvez un espace de culture",
     "subtitle": "Bientôt les espaces disponibles ici, en attendant indiquez nous votre recherche",
-    "cta_form": "Répondre au questionnaire"
+    "cta_form": "Répondre au questionnaire",
+    "how_it_works": "Comment ça marche ?"
   },
   "cta_bottom": {
     "line_1": "Actuellement,",
