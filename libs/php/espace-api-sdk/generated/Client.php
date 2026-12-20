@@ -202,6 +202,21 @@ class Client extends \Lychen\EspaceApiSdk\Generated\Runtime\Client\Client
         return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaProposalsUuidarchivePatch($uuid, $accept));
     }
     /**
+     * Adds a photo to the draft AreaProposal: answers with the URL to upload it to (owner only).
+     * @param string $uuid AreaProposal identifier
+     * @param \Lychen\EspaceApiSdk\Generated\Model\AreaProposalAreaProposalPhotoPost $requestBody
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidphotosPostBadRequestException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidphotosPostUnprocessableEntityException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaProposalAreaProposalPhotoJsonld
+     */
+    public function apiAreaProposalsUuidphotosPost(string $uuid, \Lychen\EspaceApiSdk\Generated\Model\AreaProposalAreaProposalPhotoPost $requestBody, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaProposalsUuidphotosPost($uuid, $requestBody, $accept));
+    }
+    /**
      * Publishes the AreaProposal waiting for verification (moderators only).
      * @param string $uuid AreaProposal identifier
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
@@ -259,6 +274,63 @@ class Client extends \Lychen\EspaceApiSdk\Generated\Runtime\Client\Client
     public function apiAreaProposalsUuidworkflowMermaidGet(string $uuid, array $accept = [])
     {
         return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaProposalsUuidworkflowMermaidGet($uuid, $accept));
+    }
+    /**
+     * Removes the AreaProposalPhoto resource.
+     * @param string $uuid AreaProposalPhoto identifier
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalPhotosUuidDeleteNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return null
+     */
+    public function apiAreaProposalPhotosUuidDelete(string $uuid, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaProposalPhotosUuidDelete($uuid, $accept));
+    }
+    /**
+     * Retrieves a AreaProposalPhoto resource.
+     * @param string $uuid AreaProposalPhoto identifier
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalPhotosUuidGetNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaProposalPhotoJsonld
+     */
+    public function apiAreaProposalPhotosUuidGet(string $uuid, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaProposalPhotosUuidGet($uuid, $accept));
+    }
+    /**
+     * Moves a ready photo among the proposal's ones (owner only, draft only).
+     * @param string $uuid AreaProposalPhoto identifier
+     * @param \Lychen\EspaceApiSdk\Generated\Model\AreaProposalPhotoAreaProposalPhotoMoveJsonMergePatch $requestBody
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalPhotosUuidPatchBadRequestException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalPhotosUuidPatchUnprocessableEntityException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalPhotosUuidPatchNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaProposalPhotoJsonld
+     */
+    public function apiAreaProposalPhotosUuidPatch(string $uuid, \Lychen\EspaceApiSdk\Generated\Model\AreaProposalPhotoAreaProposalPhotoMoveJsonMergePatch $requestBody, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaProposalPhotosUuidPatch($uuid, $requestBody, $accept));
+    }
+    /**
+     * Checks the file uploaded to the photo's uploadUrl and shows it (owner only, draft only).
+     * @param string $uuid AreaProposalPhoto identifier
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalPhotosUuidconfirmPatchBadRequestException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalPhotosUuidconfirmPatchUnprocessableEntityException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalPhotosUuidconfirmPatchNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaProposalPhotoJsonld
+     */
+    public function apiAreaProposalPhotosUuidconfirmPatch(string $uuid, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaProposalPhotosUuidconfirmPatch($uuid, $accept));
     }
     /**
      * Retrieves the collection of AreaRequest resources.

@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./composables/*": "./composables/*.ts",
     "./endpoint/*": "./endpoint/*/index.ts",
     "./mercure/*": "./mercure/*.ts"
   },

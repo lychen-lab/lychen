@@ -1384,6 +1384,96 @@
                 ]
             }
         },
+        "/api/area_proposals/{uuid}/photos": {
+            "post": {
+                "operationId": "api_area_proposals_uuidphotos_post",
+                "tags": [
+                    "AreaProposal"
+                ],
+                "responses": {
+                    "201": {
+                        "description": "AreaProposal resource created",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AreaProposal.AreaProposalPhoto.jsonld"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Adds a photo to the draft AreaProposal: answers with the URL to upload it to (owner only).",
+                "description": "Adds a photo to the draft AreaProposal: answers with the URL to upload it to (owner only).",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "description": "AreaProposal identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ],
+                "requestBody": {
+                    "description": "The new AreaProposal resource",
+                    "content": {
+                        "application/ld+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AreaProposal.AreaProposalPhotoPost"
+                            }
+                        }
+                    },
+                    "required": true
+                }
+            }
+        },
         "/api/area_proposals/{uuid}/publish": {
             "patch": {
                 "operationId": "api_area_proposals_uuidpublish_patch",
@@ -1741,6 +1831,320 @@
                         "name": "uuid",
                         "in": "path",
                         "description": "AreaProposal identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            }
+        },
+        "/api/area_proposal_photos/{uuid}": {
+            "get": {
+                "operationId": "api_area_proposal_photos_uuid_get",
+                "tags": [
+                    "AreaProposalPhoto"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "AreaProposalPhoto resource",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AreaProposalPhoto.jsonld"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Retrieves a AreaProposalPhoto resource.",
+                "description": "Retrieves a AreaProposalPhoto resource.",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "description": "AreaProposalPhoto identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            },
+            "delete": {
+                "operationId": "api_area_proposal_photos_uuid_delete",
+                "tags": [
+                    "AreaProposalPhoto"
+                ],
+                "responses": {
+                    "204": {
+                        "description": "AreaProposalPhoto resource deleted"
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Removes the AreaProposalPhoto resource.",
+                "description": "Removes the AreaProposalPhoto resource.",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "description": "AreaProposalPhoto identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            },
+            "patch": {
+                "operationId": "api_area_proposal_photos_uuid_patch",
+                "tags": [
+                    "AreaProposalPhoto"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "AreaProposalPhoto resource updated",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AreaProposalPhoto.jsonld"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Moves a ready photo among the proposal's ones (owner only, draft only).",
+                "description": "Moves a ready photo among the proposal's ones (owner only, draft only).",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "description": "AreaProposalPhoto identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ],
+                "requestBody": {
+                    "description": "The updated AreaProposalPhoto resource",
+                    "content": {
+                        "application/merge-patch+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AreaProposalPhoto.AreaProposalPhotoMove.jsonMergePatch"
+                            }
+                        }
+                    },
+                    "required": true
+                }
+            }
+        },
+        "/api/area_proposal_photos/{uuid}/confirm": {
+            "patch": {
+                "operationId": "api_area_proposal_photos_uuidconfirm_patch",
+                "tags": [
+                    "AreaProposalPhoto"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "AreaProposalPhoto resource updated",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AreaProposalPhoto.jsonld"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Checks the file uploaded to the photo's uploadUrl and shows it (owner only, draft only).",
+                "description": "Checks the file uploaded to the photo's uploadUrl and shows it (owner only, draft only).",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "description": "AreaProposalPhoto identifier",
                         "required": true,
                         "deprecated": false,
                         "schema": {
@@ -3167,6 +3571,93 @@
                     }
                 }
             },
+            "AreaProposal.AreaProposalPhoto.jsonld": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/HydraItemBaseSchema"
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "enum": [
+                                    "pending",
+                                    "ready",
+                                    null
+                                ]
+                            },
+                            "contentType": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "size": {
+                                "type": [
+                                    "integer",
+                                    "null"
+                                ]
+                            },
+                            "position": {
+                                "type": [
+                                    "integer",
+                                    "null"
+                                ]
+                            },
+                            "uploadUrl": {
+                                "description": "Where to PUT the file, with its contentType as Content-Type, while the photo is pending:\nfor 15 minutes. Confirming the photo checks that the file is the one announced.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "url": {
+                                "description": "Where to see it once ready: for an hour.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "uuid": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "uuid"
+                            }
+                        }
+                    }
+                ],
+                "description": "Keep this the only class mapped from the AreaProposal entity: Symfony registers a\nsingle reverse mapping per source class, so property-level #[Map] attributes of a\nsecond DTO would be ignored. Visibility is enforced by AreaVisibilityExtension."
+            },
+            "AreaProposal.AreaProposalPhotoPost": {
+                "type": "object",
+                "description": "Keep this the only class mapped from the AreaProposal entity: Symfony registers a\nsingle reverse mapping per source class, so property-level #[Map] attributes of a\nsecond DTO would be ignored. Visibility is enforced by AreaVisibilityExtension.",
+                "required": [
+                    "contentType",
+                    "size"
+                ],
+                "properties": {
+                    "contentType": {
+                        "enum": [
+                            "image/jpeg",
+                            "image/png",
+                            "image/webp"
+                        ],
+                        "type": "string"
+                    },
+                    "size": {
+                        "minimum": 1,
+                        "maximum": 5242880,
+                        "description": "In bytes.",
+                        "type": "integer"
+                    }
+                }
+            },
             "AreaProposal.AreaProposalPost": {
                 "type": "object",
                 "description": "Keep this the only class mapped from the AreaProposal entity: Symfony registers a\nsingle reverse mapping per source class, so property-level #[Map] attributes of a\nsecond DTO would be ignored. Visibility is enforced by AreaVisibilityExtension.",
@@ -3560,6 +4051,13 @@
                                     null
                                 ]
                             },
+                            "photos": {
+                                "description": "Its ready photos in their order, the first one its cover, each with a URL that shows it\nfor an hour.",
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#/components/schemas/Photo.jsonld"
+                                }
+                            },
                             "proposerFirstName": {
                                 "type": [
                                     "string",
@@ -3602,6 +4100,79 @@
                     }
                 ],
                 "description": "Keep this the only class mapped from the AreaProposal entity: Symfony registers a\nsingle reverse mapping per source class, so property-level #[Map] attributes of a\nsecond DTO would be ignored. Visibility is enforced by AreaVisibilityExtension."
+            },
+            "AreaProposalPhoto.AreaProposalPhotoMove.jsonMergePatch": {
+                "type": "object",
+                "description": "A photo of a proposal, as its owner manages it: they add one with\n`POST /api/area_proposals/{uuid}/photos`, which answers with its `uploadUrl`, PUT the file\nthere, straight to the storage, then confirm it here. Only its owner reaches it, and only\nwhile the proposal is a draft (AreaProposalPhotoOwnerExtension, PhotoDraftGuard). Everyone\nelse sees the ready photos in the proposal's `photos`.",
+                "properties": {
+                    "position": {
+                        "minimum": 0,
+                        "type": "integer"
+                    }
+                }
+            },
+            "AreaProposalPhoto.jsonld": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/HydraItemBaseSchema"
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "enum": [
+                                    "pending",
+                                    "ready",
+                                    null
+                                ]
+                            },
+                            "contentType": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "size": {
+                                "type": [
+                                    "integer",
+                                    "null"
+                                ]
+                            },
+                            "position": {
+                                "type": [
+                                    "integer",
+                                    "null"
+                                ]
+                            },
+                            "uploadUrl": {
+                                "description": "Where to PUT the file, with its contentType as Content-Type, while the photo is pending:\nfor 15 minutes. Confirming the photo checks that the file is the one announced.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "url": {
+                                "description": "Where to see it once ready: for an hour.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "uuid": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "uuid"
+                            }
+                        }
+                    }
+                ],
+                "description": "A photo of a proposal, as its owner manages it: they add one with\n`POST /api/area_proposals/{uuid}/photos`, which answers with its `uploadUrl`, PUT the file\nthere, straight to the storage, then confirm it here. Only its owner reaches it, and only\nwhile the proposal is a draft (AreaProposalPhotoOwnerExtension, PhotoDraftGuard). Everyone\nelse sees the ready photos in the proposal's `photos`."
             },
             "AreaRequest.AreaRequestPatch.jsonMergePatch": {
                 "type": "object",
@@ -4352,6 +4923,17 @@
                     }
                 ],
                 "description": "What a signed-in user needs to receive the updates this API publishes on the Mercure\nhub: where the hub is, and a short-lived token stating which topics they may hear."
+            },
+            "Photo.jsonld": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "url": {
+                        "type": "string"
+                    }
+                }
             }
         },
         "responses": {},
@@ -4381,6 +4963,10 @@
         {
             "name": "AreaProposal",
             "description": "Keep this the only class mapped from the AreaProposal entity: Symfony registers a\nsingle reverse mapping per source class, so property-level #[Map] attributes of a\nsecond DTO would be ignored. Visibility is enforced by AreaVisibilityExtension."
+        },
+        {
+            "name": "AreaProposalPhoto",
+            "description": "A photo of a proposal, as its owner manages it: they add one with\n`POST /api/area_proposals/{uuid}/photos`, which answers with its `uploadUrl`, PUT the file\nthere, straight to the storage, then confirm it here. Only its owner reaches it, and only\nwhile the proposal is a draft (AreaProposalPhotoOwnerExtension, PhotoDraftGuard). Everyone\nelse sees the ready photos in the proposal's `photos`."
         },
         {
             "name": "AreaRequest",

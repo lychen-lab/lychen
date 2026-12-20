@@ -4,6 +4,7 @@ import {
   oneOf,
   optional,
   required,
+  toArray,
   toCollection,
   toDate,
 } from '@lychen/typescript-api-mapping/mapping';
@@ -13,6 +14,7 @@ import {
 } from '@lychen/typescript-front-model-business/area/AreaProposal';
 import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 import { toPersonName } from '../../person';
+import { toReadyPhoto } from '../../area-proposal-photo/toReadyPhoto';
 
 /** The fields of each member of the page this endpoint always gives. */
 export type Member = WithRequired<AreaProposal, 'id' | 'title' | 'description' | 'activityCodes'>;
@@ -33,6 +35,7 @@ function mapToMember(data: ApiAreaProposalsGetCollectionResponse['member'][numbe
     // The API exposes its workflow's marking: the front only knows a state.
     state: oneOf(AREA_PROPOSAL_STATE, data.place),
     activityCodes: data.activities ?? [],
+    photos: toArray(data.photos, toReadyPhoto),
     proposer: toPersonName(data.proposerFirstName, data.proposerLastName),
     createdAt: toDate(data.createdAt),
   };
