@@ -8,7 +8,7 @@ class ExposureJsonldExposurePatchExposurePatchOutput implements AdditionalProper
 {
     use AdditionalAndPatternProperties;
     /**
-     * @var mixed
+     * @var string|HydraItemBaseSchemaContextOneOf1
      */
     public $context;
     /**

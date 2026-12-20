@@ -29,12 +29,15 @@ class SeedStockEntrySeedStockEntryPostNormalizer implements DenormalizerInterfac
     {
         $object = new \Lychen\TeraApiSdk\Generated\Model\SeedStockEntrySeedStockEntryPost();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Lychen\TeraApiSdk\Generated\Model\SeedStockEntrySeedStockEntryPost::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('publiclyShared', $data) && \is_int($data['publiclyShared'])) {
@@ -89,7 +92,7 @@ class SeedStockEntrySeedStockEntryPostNormalizer implements DenormalizerInterfac
         if (\array_key_exists('purchaseDate', $data) && $data['purchaseDate'] !== null) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['purchaseDate']);
             if (false === $date) {
-                if (is_string($data['purchaseDate']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['purchaseDate'])) {
+                if (is_string($data['purchaseDate']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['purchaseDate'])) {
                     try {
                         $date = new \DateTime($data['purchaseDate']);
                     } catch (\Exception) {
@@ -120,6 +123,9 @@ class SeedStockEntrySeedStockEntryPostNormalizer implements DenormalizerInterfac
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('seedStock', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Lychen\TeraApiSdk\Generated\Model\SeedStockEntrySeedStockEntryPost::class, 'seedStock');
+        }
         $dataArray['seedStock'] = $data->seedStock;
         if (array_key_exists('variety', get_object_vars($data)) && null !== ($data->variety ?? null)) {
             $value = $data->variety;
@@ -149,9 +155,9 @@ class SeedStockEntrySeedStockEntryPostNormalizer implements DenormalizerInterfac
             $dataArray['quantityInNumberOfSeed'] = $value_2;
         }
         if (array_key_exists('purchaseDate', get_object_vars($data)) && null !== ($data->purchaseDate ?? null)) {
-            $dataArray['purchaseDate'] = $data->purchaseDate?->format('Y-m-d\TH:i:sP');
+            $dataArray['purchaseDate'] = $data->purchaseDate?->format('000000' === $data->purchaseDate?->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
-        if (array_key_exists('publiclyShared', get_object_vars($data)) && null !== ($data->publiclyShared ?? null)) {
+        if (array_key_exists('publiclyShared', get_object_vars($data)) && null !== ($data->publiclyShared ?? null) && $data->publiclyShared !== false) {
             $dataArray['publiclyShared'] = $data->publiclyShared;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value_3) {

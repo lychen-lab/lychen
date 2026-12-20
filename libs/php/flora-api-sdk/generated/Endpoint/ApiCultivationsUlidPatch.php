@@ -30,14 +30,14 @@ class ApiCultivationsUlidPatch extends \Lychen\FloraApiSdk\Generated\Runtime\Cli
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         if ($this->body instanceof \stdClass) {
-            return [['Content-Type' => ['application/merge-patch+json']], $serializer->serialize($this->body, 'json')];
+            return [['Content-Type' => ['application/merge-patch+json']], \Lychen\FloraApiSdk\Generated\Runtime\Client\JsonPayload::encode($serializer, $this->body)];
         }
         return [[], null];
     }
     public function getExtraHeaders(): array
     {
         if (empty($this->accept)) {
-            return ['Accept' => ['application/ld+json', 'application/problem+json', 'application/json']];
+            return ['Accept' => 'application/ld+json, application/problem+json, application/json'];
         }
         return $this->accept;
     }
@@ -56,46 +56,46 @@ class ApiCultivationsUlidPatch extends \Lychen\FloraApiSdk\Generated\Runtime\Cli
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/ld+json') !== false)) {
-            return $serializer->deserialize($body, 'Lychen\FloraApiSdk\Generated\Model\CultivationJsonldCultivationPatchCultivationPatchOutput', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Lychen\FloraApiSdk\Generated\Model\CultivationJsonldCultivationPatchCultivationPatchOutput', 'json');
         }
         if (400 === $status) {
             if (stripos(strtolower((string) $contentType), 'application/ld+json') !== false) {
-                throw new \Lychen\FloraApiSdk\Generated\Exception\ApiCultivationsUlidPatchBadRequestException($serializer->deserialize($body, 'Lychen\FloraApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
+                throw new \Lychen\FloraApiSdk\Generated\Exception\ApiCultivationsUlidPatchBadRequestException($this->deserializeResponse($serializer, $body, 'Lychen\FloraApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
-                throw new \Lychen\FloraApiSdk\Generated\Exception\ApiCultivationsUlidPatchBadRequestException($serializer->deserialize($body, 'Lychen\FloraApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\FloraApiSdk\Generated\Exception\ApiCultivationsUlidPatchBadRequestException($this->deserializeResponse($serializer, $body, 'Lychen\FloraApiSdk\Generated\Model\Error', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Lychen\FloraApiSdk\Generated\Exception\ApiCultivationsUlidPatchBadRequestException($serializer->deserialize($body, 'Lychen\FloraApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\FloraApiSdk\Generated\Exception\ApiCultivationsUlidPatchBadRequestException($this->deserializeResponse($serializer, $body, 'Lychen\FloraApiSdk\Generated\Model\Error', 'json'), $response);
             }
         }
         if (422 === $status) {
             if (stripos(strtolower((string) $contentType), 'application/ld+json') !== false) {
-                throw new \Lychen\FloraApiSdk\Generated\Exception\ApiCultivationsUlidPatchUnprocessableEntityException($serializer->deserialize($body, 'Lychen\FloraApiSdk\Generated\Model\ConstraintViolationJsonld', 'json'), $response);
+                throw new \Lychen\FloraApiSdk\Generated\Exception\ApiCultivationsUlidPatchUnprocessableEntityException($this->deserializeResponse($serializer, $body, 'Lychen\FloraApiSdk\Generated\Model\ConstraintViolationJsonld', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
-                throw new \Lychen\FloraApiSdk\Generated\Exception\ApiCultivationsUlidPatchUnprocessableEntityException($serializer->deserialize($body, 'Lychen\FloraApiSdk\Generated\Model\ConstraintViolation', 'json'), $response);
+                throw new \Lychen\FloraApiSdk\Generated\Exception\ApiCultivationsUlidPatchUnprocessableEntityException($this->deserializeResponse($serializer, $body, 'Lychen\FloraApiSdk\Generated\Model\ConstraintViolation', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Lychen\FloraApiSdk\Generated\Exception\ApiCultivationsUlidPatchUnprocessableEntityException($serializer->deserialize($body, 'Lychen\FloraApiSdk\Generated\Model\ConstraintViolation', 'json'), $response);
+                throw new \Lychen\FloraApiSdk\Generated\Exception\ApiCultivationsUlidPatchUnprocessableEntityException($this->deserializeResponse($serializer, $body, 'Lychen\FloraApiSdk\Generated\Model\ConstraintViolation', 'json'), $response);
             }
         }
         if (404 === $status) {
             if (stripos(strtolower((string) $contentType), 'application/ld+json') !== false) {
-                throw new \Lychen\FloraApiSdk\Generated\Exception\ApiCultivationsUlidPatchNotFoundException($serializer->deserialize($body, 'Lychen\FloraApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
+                throw new \Lychen\FloraApiSdk\Generated\Exception\ApiCultivationsUlidPatchNotFoundException($this->deserializeResponse($serializer, $body, 'Lychen\FloraApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
-                throw new \Lychen\FloraApiSdk\Generated\Exception\ApiCultivationsUlidPatchNotFoundException($serializer->deserialize($body, 'Lychen\FloraApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\FloraApiSdk\Generated\Exception\ApiCultivationsUlidPatchNotFoundException($this->deserializeResponse($serializer, $body, 'Lychen\FloraApiSdk\Generated\Model\Error', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Lychen\FloraApiSdk\Generated\Exception\ApiCultivationsUlidPatchNotFoundException($serializer->deserialize($body, 'Lychen\FloraApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\FloraApiSdk\Generated\Exception\ApiCultivationsUlidPatchNotFoundException($this->deserializeResponse($serializer, $body, 'Lychen\FloraApiSdk\Generated\Model\Error', 'json'), $response);
             }
         }
         throw new \Lychen\FloraApiSdk\Generated\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['apiKey'];
+        return [['apiKey']];
     }
     public function getFetchMode(): string
     {

@@ -88,6 +88,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \Lychen\FloraApiSdk\Generated\Model\HydraItemBaseSchema::class => \Lychen\FloraApiSdk\Generated\Normalizer\HydraItemBaseSchemaNormalizer::class,
         
+        \Lychen\FloraApiSdk\Generated\Model\HydraItemBaseSchemaContextOneOf1::class => \Lychen\FloraApiSdk\Generated\Normalizer\HydraItemBaseSchemaContextOneOf1Normalizer::class,
+        
         \Lychen\FloraApiSdk\Generated\Model\LunarTypeJsonld::class => \Lychen\FloraApiSdk\Generated\Normalizer\LunarTypeJsonldNormalizer::class,
         
         \Lychen\FloraApiSdk\Generated\Model\LunarTypeJsonldLunarTypeCollection::class => \Lychen\FloraApiSdk\Generated\Normalizer\LunarTypeJsonldLunarTypeCollectionNormalizer::class,
@@ -200,6 +202,16 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \Jane\Component\JsonSchemaRuntime\Reference::class => \Lychen\FloraApiSdk\Generated\Runtime\Normalizer\ReferenceNormalizer::class,
     ], $normalizersCache = [];
+    public function setNormalizer(NormalizerInterface $normalizer): void
+    {
+        $this->normalizer = $normalizer;
+        $this->normalizersCache = [];
+    }
+    public function setDenormalizer(DenormalizerInterface $denormalizer): void
+    {
+        $this->denormalizer = $denormalizer;
+        $this->normalizersCache = [];
+    }
     public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return array_key_exists($type, $this->normalizers);
@@ -262,6 +274,7 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \Lychen\FloraApiSdk\Generated\Normalizer\HydraCollectionBaseSchemaNoPaginationSearchNormalizer::class => new \Lychen\FloraApiSdk\Generated\Normalizer\HydraCollectionBaseSchemaNoPaginationSearchNormalizer(),
             \Lychen\FloraApiSdk\Generated\Normalizer\HydraCollectionBaseSchemaNoPaginationSearchMappingItemNormalizer::class => new \Lychen\FloraApiSdk\Generated\Normalizer\HydraCollectionBaseSchemaNoPaginationSearchMappingItemNormalizer(),
             \Lychen\FloraApiSdk\Generated\Normalizer\HydraItemBaseSchemaNormalizer::class => new \Lychen\FloraApiSdk\Generated\Normalizer\HydraItemBaseSchemaNormalizer(),
+            \Lychen\FloraApiSdk\Generated\Normalizer\HydraItemBaseSchemaContextOneOf1Normalizer::class => new \Lychen\FloraApiSdk\Generated\Normalizer\HydraItemBaseSchemaContextOneOf1Normalizer(),
             \Lychen\FloraApiSdk\Generated\Normalizer\LunarTypeJsonldNormalizer::class => new \Lychen\FloraApiSdk\Generated\Normalizer\LunarTypeJsonldNormalizer(),
             \Lychen\FloraApiSdk\Generated\Normalizer\LunarTypeJsonldLunarTypeCollectionNormalizer::class => new \Lychen\FloraApiSdk\Generated\Normalizer\LunarTypeJsonldLunarTypeCollectionNormalizer(),
             \Lychen\FloraApiSdk\Generated\Normalizer\LunarTypeJsonldLunarTypeGetNormalizer::class => new \Lychen\FloraApiSdk\Generated\Normalizer\LunarTypeJsonldLunarTypeGetNormalizer(),

@@ -32,7 +32,7 @@ class ApiAreaProposalsUuidDelete extends \Lychen\EspaceApiSdk\Generated\Runtime\
     public function getExtraHeaders(): array
     {
         if (empty($this->accept)) {
-            return ['Accept' => ['application/ld+json', 'application/problem+json', 'application/json']];
+            return ['Accept' => 'application/ld+json, application/problem+json, application/json'];
         }
         return $this->accept;
     }
@@ -53,20 +53,20 @@ class ApiAreaProposalsUuidDelete extends \Lychen\EspaceApiSdk\Generated\Runtime\
         }
         if (404 === $status) {
             if (stripos(strtolower((string) $contentType), 'application/ld+json') !== false) {
-                throw new \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidDeleteNotFoundException($serializer->deserialize($body, 'Lychen\EspaceApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
+                throw new \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidDeleteNotFoundException($this->deserializeResponse($serializer, $body, 'Lychen\EspaceApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
-                throw new \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidDeleteNotFoundException($serializer->deserialize($body, 'Lychen\EspaceApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidDeleteNotFoundException($this->deserializeResponse($serializer, $body, 'Lychen\EspaceApiSdk\Generated\Model\Error', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidDeleteNotFoundException($serializer->deserialize($body, 'Lychen\EspaceApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsUuidDeleteNotFoundException($this->deserializeResponse($serializer, $body, 'Lychen\EspaceApiSdk\Generated\Model\Error', 'json'), $response);
             }
         }
         throw new \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['apiKey'];
+        return [['apiKey']];
     }
     public function getFetchMode(): string
     {

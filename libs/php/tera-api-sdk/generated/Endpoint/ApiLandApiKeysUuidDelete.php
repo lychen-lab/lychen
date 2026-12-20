@@ -32,7 +32,7 @@ class ApiLandApiKeysUuidDelete extends \Lychen\TeraApiSdk\Generated\Runtime\Clie
     public function getExtraHeaders(): array
     {
         if (empty($this->accept)) {
-            return ['Accept' => ['application/ld+json', 'application/problem+json', 'application/json']];
+            return ['Accept' => 'application/ld+json, application/problem+json, application/json'];
         }
         return $this->accept;
     }
@@ -54,31 +54,31 @@ class ApiLandApiKeysUuidDelete extends \Lychen\TeraApiSdk\Generated\Runtime\Clie
         }
         if (403 === $status) {
             if (stripos(strtolower((string) $contentType), 'application/ld+json') !== false) {
-                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandApiKeysUuidDeleteForbiddenException($serializer->deserialize($body, 'Lychen\TeraApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
+                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandApiKeysUuidDeleteForbiddenException($this->deserializeResponse($serializer, $body, 'Lychen\TeraApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
-                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandApiKeysUuidDeleteForbiddenException($serializer->deserialize($body, 'Lychen\TeraApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandApiKeysUuidDeleteForbiddenException($this->deserializeResponse($serializer, $body, 'Lychen\TeraApiSdk\Generated\Model\Error', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandApiKeysUuidDeleteForbiddenException($serializer->deserialize($body, 'Lychen\TeraApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandApiKeysUuidDeleteForbiddenException($this->deserializeResponse($serializer, $body, 'Lychen\TeraApiSdk\Generated\Model\Error', 'json'), $response);
             }
         }
         if (404 === $status) {
             if (stripos(strtolower((string) $contentType), 'application/ld+json') !== false) {
-                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandApiKeysUuidDeleteNotFoundException($serializer->deserialize($body, 'Lychen\TeraApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
+                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandApiKeysUuidDeleteNotFoundException($this->deserializeResponse($serializer, $body, 'Lychen\TeraApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
-                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandApiKeysUuidDeleteNotFoundException($serializer->deserialize($body, 'Lychen\TeraApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandApiKeysUuidDeleteNotFoundException($this->deserializeResponse($serializer, $body, 'Lychen\TeraApiSdk\Generated\Model\Error', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandApiKeysUuidDeleteNotFoundException($serializer->deserialize($body, 'Lychen\TeraApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandApiKeysUuidDeleteNotFoundException($this->deserializeResponse($serializer, $body, 'Lychen\TeraApiSdk\Generated\Model\Error', 'json'), $response);
             }
         }
         throw new \Lychen\TeraApiSdk\Generated\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['apiKey'];
+        return [['apiKey']];
     }
     public function getFetchMode(): string
     {

@@ -31,14 +31,20 @@ class LandHarvestEntryJsonldNormalizer implements DenormalizerInterface, Normali
         if (null === $data || false === \is_array($data)) {
             return $object;
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('@context', $data)) {
-            $object->context = $data['@context'];
+            $value = $data['@context'];
+            if (is_string($data['@context'])) {
+                $value = $data['@context'];
+            } elseif (is_array($data['@context']) and \array_key_exists('@vocab', $data['@context']) and (\array_key_exists('hydra', $data['@context']) and $data['@context']['hydra'] == 'http://www.w3.org/ns/hydra/core#')) {
+                $value = $this->denormalizer->denormalize($data['@context'], \Lychen\TeraApiSdk\Generated\Model\HydraItemBaseSchemaContextOneOf1::class, 'json', $context);
+            }
+            $object->context = $value;
             unset($data['@context']);
         }
         if (\array_key_exists('@id', $data)) {
@@ -50,13 +56,13 @@ class LandHarvestEntryJsonldNormalizer implements DenormalizerInterface, Normali
             unset($data['@type']);
         }
         if (\array_key_exists('weight', $data) && $data['weight'] !== null) {
-            $value = $data['weight'];
+            $value_1 = $data['weight'];
             if (is_int($data['weight'])) {
-                $value = $data['weight'];
+                $value_1 = $data['weight'];
             } elseif (is_null($data['weight'])) {
-                $value = $data['weight'];
+                $value_1 = $data['weight'];
             }
-            $object->weight = $value;
+            $object->weight = $value_1;
             unset($data['weight']);
         }
         elseif (\array_key_exists('weight', $data)) {
@@ -65,8 +71,8 @@ class LandHarvestEntryJsonldNormalizer implements DenormalizerInterface, Normali
         }
         if (\array_key_exists('notes', $data)) {
             $values = new \Lychen\TeraApiSdk\Generated\Runtime\JsonObject();
-            foreach ($data['notes'] as $key => $value_1) {
-                $values[$key] = $value_1;
+            foreach ($data['notes'] as $key => $value_2) {
+                $values[$key] = $value_2;
             }
             $object->notes = $values;
             unset($data['notes']);
@@ -74,7 +80,7 @@ class LandHarvestEntryJsonldNormalizer implements DenormalizerInterface, Normali
         if (\array_key_exists('harvestedAt', $data) && $data['harvestedAt'] !== null) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['harvestedAt']);
             if (false === $date) {
-                if (is_string($data['harvestedAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['harvestedAt'])) {
+                if (is_string($data['harvestedAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['harvestedAt'])) {
                     try {
                         $date = new \DateTime($data['harvestedAt']);
                     } catch (\Exception) {
@@ -96,13 +102,13 @@ class LandHarvestEntryJsonldNormalizer implements DenormalizerInterface, Normali
             unset($data['quality']);
         }
         if (\array_key_exists('plantId', $data) && $data['plantId'] !== null) {
-            $value_2 = $data['plantId'];
+            $value_3 = $data['plantId'];
             if (is_string($data['plantId'])) {
-                $value_2 = $data['plantId'];
+                $value_3 = $data['plantId'];
             } elseif (is_null($data['plantId'])) {
-                $value_2 = $data['plantId'];
+                $value_3 = $data['plantId'];
             }
-            $object->plantId = $value_2;
+            $object->plantId = $value_3;
             unset($data['plantId']);
         }
         elseif (\array_key_exists('plantId', $data)) {
@@ -110,13 +116,13 @@ class LandHarvestEntryJsonldNormalizer implements DenormalizerInterface, Normali
             unset($data['plantId']);
         }
         if (\array_key_exists('land', $data) && $data['land'] !== null) {
-            $value_3 = $data['land'];
+            $value_4 = $data['land'];
             if (is_string($data['land'])) {
-                $value_3 = $data['land'];
+                $value_4 = $data['land'];
             } elseif (is_null($data['land'])) {
-                $value_3 = $data['land'];
+                $value_4 = $data['land'];
             }
-            $object->land = $value_3;
+            $object->land = $value_4;
             unset($data['land']);
         }
         elseif (\array_key_exists('land', $data)) {
@@ -124,13 +130,13 @@ class LandHarvestEntryJsonldNormalizer implements DenormalizerInterface, Normali
             unset($data['land']);
         }
         if (\array_key_exists('uuid', $data) && $data['uuid'] !== null) {
-            $value_4 = $data['uuid'];
+            $value_5 = $data['uuid'];
             if (is_string($data['uuid'])) {
-                $value_4 = $data['uuid'];
+                $value_5 = $data['uuid'];
             } elseif (is_null($data['uuid'])) {
-                $value_4 = $data['uuid'];
+                $value_5 = $data['uuid'];
             }
-            $object->uuid = $value_4;
+            $object->uuid = $value_5;
             unset($data['uuid']);
         }
         elseif (\array_key_exists('uuid', $data)) {
@@ -140,7 +146,7 @@ class LandHarvestEntryJsonldNormalizer implements DenormalizerInterface, Normali
         if (\array_key_exists('createdAt', $data) && $data['createdAt'] !== null) {
             $date_1 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['createdAt']);
             if (false === $date_1) {
-                if (is_string($data['createdAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['createdAt'])) {
+                if (is_string($data['createdAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['createdAt'])) {
                     try {
                         $date_1 = new \DateTime($data['createdAt']);
                     } catch (\Exception) {
@@ -160,7 +166,7 @@ class LandHarvestEntryJsonldNormalizer implements DenormalizerInterface, Normali
         if (\array_key_exists('updatedAt', $data) && $data['updatedAt'] !== null) {
             $date_2 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['updatedAt']);
             if (false === $date_2) {
-                if (is_string($data['updatedAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['updatedAt'])) {
+                if (is_string($data['updatedAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['updatedAt'])) {
                     try {
                         $date_2 = new \DateTime($data['updatedAt']);
                     } catch (\Exception) {
@@ -177,9 +183,9 @@ class LandHarvestEntryJsonldNormalizer implements DenormalizerInterface, Normali
             $object->updatedAt = null;
             unset($data['updatedAt']);
         }
-        foreach ($data as $key_1 => $value_5) {
+        foreach ($data as $key_1 => $value_6) {
             if (preg_match('/.*/', (string) $key_1)) {
-                $object[$key_1] = $value_5;
+                $object[$key_1] = $value_6;
             }
         }
         return $object;
@@ -188,68 +194,81 @@ class LandHarvestEntryJsonldNormalizer implements DenormalizerInterface, Normali
     {
         $dataArray = [];
         if (array_key_exists('context', get_object_vars($data)) && null !== ($data->context ?? null)) {
-            $dataArray['@context'] = $data->context;
+            $value = $data->context;
+            if (is_string($data->context)) {
+                $value = $data->context;
+            } elseif (is_object($data->context)) {
+                $normalized = $this->normalizer->normalize($data->context, 'json', $context);
+                $value = \is_iterable($normalized) ? new \Lychen\TeraApiSdk\Generated\Runtime\JsonObject($normalized) : $normalized;
+            }
+            $dataArray['@context'] = $value;
+        }
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Lychen\TeraApiSdk\Generated\Model\LandHarvestEntryJsonld::class, 'id');
         }
         $dataArray['@id'] = $data->id;
+        if (!array_key_exists('type', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Lychen\TeraApiSdk\Generated\Model\LandHarvestEntryJsonld::class, 'type');
+        }
         $dataArray['@type'] = $data->type;
         if (array_key_exists('weight', get_object_vars($data)) && null !== ($data->weight ?? null)) {
-            $value = $data->weight;
+            $value_1 = $data->weight;
             if (is_int($data->weight)) {
-                $value = $data->weight;
+                $value_1 = $data->weight;
             } elseif (is_null($data->weight)) {
-                $value = $data->weight;
+                $value_1 = $data->weight;
             }
-            $dataArray['weight'] = $value;
+            $dataArray['weight'] = $value_1;
         }
         if (array_key_exists('notes', get_object_vars($data)) && null !== ($data->notes ?? null)) {
             $values = new \Lychen\TeraApiSdk\Generated\Runtime\JsonObject();
-            foreach ($data->notes as $key => $value_1) {
-                $values[$key] = $value_1;
+            foreach ($data->notes as $key => $value_2) {
+                $values[$key] = $value_2;
             }
             $dataArray['notes'] = $values;
         }
         if (array_key_exists('harvestedAt', get_object_vars($data)) && null !== ($data->harvestedAt ?? null)) {
-            $dataArray['harvestedAt'] = $data->harvestedAt?->format('Y-m-d\TH:i:sP');
+            $dataArray['harvestedAt'] = $data->harvestedAt?->format('000000' === $data->harvestedAt?->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('quality', get_object_vars($data)) && null !== ($data->quality ?? null)) {
             $dataArray['quality'] = $data->quality;
         }
         if (array_key_exists('plantId', get_object_vars($data)) && null !== ($data->plantId ?? null)) {
-            $value_2 = $data->plantId;
+            $value_3 = $data->plantId;
             if (is_string($data->plantId)) {
-                $value_2 = $data->plantId;
+                $value_3 = $data->plantId;
             } elseif (is_null($data->plantId)) {
-                $value_2 = $data->plantId;
+                $value_3 = $data->plantId;
             }
-            $dataArray['plantId'] = $value_2;
+            $dataArray['plantId'] = $value_3;
         }
         if (array_key_exists('land', get_object_vars($data)) && null !== ($data->land ?? null)) {
-            $value_3 = $data->land;
+            $value_4 = $data->land;
             if (is_string($data->land)) {
-                $value_3 = $data->land;
+                $value_4 = $data->land;
             } elseif (is_null($data->land)) {
-                $value_3 = $data->land;
+                $value_4 = $data->land;
             }
-            $dataArray['land'] = $value_3;
+            $dataArray['land'] = $value_4;
         }
         if (array_key_exists('uuid', get_object_vars($data)) && null !== ($data->uuid ?? null)) {
-            $value_4 = $data->uuid;
+            $value_5 = $data->uuid;
             if (is_string($data->uuid)) {
-                $value_4 = $data->uuid;
+                $value_5 = $data->uuid;
             } elseif (is_null($data->uuid)) {
-                $value_4 = $data->uuid;
+                $value_5 = $data->uuid;
             }
-            $dataArray['uuid'] = $value_4;
+            $dataArray['uuid'] = $value_5;
         }
         if (array_key_exists('createdAt', get_object_vars($data)) && null !== ($data->createdAt ?? null)) {
-            $dataArray['createdAt'] = $data->createdAt?->format('Y-m-d\TH:i:sP');
+            $dataArray['createdAt'] = $data->createdAt?->format('000000' === $data->createdAt?->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('updatedAt', get_object_vars($data)) && null !== ($data->updatedAt ?? null)) {
-            $dataArray['updatedAt'] = $data->updatedAt?->format('Y-m-d\TH:i:sP');
+            $dataArray['updatedAt'] = $data->updatedAt?->format('000000' === $data->updatedAt?->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
-        foreach ($data->additionalPropertyEntries() as $key_1 => $value_5) {
+        foreach ($data->additionalPropertyEntries() as $key_1 => $value_6) {
             if (preg_match('/.*/', (string) $key_1)) {
-                $dataArray[$key_1] = $value_5;
+                $dataArray[$key_1] = $value_6;
             }
         }
         return $dataArray;

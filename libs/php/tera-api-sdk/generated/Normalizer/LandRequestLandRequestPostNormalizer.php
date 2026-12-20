@@ -29,12 +29,15 @@ class LandRequestLandRequestPostNormalizer implements DenormalizerInterface, Nor
     {
         $object = new \Lychen\TeraApiSdk\Generated\Model\LandRequestLandRequestPost();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Lychen\TeraApiSdk\Generated\Model\LandRequestLandRequestPost::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('hasTools', $data) && \is_int($data['hasTools'])) {
@@ -103,6 +106,9 @@ class LandRequestLandRequestPostNormalizer implements DenormalizerInterface, Nor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('title', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Lychen\TeraApiSdk\Generated\Model\LandRequestLandRequestPost::class, 'title');
+        }
         $dataArray['title'] = $data->title;
         if (array_key_exists('message', get_object_vars($data)) && null !== ($data->message ?? null)) {
             $values = new \Lychen\TeraApiSdk\Generated\Runtime\JsonObject();
@@ -123,13 +129,13 @@ class LandRequestLandRequestPostNormalizer implements DenormalizerInterface, Nor
         if (array_key_exists('gardeningLevel', get_object_vars($data)) && null !== ($data->gardeningLevel ?? null)) {
             $dataArray['gardeningLevel'] = $data->gardeningLevel;
         }
-        if (array_key_exists('hasTools', get_object_vars($data)) && null !== ($data->hasTools ?? null)) {
+        if (array_key_exists('hasTools', get_object_vars($data)) && null !== ($data->hasTools ?? null) && $data->hasTools !== false) {
             $dataArray['hasTools'] = $data->hasTools;
         }
         if (array_key_exists('preferredInteractionMode', get_object_vars($data)) && null !== ($data->preferredInteractionMode ?? null)) {
             $dataArray['preferredInteractionMode'] = $data->preferredInteractionMode;
         }
-        if (array_key_exists('supportsLocalFoodSecurity', get_object_vars($data)) && null !== ($data->supportsLocalFoodSecurity ?? null)) {
+        if (array_key_exists('supportsLocalFoodSecurity', get_object_vars($data)) && null !== ($data->supportsLocalFoodSecurity ?? null) && $data->supportsLocalFoodSecurity !== false) {
             $dataArray['supportsLocalFoodSecurity'] = $data->supportsLocalFoodSecurity;
         }
         if (array_key_exists('sharingConditions', get_object_vars($data)) && null !== ($data->sharingConditions ?? null)) {

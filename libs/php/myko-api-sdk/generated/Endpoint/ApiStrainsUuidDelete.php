@@ -32,7 +32,7 @@ class ApiStrainsUuidDelete extends \Lychen\MykoApiSdk\Generated\Runtime\Client\B
     public function getExtraHeaders(): array
     {
         if (empty($this->accept)) {
-            return ['Accept' => ['application/ld+json', 'application/problem+json', 'application/json']];
+            return ['Accept' => 'application/ld+json, application/problem+json, application/json'];
         }
         return $this->accept;
     }
@@ -53,20 +53,20 @@ class ApiStrainsUuidDelete extends \Lychen\MykoApiSdk\Generated\Runtime\Client\B
         }
         if (404 === $status) {
             if (stripos(strtolower((string) $contentType), 'application/ld+json') !== false) {
-                throw new \Lychen\MykoApiSdk\Generated\Exception\ApiStrainsUuidDeleteNotFoundException($serializer->deserialize($body, 'Lychen\MykoApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
+                throw new \Lychen\MykoApiSdk\Generated\Exception\ApiStrainsUuidDeleteNotFoundException($this->deserializeResponse($serializer, $body, 'Lychen\MykoApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
-                throw new \Lychen\MykoApiSdk\Generated\Exception\ApiStrainsUuidDeleteNotFoundException($serializer->deserialize($body, 'Lychen\MykoApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\MykoApiSdk\Generated\Exception\ApiStrainsUuidDeleteNotFoundException($this->deserializeResponse($serializer, $body, 'Lychen\MykoApiSdk\Generated\Model\Error', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Lychen\MykoApiSdk\Generated\Exception\ApiStrainsUuidDeleteNotFoundException($serializer->deserialize($body, 'Lychen\MykoApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\MykoApiSdk\Generated\Exception\ApiStrainsUuidDeleteNotFoundException($this->deserializeResponse($serializer, $body, 'Lychen\MykoApiSdk\Generated\Model\Error', 'json'), $response);
             }
         }
         throw new \Lychen\MykoApiSdk\Generated\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['apiKey'];
+        return [['apiKey']];
     }
     public function getFetchMode(): string
     {

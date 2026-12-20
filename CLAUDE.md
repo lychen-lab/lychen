@@ -47,6 +47,8 @@ it is out of date or a project has no description). The map below gives the fold
     /CLAUDE.md     # Project-specific context, read it before working in this project. It points to docs/espace/architecture.md: what is built (DTO resources, listing lifecycle and moderation, Mercure), then the target Temporal/Novu/Minio design, not implemented yet.
   /flora           # Flora domain (API only)
     /CLAUDE.md     # Flora's projects and libraries, and what to read before changing them
+  /funga           # Funga domain, the fungus species (API only)
+    /CLAUDE.md     # Funga's projects and libraries, and what to read before changing them
   /myko            # Mushroom cultivation (api/app). Read projects/myko/CLAUDE.md and docs/myko/spec.fr.md first.
   /robust          # Robust, a catalog application (a territory's local actors): its marketing site only (SSG, parked)
   /storybook       # Component workshop (Storybook 10)

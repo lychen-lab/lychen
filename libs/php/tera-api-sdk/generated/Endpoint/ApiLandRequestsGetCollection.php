@@ -11,93 +11,17 @@ class ApiLandRequestsGetCollection extends \Lychen\TeraApiSdk\Generated\Runtime\
      *    "page"?: int, //The collection page number
      *    "itemsPerPage"?: int, //The number of items per page
      *    "pagination"?: bool, //Enable or disable pagination
-     *    "state"?: string, //Filter by state
-     *    "state[]"?: array,
+     *    "state"?: string|array, //Filter by state
      *    "order[archivedAt]"?: string,
      *    "order[createdAt]"?: string,
      *    "order[expirationDate]"?: string,
      *    "order[publishedAt]"?: string,
      *    "order[updatedAt]"?: string,
-     *    "order[archivedAt]"?: string,
-     *    "order[createdAt]"?: string,
-     *    "order[expirationDate]"?: string,
-     *    "order[publishedAt]"?: string,
-     *    "order[updatedAt]"?: string,
-     *    "order[archivedAt]"?: string,
-     *    "order[createdAt]"?: string,
-     *    "order[expirationDate]"?: string,
-     *    "order[publishedAt]"?: string,
-     *    "order[updatedAt]"?: string,
-     *    "order[archivedAt]"?: string,
-     *    "order[createdAt]"?: string,
-     *    "order[expirationDate]"?: string,
-     *    "order[publishedAt]"?: string,
-     *    "order[updatedAt]"?: string,
-     *    "order[archivedAt]"?: string,
-     *    "order[createdAt]"?: string,
-     *    "order[expirationDate]"?: string,
-     *    "order[publishedAt]"?: string,
-     *    "order[updatedAt]"?: string,
-     *    "order[archivedAt]"?: string,
-     *    "order[createdAt]"?: string,
-     *    "order[expirationDate]"?: string,
-     *    "order[publishedAt]"?: string,
-     *    "order[updatedAt]"?: string,
-     *    "order[archivedAt]"?: string,
-     *    "order[createdAt]"?: string,
-     *    "order[expirationDate]"?: string,
-     *    "order[publishedAt]"?: string,
-     *    "order[updatedAt]"?: string,
-     *    "order[archivedAt]"?: string,
-     *    "order[createdAt]"?: string,
-     *    "order[expirationDate]"?: string,
-     *    "order[publishedAt]"?: string,
-     *    "order[updatedAt]"?: string,
-     *    "order[archivedAt]"?: string,
-     *    "order[createdAt]"?: string,
-     *    "order[expirationDate]"?: string,
-     *    "order[publishedAt]"?: string,
-     *    "order[updatedAt]"?: string,
-     *    "order[archivedAt]"?: string,
-     *    "order[createdAt]"?: string,
-     *    "order[expirationDate]"?: string,
-     *    "order[publishedAt]"?: string,
-     *    "order[updatedAt]"?: string,
-     *    "order[archivedAt]"?: string,
-     *    "order[createdAt]"?: string,
-     *    "order[expirationDate]"?: string,
      *    "order[order[publishedAt]]"?: string,
-     *    "order[updatedAt]"?: string,
      *    "order[order[archivedAt]]"?: string,
-     *    "order[createdAt]"?: string,
-     *    "order[expirationDate]"?: string,
-     *    "order[publishedAt]"?: string,
-     *    "order[updatedAt]"?: string,
-     *    "order[archivedAt]"?: string,
-     *    "order[createdAt]"?: string,
      *    "order[order[expirationDate]]"?: string,
-     *    "order[publishedAt]"?: string,
-     *    "order[updatedAt]"?: string,
-     *    "order[archivedAt]"?: string,
      *    "order[order[createdAt]]"?: string,
-     *    "order[expirationDate]"?: string,
-     *    "order[publishedAt]"?: string,
-     *    "order[updatedAt]"?: string,
-     *    "order[archivedAt]"?: string,
-     *    "order[createdAt]"?: string,
-     *    "order[expirationDate]"?: string,
-     *    "order[publishedAt]"?: string,
      *    "order[order[updatedAt]]"?: string,
-     *    "order[archivedAt]"?: string,
-     *    "order[createdAt]"?: string,
-     *    "order[expirationDate]"?: string,
-     *    "order[publishedAt]"?: string,
-     *    "order[updatedAt]"?: string,
-     *    "order[archivedAt]"?: string,
-     *    "order[createdAt]"?: string,
-     *    "order[expirationDate]"?: string,
-     *    "order[publishedAt]"?: string,
-     *    "order[updatedAt]"?: string,
      * } $queryParameters
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
      */
@@ -122,7 +46,7 @@ class ApiLandRequestsGetCollection extends \Lychen\TeraApiSdk\Generated\Runtime\
     public function getExtraHeaders(): array
     {
         if (empty($this->accept)) {
-            return ['Accept' => ['application/ld+json', 'application/problem+json', 'application/json']];
+            return ['Accept' => 'application/ld+json, application/problem+json, application/json'];
         }
         return $this->accept;
     }
@@ -135,93 +59,17 @@ class ApiLandRequestsGetCollection extends \Lychen\TeraApiSdk\Generated\Runtime\
         $optionsResolver->addAllowedTypes('page', ['int']);
         $optionsResolver->addAllowedTypes('itemsPerPage', ['int']);
         $optionsResolver->addAllowedTypes('pagination', ['bool']);
-        $optionsResolver->addAllowedTypes('state', ['string']);
-        $optionsResolver->addAllowedTypes('state', ['array']);
+        $optionsResolver->addAllowedTypes('state', ['string', 'array']);
         $optionsResolver->addAllowedTypes('order[archivedAt]', ['string']);
         $optionsResolver->addAllowedTypes('order[createdAt]', ['string']);
         $optionsResolver->addAllowedTypes('order[expirationDate]', ['string']);
         $optionsResolver->addAllowedTypes('order[publishedAt]', ['string']);
         $optionsResolver->addAllowedTypes('order[updatedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[archivedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[createdAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[expirationDate]', ['string']);
-        $optionsResolver->addAllowedTypes('order[publishedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[updatedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[archivedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[createdAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[expirationDate]', ['string']);
-        $optionsResolver->addAllowedTypes('order[publishedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[updatedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[archivedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[createdAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[expirationDate]', ['string']);
-        $optionsResolver->addAllowedTypes('order[publishedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[updatedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[archivedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[createdAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[expirationDate]', ['string']);
-        $optionsResolver->addAllowedTypes('order[publishedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[updatedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[archivedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[createdAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[expirationDate]', ['string']);
-        $optionsResolver->addAllowedTypes('order[publishedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[updatedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[archivedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[createdAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[expirationDate]', ['string']);
-        $optionsResolver->addAllowedTypes('order[publishedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[updatedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[archivedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[createdAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[expirationDate]', ['string']);
-        $optionsResolver->addAllowedTypes('order[publishedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[updatedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[archivedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[createdAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[expirationDate]', ['string']);
-        $optionsResolver->addAllowedTypes('order[publishedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[updatedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[archivedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[createdAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[expirationDate]', ['string']);
-        $optionsResolver->addAllowedTypes('order[publishedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[updatedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[archivedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[createdAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[expirationDate]', ['string']);
         $optionsResolver->addAllowedTypes('order[order[publishedAt]]', ['string']);
-        $optionsResolver->addAllowedTypes('order[updatedAt]', ['string']);
         $optionsResolver->addAllowedTypes('order[order[archivedAt]]', ['string']);
-        $optionsResolver->addAllowedTypes('order[createdAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[expirationDate]', ['string']);
-        $optionsResolver->addAllowedTypes('order[publishedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[updatedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[archivedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[createdAt]', ['string']);
         $optionsResolver->addAllowedTypes('order[order[expirationDate]]', ['string']);
-        $optionsResolver->addAllowedTypes('order[publishedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[updatedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[archivedAt]', ['string']);
         $optionsResolver->addAllowedTypes('order[order[createdAt]]', ['string']);
-        $optionsResolver->addAllowedTypes('order[expirationDate]', ['string']);
-        $optionsResolver->addAllowedTypes('order[publishedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[updatedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[archivedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[createdAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[expirationDate]', ['string']);
-        $optionsResolver->addAllowedTypes('order[publishedAt]', ['string']);
         $optionsResolver->addAllowedTypes('order[order[updatedAt]]', ['string']);
-        $optionsResolver->addAllowedTypes('order[archivedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[createdAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[expirationDate]', ['string']);
-        $optionsResolver->addAllowedTypes('order[publishedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[updatedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[archivedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[createdAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[expirationDate]', ['string']);
-        $optionsResolver->addAllowedTypes('order[publishedAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[updatedAt]', ['string']);
         return $optionsResolver;
     }
     protected function getQueryStyles(): array
@@ -241,24 +89,24 @@ class ApiLandRequestsGetCollection extends \Lychen\TeraApiSdk\Generated\Runtime\
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/ld+json') !== false)) {
-            return $serializer->deserialize($body, 'Lychen\TeraApiSdk\Generated\Model\ApiLandRequestsGetResponse200', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Lychen\TeraApiSdk\Generated\Model\ApiLandRequestsGetResponse200', 'json');
         }
         if (403 === $status) {
             if (stripos(strtolower((string) $contentType), 'application/ld+json') !== false) {
-                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandRequestsGetCollectionForbiddenException($serializer->deserialize($body, 'Lychen\TeraApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
+                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandRequestsGetCollectionForbiddenException($this->deserializeResponse($serializer, $body, 'Lychen\TeraApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
-                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandRequestsGetCollectionForbiddenException($serializer->deserialize($body, 'Lychen\TeraApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandRequestsGetCollectionForbiddenException($this->deserializeResponse($serializer, $body, 'Lychen\TeraApiSdk\Generated\Model\Error', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandRequestsGetCollectionForbiddenException($serializer->deserialize($body, 'Lychen\TeraApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\TeraApiSdk\Generated\Exception\ApiLandRequestsGetCollectionForbiddenException($this->deserializeResponse($serializer, $body, 'Lychen\TeraApiSdk\Generated\Model\Error', 'json'), $response);
             }
         }
         throw new \Lychen\TeraApiSdk\Generated\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['apiKey'];
+        return [['apiKey']];
     }
     public function getFetchMode(): string
     {
