@@ -45,7 +45,7 @@
         >
           <LandProposalCard
             :proposal="proposal"
-            :image="AREA_PLACEHOLDER_IMAGE"
+            :image="coverImage(proposal)"
             :clickable="true"
             :display-city="true"
             :display-favorite-button="true"
@@ -93,7 +93,7 @@ import CollectionFilters from '@/components/CollectionFilters.vue';
 import QueryState from '@/components/QueryState.vue';
 import { useCollectionFilters } from '@/composables/useCollectionFilters';
 import { useFavorites } from '@/composables/useFavorites';
-import { AREA_PLACEHOLDER_IMAGE } from '@/helpers/cards';
+import { coverImage } from '@/helpers/cards';
 import { useAppI18n } from '@/i18n';
 import { ROUTE_LAND_PROPOSAL } from '@/views/land-proposal';
 import { ROUTE_LAND_PROPOSAL_NEW } from '@/views/land-proposal-form';

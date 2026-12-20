@@ -16,6 +16,18 @@ export function mapToRequest(
       city: input.city,
       altitude: input.altitude,
       activities: input.activityCodes ?? [],
+      postalCode: input.postalCode,
+      areaType: input.areaType,
+      waterAccess: input.waterAccess,
+      toolsAvailable: input.toolsAvailable,
+      storageAvailable: input.storageAvailable,
+      accessibleForReducedMobility: input.accessibleForReducedMobility,
+      sunExposure: input.sunExposure,
+      soilType: input.soilType,
+      rules: input.rules,
+      compensation: input.compensation,
+      availableFrom: input.availableFrom,
+      availableUntil: input.availableUntil,
     }),
   };
 }

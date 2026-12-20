@@ -1,7 +1,9 @@
+import { readApiStatus } from '@lychen/typescript-api-client/readApiStatus';
 import {
   AREA_PROPOSAL_STATE,
   type AreaProposal,
 } from '@lychen/typescript-front-model-business/area/AreaProposal';
+import { UnsupportedPhotoTypeError } from '@lychen/vue-espace-api/composables/use-upload-area-proposal-photo/useUploadAreaProposalPhoto';
 
 /** The owner archives what is being checked or published (`area_proposal_publishing`). */
 export function canArchiveIn(state: AreaProposal['state']): boolean {
@@ -30,4 +32,20 @@ export function actionErrorKey(status: number | undefined): 'conflict' | 'not_yo
     return 'conflict';
   }
   return status === 404 ? 'not_yours' : 'error';
+}
+
+/**
+ * The message of a failed change of the photos:
+ * - 409: the proposal is no longer a draft, or the file had not reached the storage yet.
+ * - 422, or a type no photo may be: the file was refused (type, size, the tenth photo reached).
+ * - anything else, the storage's own failures included: a failure worth trying again.
+ */
+export function photoErrorKey(error: unknown): 'photo_conflict' | 'photo_refused' | 'photo_error' {
+  const status = readApiStatus(error);
+  if (status === 409) {
+    return 'photo_conflict';
+  }
+  return status === 422 || error instanceof UnsupportedPhotoTypeError
+    ? 'photo_refused'
+    : 'photo_error';
 }
