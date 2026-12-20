@@ -1,0 +1,21 @@
+# RoadRunner, which runs the Temporal worker (bin/worker.php): the temporal-worker
+# service of compose.yml (`rr serve -c .rr.yml`). It connects to Temporal over gRPC
+# (TEMPORAL_ADDRESS, TEMPORAL_NAMESPACE), and hands the workflow and activity tasks
+# of espace's queue (TEMPORAL_TASK_QUEUE, set on the PHP side) to its PHP workers.
+version: "3"
+
+rpc:
+    listen: tcp://127.0.0.1:6001
+
+server:
+    command: php bin/worker.php
+
+temporal:
+    address: ${TEMPORAL_ADDRESS}
+    namespace: ${TEMPORAL_NAMESPACE}
+    activities:
+        num_workers: 4
+
+logs:
+    mode: production
+    level: info

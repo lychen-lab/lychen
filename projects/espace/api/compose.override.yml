@@ -9,16 +9,12 @@ services:
         ports:
             - "19432:5432/tcp"
     api:
-        build:
+        build: &api-build
             context: .
-            # The Dockerfile of every API (libs/docker/symfony) and the named build
-            # contexts it copies from (see its header): PHP's settings and the
-            # entrypoint (docker-symfony, which also lets compose's bake read a
-            # Dockerfile from outside the build context), the Caddyfiles
-            # (caddy-config, libs/caddy) and PHPStan (phpstan-tools). An API with a
-            # Dockerfile of its own, at its root, drops dockerfile, and the contexts
-            # that Dockerfile does not copy from.
-            dockerfile: ../../../libs/docker/symfony/Dockerfile
+            # Espace's own Dockerfile (./Dockerfile: the shared one of libs/docker/symfony
+            # plus the Temporal worker's needs) and the named build contexts it copies
+            # from (see its header): PHP's settings and the entrypoint (docker-symfony),
+            # the Caddyfiles (caddy-config, libs/caddy) and PHPStan (phpstan-tools).
             additional_contexts:
                 caddy-config: ../../../libs/caddy/symfony
                 docker-symfony: ../../../libs/docker/symfony
@@ -36,7 +32,7 @@ services:
             # Ensure that host.docker.internal is correctly defined on Linux
             - host.docker.internal:host-gateway
         tty: true
-        volumes:
+        volumes: &api-volumes
             - ./:/app
             # The lychen/* bundles, which vendor/ links to (symlinked path repository):
             # dev only, as the test and production images bake them in /packages.
@@ -69,7 +65,7 @@ services:
             - protocol: udp
               published: ${HTTP3_PORT:-29443}
               target: 443
-        networks:
+        networks: &api-networks
             # `default` is kept explicitly: naming any network opts a service out
             # of the implicit one, which would cut the API off from its own
             # database and redis. Only `api` joins the shared network — database
@@ -92,8 +88,38 @@ services:
         volumes:
             - minio_data:/data
 
+    # Temporal's development server, local only (TODO: the shared DEV instance, see .env):
+    # gRPC on 7233 for the worker, the HTTP API on 7243 for the API, its web UI on
+    # http://localhost:19233. Its state survives a restart, in temporal_data. With the
+    # worker, in the `temporal` profile, which `moon run espace-api:up` sets.
+    temporal:
+        image: temporalio/temporal:1.11.0
+        command: ["server", "start-dev", "--ip", "0.0.0.0", "--http-port", "7243", "--db-filename", "/home/temporal/temporal.db"]
+        ports:
+            - "19233:8233/tcp"
+        profiles:
+            - temporal
+        volumes:
+            # The image's user owns its home, which the new volume copies.
+            - temporal_data:/home/temporal
+    # The worker runs the dev container's code (same build, mounts and networks as api),
+    # once api has installed the vendors.
+    temporal-worker:
+        build: *api-build
+        depends_on:
+            api:
+                condition: service_healthy
+            temporal:
+                condition: service_started
+        environment:
+            S3_ACCESS_KEY: espace
+            S3_SECRET_KEY: espace-minio-local
+        networks: *api-networks
+        volumes: *api-volumes
+
 volumes:
     minio_data:
+    temporal_data:
 
 networks:
     lychen-network:

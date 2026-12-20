@@ -1,0 +1,28 @@
+# RoadRunner in the tests (tests/Utils/Temporal/TemporalTestEnvironment.php): the
+# worker in the test environment, on the time-skipping test server that the tests
+# start in the container, and the `test` store in which the Temporal Test Framework
+# keeps the activities' mocked results (ActivityMocker).
+version: "3"
+
+rpc:
+    listen: tcp://127.0.0.1:6001
+
+server:
+    command: php bin/worker.php
+    env:
+        - APP_ENV: test
+
+temporal:
+    address: ${TEMPORAL_ADDRESS}
+    namespace: default
+    activities:
+        num_workers: 1
+
+kv:
+    test:
+        driver: memory
+        config: {}
+
+logs:
+    mode: development
+    level: error
