@@ -164,6 +164,17 @@ does not run it yet, the API's operations do.
   `AreaMatchLifecycle` (`request`, `apply`, `expire`) is the entry point of code that is not an
   API operation: the activities of `MatchLifecycleWorkflow` will call it as it is. Until then,
   schedule `app:area-matches:expire` hourly; no notification is sent (Novu, B5).
+- **Front** (F7): a published proposal that is someone else's (`mine: false`) offers
+  "Contacter le propriétaire" (`views/land-proposal/ContactDialog.vue`: the introduction, then
+  the conversation). `/chats` lists the user's contacts (all, received, sent; `AreaMatchCard`),
+  `/chat/:uuid` is one conversation: its state from the user's side, their actions
+  (`availableTransitions`, `libs/typescript/espace/area-match/areaMatchRules.ts`; declining,
+  withdrawing and agreeing asked twice), the introduction then the messages, the older ones on
+  demand, the new ones announced (`aria-live`) and read once on screen (`useMarkAreaMatchRead`).
+  The navigation's "Messages" counts what waits on the user among their 30 latest contacts
+  (`useAreaMatchAttention`: requests to answer, unread messages). Every read is live: the
+  composables of `libs/vue/espace-api/endpoint/area-match*` refetch on the Mercure updates,
+  which leave out the reader's side.
 
 ### Real-time updates
 

@@ -1,4 +1,5 @@
 dependsOn:
+  - typescript-espace
   - typescript-front-model-business
   - vue-components-core
   - vue-i18n

@@ -52,6 +52,7 @@ export function mapToModel(data: ApiAreaProposalsUuidGetResponse): Model {
     activityCodes: data.activities ?? [],
     photos: toArray(data.photos, toReadyPhoto),
     proposer: toPersonName(data.proposerFirstName, data.proposerLastName),
+    mine: optional(data.mine),
     createdAt: toDate(data.createdAt),
     archivedAt: toDate(data.archivedAt),
   };

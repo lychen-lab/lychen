@@ -64,8 +64,12 @@ export function useGetAreaProposal(
           void queryClient.invalidateQueries({ queryKey: areaProposalKeys.detail(proposal.id) });
           return;
         }
-        // Any other update carries the proposal as this endpoint returns it: no round trip.
-        queryClient.setQueryData(areaProposalKeys.detail(proposal.id), proposal);
+        // Any other update carries the proposal as this endpoint returns it, but whose it is (it
+        // reaches everyone): no round trip, and the user's side kept from the cache.
+        queryClient.setQueryData<Model>(areaProposalKeys.detail(proposal.id), (cached) => ({
+          ...proposal,
+          mine: cached?.mine,
+        }));
       },
     );
   }

@@ -178,6 +178,18 @@ Temporal ne la fait pas encore tourner, les opérations de l'API si.
   d'entrée du code qui n'est pas une opération d'API : les activités de `MatchLifecycleWorkflow`
   l'appelleront tel quel. D'ici là, planifier `app:area-matches:expire` toutes les heures ;
   aucune notification n'est envoyée (Novu, B5).
+- **Front** (F7) : une proposition publiée qui est celle d'un autre (`mine: false`) propose
+  « Contacter le propriétaire » (`views/land-proposal/ContactDialog.vue` : l'introduction, puis la
+  conversation). `/chats` liste les mises en relation de l'utilisateur (toutes, reçues, envoyées ;
+  `AreaMatchCard`), `/chat/:uuid` en est une conversation : son état vu de son côté, ses actions
+  (`availableTransitions`, `libs/typescript/espace/area-match/areaMatchRules.ts` ; refuser,
+  retirer et confirmer l'accord demandés deux fois), l'introduction puis les messages, les plus
+  anciens à la demande, les nouveaux annoncés (`aria-live`) et lus une fois à l'écran
+  (`useMarkAreaMatchRead`). Le « Messages » de la navigation compte ce qui attend l'utilisateur
+  parmi ses 30 dernières mises en relation (`useAreaMatchAttention` : demandes à traiter,
+  messages non lus). Toutes les lectures sont en direct : les composables de
+  `libs/vue/espace-api/endpoint/area-match*` relisent sur les mises à jour Mercure, qui omettent
+  le côté du lecteur.
 
 ### Mises à jour en temps réel
 

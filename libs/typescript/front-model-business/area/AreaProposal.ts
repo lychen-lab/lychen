@@ -86,6 +86,8 @@ export interface AreaProposal {
   /** Its ready photos in their order, the first its cover. */
   photos?: AreaProposalPhoto[];
   proposer?: PersonName;
+  /** Whether the user proposed it; undefined in a live update, which reaches everyone. */
+  mine?: boolean;
   createdAt?: Date;
   archivedAt?: Date;
   /**
