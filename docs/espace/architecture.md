@@ -15,10 +15,12 @@ exists yet.
 
 - **`espace-api`** (`projects/espace/api`): Symfony + API Platform, with its own PostgreSQL and
   Redis (`compose.yml`). No worker container.
-- **`espace-app`** (`projects/espace/app`): Vue 3 PWA, for signed-in users only: it lists the
+- **`espace-app`** (`projects/espace/app`): Vue 3 PWA, for signed-in users only. It lists the
   land proposals and requests, shows one, and keeps favourites in the browser's `localStorage`
-  (not tied to the account). Moderators also review the submitted listings there, its only
-  writes today: it has no screen to create or submit a listing, or to follow one's own.
+  (not tied to the account). Under "My spaces" (`/my-land-proposals`), an owner creates a land
+  proposal, edits it as a draft, submits it to moderation, follows its state, archives or deletes
+  it. Moderators review the submitted listings under `/moderation`. Requests have no screens of
+  their owner's yet.
 - **`espace-website`** (`projects/espace/website`): static site (SSG), a home page and the terms
   of use.
 
@@ -85,10 +87,11 @@ own Symfony workflow, with the same shape:
   who is not a moderator, a moderation transition answers 404, their own listings included.
 - **404, 409, never 403**: what the user may not reach is a 404 (the restriction is in the
   SQL query); what they reach but whose place does not allow the operation is a 409.
-- **The two screens are plain collection queries**: "my listings", which espace-app does not
-  have yet, is `?mine=true` (optionally with `&place=`), the moderation queue is
-  `?place=verification&mine=false` (`?place=pending_validation&mine=false` for requests) as a
-  moderator: without their own, which they may not decide on.
+- **One's own listings and the moderation queue are plain collection queries**: "my listings" is
+  `?mine=true` (optionally with `&place=`), which espace-app's "My spaces" uses for proposals;
+  the moderation queue is `?place=verification&mine=false` (`?place=pending_validation&mine=false`
+  for requests) as a moderator: without their own, which they may not decide on. espace-app has
+  no screen yet for one's own requests.
 - **Front:** espace-app's `/moderation` screen (`views/moderation`, `views/moderation-listing`)
   shows both queues and applies the transitions through `usePublishAreaProposal`,
   `useRejectAreaProposal`, `useApproveAreaRequest` and `useRejectAreaRequest`
@@ -97,9 +100,9 @@ own Symfony workflow, with the same shape:
   gives, `libs/vue/zitadel`) only to show the entry and guard the routes. A transition on a
   listing another moderator handled first is a 409 (or a 404 once it is a draft again):
   `isAlreadyModerated` reads both.
-  Unlike the other mutations, a transition puts its answer in the listing's cache instead of
-  refetching it: the answer is the listing as a GET now gives it, and after a rejection the
-  moderator could not refetch it (a draft again, a 404).
+  Unlike the owner's transitions, which refetch the listing, a moderation transition puts its
+  answer in the listing's cache: the answer is the listing as a GET now gives it, and after a
+  rejection the moderator could not refetch it (a draft again, a 404).
 - **The rules live in the domain, not in the API**: `AreaLifecycleSubscriber` binds them to the
   workflows' events (a rejection needs a reason, submitting clears it, archiving dates the
   listing), so they hold whoever applies a transition. `AreaLifecycle`

@@ -5,6 +5,7 @@ export default {
     home: 'Home',
     proposals: 'Spaces',
     requests: 'Requests',
+    mine: 'My spaces',
     favorites: 'Favorites',
     moderation: 'Moderation',
   },

@@ -33,8 +33,8 @@ export interface AreaProposal {
   createdAt?: Date;
   archivedAt?: Date;
   /**
-   * Why moderation sent it back to a draft. Only its owner reads it: cleared when they submit
-   * it again.
+   * Why moderation sent it back to a draft. Only its owner reads it, and only by a fetch: a live
+   * update never carries it. Cleared when they submit it again.
    */
   rejectionReason?: string;
 }

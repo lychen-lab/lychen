@@ -25,6 +25,14 @@
       </template>
     </LayoutNavigationItem>
     <LayoutNavigationItem
+      :label="t('navigation.mine')"
+      :route-name="ROUTE_MY_LAND_PROPOSALS.name"
+    >
+      <template #icon>
+        <IconSprout />
+      </template>
+    </LayoutNavigationItem>
+    <LayoutNavigationItem
       :label="t('navigation.favorites')"
       :route-name="ROUTE_FAVORITES.name"
     >
@@ -53,12 +61,14 @@ import IconHeart from '@lychen/vue-icons/IconHeart.vue';
 import IconSearch from '@lychen/vue-icons/IconSearch.vue';
 import IconShieldCheck from '@lychen/vue-icons/IconShieldCheck.vue';
 import { useIsModerator } from '@/composables/useModerator';
+import IconSprout from '@lychen/vue-icons/IconSprout.vue';
 import { useAppI18n } from '@/i18n';
 import { ROUTE_HOME } from '@/views/home';
 import { ROUTE_LAND_PROPOSALS } from '@/views/land-proposals';
 import { ROUTE_LAND_REQUESTS } from '@/views/land-requests';
 import { ROUTE_FAVORITES } from '@/views/favorites';
 import { ROUTE_MODERATION } from '@/views/moderation';
+import { ROUTE_MY_LAND_PROPOSALS } from '@/views/my-land-proposals';
 
 const { t } = useAppI18n();
 const isModerator = useIsModerator();

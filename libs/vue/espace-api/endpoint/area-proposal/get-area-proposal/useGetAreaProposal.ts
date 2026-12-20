@@ -1,4 +1,5 @@
 import type { ApiAreaProposalsUuidGetResponse } from '@lychen/typescript-espace-api-sdk/generated/espace-api';
+import { AREA_PROPOSAL_STATE } from '@lychen/typescript-front-model-business/area/AreaProposal';
 import { isDeletion } from '@lychen/vue-api-query/mercure/useMercure';
 import type { ApiQueryOptions } from '@lychen/vue-api-query/options';
 import { useQuery, useQueryClient, type QueryKey } from '@tanstack/vue-query';
@@ -56,8 +57,14 @@ export function useGetAreaProposal(
           });
           return;
         }
-        // An update carries the proposal exactly as this endpoint returns it: no round trip.
         const proposal = mapToModel(update as ApiAreaProposalsUuidGetResponse);
+        if (proposal.state === AREA_PROPOSAL_STATE.Draft) {
+          // An update never carries the rejection reason (anyone may subscribe to the topic): a
+          // draft, maybe just sent back by moderation, is read again from the endpoint.
+          void queryClient.invalidateQueries({ queryKey: areaProposalKeys.detail(proposal.id) });
+          return;
+        }
+        // Any other update carries the proposal as this endpoint returns it: no round trip.
         queryClient.setQueryData(areaProposalKeys.detail(proposal.id), proposal);
       },
     );

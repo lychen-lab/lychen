@@ -8,6 +8,9 @@ import { ROUTE_LAND_PROPOSAL } from '@/views/land-proposal';
 import { ROUTE_LAND_REQUEST } from '@/views/land-request';
 import { ROUTE_MODERATION } from '@/views/moderation';
 import { ROUTE_MODERATION_LISTING } from '@/views/moderation-listing';
+import { ROUTE_MY_LAND_PROPOSALS } from '@/views/my-land-proposals';
+import { ROUTE_MY_LAND_PROPOSAL } from '@/views/my-land-proposal';
+import { ROUTE_LAND_PROPOSAL_EDIT, ROUTE_LAND_PROPOSAL_NEW } from '@/views/land-proposal-form';
 import type { ZitadelAuth } from '@lychen/vue-zitadel/createZitadelAuth';
 
 /**
@@ -35,6 +38,10 @@ export function createRoutes(auth: ZitadelAuth): RouteRecordRaw[] {
         ROUTE_LAND_REQUEST,
         { ...ROUTE_MODERATION, beforeEnter: moderatorsOnly },
         { ...ROUTE_MODERATION_LISTING, beforeEnter: moderatorsOnly },
+        ROUTE_MY_LAND_PROPOSALS,
+        ROUTE_LAND_PROPOSAL_NEW,
+        ROUTE_MY_LAND_PROPOSAL,
+        ROUTE_LAND_PROPOSAL_EDIT,
       ],
     },
     {

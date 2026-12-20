@@ -19,11 +19,13 @@ et Minio : rien n'en existe encore.
 
 - **`espace-api`** (`projects/espace/api`) : Symfony + API Platform, avec sa propre base
   PostgreSQL et son Redis (`compose.yml`). Pas de conteneur worker.
-- **`espace-app`** (`projects/espace/app`) : PWA Vue 3, réservée aux utilisateurs connectés :
-  elle liste les propositions et les demandes de terrain, en affiche une, et garde des favoris
-  dans le `localStorage` du navigateur (non liés au compte). Les modérateurs y examinent aussi
-  les annonces soumises, ses seules écritures aujourd'hui : elle n'a pas d'écran pour créer ou
-  soumettre une annonce, ni pour suivre les siennes.
+- **`espace-app`** (`projects/espace/app`) : PWA Vue 3, réservée aux utilisateurs connectés.
+  Elle liste les propositions et les demandes de terrain, en affiche une, et garde des favoris
+  dans le `localStorage` du navigateur (non liés au compte). Dans « Mes espaces »
+  (`/my-land-proposals`), un propriétaire crée une proposition, la modifie tant qu'elle est en
+  brouillon, la soumet à la modération, suit son état, l'archive ou la supprime. Les modérateurs
+  examinent les annonces soumises sous `/moderation`. Les demandes n'ont pas encore d'écrans
+  pour leur auteur.
 - **`espace-website`** (`projects/espace/website`) : site statique (SSG), une page d'accueil et
   les conditions d'utilisation.
 
@@ -92,10 +94,12 @@ ou renvoyées par la modération. Chacune a son workflow Symfony, de même forme
 - **404, 409, jamais 403** : ce que l'utilisateur ne peut pas atteindre répond 404 (la
   restriction est dans la requête SQL) ; ce qu'il atteint mais dont l'état n'autorise pas
   l'opération répond 409.
-- **Les deux écrans sont de simples requêtes de collection** : « mes annonces », qu'espace-app
-  n'a pas encore, est `?mine=true` (avec `&place=` au besoin), la file de modération est
-  `?place=verification&mine=false` (`?place=pending_validation&mine=false` pour les demandes)
-  en tant que modérateur : sans ses propres annonces, sur lesquelles il ne peut pas statuer.
+- **Ses propres annonces et la file de modération sont de simples requêtes de collection** :
+  « mes annonces » est `?mine=true` (avec `&place=` au besoin), que « Mes espaces » d'espace-app
+  utilise pour les propositions ; la file de modération est `?place=verification&mine=false`
+  (`?place=pending_validation&mine=false` pour les demandes) en tant que modérateur : sans ses
+  propres annonces, sur lesquelles il ne peut pas statuer. espace-app n'a pas encore d'écran pour
+  ses propres demandes.
 - **Front :** l'écran `/moderation` d'espace-app (`views/moderation`, `views/moderation-listing`)
   montre les deux files et applique les transitions via `usePublishAreaProposal`,
   `useRejectAreaProposal`, `useApproveAreaRequest` et `useRejectAreaRequest`
@@ -104,9 +108,10 @@ ou renvoyées par la modération. Chacune a son workflow Symfony, de même forme
   `libs/vue/zitadel`), seulement pour afficher l'entrée et protéger les routes. Une transition
   sur un listing qu'un autre modérateur a déjà traité est un 409 (ou un 404 une fois redevenu
   brouillon) : `isAlreadyModerated` reconnaît les deux.
-  Contrairement aux autres mutations, une transition met sa réponse dans le cache du listing
-  au lieu de le recharger : la réponse est le listing tel qu'un GET le donne désormais, et après
-  un rejet le modérateur ne pourrait plus le recharger (redevenu brouillon, un 404).
+  Contrairement aux transitions du propriétaire, qui rechargent le listing, une transition de
+  modération met sa réponse dans le cache du listing : la réponse est le listing tel qu'un GET le
+  donne désormais, et après un rejet le modérateur ne pourrait plus le recharger (redevenu
+  brouillon, un 404).
 - **Les règles vivent dans le domaine, pas dans l'API** : `AreaLifecycleSubscriber` les
   attache aux événements des workflows (un refus exige un motif, soumettre l'efface, archiver
   date l'annonce), elles valent donc quel que soit l'appelant. `AreaLifecycle`
