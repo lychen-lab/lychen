@@ -5879,6 +5879,13 @@
                                     "null"
                                 ]
                             },
+                            "mine": {
+                                "description": "Whether the user proposed it; never in a Mercure update.",
+                                "type": [
+                                    "boolean",
+                                    "null"
+                                ]
+                            },
                             "uuid": {
                                 "type": [
                                     "string",
