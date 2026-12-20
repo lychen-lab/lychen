@@ -2,6 +2,10 @@
 
 namespace App\Entity;
 
+use App\Entity\Enum\AreaType;
+use App\Entity\Enum\Compensation;
+use App\Entity\Enum\SoilType;
+use App\Entity\Enum\SunExposure;
 use App\Repository\AreaProposalRepository;
 use App\Workflow\AreaProposal\AreaProposalWorkflow;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -15,9 +19,11 @@ use Symfony\Component\Validator\Constraints\Positive;
 
 #[ORM\Entity(repositoryClass: AreaProposalRepository::class)]
 #[ORM\HasLifecycleCallbacks]
-class AreaProposal extends AbstractIdOrmAndUuidApiIdentified implements AreaListingInterface
+class AreaProposal extends AbstractIdOrmAndUuidApiIdentified implements AreaListingInterface, GeolocatedInterface
 {
+    use AvailabilityTrait;
     use CreatedAtTrait;
+    use GeolocatedTrait;
 
     #[ORM\Column(length: 255)]
     private string $title;
@@ -55,6 +61,39 @@ class AreaProposal extends AbstractIdOrmAndUuidApiIdentified implements AreaList
 
     #[ORM\Column(nullable: true)]
     private ?int $altitude = 0;
+
+    #[ORM\Column(length: 32, nullable: true, enumType: AreaType::class)]
+    private ?AreaType $areaType = null;
+
+    // What the space offers: null when the owner did not say.
+    #[ORM\Column(nullable: true)]
+    private ?bool $waterAccess = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?bool $toolsAvailable = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?bool $storageAvailable = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?bool $accessibleForReducedMobility = null;
+
+    #[ORM\Column(length: 32, nullable: true, enumType: SunExposure::class)]
+    private ?SunExposure $sunExposure = null;
+
+    #[ORM\Column(length: 32, nullable: true, enumType: SoilType::class)]
+    private ?SoilType $soilType = null;
+
+    /**
+     * The owner's rules, one sentence each, in their order.
+     *
+     * @var list<string>
+     */
+    #[ORM\Column(type: Types::JSON)]
+    private array $rules = [];
+
+    #[ORM\Column(length: 32, nullable: true, enumType: Compensation::class)]
+    private ?Compensation $compensation = null;
 
     /**
      * @var Collection<int, AreaActivity>
@@ -184,6 +223,120 @@ class AreaProposal extends AbstractIdOrmAndUuidApiIdentified implements AreaList
     public function setAltitude(?int $altitude): static
     {
         $this->altitude = $altitude;
+
+        return $this;
+    }
+
+    public function getAreaType(): ?AreaType
+    {
+        return $this->areaType;
+    }
+
+    public function setAreaType(?AreaType $areaType): static
+    {
+        $this->areaType = $areaType;
+
+        return $this;
+    }
+
+    public function isWaterAccess(): ?bool
+    {
+        return $this->waterAccess;
+    }
+
+    public function setWaterAccess(?bool $waterAccess): static
+    {
+        $this->waterAccess = $waterAccess;
+
+        return $this;
+    }
+
+    public function isToolsAvailable(): ?bool
+    {
+        return $this->toolsAvailable;
+    }
+
+    public function setToolsAvailable(?bool $toolsAvailable): static
+    {
+        $this->toolsAvailable = $toolsAvailable;
+
+        return $this;
+    }
+
+    public function isStorageAvailable(): ?bool
+    {
+        return $this->storageAvailable;
+    }
+
+    public function setStorageAvailable(?bool $storageAvailable): static
+    {
+        $this->storageAvailable = $storageAvailable;
+
+        return $this;
+    }
+
+    public function isAccessibleForReducedMobility(): ?bool
+    {
+        return $this->accessibleForReducedMobility;
+    }
+
+    public function setAccessibleForReducedMobility(?bool $accessibleForReducedMobility): static
+    {
+        $this->accessibleForReducedMobility = $accessibleForReducedMobility;
+
+        return $this;
+    }
+
+    public function getSunExposure(): ?SunExposure
+    {
+        return $this->sunExposure;
+    }
+
+    public function setSunExposure(?SunExposure $sunExposure): static
+    {
+        $this->sunExposure = $sunExposure;
+
+        return $this;
+    }
+
+    public function getSoilType(): ?SoilType
+    {
+        return $this->soilType;
+    }
+
+    public function setSoilType(?SoilType $soilType): static
+    {
+        $this->soilType = $soilType;
+
+        return $this;
+    }
+
+    public function getCompensation(): ?Compensation
+    {
+        return $this->compensation;
+    }
+
+    public function setCompensation(?Compensation $compensation): static
+    {
+        $this->compensation = $compensation;
+
+        return $this;
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function getRules(): array
+    {
+        return $this->rules;
+    }
+
+    /**
+     * @param array<string> $rules
+     */
+    public function setRules(array $rules): static
+    {
+        $this->rules = array_values($rules);
 
         return $this;
     }

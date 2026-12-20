@@ -64,21 +64,179 @@ class AreaProposalAreaProposalPatchJsonMergePatchNormalizer implements Denormali
             $object->altitude = $data['altitude'];
             unset($data['altitude']);
         }
-        if (\array_key_exists('activities', $data) && $data['activities'] !== null) {
-            $values = [];
-            foreach ($data['activities'] as $value) {
-                $values[] = $value;
+        if (\array_key_exists('postalCode', $data) && $data['postalCode'] !== null) {
+            $value = $data['postalCode'];
+            if (is_string($data['postalCode'])) {
+                $value = $data['postalCode'];
+            } elseif (is_null($data['postalCode'])) {
+                $value = $data['postalCode'];
             }
-            $object->activities = $values;
+            $object->postalCode = $value;
+            unset($data['postalCode']);
+        }
+        elseif (\array_key_exists('postalCode', $data)) {
+            $object->postalCode = null;
+            unset($data['postalCode']);
+        }
+        if (\array_key_exists('areaType', $data) && $data['areaType'] !== null) {
+            $value_1 = $data['areaType'];
+            if (is_string($data['areaType'])) {
+                $value_1 = $data['areaType'];
+            } elseif (is_null($data['areaType'])) {
+                $value_1 = $data['areaType'];
+            }
+            $object->areaType = $value_1;
+            unset($data['areaType']);
+        }
+        elseif (\array_key_exists('areaType', $data)) {
+            $object->areaType = null;
+            unset($data['areaType']);
+        }
+        if (\array_key_exists('waterAccess', $data) && $data['waterAccess'] !== null) {
+            $value_2 = $data['waterAccess'];
+            if (is_bool($data['waterAccess'])) {
+                $value_2 = $data['waterAccess'];
+            } elseif (is_null($data['waterAccess'])) {
+                $value_2 = $data['waterAccess'];
+            }
+            $object->waterAccess = $value_2;
+            unset($data['waterAccess']);
+        }
+        elseif (\array_key_exists('waterAccess', $data)) {
+            $object->waterAccess = null;
+            unset($data['waterAccess']);
+        }
+        if (\array_key_exists('toolsAvailable', $data) && $data['toolsAvailable'] !== null) {
+            $value_3 = $data['toolsAvailable'];
+            if (is_bool($data['toolsAvailable'])) {
+                $value_3 = $data['toolsAvailable'];
+            } elseif (is_null($data['toolsAvailable'])) {
+                $value_3 = $data['toolsAvailable'];
+            }
+            $object->toolsAvailable = $value_3;
+            unset($data['toolsAvailable']);
+        }
+        elseif (\array_key_exists('toolsAvailable', $data)) {
+            $object->toolsAvailable = null;
+            unset($data['toolsAvailable']);
+        }
+        if (\array_key_exists('storageAvailable', $data) && $data['storageAvailable'] !== null) {
+            $value_4 = $data['storageAvailable'];
+            if (is_bool($data['storageAvailable'])) {
+                $value_4 = $data['storageAvailable'];
+            } elseif (is_null($data['storageAvailable'])) {
+                $value_4 = $data['storageAvailable'];
+            }
+            $object->storageAvailable = $value_4;
+            unset($data['storageAvailable']);
+        }
+        elseif (\array_key_exists('storageAvailable', $data)) {
+            $object->storageAvailable = null;
+            unset($data['storageAvailable']);
+        }
+        if (\array_key_exists('accessibleForReducedMobility', $data) && $data['accessibleForReducedMobility'] !== null) {
+            $value_5 = $data['accessibleForReducedMobility'];
+            if (is_bool($data['accessibleForReducedMobility'])) {
+                $value_5 = $data['accessibleForReducedMobility'];
+            } elseif (is_null($data['accessibleForReducedMobility'])) {
+                $value_5 = $data['accessibleForReducedMobility'];
+            }
+            $object->accessibleForReducedMobility = $value_5;
+            unset($data['accessibleForReducedMobility']);
+        }
+        elseif (\array_key_exists('accessibleForReducedMobility', $data)) {
+            $object->accessibleForReducedMobility = null;
+            unset($data['accessibleForReducedMobility']);
+        }
+        if (\array_key_exists('sunExposure', $data) && $data['sunExposure'] !== null) {
+            $value_6 = $data['sunExposure'];
+            if (is_string($data['sunExposure'])) {
+                $value_6 = $data['sunExposure'];
+            } elseif (is_null($data['sunExposure'])) {
+                $value_6 = $data['sunExposure'];
+            }
+            $object->sunExposure = $value_6;
+            unset($data['sunExposure']);
+        }
+        elseif (\array_key_exists('sunExposure', $data)) {
+            $object->sunExposure = null;
+            unset($data['sunExposure']);
+        }
+        if (\array_key_exists('soilType', $data) && $data['soilType'] !== null) {
+            $value_7 = $data['soilType'];
+            if (is_string($data['soilType'])) {
+                $value_7 = $data['soilType'];
+            } elseif (is_null($data['soilType'])) {
+                $value_7 = $data['soilType'];
+            }
+            $object->soilType = $value_7;
+            unset($data['soilType']);
+        }
+        elseif (\array_key_exists('soilType', $data)) {
+            $object->soilType = null;
+            unset($data['soilType']);
+        }
+        if (\array_key_exists('rules', $data)) {
+            $values = [];
+            foreach ($data['rules'] as $value_8) {
+                $values[] = $value_8;
+            }
+            $object->rules = $values;
+            unset($data['rules']);
+        }
+        if (\array_key_exists('compensation', $data) && $data['compensation'] !== null) {
+            $value_9 = $data['compensation'];
+            if (is_string($data['compensation'])) {
+                $value_9 = $data['compensation'];
+            } elseif (is_null($data['compensation'])) {
+                $value_9 = $data['compensation'];
+            }
+            $object->compensation = $value_9;
+            unset($data['compensation']);
+        }
+        elseif (\array_key_exists('compensation', $data)) {
+            $object->compensation = null;
+            unset($data['compensation']);
+        }
+        if (\array_key_exists('availableFrom', $data) && $data['availableFrom'] !== null) {
+            $date = \DateTime::createFromFormat('Y-m-d', $data['availableFrom']);
+            if (false === $date) {
+                throw new \Lychen\EspaceApiSdk\Generated\Runtime\Normalizer\InvalidDateException($data['availableFrom'], 'Y-m-d');
+            }
+            $object->availableFrom = $date->setTime(0, 0, 0);
+            unset($data['availableFrom']);
+        }
+        elseif (\array_key_exists('availableFrom', $data)) {
+            $object->availableFrom = null;
+            unset($data['availableFrom']);
+        }
+        if (\array_key_exists('availableUntil', $data) && $data['availableUntil'] !== null) {
+            $date_1 = \DateTime::createFromFormat('Y-m-d', $data['availableUntil']);
+            if (false === $date_1) {
+                throw new \Lychen\EspaceApiSdk\Generated\Runtime\Normalizer\InvalidDateException($data['availableUntil'], 'Y-m-d');
+            }
+            $object->availableUntil = $date_1->setTime(0, 0, 0);
+            unset($data['availableUntil']);
+        }
+        elseif (\array_key_exists('availableUntil', $data)) {
+            $object->availableUntil = null;
+            unset($data['availableUntil']);
+        }
+        if (\array_key_exists('activities', $data) && $data['activities'] !== null) {
+            $values_1 = [];
+            foreach ($data['activities'] as $value_10) {
+                $values_1[] = $value_10;
+            }
+            $object->activities = $values_1;
             unset($data['activities']);
         }
         elseif (\array_key_exists('activities', $data)) {
             $object->activities = null;
             unset($data['activities']);
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data as $key => $value_11) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_1;
+                $object[$key] = $value_11;
             }
         }
         return $object;
@@ -104,16 +262,110 @@ class AreaProposalAreaProposalPatchJsonMergePatchNormalizer implements Denormali
         if (array_key_exists('altitude', get_object_vars($data)) && null !== ($data->altitude ?? null)) {
             $dataArray['altitude'] = $data->altitude;
         }
-        if (array_key_exists('activities', get_object_vars($data)) && null !== ($data->activities ?? null)) {
-            $values = [];
-            foreach ($data->activities as $value) {
-                $values[] = $value;
+        if (array_key_exists('postalCode', get_object_vars($data)) && null !== ($data->postalCode ?? null)) {
+            $value = $data->postalCode;
+            if (is_string($data->postalCode)) {
+                $value = $data->postalCode;
+            } elseif (is_null($data->postalCode)) {
+                $value = $data->postalCode;
             }
-            $dataArray['activities'] = $values;
+            $dataArray['postalCode'] = $value;
         }
-        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
+        if (array_key_exists('areaType', get_object_vars($data)) && null !== ($data->areaType ?? null)) {
+            $value_1 = $data->areaType;
+            if (is_string($data->areaType)) {
+                $value_1 = $data->areaType;
+            } elseif (is_null($data->areaType)) {
+                $value_1 = $data->areaType;
+            }
+            $dataArray['areaType'] = $value_1;
+        }
+        if (array_key_exists('waterAccess', get_object_vars($data)) && null !== ($data->waterAccess ?? null)) {
+            $value_2 = $data->waterAccess;
+            if (is_bool($data->waterAccess)) {
+                $value_2 = $data->waterAccess;
+            } elseif (is_null($data->waterAccess)) {
+                $value_2 = $data->waterAccess;
+            }
+            $dataArray['waterAccess'] = $value_2;
+        }
+        if (array_key_exists('toolsAvailable', get_object_vars($data)) && null !== ($data->toolsAvailable ?? null)) {
+            $value_3 = $data->toolsAvailable;
+            if (is_bool($data->toolsAvailable)) {
+                $value_3 = $data->toolsAvailable;
+            } elseif (is_null($data->toolsAvailable)) {
+                $value_3 = $data->toolsAvailable;
+            }
+            $dataArray['toolsAvailable'] = $value_3;
+        }
+        if (array_key_exists('storageAvailable', get_object_vars($data)) && null !== ($data->storageAvailable ?? null)) {
+            $value_4 = $data->storageAvailable;
+            if (is_bool($data->storageAvailable)) {
+                $value_4 = $data->storageAvailable;
+            } elseif (is_null($data->storageAvailable)) {
+                $value_4 = $data->storageAvailable;
+            }
+            $dataArray['storageAvailable'] = $value_4;
+        }
+        if (array_key_exists('accessibleForReducedMobility', get_object_vars($data)) && null !== ($data->accessibleForReducedMobility ?? null)) {
+            $value_5 = $data->accessibleForReducedMobility;
+            if (is_bool($data->accessibleForReducedMobility)) {
+                $value_5 = $data->accessibleForReducedMobility;
+            } elseif (is_null($data->accessibleForReducedMobility)) {
+                $value_5 = $data->accessibleForReducedMobility;
+            }
+            $dataArray['accessibleForReducedMobility'] = $value_5;
+        }
+        if (array_key_exists('sunExposure', get_object_vars($data)) && null !== ($data->sunExposure ?? null)) {
+            $value_6 = $data->sunExposure;
+            if (is_string($data->sunExposure)) {
+                $value_6 = $data->sunExposure;
+            } elseif (is_null($data->sunExposure)) {
+                $value_6 = $data->sunExposure;
+            }
+            $dataArray['sunExposure'] = $value_6;
+        }
+        if (array_key_exists('soilType', get_object_vars($data)) && null !== ($data->soilType ?? null)) {
+            $value_7 = $data->soilType;
+            if (is_string($data->soilType)) {
+                $value_7 = $data->soilType;
+            } elseif (is_null($data->soilType)) {
+                $value_7 = $data->soilType;
+            }
+            $dataArray['soilType'] = $value_7;
+        }
+        if (array_key_exists('rules', get_object_vars($data)) && null !== ($data->rules ?? null)) {
+            $values = [];
+            foreach ($data->rules as $value_8) {
+                $values[] = $value_8;
+            }
+            $dataArray['rules'] = $values;
+        }
+        if (array_key_exists('compensation', get_object_vars($data)) && null !== ($data->compensation ?? null)) {
+            $value_9 = $data->compensation;
+            if (is_string($data->compensation)) {
+                $value_9 = $data->compensation;
+            } elseif (is_null($data->compensation)) {
+                $value_9 = $data->compensation;
+            }
+            $dataArray['compensation'] = $value_9;
+        }
+        if (array_key_exists('availableFrom', get_object_vars($data)) && null !== ($data->availableFrom ?? null)) {
+            $dataArray['availableFrom'] = $data->availableFrom?->format('Y-m-d');
+        }
+        if (array_key_exists('availableUntil', get_object_vars($data)) && null !== ($data->availableUntil ?? null)) {
+            $dataArray['availableUntil'] = $data->availableUntil?->format('Y-m-d');
+        }
+        if (array_key_exists('activities', get_object_vars($data)) && null !== ($data->activities ?? null)) {
+            $values_1 = [];
+            foreach ($data->activities as $value_10) {
+                $values_1[] = $value_10;
+            }
+            $dataArray['activities'] = $values_1;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value_11) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_1;
+                $dataArray[$key] = $value_11;
             }
         }
         return $dataArray;

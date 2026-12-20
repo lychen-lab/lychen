@@ -85,6 +85,15 @@ class Client extends \Lychen\EspaceApiSdk\Generated\Runtime\Client\Client
      *    "mine"?: bool, //true: only the current user's own, whatever their place; false: all but theirs
      *    "activity"?: string|array, //Filter by activity code
      *    "city"?: string|array, //Filter by city (partial, case-insensitive)
+     *    "areaType"?: string|array, //Filter by kind of space
+     *    "surfaceToShare[gt]"?: string, //Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)
+     *    "surfaceToShare[gte]"?: string, //Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)
+     *    "surfaceToShare[lt]"?: string, //Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)
+     *    "surfaceToShare[lte]"?: string, //Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)
+     *    "surfaceToShare[ne]"?: string, //Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)
+     *    "surfaceToShare[between]"?: string, //Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)
+     *    "near"?: string, //latitude,longitude: only the listings within radius km of this point, each with its distance
+     *    "radius"?: int, //The radius of near, in km
      *    "order[createdAt]"?: string, //AreaProposal order[createdAt]
      * } $queryParameters
      * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
@@ -115,6 +124,15 @@ class Client extends \Lychen\EspaceApiSdk\Generated\Runtime\Client\Client
      *    "mine"?: bool, //true: only the current user's own, whatever their place; false: all but theirs
      *    "activity"?: string|array, //Filter by activity code
      *    "city"?: string|array, //Filter by city (partial, case-insensitive)
+     *    "areaType"?: string|array, //Filter by kind of space
+     *    "surfaceToShare[gt]"?: string, //Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)
+     *    "surfaceToShare[gte]"?: string, //Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)
+     *    "surfaceToShare[lt]"?: string, //Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)
+     *    "surfaceToShare[lte]"?: string, //Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)
+     *    "surfaceToShare[ne]"?: string, //Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)
+     *    "surfaceToShare[between]"?: string, //Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)
+     *    "near"?: string, //latitude,longitude: only the listings within radius km of this point, each with its distance
+     *    "radius"?: int, //The radius of near, in km
      * } $queryParameters
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
      * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsplaceCountsGetNotFoundException
@@ -252,6 +270,8 @@ class Client extends \Lychen\EspaceApiSdk\Generated\Runtime\Client\Client
      *    "mine"?: bool, //true: only the current user's own, whatever their place; false: all but theirs
      *    "activity"?: string|array, //Filter by activity code
      *    "city"?: string|array, //Filter by city (partial, case-insensitive)
+     *    "near"?: string, //latitude,longitude: only the listings within radius km of this point, each with its distance
+     *    "radius"?: int, //The radius of near, in km
      *    "order[createdAt]"?: string, //AreaRequest order[createdAt]
      * } $queryParameters
      * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
@@ -282,6 +302,8 @@ class Client extends \Lychen\EspaceApiSdk\Generated\Runtime\Client\Client
      *    "mine"?: bool, //true: only the current user's own, whatever their place; false: all but theirs
      *    "activity"?: string|array, //Filter by activity code
      *    "city"?: string|array, //Filter by city (partial, case-insensitive)
+     *    "near"?: string, //latitude,longitude: only the listings within radius km of this point, each with its distance
+     *    "radius"?: int, //The radius of near, in km
      * } $queryParameters
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
      * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaRequestsplaceCountsGetNotFoundException

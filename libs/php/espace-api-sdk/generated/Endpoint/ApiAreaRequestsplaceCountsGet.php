@@ -11,6 +11,8 @@ class ApiAreaRequestsplaceCountsGet extends \Lychen\EspaceApiSdk\Generated\Runti
      *    "mine"?: bool, //true: only the current user's own, whatever their place; false: all but theirs
      *    "activity"?: string|array, //Filter by activity code
      *    "city"?: string|array, //Filter by city (partial, case-insensitive)
+     *    "near"?: string, //latitude,longitude: only the listings within radius km of this point, each with its distance
+     *    "radius"?: int, //The radius of near, in km
      * } $queryParameters
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
      */
@@ -42,17 +44,19 @@ class ApiAreaRequestsplaceCountsGet extends \Lychen\EspaceApiSdk\Generated\Runti
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
         $optionsResolver = parent::getQueryOptionsResolver();
-        $optionsResolver->setDefined(['mine', 'activity', 'city']);
+        $optionsResolver->setDefined(['mine', 'activity', 'city', 'near', 'radius']);
         $optionsResolver->setRequired([]);
         $optionsResolver->setDefaults([]);
         $optionsResolver->addAllowedTypes('mine', ['bool']);
         $optionsResolver->addAllowedTypes('activity', ['string', 'array']);
         $optionsResolver->addAllowedTypes('city', ['string', 'array']);
+        $optionsResolver->addAllowedTypes('near', ['string']);
+        $optionsResolver->addAllowedTypes('radius', ['int']);
         return $optionsResolver;
     }
     protected function getQueryStyles(): array
     {
-        return ['mine' => ['style' => 'form', 'explode' => true], 'activity' => ['style' => 'deepObject', 'explode' => true], 'city' => ['style' => 'deepObject', 'explode' => true]];
+        return ['mine' => ['style' => 'form', 'explode' => true], 'activity' => ['style' => 'deepObject', 'explode' => true], 'city' => ['style' => 'deepObject', 'explode' => true], 'near' => ['style' => 'form', 'explode' => true], 'radius' => ['style' => 'form', 'explode' => true]];
     }
     /**
      * {@inheritdoc}
