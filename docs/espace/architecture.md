@@ -29,8 +29,14 @@ yet. Its Minio part, the proposals' photos, is built (see [Photos](#api-exposure
   their owner's yet.
 - **`espace-website`** (`projects/espace/website`): static site (SSG): a home page, how it works
   (with a FAQ), the terms of use and Espace's own privacy policy (the forms and the app it leads
-  to, which the static sites' shared policy does not cover). Its calls to action still open the
-  Tally forms.
+  to, which the static sites' shared policy does not cover). Its home page shows the latest
+  published proposals and their count from the public reads (`HomeListings`), each with its own
+  page, `/space?id=<uuid>` (one prerendered page that reads its proposal in the browser, `noindex`
+  and so out of the sitemap). The site fetches nothing while it is prerendered: the pages say
+  they are loading, then what the API gives, or that it gives nothing. Its calls to action open
+  the Tally forms until `VITE_ESPACE_APP_URL` gives the app's address, then the app's pages, a
+  proposal's own included (`useAppLinks`, `libs/typescript/espace/links/appLinks.ts`). Locally,
+  its `.env.local` sets `VITE_ESPACE_API_URL` (and `VITE_ESPACE_APP_URL`, if wanted).
 
 All three are deployed through Dokploy by the monorepo's pipeline
 ([deployment.md](../deployment.md)). The API relies on the shared services:

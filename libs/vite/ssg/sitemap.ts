@@ -107,14 +107,19 @@ export function robotsTxt(origin: string, rules?: string): string {
   return `${own}\n\nSitemap: ${origin}/sitemap.xml\n`;
 }
 
+/** Whether a built page lets crawlers index it: not when its robots meta says `noindex`. */
+export function isIndexable(html: string): boolean {
+  return !/<meta\b[^>]*\bname=["']robots["'][^>]*\bcontent=["'][^"']*\bnoindex\b/i.test(html);
+}
+
 /**
  * Writes `sitemap.xml` and `robots.txt` into the build. `origin` may hold the `${HOST}`
  * placeholder, which the image's entrypoint fills in (libs/docker/frontend/entrypoint.sh).
  */
 export function writeSeoFiles(outDir: string, origin: string, lastmod = new Date()): void {
-  const paths = globSync('**/index.html', { cwd: outDir }).map(
-    (file) => `/${file.split(/[\\/]/).slice(0, -1).join('/')}`,
-  );
+  const paths = globSync('**/index.html', { cwd: outDir })
+    .filter((file) => isIndexable(readFileSync(path.join(outDir, file), 'utf8')))
+    .map((file) => `/${file.split(/[\\/]/).slice(0, -1).join('/')}`);
   writeFileSync(path.join(outDir, 'sitemap.xml'), sitemapXml(origin, sitemapPages(paths), lastmod));
 
   const robots = path.join(outDir, 'robots.txt');

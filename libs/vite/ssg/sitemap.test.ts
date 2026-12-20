@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { robotsTxt, sitemapPages, sitemapXml } from './sitemap.ts';
+import { isIndexable, robotsTxt, sitemapPages, sitemapXml } from './sitemap.ts';
 
 const BUILT = [
   '/',
@@ -83,5 +83,16 @@ describe('robotsTxt', () => {
     expect(robotsTxt('https://example.org')).toBe(
       'User-agent: *\nAllow: /\n\nSitemap: https://example.org/sitemap.xml\n',
     );
+  });
+});
+
+describe('isIndexable', () => {
+  it('leaves out a page whose robots meta says noindex', () => {
+    expect(isIndexable('<head><meta name="robots" content="noindex, nofollow"></head>')).toBe(
+      false,
+    );
+    expect(isIndexable('<head><meta content="noindex" name="robots"></head>')).toBe(true);
+    expect(isIndexable('<head><meta name="robots" content="index"></head>')).toBe(true);
+    expect(isIndexable('<head><title>noindex</title></head>')).toBe(true);
   });
 });

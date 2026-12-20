@@ -45,14 +45,14 @@
     <Title variant="h2">{{ t('cta_title') }}</Title>
     <div class="flex flex-col gap-2 sm:flex-row">
       <a
-        :href="LINK.LandProposalForm"
-        target="_blank"
+        :href="links.proposeSpace.href"
+        :target="links.proposeSpace.target"
       >
         <Button>{{ tLayout('nav.cta_proposal') }}</Button>
       </a>
       <a
-        :href="LINK.LandRequestForm"
-        target="_blank"
+        :href="links.findSpace.href"
+        :target="links.findSpace.target"
       >
         <Button class="bg-surface-container-highest text-on-surface">{{
           tLayout('nav.cta_request')
@@ -69,12 +69,13 @@ import { Container } from '@lychen/vue-components-website/container';
 import { Title } from '@lychen/vue-components-website/title';
 import { Paragraph } from '@lychen/vue-components-website/paragraph';
 import { Button } from '@lychen/vue-components-core/button';
-import { LINK } from '@lychen/typescript-espace/constants/App';
+import { useAppLinks } from '@/composables/useAppLinks';
 import { useExtendedHead } from '@lychen/vue-unhead/useExtendedHead';
 import { CONFIG as LAYOUT_CONFIG } from '@/layouts/i18n';
 import { messages, TRANSLATION_KEY } from './i18n';
 
 const { t, tm, rt } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
+const links = useAppLinks();
 const { t: tLayout } = usePrefixedI18n(LAYOUT_CONFIG);
 
 // `tm` returns vue-i18n's deeply-recursive LocaleMessage type: flattened here to the known shapes.

@@ -1,4 +1,4 @@
-import { ViteSSG } from 'vite-ssg';
+import { ViteSSG, type ViteSSGContext } from 'vite-ssg';
 
 import { type RouteRecordRaw } from 'vue-router';
 import { useTrans } from '@lychen/vue-i18n/composables/useTrans';
@@ -7,12 +7,21 @@ import { buildConfigObject } from '@lychen/vue-router/DefaultConfig';
 import { useRouteMiddleware } from '@lychen/vue-i18n/composables/useRouteMiddleware';
 import { AVAILABLE_LOCALES } from '@lychen/vue-i18n/configs/Default';
 
-export function ViteSSGScaffold(app: Parameters<typeof ViteSSG>[0], routes: RouteRecordRaw[]) {
+/**
+ * @param setup What the site adds to each app it creates (its plugins: a query client…), once
+ *   its i18n is installed. Called for every page vite-ssg renders, and once in the browser.
+ */
+export function ViteSSGScaffold(
+  app: Parameters<typeof ViteSSG>[0],
+  routes: RouteRecordRaw[],
+  setup?: (context: ViteSSGContext<true>) => void,
+) {
   return ViteSSG(
     app,
     // Route config only defines the /:locale? structure — no shared i18n guard here.
     buildConfigObject(routes),
-    ({ app, router, routePath }) => {
+    (context) => {
+      const { app, router, routePath } = context;
       // Create a FRESH i18n instance for each call. vite-ssg renders up to 20 routes
       // concurrently: a shared singleton would cause locale race conditions between
       // parallel renders. Each render gets its own instance.
@@ -37,6 +46,8 @@ export function ViteSSGScaffold(app: Parameters<typeof ViteSSG>[0], routes: Rout
       if (router) {
         router.beforeEach(useRouteMiddleware(i18nUtilities).beforeEnter);
       }
+
+      setup?.(context);
     },
   );
 }
