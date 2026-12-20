@@ -9,10 +9,8 @@ class ApiAreaProposalsplaceCountsGet extends \Lychen\EspaceApiSdk\Generated\Runt
      * Counts the AreaProposals the user may see by workflow place, under the filters of the collection.
      * @param array{
      *    "mine"?: bool, //true: only the current user's own, whatever their place; false: all but theirs
-     *    "activity"?: string, //Filter by activity code
-     *    "activity[]"?: array, //Filter by activity code
-     *    "city"?: string, //Filter by city (partial, case-insensitive)
-     *    "city[]"?: array, //Filter by city (partial, case-insensitive)
+     *    "activity"?: string|array, //Filter by activity code
+     *    "city"?: string|array, //Filter by city (partial, case-insensitive)
      * } $queryParameters
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
      */
@@ -37,7 +35,7 @@ class ApiAreaProposalsplaceCountsGet extends \Lychen\EspaceApiSdk\Generated\Runt
     public function getExtraHeaders(): array
     {
         if (empty($this->accept)) {
-            return ['Accept' => ['application/ld+json', 'application/problem+json', 'application/json']];
+            return ['Accept' => 'application/ld+json, application/problem+json, application/json'];
         }
         return $this->accept;
     }
@@ -48,10 +46,8 @@ class ApiAreaProposalsplaceCountsGet extends \Lychen\EspaceApiSdk\Generated\Runt
         $optionsResolver->setRequired([]);
         $optionsResolver->setDefaults([]);
         $optionsResolver->addAllowedTypes('mine', ['bool']);
-        $optionsResolver->addAllowedTypes('activity', ['string']);
-        $optionsResolver->addAllowedTypes('activity', ['array']);
-        $optionsResolver->addAllowedTypes('city', ['string']);
-        $optionsResolver->addAllowedTypes('city', ['array']);
+        $optionsResolver->addAllowedTypes('activity', ['string', 'array']);
+        $optionsResolver->addAllowedTypes('city', ['string', 'array']);
         return $optionsResolver;
     }
     protected function getQueryStyles(): array
@@ -71,24 +67,24 @@ class ApiAreaProposalsplaceCountsGet extends \Lychen\EspaceApiSdk\Generated\Runt
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/ld+json') !== false)) {
-            return $serializer->deserialize($body, 'Lychen\EspaceApiSdk\Generated\Model\AreaProposalCountsJsonld', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Lychen\EspaceApiSdk\Generated\Model\AreaProposalCountsJsonld', 'json');
         }
         if (404 === $status) {
             if (stripos(strtolower((string) $contentType), 'application/ld+json') !== false) {
-                throw new \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsplaceCountsGetNotFoundException($serializer->deserialize($body, 'Lychen\EspaceApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
+                throw new \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsplaceCountsGetNotFoundException($this->deserializeResponse($serializer, $body, 'Lychen\EspaceApiSdk\Generated\Model\ErrorJsonld', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
-                throw new \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsplaceCountsGetNotFoundException($serializer->deserialize($body, 'Lychen\EspaceApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsplaceCountsGetNotFoundException($this->deserializeResponse($serializer, $body, 'Lychen\EspaceApiSdk\Generated\Model\Error', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsplaceCountsGetNotFoundException($serializer->deserialize($body, 'Lychen\EspaceApiSdk\Generated\Model\Error', 'json'), $response);
+                throw new \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsplaceCountsGetNotFoundException($this->deserializeResponse($serializer, $body, 'Lychen\EspaceApiSdk\Generated\Model\Error', 'json'), $response);
             }
         }
         throw new \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['apiKey'];
+        return [['apiKey']];
     }
     public function getFetchMode(): string
     {

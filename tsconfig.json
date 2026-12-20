@@ -30,6 +30,9 @@
       "path": "./libs/typescript/front-model-business"
     },
     {
+      "path": "./libs/typescript/funga-api-sdk"
+    },
+    {
       "path": "./libs/typescript/myko"
     },
     {

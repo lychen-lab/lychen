@@ -29,12 +29,15 @@ class LandProposalLandProposalPostNormalizer implements DenormalizerInterface, N
     {
         $object = new \Lychen\TeraApiSdk\Generated\Model\LandProposalLandProposalPost();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Lychen\TeraApiSdk\Generated\Model\LandProposalLandProposalPost::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('hasParking', $data) && \is_int($data['hasParking'])) {
@@ -141,7 +144,13 @@ class LandProposalLandProposalPostNormalizer implements DenormalizerInterface, N
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('land', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Lychen\TeraApiSdk\Generated\Model\LandProposalLandProposalPost::class, 'land');
+        }
         $dataArray['land'] = $data->land;
+        if (!array_key_exists('title', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Lychen\TeraApiSdk\Generated\Model\LandProposalLandProposalPost::class, 'title');
+        }
         $dataArray['title'] = $data->title;
         if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
             $values = new \Lychen\TeraApiSdk\Generated\Runtime\JsonObject();
@@ -156,20 +165,23 @@ class LandProposalLandProposalPostNormalizer implements DenormalizerInterface, N
         if (array_key_exists('orientation', get_object_vars($data)) && null !== ($data->orientation ?? null)) {
             $dataArray['orientation'] = $data->orientation;
         }
-        if (array_key_exists('hasParking', get_object_vars($data)) && null !== ($data->hasParking ?? null)) {
+        if (array_key_exists('hasParking', get_object_vars($data)) && null !== ($data->hasParking ?? null) && $data->hasParking !== false) {
             $dataArray['hasParking'] = $data->hasParking;
         }
-        if (array_key_exists('hasTools', get_object_vars($data)) && null !== ($data->hasTools ?? null)) {
+        if (array_key_exists('hasTools', get_object_vars($data)) && null !== ($data->hasTools ?? null) && $data->hasTools !== false) {
             $dataArray['hasTools'] = $data->hasTools;
         }
-        if (array_key_exists('hasShed', get_object_vars($data)) && null !== ($data->hasShed ?? null)) {
+        if (array_key_exists('hasShed', get_object_vars($data)) && null !== ($data->hasShed ?? null) && $data->hasShed !== false) {
             $dataArray['hasShed'] = $data->hasShed;
         }
-        if (array_key_exists('hasWaterPoint', get_object_vars($data)) && null !== ($data->hasWaterPoint ?? null)) {
+        if (array_key_exists('hasWaterPoint', get_object_vars($data)) && null !== ($data->hasWaterPoint ?? null) && $data->hasWaterPoint !== false) {
             $dataArray['hasWaterPoint'] = $data->hasWaterPoint;
         }
-        if (array_key_exists('hasIndependentAccess', get_object_vars($data)) && null !== ($data->hasIndependentAccess ?? null)) {
+        if (array_key_exists('hasIndependentAccess', get_object_vars($data)) && null !== ($data->hasIndependentAccess ?? null) && $data->hasIndependentAccess !== false) {
             $dataArray['hasIndependentAccess'] = $data->hasIndependentAccess;
+        }
+        if (!array_key_exists('gardenState', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Lychen\TeraApiSdk\Generated\Model\LandProposalLandProposalPost::class, 'gardenState');
         }
         $dataArray['gardenState'] = $data->gardenState;
         if (array_key_exists('preferredInteractionMode', get_object_vars($data)) && null !== ($data->preferredInteractionMode ?? null)) {
@@ -181,8 +193,11 @@ class LandProposalLandProposalPostNormalizer implements DenormalizerInterface, N
         if (array_key_exists('lookingForGardenerLevel', get_object_vars($data)) && null !== ($data->lookingForGardenerLevel ?? null)) {
             $dataArray['lookingForGardenerLevel'] = $data->lookingForGardenerLevel;
         }
+        if (!array_key_exists('gardenTotalSurface', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Lychen\TeraApiSdk\Generated\Model\LandProposalLandProposalPost::class, 'gardenTotalSurface');
+        }
         $dataArray['gardenTotalSurface'] = $data->gardenTotalSurface;
-        if (array_key_exists('foodSecurityParticipation', get_object_vars($data)) && null !== ($data->foodSecurityParticipation ?? null)) {
+        if (array_key_exists('foodSecurityParticipation', get_object_vars($data)) && null !== ($data->foodSecurityParticipation ?? null) && $data->foodSecurityParticipation !== false) {
             $dataArray['foodSecurityParticipation'] = $data->foodSecurityParticipation;
         }
         if (array_key_exists('sharingConditions', get_object_vars($data)) && null !== ($data->sharingConditions ?? null)) {

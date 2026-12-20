@@ -81,13 +81,10 @@ class Client extends \Lychen\EspaceApiSdk\Generated\Runtime\Client\Client
      *    "page"?: int, //The collection page number
      *    "itemsPerPage"?: int, //The number of items per page
      *    "pagination"?: bool, //Enable or disable pagination
-     *    "place"?: string, //Filter by workflow place
-     *    "place[]"?: array, //Filter by workflow place
+     *    "place"?: string|array, //Filter by workflow place
      *    "mine"?: bool, //true: only the current user's own, whatever their place; false: all but theirs
-     *    "activity"?: string, //Filter by activity code
-     *    "activity[]"?: array, //Filter by activity code
-     *    "city"?: string, //Filter by city (partial, case-insensitive)
-     *    "city[]"?: array, //Filter by city (partial, case-insensitive)
+     *    "activity"?: string|array, //Filter by activity code
+     *    "city"?: string|array, //Filter by city (partial, case-insensitive)
      *    "order[createdAt]"?: string, //AreaProposal order[createdAt]
      * } $queryParameters
      * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
@@ -116,10 +113,8 @@ class Client extends \Lychen\EspaceApiSdk\Generated\Runtime\Client\Client
      * Counts the AreaProposals the user may see by workflow place, under the filters of the collection.
      * @param array{
      *    "mine"?: bool, //true: only the current user's own, whatever their place; false: all but theirs
-     *    "activity"?: string, //Filter by activity code
-     *    "activity[]"?: array, //Filter by activity code
-     *    "city"?: string, //Filter by city (partial, case-insensitive)
-     *    "city[]"?: array, //Filter by city (partial, case-insensitive)
+     *    "activity"?: string|array, //Filter by activity code
+     *    "city"?: string|array, //Filter by city (partial, case-insensitive)
      * } $queryParameters
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
      * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaProposalsplaceCountsGetNotFoundException
@@ -253,13 +248,10 @@ class Client extends \Lychen\EspaceApiSdk\Generated\Runtime\Client\Client
      *    "page"?: int, //The collection page number
      *    "itemsPerPage"?: int, //The number of items per page
      *    "pagination"?: bool, //Enable or disable pagination
-     *    "place"?: string, //Filter by workflow place
-     *    "place[]"?: array, //Filter by workflow place
+     *    "place"?: string|array, //Filter by workflow place
      *    "mine"?: bool, //true: only the current user's own, whatever their place; false: all but theirs
-     *    "activity"?: string, //Filter by activity code
-     *    "activity[]"?: array, //Filter by activity code
-     *    "city"?: string, //Filter by city (partial, case-insensitive)
-     *    "city[]"?: array, //Filter by city (partial, case-insensitive)
+     *    "activity"?: string|array, //Filter by activity code
+     *    "city"?: string|array, //Filter by city (partial, case-insensitive)
      *    "order[createdAt]"?: string, //AreaRequest order[createdAt]
      * } $queryParameters
      * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
@@ -428,7 +420,7 @@ class Client extends \Lychen\EspaceApiSdk\Generated\Runtime\Client\Client
         foreach ($plugins as $plugin) {
             $httpClient = $plugin($httpClient);
         }
-        $normalizers = [new \Symfony\Component\Serializer\Normalizer\ArrayDenormalizer(), new \Lychen\EspaceApiSdk\Generated\Normalizer\JaneObjectNormalizer()];
+        $normalizers = [new \Symfony\Component\Serializer\Normalizer\ArrayDenormalizer(), new \Lychen\EspaceApiSdk\Generated\Normalizer\JaneObjectNormalizer(), new \Symfony\Component\Serializer\Normalizer\BackedEnumNormalizer(), new \Jane\Component\JsonSchemaRuntime\Normalizer\StdClassNormalizer()];
         if (count($additionalNormalizers) > 0) {
             $normalizers = array_merge($normalizers, $additionalNormalizers);
         }

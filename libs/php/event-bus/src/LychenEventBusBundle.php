@@ -4,6 +4,7 @@ namespace Lychen\EventBus;
 
 use Lychen\EventBus\Command\PurgeCommand;
 use Lychen\EventBus\Command\RelayCommand;
+use Lychen\EventBus\DependencyInjection\TypeToClassMapPass;
 use Lychen\EventBus\Handler\UnknownEventHandler;
 use Lychen\EventBus\Middleware\ForeignMessageGuardMiddleware;
 use Lychen\EventBus\Middleware\InboxMiddleware;
@@ -12,6 +13,7 @@ use Lychen\EventBus\Outbox\OutboxRelay;
 use Lychen\EventBus\Retry\FixedDelaysRetryStrategy;
 use Lychen\EventBus\Serializer\EventSerializer;
 use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
+use Symfony\Component\DependencyInjection\Compiler\PassConfig;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
@@ -59,6 +61,12 @@ final class LychenEventBusBundle extends AbstractBundle
                     ->defaultValue([2000, 10000, 60000])
                 ->end()
             ->end();
+    }
+
+    public function build(ContainerBuilder $container): void
+    {
+        // After Messenger's own pass (priority 0), which builds the map it copies.
+        $container->addCompilerPass(new TypeToClassMapPass(), PassConfig::TYPE_BEFORE_OPTIMIZATION, -10);
     }
 
     /**

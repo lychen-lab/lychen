@@ -29,12 +29,15 @@ class ErrorNormalizer implements DenormalizerInterface, NormalizerInterface, Den
     {
         $object = new \Lychen\MykoApiSdk\Generated\Model\Error();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Lychen\MykoApiSdk\Generated\Model\Error::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('title', $data) && $data['title'] !== null) {
@@ -107,7 +110,7 @@ class ErrorNormalizer implements DenormalizerInterface, NormalizerInterface, Den
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('status', get_object_vars($data)) && null !== ($data->status ?? null)) {
+        if (array_key_exists('status', get_object_vars($data)) && null !== ($data->status ?? null) && $data->status !== 400) {
             $value = $data->status;
             if (is_int($data->status)) {
                 $value = $data->status;

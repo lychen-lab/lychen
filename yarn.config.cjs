@@ -51,6 +51,11 @@ const RESOLUTIONS = {
       'floor: GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f (7.x < 7.1.1). @hey-api/shared (the SDK generator) pins 7.0.6 and eslint asks ^7.0.6',
     exit: 'cross-spawn 7 leaves yarn.lock',
   },
+  '@hey-api/shared/semver': {
+    reason:
+      'floor, scoped as a global one would force 7 on the dependents of semver 6: GHSA-rfgr-cjwv-66j6 (7.x < 7.8.6, 6.x < 6.3.2). @hey-api/shared (the SDK generator) pins 7.8.4; the others ask ^6.3.1 or ^7.x, which take the fixed versions from yarn.lock',
+    exit: '@hey-api/shared asks >= 7.8.6',
+  },
   'fast-uri': {
     reason:
       'floor: GHSA-w74x-v6f9-j3xg, GHSA-qw65-cvwx-89v3 and 14 other host confusion and request forgery advisories (3.x < 3.1.9). ajv 8 (workbox-build) asks ^3.0.1',

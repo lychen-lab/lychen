@@ -60,13 +60,13 @@ class ApiAddressesGetCollection extends \Lychen\TeraApiSdk\Generated\Runtime\Cli
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/ld+json') !== false)) {
-            return $serializer->deserialize($body, 'Lychen\TeraApiSdk\Generated\Model\ApiAddressesGetResponse200', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Lychen\TeraApiSdk\Generated\Model\ApiAddressesGetResponse200', 'json');
         }
         throw new \Lychen\TeraApiSdk\Generated\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['apiKey'];
+        return [['apiKey']];
     }
     public function getFetchMode(): string
     {

@@ -21,7 +21,7 @@ A path gives the moon id, so that each can be found from the other:
   their Dokploy compose paths in every environment, and `storybook`, the component workshop, a
   frontend application of no domain.
 
-- **Library naming**: domain-driven (`tera`, `espace`, `flora`, `humu`, `kiro`, `kolo`, `meli`, `myko`, `novi`, `vara`, `robust`).
+- **Library naming**: domain-driven (`tera`, `espace`, `flora`, `funga`, `humu`, `kiro`, `kolo`, `meli`, `myko`, `novi`, `vara`, `robust`).
   `libs/{typescript,vue,assets}/<domain>` arrive with `projects/<domain>`: until then a planned
   application lives in the catalog only (its alias in `libs/typescript/applications`, its feature
   list and texts in `libs/vue/applications`, its cover in `libs/assets/applications`). A domain

@@ -1,4 +1,4 @@
-# Backend (Symfony 8.1 + API Platform 5.0 + PHP 8.5)
+# Backend (Symfony 8.2 + API Platform 5.0 + PHP 8.5)
 
 - API Platform auto-generates REST APIs from Doctrine entities
 - Each API's OpenAPI spec generates its TypeScript SDK (`libs/typescript/<api>-api-sdk`, see [API
@@ -29,8 +29,8 @@
   major: `moon run <api>:db-upgrade`, see `docs/deployment.md`); Redis for cache
 - Each API project has its own `compose.yml` (Postgres + Redis) for local
   development; RabbitMQ, Mercure and mailpit are shared via the `lychen-network`
-- A new API has no generator: copy the newest one (`projects/myko/api`) and rename it (its moon
-  id, the compose `name:` and every other `myko` value), with its own `project.description` (then
+- A new API has no generator: copy `projects/myko/api` and rename it (its moon id, the compose
+  `name:` and every other `myko` value), with its own `project.description` (then
   `moon run workspace-checks:project-catalogue`) and host ports in `compose.override.yml` that no
   other API uses ([the registry](../getting-started.md#local-ports)). Keep its `symfony.lock`:
   without it, Composer's Flex re-applies every recipe over the `.php` config. Its broker user

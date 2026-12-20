@@ -60,13 +60,13 @@ class ApiSeedLibrariesGetCollection extends \Lychen\FloraApiSdk\Generated\Runtim
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/ld+json') !== false)) {
-            return $serializer->deserialize($body, 'Lychen\FloraApiSdk\Generated\Model\ApiSeedLibrariesGetResponse200', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Lychen\FloraApiSdk\Generated\Model\ApiSeedLibrariesGetResponse200', 'json');
         }
         throw new \Lychen\FloraApiSdk\Generated\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['apiKey'];
+        return [['apiKey']];
     }
     public function getFetchMode(): string
     {

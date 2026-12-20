@@ -8,7 +8,7 @@ class ConsumptionMethodJsonldConsumptionMethodPostConsumptionMethodPostOutput im
 {
     use AdditionalAndPatternProperties;
     /**
-     * @var mixed
+     * @var string|HydraItemBaseSchemaContextOneOf1
      */
     public $context;
     /**
