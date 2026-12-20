@@ -70,6 +70,25 @@ class AreaListingModerationSecurityTest extends AbstractApiTestCase
         $this->assertPlace($case, $owner, $uri, $case->pending);
     }
 
+    /**
+     * A moderator reads their own pending listing like any owner, but cannot decide on it.
+     */
+    #[DataProviderExternal(AreaListingCase::class, 'all')]
+    public function testModeratorCannotModerateTheirOwnListing(AreaListingCase $case): void
+    {
+        $moderator = self::moderator();
+        $uri = $case->uri($moderator, $case->pending);
+
+        foreach ([$case->accept, AreaListingCase::REJECT] as $transition) {
+            $this->browser()
+                ->actingAs($moderator)
+                ->patch($uri.'/'.$transition, AreaListingCase::body($transition))
+                ->assertStatus(404);
+        }
+
+        $this->assertPlace($case, $moderator, $uri, $case->pending);
+    }
+
     #[DataProviderExternal(AreaListingCase::class, 'all')]
     public function testModeratorReadsAndDecidesOnPendingListingsOfOthers(AreaListingCase $case): void
     {
@@ -156,6 +175,22 @@ class AreaListingModerationSecurityTest extends AbstractApiTestCase
         $this->browser()->actingAs(self::moderator())->get($query)->assertJsonMatches('totalItems', 2);
         $this->browser()->actingAs($owner)->get($query)->assertJsonMatches('totalItems', 1);
         $this->browser()->actingAs(PersonFactory::createOne())->get($query)->assertJsonMatches('totalItems', 0);
+    }
+
+    /**
+     * A moderator's queue leaves out what they may not decide on: their own listings.
+     */
+    #[DataProviderExternal(AreaListingCase::class, 'all')]
+    public function testModeratorQueueLeavesOutTheirOwnListings(AreaListingCase $case): void
+    {
+        $moderator = self::moderator();
+        $case->create($moderator, $case->pending);
+        $case->create(PersonFactory::createOne(), $case->pending);
+        $query = $case->collection.'?place='.$case->pending;
+
+        $this->browser()->actingAs($moderator)->get($query)->assertJsonMatches('totalItems', 2);
+        $this->browser()->actingAs($moderator)->get($query.'&mine=false')->assertJsonMatches('totalItems', 1);
+        $this->browser()->actingAs($moderator)->get($query.'&mine=true')->assertJsonMatches('totalItems', 1);
     }
 
     #[DataProviderExternal(AreaListingCase::class, 'all')]

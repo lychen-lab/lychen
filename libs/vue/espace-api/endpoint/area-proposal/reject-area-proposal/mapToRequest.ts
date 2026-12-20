@@ -6,7 +6,7 @@ export interface RejectAreaProposalVariables {
   input: AreaProposalRejectInput;
 }
 
-/** The request, from the front's input: the reason moderation gives the owner. */
+/** The request, from the front's input: the reason, which the API requires. */
 export function mapToRequest({
   id,
   input,

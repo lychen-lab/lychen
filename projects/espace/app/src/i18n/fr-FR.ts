@@ -5,6 +5,7 @@ export default {
     requests: 'Recherches',
     mine: 'Mes espaces',
     favorites: 'Favoris',
+    moderation: 'Modération',
   },
   // Les codes sont ceux de la ressource AreaActivity de l'API.
   activities: {

@@ -10,7 +10,7 @@ import { toPersonName } from '../../person';
 /** The fields of the area proposal this endpoint always gives. */
 export type Model = WithRequired<AreaProposal, 'id' | 'title' | 'description' | 'activityCodes'>;
 
-/** The area proposal after the `reject` transition, as the front's model. */
+/** The area proposal, in its new state, as the front's model. */
 export function mapToModel(data: ApiAreaProposalsUuidrejectPatchResponse): Model {
   return {
     id: required(data.uuid, 'area proposal uuid'),
@@ -22,10 +22,10 @@ export function mapToModel(data: ApiAreaProposalsUuidrejectPatchResponse): Model
     altitude: optional(data.altitude),
     // The API exposes its workflow's marking: the front only knows a state.
     state: oneOf(AREA_PROPOSAL_STATE, data.place),
-    rejectionReason: optional(data.rejectionReason),
     activityCodes: data.activities ?? [],
     proposer: toPersonName(data.proposerFirstName, data.proposerLastName),
     createdAt: toDate(data.createdAt),
     archivedAt: toDate(data.archivedAt),
+    rejectionReason: optional(data.rejectionReason),
   };
 }

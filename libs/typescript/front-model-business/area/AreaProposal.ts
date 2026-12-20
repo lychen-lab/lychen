@@ -28,15 +28,15 @@ export interface AreaProposal {
   altitude?: number;
   /** Undefined for a state this front does not know yet. */
   state?: AreaProposalState;
-  /**
-   * Why moderation sent the proposal back to its owner, as a draft again. Only its owner reads it,
-   * and only by a fetch: a live update never carries it.
-   */
-  rejectionReason?: string;
   activityCodes?: string[];
   proposer?: PersonName;
   createdAt?: Date;
   archivedAt?: Date;
+  /**
+   * Why moderation sent it back to a draft. Only its owner reads it, and only by a fetch: a live
+   * update never carries it. Cleared when they submit it again.
+   */
+  rejectionReason?: string;
 }
 
 /** What the creation form gives. */
@@ -55,7 +55,7 @@ export interface AreaProposalCreateInput {
 /** The fields to change; those left out are kept. */
 export type AreaProposalUpdateInput = Partial<Omit<AreaProposalCreateInput, 'id'>>;
 
-/** What moderation gives when it sends a proposal back to its owner. */
+/** What moderation gives when it sends a submitted proposal back to its owner. */
 export interface AreaProposalRejectInput {
   rejectionReason: NonNullable<AreaProposal['rejectionReason']>;
 }

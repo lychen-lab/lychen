@@ -173,6 +173,9 @@ class AreaProposalTest extends AbstractApiTestCase
             // Two matching activities join the first proposal twice: it is still counted once.
             'activity[]=beehives&activity[]=gardening' => ['draft' => 1, 'published' => 2],
             'mine=true&city=lyon' => ['published' => 1],
+            // All but the user's own; an empty value filters nothing.
+            'mine=false' => ['published' => 2],
+            'mine=' => ['draft' => 1, 'published' => 3],
         ];
 
         foreach ($expectations as $query => $counts) {

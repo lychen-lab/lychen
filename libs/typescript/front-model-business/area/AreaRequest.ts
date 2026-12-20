@@ -28,6 +28,11 @@ export interface AreaRequest {
   requester?: PersonName;
   createdAt?: Date;
   archivedAt?: Date;
+  /**
+   * Why moderation sent it back to a draft. Only its owner reads it: cleared when they submit
+   * it again.
+   */
+  rejectionReason?: string;
 }
 
 /** What the creation form gives. */
@@ -43,3 +48,8 @@ export interface AreaRequestCreateInput {
 
 /** The fields to change; those left out are kept. */
 export type AreaRequestUpdateInput = Partial<Omit<AreaRequestCreateInput, 'id'>>;
+
+/** What moderation gives when it sends a submitted request back to its owner. */
+export interface AreaRequestRejectInput {
+  rejectionReason: NonNullable<AreaRequest['rejectionReason']>;
+}

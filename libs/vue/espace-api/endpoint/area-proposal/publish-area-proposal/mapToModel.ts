@@ -10,7 +10,7 @@ import { toPersonName } from '../../person';
 /** The fields of the area proposal this endpoint always gives. */
 export type Model = WithRequired<AreaProposal, 'id' | 'title' | 'description' | 'activityCodes'>;
 
-/** The area proposal after the `publish` transition, as the front's model. */
+/** The area proposal, in its new state, as the front's model. */
 export function mapToModel(data: ApiAreaProposalsUuidpublishPatchResponse): Model {
   return {
     id: required(data.uuid, 'area proposal uuid'),
