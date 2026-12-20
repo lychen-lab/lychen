@@ -12,7 +12,8 @@ Le document a deux parties. [Tel que construit](#tel-que-construit) décrit le c
 est : à lire avant de modifier espace. [Architecture cible (non implémentée)](#architecture-cible-non-implémentée)
 est la conception visée du processus de validation et de mise en relation, sur Temporal et
 Novu : rien n'en existe encore. Sa part Minio, les photos des propositions, est construite (voir
-[Photos](#exposition-api-espace-api)).
+[Photos](#exposition-api-espace-api)), comme le cycle de vie d'une mise en relation, en workflow
+Symfony (voir [Mises en relation](#mises-en-relation)).
 
 ## Tel que construit
 
@@ -126,6 +127,51 @@ ou renvoyées par la modération. Chacune a son workflow Symfony, de même forme
   l'appelleront tel quel, puis persisteront. Temporal n'orchestre pas encore la validation :
   d'ici là, les transitions ci-dessus sont tout le processus.
 
+### Mises en relation
+
+Une personne qui cherche un espace demande au propriétaire d'une proposition publiée une mise en
+relation (B4) : l'entité `AreaMatch`, dont le cycle de vie est la state machine
+`area_match_lifecycle` (`AreaMatchWorkflow`), stockée en base. C'est la paire que pilotera le
+`MatchLifecycleWorkflow` de la cible ([architecture cible](#4-matchlifecycleworkflow)) :
+Temporal ne la fait pas encore tourner, les opérations de l'API si.
+
+| Place       | Atteinte par                         | Qui                                       |
+| ----------- | ------------------------------------ | ----------------------------------------- |
+| `requested` | `POST /api/area_matches`             | le demandeur                              |
+| `accepted`  | `PATCH …/{uuid}/accept`              | le propriétaire de la proposition         |
+| `declined`  | `PATCH …/{uuid}/decline`             | le propriétaire de la proposition         |
+| `cancelled` | `PATCH …/{uuid}/cancel`              | le demandeur, demandée ou acceptée        |
+| `agreed`    | `PATCH …/{uuid}/agree`               | le demandeur, une fois acceptée           |
+| `expired`   | `app:area-matches:expire` (commande) | personne : sans réponse passé `respondBy` |
+
+- **La demande** : `{proposal, request?, introduction}`, la proposition publiée et d'un autre,
+  la demande d'espace (facultative) une des siennes encore ouverte, l'introduction de 20 à 1 000
+  caractères, que le propriétaire lit avant de répondre (422 sinon). Une mise en relation à la
+  fois par proposition et demandeur : 409 tant qu'une est `requested` ou `accepted` (un index
+  unique partiel la tient contre deux demandes simultanées). 10 demandes par jour au plus par
+  personne (429, `CreateAreaMatchProcessor::DAILY_LIMIT`, compté en base).
+- **Ses deux parties seules** lisent une mise en relation et ses messages :
+  `AreaMatchPartyExtension` les restreint en SQL, 404 pour tout autre, et chaque transition à
+  son côté (l'option `party` de l'opération : le demandeur reçoit un 404 sur `accept`, le
+  propriétaire sur `agree`). Une transition que sa place n'autorise pas est un 409
+  (`WorkflowTransitionProcessor`). `GET /api/area_matches` liste celles de l'utilisateur,
+  `?role=owner` celles reçues sur ses propositions, `?role=requester` celles qu'il a demandées,
+  `?place=`, et `/place_counts` les compte. Chacune donne l'id, le titre et la ville de la
+  proposition, le prénom des deux parties, le `myRole` de l'utilisateur et ses `unreadMessages`.
+- **La conversation** s'ouvre quand le propriétaire accepte, et reste ouverte après l'accord :
+  `POST /api/area_matches/{uuid}/messages` (`{content}`, 2 000 caractères, texte brut ; 409 dans
+  toute autre place), `GET /api/area_match_messages?match=<uuid>` (du plus ancien, 30 par page ;
+  `mine` dit qui a écrit chacun), `PATCH /api/area_matches/{uuid}/read` marque lus ceux de
+  l'autre partie.
+- **Les règles vivent dans le domaine** : `AreaMatchLifecycleSubscriber` les lie aux événements
+  du workflow, pour qu'elles tiennent quel que soit qui applique une transition. Une demande
+  passé son `respondBy` (14 jours, `AreaMatchLifecycle::RESPONSE_DELAY`) ne peut plus recevoir
+  de réponse, une réponse date `answeredAt` et une fin `endedAt`, et l'accord archive la demande
+  d'espace à laquelle il répond. `AreaMatchLifecycle` (`request`, `apply`, `expire`) est le point
+  d'entrée du code qui n'est pas une opération d'API : les activités de `MatchLifecycleWorkflow`
+  l'appelleront tel quel. D'ici là, planifier `app:area-matches:expire` toutes les heures ;
+  aucune notification n'est envoyée (Novu, B5).
+
 ### Mises à jour en temps réel
 
 L'API pousse les changements de données vers les écrans ouverts via le hub Mercure central
@@ -142,6 +188,12 @@ du monorepo, sur le tenant `espace` — voir [deployment.md](../deployment.md#ce
 - **Protocole Mercure 1.0 de bout en bout :** tokens d'accès OAuth 2.0 (`iss`
   `urn:lychen:espace-api`, `aud` l'URL publique du hub), sélecteurs `match` /
   `match_urlpattern`, et le token dans un en-tête `Authorization`, jamais dans l'URL.
+- **Les mises en relation n'atteignent que leurs deux parties** : `AreaMatchMercureListener`
+  publie une mise en relation sur son IRI et un message sur `<IRI de la mise en relation>/messages`,
+  tous deux aussi sur le topic propre de chaque partie, `/api/people/{userIdentifier}/area_matches`
+  (`AreaMatchTopics`), que le jeton de l'utilisateur n'accorde qu'à lui (un sélecteur `exact` à
+  côté du motif des propositions). Une mise à jour omet ce qui dépend de qui la lit (`myRole`,
+  `unreadMessages`, le `mine` d'un message) : relire pour ceux-là.
 - **Front :** `useEspaceMercure(matchers, onUpdate)` dans `libs/vue/espace-api`, derrière les
   composables d'endpoint : `useGetAreaProposal(uuid, { live: true })` et
   `useGetAreaProposals(filters, { live: true })` tiennent leur cache à jour avec lui.
@@ -224,6 +276,11 @@ Dokploy
 - **Rôle** : notifie les deux parties, gère les délais de réponse, orchestre l'acceptation mutuelle
 - **Fin (succès)** : accord des deux côtés → création de l'accord + clôture de la `AreaRequest`
 - **Fin (échec)** : timeout ou refus → terminaison silencieuse
+- **Déjà construit** : l'état de la paire, l'entité `AreaMatch` et son workflow Symfony
+  ([Mises en relation](#mises-en-relation)) : ses activités appliquent ses transitions par
+  `AreaMatchLifecycle`, son timer remplace `app:area-matches:expire`. Une mise en relation existe
+  aussi sans demande d'espace (le demandeur la demande depuis une proposition) : le workflow n'a
+  alors pas d'`AreaRequest` à clore.
 
 ### Conventions Temporal — non négociables
 

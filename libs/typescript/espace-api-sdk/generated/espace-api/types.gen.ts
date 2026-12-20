@@ -25,6 +25,155 @@ export type AreaActivityJsonld = HydraItemBaseSchema & {
 };
 
 /**
+ * A contact between a person looking for a space and a published proposal's owner, as either
+ * party reads it: nobody else reaches it (AreaMatchPartyExtension: 404). The requester asks with
+ * their first words (POST), the owner accepts or declines, the requester cancels or, once
+ * accepted, confirms the agreement; one PATCH per transition, 409 when its place does not allow
+ * it, 404 for the other party. Once accepted, both write to each other (`/messages`).
+ *
+ * Keep this the only class mapped from the AreaMatch entity (see AreaProposal's).
+ */
+export type AreaMatchAreaMatchMessageJsonld = HydraItemBaseSchema & {
+    matchId?: string | null;
+    /**
+     * Plain text: show it as text, never as HTML.
+     */
+    content?: string | null;
+    /**
+     * When the other party read it.
+     */
+    readAt?: string | null;
+    authorFirstName?: string | null;
+    /**
+     * Whether the user wrote it.
+     */
+    mine?: boolean | null;
+    uuid?: string | null;
+    createdAt?: string | null;
+};
+
+/**
+ * A contact between a person looking for a space and a published proposal's owner, as either
+ * party reads it: nobody else reaches it (AreaMatchPartyExtension: 404). The requester asks with
+ * their first words (POST), the owner accepts or declines, the requester cancels or, once
+ * accepted, confirms the agreement; one PATCH per transition, 409 when its place does not allow
+ * it, 404 for the other party. Once accepted, both write to each other (`/messages`).
+ *
+ * Keep this the only class mapped from the AreaMatch entity (see AreaProposal's).
+ */
+export type AreaMatchAreaMatchMessagePost = {
+    content: string;
+};
+
+/**
+ * A contact between a person looking for a space and a published proposal's owner, as either
+ * party reads it: nobody else reaches it (AreaMatchPartyExtension: 404). The requester asks with
+ * their first words (POST), the owner accepts or declines, the requester cancels or, once
+ * accepted, confirms the agreement; one PATCH per transition, 409 when its place does not allow
+ * it, 404 for the other party. Once accepted, both write to each other (`/messages`).
+ *
+ * Keep this the only class mapped from the AreaMatch entity (see AreaProposal's).
+ */
+export type AreaMatchAreaMatchPost = {
+    proposal: string | null;
+    /**
+     * One of the requester's own requests, still open.
+     */
+    request?: string | null;
+    introduction: string;
+};
+
+/**
+ * A contact between a person looking for a space and a published proposal's owner, as either
+ * party reads it: nobody else reaches it (AreaMatchPartyExtension: 404). The requester asks with
+ * their first words (POST), the owner accepts or declines, the requester cancels or, once
+ * accepted, confirms the agreement; one PATCH per transition, 409 when its place does not allow
+ * it, 404 for the other party. Once accepted, both write to each other (`/messages`).
+ *
+ * Keep this the only class mapped from the AreaMatch entity (see AreaProposal's).
+ */
+export type AreaMatchCountsJsonld = HydraItemBaseSchema & {
+    /**
+     * The number of items per value of the field. A value no item holds is absent.
+     */
+    counts?: {
+        [key: string]: number;
+    };
+    /**
+     * The number of items, whatever their value: the sum of the counts.
+     */
+    total?: number;
+};
+
+/**
+ * A contact between a person looking for a space and a published proposal's owner, as either
+ * party reads it: nobody else reaches it (AreaMatchPartyExtension: 404). The requester asks with
+ * their first words (POST), the owner accepts or declines, the requester cancels or, once
+ * accepted, confirms the agreement; one PATCH per transition, 409 when its place does not allow
+ * it, 404 for the other party. Once accepted, both write to each other (`/messages`).
+ *
+ * Keep this the only class mapped from the AreaMatch entity (see AreaProposal's).
+ */
+export type AreaMatchJsonld = HydraItemBaseSchema & {
+    proposalId?: string | null;
+    proposalTitle?: string | null;
+    proposalCity?: string | null;
+    /**
+     * The requester's request it answers, if any.
+     */
+    requestId?: string | null;
+    /**
+     * The requester's first words, visible from the request on.
+     */
+    introduction?: string | null;
+    /**
+     * Unanswered by then, the request expires.
+     */
+    respondBy?: string | null;
+    answeredAt?: string | null;
+    endedAt?: string | null;
+    requesterFirstName?: string | null;
+    ownerFirstName?: string | null;
+    /**
+     * The user's side of the contact: `owner` (of the proposal) or `requester`.
+     */
+    myRole?: string | null;
+    /**
+     * How many of the other party's messages the user has not read.
+     */
+    unreadMessages?: number | null;
+    uuid?: string | null;
+    createdAt?: string | null;
+    place?: string | null;
+};
+
+/**
+ * A message of an accepted contact, which its two parties only read (AreaMatchPartyExtension:
+ * 404 for anyone else). Written through `POST /api/area_matches/{uuid}/messages`; a contact's
+ * messages are `GET /api/area_match_messages?match=<uuid>`, oldest first, 30 a page.
+ *
+ * Keep this the only class mapped from the AreaMatchMessage entity.
+ */
+export type AreaMatchMessageJsonld = HydraItemBaseSchema & {
+    matchId?: string | null;
+    /**
+     * Plain text: show it as text, never as HTML.
+     */
+    content?: string | null;
+    /**
+     * When the other party read it.
+     */
+    readAt?: string | null;
+    authorFirstName?: string | null;
+    /**
+     * Whether the user wrote it.
+     */
+    mine?: boolean | null;
+    uuid?: string | null;
+    createdAt?: string | null;
+};
+
+/**
  * Keep this the only class mapped from the AreaProposal entity: Symfony registers a
  * single reverse mapping per source class, so property-level #[Map] attributes of a
  * second DTO would be ignored. Visibility is enforced by AreaVisibilityExtension.
@@ -836,6 +985,441 @@ export type ApiAreaActivitiesUuidPatchResponses = {
 };
 
 export type ApiAreaActivitiesUuidPatchResponse = ApiAreaActivitiesUuidPatchResponses[keyof ApiAreaActivitiesUuidPatchResponses];
+
+export type ApiAreaMatchesGetCollectionData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * The collection page number
+         */
+        page?: number;
+        /**
+         * The number of items per page
+         */
+        itemsPerPage?: number;
+        /**
+         * Enable or disable pagination
+         */
+        pagination?: boolean;
+        /**
+         * owner: the contacts the user received, on their proposals; requester: those they asked for
+         */
+        role?: 'owner' | 'requester';
+        /**
+         * Filter by workflow place
+         */
+        place?: 'requested' | 'accepted' | 'declined' | 'cancelled' | 'expired' | 'agreed';
+        /**
+         * Filter by workflow place
+         */
+        'place[]'?: Array<'requested' | 'accepted' | 'declined' | 'cancelled' | 'expired' | 'agreed'>;
+        /**
+         * AreaMatch order[createdAt]
+         */
+        'order[createdAt]'?: 'asc' | 'desc' | 'ASC' | 'DESC';
+    };
+    url: '/api/area_matches';
+};
+
+export type ApiAreaMatchesGetCollectionResponses = {
+    /**
+     * AreaMatch.jsonld collection.
+     */
+    200: HydraCollectionBaseSchema & {
+        member: Array<AreaMatchJsonld>;
+    };
+};
+
+export type ApiAreaMatchesGetCollectionResponse = ApiAreaMatchesGetCollectionResponses[keyof ApiAreaMatchesGetCollectionResponses];
+
+export type ApiAreaMatchesPostData = {
+    /**
+     * The new AreaMatch resource
+     */
+    body: AreaMatchAreaMatchPost;
+    path?: never;
+    query?: never;
+    url: '/api/area_matches';
+};
+
+export type ApiAreaMatchesPostErrors = {
+    /**
+     * Invalid input
+     */
+    400: ErrorJsonld;
+    /**
+     * An error occurred
+     */
+    422: ConstraintViolationJsonld;
+};
+
+export type ApiAreaMatchesPostError = ApiAreaMatchesPostErrors[keyof ApiAreaMatchesPostErrors];
+
+export type ApiAreaMatchesPostResponses = {
+    /**
+     * AreaMatch resource created
+     */
+    201: AreaMatchJsonld;
+};
+
+export type ApiAreaMatchesPostResponse = ApiAreaMatchesPostResponses[keyof ApiAreaMatchesPostResponses];
+
+export type ApiAreaMatchesplaceCountsGetData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * owner: the contacts the user received, on their proposals; requester: those they asked for
+         */
+        role?: 'owner' | 'requester';
+    };
+    url: '/api/area_matches/place_counts';
+};
+
+export type ApiAreaMatchesplaceCountsGetErrors = {
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+};
+
+export type ApiAreaMatchesplaceCountsGetError = ApiAreaMatchesplaceCountsGetErrors[keyof ApiAreaMatchesplaceCountsGetErrors];
+
+export type ApiAreaMatchesplaceCountsGetResponses = {
+    /**
+     * AreaMatch resource
+     */
+    200: AreaMatchCountsJsonld;
+};
+
+export type ApiAreaMatchesplaceCountsGetResponse = ApiAreaMatchesplaceCountsGetResponses[keyof ApiAreaMatchesplaceCountsGetResponses];
+
+export type ApiAreaMatchesUuidGetData = {
+    body?: never;
+    path: {
+        /**
+         * AreaMatch identifier
+         */
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/area_matches/{uuid}';
+};
+
+export type ApiAreaMatchesUuidGetErrors = {
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+};
+
+export type ApiAreaMatchesUuidGetError = ApiAreaMatchesUuidGetErrors[keyof ApiAreaMatchesUuidGetErrors];
+
+export type ApiAreaMatchesUuidGetResponses = {
+    /**
+     * AreaMatch resource
+     */
+    200: AreaMatchJsonld;
+};
+
+export type ApiAreaMatchesUuidGetResponse = ApiAreaMatchesUuidGetResponses[keyof ApiAreaMatchesUuidGetResponses];
+
+export type ApiAreaMatchesUuidacceptPatchData = {
+    body?: never;
+    path: {
+        /**
+         * AreaMatch identifier
+         */
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/area_matches/{uuid}/accept';
+};
+
+export type ApiAreaMatchesUuidacceptPatchErrors = {
+    /**
+     * Invalid input
+     */
+    400: ErrorJsonld;
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+    /**
+     * An error occurred
+     */
+    422: ConstraintViolationJsonld;
+};
+
+export type ApiAreaMatchesUuidacceptPatchError = ApiAreaMatchesUuidacceptPatchErrors[keyof ApiAreaMatchesUuidacceptPatchErrors];
+
+export type ApiAreaMatchesUuidacceptPatchResponses = {
+    /**
+     * AreaMatch resource updated
+     */
+    200: AreaMatchJsonld;
+};
+
+export type ApiAreaMatchesUuidacceptPatchResponse = ApiAreaMatchesUuidacceptPatchResponses[keyof ApiAreaMatchesUuidacceptPatchResponses];
+
+export type ApiAreaMatchesUuidagreePatchData = {
+    body?: never;
+    path: {
+        /**
+         * AreaMatch identifier
+         */
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/area_matches/{uuid}/agree';
+};
+
+export type ApiAreaMatchesUuidagreePatchErrors = {
+    /**
+     * Invalid input
+     */
+    400: ErrorJsonld;
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+    /**
+     * An error occurred
+     */
+    422: ConstraintViolationJsonld;
+};
+
+export type ApiAreaMatchesUuidagreePatchError = ApiAreaMatchesUuidagreePatchErrors[keyof ApiAreaMatchesUuidagreePatchErrors];
+
+export type ApiAreaMatchesUuidagreePatchResponses = {
+    /**
+     * AreaMatch resource updated
+     */
+    200: AreaMatchJsonld;
+};
+
+export type ApiAreaMatchesUuidagreePatchResponse = ApiAreaMatchesUuidagreePatchResponses[keyof ApiAreaMatchesUuidagreePatchResponses];
+
+export type ApiAreaMatchesUuidcancelPatchData = {
+    body?: never;
+    path: {
+        /**
+         * AreaMatch identifier
+         */
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/area_matches/{uuid}/cancel';
+};
+
+export type ApiAreaMatchesUuidcancelPatchErrors = {
+    /**
+     * Invalid input
+     */
+    400: ErrorJsonld;
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+    /**
+     * An error occurred
+     */
+    422: ConstraintViolationJsonld;
+};
+
+export type ApiAreaMatchesUuidcancelPatchError = ApiAreaMatchesUuidcancelPatchErrors[keyof ApiAreaMatchesUuidcancelPatchErrors];
+
+export type ApiAreaMatchesUuidcancelPatchResponses = {
+    /**
+     * AreaMatch resource updated
+     */
+    200: AreaMatchJsonld;
+};
+
+export type ApiAreaMatchesUuidcancelPatchResponse = ApiAreaMatchesUuidcancelPatchResponses[keyof ApiAreaMatchesUuidcancelPatchResponses];
+
+export type ApiAreaMatchesUuiddeclinePatchData = {
+    body?: never;
+    path: {
+        /**
+         * AreaMatch identifier
+         */
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/area_matches/{uuid}/decline';
+};
+
+export type ApiAreaMatchesUuiddeclinePatchErrors = {
+    /**
+     * Invalid input
+     */
+    400: ErrorJsonld;
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+    /**
+     * An error occurred
+     */
+    422: ConstraintViolationJsonld;
+};
+
+export type ApiAreaMatchesUuiddeclinePatchError = ApiAreaMatchesUuiddeclinePatchErrors[keyof ApiAreaMatchesUuiddeclinePatchErrors];
+
+export type ApiAreaMatchesUuiddeclinePatchResponses = {
+    /**
+     * AreaMatch resource updated
+     */
+    200: AreaMatchJsonld;
+};
+
+export type ApiAreaMatchesUuiddeclinePatchResponse = ApiAreaMatchesUuiddeclinePatchResponses[keyof ApiAreaMatchesUuiddeclinePatchResponses];
+
+export type ApiAreaMatchesUuidmessagesPostData = {
+    /**
+     * The new AreaMatch resource
+     */
+    body: AreaMatchAreaMatchMessagePost;
+    path: {
+        /**
+         * AreaMatch identifier
+         */
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/area_matches/{uuid}/messages';
+};
+
+export type ApiAreaMatchesUuidmessagesPostErrors = {
+    /**
+     * Invalid input
+     */
+    400: ErrorJsonld;
+    /**
+     * An error occurred
+     */
+    422: ConstraintViolationJsonld;
+};
+
+export type ApiAreaMatchesUuidmessagesPostError = ApiAreaMatchesUuidmessagesPostErrors[keyof ApiAreaMatchesUuidmessagesPostErrors];
+
+export type ApiAreaMatchesUuidmessagesPostResponses = {
+    /**
+     * AreaMatch resource created
+     */
+    201: AreaMatchAreaMatchMessageJsonld;
+};
+
+export type ApiAreaMatchesUuidmessagesPostResponse = ApiAreaMatchesUuidmessagesPostResponses[keyof ApiAreaMatchesUuidmessagesPostResponses];
+
+export type ApiAreaMatchesUuidreadPatchData = {
+    body?: never;
+    path: {
+        /**
+         * AreaMatch identifier
+         */
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/area_matches/{uuid}/read';
+};
+
+export type ApiAreaMatchesUuidreadPatchErrors = {
+    /**
+     * Invalid input
+     */
+    400: ErrorJsonld;
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+    /**
+     * An error occurred
+     */
+    422: ConstraintViolationJsonld;
+};
+
+export type ApiAreaMatchesUuidreadPatchError = ApiAreaMatchesUuidreadPatchErrors[keyof ApiAreaMatchesUuidreadPatchErrors];
+
+export type ApiAreaMatchesUuidreadPatchResponses = {
+    /**
+     * AreaMatch resource updated
+     */
+    200: AreaMatchJsonld;
+};
+
+export type ApiAreaMatchesUuidreadPatchResponse = ApiAreaMatchesUuidreadPatchResponses[keyof ApiAreaMatchesUuidreadPatchResponses];
+
+export type ApiAreaMatchMessagesGetCollectionData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * The collection page number
+         */
+        page?: number;
+        /**
+         * The number of items per page
+         */
+        itemsPerPage?: number;
+        /**
+         * Enable or disable pagination
+         */
+        pagination?: boolean;
+        /**
+         * The contact whose messages to list
+         */
+        match?: string;
+        /**
+         * The contact whose messages to list
+         */
+        'match[]'?: Array<string>;
+    };
+    url: '/api/area_match_messages';
+};
+
+export type ApiAreaMatchMessagesGetCollectionResponses = {
+    /**
+     * AreaMatchMessage.jsonld collection.
+     */
+    200: HydraCollectionBaseSchema & {
+        member: Array<AreaMatchMessageJsonld>;
+    };
+};
+
+export type ApiAreaMatchMessagesGetCollectionResponse = ApiAreaMatchMessagesGetCollectionResponses[keyof ApiAreaMatchMessagesGetCollectionResponses];
+
+export type ApiAreaMatchMessagesUuidGetData = {
+    body?: never;
+    path: {
+        /**
+         * AreaMatchMessage identifier
+         */
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/area_match_messages/{uuid}';
+};
+
+export type ApiAreaMatchMessagesUuidGetErrors = {
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+};
+
+export type ApiAreaMatchMessagesUuidGetError = ApiAreaMatchMessagesUuidGetErrors[keyof ApiAreaMatchMessagesUuidGetErrors];
+
+export type ApiAreaMatchMessagesUuidGetResponses = {
+    /**
+     * AreaMatchMessage resource
+     */
+    200: AreaMatchMessageJsonld;
+};
+
+export type ApiAreaMatchMessagesUuidGetResponse = ApiAreaMatchMessagesUuidGetResponses[keyof ApiAreaMatchMessagesUuidGetResponses];
 
 export type ApiAreaProposalsGetCollectionData = {
     body?: never;

@@ -2,8 +2,10 @@
 
 declare(strict_types=1);
 
+use App\Entity\AreaMatch;
 use App\Entity\AreaProposal;
 use App\Entity\AreaRequest;
+use App\Workflow\AreaMatch\AreaMatchWorkflow;
 use App\Workflow\AreaProposal\AreaProposalWorkflow;
 use App\Workflow\AreaRequest\AreaRequestWorkflow;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
@@ -11,6 +13,43 @@ use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigura
 return static function (ContainerConfigurator $containerConfigurator): void {
     $containerConfigurator->extension('framework', [
         'workflows' => [
+            AreaMatchWorkflow::NAME => [
+                'audit_trail' => [
+                    'enabled' => true,
+                ],
+                'initial_marking' => AreaMatchWorkflow::PLACE_REQUESTED,
+                'marking_store' => [
+                    'property' => 'place',
+                    'type' => 'method',
+                ],
+                'places' => AreaMatchWorkflow::PLACES,
+                'supports' => [
+                    AreaMatch::class,
+                ],
+                'transitions' => [
+                    AreaMatchWorkflow::TRANSITION_ACCEPT => [
+                        'from' => AreaMatchWorkflow::PLACE_REQUESTED,
+                        'to' => AreaMatchWorkflow::PLACE_ACCEPTED,
+                    ],
+                    AreaMatchWorkflow::TRANSITION_DECLINE => [
+                        'from' => AreaMatchWorkflow::PLACE_REQUESTED,
+                        'to' => AreaMatchWorkflow::PLACE_DECLINED,
+                    ],
+                    AreaMatchWorkflow::TRANSITION_CANCEL => [
+                        'from' => AreaMatchWorkflow::ACTIVE_PLACES,
+                        'to' => AreaMatchWorkflow::PLACE_CANCELLED,
+                    ],
+                    AreaMatchWorkflow::TRANSITION_AGREE => [
+                        'from' => AreaMatchWorkflow::PLACE_ACCEPTED,
+                        'to' => AreaMatchWorkflow::PLACE_AGREED,
+                    ],
+                    AreaMatchWorkflow::TRANSITION_EXPIRE => [
+                        'from' => AreaMatchWorkflow::PLACE_REQUESTED,
+                        'to' => AreaMatchWorkflow::PLACE_EXPIRED,
+                    ],
+                ],
+                'type' => 'state_machine',
+            ],
             AreaRequestWorkflow::NAME => [
                 'audit_trail' => [
                     'enabled' => true,

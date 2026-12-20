@@ -386,6 +386,1122 @@
                 }
             }
         },
+        "/api/area_matches": {
+            "get": {
+                "operationId": "api_area_matches_get_collection",
+                "tags": [
+                    "AreaMatch"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "AreaMatch collection",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "type": "object",
+                                    "description": "AreaMatch.jsonld collection.",
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/HydraCollectionBaseSchema"
+                                        },
+                                        {
+                                            "type": "object",
+                                            "required": [
+                                                "member"
+                                            ],
+                                            "properties": {
+                                                "member": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/AreaMatch.jsonld"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "summary": "Retrieves the collection of AreaMatch resources.",
+                "description": "Retrieves the collection of AreaMatch resources.",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "The collection page number",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 1
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "itemsPerPage",
+                        "in": "query",
+                        "description": "The number of items per page",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 30,
+                            "minimum": 0,
+                            "maximum": 30
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "pagination",
+                        "in": "query",
+                        "description": "Enable or disable pagination",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "boolean"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "role",
+                        "in": "query",
+                        "description": "owner: the contacts the user received, on their proposals; requester: those they asked for",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "owner",
+                                "requester"
+                            ]
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "place",
+                        "in": "query",
+                        "description": "Filter by workflow place",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "requested",
+                                "accepted",
+                                "declined",
+                                "cancelled",
+                                "expired",
+                                "agreed"
+                            ]
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "place[]",
+                        "in": "query",
+                        "description": "Filter by workflow place",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "requested",
+                                    "accepted",
+                                    "declined",
+                                    "cancelled",
+                                    "expired",
+                                    "agreed"
+                                ]
+                            }
+                        },
+                        "style": "deepObject",
+                        "explode": true
+                    },
+                    {
+                        "name": "order[createdAt]",
+                        "in": "query",
+                        "description": "AreaMatch order[createdAt]",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "asc",
+                                "desc",
+                                "ASC",
+                                "DESC"
+                            ]
+                        },
+                        "style": "form",
+                        "explode": true
+                    }
+                ]
+            },
+            "post": {
+                "operationId": "api_area_matches_post",
+                "tags": [
+                    "AreaMatch"
+                ],
+                "responses": {
+                    "201": {
+                        "description": "AreaMatch resource created",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AreaMatch.jsonld"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Asks a published AreaProposal's owner for a contact, with the first words they read (10 a day at most).",
+                "description": "Asks a published AreaProposal's owner for a contact, with the first words they read (10 a day at most).",
+                "parameters": [],
+                "requestBody": {
+                    "description": "The new AreaMatch resource",
+                    "content": {
+                        "application/ld+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AreaMatch.AreaMatchPost"
+                            }
+                        }
+                    },
+                    "required": true
+                }
+            }
+        },
+        "/api/area_matches/place_counts": {
+            "get": {
+                "operationId": "api_area_matchesplace_counts_get",
+                "tags": [
+                    "AreaMatch"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "AreaMatch resource",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AreaMatch.Counts.jsonld"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Counts the user's AreaMatches by workflow place, under the role filter of the collection.",
+                "description": "Counts the user's AreaMatches by workflow place, under the role filter of the collection.",
+                "parameters": [
+                    {
+                        "name": "role",
+                        "in": "query",
+                        "description": "owner: the contacts the user received, on their proposals; requester: those they asked for",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "owner",
+                                "requester"
+                            ]
+                        },
+                        "style": "form",
+                        "explode": true
+                    }
+                ]
+            }
+        },
+        "/api/area_matches/{uuid}": {
+            "get": {
+                "operationId": "api_area_matches_uuid_get",
+                "tags": [
+                    "AreaMatch"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "AreaMatch resource",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AreaMatch.jsonld"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Retrieves a AreaMatch resource.",
+                "description": "Retrieves a AreaMatch resource.",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "description": "AreaMatch identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            }
+        },
+        "/api/area_matches/{uuid}/accept": {
+            "patch": {
+                "operationId": "api_area_matches_uuidaccept_patch",
+                "tags": [
+                    "AreaMatch"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "AreaMatch resource updated",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AreaMatch.jsonld"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Accepts the contact: both parties may then write (the proposal's owner only).",
+                "description": "Accepts the contact: both parties may then write (the proposal's owner only).",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "description": "AreaMatch identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            }
+        },
+        "/api/area_matches/{uuid}/agree": {
+            "patch": {
+                "operationId": "api_area_matches_uuidagree_patch",
+                "tags": [
+                    "AreaMatch"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "AreaMatch resource updated",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AreaMatch.jsonld"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Confirms the agreement of an accepted contact, which closes the request it answers (the requester only).",
+                "description": "Confirms the agreement of an accepted contact, which closes the request it answers (the requester only).",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "description": "AreaMatch identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            }
+        },
+        "/api/area_matches/{uuid}/cancel": {
+            "patch": {
+                "operationId": "api_area_matches_uuidcancel_patch",
+                "tags": [
+                    "AreaMatch"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "AreaMatch resource updated",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AreaMatch.jsonld"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Withdraws the contact, requested or accepted (the requester only).",
+                "description": "Withdraws the contact, requested or accepted (the requester only).",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "description": "AreaMatch identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            }
+        },
+        "/api/area_matches/{uuid}/decline": {
+            "patch": {
+                "operationId": "api_area_matches_uuiddecline_patch",
+                "tags": [
+                    "AreaMatch"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "AreaMatch resource updated",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AreaMatch.jsonld"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Declines the contact (the proposal's owner only).",
+                "description": "Declines the contact (the proposal's owner only).",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "description": "AreaMatch identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            }
+        },
+        "/api/area_matches/{uuid}/messages": {
+            "post": {
+                "operationId": "api_area_matches_uuidmessages_post",
+                "tags": [
+                    "AreaMatch"
+                ],
+                "responses": {
+                    "201": {
+                        "description": "AreaMatch resource created",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AreaMatch.AreaMatchMessage.jsonld"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Writes to the other party of an accepted contact (2,000 characters at most).",
+                "description": "Writes to the other party of an accepted contact (2,000 characters at most).",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "description": "AreaMatch identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ],
+                "requestBody": {
+                    "description": "The new AreaMatch resource",
+                    "content": {
+                        "application/ld+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AreaMatch.AreaMatchMessagePost"
+                            }
+                        }
+                    },
+                    "required": true
+                }
+            }
+        },
+        "/api/area_matches/{uuid}/read": {
+            "patch": {
+                "operationId": "api_area_matches_uuidread_patch",
+                "tags": [
+                    "AreaMatch"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "AreaMatch resource updated",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AreaMatch.jsonld"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "422": {
+                        "description": "An error occurred",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConstraintViolation"
+                                }
+                            }
+                        },
+                        "links": {}
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Marks the other party's messages of the contact as read by the user.",
+                "description": "Marks the other party's messages of the contact as read by the user.",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "description": "AreaMatch identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            }
+        },
+        "/api/area_match_messages": {
+            "get": {
+                "operationId": "api_area_match_messages_get_collection",
+                "tags": [
+                    "AreaMatchMessage"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "AreaMatchMessage collection",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "type": "object",
+                                    "description": "AreaMatchMessage.jsonld collection.",
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/components/schemas/HydraCollectionBaseSchema"
+                                        },
+                                        {
+                                            "type": "object",
+                                            "required": [
+                                                "member"
+                                            ],
+                                            "properties": {
+                                                "member": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/AreaMatchMessage.jsonld"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "summary": "Retrieves the collection of AreaMatchMessage resources.",
+                "description": "Retrieves the collection of AreaMatchMessage resources.",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "The collection page number",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 1
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "itemsPerPage",
+                        "in": "query",
+                        "description": "The number of items per page",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 30,
+                            "minimum": 0,
+                            "maximum": 100
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "pagination",
+                        "in": "query",
+                        "description": "Enable or disable pagination",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "boolean"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "match",
+                        "in": "query",
+                        "description": "The contact whose messages to list",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "match[]",
+                        "in": "query",
+                        "description": "The contact whose messages to list",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "format": "uuid"
+                            }
+                        },
+                        "style": "deepObject",
+                        "explode": true
+                    }
+                ]
+            }
+        },
+        "/api/area_match_messages/{uuid}": {
+            "get": {
+                "operationId": "api_area_match_messages_uuid_get",
+                "tags": [
+                    "AreaMatchMessage"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "AreaMatchMessage resource",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AreaMatchMessage.jsonld"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/ld+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error.jsonld"
+                                }
+                            },
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "links": {}
+                    }
+                },
+                "summary": "Retrieves a AreaMatchMessage resource.",
+                "description": "Retrieves a AreaMatchMessage resource.",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "description": "AreaMatchMessage identifier",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            }
+        },
         "/api/area_proposals": {
             "get": {
                 "operationId": "api_area_proposals_get_collection",
@@ -3784,6 +4900,310 @@
                     }
                 ]
             },
+            "AreaMatch.AreaMatchMessage.jsonld": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/HydraItemBaseSchema"
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "matchId": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "content": {
+                                "description": "Plain text: show it as text, never as HTML.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "readAt": {
+                                "description": "When the other party read it.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "date-time"
+                            },
+                            "authorFirstName": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "mine": {
+                                "description": "Whether the user wrote it.",
+                                "type": [
+                                    "boolean",
+                                    "null"
+                                ]
+                            },
+                            "uuid": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "uuid"
+                            },
+                            "createdAt": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "date-time"
+                            }
+                        }
+                    }
+                ],
+                "description": "A contact between a person looking for a space and a published proposal's owner, as either\nparty reads it: nobody else reaches it (AreaMatchPartyExtension: 404). The requester asks with\ntheir first words (POST), the owner accepts or declines, the requester cancels or, once\naccepted, confirms the agreement; one PATCH per transition, 409 when its place does not allow\nit, 404 for the other party. Once accepted, both write to each other (`/messages`).\n\nKeep this the only class mapped from the AreaMatch entity (see AreaProposal's)."
+            },
+            "AreaMatch.AreaMatchMessagePost": {
+                "type": "object",
+                "description": "A contact between a person looking for a space and a published proposal's owner, as either\nparty reads it: nobody else reaches it (AreaMatchPartyExtension: 404). The requester asks with\ntheir first words (POST), the owner accepts or declines, the requester cancels or, once\naccepted, confirms the agreement; one PATCH per transition, 409 when its place does not allow\nit, 404 for the other party. Once accepted, both write to each other (`/messages`).\n\nKeep this the only class mapped from the AreaMatch entity (see AreaProposal's).",
+                "required": [
+                    "content"
+                ],
+                "properties": {
+                    "content": {
+                        "maxLength": 2000,
+                        "default": "",
+                        "type": "string"
+                    }
+                }
+            },
+            "AreaMatch.AreaMatchPost": {
+                "type": "object",
+                "description": "A contact between a person looking for a space and a published proposal's owner, as either\nparty reads it: nobody else reaches it (AreaMatchPartyExtension: 404). The requester asks with\ntheir first words (POST), the owner accepts or declines, the requester cancels or, once\naccepted, confirms the agreement; one PATCH per transition, 409 when its place does not allow\nit, 404 for the other party. Once accepted, both write to each other (`/messages`).\n\nKeep this the only class mapped from the AreaMatch entity (see AreaProposal's).",
+                "required": [
+                    "proposal",
+                    "introduction"
+                ],
+                "properties": {
+                    "proposal": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "uuid"
+                    },
+                    "request": {
+                        "description": "One of the requester's own requests, still open.",
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "uuid"
+                    },
+                    "introduction": {
+                        "minLength": 20,
+                        "maxLength": 1000,
+                        "default": "",
+                        "type": "string"
+                    }
+                }
+            },
+            "AreaMatch.Counts.jsonld": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/HydraItemBaseSchema"
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "counts": {
+                                "description": "The number of items per value of the field. A value no item holds is absent.",
+                                "type": "object",
+                                "additionalProperties": {
+                                    "type": "integer"
+                                }
+                            },
+                            "total": {
+                                "description": "The number of items, whatever their value: the sum of the counts.",
+                                "type": "integer"
+                            }
+                        }
+                    }
+                ],
+                "description": "A contact between a person looking for a space and a published proposal's owner, as either\nparty reads it: nobody else reaches it (AreaMatchPartyExtension: 404). The requester asks with\ntheir first words (POST), the owner accepts or declines, the requester cancels or, once\naccepted, confirms the agreement; one PATCH per transition, 409 when its place does not allow\nit, 404 for the other party. Once accepted, both write to each other (`/messages`).\n\nKeep this the only class mapped from the AreaMatch entity (see AreaProposal's)."
+            },
+            "AreaMatch.jsonld": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/HydraItemBaseSchema"
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "proposalId": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "proposalTitle": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "proposalCity": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "requestId": {
+                                "description": "The requester's request it answers, if any.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "introduction": {
+                                "description": "The requester's first words, visible from the request on.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "respondBy": {
+                                "description": "Unanswered by then, the request expires.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "date-time"
+                            },
+                            "answeredAt": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "date-time"
+                            },
+                            "endedAt": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "date-time"
+                            },
+                            "requesterFirstName": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "ownerFirstName": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "myRole": {
+                                "description": "The user's side of the contact: `owner` (of the proposal) or `requester`.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "unreadMessages": {
+                                "description": "How many of the other party's messages the user has not read.",
+                                "type": [
+                                    "integer",
+                                    "null"
+                                ]
+                            },
+                            "uuid": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "uuid"
+                            },
+                            "createdAt": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "date-time"
+                            },
+                            "place": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            }
+                        }
+                    }
+                ],
+                "description": "A contact between a person looking for a space and a published proposal's owner, as either\nparty reads it: nobody else reaches it (AreaMatchPartyExtension: 404). The requester asks with\ntheir first words (POST), the owner accepts or declines, the requester cancels or, once\naccepted, confirms the agreement; one PATCH per transition, 409 when its place does not allow\nit, 404 for the other party. Once accepted, both write to each other (`/messages`).\n\nKeep this the only class mapped from the AreaMatch entity (see AreaProposal's)."
+            },
+            "AreaMatchMessage.jsonld": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/HydraItemBaseSchema"
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "matchId": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "content": {
+                                "description": "Plain text: show it as text, never as HTML.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "readAt": {
+                                "description": "When the other party read it.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "date-time"
+                            },
+                            "authorFirstName": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "mine": {
+                                "description": "Whether the user wrote it.",
+                                "type": [
+                                    "boolean",
+                                    "null"
+                                ]
+                            },
+                            "uuid": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "uuid"
+                            },
+                            "createdAt": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "date-time"
+                            }
+                        }
+                    }
+                ],
+                "description": "A message of an accepted contact, which its two parties only read (AreaMatchPartyExtension:\n404 for anyone else). Written through `POST /api/area_matches/{uuid}/messages`; a contact's\nmessages are `GET /api/area_match_messages?match=<uuid>`, oldest first, 30 a page.\n\nKeep this the only class mapped from the AreaMatchMessage entity."
+            },
             "AreaProposal.AreaProposalPatch.jsonMergePatch": {
                 "type": "object",
                 "description": "Keep this the only class mapped from the AreaProposal entity: Symfony registers a\nsingle reverse mapping per source class, so property-level #[Map] attributes of a\nsecond DTO would be ignored. Visibility is enforced by AreaVisibilityExtension.",
@@ -5523,6 +6943,14 @@
         {
             "name": "AreaActivity",
             "description": "Resource 'AreaActivity' operations."
+        },
+        {
+            "name": "AreaMatch",
+            "description": "A contact between a person looking for a space and a published proposal's owner, as either\nparty reads it: nobody else reaches it (AreaMatchPartyExtension: 404). The requester asks with\ntheir first words (POST), the owner accepts or declines, the requester cancels or, once\naccepted, confirms the agreement; one PATCH per transition, 409 when its place does not allow\nit, 404 for the other party. Once accepted, both write to each other (`/messages`).\n\nKeep this the only class mapped from the AreaMatch entity (see AreaProposal's)."
+        },
+        {
+            "name": "AreaMatchMessage",
+            "description": "A message of an accepted contact, which its two parties only read (AreaMatchPartyExtension:\n404 for anyone else). Written through `POST /api/area_matches/{uuid}/messages`; a contact's\nmessages are `GET /api/area_match_messages?match=<uuid>`, oldest first, 30 a page.\n\nKeep this the only class mapped from the AreaMatchMessage entity."
         },
         {
             "name": "AreaProposal",
