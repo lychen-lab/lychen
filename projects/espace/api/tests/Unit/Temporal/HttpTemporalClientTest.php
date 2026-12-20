@@ -16,10 +16,10 @@ final class HttpTemporalClientTest extends TestCase
     public function testItStartsAWorkflowWithItsIdsOnTheTaskQueue(): void
     {
         $response = new MockResponse('{"runId":"r","started":true}');
-        $this->client($response)->start('ValidationAreaProposalWorkflow', 'area-proposal/0193', '0193');
+        $this->client($response)->start('ValidationAreaProposalWorkflow', 'area-proposal-0193', '0193');
 
         self::assertSame('POST', $response->getRequestMethod());
-        self::assertSame('http://temporal:7243/api/v1/namespaces/espace-ns/workflows/area-proposal%2F0193', $response->getRequestUrl());
+        self::assertSame('http://temporal:7243/api/v1/namespaces/espace-ns/workflows/area-proposal-0193', $response->getRequestUrl());
         self::assertSame([
             'workflowType' => ['name' => 'ValidationAreaProposalWorkflow'],
             'taskQueue' => ['name' => 'espace'],
@@ -31,9 +31,9 @@ final class HttpTemporalClientTest extends TestCase
     public function testItSignalsAWorkflowWithItsIds(): void
     {
         $response = new MockResponse('{}');
-        $this->client($response)->signal('matching/01', 'areaProposalApproved', '0193');
+        $this->client($response)->signal('matching-01', 'areaProposalApproved', '0193');
 
-        self::assertSame('http://temporal:7243/api/v1/namespaces/espace-ns/workflows/matching%2F01/signal/areaProposalApproved', $response->getRequestUrl());
+        self::assertSame('http://temporal:7243/api/v1/namespaces/espace-ns/workflows/matching-01/signal/areaProposalApproved', $response->getRequestUrl());
         self::assertSame(['input' => ['0193']], json_decode($response->getRequestOptions()['body'], true));
     }
 
@@ -41,14 +41,21 @@ final class HttpTemporalClientTest extends TestCase
     {
         $this->expectException(WorkflowNotFound::class);
 
-        $this->client(new MockResponse('{"code":5}', ['http_code' => 404]))->signal('matching/01', 'areaProposalApproved', '0193');
+        $this->client(new MockResponse('{"code":5}', ['http_code' => 404]))->signal('matching-01', 'areaProposalApproved', '0193');
+    }
+
+    public function testAWorkflowIdHasNoSlash(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+
+        $this->client(new MockResponse('{}'))->start('MatchingWorkflow', 'matching/01', '01');
     }
 
     public function testAnotherAnswerOrNoneMeansTemporalIsUnavailable(): void
     {
         foreach ([new MockResponse('{"code":14}', ['http_code' => 503]), new MockResponse('', ['error' => 'Connection refused'])] as $response) {
             try {
-                $this->client($response)->start('MatchingWorkflow', 'matching/01', '01');
+                $this->client($response)->start('MatchingWorkflow', 'matching-01', '01');
                 self::fail('TemporalUnavailable expected.');
             } catch (TemporalUnavailable) {
                 self::addToAssertionCount(1);

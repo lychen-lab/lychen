@@ -12,8 +12,9 @@ namespace App\Temporal;
 interface TemporalClient
 {
     /**
-     * Starts the workflow $type under the id $workflowId, or does nothing when a
-     * workflow of that id is already running: a retried start starts nothing twice.
+     * Starts the workflow $type under the id $workflowId (which has no `/`), or does
+     * nothing when a workflow of that id is already running: a retried start starts
+     * nothing twice.
      *
      * @throws TemporalUnavailable
      */

@@ -47,6 +47,11 @@ final readonly class HttpTemporalClient implements TemporalClient
 
     private function workflowPath(string $workflowId): string
     {
+        // The HTTP API routes on the path: a `/`, even encoded, makes it a 404.
+        if (str_contains($workflowId, '/')) {
+            throw new \InvalidArgumentException(\sprintf('A workflow id has no "/": "%s".', $workflowId));
+        }
+
         return 'api/v1/namespaces/'.rawurlencode($this->namespace).'/workflows/'.rawurlencode($workflowId);
     }
 
