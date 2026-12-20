@@ -20,8 +20,8 @@
           </h2>
           <div class="flex flex-col items-start gap-2">
             <a
-              :href="LINK.LandProposalForm"
-              target="_blank"
+              :href="links.proposeSpace.href"
+              :target="links.proposeSpace.target"
             >
               <Button size="lg"
                 >{{ t('hero.cta_share') }} <template #icon><IconArrowRight /></template
@@ -45,15 +45,21 @@
     <div class="flex flex-col items-start gap-2 md:flex-row md:items-center">
       <Paragraph>{{ t('search.subtitle') }}</Paragraph>
       <a
-        :href="LINK.LandRequestForm"
-        target="_blank"
+        :href="links.findSpace.href"
+        :target="links.findSpace.target"
       >
         <Button
           >{{ t('search.cta_form') }} <template #icon><IconArrowRight /></template
         ></Button>
       </a>
+      <RouterLink
+        :to="{ name: ROUTE_HOW_IT_WORKS.name }"
+        class="text-sm underline"
+        >{{ t('search.how_it_works') }}</RouterLink
+      >
     </div>
   </Container>
+  <HomeListings />
   <Container class="flex flex-col items-start justify-center gap-8 text-left">
     <h2 class="text-[3rem]/[3rem] lg:text-[5rem]/[5rem]">
       {{ t('cta_bottom.line_1') }}
@@ -64,8 +70,8 @@
       {{ t('cta_bottom.line_3') }}
     </h2>
     <a
-      :href="LINK.LandProposalForm"
-      target="_blank"
+      :href="links.proposeSpace.href"
+      :target="links.proposeSpace.target"
     >
       <Button size="lg"
         >{{ t('cta_bottom.cta_share') }} <template #icon><IconArrowRight /></template
@@ -105,12 +111,15 @@ import IconHeartHandshake from '@lychen/vue-icons/IconHeartHandshake.vue';
 import IconArrowRight from '@lychen/vue-icons/IconArrowRight.vue';
 import { CONFIG } from './i18n';
 import HomeVideo from './HomeVideo.vue';
+import HomeListings from './listings/HomeListings.vue';
 import heroImage from './assets/hero-market-garden.webp';
 import videoThumbnail from './assets/video-gardening-differently.webp';
-import { LINK } from '@lychen/typescript-espace/constants/App';
+import { useAppLinks } from '@/composables/useAppLinks';
 import { useExtendedHead } from '@lychen/vue-unhead/useExtendedHead';
+import { ROUTE_HOW_IT_WORKS } from '@/views/how-it-works';
 
 const { t } = usePrefixedI18n(CONFIG);
+const links = useAppLinks();
 
 useExtendedHead(t, { ogImage: heroImage });
 </script>

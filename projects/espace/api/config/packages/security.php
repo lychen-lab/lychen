@@ -13,6 +13,12 @@ return static function (ContainerConfigurator $containerConfigurator): void {
                 'path' => '^/api/docs',
                 'roles' => 'PUBLIC_ACCESS',
             ],
+            // The public listings (App\Security\PublicRead), read only.
+            [
+                'path' => '^/api/public/',
+                'methods' => ['GET', 'HEAD'],
+                'roles' => 'PUBLIC_ACCESS',
+            ],
             [
                 'path' => '^/api/',
                 'roles' => 'IS_AUTHENTICATED_FULLY',
