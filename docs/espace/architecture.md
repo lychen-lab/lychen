@@ -7,7 +7,8 @@ points here.
 It has two parts. [As built](#as-built) describes the code as it is: read it before changing
 espace. [Target architecture (not implemented)](#target-architecture-not-implemented) is the
 intended design of the validation and matching process, on Temporal and Novu: none of it exists
-yet. Its Minio part, the proposals' photos, is built (see [Photos](#api-exposure-espace-api)).
+yet. Its Minio part, the proposals' photos, is built (see [Photos](#api-exposure-espace-api)), and
+so is the lifecycle of a contact, as a Symfony workflow (see [Contacts](#contacts)).
 
 ## As built
 
@@ -116,6 +117,48 @@ own Symfony workflow, with the same shape:
   will call it as it is, then persist. Temporal does not orchestrate the validation yet: until
   it does, the transitions above are the whole process.
 
+### Contacts
+
+A person looking for a space asks a published proposal's owner for a contact (B4): the
+`AreaMatch` entity, its lifecycle the `area_match_lifecycle` state machine
+(`AreaMatchWorkflow`), stored in the database. It is the pair that the target's
+`MatchLifecycleWorkflow` will drive ([target architecture](#4-matchlifecycleworkflow)): Temporal
+does not run it yet, the API's operations do.
+
+| Place       | Reached by                          | Who                                  |
+| ----------- | ----------------------------------- | ------------------------------------ |
+| `requested` | `POST /api/area_matches`            | the requester                        |
+| `accepted`  | `PATCH …/{uuid}/accept`             | the proposal's owner                 |
+| `declined`  | `PATCH …/{uuid}/decline`            | the proposal's owner                 |
+| `cancelled` | `PATCH …/{uuid}/cancel`             | the requester, requested or accepted |
+| `agreed`    | `PATCH …/{uuid}/agree`              | the requester, once accepted         |
+| `expired`   | `app:area-matches:expire` (command) | nobody: unanswered past `respondBy`  |
+
+- **The request**: `{proposal, request?, introduction}`, the proposal published and someone
+  else's, the request (optional) one of the requester's own still open, the introduction 20 to
+  1,000 characters, which the owner reads before answering (422 otherwise). One contact at a
+  time per proposal and requester: 409 while one is `requested` or `accepted` (a partial unique
+  index holds it against two requests at once). 10 requests a day at most per person (429,
+  `CreateAreaMatchProcessor::DAILY_LIMIT`, counted in the database).
+- **Its two parties only** read a contact and its messages: `AreaMatchPartyExtension` restricts
+  them in SQL, 404 for anyone else, and each transition to its side (the operation's `party`
+  option: the requester gets a 404 on `accept`, the owner on `agree`). A transition its place
+  does not allow is a 409 (`WorkflowTransitionProcessor`). `GET /api/area_matches` lists the
+  user's, `?role=owner` those on their proposals, `?role=requester` those they asked for,
+  `?place=`, and `/place_counts` counts them. Each gives the proposal's id, title and city, both
+  parties' first names, the latest message (`lastMessage`, 140 characters, and `lastMessageAt`), the user's `myRole` and their `unreadMessages`.
+- **The conversation** opens once the owner accepts, and stays open after the agreement:
+  `POST /api/area_matches/{uuid}/messages` (`{content}`, 2,000 characters, plain text; 409 in any
+  other place), `GET /api/area_match_messages?match=<uuid>` (oldest first, `order[createdAt]=desc` the newest, by date then id; 30 a page; `mine`
+  says who wrote each), `PATCH /api/area_matches/{uuid}/read` marks the other party's read.
+- **The rules live in the domain**: `AreaMatchLifecycleSubscriber` binds them to the workflow's
+  events, so that they hold whoever applies a transition. A request past its `respondBy` (14
+  days, `AreaMatchLifecycle::RESPONSE_DELAY`) can no longer be answered, an answer dates
+  `answeredAt` and an end `endedAt`, and the agreement archives the request it answers.
+  `AreaMatchLifecycle` (`request`, `apply`, `expire`) is the entry point of code that is not an
+  API operation: the activities of `MatchLifecycleWorkflow` will call it as it is. Until then,
+  schedule `app:area-matches:expire` hourly; no notification is sent (Novu, B5).
+
 ### Real-time updates
 
 The API pushes data changes to open screens through the monorepo's central Mercure hub,
@@ -132,11 +175,19 @@ on the `espace` tenant — see [deployment.md](../deployment.md#central-mercure-
 - **Mercure 1.0 protocol end to end:** OAuth 2.0 access tokens (`iss`
   `urn:lychen:espace-api`, `aud` the hub's public URL), `match` / `match_urlpattern`
   selectors, and the token in an `Authorization` header, never in the URL.
+- **Contacts reach their two parties only**: `AreaMatchMercureListener` publishes a contact on
+  its IRI and a message on `<contact IRI>/messages`, both also on each party's own topic,
+  `/api/people/{userIdentifier}/area_matches` (`AreaMatchTopics`), which the user's token
+  grants them alone (an `exact` selector next to the proposals' pattern). An update leaves out
+  what depends on who reads it (`myRole`, `unreadMessages`, a message's `mine`): refetch for
+  those.
 - **Front:** `useEspaceMercure(matchers, onUpdate)` in `libs/vue/espace-api`, behind the
   endpoint composables: `useGetAreaProposal(uuid, { live: true })` and
   `useGetAreaProposals(filters, { live: true })` keep their cache in step with it.
 - **The rejection reason is never published**: every signed-in user may subscribe to the
-  proposals' topics, so an update carries the proposal without its `rejectionReason`. A
+  proposals' topics, so an update carries the proposal without its `rejectionReason`, nor its
+  `mine` (whether the user proposed it, which a GET gives: the app offers to contact the owner of
+  someone else's only). A
   screen that sees its own proposal come back to `draft` reads the reason with a `GET`.
 - **Not a notification channel.** Mercure mirrors data to screens that are open. espace
   sends no notification yet: the target design sends them from Temporal activities, through
@@ -213,6 +264,10 @@ Dokploy
 - **Role**: notifies both parties, manages response deadlines, orchestrates mutual acceptance
 - **Ends (success)**: both parties agree → creates the agreement + closes the `AreaRequest`
 - **Ends (failure)**: timeout or refusal → terminates silently
+- **Built so far**: the pair's state, the `AreaMatch` entity and its Symfony workflow
+  ([Contacts](#contacts)): its activities apply its transitions through `AreaMatchLifecycle`,
+  its timer replaces `app:area-matches:expire`. A contact also exists without a request (the
+  requester asks from a proposal): the workflow then has no `AreaRequest` to close.
 
 ### Temporal conventions — non-negotiable
 

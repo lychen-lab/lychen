@@ -29,6 +29,15 @@ class AreaProposalTest extends AbstractApiTestCase
             ->assertJsonMatches('place', AreaProposalWorkflow::PLACE_PUBLISHED);
     }
 
+    public function testAProposalSaysWhetherItIsTheUsersOwn(): void
+    {
+        $proposal = AreaProposalFactory::createOne(['place' => AreaProposalWorkflow::PLACE_PUBLISHED, 'proposer' => PersonFactory::createOne()]);
+        $iri = '/api/area_proposals/'.$proposal->getUuid();
+
+        $this->browser()->actingAs($proposal->getProposer())->get($iri)->assertJsonMatches('mine', true);
+        $this->browser()->actingAs(PersonFactory::createOne())->get($iri)->assertJsonMatches('mine', false);
+    }
+
     public function testGetArchivedProposalExposesArchivedAt(): void
     {
         $proposer = PersonFactory::createOne();

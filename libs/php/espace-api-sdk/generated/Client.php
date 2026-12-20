@@ -76,6 +76,186 @@ class Client extends \Lychen\EspaceApiSdk\Generated\Runtime\Client\Client
         return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaActivitiesUuidPatch($uuid, $requestBody, $accept));
     }
     /**
+     * Retrieves the collection of AreaMatch resources.
+     * @param array{
+     *    "page"?: int, //The collection page number
+     *    "itemsPerPage"?: int, //The number of items per page
+     *    "pagination"?: bool, //Enable or disable pagination
+     *    "role"?: string, //owner: the contacts the user received, on their proposals; requester: those they asked for
+     *    "place"?: string|array, //Filter by workflow place
+     *    "order[createdAt]"?: string, //AreaMatch order[createdAt]
+     * } $queryParameters
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\ApiAreaMatchesGetResponse200
+     */
+    public function apiAreaMatchesGetCollection(array $queryParameters = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaMatchesGetCollection($queryParameters));
+    }
+    /**
+     * Asks a published AreaProposal's owner for a contact, with the first words they read (10 a day at most).
+     * @param \Lychen\EspaceApiSdk\Generated\Model\AreaMatchAreaMatchPost $requestBody
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaMatchesPostBadRequestException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaMatchesPostUnprocessableEntityException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaMatchJsonld
+     */
+    public function apiAreaMatchesPost(\Lychen\EspaceApiSdk\Generated\Model\AreaMatchAreaMatchPost $requestBody, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaMatchesPost($requestBody, $accept));
+    }
+    /**
+     * Counts the user's AreaMatches by workflow place, under the role filter of the collection.
+     * @param array{
+     *    "role"?: string, //owner: the contacts the user received, on their proposals; requester: those they asked for
+     * } $queryParameters
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaMatchesplaceCountsGetNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaMatchCountsJsonld
+     */
+    public function apiAreaMatchesplaceCountsGet(array $queryParameters = [], array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaMatchesplaceCountsGet($queryParameters, $accept));
+    }
+    /**
+     * Retrieves a AreaMatch resource.
+     * @param string $uuid AreaMatch identifier
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaMatchesUuidGetNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaMatchJsonld
+     */
+    public function apiAreaMatchesUuidGet(string $uuid, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaMatchesUuidGet($uuid, $accept));
+    }
+    /**
+     * Accepts the contact: both parties may then write (the proposal's owner only).
+     * @param string $uuid AreaMatch identifier
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaMatchesUuidacceptPatchBadRequestException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaMatchesUuidacceptPatchUnprocessableEntityException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaMatchesUuidacceptPatchNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaMatchJsonld
+     */
+    public function apiAreaMatchesUuidacceptPatch(string $uuid, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaMatchesUuidacceptPatch($uuid, $accept));
+    }
+    /**
+     * Confirms the agreement of an accepted contact, which closes the request it answers (the requester only).
+     * @param string $uuid AreaMatch identifier
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaMatchesUuidagreePatchBadRequestException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaMatchesUuidagreePatchUnprocessableEntityException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaMatchesUuidagreePatchNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaMatchJsonld
+     */
+    public function apiAreaMatchesUuidagreePatch(string $uuid, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaMatchesUuidagreePatch($uuid, $accept));
+    }
+    /**
+     * Withdraws the contact, requested or accepted (the requester only).
+     * @param string $uuid AreaMatch identifier
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaMatchesUuidcancelPatchBadRequestException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaMatchesUuidcancelPatchUnprocessableEntityException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaMatchesUuidcancelPatchNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaMatchJsonld
+     */
+    public function apiAreaMatchesUuidcancelPatch(string $uuid, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaMatchesUuidcancelPatch($uuid, $accept));
+    }
+    /**
+     * Declines the contact (the proposal's owner only).
+     * @param string $uuid AreaMatch identifier
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaMatchesUuiddeclinePatchBadRequestException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaMatchesUuiddeclinePatchUnprocessableEntityException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaMatchesUuiddeclinePatchNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaMatchJsonld
+     */
+    public function apiAreaMatchesUuiddeclinePatch(string $uuid, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaMatchesUuiddeclinePatch($uuid, $accept));
+    }
+    /**
+     * Writes to the other party of an accepted contact (2,000 characters at most).
+     * @param string $uuid AreaMatch identifier
+     * @param \Lychen\EspaceApiSdk\Generated\Model\AreaMatchAreaMatchMessagePost $requestBody
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaMatchesUuidmessagesPostBadRequestException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaMatchesUuidmessagesPostUnprocessableEntityException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaMatchAreaMatchMessageJsonld
+     */
+    public function apiAreaMatchesUuidmessagesPost(string $uuid, \Lychen\EspaceApiSdk\Generated\Model\AreaMatchAreaMatchMessagePost $requestBody, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaMatchesUuidmessagesPost($uuid, $requestBody, $accept));
+    }
+    /**
+     * Marks the other party's messages of the contact as read by the user.
+     * @param string $uuid AreaMatch identifier
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaMatchesUuidreadPatchBadRequestException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaMatchesUuidreadPatchUnprocessableEntityException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaMatchesUuidreadPatchNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaMatchJsonld
+     */
+    public function apiAreaMatchesUuidreadPatch(string $uuid, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaMatchesUuidreadPatch($uuid, $accept));
+    }
+    /**
+     * Retrieves the collection of AreaMatchMessage resources.
+     * @param array{
+     *    "page"?: int, //The collection page number
+     *    "itemsPerPage"?: int, //The number of items per page
+     *    "pagination"?: bool, //Enable or disable pagination
+     *    "match"?: string|array, //The contact whose messages to list
+     *    "order[createdAt]"?: string, //desc: the newest first, for a conversation that loads its older messages page after page
+     * } $queryParameters
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\ApiAreaMatchMessagesGetResponse200
+     */
+    public function apiAreaMatchMessagesGetCollection(array $queryParameters = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaMatchMessagesGetCollection($queryParameters));
+    }
+    /**
+     * Retrieves a AreaMatchMessage resource.
+     * @param string $uuid AreaMatchMessage identifier
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\ApiAreaMatchMessagesUuidGetNotFoundException
+     * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\EspaceApiSdk\Generated\Model\AreaMatchMessageJsonld
+     */
+    public function apiAreaMatchMessagesUuidGet(string $uuid, array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\EspaceApiSdk\Generated\Endpoint\ApiAreaMatchMessagesUuidGet($uuid, $accept));
+    }
+    /**
      * Retrieves the collection of AreaProposal resources.
      * @param array{
      *    "page"?: int, //The collection page number

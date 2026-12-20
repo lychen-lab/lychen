@@ -36,9 +36,12 @@ final readonly class ResourceUpdatePublisher
     }
 
     /**
-     * Publishes a created or updated resource, serialized as `GET` on its IRI returns it.
+     * Publishes a created or updated resource, serialized as `GET` on its IRI returns it, on its
+     * IRI and these other topics.
+     *
+     * @param list<string> $topics
      */
-    public function publish(object $resource): void
+    public function publish(object $resource, array $topics = []): void
     {
         // The app uses this payload in place of a GET, so serialize it the way API Platform
         // serializes one: with the item operation's context, plus the default its request
@@ -52,7 +55,7 @@ final readonly class ResourceUpdatePublisher
 
         $iri = $this->iriConverter->getIriFromResource($resource, UrlGeneratorInterface::ABS_PATH, $operation);
 
-        $this->send(new Update($iri, $this->serializer->serialize($resource, 'jsonld', $context), private: true));
+        $this->send(new Update([$iri, ...$topics], $this->serializer->serialize($resource, 'jsonld', $context), private: true));
     }
 
     /**

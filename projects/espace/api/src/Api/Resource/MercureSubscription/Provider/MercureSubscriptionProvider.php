@@ -5,10 +5,13 @@ namespace App\Api\Resource\MercureSubscription\Provider;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
 use App\Api\Resource\MercureSubscription\MercureSubscription;
+use App\Entity\Person;
+use App\Mercure\AreaMatchTopics;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Mercure\HubInterface;
 use Symfony\Component\Mercure\Jwt\Grant;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
+use Symfony\Component\Security\Core\User\UserInterface;
 
 /**
  * @implements ProviderInterface<MercureSubscription>
@@ -44,11 +47,27 @@ final readonly class MercureSubscriptionProvider implements ProviderInterface
 
         return new MercureSubscription(
             hubUrl: $this->hub->getPublicUrl(),
-            token: $tokenFactory->create([new Grant([Grant::ACTION_SUBSCRIBE], self::TOPICS)], [
+            token: $tokenFactory->create([new Grant([Grant::ACTION_SUBSCRIBE], $this->topicsOf($user))], [
                 'exp' => new \DateTimeImmutable(self::TOKEN_LIFETIME),
                 // RFC 9068: a token issued on behalf of a user names that user as its subject.
                 'sub' => $user->getUserIdentifier(),
             ]),
         );
+    }
+
+    /**
+     * TOPICS, and the user's own private one: their contacts (AreaMatchTopics), whose updates
+     * also carry the contact's IRI, which they may then follow too.
+     *
+     * @return array<string, list<string>>
+     */
+    private function topicsOf(UserInterface $user): array
+    {
+        $topics = self::TOPICS;
+        if ($user instanceof Person) {
+            $topics['exact'] = [AreaMatchTopics::forPerson($user)];
+        }
+
+        return $topics;
     }
 }

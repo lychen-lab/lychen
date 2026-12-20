@@ -63,6 +63,8 @@ final class AreaProposalMercureListener implements ResetInterface
             // The hub delivers a proposal's updates to every signed-in subscriber, whereas
             // the rejection reason is for the proposer alone: they read it with a GET.
             $resource->rejectionReason = null;
+            // Whose it is depends on who reads it: here, the user who made the change.
+            $resource->mine = null;
 
             $this->publisher->publish($resource);
         }
