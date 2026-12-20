@@ -117,6 +117,13 @@ class AreaMatchTest extends AbstractApiTestCase
             ->assertJsonMatches('member[0].authorFirstName', 'Camille')
             ->assertJsonMatches('member[0].readAt', null);
         $this->browser()->actingAs($requester)->patch($iri.'/read')->assertStatus(200)->assertJsonMatches('unreadMessages', 0);
+        $this->write($requester, $iri, str_repeat('Merci ! ', 30))->assertStatus(201);
+        $this->browser()->actingAs($owner)->get('/api/area_matches')
+            ->assertJsonMatches('member[0].lastMessage', rtrim(mb_substr(str_repeat('Merci ! ', 30), 0, 139)).'…')
+            ->assertJsonMatches('member[0].lastMessageAt != null', true);
+        $this->browser()->actingAs($owner)->get('/api/area_match_messages?order[createdAt]=desc&match='.$uuid)
+            ->assertJsonMatches('member[0].mine', false)
+            ->assertJsonMatches('member[1].content', 'Oui, venez samedi !');
         $this->browser()->actingAs($owner)->get('/api/area_match_messages?match='.$uuid)->assertJsonMatches('member[0].readAt != null', true);
 
         $this->browser()->actingAs($requester)->patch($iri.'/agree')
@@ -227,7 +234,7 @@ class AreaMatchTest extends AbstractApiTestCase
         self::assertCount(6, $matches);
         foreach ($matches as $match) {
             self::assertFalse($match->isOwner($match->getRequester()), 'Nobody asks their own proposal for a contact.');
-            self::assertSame($match->isConversationOpen() ? 3 : 0, $match->getMessages()->count());
+            self::assertCount($match->isConversationOpen() ? 3 : 0, $match->getMessages());
         }
     }
 

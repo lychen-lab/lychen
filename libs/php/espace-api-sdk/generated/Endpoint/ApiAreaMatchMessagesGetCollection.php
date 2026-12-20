@@ -11,6 +11,7 @@ class ApiAreaMatchMessagesGetCollection extends \Lychen\EspaceApiSdk\Generated\R
      *    "itemsPerPage"?: int, //The number of items per page
      *    "pagination"?: bool, //Enable or disable pagination
      *    "match"?: string|array, //The contact whose messages to list
+     *    "order[createdAt]"?: string, //desc: the newest first, for a conversation that loads its older messages page after page
      * } $queryParameters
      */
     public function __construct(array $queryParameters = [])
@@ -37,18 +38,19 @@ class ApiAreaMatchMessagesGetCollection extends \Lychen\EspaceApiSdk\Generated\R
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
         $optionsResolver = parent::getQueryOptionsResolver();
-        $optionsResolver->setDefined(['page', 'itemsPerPage', 'pagination', 'match']);
+        $optionsResolver->setDefined(['page', 'itemsPerPage', 'pagination', 'match', 'order[createdAt]']);
         $optionsResolver->setRequired([]);
         $optionsResolver->setDefaults([]);
         $optionsResolver->addAllowedTypes('page', ['int']);
         $optionsResolver->addAllowedTypes('itemsPerPage', ['int']);
         $optionsResolver->addAllowedTypes('pagination', ['bool']);
         $optionsResolver->addAllowedTypes('match', ['string', 'array']);
+        $optionsResolver->addAllowedTypes('order[createdAt]', ['string']);
         return $optionsResolver;
     }
     protected function getQueryStyles(): array
     {
-        return ['page' => ['style' => 'form', 'explode' => true], 'itemsPerPage' => ['style' => 'form', 'explode' => true], 'pagination' => ['style' => 'form', 'explode' => true], 'match' => ['style' => 'deepObject', 'explode' => true]];
+        return ['page' => ['style' => 'form', 'explode' => true], 'itemsPerPage' => ['style' => 'form', 'explode' => true], 'pagination' => ['style' => 'form', 'explode' => true], 'match' => ['style' => 'deepObject', 'explode' => true], 'order[createdAt]' => ['style' => 'form', 'explode' => true]];
     }
     /**
      * {@inheritdoc}

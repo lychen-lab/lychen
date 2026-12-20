@@ -157,10 +157,10 @@ Temporal ne la fait pas encore tourner, les opérations de l'API si.
   (`WorkflowTransitionProcessor`). `GET /api/area_matches` liste celles de l'utilisateur,
   `?role=owner` celles reçues sur ses propositions, `?role=requester` celles qu'il a demandées,
   `?place=`, et `/place_counts` les compte. Chacune donne l'id, le titre et la ville de la
-  proposition, le prénom des deux parties, le `myRole` de l'utilisateur et ses `unreadMessages`.
+  proposition, le prénom des deux parties, le dernier message (`lastMessage`, 140 caractères, et `lastMessageAt`), le `myRole` de l'utilisateur et ses `unreadMessages`.
 - **La conversation** s'ouvre quand le propriétaire accepte, et reste ouverte après l'accord :
   `POST /api/area_matches/{uuid}/messages` (`{content}`, 2 000 caractères, texte brut ; 409 dans
-  toute autre place), `GET /api/area_match_messages?match=<uuid>` (du plus ancien, 30 par page ;
+  toute autre place), `GET /api/area_match_messages?match=<uuid>` (du plus ancien, `order[createdAt]=desc` du plus récent, par date puis id ; 30 par page ;
   `mine` dit qui a écrit chacun), `PATCH /api/area_matches/{uuid}/read` marque lus ceux de
   l'autre partie.
 - **Les règles vivent dans le domaine** : `AreaMatchLifecycleSubscriber` les lie aux événements

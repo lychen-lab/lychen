@@ -232,6 +232,7 @@ class Client extends \Lychen\EspaceApiSdk\Generated\Runtime\Client\Client
      *    "itemsPerPage"?: int, //The number of items per page
      *    "pagination"?: bool, //Enable or disable pagination
      *    "match"?: string|array, //The contact whose messages to list
+     *    "order[createdAt]"?: string, //desc: the newest first, for a conversation that loads its older messages page after page
      * } $queryParameters
      * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
      *

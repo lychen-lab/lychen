@@ -135,6 +135,11 @@ export type AreaMatchJsonld = HydraItemBaseSchema & {
     requesterFirstName?: string | null;
     ownerFirstName?: string | null;
     /**
+     * The latest message of the conversation, up to 140 characters: a list's preview.
+     */
+    lastMessage?: string | null;
+    lastMessageAt?: string | null;
+    /**
      * The user's side of the contact: `owner` (of the proposal) or `requester`.
      */
     myRole?: string | null;
@@ -150,7 +155,8 @@ export type AreaMatchJsonld = HydraItemBaseSchema & {
 /**
  * A message of an accepted contact, which its two parties only read (AreaMatchPartyExtension:
  * 404 for anyone else). Written through `POST /api/area_matches/{uuid}/messages`; a contact's
- * messages are `GET /api/area_match_messages?match=<uuid>`, oldest first, 30 a page.
+ * messages are `GET /api/area_match_messages?match=<uuid>`, oldest first (`order[createdAt]=desc`:
+ * newest first), 30 a page.
  *
  * Keep this the only class mapped from the AreaMatchMessage entity.
  */
@@ -1376,6 +1382,10 @@ export type ApiAreaMatchMessagesGetCollectionData = {
          * The contact whose messages to list
          */
         'match[]'?: Array<string>;
+        /**
+         * desc: the newest first, for a conversation that loads its older messages page after page
+         */
+        'order[createdAt]'?: 'asc' | 'desc';
     };
     url: '/api/area_match_messages';
 };

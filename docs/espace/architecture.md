@@ -146,10 +146,10 @@ does not run it yet, the API's operations do.
   does not allow is a 409 (`WorkflowTransitionProcessor`). `GET /api/area_matches` lists the
   user's, `?role=owner` those on their proposals, `?role=requester` those they asked for,
   `?place=`, and `/place_counts` counts them. Each gives the proposal's id, title and city, both
-  parties' first names, the user's `myRole` and their `unreadMessages`.
+  parties' first names, the latest message (`lastMessage`, 140 characters, and `lastMessageAt`), the user's `myRole` and their `unreadMessages`.
 - **The conversation** opens once the owner accepts, and stays open after the agreement:
   `POST /api/area_matches/{uuid}/messages` (`{content}`, 2,000 characters, plain text; 409 in any
-  other place), `GET /api/area_match_messages?match=<uuid>` (oldest first, 30 a page; `mine`
+  other place), `GET /api/area_match_messages?match=<uuid>` (oldest first, `order[createdAt]=desc` the newest, by date then id; 30 a page; `mine`
   says who wrote each), `PATCH /api/area_matches/{uuid}/read` marks the other party's read.
 - **The rules live in the domain**: `AreaMatchLifecycleSubscriber` binds them to the workflow's
   events, so that they hold whoever applies a transition. A request past its `respondBy` (14
