@@ -1,4 +1,4 @@
-# Backend (Symfony 8.1 + API Platform 5.0 + PHP 8.5)
+# Backend (Symfony 8.2 + API Platform 5.0 + PHP 8.5)
 
 - API Platform auto-generates REST APIs from Doctrine entities
 - Each API's OpenAPI spec generates its TypeScript SDK (`libs/typescript/<api>-api-sdk`, see [API
