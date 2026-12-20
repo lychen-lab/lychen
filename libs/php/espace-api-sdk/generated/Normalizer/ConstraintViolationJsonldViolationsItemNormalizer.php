@@ -29,12 +29,15 @@ class ConstraintViolationJsonldViolationsItemNormalizer implements DenormalizerI
     {
         $object = new \Lychen\EspaceApiSdk\Generated\Model\ConstraintViolationJsonldViolationsItem();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Lychen\EspaceApiSdk\Generated\Model\ConstraintViolationJsonldViolationsItem::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('propertyPath', $data)) {
@@ -71,7 +74,13 @@ class ConstraintViolationJsonldViolationsItemNormalizer implements DenormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('propertyPath', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Lychen\EspaceApiSdk\Generated\Model\ConstraintViolationJsonldViolationsItem::class, 'propertyPath');
+        }
         $dataArray['propertyPath'] = $data->propertyPath;
+        if (!array_key_exists('message', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Lychen\EspaceApiSdk\Generated\Model\ConstraintViolationJsonldViolationsItem::class, 'message');
+        }
         $dataArray['message'] = $data->message;
         if (array_key_exists('code', get_object_vars($data)) && null !== ($data->code ?? null)) {
             $dataArray['code'] = $data->code;

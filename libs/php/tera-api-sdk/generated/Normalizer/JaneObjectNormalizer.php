@@ -48,6 +48,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \Lychen\TeraApiSdk\Generated\Model\HydraItemBaseSchema::class => \Lychen\TeraApiSdk\Generated\Normalizer\HydraItemBaseSchemaNormalizer::class,
         
+        \Lychen\TeraApiSdk\Generated\Model\HydraItemBaseSchemaContextOneOf1::class => \Lychen\TeraApiSdk\Generated\Normalizer\HydraItemBaseSchemaContextOneOf1Normalizer::class,
+        
         \Lychen\TeraApiSdk\Generated\Model\LandLandPatchJsonMergePatch::class => \Lychen\TeraApiSdk\Generated\Normalizer\LandLandPatchJsonMergePatchNormalizer::class,
         
         \Lychen\TeraApiSdk\Generated\Model\LandLandPost::class => \Lychen\TeraApiSdk\Generated\Normalizer\LandLandPostNormalizer::class,
@@ -198,6 +200,16 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \Jane\Component\JsonSchemaRuntime\Reference::class => \Lychen\TeraApiSdk\Generated\Runtime\Normalizer\ReferenceNormalizer::class,
     ], $normalizersCache = [];
+    public function setNormalizer(NormalizerInterface $normalizer): void
+    {
+        $this->normalizer = $normalizer;
+        $this->normalizersCache = [];
+    }
+    public function setDenormalizer(DenormalizerInterface $denormalizer): void
+    {
+        $this->denormalizer = $denormalizer;
+        $this->normalizersCache = [];
+    }
     public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return array_key_exists($type, $this->normalizers);
@@ -240,6 +252,7 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \Lychen\TeraApiSdk\Generated\Normalizer\HydraCollectionBaseSchemaNoPaginationSearchNormalizer::class => new \Lychen\TeraApiSdk\Generated\Normalizer\HydraCollectionBaseSchemaNoPaginationSearchNormalizer(),
             \Lychen\TeraApiSdk\Generated\Normalizer\HydraCollectionBaseSchemaNoPaginationSearchMappingItemNormalizer::class => new \Lychen\TeraApiSdk\Generated\Normalizer\HydraCollectionBaseSchemaNoPaginationSearchMappingItemNormalizer(),
             \Lychen\TeraApiSdk\Generated\Normalizer\HydraItemBaseSchemaNormalizer::class => new \Lychen\TeraApiSdk\Generated\Normalizer\HydraItemBaseSchemaNormalizer(),
+            \Lychen\TeraApiSdk\Generated\Normalizer\HydraItemBaseSchemaContextOneOf1Normalizer::class => new \Lychen\TeraApiSdk\Generated\Normalizer\HydraItemBaseSchemaContextOneOf1Normalizer(),
             \Lychen\TeraApiSdk\Generated\Normalizer\LandLandPatchJsonMergePatchNormalizer::class => new \Lychen\TeraApiSdk\Generated\Normalizer\LandLandPatchJsonMergePatchNormalizer(),
             \Lychen\TeraApiSdk\Generated\Normalizer\LandLandPostNormalizer::class => new \Lychen\TeraApiSdk\Generated\Normalizer\LandLandPostNormalizer(),
             \Lychen\TeraApiSdk\Generated\Normalizer\LandJsonldNormalizer::class => new \Lychen\TeraApiSdk\Generated\Normalizer\LandJsonldNormalizer(),

@@ -8,7 +8,7 @@ class CultivationJsonldCultivationCollection implements AdditionalPropertiesInte
 {
     use AdditionalAndPatternProperties;
     /**
-     * @var mixed
+     * @var string|HydraItemBaseSchemaContextOneOf1
      */
     public $context;
     /**

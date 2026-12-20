@@ -10,15 +10,11 @@ class ApiAreaRequestsGetCollection extends \Lychen\EspaceApiSdk\Generated\Runtim
      *    "page"?: int, //The collection page number
      *    "itemsPerPage"?: int, //The number of items per page
      *    "pagination"?: bool, //Enable or disable pagination
-     *    "place"?: string, //Filter by workflow place
-     *    "place[]"?: array, //Filter by workflow place
+     *    "place"?: string|array, //Filter by workflow place
      *    "mine"?: bool, //true: only the current user's own, whatever their place
-     *    "activity"?: string, //Filter by activity code
-     *    "activity[]"?: array, //Filter by activity code
-     *    "city"?: string, //Filter by city (partial, case-insensitive)
-     *    "city[]"?: array, //Filter by city (partial, case-insensitive)
-     *    "order[createdAt]"?: string, //AreaRequest order[createdAt]
-     *    "order[createdAt][]"?: array, //AreaRequest order[createdAt]
+     *    "activity"?: string|array, //Filter by activity code
+     *    "city"?: string|array, //Filter by city (partial, case-insensitive)
+     *    "order[createdAt]"?: string|array, //AreaRequest order[createdAt]
      * } $queryParameters
      */
     public function __construct(array $queryParameters = [])
@@ -51,15 +47,11 @@ class ApiAreaRequestsGetCollection extends \Lychen\EspaceApiSdk\Generated\Runtim
         $optionsResolver->addAllowedTypes('page', ['int']);
         $optionsResolver->addAllowedTypes('itemsPerPage', ['int']);
         $optionsResolver->addAllowedTypes('pagination', ['bool']);
-        $optionsResolver->addAllowedTypes('place', ['string']);
-        $optionsResolver->addAllowedTypes('place', ['array']);
+        $optionsResolver->addAllowedTypes('place', ['string', 'array']);
         $optionsResolver->addAllowedTypes('mine', ['bool']);
-        $optionsResolver->addAllowedTypes('activity', ['string']);
-        $optionsResolver->addAllowedTypes('activity', ['array']);
-        $optionsResolver->addAllowedTypes('city', ['string']);
-        $optionsResolver->addAllowedTypes('city', ['array']);
-        $optionsResolver->addAllowedTypes('order[createdAt]', ['string']);
-        $optionsResolver->addAllowedTypes('order[createdAt]', ['array']);
+        $optionsResolver->addAllowedTypes('activity', ['string', 'array']);
+        $optionsResolver->addAllowedTypes('city', ['string', 'array']);
+        $optionsResolver->addAllowedTypes('order[createdAt]', ['string', 'array']);
         return $optionsResolver;
     }
     protected function getQueryStyles(): array
@@ -78,13 +70,13 @@ class ApiAreaRequestsGetCollection extends \Lychen\EspaceApiSdk\Generated\Runtim
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/ld+json') !== false)) {
-            return $serializer->deserialize($body, 'Lychen\EspaceApiSdk\Generated\Model\ApiAreaRequestsGetResponse200', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Lychen\EspaceApiSdk\Generated\Model\ApiAreaRequestsGetResponse200', 'json');
         }
         throw new \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['apiKey'];
+        return [['apiKey']];
     }
     public function getFetchMode(): string
     {

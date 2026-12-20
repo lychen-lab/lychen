@@ -31,14 +31,20 @@ class AddressJsonldNormalizer implements DenormalizerInterface, NormalizerInterf
         if (null === $data || false === \is_array($data)) {
             return $object;
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('@context', $data)) {
-            $object->context = $data['@context'];
+            $value = $data['@context'];
+            if (is_string($data['@context'])) {
+                $value = $data['@context'];
+            } elseif (is_array($data['@context']) and \array_key_exists('@vocab', $data['@context']) and (\array_key_exists('hydra', $data['@context']) and $data['@context']['hydra'] == 'http://www.w3.org/ns/hydra/core#')) {
+                $value = $this->denormalizer->denormalize($data['@context'], \Lychen\TeraApiSdk\Generated\Model\HydraItemBaseSchemaContextOneOf1::class, 'json', $context);
+            }
+            $object->context = $value;
             unset($data['@context']);
         }
         if (\array_key_exists('@id', $data)) {
@@ -50,13 +56,13 @@ class AddressJsonldNormalizer implements DenormalizerInterface, NormalizerInterf
             unset($data['@type']);
         }
         if (\array_key_exists('streetLine', $data) && $data['streetLine'] !== null) {
-            $value = $data['streetLine'];
+            $value_1 = $data['streetLine'];
             if (is_string($data['streetLine'])) {
-                $value = $data['streetLine'];
+                $value_1 = $data['streetLine'];
             } elseif (is_null($data['streetLine'])) {
-                $value = $data['streetLine'];
+                $value_1 = $data['streetLine'];
             }
-            $object->streetLine = $value;
+            $object->streetLine = $value_1;
             unset($data['streetLine']);
         }
         elseif (\array_key_exists('streetLine', $data)) {
@@ -64,13 +70,13 @@ class AddressJsonldNormalizer implements DenormalizerInterface, NormalizerInterf
             unset($data['streetLine']);
         }
         if (\array_key_exists('postalCode', $data) && $data['postalCode'] !== null) {
-            $value_1 = $data['postalCode'];
+            $value_2 = $data['postalCode'];
             if (is_string($data['postalCode'])) {
-                $value_1 = $data['postalCode'];
+                $value_2 = $data['postalCode'];
             } elseif (is_null($data['postalCode'])) {
-                $value_1 = $data['postalCode'];
+                $value_2 = $data['postalCode'];
             }
-            $object->postalCode = $value_1;
+            $object->postalCode = $value_2;
             unset($data['postalCode']);
         }
         elseif (\array_key_exists('postalCode', $data)) {
@@ -78,13 +84,13 @@ class AddressJsonldNormalizer implements DenormalizerInterface, NormalizerInterf
             unset($data['postalCode']);
         }
         if (\array_key_exists('city', $data) && $data['city'] !== null) {
-            $value_2 = $data['city'];
+            $value_3 = $data['city'];
             if (is_string($data['city'])) {
-                $value_2 = $data['city'];
+                $value_3 = $data['city'];
             } elseif (is_null($data['city'])) {
-                $value_2 = $data['city'];
+                $value_3 = $data['city'];
             }
-            $object->city = $value_2;
+            $object->city = $value_3;
             unset($data['city']);
         }
         elseif (\array_key_exists('city', $data)) {
@@ -92,13 +98,13 @@ class AddressJsonldNormalizer implements DenormalizerInterface, NormalizerInterf
             unset($data['city']);
         }
         if (\array_key_exists('countryCode', $data) && $data['countryCode'] !== null) {
-            $value_3 = $data['countryCode'];
+            $value_4 = $data['countryCode'];
             if (is_string($data['countryCode'])) {
-                $value_3 = $data['countryCode'];
+                $value_4 = $data['countryCode'];
             } elseif (is_null($data['countryCode'])) {
-                $value_3 = $data['countryCode'];
+                $value_4 = $data['countryCode'];
             }
-            $object->countryCode = $value_3;
+            $object->countryCode = $value_4;
             unset($data['countryCode']);
         }
         elseif (\array_key_exists('countryCode', $data)) {
@@ -106,13 +112,13 @@ class AddressJsonldNormalizer implements DenormalizerInterface, NormalizerInterf
             unset($data['countryCode']);
         }
         if (\array_key_exists('uuid', $data) && $data['uuid'] !== null) {
-            $value_4 = $data['uuid'];
+            $value_5 = $data['uuid'];
             if (is_string($data['uuid'])) {
-                $value_4 = $data['uuid'];
+                $value_5 = $data['uuid'];
             } elseif (is_null($data['uuid'])) {
-                $value_4 = $data['uuid'];
+                $value_5 = $data['uuid'];
             }
-            $object->uuid = $value_4;
+            $object->uuid = $value_5;
             unset($data['uuid']);
         }
         elseif (\array_key_exists('uuid', $data)) {
@@ -122,7 +128,7 @@ class AddressJsonldNormalizer implements DenormalizerInterface, NormalizerInterf
         if (\array_key_exists('createdAt', $data) && $data['createdAt'] !== null) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['createdAt']);
             if (false === $date) {
-                if (is_string($data['createdAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['createdAt'])) {
+                if (is_string($data['createdAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['createdAt'])) {
                     try {
                         $date = new \DateTime($data['createdAt']);
                     } catch (\Exception) {
@@ -142,7 +148,7 @@ class AddressJsonldNormalizer implements DenormalizerInterface, NormalizerInterf
         if (\array_key_exists('updatedAt', $data) && $data['updatedAt'] !== null) {
             $date_1 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['updatedAt']);
             if (false === $date_1) {
-                if (is_string($data['updatedAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['updatedAt'])) {
+                if (is_string($data['updatedAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['updatedAt'])) {
                     try {
                         $date_1 = new \DateTime($data['updatedAt']);
                     } catch (\Exception) {
@@ -159,9 +165,9 @@ class AddressJsonldNormalizer implements DenormalizerInterface, NormalizerInterf
             $object->updatedAt = null;
             unset($data['updatedAt']);
         }
-        foreach ($data as $key => $value_5) {
+        foreach ($data as $key => $value_6) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_5;
+                $object[$key] = $value_6;
             }
         }
         return $object;
@@ -170,64 +176,77 @@ class AddressJsonldNormalizer implements DenormalizerInterface, NormalizerInterf
     {
         $dataArray = [];
         if (array_key_exists('context', get_object_vars($data)) && null !== ($data->context ?? null)) {
-            $dataArray['@context'] = $data->context;
+            $value = $data->context;
+            if (is_string($data->context)) {
+                $value = $data->context;
+            } elseif (is_object($data->context)) {
+                $normalized = $this->normalizer->normalize($data->context, 'json', $context);
+                $value = \is_iterable($normalized) ? new \Lychen\TeraApiSdk\Generated\Runtime\JsonObject($normalized) : $normalized;
+            }
+            $dataArray['@context'] = $value;
+        }
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Lychen\TeraApiSdk\Generated\Model\AddressJsonld::class, 'id');
         }
         $dataArray['@id'] = $data->id;
+        if (!array_key_exists('type', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Lychen\TeraApiSdk\Generated\Model\AddressJsonld::class, 'type');
+        }
         $dataArray['@type'] = $data->type;
         if (array_key_exists('streetLine', get_object_vars($data)) && null !== ($data->streetLine ?? null)) {
-            $value = $data->streetLine;
+            $value_1 = $data->streetLine;
             if (is_string($data->streetLine)) {
-                $value = $data->streetLine;
+                $value_1 = $data->streetLine;
             } elseif (is_null($data->streetLine)) {
-                $value = $data->streetLine;
+                $value_1 = $data->streetLine;
             }
-            $dataArray['streetLine'] = $value;
+            $dataArray['streetLine'] = $value_1;
         }
         if (array_key_exists('postalCode', get_object_vars($data)) && null !== ($data->postalCode ?? null)) {
-            $value_1 = $data->postalCode;
+            $value_2 = $data->postalCode;
             if (is_string($data->postalCode)) {
-                $value_1 = $data->postalCode;
+                $value_2 = $data->postalCode;
             } elseif (is_null($data->postalCode)) {
-                $value_1 = $data->postalCode;
+                $value_2 = $data->postalCode;
             }
-            $dataArray['postalCode'] = $value_1;
+            $dataArray['postalCode'] = $value_2;
         }
         if (array_key_exists('city', get_object_vars($data)) && null !== ($data->city ?? null)) {
-            $value_2 = $data->city;
+            $value_3 = $data->city;
             if (is_string($data->city)) {
-                $value_2 = $data->city;
+                $value_3 = $data->city;
             } elseif (is_null($data->city)) {
-                $value_2 = $data->city;
+                $value_3 = $data->city;
             }
-            $dataArray['city'] = $value_2;
+            $dataArray['city'] = $value_3;
         }
         if (array_key_exists('countryCode', get_object_vars($data)) && null !== ($data->countryCode ?? null)) {
-            $value_3 = $data->countryCode;
+            $value_4 = $data->countryCode;
             if (is_string($data->countryCode)) {
-                $value_3 = $data->countryCode;
+                $value_4 = $data->countryCode;
             } elseif (is_null($data->countryCode)) {
-                $value_3 = $data->countryCode;
+                $value_4 = $data->countryCode;
             }
-            $dataArray['countryCode'] = $value_3;
+            $dataArray['countryCode'] = $value_4;
         }
         if (array_key_exists('uuid', get_object_vars($data)) && null !== ($data->uuid ?? null)) {
-            $value_4 = $data->uuid;
+            $value_5 = $data->uuid;
             if (is_string($data->uuid)) {
-                $value_4 = $data->uuid;
+                $value_5 = $data->uuid;
             } elseif (is_null($data->uuid)) {
-                $value_4 = $data->uuid;
+                $value_5 = $data->uuid;
             }
-            $dataArray['uuid'] = $value_4;
+            $dataArray['uuid'] = $value_5;
         }
         if (array_key_exists('createdAt', get_object_vars($data)) && null !== ($data->createdAt ?? null)) {
-            $dataArray['createdAt'] = $data->createdAt?->format('Y-m-d\TH:i:sP');
+            $dataArray['createdAt'] = $data->createdAt?->format('000000' === $data->createdAt?->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('updatedAt', get_object_vars($data)) && null !== ($data->updatedAt ?? null)) {
-            $dataArray['updatedAt'] = $data->updatedAt?->format('Y-m-d\TH:i:sP');
+            $dataArray['updatedAt'] = $data->updatedAt?->format('000000' === $data->updatedAt?->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
-        foreach ($data->additionalPropertyEntries() as $key => $value_5) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_6) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_5;
+                $dataArray[$key] = $value_6;
             }
         }
         return $dataArray;

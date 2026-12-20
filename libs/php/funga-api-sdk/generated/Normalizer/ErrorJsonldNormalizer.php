@@ -31,14 +31,20 @@ class ErrorJsonldNormalizer implements DenormalizerInterface, NormalizerInterfac
         if (null === $data || false === \is_array($data)) {
             return $object;
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('@context', $data)) {
-            $object->context = $data['@context'];
+            $value = $data['@context'];
+            if (is_string($data['@context'])) {
+                $value = $data['@context'];
+            } elseif (is_array($data['@context']) and \array_key_exists('@vocab', $data['@context']) and (\array_key_exists('hydra', $data['@context']) and $data['@context']['hydra'] == 'http://www.w3.org/ns/hydra/core#')) {
+                $value = $this->denormalizer->denormalize($data['@context'], \Lychen\FungaApiSdk\Generated\Model\HydraItemBaseSchemaContextOneOf1::class, 'json', $context);
+            }
+            $object->context = $value;
             unset($data['@context']);
         }
         if (\array_key_exists('@id', $data)) {
@@ -50,13 +56,13 @@ class ErrorJsonldNormalizer implements DenormalizerInterface, NormalizerInterfac
             unset($data['@type']);
         }
         if (\array_key_exists('title', $data) && $data['title'] !== null) {
-            $value = $data['title'];
+            $value_1 = $data['title'];
             if (is_string($data['title'])) {
-                $value = $data['title'];
+                $value_1 = $data['title'];
             } elseif (is_null($data['title'])) {
-                $value = $data['title'];
+                $value_1 = $data['title'];
             }
-            $object->title = $value;
+            $object->title = $value_1;
             unset($data['title']);
         }
         elseif (\array_key_exists('title', $data)) {
@@ -64,13 +70,13 @@ class ErrorJsonldNormalizer implements DenormalizerInterface, NormalizerInterfac
             unset($data['title']);
         }
         if (\array_key_exists('detail', $data) && $data['detail'] !== null) {
-            $value_1 = $data['detail'];
+            $value_2 = $data['detail'];
             if (is_string($data['detail'])) {
-                $value_1 = $data['detail'];
+                $value_2 = $data['detail'];
             } elseif (is_null($data['detail'])) {
-                $value_1 = $data['detail'];
+                $value_2 = $data['detail'];
             }
-            $object->detail = $value_1;
+            $object->detail = $value_2;
             unset($data['detail']);
         }
         elseif (\array_key_exists('detail', $data)) {
@@ -78,13 +84,13 @@ class ErrorJsonldNormalizer implements DenormalizerInterface, NormalizerInterfac
             unset($data['detail']);
         }
         if (\array_key_exists('status', $data) && $data['status'] !== null) {
-            $value_2 = $data['status'];
+            $value_3 = $data['status'];
             if (is_int($data['status'])) {
-                $value_2 = $data['status'];
+                $value_3 = $data['status'];
             } elseif (is_null($data['status'])) {
-                $value_2 = $data['status'];
+                $value_3 = $data['status'];
             }
-            $object->status = $value_2;
+            $object->status = $value_3;
             unset($data['status']);
         }
         elseif (\array_key_exists('status', $data)) {
@@ -92,13 +98,13 @@ class ErrorJsonldNormalizer implements DenormalizerInterface, NormalizerInterfac
             unset($data['status']);
         }
         if (\array_key_exists('instance', $data) && $data['instance'] !== null) {
-            $value_3 = $data['instance'];
+            $value_4 = $data['instance'];
             if (is_string($data['instance'])) {
-                $value_3 = $data['instance'];
+                $value_4 = $data['instance'];
             } elseif (is_null($data['instance'])) {
-                $value_3 = $data['instance'];
+                $value_4 = $data['instance'];
             }
-            $object->instance = $value_3;
+            $object->instance = $value_4;
             unset($data['instance']);
         }
         elseif (\array_key_exists('instance', $data)) {
@@ -110,22 +116,22 @@ class ErrorJsonldNormalizer implements DenormalizerInterface, NormalizerInterfac
             unset($data['type']);
         }
         if (\array_key_exists('description', $data) && $data['description'] !== null) {
-            $value_4 = $data['description'];
+            $value_5 = $data['description'];
             if (is_string($data['description'])) {
-                $value_4 = $data['description'];
+                $value_5 = $data['description'];
             } elseif (is_null($data['description'])) {
-                $value_4 = $data['description'];
+                $value_5 = $data['description'];
             }
-            $object->description = $value_4;
+            $object->description = $value_5;
             unset($data['description']);
         }
         elseif (\array_key_exists('description', $data)) {
             $object->description = null;
             unset($data['description']);
         }
-        foreach ($data as $key => $value_5) {
+        foreach ($data as $key => $value_6) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_5;
+                $object[$key] = $value_6;
             }
         }
         return $object;
@@ -134,22 +140,35 @@ class ErrorJsonldNormalizer implements DenormalizerInterface, NormalizerInterfac
     {
         $dataArray = [];
         if (array_key_exists('context', get_object_vars($data)) && null !== ($data->context ?? null)) {
-            $dataArray['@context'] = $data->context;
+            $value = $data->context;
+            if (is_string($data->context)) {
+                $value = $data->context;
+            } elseif (is_object($data->context)) {
+                $normalized = $this->normalizer->normalize($data->context, 'json', $context);
+                $value = \is_iterable($normalized) ? new \Lychen\FungaApiSdk\Generated\Runtime\JsonObject($normalized) : $normalized;
+            }
+            $dataArray['@context'] = $value;
+        }
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Lychen\FungaApiSdk\Generated\Model\ErrorJsonld::class, 'id');
         }
         $dataArray['@id'] = $data->id;
-        $dataArray['@type'] = $data->type;
-        if (array_key_exists('status', get_object_vars($data)) && null !== ($data->status ?? null)) {
-            $value = $data->status;
-            if (is_int($data->status)) {
-                $value = $data->status;
-            } elseif (is_null($data->status)) {
-                $value = $data->status;
-            }
-            $dataArray['status'] = $value;
+        if (!array_key_exists('type', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Lychen\FungaApiSdk\Generated\Model\ErrorJsonld::class, 'type');
         }
-        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
+        $dataArray['@type'] = $data->type;
+        if (array_key_exists('status', get_object_vars($data)) && null !== ($data->status ?? null) && $data->status !== 400) {
+            $value_1 = $data->status;
+            if (is_int($data->status)) {
+                $value_1 = $data->status;
+            } elseif (is_null($data->status)) {
+                $value_1 = $data->status;
+            }
+            $dataArray['status'] = $value_1;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_1;
+                $dataArray[$key] = $value_2;
             }
         }
         return $dataArray;

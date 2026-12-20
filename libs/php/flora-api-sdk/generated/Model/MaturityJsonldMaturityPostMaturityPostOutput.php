@@ -8,7 +8,7 @@ class MaturityJsonldMaturityPostMaturityPostOutput implements AdditionalProperti
 {
     use AdditionalAndPatternProperties;
     /**
-     * @var mixed
+     * @var string|HydraItemBaseSchemaContextOneOf1
      */
     public $context;
     /**

@@ -3,6 +3,7 @@
 namespace App\Service\Flora;
 
 use App\Api\Resource\Plant\Plant;
+use Jane\Component\JsonSchemaRuntime\Exception\JaneExceptionInterface;
 use Lychen\FloraApiSdk\Generated\Client as Flora;
 use Lychen\FloraApiSdk\Generated\Exception\ApiException;
 use Lychen\FloraApiSdk\Generated\Exception\NotFoundException;
@@ -36,10 +37,10 @@ readonly class FloraPlantClient
             $plant = $this->flora->apiPlantsUlidGet($uuid);
         } catch (NotFoundException) {
             return null;
-        } catch (ApiException|HttpClientException|SerializerException|InvalidDateException|\TypeError $e) { // @phpstan-ignore catch.neverThrown, catch.neverThrown
+        } catch (ApiException|HttpClientException|SerializerException|JaneExceptionInterface|InvalidDateException|\TypeError $e) { // @phpstan-ignore catch.neverThrown, catch.neverThrown
             // Any other status, no answer, or a body that is not the plant the SDK describes. What
-            // its models throw then (a date they cannot read, a field of another type) is missing
-            // from the SDK's @throws, hence the ignore.
+            // the SDK throws then (malformed JSON, a date its models cannot read, a field of another
+            // type) is missing from its @throws, hence the ignore.
             throw new FloraUnavailableException(\sprintf('Flora did not give plant %s.', $uuid), previous: $e);
         }
 

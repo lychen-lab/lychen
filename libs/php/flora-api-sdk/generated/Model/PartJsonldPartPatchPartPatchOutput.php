@@ -8,7 +8,7 @@ class PartJsonldPartPatchPartPatchOutput implements AdditionalPropertiesInterfac
 {
     use AdditionalAndPatternProperties;
     /**
-     * @var mixed
+     * @var string|HydraItemBaseSchemaContextOneOf1
      */
     public $context;
     /**

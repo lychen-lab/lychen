@@ -8,7 +8,7 @@ class FamilyJsonldFamilyPatchFamilyPatchOutput implements AdditionalPropertiesIn
 {
     use AdditionalAndPatternProperties;
     /**
-     * @var mixed
+     * @var string|HydraItemBaseSchemaContextOneOf1
      */
     public $context;
     /**
