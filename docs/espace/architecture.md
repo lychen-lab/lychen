@@ -6,8 +6,8 @@ points here.
 
 It has two parts. [As built](#as-built) describes the code as it is: read it before changing
 espace. [Target architecture (not implemented)](#target-architecture-not-implemented) is the
-intended design of the validation and matching process, on Temporal, Novu and Minio: none of it
-exists yet.
+intended design of the validation and matching process, on Temporal and Novu: none of it exists
+yet. Its Minio part, the proposals' photos, is built (see [Photos](#api-exposure-espace-api)).
 
 ## As built
 
@@ -52,6 +52,7 @@ API resources are DTOs, not Doctrine entities: entities (`src/Entity`) only carr
 - **Counts by place**: `GET /api/area_proposals/place_counts` and `GET /api/area_requests/place_counts` give the number of listings the user may see in each workflow place, for the tabs of a list (lychen/api's `CountByProvider`, see [its README](../../libs/php/api/README.md#counts-by-a-field); in the front, `useGetAreaProposalStateCounts` and `useGetAreaRequestStateCounts`). Each declares its collection's filters again, but `place` and the sort: a filter added to a `GetCollection` goes there too.
 - **Details and location** (B1): a proposal says what kind of space it is (`areaType`), what it offers (water, tools, storage, reduced-mobility access, sun, soil), its rules, what its owner expects in return (`compensation`) and when it is available; a request, the kinds of space it would take (`areaTypes`), how far it would go (`searchRadius`) and when. Every one is optional, so that a form without them still works. Both have a `postalCode`, from which `GeolocateProcessor` geocodes the municipality on `POST` and on a `PATCH` that moves it (`ApiAdresseGeocoder`, the national address API served by IGN's Géoplateforme, `GEOCODER_URL`; a stub in the tests, and nothing in the fixtures, which set their coordinates). The precise coordinates stay in the database: the API gives them rounded to two decimals, about a kilometre (`PublicLocation`), and measures every distance from there, so that no search pinpoints a listing.
 - **Search by distance**: `?near=lat,lng&radius=km` (`NearFilter`, 10 km by default, 1 to 200) keeps the listings within the radius and gives each its `distance` in km. The haversine formula runs in plain PostgreSQL through a DQL function (`PUBLIC_DISTANCE_KM`), with no PostGIS or earthdistance to install in the shared Postgres image: the lists are small. Proposals also filter by `areaType` and `surfaceToShare[gte|gt|lte|lt|between]` (`ComparisonFilter`).
+- **Photos** (B2): a proposal's photos lie in an S3 bucket (MinIO, `espace-lychen-area-proposals`), which the browser reaches straight through URLs the API signs; the API never streams a file. Its owner adds one to a draft with `POST /api/area_proposals/{uuid}/photos` (`{contentType, size}`: a jpeg, png or webp of 5 MB at most, 10 photos at most), which answers with the pending `AreaProposalPhoto` and its `uploadUrl` (a presigned PUT, 15 minutes); the browser PUTs the file there, then `PATCH /api/area_proposal_photos/{uuid}/confirm` heads the object and makes the photo `ready`, or removes a file other than the one announced (422; a presigned URL signs neither its type nor its size, so this check is the one that holds). `PATCH /api/area_proposal_photos/{uuid}` (`{position}`) reorders the ready ones, `DELETE` removes one. A photo is its owner's only (`AreaProposalPhotoOwnerExtension`: 404 for anyone else) and changes while its proposal is a draft only (409). The proposal gives its ready `photos` in their order, each `{id, url}` with a GET URL signed for an hour (`ReadyPhotos`), under its own visibility. Removing a photo or its proposal removes its objects (`AreaProposalPhotoStorageListener`); `app:area-proposal-photos:purge-pending` removes the photos whose upload never came within an hour (schedule it hourly), and `app:photo-storage:setup` creates the bucket. `PhotoStorage` is the seam: `S3PhotoStorage` (AsyncAws S3, `S3_*` variables) signs with the address the browser sees (`S3_PUBLIC_ENDPOINT`) and heads and deletes with the API's (`S3_ENDPOINT`); the tests use `InMemoryPhotoStorage`. Locally, `compose.override.yml` runs MinIO (ports 19900 and 19901). Front: `useUploadAreaProposalPhoto` (`libs/vue/espace-api/composables`) runs the three steps, and removes the pending photo when the upload or its check fails.
 - **Workflow diagrams**: a resource whose entity has a Symfony workflow exposes `GET /api/<resources>/{uuid}/workflow_mermaid` (lychen/api's `WorkflowDiagramProvider`, see [its README](../../libs/php/api/README.md#workflow-diagrams)), the Mermaid flowchart of the profiler's Workflow panel with the item's current place outlined, for any front to render with mermaid.js. The entity is loaded like the resource's own Get, so the visibility rules above apply. Declare the operation after the plain `#[Get]` (IRIs are generated from the first one) with `map: false`.
 
 ### Listing lifecycle and moderation
@@ -143,8 +144,9 @@ on the `espace` tenant — see [deployment.md](../deployment.md#central-mercure-
 ## Target architecture (not implemented)
 
 > **Status: not implemented.** This part is the intended design of espace's validation and
-> matching process. Nothing of it exists in the monorepo yet: espace-api has no Temporal, Novu
-> or Minio dependency, `projects/espace` has no worker, and listings carry no image. Today the
+> matching process. Nothing of it exists in the monorepo yet but the proposals' photos on Minio
+> (see As built): espace-api has no Temporal or Novu dependency and `projects/espace` has no
+> worker. Today the
 > validation is the Symfony workflows of
 > [Listing lifecycle and moderation](#listing-lifecycle-and-moderation), applied through API
 > operations. The conventions below are the ones to follow when this design is built; until
@@ -177,7 +179,7 @@ Dokploy
     └── Temporal Worker (same Docker image as the API, entrypoint bin/worker.php)
 ```
 
-**DEV environment**: Temporal, Novu and Minio are to run on **shared instances**, not locally, as Zitadel already does. Goal: avoid running these services on every developer's machine. Only the API, the front, and the worker for `espace.lychen` would run locally, pointing to these shared instances.
+**DEV environment**: Temporal and Novu are to run on **shared instances**, not locally, as Zitadel already does (Minio has no shared instance: it runs locally, in espace-api's `compose.override.yml`). Goal: avoid running these services on every developer's machine. Only the API, the front, and the worker for `espace.lychen` would run locally, pointing to these shared instances.
 
 > To be documented separately once available: shared DEV instance URLs, procedure for obtaining credentials/namespaces for Temporal, Zitadel, Novu.
 

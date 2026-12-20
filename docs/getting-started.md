@@ -197,6 +197,9 @@ published: `docker compose -p <api> exec redis redis-cli`.
 | `funga-api`  | `api.funga.lychen.local`  | 8083 | 33443 | 43443        | 24432      |
 | `espace-api` | `api.espace.lychen.local` | 8089 | 19443 | 29443        | 19432      |
 
+`espace-api` also runs MinIO, the proposals' photo storage: its S3 API on 19900, which the
+browser reaches through the signed URLs, and its console on 19901.
+
 **Frontends** (their `vite.config.ts`), over HTTPS but for the last two:
 
 | Project                       | Port |

@@ -1,3 +1,4 @@
+import type { AreaProposalPhoto } from './AreaProposalPhoto';
 import { type ObjectValues } from '@lychen/typescript-utils/transformers/ObjectValues';
 import type { PersonName } from '../person/PersonName';
 
@@ -29,6 +30,8 @@ export interface AreaProposal {
   /** Undefined for a state this front does not know yet. */
   state?: AreaProposalState;
   activityCodes?: string[];
+  /** Its ready photos in their order, the first its cover. */
+  photos?: AreaProposalPhoto[];
   proposer?: PersonName;
   createdAt?: Date;
   archivedAt?: Date;

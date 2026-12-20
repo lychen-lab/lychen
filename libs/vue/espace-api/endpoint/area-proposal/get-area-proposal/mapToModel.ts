@@ -1,11 +1,12 @@
 import type { ApiAreaProposalsUuidGetResponse } from '@lychen/typescript-espace-api-sdk/generated/espace-api';
-import { oneOf, optional, required, toDate } from '@lychen/typescript-api-mapping/mapping';
+import { oneOf, optional, required, toArray, toDate } from '@lychen/typescript-api-mapping/mapping';
 import {
   AREA_PROPOSAL_STATE,
   type AreaProposal,
 } from '@lychen/typescript-front-model-business/area/AreaProposal';
 import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 import { toPersonName } from '../../person';
+import { toReadyPhoto } from '../../area-proposal-photo/toReadyPhoto';
 
 /** The fields of the area proposal this endpoint always gives. */
 export type Model = WithRequired<AreaProposal, 'id' | 'title' | 'description' | 'activityCodes'>;
@@ -24,6 +25,7 @@ export function mapToModel(data: ApiAreaProposalsUuidGetResponse): Model {
     state: oneOf(AREA_PROPOSAL_STATE, data.place),
     rejectionReason: optional(data.rejectionReason),
     activityCodes: data.activities ?? [],
+    photos: toArray(data.photos, toReadyPhoto),
     proposer: toPersonName(data.proposerFirstName, data.proposerLastName),
     createdAt: toDate(data.createdAt),
     archivedAt: toDate(data.archivedAt),

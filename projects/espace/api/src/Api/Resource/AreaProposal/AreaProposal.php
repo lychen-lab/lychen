@@ -16,16 +16,21 @@ use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\OpenApi\Model\Operation as OpenApiOperation;
+use App\Api\Output\Photo;
 use App\Api\Resource\AreaProposal\Dto\AreaProposalPatch;
 use App\Api\Resource\AreaProposal\Dto\AreaProposalPost;
 use App\Api\Resource\AreaProposal\Dto\AreaProposalReject;
+use App\Api\Resource\AreaProposalPhoto\AreaProposalPhoto as AreaProposalPhotoResource;
+use App\Api\Resource\AreaProposalPhoto\Dto\AreaProposalPhotoPost;
 use App\Api\State\DraftContentProcessor;
 use App\Api\State\GeolocateProcessor;
+use App\Api\State\Photo\AddPhotoProcessor;
 use App\Api\Trait\ActivitiesAsStringTrait;
 use App\Api\Trait\PlaceTrait;
 use App\Api\Trait\UninitializedUuidIdentifierProperty;
 use App\Api\Transform\DistanceFromSearchPoint;
 use App\Api\Transform\PersonName;
+use App\Api\Transform\ReadyPhotos;
 use App\Doctrine\Filter\MineFilter;
 use App\Doctrine\Filter\NearFilter;
 use App\Entity\AreaProposal as AreaProposalEntity;
@@ -207,6 +212,20 @@ use Symfony\Component\Validator\Constraints as Assert;
     map: false,
     processor: WorkflowTransitionProcessor::class,
 )]
+// Adds a pending photo to a draft and answers with it, its upload URL included: the browser PUTs
+// the file there, then confirms it (AreaProposalPhoto). The provider reads the proposal, its
+// owner's only (AreaVisibilityExtension).
+#[Post(
+    uriTemplate: '/area_proposals/{uuid}/photos',
+    openapi: new OpenApiOperation(summary: 'Adds a photo to the draft AreaProposal: answers with the URL to upload it to (owner only).'),
+    read: true,
+    // A POST reads nothing by default, and finds nothing without a 404.
+    throwOnNotFound: true,
+    input: AreaProposalPhotoPost::class,
+    output: AreaProposalPhotoResource::class,
+    map: false,
+    processor: AddPhotoProcessor::class,
+)]
 // A deletion needs no representation: skip mapping the entity to the resource and back.
 #[Delete(map: false)]
 #[Map(source: AreaProposalEntity::class)]
@@ -267,6 +286,15 @@ final class AreaProposal
      */
     public array $rules = [];
     public ?Compensation $compensation = null;
+
+    /**
+     * Its ready photos in their order, the first one its cover, each with a URL that shows it
+     * for an hour.
+     *
+     * @var list<Photo>
+     */
+    #[Map(transform: ReadyPhotos::class)]
+    public array $photos = [];
 
     #[Map(source: 'proposer', transform: [PersonName::class, 'givenName'])]
     public ?string $proposerFirstName = null;

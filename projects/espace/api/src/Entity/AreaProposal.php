@@ -101,10 +101,20 @@ class AreaProposal extends AbstractIdOrmAndUuidApiIdentified implements AreaList
     #[ORM\ManyToMany(targetEntity: AreaActivity::class)]
     private Collection $activities;
 
+    /**
+     * In their order. Removed with the proposal, objects included (AreaProposalPhotoStorageListener).
+     *
+     * @var Collection<int, AreaProposalPhoto>
+     */
+    #[ORM\OneToMany(targetEntity: AreaProposalPhoto::class, mappedBy: 'proposal', cascade: ['remove'], orphanRemoval: true)]
+    #[ORM\OrderBy(['position' => 'ASC', 'id' => 'ASC'])]
+    private Collection $photos;
+
     public function __construct()
     {
         parent::__construct();
         $this->activities = new ArrayCollection();
+        $this->photos = new ArrayCollection();
     }
 
     public function getTitle(): ?string
@@ -337,6 +347,44 @@ class AreaProposal extends AbstractIdOrmAndUuidApiIdentified implements AreaList
     public function setRules(array $rules): static
     {
         $this->rules = array_values($rules);
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, AreaProposalPhoto>
+     */
+    public function getPhotos(): Collection
+    {
+        return $this->photos;
+    }
+
+    /**
+     * Its ready photos, in their order: what the API shows.
+     *
+     * @return list<AreaProposalPhoto>
+     */
+    public function getReadyPhotos(): array
+    {
+        $ready = array_values($this->photos->filter(static fn (AreaProposalPhoto $photo): bool => $photo->isReady())->toArray());
+        usort($ready, static fn (AreaProposalPhoto $a, AreaProposalPhoto $b): int => $a->getPosition() <=> $b->getPosition());
+
+        return $ready;
+    }
+
+    public function addPhoto(AreaProposalPhoto $photo): static
+    {
+        if (!$this->photos->contains($photo)) {
+            $this->photos->add($photo);
+            $photo->setProposal($this);
+        }
+
+        return $this;
+    }
+
+    public function removePhoto(AreaProposalPhoto $photo): static
+    {
+        $this->photos->removeElement($photo);
 
         return $this;
     }

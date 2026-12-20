@@ -56,6 +56,41 @@ export type AreaProposalAreaProposalPatchJsonMergePatch = {
  * single reverse mapping per source class, so property-level #[Map] attributes of a
  * second DTO would be ignored. Visibility is enforced by AreaVisibilityExtension.
  */
+export type AreaProposalAreaProposalPhotoJsonld = HydraItemBaseSchema & {
+    status?: 'pending' | 'ready' | null;
+    contentType?: string | null;
+    size?: number | null;
+    position?: number | null;
+    /**
+     * Where to PUT the file, with its contentType as Content-Type, while the photo is pending:
+     * for 15 minutes. Confirming the photo checks that the file is the one announced.
+     */
+    uploadUrl?: string | null;
+    /**
+     * Where to see it once ready: for an hour.
+     */
+    url?: string | null;
+    uuid?: string | null;
+};
+
+/**
+ * Keep this the only class mapped from the AreaProposal entity: Symfony registers a
+ * single reverse mapping per source class, so property-level #[Map] attributes of a
+ * second DTO would be ignored. Visibility is enforced by AreaVisibilityExtension.
+ */
+export type AreaProposalAreaProposalPhotoPost = {
+    contentType: 'image/jpeg' | 'image/png' | 'image/webp';
+    /**
+     * In bytes.
+     */
+    size: number;
+};
+
+/**
+ * Keep this the only class mapped from the AreaProposal entity: Symfony registers a
+ * single reverse mapping per source class, so property-level #[Map] attributes of a
+ * second DTO would be ignored. Visibility is enforced by AreaVisibilityExtension.
+ */
 export type AreaProposalAreaProposalPost = {
     uuid?: string;
     title: string;
@@ -161,12 +196,52 @@ export type AreaProposalJsonld = HydraItemBaseSchema & {
     soilType?: 'clay' | 'sandy' | 'loamy' | 'chalky' | 'stony' | 'humus' | null;
     rules?: Array<string>;
     compensation?: 'free' | 'harvest_sharing' | 'maintenance' | null;
+    /**
+     * Its ready photos in their order, the first one its cover, each with a URL that shows it
+     * for an hour.
+     */
+    photos?: Array<PhotoJsonld>;
     proposerFirstName?: string | null;
     proposerLastName?: string | null;
     uuid?: string | null;
     createdAt?: string | null;
     place?: string | null;
     activities?: Array<string>;
+};
+
+/**
+ * A photo of a proposal, as its owner manages it: they add one with
+ * `POST /api/area_proposals/{uuid}/photos`, which answers with its `uploadUrl`, PUT the file
+ * there, straight to the storage, then confirm it here. Only its owner reaches it, and only
+ * while the proposal is a draft (AreaProposalPhotoOwnerExtension, PhotoDraftGuard). Everyone
+ * else sees the ready photos in the proposal's `photos`.
+ */
+export type AreaProposalPhotoAreaProposalPhotoMoveJsonMergePatch = {
+    position?: number;
+};
+
+/**
+ * A photo of a proposal, as its owner manages it: they add one with
+ * `POST /api/area_proposals/{uuid}/photos`, which answers with its `uploadUrl`, PUT the file
+ * there, straight to the storage, then confirm it here. Only its owner reaches it, and only
+ * while the proposal is a draft (AreaProposalPhotoOwnerExtension, PhotoDraftGuard). Everyone
+ * else sees the ready photos in the proposal's `photos`.
+ */
+export type AreaProposalPhotoJsonld = HydraItemBaseSchema & {
+    status?: 'pending' | 'ready' | null;
+    contentType?: string | null;
+    size?: number | null;
+    position?: number | null;
+    /**
+     * Where to PUT the file, with its contentType as Content-Type, while the photo is pending:
+     * for 15 minutes. Confirming the photo checks that the file is the one announced.
+     */
+    uploadUrl?: string | null;
+    /**
+     * Where to see it once ready: for an hour.
+     */
+    url?: string | null;
+    uuid?: string | null;
 };
 
 /**
@@ -460,6 +535,11 @@ export type MercureSubscriptionJsonld = HydraItemBaseSchema & {
      * Subscriber access token, to send to the hub as an `Authorization: Bearer` header.
      */
     token?: string;
+};
+
+export type PhotoJsonld = {
+    id?: string;
+    url?: string;
 };
 
 /**
@@ -1062,6 +1142,43 @@ export type ApiAreaProposalsUuidarchivePatchResponses = {
 
 export type ApiAreaProposalsUuidarchivePatchResponse = ApiAreaProposalsUuidarchivePatchResponses[keyof ApiAreaProposalsUuidarchivePatchResponses];
 
+export type ApiAreaProposalsUuidphotosPostData = {
+    /**
+     * The new AreaProposal resource
+     */
+    body: AreaProposalAreaProposalPhotoPost;
+    path: {
+        /**
+         * AreaProposal identifier
+         */
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/area_proposals/{uuid}/photos';
+};
+
+export type ApiAreaProposalsUuidphotosPostErrors = {
+    /**
+     * Invalid input
+     */
+    400: ErrorJsonld;
+    /**
+     * An error occurred
+     */
+    422: ConstraintViolationJsonld;
+};
+
+export type ApiAreaProposalsUuidphotosPostError = ApiAreaProposalsUuidphotosPostErrors[keyof ApiAreaProposalsUuidphotosPostErrors];
+
+export type ApiAreaProposalsUuidphotosPostResponses = {
+    /**
+     * AreaProposal resource created
+     */
+    201: AreaProposalAreaProposalPhotoJsonld;
+};
+
+export type ApiAreaProposalsUuidphotosPostResponse = ApiAreaProposalsUuidphotosPostResponses[keyof ApiAreaProposalsUuidphotosPostResponses];
+
 export type ApiAreaProposalsUuidpublishPatchData = {
     body?: never;
     path: {
@@ -1208,6 +1325,145 @@ export type ApiAreaProposalsUuidworkflowMermaidGetResponses = {
 };
 
 export type ApiAreaProposalsUuidworkflowMermaidGetResponse = ApiAreaProposalsUuidworkflowMermaidGetResponses[keyof ApiAreaProposalsUuidworkflowMermaidGetResponses];
+
+export type ApiAreaProposalPhotosUuidDeleteData = {
+    body?: never;
+    path: {
+        /**
+         * AreaProposalPhoto identifier
+         */
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/area_proposal_photos/{uuid}';
+};
+
+export type ApiAreaProposalPhotosUuidDeleteErrors = {
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+};
+
+export type ApiAreaProposalPhotosUuidDeleteError = ApiAreaProposalPhotosUuidDeleteErrors[keyof ApiAreaProposalPhotosUuidDeleteErrors];
+
+export type ApiAreaProposalPhotosUuidDeleteResponses = {
+    /**
+     * AreaProposalPhoto resource deleted
+     */
+    204: void;
+};
+
+export type ApiAreaProposalPhotosUuidDeleteResponse = ApiAreaProposalPhotosUuidDeleteResponses[keyof ApiAreaProposalPhotosUuidDeleteResponses];
+
+export type ApiAreaProposalPhotosUuidGetData = {
+    body?: never;
+    path: {
+        /**
+         * AreaProposalPhoto identifier
+         */
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/area_proposal_photos/{uuid}';
+};
+
+export type ApiAreaProposalPhotosUuidGetErrors = {
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+};
+
+export type ApiAreaProposalPhotosUuidGetError = ApiAreaProposalPhotosUuidGetErrors[keyof ApiAreaProposalPhotosUuidGetErrors];
+
+export type ApiAreaProposalPhotosUuidGetResponses = {
+    /**
+     * AreaProposalPhoto resource
+     */
+    200: AreaProposalPhotoJsonld;
+};
+
+export type ApiAreaProposalPhotosUuidGetResponse = ApiAreaProposalPhotosUuidGetResponses[keyof ApiAreaProposalPhotosUuidGetResponses];
+
+export type ApiAreaProposalPhotosUuidPatchData = {
+    /**
+     * The updated AreaProposalPhoto resource
+     */
+    body: AreaProposalPhotoAreaProposalPhotoMoveJsonMergePatch;
+    path: {
+        /**
+         * AreaProposalPhoto identifier
+         */
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/area_proposal_photos/{uuid}';
+};
+
+export type ApiAreaProposalPhotosUuidPatchErrors = {
+    /**
+     * Invalid input
+     */
+    400: ErrorJsonld;
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+    /**
+     * An error occurred
+     */
+    422: ConstraintViolationJsonld;
+};
+
+export type ApiAreaProposalPhotosUuidPatchError = ApiAreaProposalPhotosUuidPatchErrors[keyof ApiAreaProposalPhotosUuidPatchErrors];
+
+export type ApiAreaProposalPhotosUuidPatchResponses = {
+    /**
+     * AreaProposalPhoto resource updated
+     */
+    200: AreaProposalPhotoJsonld;
+};
+
+export type ApiAreaProposalPhotosUuidPatchResponse = ApiAreaProposalPhotosUuidPatchResponses[keyof ApiAreaProposalPhotosUuidPatchResponses];
+
+export type ApiAreaProposalPhotosUuidconfirmPatchData = {
+    body?: never;
+    path: {
+        /**
+         * AreaProposalPhoto identifier
+         */
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/area_proposal_photos/{uuid}/confirm';
+};
+
+export type ApiAreaProposalPhotosUuidconfirmPatchErrors = {
+    /**
+     * Invalid input
+     */
+    400: ErrorJsonld;
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+    /**
+     * An error occurred
+     */
+    422: ConstraintViolationJsonld;
+};
+
+export type ApiAreaProposalPhotosUuidconfirmPatchError = ApiAreaProposalPhotosUuidconfirmPatchErrors[keyof ApiAreaProposalPhotosUuidconfirmPatchErrors];
+
+export type ApiAreaProposalPhotosUuidconfirmPatchResponses = {
+    /**
+     * AreaProposalPhoto resource updated
+     */
+    200: AreaProposalPhotoJsonld;
+};
+
+export type ApiAreaProposalPhotosUuidconfirmPatchResponse = ApiAreaProposalPhotosUuidconfirmPatchResponses[keyof ApiAreaProposalPhotosUuidconfirmPatchResponses];
 
 export type ApiAreaRequestsGetCollectionData = {
     body?: never;

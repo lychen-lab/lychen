@@ -29,7 +29,7 @@ and the components know no API at all:
   the SDK or `use<Api>Api()`. The lib's package.json `exports` is its public API, never the
   client: `./endpoint/*` (each folder's `index.ts`) and, where the lib has them, the composables
   that span several endpoints, by file (`./composables/*`: `composables/use-<name>/use<Name>.ts`,
-  myko's) and its Mercure wrapper (`./mercure/*`: espace's `useEspaceMercure`). ESLint
+  myko's, espace's `useUploadAreaProposalPhoto`) and its Mercure wrapper (`./mercure/*`: espace's `useEspaceMercure`). ESLint
   (`eslint.config.js`) forbids the SDK and the client outside the lib.
 - Environment: an API front lib reads its API's base URL from `VITE_<API>_API_URL`
   (`VITE_ESPACE_API_URL`, `VITE_TERA_API_URL`…) and nothing else, next to the shared

@@ -29,6 +29,9 @@ services:
             #MERCURE_EXTRA_DIRECTIVES: demo
             # See https://xdebug.org/docs/all_settings#mode
             XDEBUG_MODE: "${XDEBUG_MODE:-off}"
+            # The local MinIO's keys (minio below).
+            S3_ACCESS_KEY: espace
+            S3_SECRET_KEY: espace-minio-local
         extra_hosts:
             # Ensure that host.docker.internal is correctly defined on Linux
             - host.docker.internal:host-gateway
@@ -73,6 +76,24 @@ services:
             # and redis keep private, non-colliding names on the stack's own.
             - default
             - lychen-network
+    # The photos' bucket, local only (S3PhotoStorage): create it once with
+    # `docker compose -p espace-api exec api bin/console app:photo-storage:setup`. MinIO no
+    # longer publishes images: Pigsty's community build (RELEASE.2026-08-04), pinned.
+    minio:
+        image: pgsty/minio@sha256:b6bfe7239bfc83fb90d31612d9704d86039dd714f7904b3f1ad68f211e602372
+        command: server /data --console-address :9001
+        environment:
+            MINIO_ROOT_USER: espace
+            MINIO_ROOT_PASSWORD: espace-minio-local
+        ports:
+            # The S3 API, which the browser reaches (S3_PUBLIC_ENDPOINT), and the console.
+            - "19900:9000/tcp"
+            - "19901:9001/tcp"
+        volumes:
+            - minio_data:/data
+
+volumes:
+    minio_data:
 
 networks:
     lychen-network:

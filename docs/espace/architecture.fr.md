@@ -10,8 +10,9 @@ renvoie ici.
 
 Le document a deux parties. [Tel que construit](#tel-que-construit) décrit le code tel qu'il
 est : à lire avant de modifier espace. [Architecture cible (non implémentée)](#architecture-cible-non-implémentée)
-est la conception visée du processus de validation et de mise en relation, sur Temporal, Novu
-et Minio : rien n'en existe encore.
+est la conception visée du processus de validation et de mise en relation, sur Temporal et
+Novu : rien n'en existe encore. Sa part Minio, les photos des propositions, est construite (voir
+[Photos](#exposition-api-espace-api)).
 
 ## Tel que construit
 
@@ -57,6 +58,7 @@ Les ressources API sont des DTO, pas des entités Doctrine : les entités (`src/
 - **Les compteurs par état** : `GET /api/area_proposals/place_counts` et `GET /api/area_requests/place_counts` donnent le nombre d'annonces que l'utilisateur peut voir dans chaque état du workflow, pour les onglets d'une liste (le `CountByProvider` de lychen/api, voir [son README](../../libs/php/api/README.md#counts-by-a-field) ; côté front, `useGetAreaProposalStateCounts` et `useGetAreaRequestStateCounts`). Chaque opération redéclare les filtres de sa collection, sauf `place` et le tri : un filtre ajouté à un `GetCollection` s'ajoute là aussi.
 - **Détails et localisation** (B1) : une proposition dit quel espace elle est (`areaType`), ce qu'il offre (eau, outils, rangement, accès PMR, ensoleillement, sol), ses règles, ce que son propriétaire attend en retour (`compensation`) et quand il est disponible ; une demande, les espaces qu'elle accepterait (`areaTypes`), jusqu'où elle irait (`searchRadius`) et quand. Tout est facultatif, pour qu'un formulaire qui les ignore fonctionne encore. Les deux ont un `postalCode`, d'où `GeolocateProcessor` géocode la commune au `POST` et au `PATCH` qui la change (`ApiAdresseGeocoder`, l'API Adresse servie par la Géoplateforme de l'IGN, `GEOCODER_URL` ; un bouchon dans les tests, et rien dans les fixtures, qui posent leurs coordonnées). Les coordonnées précises restent en base : l'API les donne arrondies à deux décimales, environ un kilomètre (`PublicLocation`), et mesure toute distance à partir de là, pour qu'aucune recherche ne situe une annonce précisément.
 - **Recherche par distance** : `?near=lat,lng&radius=km` (`NearFilter`, 10 km par défaut, de 1 à 200) garde les annonces dans le rayon et donne à chacune sa `distance` en km. La formule de haversine tourne en PostgreSQL simple par une fonction DQL (`PUBLIC_DISTANCE_KM`), sans PostGIS ni earthdistance à installer dans l'image Postgres partagée : les listes sont petites. Les propositions se filtrent aussi par `areaType` et `surfaceToShare[gte|gt|lte|lt|between]` (`ComparisonFilter`).
+- **Photos** (B2) : les photos d'une proposition sont dans un bucket S3 (MinIO, `espace-lychen-area-proposals`), que le navigateur atteint directement par des URL que l'API signe ; l'API ne transmet jamais un fichier. Son propriétaire en ajoute une à un brouillon par `POST /api/area_proposals/{uuid}/photos` (`{contentType, size}` : un jpeg, png ou webp de 5 Mo au plus, 10 photos au plus), qui répond avec l'`AreaProposalPhoto` en attente et son `uploadUrl` (un PUT présigné, 15 minutes) ; le navigateur y envoie le fichier, puis `PATCH /api/area_proposal_photos/{uuid}/confirm` vérifie l'objet (HEAD) et passe la photo `ready`, ou supprime un fichier autre que celui annoncé (422 ; une URL présignée ne signe ni son type ni sa taille, c'est donc cette vérification qui tient). `PATCH /api/area_proposal_photos/{uuid}` (`{position}`) réordonne les photos prêtes, `DELETE` en supprime une. Une photo n'est qu'à son propriétaire (`AreaProposalPhotoOwnerExtension` : 404 pour tout autre) et ne change que tant que sa proposition est un brouillon (409). La proposition donne ses `photos` prêtes dans leur ordre, chacune `{id, url}` avec une URL GET signée pour une heure (`ReadyPhotos`), sous sa propre visibilité. Supprimer une photo ou sa proposition supprime ses objets (`AreaProposalPhotoStorageListener`) ; `app:area-proposal-photos:purge-pending` supprime les photos dont l'envoi n'est pas venu dans l'heure (à planifier toutes les heures), et `app:photo-storage:setup` crée le bucket. `PhotoStorage` est la couture : `S3PhotoStorage` (AsyncAws S3, variables `S3_*`) signe avec l'adresse que voit le navigateur (`S3_PUBLIC_ENDPOINT`), vérifie et supprime avec celle de l'API (`S3_ENDPOINT`) ; les tests utilisent `InMemoryPhotoStorage`. En local, `compose.override.yml` lance MinIO (ports 19900 et 19901). Front : `useUploadAreaProposalPhoto` (`libs/vue/espace-api/composables`) enchaîne les trois étapes, et supprime la photo en attente quand l'envoi ou sa vérification échoue.
 - **Les diagrammes de workflow** : une ressource dont l'entité a un workflow Symfony expose `GET /api/<ressources>/{uuid}/workflow_mermaid` (le `WorkflowDiagramProvider` de lychen/api, voir [son README](../../libs/php/api/README.md#workflow-diagrams)), le flowchart Mermaid du panneau Workflow du profiler avec la place courante de l'élément mise en évidence, qu'un front affiche avec mermaid.js. L'entité est chargée comme par le Get de la ressource, donc les règles de visibilité ci-dessus s'appliquent. Déclarer l'opération après le `#[Get]` simple (les IRI sont générées à partir du premier) avec `map: false`.
 
 ### Cycle de vie des annonces et modération
@@ -154,8 +156,8 @@ du monorepo, sur le tenant `espace` — voir [deployment.md](../deployment.md#ce
 
 > **Statut : non implémentée.** Cette partie est la conception visée du processus de
 > validation et de mise en relation d'espace. Rien n'en existe encore dans le monorepo :
-> espace-api n'a aucune dépendance Temporal, Novu ou Minio, `projects/espace` n'a pas de
-> worker, et les annonces ne portent pas d'image. Aujourd'hui, la validation, ce sont les
+> que les photos des propositions sur Minio (voir Tel que construit) : espace-api n'a aucune
+> dépendance Temporal ou Novu et `projects/espace` n'a pas de worker. Aujourd'hui, la validation, ce sont les
 > workflows Symfony de [Cycle de vie des annonces et modération](#cycle-de-vie-des-annonces-et-modération),
 > appliqués par des opérations d'API. Les conventions ci-dessous sont celles à suivre quand
 > cette architecture sera construite ; d'ici là, elles ne décrivent aucun code.
@@ -188,7 +190,7 @@ Dokploy
     └── Worker Temporal (même image Docker que l'API, entrypoint bin/worker.php)
 ```
 
-**Environnement DEV** : Temporal, Novu et Minio doivent tourner sur des **instances partagées**, pas en local, comme Zitadel aujourd'hui. Objectif : ne pas avoir à faire tourner ces services sur les machines de dev. Seuls l'API, le front et le worker de `espace.lychen` seraient lancés localement, pointant vers ces instances partagées.
+**Environnement DEV** : Temporal et Novu doivent tourner sur des **instances partagées**, pas en local, comme Zitadel aujourd'hui (Minio n'a pas d'instance partagée : il tourne en local, dans le `compose.override.yml` d'espace-api). Objectif : ne pas avoir à faire tourner ces services sur les machines de dev. Seuls l'API, le front et le worker de `espace.lychen` seraient lancés localement, pointant vers ces instances partagées.
 
 > À documenter séparément quand disponible : URLs des instances partagées DEV, procédure d'obtention des credentials/namespaces Temporal, Zitadel, Novu.
 
