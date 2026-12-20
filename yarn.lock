@@ -2335,6 +2335,7 @@ __metadata:
     "@lychen/vue-i18n": "workspace:*"
     "@lychen/vue-icons": "workspace:*"
     "@lychen/vue-zitadel": "workspace:*"
+    "@tanstack/vue-form": "catalog:"
     "@tanstack/vue-query": "catalog:"
     "@vite-pwa/assets-generator": "catalog:"
     "@vitejs/plugin-vue": "catalog:"
@@ -2343,6 +2344,7 @@ __metadata:
     vite: "catalog:"
     vue: "catalog:"
     vue-router: "catalog:"
+    zod: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2837,7 +2839,11 @@ __metadata:
     "@lychen/vue-components-core": "workspace:*"
     "@lychen/vue-i18n": "workspace:*"
     "@lychen/vue-icons": "workspace:*"
+    "@tanstack/vue-form": "catalog:"
+    "@vitejs/plugin-vue": "catalog:"
+    vite: "catalog:"
     vue: "catalog:"
+    zod: "catalog:"
   languageName: unknown
   linkType: soft
 

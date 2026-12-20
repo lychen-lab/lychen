@@ -21,10 +21,12 @@
     "@lychen/vue-i18n": "workspace:*",
     "@lychen/vue-icons": "workspace:*",
     "@lychen/vue-zitadel": "workspace:*",
+    "@tanstack/vue-form": "catalog:",
     "@tanstack/vue-query": "catalog:",
     "@vueuse/core": "catalog:",
     "vue": "catalog:",
-    "vue-router": "catalog:"
+    "vue-router": "catalog:",
+    "zod": "catalog:"
   },
   "devDependencies": {
     "@vite-pwa/assets-generator": "catalog:",

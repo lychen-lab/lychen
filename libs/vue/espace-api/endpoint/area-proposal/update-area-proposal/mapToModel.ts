@@ -22,6 +22,7 @@ export function mapToModel(data: ApiAreaProposalsUuidPatchResponse): Model {
     altitude: optional(data.altitude),
     // The API exposes its workflow's marking: the front only knows a state.
     state: oneOf(AREA_PROPOSAL_STATE, data.place),
+    rejectionReason: optional(data.rejectionReason),
     activityCodes: data.activities ?? [],
     proposer: toPersonName(data.proposerFirstName, data.proposerLastName),
     createdAt: toDate(data.createdAt),

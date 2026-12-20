@@ -577,7 +577,9 @@ another API.
 - The endpoint composables subscribe when called with `{ live: true }`:
   `useGetAreaProposals` to the `/api/area_proposals/:uuid` URL pattern, and refetches;
   `useGetAreaProposal` to the proposal's own IRI, and writes the pushed payload, mapped to
-  the front model like a `GET` response, straight into its query cache.
+  the front model like a `GET` response, straight into its query cache. A draft is
+  read again with a `GET` instead, as no update carries its rejection reason; so is a deleted
+  proposal, which then answers 404.
 
 **Configuration**, on the API's compose (the dev defaults live in
 [`compose.yml`](../projects/espace/api/compose.yml)):

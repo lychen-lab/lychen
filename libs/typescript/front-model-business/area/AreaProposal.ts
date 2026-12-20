@@ -32,6 +32,11 @@ export interface AreaProposal {
   proposer?: PersonName;
   createdAt?: Date;
   archivedAt?: Date;
+  /**
+   * Why moderation sent it back to a draft. Only its owner reads it, and only by a fetch: a live
+   * update never carries it. Cleared when they submit it again.
+   */
+  rejectionReason?: string;
 }
 
 /** What the creation form gives. */
@@ -49,3 +54,8 @@ export interface AreaProposalCreateInput {
 
 /** The fields to change; those left out are kept. */
 export type AreaProposalUpdateInput = Partial<Omit<AreaProposalCreateInput, 'id'>>;
+
+/** What moderation gives when it sends a submitted proposal back to its owner. */
+export interface AreaProposalRejectInput {
+  rejectionReason: NonNullable<AreaProposal['rejectionReason']>;
+}

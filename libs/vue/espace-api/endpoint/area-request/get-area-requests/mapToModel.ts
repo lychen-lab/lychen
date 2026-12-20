@@ -1,6 +1,12 @@
 import type { ApiAreaRequestsGetCollectionResponse } from '@lychen/typescript-espace-api-sdk/generated/espace-api';
 import type { Collection } from '@lychen/typescript-api-mapping/Collection';
-import { oneOf, optional, required, toCollection } from '@lychen/typescript-api-mapping/mapping';
+import {
+  oneOf,
+  optional,
+  required,
+  toCollection,
+  toDate,
+} from '@lychen/typescript-api-mapping/mapping';
 import {
   AREA_REQUEST_STATE,
   type AreaRequest,
@@ -27,5 +33,6 @@ function mapToMember(data: ApiAreaRequestsGetCollectionResponse['member'][number
     state: oneOf(AREA_REQUEST_STATE, data.place),
     activityCodes: data.activities ?? [],
     requester: toPersonName(data.requesterFirstName, data.requesterLastName),
+    createdAt: toDate(data.createdAt),
   };
 }
