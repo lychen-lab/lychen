@@ -14,12 +14,36 @@ import LandProposalForm from './LandProposalForm.vue';
 
 let mounted: ReturnType<typeof mountComponent> | undefined;
 
+/** Picks an option of a select, as a person does. */
+async function change(element: Element | null | undefined, value: string) {
+  const select = element as HTMLSelectElement;
+  select.value = value;
+  select.dispatchEvent(new Event('change', { bubbles: true }));
+  await flushPromises();
+}
+
 afterEach(() => mounted?.unmount());
 
 const ACTIVITIES = [
   { code: 'gardening', label: 'Jardinage' },
   { code: 'beehives', label: 'Ruches' },
 ];
+
+/** What the form gives for details left unsaid. */
+const NO_DETAILS = {
+  postalCode: null,
+  areaType: null,
+  sunExposure: null,
+  soilType: null,
+  compensation: null,
+  waterAccess: null,
+  toolsAvailable: null,
+  storageAvailable: null,
+  accessibleForReducedMobility: null,
+  rules: [],
+  availableFrom: null,
+  availableUntil: null,
+};
 
 const PROPOSAL = {
   title: 'Potager',
@@ -64,16 +88,71 @@ describe('LandProposalForm', () => {
 
     expect(onSubmit).toHaveBeenCalledWith({
       ...PROPOSAL,
+      ...NO_DETAILS,
       title: 'Potager partagé',
       activityCodes: ['beehives', 'gardening'],
     });
   });
 
+  it('emits the details, the rules one per line, and gives back those of the proposal it edits', async () => {
+    const onSubmit = vi.fn();
+    const form = renderForm({
+      onSubmit,
+      mode: 'edit',
+      initialValues: {
+        ...PROPOSAL,
+        areaType: 'orchard',
+        waterAccess: false,
+        rules: ['Pas de feu.'],
+        availableFrom: '2027-03-01',
+      },
+    });
+    expect((fieldByLabel(form, 'Type d’espace') as HTMLSelectElement).value).toBe('orchard');
+    expect((fieldByLabel(form, 'Accès à l’eau') as HTMLSelectElement).value).toBe('no');
+
+    await fill(fieldByLabel(form, 'Code postal'), '59000');
+    await change(fieldByLabel(form, 'Ensoleillement'), 'full_sun');
+    await change(fieldByLabel(form, 'Accès à l’eau'), 'yes');
+    await change(fieldByLabel(form, 'Type d’espace'), '');
+    await fill(fieldByLabel(form, 'Règles du lieu'), 'Pas de feu.\n\n  Refermer le portail.  ');
+    await fill(fieldByLabel(form, 'Disponible jusqu’au'), '2027-10-31');
+    await submitForm(form);
+
+    expect(onSubmit).toHaveBeenCalledWith({
+      ...PROPOSAL,
+      ...NO_DETAILS,
+      postalCode: '59000',
+      sunExposure: 'full_sun',
+      waterAccess: true,
+      rules: ['Pas de feu.', 'Refermer le portail.'],
+      availableFrom: '2027-03-01',
+      availableUntil: '2027-10-31',
+    });
+  });
+
+  it('refuses a postal code that is not 5 digits, and a period that ends before it starts', async () => {
+    const onSubmit = vi.fn();
+    const form = renderForm({ onSubmit, initialValues: PROPOSAL });
+
+    await fill(fieldByLabel(form, 'Code postal'), '590');
+    await fill(fieldByLabel(form, 'Disponible à partir du'), '2027-10-31');
+    await fill(fieldByLabel(form, 'Disponible jusqu’au'), '2027-03-01');
+    await submitForm(form);
+
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(fieldMessages(form)).toEqual(
+      expect.arrayContaining([
+        'Un code postal a 5 chiffres.',
+        'La fin de la disponibilité précède son début.',
+      ]),
+    );
+  });
+
   it('lists the activities it is given, with their labels', () => {
     const form = renderForm();
-    const labels = [...form.querySelectorAll('fieldset label')].map((label) =>
-      label.textContent?.trim(),
-    );
+    const labels = [...form.querySelectorAll('label')]
+      .filter((label) => label.querySelector('[data-activity]'))
+      .map((label) => label.textContent?.trim());
     expect(labels).toEqual(['Jardinage', 'Ruches']);
   });
 
@@ -121,6 +200,6 @@ describe('LandProposalForm', () => {
     expect(fieldMessages(mounted.element)).toEqual([]);
 
     await submitForm(mounted.element);
-    expect(onSubmit).toHaveBeenCalledWith({ ...PROPOSAL, city: 'Roubaix' });
+    expect(onSubmit).toHaveBeenCalledWith({ ...PROPOSAL, ...NO_DETAILS, city: 'Roubaix' });
   });
 });

@@ -34,4 +34,7 @@ export default {
     'This listing changed state in the meantime: it has just been reloaded, check where it stands.',
   not_yours: 'This listing is not yours: only its owner can submit, archive or delete it.',
   error: 'The operation failed. Try again.',
+  photo_conflict: 'Photos only change on a draft: this listing was submitted or archived.',
+  photo_refused: 'This photo was refused: a JPEG, PNG or WebP of 5 MB at most, 10 photos at most.',
+  photo_error: 'The photo could not be uploaded. Try again.',
 } satisfies typeof frFr;
