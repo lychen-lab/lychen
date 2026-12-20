@@ -107,11 +107,12 @@ useHead({
 useSchemaOrg([
   definePlace({
     name: () => proposal.value?.title ?? t('title'),
-    address: () => ({
-      addressLocality: proposal.value?.city,
-      postalCode: proposal.value?.postalCode,
+    // Each field resolves on its own: schema.org's definers take no getter of a whole object.
+    address: {
+      addressLocality: () => proposal.value?.city,
+      postalCode: () => proposal.value?.postalCode,
       addressCountry: 'FR',
-    }),
+    },
   }),
 ]);
 </script>
