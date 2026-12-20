@@ -9,79 +9,67 @@ Lychen is an environmental and agricultural symbiosis platform connecting food p
 ## Conventions
 
 The rules of the repository, for people and agents alike, sit in `docs/conventions/`, one file per
-topic. Claude Code reads each one through its import below: change a rule in its file, never here,
-and give a new file its import.
+topic: change a rule in its file, never here. Claude Code reads the ones every task needs through
+their import below:
 
-- How to run moon, the tasks every project has, what CI runs and redoes: @docs/conventions/tasks.md
-- Tool versions, `yarn.lock`, the catalog and the Yarn constraints: @docs/conventions/toolchain.md
+- Where the tool versions are pinned, `yarn.lock`, the catalog and the Yarn constraints: @docs/conventions/toolchain.md
 - Playwright and PHPUnit: @docs/conventions/testing.md
 - Where a project or a library goes, its moon id and its package name: @docs/conventions/naming-and-placement.md
-- The Vue side: component layers, server state, forms, auth, translations, Vite: @docs/conventions/frontend.md
-- The Symfony side: API Platform, events, fixtures, Mercure, databases, a new API: @docs/conventions/backend.md
-- The TypeScript SDKs, and the client they share: @docs/conventions/api-sdks.md
-- The PHP SDKs, through which an API calls another: @docs/conventions/php-api-sdks.md
-- The front's business model and the endpoint composables: @docs/conventions/api-front-libs.md
 - Where a dependency is declared, and what moon writes from it: @docs/conventions/monorepo-wiring.md
-- TypeScript, YAML, Prettier, the order of a Vue component: @docs/conventions/code-style.md
+- Where the code style is configured, and the types of props and emits: @docs/conventions/code-style.md
+
+The others load only for the files they rule, through a rule of `.claude/rules/` that imports them
+(its `paths`): `tasks.md` (moon tasks, CI, images, the pre-commit hook), `frontend.md`,
+`api-front-libs.md` and `backend.md`. The two on the API SDKs load through a skill
+([API SDKs](#api-sdks)). A new file gets an import here or a rule there. Always (a summary of
+`tasks.md` and `frontend.md`: change a rule there first, then here):
+
+- Run a task with `moon run <project-id>:<task>`, or `moon run :<task>` for every project: moon
+  2.6 has no `moon <project-id>:<task>` shorthand.
+- The pre-commit hook skips PHP projects: run `moon run <project>:format-fix` by hand. Never set
+  php-cs-fixer rules or paths on the command line, and never edit `.moon/hooks/` (moon writes it).
+- PHPStan debt is frozen in each API's `phpstan-baseline.neon`: new code passes clean, and the
+  baseline never grows. A PR needs the `QG | Gate` check green.
+- The `myko/` branch prefix belongs to Myko's night agent: never use it for other work.
+- Vue: Composition API with `<script setup lang="ts">`, no Options API.
 
 `docs/README.md` indexes every document, with what each one is worth (norm, runbook, proposal…).
 `docs/getting-started.md` runs the stack locally and holds the one registry of local ports,
 `docs/adding-an-api.md` every step of a new API.
 
-## Repository Structure
+### API SDKs
+
+Each API has a TypeScript SDK (`libs/typescript/<api>-api-sdk`) and a PHP SDK
+(`libs/php/<api>-api-sdk`), generated from its OpenAPI spec. Read the `api-sdks` skill
+(`.claude/skills/api-sdks/SKILL.md`) before generating, scaffolding or changing one, or making an
+API call another. Always (a summary of `docs/conventions/api-sdks.md`, `php-api-sdks.md` and
+`api-front-libs.md`: change a rule there first, then here):
+
+- Never edit an SDK's `generated/`. Change the generator only in `libs/typescript/api-sdk-config`
+  / `libs/php/api-sdk-config`, and a client default only in `libs/typescript/api-client`, never in
+  one SDK or one `use<Api>Api()`.
+- An API calls another only through that API's PHP SDK, never by hand-written HTTP. The frontends
+  never call an SDK (`docs/conventions/api-front-libs.md`).
+- A caller reads an API error's body with `readApiStatus(error)`, `readApiViolations(error)` /
+  `readApiFieldErrors(error, byCode)` (`libs/typescript/api-client`), never from the message.
+
+## Required reading
+
+Before working on a product, its libraries included, read its `CLAUDE.md` when it has one
+(`projects/<product>/CLAUDE.md`: its projects and libraries), and:
+
+- `projects/tera`: `docs/tera/architecture.md` (DTO resources, voters, uuids) before changing the
+  API.
+- `projects/espace`: `docs/espace/architecture.md`, in full: what is built (DTO resources, listing
+  lifecycle and moderation, Mercure), then the target Temporal/Novu/Minio design, not implemented
+  yet.
+- `projects/myko`: `docs/myko/spec.fr.md` first.
+- `projects/flora`: the READMEs its `CLAUDE.md` lists (the APIs' shared conventions, its events).
+- `projects/funga`: the README its `CLAUDE.md` lists (the APIs' shared conventions).
+- `projects/common`, the shared services: its `README.md` (which are deployed, which only run
+  locally).
 
 Every moon project, with what it is for, its layer, stack and tags, is listed in
 [`docs/projects.md`](docs/projects.md), generated from each moon.yml's `project.description` by
 `moon run workspace-checks:project-catalogue` (the `project-catalogue` workspace check fails when
-it is out of date or a project has no description). The map below gives the folders:
-
-```
-/projects          # Applications (the things that run)
-  /tera            # Main agricultural platform
-    /CLAUDE.md     # Tera's projects and libraries, and what to read before changing them
-    /api           # Symfony REST API (PHP). Read docs/tera/architecture.md (DTO resources, voters, uuids) before changing it.
-    /app           # Vue 3 SPA (PWA)
-    /website       # Static marketing site (SSG)
-    /tests-e2e     # Playwright E2E tests
-  /espace          # Another domain product (api/app/website, same structure as tera)
-    /CLAUDE.md     # Project-specific context, read it before working in this project. It points to docs/espace/architecture.md: what is built (DTO resources, listing lifecycle and moderation, Mercure), then the target Temporal/Novu/Minio design, not implemented yet.
-  /flora           # Flora domain (API only)
-    /CLAUDE.md     # Flora's projects and libraries, and what to read before changing them
-  /funga           # Funga domain, the fungus species (API only)
-    /CLAUDE.md     # Funga's projects and libraries, and what to read before changing them
-  /myko            # Mushroom cultivation (api/app). Read projects/myko/CLAUDE.md and docs/myko/spec.fr.md first.
-  /robust          # Robust, a catalog application (a territory's local actors): its marketing site only (SSG, parked)
-  /storybook       # Component workshop (Storybook 10)
-  /website         # Main Lychen website (SSG)
-  /zitadel         # Self-hosted Zitadel identity provider (Dokploy-deployed)
-  /common          # Shared infra: central RabbitMQ, central Mercure hub, mailpit, MCO, lychen-network (README.md: deployed or local only)
-
-/libs              # Reusable libraries
-  /css/core        # Tailwind design tokens, and the fonts (emitted by each frontend's Vite build)
-  /typescript/     # TypeScript libraries, incl. the API SDKs (<api>-api-sdk), their client (api-client), the front's business model (front-model-business), api-mapping and the applications catalog (applications: every application's alias and the catalog's types)
-  /vue/            # Vue component/composable libraries, incl. each domain's lib (tera, myko: its components and the labels of its codes), each API's front lib (<api>-api), api-query, the catalog's UI (applications, with the feature lists no frontend shows yet) and drawio (the sites' diagrams, rendered from their diagrams/*.drawio sources)
-  /php/            # PHP/Symfony bundles and libraries, the APIs' PHP SDKs (<api>-api-sdk) and their generator's configuration (api-sdk-config)
-  /assets/         # Shared brand/content assets per domain (logos, icons) and the catalog's covers (applications), linked into the public/ of `asset` frontends by assets-sync (.moon/tasks/tag-asset.yml)
-  /events/         # Example body (JSON) of each event a domain publishes on the bus, read by the tests of its producer and consumers, see its README
-  /vite/           # The frontends' Vite configs, called from each vite.config.ts: ssg (defineSsgViteConfig, SSG scaffold), pwa (definePwaViteConfig)
-  /caddy/          # Shared Caddyfiles (pwa, ssg, symfony), see its README
-  /docker/         # Shared Dockerfiles (frontend image, Symfony APIs' image)
-
-/docs              # Long-form docs (deployment, decisions, audits) and one folder per domain, docs/<domain>/ (tera, espace, myko). README.md is their index and says in which language they are written
-  /conventions     # The rules of the repository, imported above
-
-/templates         # `moon generate` templates (api-sdk, php-api-sdk, typescript-lib, vue-lib); no API template (docs/adding-an-api.md)
-
-/tools             # Repository tooling
-  /workspace-checks # Repository-wide checks (moon project, run by the QG Lint job) and the docs/projects.md generator
-  /phpstan         # The one PHPStan toolset: the APIs' lint and the editor's image (.moon/scripts/phpstan.sh)
-
-/.moon             # Moonrepo configuration
-  workspace.yml    # Workspace constraints, VCS hooks
-  toolchains.yml   # Node, Yarn, TypeScript, Composer settings
-  hooks/           # Git hooks moon writes from workspace.yml (never edit them; their scripts sit in scripts/)
-  tasks/           # Shared task definitions (assets-library.yml, frontend.yml, frontend-docker.yml, php.yml, php-api-sdk.yml, symfony-ci.yml, symfony-docker.yml, typescript.yml, tag-*.yml)
-
-/.github           # GitHub configuration: workflows, their composite actions (actions/)
-  /scripts         # The workflows' Node scripts (moon project github-scripts: Myko's scope check, linted and formatted like any JS project)
-```
+it is out of date or a project has no description).

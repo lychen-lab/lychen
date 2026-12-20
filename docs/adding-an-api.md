@@ -122,7 +122,7 @@ none.
 
 - `projects/<domain>/CLAUDE.md`, as [Flora's](../projects/flora/CLAUDE.md): what it is, what to read
   first, its projects and libraries.
-- The map in the root `CLAUDE.md`, and [the index](README.md).
+- The "Required reading" list of the root `CLAUDE.md`, and [the index](README.md).
 - A longer document, when one is needed, in `docs/<domain>/`.
 
 ## 6. Its SDKs

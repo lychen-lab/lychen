@@ -1,8 +1,8 @@
 # Code conventions
 
-- **TypeScript strict mode** everywhere; ESLint flat config with Vue + TS rules
-- **No `console.log`** in production code (ESLint error)
-- **YAML files** must use `.yml` extension (enforced)
-- **Prettier**: 100-char line width, single quotes, trailing commas
-- **Vue SFC order**: `<template>` → `<script>` → `<style>`
+The style of the code is set in the configuration of TypeScript (`tsconfig.options.json`), ESLint
+(`eslint.config.js`) and Prettier (`prettier.config.js`), and the `typecheck`, `lint` and `format`
+tasks of the frontend stack's projects check it ([tasks](tasks.md)). One rule that they do not
+check:
+
 - **Props/emits**: `defineProps<T>()` and `defineEmits<E>()` with full TypeScript types
