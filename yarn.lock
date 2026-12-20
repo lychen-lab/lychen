@@ -2692,7 +2692,6 @@ __metadata:
     vite-plugin-mkcert: "catalog:"
     vite-plugin-vue-devtools: "catalog:"
     vite-ssg: "catalog:"
-    vite-ssg-sitemap: "npm:^0.11.1"
     vue: "catalog:"
     vue-router: "catalog:"
   languageName: unknown
@@ -11783,13 +11782,6 @@ __metadata:
   peerDependencies:
     vite: ^3.0.0 || ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
   checksum: 10c0/01094bd247dec8cc83e25159247c410f618320692bf78c88f09a54cd014c2d84a62f7ff06aa682209843b131b32414cc222462ea91ad4e449ef8857d34919a74
-  languageName: node
-  linkType: hard
-
-"vite-ssg-sitemap@npm:^0.11.1":
-  version: 0.11.1
-  resolution: "vite-ssg-sitemap@npm:0.11.1"
-  checksum: 10c0/f4ec9bc7eabe7f5bc2336de05f65cb8fa655b3e0ee7513bb36e23bdbe80d9eaa17eef770f11e9fd5f3397c861f6171e80a6c887a9090c70b4c7248569d24ac7c
   languageName: node
   linkType: hard
 

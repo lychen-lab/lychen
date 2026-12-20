@@ -34,8 +34,11 @@ Novu : rien n'en existe encore. Sa part Minio, les photos des propositions, est 
   modération, suit son état, l'archive ou la supprime. Les modérateurs
   examinent les annonces soumises sous `/moderation`. Les demandes n'ont pas encore d'écrans
   pour leur auteur.
-- **`espace-website`** (`projects/espace/website`) : site statique (SSG), une page d'accueil et
-  les conditions d'utilisation.
+- **`espace-website`** (`projects/espace/website`) : site statique (SSG) : une page d'accueil, le
+  fonctionnement (avec une FAQ), les conditions d'utilisation et la politique de confidentialité
+  propre à Espace (les formulaires et l'application vers lesquels il mène, que la politique
+  commune des sites statiques ne couvre pas). Ses appels à l'action ouvrent encore les
+  formulaires Tally.
 
 Les trois sont déployés via Dokploy par le pipeline du monorepo
 ([deployment.md](../deployment.md)). L'API s'appuie sur les services partagés :

@@ -4,6 +4,11 @@
     :seo-paragraph="t('footer.seo_paragraph')"
     display-pronunciation
   >
+    <RouterLink
+      :to="{ name: ROUTE_HOW_IT_WORKS.name }"
+      class="text-sm underline"
+      >{{ t('footer.how_it_works') }}</RouterLink
+    >
     <span class="text-sm"
       >{{ t('association_link') }}
       <a
@@ -20,7 +25,8 @@ import { computed } from 'vue';
 import { CONFIG } from './i18n';
 import { usePrefixedI18n } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { ROUTE_TERMS_OF_USE } from '@/views/terms-of-use';
-import { ROUTE_PRIVACY_POLICY } from '@lychen/vue-components-website/views/privacy-policy';
+import { ROUTE_HOW_IT_WORKS } from '@/views/how-it-works';
+import { ROUTE_PRIVACY_POLICY } from '@/views/privacy-policy';
 
 import FooterMain from '@lychen/vue-components-website/footer/FooterMain.vue';
 
