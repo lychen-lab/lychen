@@ -91,6 +91,109 @@
       </FormItem>
     </FormField>
 
+    <fieldset class="flex flex-col gap-4 rounded-2xl border border-on-surface/10 p-4">
+      <legend class="px-1 text-sm font-medium">{{ t('details_legend') }}</legend>
+      <p class="-mt-2 text-xs text-on-surface/60">{{ t('details_hint') }}</p>
+
+      <FormField
+        v-slot="{ field }"
+        name="postalCode"
+      >
+        <FormItem>
+          <FormLabel>{{ t('postal_code_label') }}</FormLabel>
+          <FormControl>
+            <Input
+              autocomplete="postal-code"
+              inputmode="numeric"
+              name="postalCode"
+              :model-value="field.state.value"
+              @update:model-value="field.handleChange"
+              @blur="field.handleBlur"
+            />
+          </FormControl>
+          <FormMessage />
+        </FormItem>
+      </FormField>
+
+      <div class="grid grid-cols-2 gap-4">
+        <FormField
+          v-for="name in SELECT_FIELDS"
+          :key="name"
+          v-slot="{ field }"
+          :name="name"
+        >
+          <FormItem>
+            <FormLabel>{{ t(SELECT_LABELS[name]) }}</FormLabel>
+            <FormControl>
+              <select
+                :name="name"
+                :class="SELECT_CLASS"
+                :value="field.state.value ?? UNSPECIFIED"
+                @change="field.handleChange(($event.target as HTMLSelectElement).value)"
+                @blur="field.handleBlur"
+              >
+                <option :value="UNSPECIFIED">{{ t('unspecified') }}</option>
+                <option
+                  v-for="option in selectOptions[name]"
+                  :key="option.value"
+                  :value="option.value"
+                >
+                  {{ option.label }}
+                </option>
+              </select>
+            </FormControl>
+            <FormMessage />
+          </FormItem>
+        </FormField>
+      </div>
+
+      <FormField
+        v-slot="{ field }"
+        name="rules"
+      >
+        <FormItem>
+          <FormLabel>{{ t('rules_label') }}</FormLabel>
+          <FormControl>
+            <textarea
+              rows="4"
+              name="rules"
+              :class="TEXTAREA_CLASS"
+              :value="field.state.value"
+              :aria-description="t('rules_hint')"
+              @input="field.handleChange(($event.target as HTMLTextAreaElement).value)"
+              @blur="field.handleBlur"
+            />
+          </FormControl>
+          <p class="text-xs text-on-surface/60">{{ t('rules_hint') }}</p>
+          <FormMessage />
+        </FormItem>
+      </FormField>
+
+      <div class="grid grid-cols-2 gap-4">
+        <FormField
+          v-for="name in DATE_FIELDS"
+          :key="name"
+          v-slot="{ field }"
+          :name="name"
+        >
+          <FormItem>
+            <FormLabel>{{ t(DATE_LABELS[name]) }}</FormLabel>
+            <FormControl>
+              <input
+                type="date"
+                :name="name"
+                :class="SELECT_CLASS"
+                :value="field.state.value"
+                @input="field.handleChange(($event.target as HTMLInputElement).value)"
+                @blur="field.handleBlur"
+              />
+            </FormControl>
+            <FormMessage />
+          </FormItem>
+        </FormField>
+      </div>
+    </fieldset>
+
     <FormField
       v-slot="{ field }"
       name="activityCodes"
@@ -145,12 +248,16 @@
 
 <script lang="ts" setup>
 import { useForm } from '@tanstack/vue-form';
-import { watch } from 'vue';
+import { computed, watch } from 'vue';
 import type { AreaActivity } from '@lychen/typescript-front-model-business/area/AreaActivity';
-import type {
-  AreaProposal,
-  AreaProposalCreateInput,
+import {
+  COMPENSATION,
+  SOIL_TYPE,
+  SUN_EXPOSURE,
+  type AreaProposal,
+  type AreaProposalCreateInput,
 } from '@lychen/typescript-front-model-business/area/AreaProposal';
+import { AREA_TYPE } from '@lychen/typescript-front-model-business/area/AreaType';
 import { Button } from '@lychen/vue-components-core/button';
 import { Checkbox } from '@lychen/vue-components-core/checkbox';
 import {
@@ -169,8 +276,14 @@ import {
 } from '@lychen/vue-components-core/number-field';
 import { PRESETS } from '@lychen/vue-components-core/utils/Preset';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
+import { useAreaProposalLabels } from '../../composables/use-area-proposal-labels/useAreaProposalLabels';
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
-import { landProposalFormSchema, type LandProposalFormValues } from './landProposalFormSchema';
+import {
+  CHOICE,
+  UNSPECIFIED,
+  landProposalFormSchema,
+  type LandProposalFormValues,
+} from './landProposalFormSchema';
 
 /**
  * The form to create or edit a proposal. It emits the `AreaProposalCreateInput` to send: the screen
@@ -194,6 +307,18 @@ const props = defineProps<{
     | 'city'
     | 'altitude'
     | 'activityCodes'
+    | 'postalCode'
+    | 'areaType'
+    | 'sunExposure'
+    | 'soilType'
+    | 'compensation'
+    | 'waterAccess'
+    | 'toolsAvailable'
+    | 'storageAvailable'
+    | 'accessibleForReducedMobility'
+    | 'rules'
+    | 'availableFrom'
+    | 'availableUntil'
   >;
   /** A request is running: the button waits. */
   submitting?: boolean;
@@ -224,6 +349,72 @@ const TEXTAREA_CLASS = [
   PRESETS.FocusOutline,
   PRESETS.InputField,
 ];
+// The same look for the native selects and date fields: the phone's own pickers, which a
+// screen reader knows.
+const SELECT_CLASS = ['flex h-10 w-full px-3 text-sm', PRESETS.FocusOutline, PRESETS.InputField];
+
+const SELECT_FIELDS = [
+  'areaType',
+  'sunExposure',
+  'soilType',
+  'compensation',
+  'waterAccess',
+  'toolsAvailable',
+  'storageAvailable',
+  'accessibleForReducedMobility',
+] as const;
+type SelectField = (typeof SELECT_FIELDS)[number];
+const SELECT_LABELS: Record<SelectField, string> = {
+  areaType: 'area_type_label',
+  sunExposure: 'sun_exposure_label',
+  soilType: 'soil_type_label',
+  compensation: 'compensation_label',
+  waterAccess: 'water_access_label',
+  toolsAvailable: 'tools_available_label',
+  storageAvailable: 'storage_available_label',
+  accessibleForReducedMobility: 'accessible_for_reduced_mobility_label',
+};
+
+const DATE_FIELDS = ['availableFrom', 'availableUntil'] as const;
+const DATE_LABELS: Record<(typeof DATE_FIELDS)[number], string> = {
+  availableFrom: 'available_from_label',
+  availableUntil: 'available_until_label',
+};
+
+const { areaTypeLabel, sunExposureLabel, soilTypeLabel, compensationLabel } =
+  useAreaProposalLabels();
+
+function optionsOf<T extends string>(
+  constants: Readonly<Record<string, T>>,
+  label: (code: T) => string,
+) {
+  return Object.values(constants).map((value) => ({ value, label: label(value) }));
+}
+
+const selectOptions = computed<Record<SelectField, { value: string; label: string }[]>>(() => {
+  const choices = [
+    { value: CHOICE.Yes, label: t('yes') },
+    { value: CHOICE.No, label: t('no') },
+  ];
+  return {
+    areaType: optionsOf(AREA_TYPE, areaTypeLabel),
+    sunExposure: optionsOf(SUN_EXPOSURE, sunExposureLabel),
+    soilType: optionsOf(SOIL_TYPE, soilTypeLabel),
+    compensation: optionsOf(COMPENSATION, compensationLabel),
+    waterAccess: choices,
+    toolsAvailable: choices,
+    storageAvailable: choices,
+    accessibleForReducedMobility: choices,
+  };
+});
+
+/** A yes / no answer as its select shows it, not said when unknown. */
+function toChoice(value: boolean | undefined): string {
+  if (value === undefined) {
+    return UNSPECIFIED;
+  }
+  return value ? CHOICE.Yes : CHOICE.No;
+}
 
 const schema = landProposalFormSchema(t);
 const initial = props.initialValues;
@@ -236,6 +427,18 @@ const defaultValues: LandProposalFormValues = {
   city: initial?.city ?? '',
   altitude: initial?.altitude,
   activityCodes: initial?.activityCodes ?? [],
+  postalCode: initial?.postalCode ?? '',
+  areaType: initial?.areaType ?? UNSPECIFIED,
+  sunExposure: initial?.sunExposure ?? UNSPECIFIED,
+  soilType: initial?.soilType ?? UNSPECIFIED,
+  compensation: initial?.compensation ?? UNSPECIFIED,
+  waterAccess: toChoice(initial?.waterAccess),
+  toolsAvailable: toChoice(initial?.toolsAvailable),
+  storageAvailable: toChoice(initial?.storageAvailable),
+  accessibleForReducedMobility: toChoice(initial?.accessibleForReducedMobility),
+  rules: (initial?.rules ?? []).join('\n'),
+  availableFrom: initial?.availableFrom ?? '',
+  availableUntil: initial?.availableUntil ?? '',
 };
 
 const form = useForm({

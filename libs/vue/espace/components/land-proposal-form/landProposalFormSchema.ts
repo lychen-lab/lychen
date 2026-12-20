@@ -1,7 +1,22 @@
 import * as z from 'zod';
+import {
+  COMPENSATION,
+  SOIL_TYPE,
+  SUN_EXPOSURE,
+} from '@lychen/typescript-front-model-business/area/AreaProposal';
+import { AREA_TYPE } from '@lychen/typescript-front-model-business/area/AreaType';
 
 /** The longest title and city, as the API takes them. */
 export const LAND_PROPOSAL_TEXT_MAX_LENGTH = 255;
+
+/** How many rules a proposal has at most, each of `LAND_PROPOSAL_TEXT_MAX_LENGTH` characters. */
+export const LAND_PROPOSAL_RULES_MAX = 20;
+
+/** The value of a select left on "not said". */
+export const UNSPECIFIED = '';
+
+/** The values of a yes / no / not said select. */
+export const CHOICE = { Yes: 'yes', No: 'no' } as const;
 
 /** A form's own `t`, which words the messages of its schema. */
 export type Translate = (key: string, values?: Record<string, unknown>) => string;
@@ -14,30 +29,96 @@ function positiveInteger(messages: { required: string; invalid: string }) {
   return z.number({ error: messages.required }).int(messages.invalid).min(1, messages.invalid);
 }
 
+/** One of the constants, or null when not said. */
+function optionalCode<T extends string>(constants: Readonly<Record<string, T>>) {
+  const values: readonly string[] = Object.values(constants);
+  function isCode(value: string): value is T {
+    return values.includes(value);
+  }
+  return z
+    .string()
+    .optional()
+    .transform((value): T | null => (value && isCode(value) ? value : null));
+}
+
+/** Yes, no, or null when not said. */
+function optionalChoice() {
+  return z
+    .string()
+    .optional()
+    .transform((value) => (value === CHOICE.Yes ? true : value === CHOICE.No ? false : null));
+}
+
 /**
  * The rules of a proposal, those of the API (`AreaProposalPost`): a title and a city of at most
  * `LAND_PROPOSAL_TEXT_MAX_LENGTH` characters, a description, whole positive surfaces in m², a whole
- * altitude in metres, and the codes of the activities it welcomes. Its output is the
+ * altitude in metres, the codes of the activities it welcomes, and the optional details: a postal
+ * code of 5 digits, codes and yes / no answers that may stay unsaid, rules one per line, a period
+ * of availability that does not end before it starts. Its output is the
  * `AreaProposalCreateInput` to send, and the edit's full input as well.
  */
 export function landProposalFormSchema(t: Translate) {
   const tooLong = t('too_long', { max: LAND_PROPOSAL_TEXT_MAX_LENGTH });
 
-  return z.object({
-    title: requiredText(t('title_required')).max(LAND_PROPOSAL_TEXT_MAX_LENGTH, tooLong),
-    description: requiredText(t('description_required')),
-    surfaceTotal: positiveInteger({
-      required: t('surface_total_required'),
-      invalid: t('surface_invalid'),
-    }),
-    surfaceToShare: positiveInteger({
-      required: t('surface_to_share_required'),
-      invalid: t('surface_invalid'),
-    }),
-    city: requiredText(t('city_required')).max(LAND_PROPOSAL_TEXT_MAX_LENGTH, tooLong),
-    altitude: z.number({ error: t('altitude_required') }).int(t('altitude_invalid')),
-    activityCodes: z.array(z.string()).default([]),
-  });
+  return z
+    .object({
+      title: requiredText(t('title_required')).max(LAND_PROPOSAL_TEXT_MAX_LENGTH, tooLong),
+      description: requiredText(t('description_required')),
+      surfaceTotal: positiveInteger({
+        required: t('surface_total_required'),
+        invalid: t('surface_invalid'),
+      }),
+      surfaceToShare: positiveInteger({
+        required: t('surface_to_share_required'),
+        invalid: t('surface_invalid'),
+      }),
+      city: requiredText(t('city_required')).max(LAND_PROPOSAL_TEXT_MAX_LENGTH, tooLong),
+      altitude: z.number({ error: t('altitude_required') }).int(t('altitude_invalid')),
+      activityCodes: z.array(z.string()).default([]),
+      postalCode: z
+        .string()
+        .trim()
+        .optional()
+        .refine((value) => !value || /^\d{5}$/.test(value), t('postal_code_invalid'))
+        .transform((value) => value || null),
+      areaType: optionalCode(AREA_TYPE),
+      sunExposure: optionalCode(SUN_EXPOSURE),
+      soilType: optionalCode(SOIL_TYPE),
+      compensation: optionalCode(COMPENSATION),
+      waterAccess: optionalChoice(),
+      toolsAvailable: optionalChoice(),
+      storageAvailable: optionalChoice(),
+      accessibleForReducedMobility: optionalChoice(),
+      // One rule per line, blank lines left out.
+      rules: z
+        .string()
+        .optional()
+        .transform((text) =>
+          (text ?? '')
+            .split('\n')
+            .map((line) => line.trim())
+            .filter(Boolean),
+        )
+        .pipe(
+          z
+            .array(z.string().max(LAND_PROPOSAL_TEXT_MAX_LENGTH, tooLong))
+            .max(LAND_PROPOSAL_RULES_MAX, t('rules_too_many', { max: LAND_PROPOSAL_RULES_MAX })),
+        ),
+      availableFrom: z
+        .string()
+        .optional()
+        .transform((value) => value || null),
+      availableUntil: z
+        .string()
+        .optional()
+        .transform((value) => value || null),
+    })
+    .refine(
+      // Two calendar days, `YYYY-MM-DD`, compare as text.
+      ({ availableFrom, availableUntil }) =>
+        !availableFrom || !availableUntil || availableUntil >= availableFrom,
+      { message: t('available_until_before_from'), path: ['availableUntil'] },
+    );
 }
 
 /** The values of the form's fields as they are typed, any of them still blank. */

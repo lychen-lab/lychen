@@ -23,9 +23,16 @@ Symfony (voir [Mises en relation](#mises-en-relation)).
   PostgreSQL et son Redis (`compose.yml`). Pas de conteneur worker.
 - **`espace-app`** (`projects/espace/app`) : PWA Vue 3, réservée aux utilisateurs connectés.
   Elle liste les propositions et les demandes de terrain, en affiche une, et garde des favoris
-  dans le `localStorage` du navigateur (non liés au compte). Dans « Mes espaces »
-  (`/my-land-proposals`), un propriétaire crée une proposition, la modifie tant qu'elle est en
-  brouillon, la soumet à la modération, suit son état, l'archive ou la supprime. Les modérateurs
+  dans le `localStorage` du navigateur (non liés au compte). La page d'une proposition montre ses
+  photos, ses caractéristiques, ses règles et son hôte (`LandProposalGallery`,
+  `LandProposalCharacteristics`, `LandProposalRules`, `LandProposalHost` de `libs/vue/espace`),
+  une carte sa première photo. La liste des propositions se cherche par ville, activité, type
+  d'espace, surface minimale et autour de la personne (la position du navigateur, gardée à deux
+  décimales, avec un rayon ; chaque carte donne alors sa distance), chaque filtre dans l'URL
+  (`views/land-proposals/proposalFilters.ts`, `LandProposalFilters`). Dans « Mes espaces » (`/my-land-proposals`), un propriétaire crée
+  une proposition avec ses détails, la modifie tant qu'elle est en brouillon, ajoute, ordonne et
+  supprime ses photos sur la page du brouillon (`LandProposalPhotosEditor`), la soumet à la
+  modération, suit son état, l'archive ou la supprime. Les modérateurs
   examinent les annonces soumises sous `/moderation`. Les demandes n'ont pas encore d'écrans
   pour leur auteur.
 - **`espace-website`** (`projects/espace/website`) : site statique (SSG), une page d'accueil et

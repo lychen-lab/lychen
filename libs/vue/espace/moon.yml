@@ -7,7 +7,7 @@ id: vue-espace
 language: typescript
 layer: library
 project:
-  description: "Espace's domain components: land proposal card, form and badge, land request card"
+  description: "Espace's domain components: land proposal card, form, badge, gallery, characteristics, rules, host, photo editor and search filters, land request card, the labels of a proposal's codes"
 # Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
 stack: frontend
 tags:
