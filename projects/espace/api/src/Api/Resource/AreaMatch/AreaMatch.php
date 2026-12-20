@@ -171,6 +171,13 @@ final class AreaMatch
     #[Map(source: 'proposal', transform: [AreaMatchFields::class, 'ownerGivenName'])]
     public ?string $ownerFirstName = null;
 
+    /** The latest message of the conversation, up to 140 characters: a list's preview. */
+    #[Map(source: 'messages', transform: [AreaMatchFields::class, 'lastMessage'])]
+    public ?string $lastMessage = null;
+
+    #[Map(source: 'messages', transform: [AreaMatchFields::class, 'lastMessageAt'])]
+    public ?\DateTimeImmutable $lastMessageAt = null;
+
     /** The user's side of the contact: `owner` (of the proposal) or `requester`. */
     #[Map(source: 'place', transform: CurrentParty::class)]
     public ?string $myRole = null;

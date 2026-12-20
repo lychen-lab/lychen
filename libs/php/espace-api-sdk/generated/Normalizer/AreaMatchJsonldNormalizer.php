@@ -213,14 +213,48 @@ class AreaMatchJsonldNormalizer implements DenormalizerInterface, NormalizerInte
             $object->ownerFirstName = null;
             unset($data['ownerFirstName']);
         }
-        if (\array_key_exists('myRole', $data) && $data['myRole'] !== null) {
-            $value_8 = $data['myRole'];
-            if (is_string($data['myRole'])) {
-                $value_8 = $data['myRole'];
-            } elseif (is_null($data['myRole'])) {
-                $value_8 = $data['myRole'];
+        if (\array_key_exists('lastMessage', $data) && $data['lastMessage'] !== null) {
+            $value_8 = $data['lastMessage'];
+            if (is_string($data['lastMessage'])) {
+                $value_8 = $data['lastMessage'];
+            } elseif (is_null($data['lastMessage'])) {
+                $value_8 = $data['lastMessage'];
             }
-            $object->myRole = $value_8;
+            $object->lastMessage = $value_8;
+            unset($data['lastMessage']);
+        }
+        elseif (\array_key_exists('lastMessage', $data)) {
+            $object->lastMessage = null;
+            unset($data['lastMessage']);
+        }
+        if (\array_key_exists('lastMessageAt', $data) && $data['lastMessageAt'] !== null) {
+            $date_3 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['lastMessageAt']);
+            if (false === $date_3) {
+                if (is_string($data['lastMessageAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['lastMessageAt'])) {
+                    try {
+                        $date_3 = new \DateTime($data['lastMessageAt']);
+                    } catch (\Exception) {
+                        throw new \Lychen\EspaceApiSdk\Generated\Runtime\Normalizer\InvalidDateException($data['lastMessageAt'], 'Y-m-d\TH:i:sP');
+                    }
+                } else {
+                    throw new \Lychen\EspaceApiSdk\Generated\Runtime\Normalizer\InvalidDateException($data['lastMessageAt'], 'Y-m-d\TH:i:sP');
+                }
+            }
+            $object->lastMessageAt = $date_3;
+            unset($data['lastMessageAt']);
+        }
+        elseif (\array_key_exists('lastMessageAt', $data)) {
+            $object->lastMessageAt = null;
+            unset($data['lastMessageAt']);
+        }
+        if (\array_key_exists('myRole', $data) && $data['myRole'] !== null) {
+            $value_9 = $data['myRole'];
+            if (is_string($data['myRole'])) {
+                $value_9 = $data['myRole'];
+            } elseif (is_null($data['myRole'])) {
+                $value_9 = $data['myRole'];
+            }
+            $object->myRole = $value_9;
             unset($data['myRole']);
         }
         elseif (\array_key_exists('myRole', $data)) {
@@ -228,13 +262,13 @@ class AreaMatchJsonldNormalizer implements DenormalizerInterface, NormalizerInte
             unset($data['myRole']);
         }
         if (\array_key_exists('unreadMessages', $data) && $data['unreadMessages'] !== null) {
-            $value_9 = $data['unreadMessages'];
+            $value_10 = $data['unreadMessages'];
             if (is_int($data['unreadMessages'])) {
-                $value_9 = $data['unreadMessages'];
+                $value_10 = $data['unreadMessages'];
             } elseif (is_null($data['unreadMessages'])) {
-                $value_9 = $data['unreadMessages'];
+                $value_10 = $data['unreadMessages'];
             }
-            $object->unreadMessages = $value_9;
+            $object->unreadMessages = $value_10;
             unset($data['unreadMessages']);
         }
         elseif (\array_key_exists('unreadMessages', $data)) {
@@ -242,13 +276,13 @@ class AreaMatchJsonldNormalizer implements DenormalizerInterface, NormalizerInte
             unset($data['unreadMessages']);
         }
         if (\array_key_exists('uuid', $data) && $data['uuid'] !== null) {
-            $value_10 = $data['uuid'];
+            $value_11 = $data['uuid'];
             if (is_string($data['uuid'])) {
-                $value_10 = $data['uuid'];
+                $value_11 = $data['uuid'];
             } elseif (is_null($data['uuid'])) {
-                $value_10 = $data['uuid'];
+                $value_11 = $data['uuid'];
             }
-            $object->uuid = $value_10;
+            $object->uuid = $value_11;
             unset($data['uuid']);
         }
         elseif (\array_key_exists('uuid', $data)) {
@@ -256,11 +290,11 @@ class AreaMatchJsonldNormalizer implements DenormalizerInterface, NormalizerInte
             unset($data['uuid']);
         }
         if (\array_key_exists('createdAt', $data) && $data['createdAt'] !== null) {
-            $date_3 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['createdAt']);
-            if (false === $date_3) {
+            $date_4 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['createdAt']);
+            if (false === $date_4) {
                 if (is_string($data['createdAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['createdAt'])) {
                     try {
-                        $date_3 = new \DateTime($data['createdAt']);
+                        $date_4 = new \DateTime($data['createdAt']);
                     } catch (\Exception) {
                         throw new \Lychen\EspaceApiSdk\Generated\Runtime\Normalizer\InvalidDateException($data['createdAt'], 'Y-m-d\TH:i:sP');
                     }
@@ -268,7 +302,7 @@ class AreaMatchJsonldNormalizer implements DenormalizerInterface, NormalizerInte
                     throw new \Lychen\EspaceApiSdk\Generated\Runtime\Normalizer\InvalidDateException($data['createdAt'], 'Y-m-d\TH:i:sP');
                 }
             }
-            $object->createdAt = $date_3;
+            $object->createdAt = $date_4;
             unset($data['createdAt']);
         }
         elseif (\array_key_exists('createdAt', $data)) {
@@ -276,22 +310,22 @@ class AreaMatchJsonldNormalizer implements DenormalizerInterface, NormalizerInte
             unset($data['createdAt']);
         }
         if (\array_key_exists('place', $data) && $data['place'] !== null) {
-            $value_11 = $data['place'];
+            $value_12 = $data['place'];
             if (is_string($data['place'])) {
-                $value_11 = $data['place'];
+                $value_12 = $data['place'];
             } elseif (is_null($data['place'])) {
-                $value_11 = $data['place'];
+                $value_12 = $data['place'];
             }
-            $object->place = $value_11;
+            $object->place = $value_12;
             unset($data['place']);
         }
         elseif (\array_key_exists('place', $data)) {
             $object->place = null;
             unset($data['place']);
         }
-        foreach ($data as $key => $value_12) {
+        foreach ($data as $key => $value_13) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_12;
+                $object[$key] = $value_13;
             }
         }
         return $object;
@@ -389,48 +423,60 @@ class AreaMatchJsonldNormalizer implements DenormalizerInterface, NormalizerInte
             }
             $dataArray['ownerFirstName'] = $value_7;
         }
-        if (array_key_exists('myRole', get_object_vars($data)) && null !== ($data->myRole ?? null)) {
-            $value_8 = $data->myRole;
-            if (is_string($data->myRole)) {
-                $value_8 = $data->myRole;
-            } elseif (is_null($data->myRole)) {
-                $value_8 = $data->myRole;
+        if (array_key_exists('lastMessage', get_object_vars($data)) && null !== ($data->lastMessage ?? null)) {
+            $value_8 = $data->lastMessage;
+            if (is_string($data->lastMessage)) {
+                $value_8 = $data->lastMessage;
+            } elseif (is_null($data->lastMessage)) {
+                $value_8 = $data->lastMessage;
             }
-            $dataArray['myRole'] = $value_8;
+            $dataArray['lastMessage'] = $value_8;
+        }
+        if (array_key_exists('lastMessageAt', get_object_vars($data)) && null !== ($data->lastMessageAt ?? null)) {
+            $dataArray['lastMessageAt'] = $data->lastMessageAt?->format('000000' === $data->lastMessageAt?->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
+        }
+        if (array_key_exists('myRole', get_object_vars($data)) && null !== ($data->myRole ?? null)) {
+            $value_9 = $data->myRole;
+            if (is_string($data->myRole)) {
+                $value_9 = $data->myRole;
+            } elseif (is_null($data->myRole)) {
+                $value_9 = $data->myRole;
+            }
+            $dataArray['myRole'] = $value_9;
         }
         if (array_key_exists('unreadMessages', get_object_vars($data)) && null !== ($data->unreadMessages ?? null)) {
-            $value_9 = $data->unreadMessages;
+            $value_10 = $data->unreadMessages;
             if (is_int($data->unreadMessages)) {
-                $value_9 = $data->unreadMessages;
+                $value_10 = $data->unreadMessages;
             } elseif (is_null($data->unreadMessages)) {
-                $value_9 = $data->unreadMessages;
+                $value_10 = $data->unreadMessages;
             }
-            $dataArray['unreadMessages'] = $value_9;
+            $dataArray['unreadMessages'] = $value_10;
         }
         if (array_key_exists('uuid', get_object_vars($data)) && null !== ($data->uuid ?? null)) {
-            $value_10 = $data->uuid;
+            $value_11 = $data->uuid;
             if (is_string($data->uuid)) {
-                $value_10 = $data->uuid;
+                $value_11 = $data->uuid;
             } elseif (is_null($data->uuid)) {
-                $value_10 = $data->uuid;
+                $value_11 = $data->uuid;
             }
-            $dataArray['uuid'] = $value_10;
+            $dataArray['uuid'] = $value_11;
         }
         if (array_key_exists('createdAt', get_object_vars($data)) && null !== ($data->createdAt ?? null)) {
             $dataArray['createdAt'] = $data->createdAt?->format('000000' === $data->createdAt?->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('place', get_object_vars($data)) && null !== ($data->place ?? null)) {
-            $value_11 = $data->place;
+            $value_12 = $data->place;
             if (is_string($data->place)) {
-                $value_11 = $data->place;
+                $value_12 = $data->place;
             } elseif (is_null($data->place)) {
-                $value_11 = $data->place;
+                $value_12 = $data->place;
             }
-            $dataArray['place'] = $value_11;
+            $dataArray['place'] = $value_12;
         }
-        foreach ($data->additionalPropertyEntries() as $key => $value_12) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_13) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_12;
+                $dataArray[$key] = $value_13;
             }
         }
         return $dataArray;

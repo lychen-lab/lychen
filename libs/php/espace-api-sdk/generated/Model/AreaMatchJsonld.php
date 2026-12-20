@@ -66,6 +66,16 @@ class AreaMatchJsonld implements AdditionalPropertiesInterface
      */
     public ?string $ownerFirstName;
     /**
+     * The latest message of the conversation, up to 140 characters: a list's preview.
+     *
+     * @var string|null
+     */
+    public ?string $lastMessage;
+    /**
+     * @var \DateTime|null
+     */
+    public ?\DateTime $lastMessageAt;
+    /**
      * The user's side of the contact: `owner` (of the proposal) or `requester`.
      *
      * @var string|null
@@ -91,6 +101,6 @@ class AreaMatchJsonld implements AdditionalPropertiesInterface
     public ?string $place;
     public function definedProperties(): array
     {
-        return ['context' => '@context', 'id' => '@id', 'type' => '@type', 'proposalId' => 'proposalId', 'proposalTitle' => 'proposalTitle', 'proposalCity' => 'proposalCity', 'requestId' => 'requestId', 'introduction' => 'introduction', 'respondBy' => 'respondBy', 'answeredAt' => 'answeredAt', 'endedAt' => 'endedAt', 'requesterFirstName' => 'requesterFirstName', 'ownerFirstName' => 'ownerFirstName', 'myRole' => 'myRole', 'unreadMessages' => 'unreadMessages', 'uuid' => 'uuid', 'createdAt' => 'createdAt', 'place' => 'place'];
+        return ['context' => '@context', 'id' => '@id', 'type' => '@type', 'proposalId' => 'proposalId', 'proposalTitle' => 'proposalTitle', 'proposalCity' => 'proposalCity', 'requestId' => 'requestId', 'introduction' => 'introduction', 'respondBy' => 'respondBy', 'answeredAt' => 'answeredAt', 'endedAt' => 'endedAt', 'requesterFirstName' => 'requesterFirstName', 'ownerFirstName' => 'ownerFirstName', 'lastMessage' => 'lastMessage', 'lastMessageAt' => 'lastMessageAt', 'myRole' => 'myRole', 'unreadMessages' => 'unreadMessages', 'uuid' => 'uuid', 'createdAt' => 'createdAt', 'place' => 'place'];
     }
 }

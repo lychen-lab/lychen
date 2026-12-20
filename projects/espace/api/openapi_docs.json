@@ -1441,6 +1441,22 @@
                         },
                         "style": "deepObject",
                         "explode": true
+                    },
+                    {
+                        "name": "order[createdAt]",
+                        "in": "query",
+                        "description": "desc: the newest first, for a conversation that loads its older messages page after page",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "asc",
+                                "desc"
+                            ]
+                        },
+                        "style": "form",
+                        "explode": true
                     }
                 ]
             }
@@ -5104,6 +5120,20 @@
                                     "null"
                                 ]
                             },
+                            "lastMessage": {
+                                "description": "The latest message of the conversation, up to 140 characters: a list's preview.",
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "lastMessageAt": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "date-time"
+                            },
                             "myRole": {
                                 "description": "The user's side of the contact: `owner` (of the proposal) or `requester`.",
                                 "type": [
@@ -5202,7 +5232,7 @@
                         }
                     }
                 ],
-                "description": "A message of an accepted contact, which its two parties only read (AreaMatchPartyExtension:\n404 for anyone else). Written through `POST /api/area_matches/{uuid}/messages`; a contact's\nmessages are `GET /api/area_match_messages?match=<uuid>`, oldest first, 30 a page.\n\nKeep this the only class mapped from the AreaMatchMessage entity."
+                "description": "A message of an accepted contact, which its two parties only read (AreaMatchPartyExtension:\n404 for anyone else). Written through `POST /api/area_matches/{uuid}/messages`; a contact's\nmessages are `GET /api/area_match_messages?match=<uuid>`, oldest first (`order[createdAt]=desc`:\nnewest first), 30 a page.\n\nKeep this the only class mapped from the AreaMatchMessage entity."
             },
             "AreaProposal.AreaProposalPatch.jsonMergePatch": {
                 "type": "object",
@@ -6950,7 +6980,7 @@
         },
         {
             "name": "AreaMatchMessage",
-            "description": "A message of an accepted contact, which its two parties only read (AreaMatchPartyExtension:\n404 for anyone else). Written through `POST /api/area_matches/{uuid}/messages`; a contact's\nmessages are `GET /api/area_match_messages?match=<uuid>`, oldest first, 30 a page.\n\nKeep this the only class mapped from the AreaMatchMessage entity."
+            "description": "A message of an accepted contact, which its two parties only read (AreaMatchPartyExtension:\n404 for anyone else). Written through `POST /api/area_matches/{uuid}/messages`; a contact's\nmessages are `GET /api/area_match_messages?match=<uuid>`, oldest first (`order[createdAt]=desc`:\nnewest first), 30 a page.\n\nKeep this the only class mapped from the AreaMatchMessage entity."
         },
         {
             "name": "AreaProposal",

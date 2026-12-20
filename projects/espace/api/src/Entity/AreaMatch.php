@@ -62,7 +62,7 @@ class AreaMatch extends AbstractIdOrmAndUuidApiIdentified
      * @var Collection<int, AreaMatchMessage>
      */
     #[ORM\OneToMany(targetEntity: AreaMatchMessage::class, mappedBy: 'match', cascade: ['remove'], orphanRemoval: true)]
-    #[ORM\OrderBy(['createdAt' => 'ASC'])]
+    #[ORM\OrderBy(['createdAt' => 'ASC', 'id' => 'ASC'])]
     private Collection $messages;
 
     public function __construct()
