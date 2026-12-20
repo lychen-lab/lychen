@@ -27,8 +27,10 @@ yet. Its Minio part, the proposals' photos, is built (see [Photos](#api-exposure
   photos on the draft's page (`LandProposalPhotosEditor`), submits it to moderation, follows its
   state, archives or deletes it. Moderators review the submitted listings under `/moderation`. Requests have no screens of
   their owner's yet.
-- **`espace-website`** (`projects/espace/website`): static site (SSG), a home page and the terms
-  of use.
+- **`espace-website`** (`projects/espace/website`): static site (SSG): a home page, how it works
+  (with a FAQ), the terms of use and Espace's own privacy policy (the forms and the app it leads
+  to, which the static sites' shared policy does not cover). Its calls to action still open the
+  Tally forms.
 
 All three are deployed through Dokploy by the monorepo's pipeline
 ([deployment.md](../deployment.md)). The API relies on the shared services:

@@ -4,7 +4,8 @@
     "legal_menus": {
       "terms_of_use": "Conditions générales d'utilisation",
       "privacy_policy": "Protection des données"
-    }
+    },
+    "how_it_works": "Comment ça marche ?"
   },
   "nav": {
     "cta_proposal": "Partager mon espace",
