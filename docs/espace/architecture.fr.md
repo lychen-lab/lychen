@@ -25,7 +25,10 @@ Novu : rien n'en existe encore. Sa part Minio, les photos des propositions, est 
   dans le `localStorage` du navigateur (non liés au compte). La page d'une proposition montre ses
   photos, ses caractéristiques, ses règles et son hôte (`LandProposalGallery`,
   `LandProposalCharacteristics`, `LandProposalRules`, `LandProposalHost` de `libs/vue/espace`),
-  une carte sa première photo. Dans « Mes espaces » (`/my-land-proposals`), un propriétaire crée
+  une carte sa première photo. La liste des propositions se cherche par ville, activité, type
+  d'espace, surface minimale et autour de la personne (la position du navigateur, gardée à deux
+  décimales, avec un rayon ; chaque carte donne alors sa distance), chaque filtre dans l'URL
+  (`views/land-proposals/proposalFilters.ts`, `LandProposalFilters`). Dans « Mes espaces » (`/my-land-proposals`), un propriétaire crée
   une proposition avec ses détails, la modifie tant qu'elle est en brouillon, ajoute, ordonne et
   supprime ses photos sur la page du brouillon (`LandProposalPhotosEditor`), la soumet à la
   modération, suit son état, l'archive ou la supprime. Les modérateurs
