@@ -358,6 +358,10 @@ export type AreaProposalJsonld = HydraItemBaseSchema & {
     photos?: Array<PhotoJsonld>;
     proposerFirstName?: string | null;
     proposerLastName?: string | null;
+    /**
+     * Whether the user proposed it; never in a Mercure update.
+     */
+    mine?: boolean | null;
     uuid?: string | null;
     createdAt?: string | null;
     place?: string | null;

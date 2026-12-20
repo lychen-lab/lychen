@@ -199,7 +199,7 @@ du monorepo, sur le tenant `espace` — voir [deployment.md](../deployment.md#ce
   `useGetAreaProposals(filters, { live: true })` tiennent leur cache à jour avec lui.
 - **Le motif de refus n'est jamais publié** : tout utilisateur connecté peut s'abonner aux
   topics des propositions, donc une mise à jour porte la proposition sans son
-  `rejectionReason`. Un écran qui voit sa propre proposition revenir en `draft` lit le motif
+  `rejectionReason`, ni son `mine` (si l'utilisateur l'a proposée, que donne un GET : l'app ne propose de contacter que le propriétaire de celle d'un autre). Un écran qui voit sa propre proposition revenir en `draft` lit le motif
   par un `GET`.
 - **Pas un canal de notification.** Mercure reflète les données sur les écrans ouverts.
   espace n'envoie encore aucune notification : l'architecture cible les envoie depuis les

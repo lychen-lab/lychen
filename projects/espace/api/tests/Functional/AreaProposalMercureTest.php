@@ -37,6 +37,9 @@ class AreaProposalMercureTest extends AbstractApiTestCase
         // the login above only held for the POST, but still the proposer: a draft proposal
         // is only visible to its own.
         $item = $this->browser()->actingAs($person)->get($iri)->assertStatus(200)->json()->decoded();
+        // But whose it is: every subscriber gets the update, the proposer's `mine` is theirs only.
+        self::assertTrue($item['mine']);
+        unset($item['mine']);
         self::assertSame($item, json_decode($update->getData(), true, flags: \JSON_THROW_ON_ERROR));
     }
 

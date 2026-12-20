@@ -185,7 +185,9 @@ on the `espace` tenant — see [deployment.md](../deployment.md#central-mercure-
   endpoint composables: `useGetAreaProposal(uuid, { live: true })` and
   `useGetAreaProposals(filters, { live: true })` keep their cache in step with it.
 - **The rejection reason is never published**: every signed-in user may subscribe to the
-  proposals' topics, so an update carries the proposal without its `rejectionReason`. A
+  proposals' topics, so an update carries the proposal without its `rejectionReason`, nor its
+  `mine` (whether the user proposed it, which a GET gives: the app offers to contact the owner of
+  someone else's only). A
   screen that sees its own proposal come back to `draft` reads the reason with a `GET`.
 - **Not a notification channel.** Mercure mirrors data to screens that are open. espace
   sends no notification yet: the target design sends them from Temporal activities, through
