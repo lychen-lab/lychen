@@ -88,11 +88,17 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \Lychen\EspaceApiSdk\Generated\Model\PhotoJsonld::class => \Lychen\EspaceApiSdk\Generated\Normalizer\PhotoJsonldNormalizer::class,
         
+        \Lychen\EspaceApiSdk\Generated\Model\PhotoJsonldNoid::class => \Lychen\EspaceApiSdk\Generated\Normalizer\PhotoJsonldNoidNormalizer::class,
+        
+        \Lychen\EspaceApiSdk\Generated\Model\PublicAreaProposalJsonld::class => \Lychen\EspaceApiSdk\Generated\Normalizer\PublicAreaProposalJsonldNormalizer::class,
+        
         \Lychen\EspaceApiSdk\Generated\Model\ApiAreaActivitiesGetResponse200::class => \Lychen\EspaceApiSdk\Generated\Normalizer\ApiAreaActivitiesGetResponse200Normalizer::class,
         
         \Lychen\EspaceApiSdk\Generated\Model\ApiAreaProposalsGetResponse200::class => \Lychen\EspaceApiSdk\Generated\Normalizer\ApiAreaProposalsGetResponse200Normalizer::class,
         
         \Lychen\EspaceApiSdk\Generated\Model\ApiAreaRequestsGetResponse200::class => \Lychen\EspaceApiSdk\Generated\Normalizer\ApiAreaRequestsGetResponse200Normalizer::class,
+        
+        \Lychen\EspaceApiSdk\Generated\Model\ApiPublicAreaProposalsGetResponse200::class => \Lychen\EspaceApiSdk\Generated\Normalizer\ApiPublicAreaProposalsGetResponse200Normalizer::class,
         
         \Jane\Component\JsonSchemaRuntime\Reference::class => \Lychen\EspaceApiSdk\Generated\Runtime\Normalizer\ReferenceNormalizer::class,
     ], $normalizersCache = [];
@@ -168,9 +174,12 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \Lychen\EspaceApiSdk\Generated\Normalizer\HydraItemBaseSchemaContextOneOf1Normalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\HydraItemBaseSchemaContextOneOf1Normalizer(),
             \Lychen\EspaceApiSdk\Generated\Normalizer\MercureSubscriptionJsonldNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\MercureSubscriptionJsonldNormalizer(),
             \Lychen\EspaceApiSdk\Generated\Normalizer\PhotoJsonldNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\PhotoJsonldNormalizer(),
+            \Lychen\EspaceApiSdk\Generated\Normalizer\PhotoJsonldNoidNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\PhotoJsonldNoidNormalizer(),
+            \Lychen\EspaceApiSdk\Generated\Normalizer\PublicAreaProposalJsonldNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\PublicAreaProposalJsonldNormalizer(),
             \Lychen\EspaceApiSdk\Generated\Normalizer\ApiAreaActivitiesGetResponse200Normalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\ApiAreaActivitiesGetResponse200Normalizer(),
             \Lychen\EspaceApiSdk\Generated\Normalizer\ApiAreaProposalsGetResponse200Normalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\ApiAreaProposalsGetResponse200Normalizer(),
             \Lychen\EspaceApiSdk\Generated\Normalizer\ApiAreaRequestsGetResponse200Normalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\ApiAreaRequestsGetResponse200Normalizer(),
+            \Lychen\EspaceApiSdk\Generated\Normalizer\ApiPublicAreaProposalsGetResponse200Normalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\ApiPublicAreaProposalsGetResponse200Normalizer(),
             \Lychen\EspaceApiSdk\Generated\Runtime\Normalizer\ReferenceNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Runtime\Normalizer\ReferenceNormalizer(),
             default => throw new \InvalidArgumentException('Unknown normalizer class: ' . $normalizerClass),
         };

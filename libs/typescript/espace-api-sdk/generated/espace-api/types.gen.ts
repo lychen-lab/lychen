@@ -542,6 +542,61 @@ export type PhotoJsonld = {
     url?: string;
 };
 
+export type PhotoJsonldNoid = {
+    id?: string;
+    url?: string;
+};
+
+/**
+ * A published proposal as anyone may read it, signed in or not: the public site's listings.
+ * Only published proposals, and only what says nothing of whom it belongs to nor exactly where
+ * it is: no proposer, no rejection reason, no altitude, its point rounded to about a kilometre
+ * and its first photo only.
+ *
+ * Mapped by hand (PublicAreaProposalProvider), not with #[Map]: AreaProposal is the one class
+ * mapped from the entity. AreaVisibilityExtension keeps the published ones only, for anyone,
+ * on these operations (their `publicRead` option); PublicRead opens them to anonymous requests,
+ * answers 304 to a request that has their ETag, and limits each address's requests.
+ */
+export type PublicAreaProposalJsonld = HydraItemBaseSchema & {
+    uuid?: string | null;
+    createdAt?: string | null;
+    title?: string | null;
+    description?: string | null;
+    surfaceToShare?: number | null;
+    city?: string | null;
+    postalCode?: string | null;
+    activities?: Array<string>;
+    /**
+     * Rounded to two decimals, about a kilometre.
+     */
+    latitude?: number | null;
+    /**
+     * Rounded to two decimals, about a kilometre.
+     */
+    longitude?: number | null;
+    /**
+     * In km, from the `near` point of a search; null without one.
+     */
+    distance?: number | null;
+    areaType?: 'garden' | 'field' | 'orchard' | 'cellar' | 'greenhouse' | 'rooftop' | 'other' | null;
+    waterAccess?: boolean | null;
+    toolsAvailable?: boolean | null;
+    storageAvailable?: boolean | null;
+    accessibleForReducedMobility?: boolean | null;
+    sunExposure?: 'full_sun' | 'partial_shade' | 'shade' | null;
+    soilType?: 'clay' | 'sandy' | 'loamy' | 'chalky' | 'stony' | 'humus' | null;
+    compensation?: 'free' | 'harvest_sharing' | 'maintenance' | null;
+    rules?: Array<string>;
+    availableFrom?: string | null;
+    availableUntil?: string | null;
+    /**
+     * Its first photo, with a URL that shows it for an hour at least; null without any. Without
+     * the generated @id, which would differ at each request, and so would the ETag.
+     */
+    photo?: PhotoJsonldNoid | null;
+};
+
 /**
  * Unprocessable entity
  */
@@ -1932,3 +1987,124 @@ export type ApiMercureSubscriptionGetResponses = {
 };
 
 export type ApiMercureSubscriptionGetResponse = ApiMercureSubscriptionGetResponses[keyof ApiMercureSubscriptionGetResponses];
+
+export type ApiPublicareaProposalsGetCollectionData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * The collection page number
+         */
+        page?: number;
+        /**
+         * The number of items per page
+         */
+        itemsPerPage?: number;
+        /**
+         * Enable or disable pagination
+         */
+        pagination?: boolean;
+        /**
+         * Filter by activity code
+         */
+        activity?: string;
+        /**
+         * Filter by activity code
+         */
+        'activity[]'?: Array<string>;
+        /**
+         * Filter by city (partial, case-insensitive)
+         */
+        city?: string;
+        /**
+         * Filter by city (partial, case-insensitive)
+         */
+        'city[]'?: Array<string>;
+        /**
+         * Filter by kind of space
+         */
+        areaType?: 'garden' | 'field' | 'orchard' | 'cellar' | 'greenhouse' | 'rooftop' | 'other';
+        /**
+         * Filter by kind of space
+         */
+        'areaType[]'?: Array<'garden' | 'field' | 'orchard' | 'cellar' | 'greenhouse' | 'rooftop' | 'other'>;
+        /**
+         * Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)
+         */
+        'surfaceToShare[gt]'?: string;
+        /**
+         * Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)
+         */
+        'surfaceToShare[gte]'?: string;
+        /**
+         * Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)
+         */
+        'surfaceToShare[lt]'?: string;
+        /**
+         * Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)
+         */
+        'surfaceToShare[lte]'?: string;
+        /**
+         * Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)
+         */
+        'surfaceToShare[ne]'?: string;
+        /**
+         * Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)
+         */
+        'surfaceToShare[between]'?: string;
+        /**
+         * latitude,longitude: only the listings within radius km of this point, each with its distance
+         */
+        near?: string;
+        /**
+         * The radius of near, in km
+         */
+        radius?: number;
+        /**
+         * PublicAreaProposal order[createdAt]
+         */
+        'order[createdAt]'?: 'asc' | 'desc' | 'ASC' | 'DESC';
+    };
+    url: '/api/public/area_proposals';
+};
+
+export type ApiPublicareaProposalsGetCollectionResponses = {
+    /**
+     * PublicAreaProposal.jsonld collection.
+     */
+    200: HydraCollectionBaseSchema & {
+        member: Array<PublicAreaProposalJsonld>;
+    };
+};
+
+export type ApiPublicareaProposalsGetCollectionResponse = ApiPublicareaProposalsGetCollectionResponses[keyof ApiPublicareaProposalsGetCollectionResponses];
+
+export type ApiPublicareaProposalsUuidGetData = {
+    body?: never;
+    path: {
+        /**
+         * PublicAreaProposal identifier
+         */
+        uuid: string;
+    };
+    query?: never;
+    url: '/api/public/area_proposals/{uuid}';
+};
+
+export type ApiPublicareaProposalsUuidGetErrors = {
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+};
+
+export type ApiPublicareaProposalsUuidGetError = ApiPublicareaProposalsUuidGetErrors[keyof ApiPublicareaProposalsUuidGetErrors];
+
+export type ApiPublicareaProposalsUuidGetResponses = {
+    /**
+     * PublicAreaProposal resource
+     */
+    200: PublicAreaProposalJsonld;
+};
+
+export type ApiPublicareaProposalsUuidGetResponse = ApiPublicareaProposalsUuidGetResponses[keyof ApiPublicareaProposalsUuidGetResponses];

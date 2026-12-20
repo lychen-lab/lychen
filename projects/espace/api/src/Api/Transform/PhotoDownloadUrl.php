@@ -3,8 +3,7 @@
 namespace App\Api\Transform;
 
 use App\Entity\AreaProposalPhoto;
-use App\Storage\PhotoRules;
-use App\Storage\PhotoStorage;
+use App\Storage\PhotoDownloadUrls;
 use Symfony\Component\ObjectMapper\TransformCallableInterface;
 
 /**
@@ -15,7 +14,7 @@ use Symfony\Component\ObjectMapper\TransformCallableInterface;
  */
 final readonly class PhotoDownloadUrl implements TransformCallableInterface
 {
-    public function __construct(private PhotoStorage $storage)
+    public function __construct(private PhotoDownloadUrls $urls)
     {
     }
 
@@ -25,6 +24,6 @@ final readonly class PhotoDownloadUrl implements TransformCallableInterface
             return null;
         }
 
-        return $this->storage->presignDownload($value, new \DateTimeImmutable(PhotoRules::DOWNLOAD_TTL));
+        return $this->urls->url($value);
     }
 }
