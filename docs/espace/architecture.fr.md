@@ -23,9 +23,10 @@ et Minio : rien n'en existe encore.
   Elle liste les propositions et les demandes de terrain, en affiche une, et garde des favoris
   dans le `localStorage` du navigateur (non liés au compte). Dans « Mes espaces »
   (`/my-land-proposals`), un propriétaire crée une proposition, la modifie tant qu'elle est en
-  brouillon, la soumet à la modération, suit son état, l'archive ou la supprime. Les modérateurs
-  examinent les annonces soumises sous `/moderation`. Les demandes n'ont pas encore d'écrans
-  pour leur auteur.
+  brouillon, la soumet à la modération, suit son état, l'archive ou la supprime. « Mes demandes »
+  (`/my-land-requests`) fait de même pour l'espace que l'on cherche, une demande de terrain :
+  sans mise à jour en direct pour l'instant, l'API ne publiant pas les demandes sur Mercure. Les
+  modérateurs examinent les annonces soumises sous `/moderation`.
 - **`espace-website`** (`projects/espace/website`) : site statique (SSG), une page d'accueil et
   les conditions d'utilisation.
 
@@ -95,11 +96,10 @@ ou renvoyées par la modération. Chacune a son workflow Symfony, de même forme
   restriction est dans la requête SQL) ; ce qu'il atteint mais dont l'état n'autorise pas
   l'opération répond 409.
 - **Ses propres annonces et la file de modération sont de simples requêtes de collection** :
-  « mes annonces » est `?mine=true` (avec `&place=` au besoin), que « Mes espaces » d'espace-app
-  utilise pour les propositions ; la file de modération est `?place=verification&mine=false`
+  « mes annonces » est `?mine=true` (avec `&place=` au besoin), qu'utilisent « Mes espaces » et
+  « Mes demandes » d'espace-app ; la file de modération est `?place=verification&mine=false`
   (`?place=pending_validation&mine=false` pour les demandes) en tant que modérateur : sans ses
-  propres annonces, sur lesquelles il ne peut pas statuer. espace-app n'a pas encore d'écran pour
-  ses propres demandes.
+  propres annonces, sur lesquelles il ne peut pas statuer.
 - **Front :** l'écran `/moderation` d'espace-app (`views/moderation`, `views/moderation-listing`)
   montre les deux files et applique les transitions via `usePublishAreaProposal`,
   `useRejectAreaProposal`, `useApproveAreaRequest` et `useRejectAreaRequest`

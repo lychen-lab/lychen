@@ -1,7 +1,7 @@
 import { computed } from 'vue';
 import { useRoute, useRouter, type LocationQueryValue } from 'vue-router';
 
-export const ITEMS_PER_PAGE = 12;
+const ITEMS_PER_PAGE = 12;
 
 export type CollectionOrder = 'asc' | 'desc';
 

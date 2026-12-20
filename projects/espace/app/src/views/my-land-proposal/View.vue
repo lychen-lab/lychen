@@ -156,13 +156,14 @@ import { useGetAreaProposal } from '@lychen/vue-espace-api/endpoint/area-proposa
 import { useSubmitAreaProposal } from '@lychen/vue-espace-api/endpoint/area-proposal/submit-area-proposal';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import IconArrowLeft from '@lychen/vue-icons/IconArrowLeft.vue';
+import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { useActivities } from '@/composables/useActivities';
+import { actionErrorKey } from '@/helpers/actionErrorKey';
 import { ROUTE_LAND_PROPOSAL } from '@/views/land-proposal';
 import { ROUTE_LAND_PROPOSAL_EDIT } from '@/views/land-proposal-form';
 import { ROUTE_MY_LAND_PROPOSALS } from '@/views/my-land-proposals';
-import ConfirmDialog from './ConfirmDialog.vue';
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
-import { actionErrorKey, canArchiveIn, canDeleteIn } from './ownerActions';
+import { canArchiveIn, canDeleteIn } from './ownerActions';
 
 const { t, n } = useI18nExtended({
   messages: MESSAGES,

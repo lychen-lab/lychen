@@ -1,13 +1,14 @@
 import type { ApiMutationOptions } from '@lychen/vue-api-query/options';
 import { useMutation, useQueryClient } from '@tanstack/vue-query';
 import { useEspaceApi } from '../../../client/useEspaceApi';
-import { areaRequestKeys } from '../queryKeys';
+import { refetchChanged, refetchOnConflict } from '../upkeep';
 import { mapToModel, type Model } from './mapToModel';
 import { mapToRequest, type UpdateAreaRequestVariables } from './mapToRequest';
 
 /**
- * Changes an area request, `PATCH /api/area_requests/{uuid}`, and resolves with it. By default, it then
- * refetches that area request and the lists.
+ * Changes a draft area request, `PATCH /api/area_requests/{uuid}`, and resolves with it. By
+ * default, it then refetches that request, the lists and their counts by state. A request that is
+ * no longer a draft is a 409 (`readApiStatus`), after which the request is refetched.
  */
 export function useUpdateAreaRequest(
   options: ApiMutationOptions<Model, UpdateAreaRequestVariables> = {},
@@ -16,11 +17,8 @@ export function useUpdateAreaRequest(
   const queryClient = useQueryClient();
 
   return useMutation({
-    onSuccess: (_, { id }) =>
-      Promise.all([
-        queryClient.invalidateQueries({ queryKey: areaRequestKeys.detail(id) }),
-        queryClient.invalidateQueries({ queryKey: areaRequestKeys.lists() }),
-      ]),
+    onSuccess: (_, { id }) => refetchChanged(queryClient, id),
+    onError: (error, { id }) => refetchOnConflict(queryClient, error, id),
     ...options,
     async mutationFn(variables: UpdateAreaRequestVariables) {
       const { data } = await api.apiAreaRequestsUuidPatch({

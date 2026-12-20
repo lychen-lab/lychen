@@ -19,8 +19,9 @@ exists yet.
   land proposals and requests, shows one, and keeps favourites in the browser's `localStorage`
   (not tied to the account). Under "My spaces" (`/my-land-proposals`), an owner creates a land
   proposal, edits it as a draft, submits it to moderation, follows its state, archives or deletes
-  it. Moderators review the submitted listings under `/moderation`. Requests have no screens of
-  their owner's yet.
+  it. "My requests" (`/my-land-requests`) does the same for the space one looks for, a land
+  request: not live yet, as the API does not publish requests on Mercure. Moderators review the
+  submitted listings under `/moderation`.
 - **`espace-website`** (`projects/espace/website`): static site (SSG), a home page and the terms
   of use.
 
@@ -88,10 +89,9 @@ own Symfony workflow, with the same shape:
 - **404, 409, never 403**: what the user may not reach is a 404 (the restriction is in the
   SQL query); what they reach but whose place does not allow the operation is a 409.
 - **One's own listings and the moderation queue are plain collection queries**: "my listings" is
-  `?mine=true` (optionally with `&place=`), which espace-app's "My spaces" uses for proposals;
+  `?mine=true` (optionally with `&place=`), which espace-app's "My spaces" and "My requests" use;
   the moderation queue is `?place=verification&mine=false` (`?place=pending_validation&mine=false`
-  for requests) as a moderator: without their own, which they may not decide on. espace-app has
-  no screen yet for one's own requests.
+  for requests) as a moderator: without their own, which they may not decide on.
 - **Front:** espace-app's `/moderation` screen (`views/moderation`, `views/moderation-listing`)
   shows both queues and applies the transitions through `usePublishAreaProposal`,
   `useRejectAreaProposal`, `useApproveAreaRequest` and `useRejectAreaRequest`
