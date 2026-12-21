@@ -14,10 +14,21 @@ refactors the PR did not set out to do.
 
 ## Important: fix before merge
 
-- **Security.** An API Platform operation without `security` (or `securityPostDenormalize` on a
-  creation), a voter that decides on the resource rather than the entity
-  (`docs/tera/architecture.md`), a collection that lists what the user may not see, a route that
-  exposes an int id, a Mercure topic published or subscribed without its authorization.
+- **Security.** An operation that lets through what its API's access model forbids. Each API has
+  its own, so judge a change by its API's:
+  - tera: voters decide on entities, through `security` (`securityPostDenormalize` on a
+    creation); a refused item answers 403 (`docs/tera/architecture.md`). A tera operation without
+    them, or a voter that decides on the resource rather than the entity, is a finding.
+  - espace and myko: query extensions (`src/Doctrine/QueryExtension`) keep each user to what they
+    may see; another's item answers 404, never 403 (`docs/espace/architecture.md`,
+    `projects/myko/CLAUDE.md`). Their operations carry no `security`: a new resource without its
+    extension, or one that answers 403, is the finding.
+  - flora and funga: every endpoint but `/api/docs` needs a signed-in user
+    (`config/packages/security.php`).
+
+  In every API: a collection that lists what the user may not see, a route that exposes an int
+  id, a Mercure topic published or subscribed without its authorization.
+
 - **Data.** A Doctrine migration that loses data, cannot run on the production database as it is
   (a `NOT NULL` column without a default on a filled table, a rename done as drop and add), or
   whose `down()` does not undo its `up()`. A change of entity mapping without its migration.
