@@ -39,7 +39,7 @@ class AreaRequest extends AbstractIdOrmAndUuidApiIdentified implements AreaListi
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $city = null;
 
-    #[ORM\Column(nullable: true)]
+    #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $archivedAt = null;
 
     /**

@@ -27,10 +27,10 @@ class LandDeal extends AbstractIdOrmAndUuidApiIdentified
     #[ORM\JoinColumn(nullable: false)]
     private Person $person;
 
-    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $landAcceptedAt = null;
 
-    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $landRefusedAt = null;
 
     #[ORM\Column(type: 'boolean')]
@@ -39,10 +39,10 @@ class LandDeal extends AbstractIdOrmAndUuidApiIdentified
     #[ORM\Column(type: 'boolean')]
     private bool $isLandRefused = false;
 
-    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $personAcceptedAt = null;
 
-    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $personRefusedAt = null;
 
     #[ORM\Column(type: 'boolean')]

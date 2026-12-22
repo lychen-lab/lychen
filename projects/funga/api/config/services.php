@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Doctrine\ORM\Events;
 use Gedmo\Mapping\Driver\AttributeReader;
-use Gedmo\Timestampable\TimestampableListener;
+use Lychen\UtilModel\Timestampable\TimestampableListener;
 use Psr\Clock\ClockInterface;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 

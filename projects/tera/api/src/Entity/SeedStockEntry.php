@@ -27,7 +27,7 @@ class SeedStockEntry extends AbstractIdOrmAndUuidApiIdentified
     #[ORM\Column(nullable: true)]
     private ?int $quantityInNumberOfSeed = null;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATETIME_UTC_MUTABLE, nullable: true)]
     private ?\DateTimeInterface $purchaseDate = null;
 
     #[ORM\Column]

@@ -42,12 +42,12 @@ class LandTask extends AbstractIdOrmAndUuidApiIdentified implements LandAwareInt
     #[ORM\Column(type: Types::JSON, nullable: true)]
     private ?array $content = null;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATETIME_UTC_MUTABLE, nullable: true)]
     #[Assert\GreaterThanOrEqual(propertyPath: 'startDate')]
     #[Gedmo\Versioned]
     private ?\DateTimeInterface $dueDate = null;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATETIME_UTC_MUTABLE, nullable: true)]
     #[Gedmo\Versioned]
     private ?\DateTimeInterface $startDate = null;
 

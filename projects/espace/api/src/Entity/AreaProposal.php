@@ -32,7 +32,7 @@ class AreaProposal extends AbstractIdOrmAndUuidApiIdentified implements AreaList
     #[ORM\JoinColumn(nullable: false)]
     private Person $proposer;
 
-    #[ORM\Column(nullable: true)]
+    #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $archivedAt = null;
 
     /**

@@ -30,9 +30,9 @@ class JournalEntry extends AbstractIdOrmAndUuidApiIdentified
     #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
     private MushroomLog $mushroomLog;
 
-    // An instant: the offset a client sends places it, and is not kept (a naive column would keep
-    // the wall clock and lose the offset).
-    #[ORM\Column(type: Types::DATETIMETZ_IMMUTABLE)]
+    // An instant: the offset a client sends places it, and is not kept (the type converts it to
+    // UTC before writing it).
+    #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE)]
     private \DateTimeImmutable $occurredAt;
 
     #[ORM\Column(length: 20)]

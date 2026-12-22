@@ -7,8 +7,8 @@ use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
 
 /**
- * When the entity last changed, its creation included. Gedmo's TimestampableListener, which the
- * API must register (config/services.php), sets it unless the same flush already gives it a date.
+ * When the entity last changed, its creation included. This library's TimestampableListener, which
+ * the API must register (config/services.php), sets it unless the same flush already gives it a date.
  * The listener only sees what goes through Doctrine's unit of work: a migration that inserts
  * rows, or a DQL UPDATE, has to set it itself.
  *
@@ -17,7 +17,7 @@ use Gedmo\Mapping\Annotation as Gedmo;
  */
 trait UpdatedAtTrait
 {
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATETIME_UTC_MUTABLE, nullable: true)]
     #[Gedmo\Timestampable(on: 'update')]
     protected ?\DateTimeInterface $updatedAt = null;
 

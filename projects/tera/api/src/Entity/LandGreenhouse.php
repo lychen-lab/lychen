@@ -21,7 +21,7 @@ class LandGreenhouse extends AbstractIdOrmAndUuidApiIdentified implements LandAw
     #[ORM\Column(length: 255)]
     private string $name;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATETIME_UTC_MUTABLE, nullable: true)]
     private ?\DateTimeInterface $constructionDate = null;
 
     /**
