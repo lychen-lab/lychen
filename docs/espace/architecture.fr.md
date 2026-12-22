@@ -18,7 +18,7 @@ et Minio : rien n'en existe encore.
 ### Projets et services partagés
 
 - **`espace-api`** (`projects/espace/api`) : Symfony + API Platform, avec sa propre base
-  PostgreSQL et son Redis (`compose.yml`). Pas de conteneur worker.
+  PostgreSQL (`compose.yml`). Pas de conteneur worker.
 - **`espace-app`** (`projects/espace/app`) : PWA Vue 3, réservée aux utilisateurs connectés, et
   en lecture seule aujourd'hui : elle liste les propositions et les demandes de terrain, en
   affiche une, et garde des favoris dans le `localStorage` du navigateur (non liés au compte).

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a080090046dad18f60a9bbe585be4f22",
+    "content-hash": "0f7f0178a42030c5d1a05809a4e7d4bf",
     "packages": [
         {
             "name": "api-platform/core",
@@ -2616,7 +2616,7 @@
             "dist": {
                 "type": "path",
                 "url": "../packages/config",
-                "reference": "9e1f948a8a1834d1cb87970c04dba4c9e5f08b2b"
+                "reference": "c769e21910aa871856652482a7aa18533a42ba9c"
             },
             "require": {
                 "lychen/zitadel": "*",
@@ -2636,12 +2636,11 @@
                 "nelmio/cors-bundle": "To import config/packages/nelmio_cors.php",
                 "scienta/doctrine-json-functions": "To import config/packages/doctrine.php (its JSONB_CONTAINS function)",
                 "sentry/sentry-symfony": "To import config/packages/sentry.php",
-                "snc/redis-bundle": "To import config/packages/snc_redis.php",
                 "symfony/amqp-messenger": "To import config/packages/messenger.php (its async transport's AMQP options)",
                 "symfony/asset": "To import config/packages/assets.php",
                 "symfony/debug-bundle": "To import config/packages/debug.php",
                 "symfony/doctrine-messenger": "To import config/packages/messenger.php (its doctrine:// failure transport)",
-                "symfony/framework-bundle": "To import config/packages/{assets,cache,framework,mailer,messenger,routing,translation,validator}.php and config/routes/framework.php, with the component each of them enables",
+                "symfony/framework-bundle": "To import config/packages/{assets,framework,mailer,messenger,routing,translation,validator}.php and config/routes/framework.php, with the component each of them enables",
                 "symfony/mailer": "To import config/packages/mailer.php",
                 "symfony/mercure-bundle": "To import config/packages/mercure.php",
                 "symfony/messenger": "To import config/packages/messenger.php",
@@ -3503,70 +3502,6 @@
             "published-time": "2026-12-03T17:01:37+00:00"
         },
         {
-            "name": "predis/predis",
-            "version": "v3.8.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/predis/predis.git",
-                "reference": "3eb6e58b2719ce9d0fe1b91e426b992f4756d339"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/predis/predis/zipball/3eb6e58b2719ce9d0fe1b91e426b992f4756d339",
-                "reference": "3eb6e58b2719ce9d0fe1b91e426b992f4756d339",
-                "shasum": ""
-            },
-            "require": {
-                "php": "^7.2 || ^8.0",
-                "psr/http-message": "^1.1|^2.0"
-            },
-            "require-dev": {
-                "friendsofphp/php-cs-fixer": "^3.3",
-                "phpstan/phpstan": "^1.9",
-                "phpunit/phpcov": "^6.0 || ^8.0",
-                "phpunit/phpunit": "^8.0 || ^9.6"
-            },
-            "suggest": {
-                "ext-relay": "Faster connection with in-memory caching (>=0.6.2)"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "Predis\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Till Krüss",
-                    "homepage": "https://till.im",
-                    "role": "Maintainer"
-                }
-            ],
-            "description": "A flexible and feature-complete Redis/Valkey client for PHP.",
-            "homepage": "http://github.com/predis/predis",
-            "keywords": [
-                "nosql",
-                "predis",
-                "redis"
-            ],
-            "support": {
-                "issues": "https://github.com/predis/predis/issues",
-                "source": "https://github.com/predis/predis/tree/v3.8.1"
-            },
-            "funding": [
-                {
-                    "url": "https://github.com/sponsors/tillkruss",
-                    "type": "github"
-                }
-            ],
-            "time": "2026-12-14T01:38:08+00:00",
-            "published-time": "2026-12-14T01:38:48+00:00"
-        },
-        {
             "name": "psr/cache",
             "version": "3.0.0",
             "source": {
@@ -4316,101 +4251,6 @@
             ],
             "time": "2026-10-08T13:18:44+00:00",
             "published-time": "2026-10-08T13:23:10+00:00"
-        },
-        {
-            "name": "snc/redis-bundle",
-            "version": "4.13.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/snc/SncRedisBundle.git",
-                "reference": "5763f8cd97e2141622ab285585985470062ccb6d"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/snc/SncRedisBundle/zipball/5763f8cd97e2141622ab285585985470062ccb6d",
-                "reference": "5763f8cd97e2141622ab285585985470062ccb6d",
-                "shasum": ""
-            },
-            "require": {
-                "php": "^8.2",
-                "symfony/deprecation-contracts": "^2 || ^3",
-                "symfony/framework-bundle": "^6.4 || ^7.3 || ^8.0",
-                "symfony/http-foundation": "^6.4 || ^7.3 || ^8.0",
-                "symfony/service-contracts": "^2.0 || ^3.0",
-                "symfony/var-dumper": "^6.4 || ^7.3 || ^8.0"
-            },
-            "conflict": {
-                "ext-redis": "<6.1.0",
-                "predis/predis": "<3.1"
-            },
-            "require-dev": {
-                "doctrine/annotations": "^2.0",
-                "doctrine/coding-standard": "^12.0",
-                "ext-pdo_sqlite": "*",
-                "ext-redis": "*",
-                "friendsofphp/proxy-manager-lts": "^1.0.6",
-                "monolog/monolog": "*",
-                "phpunit/phpunit": "^9.6.34 || ^10.5.63",
-                "predis/predis": "^3.1",
-                "psalm/plugin-phpunit": "^0.19.3",
-                "psalm/plugin-symfony": "^5.0",
-                "psr/http-message": "^2",
-                "seec/phpunit-consecutive-params": "^1.1.4",
-                "symfony/browser-kit": "^6.4 || ^7.3 || ^8.0",
-                "symfony/cache": "^6.4 || ^7.3 || ^8.0",
-                "symfony/config": "^6.4 || ^7.3 || ^8.0",
-                "symfony/console": "^6.4 || ^7.3 || ^8.0",
-                "symfony/dom-crawler": "^6.4 || ^7.3 || ^8.0",
-                "symfony/filesystem": "^6.4 || ^7.3 || ^8.0",
-                "symfony/stopwatch": "^6.4 || ^7.3 || ^8.0",
-                "symfony/twig-bundle": "^6.4 || ^7.3 || ^8.0",
-                "symfony/web-profiler-bundle": "^6.4 || ^7.3 || ^8.0",
-                "symfony/yaml": "^6.4 || ^7.3 || ^8.0",
-                "vimeo/psalm": "^6 || ^7"
-            },
-            "suggest": {
-                "monolog/monolog": "If you want to use the monolog redis handler.",
-                "predis/predis": "If you want to use predis.",
-                "symfony/console": "If you want to use commands to interact with the redis database"
-            },
-            "type": "symfony-bundle",
-            "extra": {
-                "branch-alias": {
-                    "dev-master": "3.x-dev"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Snc\\RedisBundle\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Henrik Westphal",
-                    "email": "henrik.westphal@gmail.com"
-                },
-                {
-                    "name": "Community contributors",
-                    "homepage": "https://github.com/snc/SncRedisBundle/contributors"
-                }
-            ],
-            "description": "A Redis bundle for Symfony",
-            "homepage": "https://github.com/snc/SncRedisBundle",
-            "keywords": [
-                "nosql",
-                "redis",
-                "symfony"
-            ],
-            "support": {
-                "issues": "https://github.com/snc/SncRedisBundle/issues",
-                "source": "https://github.com/snc/SncRedisBundle/tree/4.13.1"
-            },
-            "time": "2026-08-02T20:54:01+00:00",
-            "published-time": "2026-08-02T20:55:01+00:00"
         },
         {
             "name": "stripe/stripe-php",

@@ -275,7 +275,7 @@ Le dépôt pgBackRest, PoWA, pgwatch, Databasus et Mailpit restent uniques.
 | Premier backup après le schéma applicatif (`MCO_FIRST_BACKUP_AFTER_SQL`) | sur un volume neuf, le premier test de restauration tournait avant les migrations et échouait au contrôle métier |
 | Contrôle métier par défaut : nombre de migrations Doctrine | commun aux trois API Symfony |
 | `powa` reçoit `pg_read_all_data` | powa-web fait ses EXPLAIN HypoPG avec ce rôle : sans SELECT sur les tables, pas de suggestion d'index (« permission denied for table demo_of ») |
-| Rechargement du collecteur PoWA par `NOTIFY powa_collector, 'RELOAD'` dans `register-powa.sql` | le collecteur ne lit les serveurs qu'au démarrage ; plus besoin de le redémarrer après chaque init |
+| Rechargement du collecteur PoWA par `NOTIFY powa_collector, 'RELOAD'` dans `register-powa.sql` | le collecteur ne lit les serveurs qu'au démarrage ; plus besoin de le redémarrer après chaque init. La session reste ouverte 11 s : le collecteur refuse, sans le journaliser, un `NOTIFY` dont l'expéditeur est déjà déconnecté |
 | PoWA construit depuis PyPI (`powa-web==5.3.1`, `powa-collector==1.3.2`, psycopg2-binary) | images `powateam/*` en amd64 seulement |
 | pgwatch-demo `6.1.0` : PostgreSQL interne forcé en 18 (`PATH`, `PGDATA`, `PG_MAJOR`) | l'image tourne sur PostgreSQL 19 beta mais n'installe timescaledb, plpython3u et pg_qualstats que pour la 18 : sa base interne ne démarre pas (vérifié aussi sur `v6.0.0`) |
 | Sources pgwatch pré-enregistrées, preset `exhaustive_no_python` | pas de saisie dans l'UI ; les métriques Python demandent plpython3u sur les bases surveillées |
