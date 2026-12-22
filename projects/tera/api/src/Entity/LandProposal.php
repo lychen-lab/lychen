@@ -16,7 +16,6 @@ use Lychen\UtilModel\Trait\CreatedAtTrait;
 use Lychen\UtilModel\Trait\UpdatedAtTrait;
 
 #[ORM\Entity(repositoryClass: LandProposalRepository::class)]
-#[ORM\HasLifecycleCallbacks]
 #[LandProposalOnlyOneStatePerLand(states: [LandProposalWorkflowPlace::DRAFT, LandProposalWorkflowPlace::PUBLISHED])]
 class LandProposal extends AbstractIdOrmAndUuidApiIdentified implements StateLandInterface, LandAwareInterface
 {

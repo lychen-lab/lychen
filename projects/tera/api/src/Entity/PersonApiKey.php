@@ -12,7 +12,6 @@ use Lychen\UtilModel\Trait\CreatedAtTrait;
 use Symfony\Component\Security\Core\User\UserInterface;
 
 #[ORM\Entity(repositoryClass: PersonApiKeyRepository::class)]
-#[ORM\HasLifecycleCallbacks]
 class PersonApiKey extends AbstractIdOrmAndUuidApiIdentified implements PermissionHolder, UserInterface, JWTPayloadable
 {
     use CreatedAtTrait;
