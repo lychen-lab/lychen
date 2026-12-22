@@ -24,8 +24,6 @@ services:
     depends_on:
       database:
         condition: service_healthy
-      redis:
-        condition: service_started
     environment: &api-environment
       DATABASE_URL: postgresql://${POSTGRES_USER:-userlocal}:${POSTGRES_PASSWORD:-PasswordForLocal!}@database:5432/${POSTGRES_DB:-app}?serverVersion=${POSTGRES_VERSION:-18}&charset=${POSTGRES_CHARSET:-utf8}
       # How many times the entrypoint tries the database, a second apart, before
@@ -35,7 +33,6 @@ services:
       # dev. Staging and production set MESSENGER_TRANSPORT_DSN on the Dokploy
       # compose so it points at the deployed broker.
       MESSENGER_TRANSPORT_DSN: ${MESSENGER_TRANSPORT_DSN:-amqp://tera:tera@rabbitmq:5672/lychen}
-      REDIS_URL: redis://redis:6379
       SERVER_NAME: ${SERVER_NAME:-localhost}, php:80
       TRUSTED_HOSTS: ${TRUSTED_HOSTS:-^${SERVER_NAME:-example\.com|localhost}|php$$}
       TRUSTED_PROXIES: ${TRUSTED_PROXIES:-127.0.0.0/8,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16}
@@ -85,18 +82,7 @@ services:
     init: true
     restart: unless-stopped
 
-  redis:
-    healthcheck:
-      retries: 5
-      start_period: 10s
-      test: [ 'CMD', 'redis-cli', 'ping' ]
-      timeout: 3s
-    image: redis:8.12-alpine
-    volumes:
-      - redis_data:/data
-
 volumes:
   caddy_config:
   caddy_data:
   database_data:
-  redis_data:

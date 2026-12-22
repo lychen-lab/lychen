@@ -52,7 +52,7 @@ which holds one "API" application per API and one "User Agent" application per a
 git-ignored, and the committed `.env` only names the variables.
 
 **The API**, in `projects/<domain>/api/.env.local`. The other variables that its `.env` names either
-have a local default, in its `compose.yml` (database, Redis, RabbitMQ, Mercure) or its image
+have a local default, in its `compose.yml` (database, RabbitMQ, Mercure) or its image
 (`APP_ENV`), or can stay empty locally: `APP_SECRET`, `SENTRY_DSN`, Tera's `AWS_S3_*` and
 `STRIPE_SECRET_KEY`, and the ones nothing reads, Flora's `JWT_*` and the `ZITADEL_PROJECT_ID` of
 Espace and Flora.
@@ -103,7 +103,7 @@ moon run tera-api:down    # stop it, its data stays in its volumes
 
 `dev` starts, in the background:
 
-- the API's own stack: the API, its PostgreSQL and its Redis, plus the two processes of the event
+- the API's own stack: the API and its PostgreSQL, plus the two processes of the event
   bus (`worker`, `outbox-relay`) for an API that is on it (all but Espace);
 - the services every API shares ([`projects/common`](../projects/common/README.md)), each once for
   all: RabbitMQ (`common-rabbitmq`), the Mercure hub (`common-mercure`) and Mailpit
@@ -186,8 +186,7 @@ The one registry of the ports that the local stacks and dev servers take on the 
 project ports that are not in it, and add them here in the same PR.
 
 **APIs** (`projects/<domain>/api/compose.override.yml`). `HTTP_PORT`, `HTTPS_PORT` and `HTTP3_PORT`
-change an API's first three, for one run (`HTTPS_PORT=31444 moon run tera-api:dev`). Redis is not
-published: `docker compose -p <api> exec redis redis-cli`.
+change an API's first three, for one run (`HTTPS_PORT=31444 moon run tera-api:dev`).
 
 | Project      | Host                      | HTTP | HTTPS | HTTP/3 (UDP) | PostgreSQL |
 | ------------ | ------------------------- | ---- | ----- | ------------ | ---------- |

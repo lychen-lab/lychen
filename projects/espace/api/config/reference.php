@@ -1782,62 +1782,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         default_namespace?: scalar|Param|null, // Default namespace where stories will be created by maker. // Default: "Story"
  *     },
  * }
- * @psalm-type SncRedisConfig = array{
- *     class?: array{
- *         client?: scalar|Param|null, // Default: "Predis\\Client"
- *         client_options?: scalar|Param|null, // Default: "Predis\\Configuration\\Options"
- *         connection_parameters?: scalar|Param|null, // Default: "Predis\\Connection\\Parameters"
- *         connection_factory?: scalar|Param|null, // Default: "Snc\\RedisBundle\\Client\\Predis\\Connection\\ConnectionFactory"
- *         connection_wrapper?: scalar|Param|null, // Default: "Snc\\RedisBundle\\Client\\Predis\\Connection\\ConnectionWrapper"
- *         phpredis_client?: scalar|Param|null, // Default: "Redis"
- *         relay_client?: scalar|Param|null, // Default: "Relay\\Relay"
- *         phpredis_clusterclient?: scalar|Param|null, // Default: "RedisCluster"
- *         phpredis_arrayclient?: scalar|Param|null, // Default: "RedisArray"
- *         logger?: scalar|Param|null, // Default: "Snc\\RedisBundle\\Logger\\RedisLogger"
- *         data_collector?: scalar|Param|null, // Default: "Snc\\RedisBundle\\DataCollector\\RedisDataCollector"
- *         monolog_handler?: scalar|Param|null, // Default: "Monolog\\Handler\\RedisHandler"
- *     },
- *     clients?: array<string, array{ // Default: []
- *         type?: scalar|Param|null,
- *         alias?: scalar|Param|null,
- *         class?: scalar|Param|null, // Default: null
- *         logging?: bool|Param, // Default: true
- *         dsns?: string|list<mixed>,
- *         options?: array{
- *             commands?: array<string, scalar|Param|null>,
- *             connection_async?: bool|Param, // Default: false
- *             connection_persistent?: mixed, // Default: false
- *             connection_timeout?: scalar|Param|null, // Default: 5
- *             scan?: int|Param, // Default: null
- *             read_write_timeout?: scalar|Param|null, // Default: null
- *             iterable_multibulk?: bool|Param, // Default: false
- *             throw_errors?: bool|Param, // Default: true
- *             serialization?: scalar|Param|null, // Default: "default"
- *             compression?: scalar|Param|null, // Default: null
- *             compression_level?: int|Param, // Default: null
- *             cluster?: scalar|Param|null, // Default: null
- *             array?: bool|Param, // Default: false
- *             prefix?: scalar|Param|null, // Default: null
- *             replication?: true|"predis"|"sentinel"|Param,
- *             service?: scalar|Param|null, // Default: null
- *             slave_failover?: "none"|"error"|"distribute"|"distribute_slaves"|Param,
- *             parameters?: array{
- *                 database?: scalar|Param|null, // Default: null
- *                 username?: scalar|Param|null, // Default: null
- *                 password?: scalar|Param|null, // Default: null
- *                 sentinel_username?: scalar|Param|null, // Default: null
- *                 sentinel_password?: scalar|Param|null, // Default: null
- *                 logging?: bool|Param, // Default: true
- *                 ssl_context?: mixed, // Default: null
- *             },
- *         },
- *     }>,
- *     monolog?: array{
- *         client?: scalar|Param|null,
- *         key?: scalar|Param|null,
- *         formatter?: scalar|Param|null,
- *     },
- * }
  * @psalm-type SentryConfig = array{
  *     dsn?: scalar|Param|null, // If this value is not provided, the SDK will try to read it from the SENTRY_DSN environment variable. If that variable also does not exist, the SDK will not send any events.
  *     register_error_listener?: bool|Param, // Default: true
@@ -1971,7 +1915,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     security?: SecurityConfig,
  *     nelmio_cors?: NelmioCorsConfig,
  *     api_platform?: ApiPlatformConfig,
- *     snc_redis?: SncRedisConfig,
  *     util_zitadel?: UtilZitadelConfig,
  *     mercure?: MercureConfig,
  *     "when@dev"?: array{
@@ -1990,7 +1933,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         nelmio_cors?: NelmioCorsConfig,
  *         api_platform?: ApiPlatformConfig,
  *         zenstruck_foundry?: ZenstruckFoundryConfig,
- *         snc_redis?: SncRedisConfig,
  *         util_zitadel?: UtilZitadelConfig,
  *         mercure?: MercureConfig,
  *     },
@@ -2006,7 +1948,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         security?: SecurityConfig,
  *         nelmio_cors?: NelmioCorsConfig,
  *         api_platform?: ApiPlatformConfig,
- *         snc_redis?: SncRedisConfig,
  *         sentry?: SentryConfig,
  *         util_zitadel?: UtilZitadelConfig,
  *         mercure?: MercureConfig,
@@ -2026,7 +1967,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         nelmio_cors?: NelmioCorsConfig,
  *         api_platform?: ApiPlatformConfig,
  *         zenstruck_foundry?: ZenstruckFoundryConfig,
- *         snc_redis?: SncRedisConfig,
  *         dama_doctrine_test?: DamaDoctrineTestConfig,
  *         util_zitadel?: UtilZitadelConfig,
  *         mercure?: MercureConfig,

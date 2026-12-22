@@ -26,8 +26,13 @@
   (`projects/common/mercure`) shared by every API, each on its own path prefix
   with its own JWT keys
 - FrankenPHP as PHP runtime in Docker; PostgreSQL 18 for storage (a local volume from an older
-  major: `moon run <api>:db-upgrade`, see `docs/deployment.md`); Redis for cache
-- Each API project has its own `compose.yml` (Postgres + Redis) for local
+  major: `moon run <api>:db-upgrade`, see `docs/deployment.md`)
+- No Redis: Symfony's default cache, local to each container (`cache.system` on APCu and PHP
+  files, `cache.app` on the filesystem), as no API shares a cache, a lock or a rate limit between
+  its instances. One that must be shared goes in the API's PostgreSQL first (Symfony's Doctrine
+  DBAL adapters: `cache.adapter.doctrine_dbal`, the lock's PostgreSQL store), Valkey only if that
+  is not enough
+- Each API project has its own `compose.yml` (Postgres) for local
   development; RabbitMQ, Mercure and mailpit are shared via the `lychen-network`
 - A new API has no generator: copy `projects/myko/api` and rename it (its moon id, the compose
   `name:` and every other `myko` value), with its own `project.description` (then
