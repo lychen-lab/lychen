@@ -13,7 +13,6 @@ use Lychen\UtilModel\Trait\CreatedAtTrait;
 use Symfony\Component\Security\Core\User\UserInterface;
 
 #[ORM\Entity(repositoryClass: LandApiKeyRepository::class)]
-#[ORM\HasLifecycleCallbacks]
 class LandApiKey extends AbstractIdOrmAndUuidApiIdentified implements PermissionHolder, UserInterface, JWTPayloadable, LandAwareInterface
 {
     use CreatedAtTrait;

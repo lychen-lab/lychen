@@ -102,7 +102,7 @@ class LandHarvestEntryTest extends AbstractApiTestCase
             ->use(function (Json $json) {
                 $json->assertThat('harvestedAt', fn (Json $json) => $json->isNotNull());
                 $json->assertThat('createdAt', fn (Json $json) => $json->isNotNull());
-                $json->assertThat('updatedAt', fn (Json $json) => $json->isNull());
+                $json->assertThat('updatedAt', fn (Json $json) => $json->isNotNull());
             });
 
         // Member with permissions
@@ -120,7 +120,7 @@ class LandHarvestEntryTest extends AbstractApiTestCase
             ->use(function (Json $json) {
                 $json->assertThat('harvestedAt', fn (Json $json) => $json->isNotNull());
                 $json->assertThat('createdAt', fn (Json $json) => $json->isNotNull());
-                $json->assertThat('updatedAt', fn (Json $json) => $json->isNull());
+                $json->assertThat('updatedAt', fn (Json $json) => $json->isNotNull());
             });
     }
 

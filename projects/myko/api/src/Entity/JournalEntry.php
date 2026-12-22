@@ -16,7 +16,6 @@ use Symfony\Component\Validator\Constraints as Assert;
  * also refuses any change to one.
  */
 #[ORM\Entity]
-#[ORM\HasLifecycleCallbacks]
 class JournalEntry extends AbstractIdOrmAndUuidApiIdentified
 {
     use CreatedAtTrait;

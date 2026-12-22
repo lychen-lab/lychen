@@ -31,7 +31,8 @@
   whatever its offset or PHP's time zone, in a column without time zone (`TIMESTAMP(0)`).
   `datetime`, the type Doctrine infers from a `\DateTimeImmutable` property, keeps the wall clock
   and drops the offset; `datetimetz` depends on the session's time zone. A day without a time
-  stays `Types::DATE_IMMUTABLE`. The `utc-dates` workspace check fails on any other date-time type
+  stays `Types::DATE_IMMUTABLE`. The `utc-dates` workspace check fails on any other date-time type.
+  Gedmo's own `TimestampableListener` refuses these types: an API registers lychen/model's
 - FrankenPHP as PHP runtime in Docker; PostgreSQL 18 for storage (a local volume from an older
   major: `moon run <api>:db-upgrade`, see `docs/deployment.md`)
 - No Redis: Symfony's default cache, local to each container (`cache.system` on APCu and PHP

@@ -14,7 +14,6 @@ use Lychen\UtilModel\Abstract\AbstractIdOrmAndUuidApiIdentified;
 use Lychen\UtilModel\Trait\CreatedAtTrait;
 
 #[ORM\Entity(repositoryClass: LandMemberInvitationRepository::class)]
-#[ORM\HasLifecycleCallbacks]
 #[ORM\UniqueConstraint(name: 'land_member_invitation_unique_email_land', columns: ['email', 'land_id'])]
 #[LandRolesBelongToLand]
 class LandMemberInvitation extends AbstractIdOrmAndUuidApiIdentified implements LandAwareInterface

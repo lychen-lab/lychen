@@ -12,7 +12,6 @@ use Symfony\Bridge\Doctrine\Types\UuidType;
 use Symfony\Component\Uid\Uuid;
 
 #[ORM\Entity(repositoryClass: SeedStockEntryRepository::class)]
-#[ORM\HasLifecycleCallbacks]
 class SeedStockEntry extends AbstractIdOrmAndUuidApiIdentified
 {
     use CreatedAtTrait;

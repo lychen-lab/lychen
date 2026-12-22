@@ -32,7 +32,6 @@ use Symfony\Component\Serializer\Attribute\Groups;
 #[GetCollection(
     normalizationContext: ['groups' => ['lunar_type:collection']],
 )]
-#[ORM\HasLifecycleCallbacks]
 class LunarType extends AbstractIdOrmAndUlidApiIdentified
 {
     use CreatedAtTrait;

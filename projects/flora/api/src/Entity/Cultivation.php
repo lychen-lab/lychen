@@ -34,7 +34,6 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[GetCollection(
     normalizationContext: ['groups' => ['cultivation:collection']],
 )]
-#[ORM\HasLifecycleCallbacks]
 class Cultivation extends AbstractIdOrmAndUlidApiIdentified
 {
     use CreatedAtTrait;

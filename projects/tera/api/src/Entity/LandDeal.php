@@ -11,7 +11,6 @@ use Lychen\UtilModel\Trait\CreatedAtTrait;
 use Lychen\UtilModel\Trait\UpdatedAtTrait;
 
 #[ORM\Entity(repositoryClass: LandDealRepository::class)]
-#[ORM\HasLifecycleCallbacks]
 class LandDeal extends AbstractIdOrmAndUuidApiIdentified
 {
     use CreatedAtTrait;
