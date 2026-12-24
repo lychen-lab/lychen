@@ -2,6 +2,7 @@
   "name": "@lychen/vue-business-espace-core",
   "private": true,
   "dependencies": {
+    "@lychen/typescript-utils": "workspace:*",
     "@lychen/vue-components-core": "workspace:*",
     "@lychen/vue-i18n": "workspace:*",
     "@lychen/vue-icons": "workspace:*",

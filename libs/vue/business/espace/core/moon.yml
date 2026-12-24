@@ -1,4 +1,5 @@
 dependsOn:
+  - typescript-utils
   - vue-components-core
   - vue-i18n
   - vue-icons

@@ -3,6 +3,9 @@
   "include": ["**/*"],
   "references": [
     {
+      "path": "../../../../typescript/utils"
+    },
+    {
       "path": "../../../components-core"
     },
     {
