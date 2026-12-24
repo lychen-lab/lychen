@@ -11,9 +11,8 @@ use Doctrine\Migrations\AbstractMigration;
  * The catalogue's rows are identified by a uuid instead of a ULID: each table's `ulid` column
  * becomes `uuid`, its unique index takes the name Doctrine gives the new column.
  *
- * Nothing else changes: on PostgreSQL both ULIDs and uuids are stored in a native UUID column,
- * so every row keeps its 128 bits, which other APIs refer to (tera's `plantId`). New rows get a
- * uuid v7, time-ordered like a ULID.
+ * A row whose value is not a uuid v7, as a ULID's is not, gets a new one. The fixtures' plants,
+ * whose ids lychen/fixtures freezes, already hold one and keep it.
  */
 final class Version20261224120000 extends AbstractMigration
 {
@@ -36,7 +35,7 @@ final class Version20261224120000 extends AbstractMigration
 
     public function getDescription(): string
     {
-        return 'Rename every ulid column of the catalogue to uuid, and its unique index.';
+        return 'Rename every ulid column of the catalogue to uuid, with uuids v7 only.';
     }
 
     public function up(Schema $schema): void
@@ -44,11 +43,14 @@ final class Version20261224120000 extends AbstractMigration
         foreach (self::TABLES as $table => [$ulidIndex, $uuidIndex]) {
             $this->addSql(\sprintf('ALTER TABLE %s RENAME COLUMN ulid TO uuid', $table));
             $this->addSql(\sprintf('ALTER INDEX %s RENAME TO %s', $ulidIndex, $uuidIndex));
+            // The version is null for a value that is no RFC 9562 uuid.
+            $this->addSql(\sprintf('UPDATE %s SET uuid = uuidv7() WHERE uuid_extract_version(uuid) IS DISTINCT FROM 7', $table));
         }
     }
 
     public function down(Schema $schema): void
     {
+        // The values stay: a ulid column takes any 128 bits, and the former ones are gone.
         foreach (self::TABLES as $table => [$ulidIndex, $uuidIndex]) {
             $this->addSql(\sprintf('ALTER INDEX %s RENAME TO %s', $uuidIndex, $ulidIndex));
             $this->addSql(\sprintf('ALTER TABLE %s RENAME COLUMN uuid TO ulid', $table));

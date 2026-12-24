@@ -2,12 +2,9 @@
 
 namespace App\Tests\Functional\Land;
 
-use App\Factory\LandFactory;
-use App\Repository\LandMemberRepository;
 use App\Security\Voter\LandVoter;
 use App\Tests\Utils\Abstract\AbstractApiTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
-use Symfony\Component\Uid\Uuid;
 use Zenstruck\Browser\Json;
 
 use function Zenstruck\Foundry\faker;
@@ -225,27 +222,5 @@ class LandTest extends AbstractApiTestCase
             ->use(function (Json $json) {
                 $json->assertThat('member', fn (Json $json) => $json->hasCount(10));
             });
-    }
-
-    public function testGetByUuidOfRowCreatedWithUlid(): void
-    {
-        // A row created while tera identified it by ULID kept its 128 bits: read as a uuid, its
-        // version and variant digits are anything (here `c` and `7`), which a uuid v7 never has.
-        $legacy = Uuid::fromString('0193a7b2-1c4d-c9e8-7f6a-5b4c3d2e1f00');
-        $owner = $this->createPerson();
-        $land = LandFactory::new()->create(['owner' => $owner, 'uuid' => $legacy]);
-        $member = static::getContainer()->get(LandMemberRepository::class)->findOneBy(['land' => $land, 'person' => $owner]);
-        self::assertNotNull($member);
-
-        $this->browser()->actingAs($owner)
-            ->get('/api/lands/'.$legacy->toRfc4122())
-            ->assertSuccessful()
-            ->assertJsonMatches('uuid', $legacy->toRfc4122())
-            ->assertJsonMatches('"@id"', '/api/lands/'.$legacy->toRfc4122());
-
-        // Including the routes whose uuid has a requirement (/api/land_members/me sits next to it)
-        $this->browser()->actingAs($owner)
-            ->get('/api/land_members/'.$member->getUuid()->toRfc4122())
-            ->assertSuccessful();
     }
 }

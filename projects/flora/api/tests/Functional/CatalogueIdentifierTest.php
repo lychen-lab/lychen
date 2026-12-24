@@ -16,7 +16,6 @@ use App\Factory\SpeciesFactory;
 use Lychen\Test\AbstractApiTestCase;
 use Lychen\UtilModel\Abstract\AbstractIdOrmAndUuidApiIdentified;
 use PHPUnit\Framework\Attributes\DataProvider;
-use Symfony\Component\Uid\Uuid;
 use Symfony\Component\Uid\UuidV7;
 use Zenstruck\Browser\Json;
 use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
@@ -80,17 +79,5 @@ class CatalogueIdentifierTest extends AbstractApiTestCase
         $this->browser()
             ->get('/api/families/'.$family->getId())
             ->assertStatus(404);
-    }
-
-    public function testARowCreatedWithAUlidKeepsItsValue(): void
-    {
-        // Its version and variant digits are anything (here `c` and `7`), which a uuid v7 never has.
-        $legacy = Uuid::fromString('0193a7b2-1c4d-c9e8-7f6a-5b4c3d2e1f00');
-        FamilyFactory::createOne(['uuid' => $legacy]);
-
-        $this->browser()
-            ->get('/api/families/'.$legacy->toRfc4122())
-            ->assertStatus(200)
-            ->assertJsonMatches('uuid', $legacy->toRfc4122());
     }
 }
