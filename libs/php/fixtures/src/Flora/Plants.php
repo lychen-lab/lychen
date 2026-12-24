@@ -5,9 +5,6 @@ namespace Lychen\Fixtures\Flora;
 /**
  * The ids of flora's default plants (flora-api's DefaultPlantsStory): flora's fixtures create
  * each plant with its id, another API's fixtures refer to it (tera's harvests, `plantId`).
- *
- * Flora identifies a plant by ULID, which Ulid::fromString() reads from these as
- * Uuid::fromString() does: one 128-bit value, written here as a UUID v7.
  */
 final class Plants
 {

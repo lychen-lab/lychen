@@ -12,10 +12,11 @@ use App\Repository\LunarTypeRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
-use Lychen\UtilModel\Abstract\AbstractIdOrmAndUlidApiIdentified;
+use Lychen\UtilModel\Abstract\AbstractIdOrmAndUuidApiIdentified;
 use Lychen\UtilModel\Trait\CreatedAtTrait;
 use Lychen\UtilModel\Trait\UpdatedAtTrait;
 use Symfony\Component\Serializer\Attribute\Groups;
+use Symfony\Component\Uid\Uuid;
 
 #[ORM\Entity(repositoryClass: LunarTypeRepository::class)]
 #[ApiResource]
@@ -32,7 +33,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
 #[GetCollection(
     normalizationContext: ['groups' => ['lunar_type:collection']],
 )]
-class LunarType extends AbstractIdOrmAndUlidApiIdentified
+class LunarType extends AbstractIdOrmAndUuidApiIdentified
 {
     use CreatedAtTrait;
     use UpdatedAtTrait;
@@ -51,6 +52,12 @@ class LunarType extends AbstractIdOrmAndUlidApiIdentified
     {
         parent::__construct();
         $this->plants = new ArrayCollection();
+    }
+
+    #[Groups(['lunar_type:get', 'lunar_type:collection', 'lunar_type:post:output', 'lunar_type:patch:output'])]
+    public function getUuid(): Uuid
+    {
+        return parent::getUuid();
     }
 
     public function getCode(): ?string

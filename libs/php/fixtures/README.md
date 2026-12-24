@@ -8,9 +8,8 @@ fixtures to point at data that exists, both APIs must know that id before either
   `Lychen\Fixtures\<Api>\<Resources>` (`Lychen\Fixtures\Flora\Plants`).
 - One constant per entity, named after the owner's fixture reference (`Plants::PLANT_1` is
   `DefaultPlantsStory::PLANT_1`), its value a UUID v7 in RFC 4122 form, and `ALL` listing them.
-  Read it with `Uuid::fromString()`, or `Ulid::fromString()` where the owner identifies by ULID:
-  both give the same 128-bit value.
-- The owner's fixtures create the entity with it (`'ulid' => Ulid::fromString(Plants::PLANT_1)`),
+  Read it with `Uuid::fromString()`.
+- The owner's fixtures create the entity with it (`'uuid' => Uuid::fromString(Plants::PLANT_1)`),
   the other API's fixtures store it (`'plantId' => Uuid::fromString(Plants::PLANT_1)`).
 - Never change a value once it is merged: every database loaded from the fixtures, and the
   other API's data, still holds it. A new entity gets a new constant, a removed one loses its

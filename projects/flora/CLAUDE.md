@@ -28,7 +28,7 @@ it through its PHP SDK and consumes its events.
 
 - `SeedLibrary`, `SeedLot` and `Characteristic` are DTO resources (`src/Api/Resource/<Name>/`),
   identified by uuids: the shape myko-api copies. The catalogue's entities (`Plant`, `Species`,
-  `Family`…) are still API Platform resources themselves, identified by ULIDs.
+  `Family`…) are still API Platform resources themselves, identified by their uuid too.
 - flora-api's `phpstan.dist.neon` also analyses the shared PHP libraries but lychen/config
   (espace-api's) and lychen/model (tera-api's), under flora's level and baseline.
 - Its local ports are in the registry,

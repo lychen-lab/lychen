@@ -12,11 +12,11 @@ use App\Repository\PlantPartRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
-use Lychen\UtilModel\Abstract\AbstractIdOrmAndUlidApiIdentified;
+use Lychen\UtilModel\Abstract\AbstractIdOrmAndUuidApiIdentified;
 use Lychen\UtilModel\Trait\CreatedAtTrait;
 use Lychen\UtilModel\Trait\UpdatedAtTrait;
 use Symfony\Component\Serializer\Attribute\Groups;
-use Symfony\Component\Uid\Ulid;
+use Symfony\Component\Uid\Uuid;
 
 #[ORM\Entity(repositoryClass: PlantPartRepository::class)]
 #[ApiResource]
@@ -33,7 +33,7 @@ use Symfony\Component\Uid\Ulid;
 #[GetCollection(
     normalizationContext: ['groups' => ['plant_part:collection']],
 )]
-class PlantPart extends AbstractIdOrmAndUlidApiIdentified
+class PlantPart extends AbstractIdOrmAndUuidApiIdentified
 {
     use CreatedAtTrait;
     use UpdatedAtTrait;
@@ -61,10 +61,10 @@ class PlantPart extends AbstractIdOrmAndUlidApiIdentified
         $this->consumptionMethods = new ArrayCollection();
     }
 
-    #[Groups(['plant_part:get'])]
-    public function getUlid(): Ulid
+    #[Groups(['plant_part:get', 'plant_part:collection', 'plant_part:post:output', 'plant_part:patch:output'])]
+    public function getUuid(): Uuid
     {
-        return parent::getUlid();
+        return parent::getUuid();
     }
 
     #[Groups(['plant_part:get'])]

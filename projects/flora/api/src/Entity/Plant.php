@@ -13,11 +13,11 @@ use App\Repository\PlantRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
-use Lychen\UtilModel\Abstract\AbstractIdOrmAndUlidApiIdentified;
+use Lychen\UtilModel\Abstract\AbstractIdOrmAndUuidApiIdentified;
 use Lychen\UtilModel\Trait\CreatedAtTrait;
 use Lychen\UtilModel\Trait\UpdatedAtTrait;
 use Symfony\Component\Serializer\Attribute\Groups;
-use Symfony\Component\Uid\Ulid;
+use Symfony\Component\Uid\Uuid;
 
 #[ORM\Entity(repositoryClass: PlantRepository::class)]
 #[ApiResource]
@@ -34,7 +34,7 @@ use Symfony\Component\Uid\Ulid;
 #[GetCollection(
     normalizationContext: ['groups' => ['plant:collection']],
 )]
-class Plant extends AbstractIdOrmAndUlidApiIdentified
+class Plant extends AbstractIdOrmAndUuidApiIdentified
 {
     use CreatedAtTrait;
     use UpdatedAtTrait;
@@ -93,10 +93,10 @@ class Plant extends AbstractIdOrmAndUlidApiIdentified
         $this->soilTypes = new ArrayCollection();
     }
 
-    #[Groups(['plant:get'])]
-    public function getUlid(): Ulid
+    #[Groups(['plant:get', 'plant:collection', 'plant:post:output', 'plant:patch:output'])]
+    public function getUuid(): Uuid
     {
-        return parent::getUlid();
+        return parent::getUuid();
     }
 
     #[Groups(['plant:get'])]

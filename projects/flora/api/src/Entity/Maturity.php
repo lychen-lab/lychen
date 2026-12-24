@@ -12,10 +12,11 @@ use App\Repository\MaturityRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
-use Lychen\UtilModel\Abstract\AbstractIdOrmAndUlidApiIdentified;
+use Lychen\UtilModel\Abstract\AbstractIdOrmAndUuidApiIdentified;
 use Lychen\UtilModel\Trait\CreatedAtTrait;
 use Lychen\UtilModel\Trait\UpdatedAtTrait;
 use Symfony\Component\Serializer\Attribute\Groups;
+use Symfony\Component\Uid\Uuid;
 
 #[ORM\Entity(repositoryClass: MaturityRepository::class)]
 #[ApiResource]
@@ -32,7 +33,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
 #[GetCollection(
     normalizationContext: ['groups' => ['maturity:collection']],
 )]
-class Maturity extends AbstractIdOrmAndUlidApiIdentified
+class Maturity extends AbstractIdOrmAndUuidApiIdentified
 {
     use CreatedAtTrait;
     use UpdatedAtTrait;
@@ -51,6 +52,12 @@ class Maturity extends AbstractIdOrmAndUlidApiIdentified
     {
         parent::__construct();
         $this->cultivations = new ArrayCollection();
+    }
+
+    #[Groups(['maturity:get', 'maturity:collection', 'maturity:post:output', 'maturity:patch:output'])]
+    public function getUuid(): Uuid
+    {
+        return parent::getUuid();
     }
 
     public function getCode(): ?string
