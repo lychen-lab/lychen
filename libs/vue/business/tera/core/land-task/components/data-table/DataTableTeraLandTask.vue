@@ -166,6 +166,7 @@ import type { LandTaskState } from '../../immutable/landTaskState';
 import DropdownMenuTeraLandTaskMain from '../dropdown-menu/DropdownMenuTeraLandTaskMain.vue';
 import DialogTeraLandTaskUpdate from '../dialogs/update/DialogTeraLandTaskUpdate.vue';
 import { cn } from '@lychen/typescript-utils/tailwind/Cn';
+import { toDate } from '@lychen/typescript-utils/transformers/toDate';
 
 const { d } = useI18nExtended();
 
@@ -210,13 +211,9 @@ function valueUpdater<T extends Updater<any>>(updaterOrValue: T, ref: Ref) {
   ref.value = typeof updaterOrValue === 'function' ? updaterOrValue(ref.value) : updaterOrValue;
 }
 
-// A date, not the API's string: the table sorts and filters the column as dates.
-function toDate(value: string | null | undefined): Date | undefined {
-  return value ? new Date(value) : undefined;
-}
-
 const dataForTable = computed(() => data || []);
 
+// The date columns give a Date, not the API's string: the table sorts and filters them as dates.
 const columns = columnHelper.columns([
   columnHelper.display({
     id: 'select',

@@ -53,6 +53,7 @@
 <script lang="ts" setup>
 import { computed, defineAsyncComponent } from 'vue';
 import { oneOf } from '@lychen/typescript-utils/transformers/oneOf';
+import { toDate } from '@lychen/typescript-utils/transformers/toDate';
 
 import { useLandProposalLabels } from '../../../land-proposal/i18n/useLandProposalLabels';
 
@@ -98,9 +99,7 @@ const props = defineProps<{
 
 const { t, d } = useLandProposalLabels();
 
-const { isCloseToExpire } = useCloseToExpire(
-  props.expirationDate ? new Date(props.expirationDate) : undefined,
-);
+const { isCloseToExpire } = useCloseToExpire(toDate(props.expirationDate));
 
 const interactionMode = computed(() =>
   oneOf(LAND_INTERACTION_MODE, props.preferredInteractionMode),

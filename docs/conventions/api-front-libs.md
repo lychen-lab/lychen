@@ -43,7 +43,8 @@ Never add a library of shared entity types, nor a mapper that only copies or ren
   ```
 
 - **Conversions happen where the value is used**: a component shows a date with
-  `d(new Date(landTask.dueDate), 'short')`.
+  `d(new Date(landTask.dueDate), 'short')`. Where the date may be missing and a `Date` is needed,
+  `toDate(value)` (`typescript-utils/transformers/toDate`) gives it, or undefined.
 - **Codes** (states, kinds…): a component compares with the constants of its entity's `immutable/`,
   never with a string or an SDK's value. They are an object, its type `ObjectValues<typeof X>`
   (`typescript-utils/transformers/ObjectValues`). A badge, an icon or a label takes any string and
