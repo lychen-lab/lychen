@@ -98,8 +98,6 @@
 import { computed, ref, shallowRef } from 'vue';
 import { useRouter } from 'vue-router';
 
-import type { MushroomLog } from '@lychen/typescript-front-model-business/mushroom/MushroomLog';
-import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 import { BULK_ITEM_STATUS } from '@lychen/typescript-myko/bulk/runBulk';
 import { Button } from '@lychen/vue-components-core/button';
 import { Progress } from '@lychen/vue-components-core/progress';
@@ -110,17 +108,21 @@ import {
   SheetTitle,
 } from '@lychen/vue-components-core/sheet';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import MushroomLogInoculationForm from '@lychen/vue-myko/components/mushroom-log-inoculation-form/MushroomLogInoculationForm.vue';
-import MushroomLogJournalEntryForm from '@lychen/vue-myko/components/mushroom-log-journal-entry-form/MushroomLogJournalEntryForm.vue';
-import { useBulkMushroomLogEntry } from '@lychen/vue-myko-api/composables/use-bulk-mushroom-log-entry/useBulkMushroomLogEntry';
-import { useGetStrains } from '@lychen/vue-myko-api/endpoint/strain/get-strains';
+import MushroomLogInoculationForm from '@lychen/vue-business-myko-core/inoculation/forms/MushroomLogInoculationForm.vue';
+import MushroomLogJournalEntryForm from '@lychen/vue-business-myko-core/journal-entry/forms/MushroomLogJournalEntryForm.vue';
+import { useBulkMushroomLogEntry } from '@lychen/vue-business-myko-api/composables/use-bulk-mushroom-log-entry/useBulkMushroomLogEntry';
+import { useGetStrains } from '@lychen/vue-business-myko-api/endpoints/strain/get-strains';
 
 import { ROUTE_NAME } from '@/router/routeNames';
 
 import { BULK_ACTION, bulkTargets, type BulkAction } from './bulkTargets';
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
 
-type Log = WithRequired<MushroomLog, 'id' | 'label'>;
+interface Log {
+  uuid: string;
+  label: string;
+  state?: string | null;
+}
 
 /**
  * The same entry on every selected log, from a sheet that rises from the bottom: a journal entry,
@@ -181,7 +183,7 @@ function choose(chosen: BulkAction) {
 function printLabels() {
   router.push({
     name: ROUTE_NAME.Labels,
-    query: { logs: props.logs.map((log) => log.id).join(',') },
+    query: { logs: props.logs.map((log) => log.uuid).join(',') },
   });
 }
 

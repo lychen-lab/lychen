@@ -20,7 +20,7 @@ and give a new file its import.
 - The Symfony side: API Platform, events, fixtures, Mercure, databases, a new API: @docs/conventions/backend.md
 - The TypeScript SDKs, and the client they share: @docs/conventions/api-sdks.md
 - The PHP SDKs, through which an API calls another: @docs/conventions/php-api-sdks.md
-- The front's business model and the endpoint composables: @docs/conventions/api-front-libs.md
+- The front's business libraries, by domain, and the endpoint composables: @docs/conventions/api-front-libs.md
 - Where a dependency is declared, and what moon writes from it: @docs/conventions/monorepo-wiring.md
 - TypeScript, YAML, Prettier, the order of a Vue component: @docs/conventions/code-style.md
 
@@ -58,8 +58,8 @@ it is out of date or a project has no description). The map below gives the fold
 
 /libs              # Reusable libraries
   /css/core        # Tailwind design tokens, and the fonts (emitted by each frontend's Vite build)
-  /typescript/     # TypeScript libraries, incl. the API SDKs (<api>-api-sdk), their client (api-client), the front's business model (front-model-business), api-mapping and the applications catalog (applications: every application's alias and the catalog's types)
-  /vue/            # Vue component/composable libraries, incl. each domain's lib (tera, myko: its components and the labels of its codes), each API's front lib (<api>-api), api-query, the catalog's UI (applications, with the feature lists no frontend shows yet) and drawio (the sites' diagrams, rendered from their diagrams/*.drawio sources)
+  /typescript/     # TypeScript libraries, incl. the API SDKs (<api>-api-sdk), their client (api-client) and the applications catalog (applications: every application's alias and the catalog's types)
+  /vue/            # Vue component/composable libraries, incl. each domain's front (business/<domain>/core: its components, forms, labels and constants; business/<domain>/api: its endpoint composables), api-query, the catalog's UI (applications, with the feature lists no frontend shows yet) and drawio (the sites' diagrams, rendered from their diagrams/*.drawio sources)
   /php/            # PHP/Symfony bundles and libraries, the APIs' PHP SDKs (<api>-api-sdk) and their generator's configuration (api-sdk-config)
   /assets/         # Shared brand/content assets per domain (logos, icons) and the catalog's covers (applications), linked into the public/ of `asset` frontends by assets-sync (.moon/tasks/tag-asset.yml)
   /events/         # Example body (JSON) of each event a domain publishes on the bus, read by the tests of its producer and consumers, see its README

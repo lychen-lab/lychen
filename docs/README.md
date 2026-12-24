@@ -45,7 +45,7 @@ Norms, all current, for people and agents alike. The root `CLAUDE.md` imports ea
 | [backend.md](conventions/backend.md)                           | Symfony, API Platform, events, fixtures, Mercure                                            |
 | [api-sdks.md](conventions/api-sdks.md)                         | The TypeScript SDKs and their client                                                        |
 | [php-api-sdks.md](conventions/php-api-sdks.md)                 | The PHP SDKs, through which an API calls another                                            |
-| [api-front-libs.md](conventions/api-front-libs.md)             | The front's business model and the endpoint composables                                     |
+| [api-front-libs.md](conventions/api-front-libs.md)             | The front's business libraries, and endpoint composables                                    |
 | [monorepo-wiring.md](conventions/monorepo-wiring.md)           | Where a dependency is declared, and what moon writes from it                                |
 | [code-style.md](conventions/code-style.md)                     | TypeScript, YAML, Prettier, the order of a Vue component                                    |
 

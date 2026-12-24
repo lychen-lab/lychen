@@ -36,11 +36,11 @@
     >
       <li
         v-for="strain in strains.data.value.member"
-        :key="strain.id"
+        :key="strain.uuid"
         class="flex items-center gap-2 pr-2"
       >
         <RouterLink
-          :to="{ name: ROUTE_NAME.StrainEdit, params: { uuid: strain.id } }"
+          :to="{ name: ROUTE_NAME.StrainEdit, params: { uuid: strain.uuid } }"
           class="flex min-h-14 min-w-0 flex-1 flex-col justify-center px-4 py-2"
         >
           <span class="font-medium">{{ strain.name }}</span>
@@ -57,14 +57,13 @@ import { computed } from 'vue';
 
 import { useTitle } from '@vueuse/core';
 
-import type { Strain } from '@lychen/typescript-front-model-business/mushroom/Strain';
 import { TITLE_TEMPLATE } from '@lychen/typescript-myko/constants/App';
 import { Button } from '@lychen/vue-components-core/button';
 import { Skeleton } from '@lychen/vue-components-core/skeleton';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import { useSpeciesLabels } from '@lychen/vue-myko/composables/use-species-labels/useSpeciesLabels';
-import { useGetFungusSpecies } from '@lychen/vue-myko-api/endpoint/fungus-species/get-fungus-species';
-import { useGetStrains } from '@lychen/vue-myko-api/endpoint/strain/get-strains';
+import { useSpeciesLabels } from '@lychen/vue-business-myko-core/species/i18n/useSpeciesLabels';
+import { useGetFungusSpecies } from '@lychen/vue-business-myko-api/endpoints/fungus-species/get-fungus-species';
+import { useGetStrains } from '@lychen/vue-business-myko-api/endpoints/strain/get-strains';
 
 import { ROUTE_NAME } from '@/router/routeNames';
 
@@ -88,8 +87,8 @@ const loadFailed = computed(
 );
 
 // "Shiitake · Champignons du Sud": the species, then the supplier when there is one.
-function details(strain: Pick<Strain, 'fungusSpecies' | 'supplier'>) {
-  const found = species.data.value?.member.find((item) => item.id === strain.fungusSpecies?.id);
+function details(strain: { fungusSpecies?: string | null; supplier?: string | null }) {
+  const found = species.data.value?.member.find((item) => item.uuid === strain.fungusSpecies);
   return [fungusSpeciesLabel(found), strain.supplier].filter(Boolean).join(' · ');
 }
 </script>

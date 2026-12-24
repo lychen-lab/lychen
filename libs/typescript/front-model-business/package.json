@@ -1,8 +1,0 @@
-{
-  "name": "@lychen/typescript-front-model-business",
-  "private": true,
-  "type": "module",
-  "dependencies": {
-    "@lychen/typescript-utils": "workspace:*"
-  }
-}

@@ -39,12 +39,12 @@ import { computed } from 'vue';
 import {
   MUSHROOM_LOG_TIMELINE_ITEM_TYPE,
   type MushroomLogTimelineItem,
-} from '@lychen/typescript-front-model-business/mushroom/MushroomLogTimeline';
+} from '@lychen/typescript-myko/timeline/mushroomLogTimeline';
 import { toDayInputValue } from '@lychen/typescript-myko/form/dayInput';
 import { formatHarvestWeight } from '@lychen/typescript-myko/harvest/formatHarvestWeight';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import MushroomLogTimelineIcon from '@lychen/vue-myko/components/mushroom-log-timeline-icon/MushroomLogTimelineIcon.vue';
-import { useMushroomLabels } from '@lychen/vue-myko/composables/use-mushroom-labels/useMushroomLabels';
+import MushroomLogTimelineIcon from '@lychen/vue-business-myko-core/mushroom-log/components/timeline-icon/MushroomLogTimelineIcon.vue';
+import { useMushroomLabels } from '@lychen/vue-business-myko-core/mushroom-log/i18n/useMushroomLabels';
 
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
 import { journalEntryText } from './journalEntryText';
@@ -63,14 +63,14 @@ const { mushroomLogStateLabel, journalEntryKindLabel, inoculationMethodLabel } =
 
 function describeItem(item: MushroomLogTimelineItem): {
   title: string;
-  texts: (string | undefined)[];
+  texts: (string | null | undefined)[];
 } {
   switch (item.type) {
     case MUSHROOM_LOG_TIMELINE_ITEM_TYPE.Inoculation: {
       const { method, quantity, notes } = item.inoculation;
       const how = [
         inoculationMethodLabel(method),
-        quantity === undefined ? '' : t('quantity', { quantity: n(quantity) }),
+        quantity == null ? '' : t('quantity', { quantity: n(quantity) }),
       ];
       return { title: t('inoculation'), texts: [how.filter(Boolean).join(' · '), notes] };
     }
@@ -82,7 +82,7 @@ function describeItem(item: MushroomLogTimelineItem): {
     case MUSHROOM_LOG_TIMELINE_ITEM_TYPE.Harvest:
       return {
         title: t('harvest_weight', {
-          weight: formatHarvestWeight(item.harvest.weightGrams, locale.value),
+          weight: formatHarvestWeight(item.harvest.weightGrams ?? 0, locale.value),
         }),
         texts: [item.harvest.notes],
       };

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
-import LandProposalCard from '@lychen/vue-espace/components/land-proposal-card/LandProposalCard.vue';
+import LandProposalCard from '@lychen/vue-business-espace-core/area-proposal/components/card/LandProposalCard.vue';
 
 const meta = {
   title: 'Espace/Terrain (Land)/ Card - Proposition',
@@ -13,7 +13,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const proposal = {
-  id: '019b6e7f-ab0b-736b-a4f9-c5f9335aeda3',
+  uuid: '019b6e7f-ab0b-736b-a4f9-c5f9335aeda3',
   title: 'Yupola Garden',
   description: 'Yupola Garden is a garden in the heart of the city.',
   surfaceToShare: 100,

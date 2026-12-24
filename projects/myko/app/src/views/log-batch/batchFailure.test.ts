@@ -25,7 +25,7 @@ describe('batchFailure', () => {
   });
 
   it('tells a log created but not inoculated, whatever the error', () => {
-    const created = { label: 'B-001', mushroomLogId: 'id' };
+    const created = { label: 'B-001', mushroomLogUuid: 'uuid' };
 
     expect(batchFailure(created, refused({ propertyPath: 'strain', message: 'No.' }))).toEqual({
       reason: 'not_inoculated',

@@ -7,8 +7,8 @@ How it is built: [`CLAUDE.md`](CLAUDE.md).
 
 ```
 projects/myko/app                   Vue 3 PWA: the screens (views/), routes, sign-in
-  ├─ libs/vue/myko                  domain components: forms, QR code, label sheets
-  └─ libs/vue/myko-api              one composable per endpoint (queries, mutations, mappers)
+  ├─ libs/vue/business/myko/core   domain components: forms, QR code, label sheets
+  └─ libs/vue/business/myko/api    one composable per endpoint (queries, mutations)
        └─ libs/typescript/myko-api-sdk   the API's generated TypeScript SDK (never edited)
             │  the Zitadel token
 projects/myko/api                   Symfony + API Platform + PostgreSQL: resources in

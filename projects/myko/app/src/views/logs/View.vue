@@ -64,7 +64,7 @@
                 :disabled="rows.length === 0"
                 @update:model-value="toggleAll"
               />
-              {{ t('selected', { count: selectedIds.length }, selectedIds.length) }}
+              {{ t('selected', { count: selectedUuids.length }, selectedUuids.length) }}
             </label>
             <Button
               variant="ghost"
@@ -105,20 +105,20 @@
       >
         <li
           v-for="row in rows"
-          :key="row.id"
+          :key="row.uuid"
           class="flex items-center"
         >
           <Checkbox
             v-if="selecting"
             class="ml-4"
-            :model-value="isSelected(row.id)"
+            :model-value="isSelected(row.uuid)"
             :aria-label="row.label"
-            @update:model-value="toggle(row.id)"
+            @update:model-value="toggle(row.uuid)"
           />
           <RouterLink
-            :to="{ name: ROUTE_NAME.LogDetail, params: { uuid: row.id } }"
+            :to="{ name: ROUTE_NAME.LogDetail, params: { uuid: row.uuid } }"
             class="flex min-h-16 min-w-0 flex-1 flex-col justify-center gap-0.5 px-4 py-2"
-            @click.capture="onRowClick($event, row.id)"
+            @click.capture="onRowClick($event, row.uuid)"
           >
             <span class="flex items-center justify-between gap-2">
               <span class="font-medium">{{ row.label }}</span>
@@ -151,14 +151,14 @@ import { Checkbox } from '@lychen/vue-components-core/checkbox';
 import { Input } from '@lychen/vue-components-core/input';
 import { Skeleton } from '@lychen/vue-components-core/skeleton';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import MushroomLogStateBadge from '@lychen/vue-myko/components/mushroom-log-state-badge/MushroomLogStateBadge.vue';
-import { useItemSelection } from '@lychen/vue-myko/composables/use-item-selection/useItemSelection';
-import { useSpeciesLabels } from '@lychen/vue-myko/composables/use-species-labels/useSpeciesLabels';
-import { useGetFungusSpecies } from '@lychen/vue-myko-api/endpoint/fungus-species/get-fungus-species';
-import { useGetMushroomLogs } from '@lychen/vue-myko-api/endpoint/mushroom-log/get-mushroom-logs';
-import { useGetStrains } from '@lychen/vue-myko-api/endpoint/strain/get-strains';
-import { useGetWoodSpecies } from '@lychen/vue-myko-api/endpoint/wood-species/get-wood-species';
-import { useGetZones } from '@lychen/vue-myko-api/endpoint/zone/get-zones';
+import MushroomLogStateBadge from '@lychen/vue-business-myko-core/mushroom-log/components/state/MushroomLogStateBadge.vue';
+import { useItemSelection } from '@lychen/vue-business-myko-core/common/composables/use-item-selection/useItemSelection';
+import { useSpeciesLabels } from '@lychen/vue-business-myko-core/species/i18n/useSpeciesLabels';
+import { useGetFungusSpecies } from '@lychen/vue-business-myko-api/endpoints/fungus-species/get-fungus-species';
+import { useGetMushroomLogs } from '@lychen/vue-business-myko-api/endpoints/mushroom-log/get-mushroom-logs';
+import { useGetStrains } from '@lychen/vue-business-myko-api/endpoints/strain/get-strains';
+import { useGetWoodSpecies } from '@lychen/vue-business-myko-api/endpoints/wood-species/get-wood-species';
+import { useGetZones } from '@lychen/vue-business-myko-api/endpoints/zone/get-zones';
 
 import { ROUTE_NAME } from '@/router/routeNames';
 
@@ -218,16 +218,16 @@ const loadFailed = computed(() =>
 );
 const loading = computed(() => [logs, ...references].some((query) => !query.data.value));
 
-function toOptions<Item extends { id: string }>(
+function toOptions<Item extends { uuid: string }>(
   items: Item[] | undefined,
   label: (item: Item) => string,
 ) {
   return (items ?? [])
-    .map((item) => ({ value: item.id, label: label(item) }))
+    .map((item) => ({ value: item.uuid, label: label(item) }))
     .sort((first, second) => first.label.localeCompare(second.label));
 }
 
-const zoneOptions = computed(() => toOptions(zones.data.value?.member, (zone) => zone.name));
+const zoneOptions = computed(() => toOptions(zones.data.value?.member, (zone) => zone.name ?? ''));
 const woodSpeciesOptions = computed(() =>
   toOptions(woodSpecies.data.value?.member, woodSpeciesLabel),
 );
@@ -237,18 +237,16 @@ const fungusSpeciesOptions = computed(() =>
 
 const rows = computed(() =>
   (logs.data.value?.member ?? []).map((log) => {
-    const zone = zones.data.value?.member.find((item) => item.id === log.zone.id);
-    const wood = woodSpecies.data.value?.member.find((item) => item.id === log.woodSpecies?.id);
-    const strain = strains.data.value?.member.find(
-      (item) => item.id === log.inoculation?.strain.id,
-    );
+    const zone = zones.data.value?.member.find((item) => item.uuid === log.zone);
+    const wood = woodSpecies.data.value?.member.find((item) => item.uuid === log.woodSpecies);
+    const strain = strains.data.value?.member.find((item) => item.uuid === log.strain);
     const fungus = fungusSpecies.data.value?.member.find(
-      (item) => item.id === strain?.fungusSpecies.id,
+      (item) => item.uuid === strain?.fungusSpecies,
     );
 
     return {
-      id: log.id,
-      label: log.label,
+      uuid: log.uuid,
+      label: log.label ?? '',
       state: log.state,
       // "Zone nord · Chêne · Shiitake M3782": where, the wood, then the species and its strain.
       details: [
@@ -258,17 +256,20 @@ const rows = computed(() =>
       ]
         .filter(Boolean)
         .join(' · '),
-      harvested:
-        log.totalHarvestedGrams > 0 ? t('harvested', { weight: n(log.totalHarvestedGrams) }) : '',
+      harvested: log.totalHarvestedGrams
+        ? t('harvested', { weight: n(log.totalHarvestedGrams) })
+        : '',
     };
   }),
 );
 
 // What a bulk entry or the labels will apply to (M26): the logs the list shows now.
-const { selectedIds, allSelected, someSelected, isSelected, toggle, toggleAll, clear } =
-  useItemSelection(() => rows.value.map((row) => row.id));
+const { selectedUuids, allSelected, someSelected, isSelected, toggle, toggleAll, clear } =
+  useItemSelection(() => rows.value.map((row) => row.uuid));
 const selecting = ref(false);
-const selectedRows = computed(() => rows.value.filter((row) => selectedIds.value.includes(row.id)));
+const selectedRows = computed(() =>
+  rows.value.filter((row) => selectedUuids.value.includes(row.uuid)),
+);
 
 function stopSelecting() {
   selecting.value = false;
@@ -277,10 +278,10 @@ function stopSelecting() {
 
 // While selecting, a row selects instead of opening the log. Captured: the link navigates on a
 // plain click, before a bubbling handler could cancel it.
-function onRowClick(event: MouseEvent, id: string) {
+function onRowClick(event: MouseEvent, uuid: string) {
   if (selecting.value) {
     event.preventDefault();
-    toggle(id);
+    toggle(uuid);
   }
 }
 </script>

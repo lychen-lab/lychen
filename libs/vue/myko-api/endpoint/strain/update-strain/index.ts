@@ -1,1 +1,0 @@
-export { useUpdateStrain } from './useUpdateStrain';

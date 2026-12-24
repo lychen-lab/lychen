@@ -30,7 +30,7 @@
           variant="negative"
           :label="t('confirm')"
           :loading="deletion.isPending.value"
-          @click="deletion.mutate(strain.id)"
+          @click="deletion.mutate(strain.uuid)"
         />
       </DialogFooter>
     </DialogContent>
@@ -41,8 +41,6 @@
 import { computed } from 'vue';
 
 import { readApiStatus } from '@lychen/typescript-api-client/readApiStatus';
-import type { Strain } from '@lychen/typescript-front-model-business/mushroom/Strain';
-import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 import { Button } from '@lychen/vue-components-core/button';
 import {
   Dialog,
@@ -55,11 +53,11 @@ import {
   DialogTrigger,
 } from '@lychen/vue-components-core/dialog';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import { useDeleteStrain } from '@lychen/vue-myko-api/endpoint/strain/delete-strain';
+import { useDeleteStrain } from '@lychen/vue-business-myko-api/endpoints/strain/delete-strain';
 
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
 
-defineProps<{ strain: WithRequired<Strain, 'id' | 'name'> }>();
+defineProps<{ strain: { uuid: string; name?: string | null } }>();
 
 const { t } = useI18nExtended({ messages: MESSAGES, rootKey: TRANSLATION_KEY, prefixed: true });
 

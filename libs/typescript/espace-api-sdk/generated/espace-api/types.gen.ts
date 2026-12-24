@@ -6,7 +6,7 @@ export type ClientOptions = {
 
 export type AreaActivityAreaActivityCollectionJsonld = HydraItemBaseSchema & {
     code?: string | null;
-    uuid?: string | null;
+    uuid: string;
 };
 
 export type AreaActivityAreaActivityPatchJsonMergePatch = {
@@ -20,7 +20,7 @@ export type AreaActivityAreaActivityPost = {
 };
 
 export type AreaActivityJsonld = HydraItemBaseSchema & {
-    uuid?: string | null;
+    uuid: string;
     createdAt?: string | null;
 };
 
@@ -118,7 +118,7 @@ export type AreaProposalJsonld = HydraItemBaseSchema & {
     altitude?: number | null;
     proposerFirstName?: string | null;
     proposerLastName?: string | null;
-    uuid?: string | null;
+    uuid: string;
     createdAt?: string | null;
     place?: string | null;
     activities?: Array<string>;
@@ -194,7 +194,7 @@ export type AreaRequestJsonld = HydraItemBaseSchema & {
     city?: string | null;
     requesterFirstName?: string | null;
     requesterLastName?: string | null;
-    uuid?: string | null;
+    uuid: string;
     createdAt?: string | null;
     place?: string | null;
     activities?: Array<string>;

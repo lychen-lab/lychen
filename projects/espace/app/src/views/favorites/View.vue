@@ -46,8 +46,8 @@
         <div class="grid grid-cols-2 gap-3">
           <RouterLink
             v-for="proposal in proposals"
-            :key="proposal.id"
-            :to="{ name: ROUTE_LAND_PROPOSAL.name, params: { uuid: proposal.id } }"
+            :key="proposal.uuid"
+            :to="{ name: ROUTE_LAND_PROPOSAL.name, params: { uuid: proposal.uuid } }"
             class="contents"
           >
             <LandProposalCard
@@ -58,7 +58,7 @@
               :display-favorite-button="true"
               :is-favorite="true"
               class="w-full max-w-full! min-w-0!"
-              @favorite="removeFavorite(proposal.id)"
+              @favorite="removeFavorite(proposal.uuid)"
             />
           </RouterLink>
         </div>
@@ -71,8 +71,8 @@
 import { computed } from 'vue';
 import { RouterLink } from 'vue-router';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import { useGetEachAreaProposal } from '@lychen/vue-espace-api/endpoint/area-proposal/get-area-proposal';
-import LandProposalCard from '@lychen/vue-espace/components/land-proposal-card/LandProposalCard.vue';
+import { useGetEachAreaProposal } from '@lychen/vue-business-espace-api/endpoints/area-proposal/get-area-proposal';
+import LandProposalCard from '@lychen/vue-business-espace-core/area-proposal/components/card/LandProposalCard.vue';
 import Button from '@lychen/vue-components-core/button/Button.vue';
 import IconHeart from '@lychen/vue-icons/IconHeart.vue';
 import QueryState from '@/components/QueryState.vue';

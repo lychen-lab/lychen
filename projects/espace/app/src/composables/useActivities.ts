@@ -1,5 +1,5 @@
 import { computed } from 'vue';
-import { useGetAreaActivities } from '@lychen/vue-espace-api/endpoint/area-activity/get-area-activities';
+import { useGetAreaActivities } from '@lychen/vue-business-espace-api/endpoints/area-activity/get-area-activities';
 import { TRANSLATION_KEY, useAppI18n } from '@/i18n';
 
 /**

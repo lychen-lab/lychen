@@ -42,10 +42,10 @@ test('Myko scope: a PR within its paths passes', () => {
     checkMyko(
       ['projects/myko/app/src/views/home/View.vue', 12],
       ['projects/myko/api/src/Entity/Zone.php'],
-      ['libs/typescript/front-model-business/mushroom/Zone.ts'],
+      ['libs/typescript/myko/constants/WoodSpecies.ts'],
       ['libs/typescript/myko-api-sdk/generated/myko-api/types.gen.ts', 40],
       ['libs/php/myko-api-sdk/generated/Client.php', 25],
-      ['libs/vue/myko-api/endpoint/zone/get-zones/useGetZones.ts'],
+      ['libs/vue/business/myko/api/endpoints/zone/get-zones/useGetZones.ts'],
       ['libs/assets/myko/logo.svg', null],
       ['docs/myko/screens.md', 3],
       ['docs/myko/spec.fr.md'],
@@ -62,7 +62,7 @@ test('Myko scope: shared code is outside it', () => {
   assert.deepEqual(
     checkMyko(
       ['libs/vue/components-core/button/Button.vue'],
-      ['libs/typescript/front-model-business/area/AreaProposal.ts'],
+      ['libs/typescript/utils/transformers/oneOf.ts'],
       ['libs/typescript/api-client/src/createApiClient.ts'],
       ['libs/php/api/src/State/WorkflowDefinitionProvider.php'],
       ['projects/espace/app/src/main.ts'],
@@ -75,7 +75,7 @@ test('Myko scope: shared code is outside it', () => {
     ),
     [
       'libs/vue/components-core/button/Button.vue: outside the scope',
-      'libs/typescript/front-model-business/area/AreaProposal.ts: outside the scope',
+      'libs/typescript/utils/transformers/oneOf.ts: outside the scope',
       'libs/typescript/api-client/src/createApiClient.ts: outside the scope',
       'libs/php/api/src/State/WorkflowDefinitionProvider.php: outside the scope',
       'projects/espace/app/src/main.ts: outside the scope',
@@ -94,7 +94,7 @@ test('Myko scope: a mixed PR reports only the files outside it', () => {
     checkMyko(
       ['projects/myko/app/src/main.ts'],
       ['libs/vue/components-core/dialog/Dialog.vue', 4],
-      ['libs/vue/myko/components/LogCard.vue'],
+      ['libs/vue/business/myko/core/components/LogCard.vue'],
     ),
     ['libs/vue/components-core/dialog/Dialog.vue: outside the scope'],
   );

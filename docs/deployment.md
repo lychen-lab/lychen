@@ -563,7 +563,7 @@ another API.
 
 **App** ([`projects/espace/app`](../projects/espace/app/)):
 
-- [`useEspaceMercure(matchers, onUpdate)`](../libs/vue/espace-api/mercure/useEspaceMercure.ts)
+- [`useEspaceMercure(matchers, onUpdate)`](../libs/vue/business/espace/api/mercure/useEspaceMercure.ts)
   runs the API-agnostic
   [`useMercure`](../libs/vue/api-query/mercure/useMercure.ts) with
   `GET /api/mercure_subscription`: it fetches a token and opens an event stream on the hub. A native `EventSource` cannot set
@@ -576,8 +576,8 @@ another API.
   is lost.
 - The endpoint composables subscribe when called with `{ live: true }`:
   `useGetAreaProposals` to the `/api/area_proposals/:uuid` URL pattern, and refetches;
-  `useGetAreaProposal` to the proposal's own IRI, and writes the pushed payload, mapped to
-  the front model like a `GET` response, straight into its query cache.
+  `useGetAreaProposal` to the proposal's own IRI, and writes the pushed payload, the same as
+  a `GET` response, straight into its query cache.
 
 **Configuration**, on the API's compose (the dev defaults live in
 [`compose.yml`](../projects/espace/api/compose.yml)):

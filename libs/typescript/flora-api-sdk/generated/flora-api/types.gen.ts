@@ -31,7 +31,7 @@ export type CharacteristicCharacteristicPost = {
  */
 export type CharacteristicJsonld = HydraItemBaseSchema & {
     label?: string | null;
-    uuid?: string | null;
+    uuid: string;
     createdAt?: string | null;
     updatedAt?: string | null;
     code?: string | null;
@@ -670,7 +670,7 @@ export type SeedLibraryJsonld = HydraItemBaseSchema & {
      * moves to another library through PATCH /api/seed_lots/{uuid} {"seedLibrary": uuid}.
      */
     seedLots?: Array<string>;
-    uuid?: string | null;
+    uuid: string;
     createdAt?: string | null;
     updatedAt?: string | null;
 };
@@ -762,7 +762,7 @@ export type SeedLotJsonld = HydraItemBaseSchema & {
      * ManyToMany: the uuids of the lot's characteristics.
      */
     characteristics?: Array<string>;
-    uuid?: string | null;
+    uuid: string;
     createdAt?: string | null;
     updatedAt?: string | null;
     state?: string | null;

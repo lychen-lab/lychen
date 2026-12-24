@@ -23,7 +23,7 @@ it through its PHP SDK and consumes its events.
 | ------------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------ |
 | API (Symfony + API Platform)                                  | `projects/flora/api`                                      | `flora-api`                                            |
 | API SDKs (generated)                                          | `libs/typescript/flora-api-sdk`, `libs/php/flora-api-sdk` | `typescript-flora-api-sdk`, `lychen-php-flora-api-sdk` |
-| API front lib (endpoint composables; no frontend uses it yet) | `libs/vue/flora-api`                                      | `vue-flora-api`                                        |
+| API front lib (endpoint composables; no frontend uses it yet) | `libs/vue/business/flora/api`                             | `vue-business-flora-api`                               |
 | Example bodies of its events                                  | `libs/events/flora`                                       | `events-flora`                                         |
 
 - `SeedLibrary`, `SeedLot` and `Characteristic` are DTO resources (`src/Api/Resource/<Name>/`),

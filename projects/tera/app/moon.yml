@@ -1,8 +1,9 @@
 dependsOn:
   - css-core
   - typescript-api-client
-  - typescript-front-model-business
   - vite-pwa
+  - vue-business-tera-api
+  - vue-business-tera-core
   - vue-color-scheme
   - vue-components-app
   - vue-components-core
@@ -11,8 +12,6 @@ dependsOn:
   - vue-i18n
   - vue-icons
   - vue-layouts
-  - vue-tera
-  - vue-tera-api
   - vue-zitadel
 id: tera-app
 language: typescript

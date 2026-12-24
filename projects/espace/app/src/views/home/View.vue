@@ -85,8 +85,8 @@
       <div class="-mx-4 flex flex-row gap-4 overflow-x-auto px-4 py-2">
         <RouterLink
           v-for="proposal in proposals"
-          :key="proposal.id"
-          :to="{ name: ROUTE_LAND_PROPOSAL.name, params: { uuid: proposal.id } }"
+          :key="proposal.uuid"
+          :to="{ name: ROUTE_LAND_PROPOSAL.name, params: { uuid: proposal.uuid } }"
           class="flex"
         >
           <LandProposalCard
@@ -104,10 +104,10 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
 import { RouterLink } from 'vue-router';
-import { AREA_PROPOSAL_STATE } from '@lychen/typescript-front-model-business/area/AreaProposal';
+import { AREA_PROPOSAL_STATE } from '@lychen/vue-business-espace-core/area-proposal/immutable/areaProposalState';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import { useGetAreaProposals } from '@lychen/vue-espace-api/endpoint/area-proposal/get-area-proposals';
-import LandProposalCard from '@lychen/vue-espace/components/land-proposal-card/LandProposalCard.vue';
+import { useGetAreaProposals } from '@lychen/vue-business-espace-api/endpoints/area-proposal/get-area-proposals';
+import LandProposalCard from '@lychen/vue-business-espace-core/area-proposal/components/card/LandProposalCard.vue';
 import Button from '@lychen/vue-components-core/button/Button.vue';
 import IconCompass from '@lychen/vue-icons/IconCompass.vue';
 import IconFence from '@lychen/vue-icons/IconFence.vue';

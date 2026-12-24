@@ -1,34 +1,33 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { buildMushroomLogTimeline } from '@lychen/typescript-front-model-business/mushroom/MushroomLogTimeline';
-import { mountComponent } from '@lychen/vue-myko/testing/dom';
+import { buildMushroomLogTimeline } from '@lychen/typescript-myko/timeline/mushroomLogTimeline';
+import { mountComponent } from '@lychen/vue-business-myko-core/testing/dom';
 
 import LogTimeline from './LogTimeline.vue';
 
-// Months are 0-based in Date: new Date(2026, 2, 12) is 12 March 2026, in local time.
 const items = buildMushroomLogTimeline({
   inoculation: {
-    id: 'inoculation-1',
-    inoculatedAt: new Date(2026, 2, 12),
+    uuid: 'inoculation-1',
+    inoculatedAt: '2026-03-12',
     method: 'dowels',
     quantity: 40,
     notes: 'Souche M3782',
   },
   journalEntries: [
     {
-      id: 'entry-1',
-      occurredAt: new Date(2026, 3, 2, 18, 30),
+      uuid: 'entry-1',
+      occurredAt: new Date(2026, 3, 2, 18, 30).toISOString(),
       kind: 'state_change',
       text: 'prepared → incubating',
     },
     {
-      id: 'entry-2',
-      occurredAt: new Date(2026, 3, 20, 9, 0),
+      uuid: 'entry-2',
+      occurredAt: new Date(2026, 3, 20, 9, 0).toISOString(),
       kind: 'soaking',
     },
   ],
-  harvests: [{ id: 'harvest-1', harvestedAt: new Date(2026, 4, 9), weightGrams: 350 }],
+  harvests: [{ uuid: 'harvest-1', harvestedAt: '2026-05-09', weightGrams: 350 }],
 });
 
 let mounted: ReturnType<typeof mountComponent> | undefined;

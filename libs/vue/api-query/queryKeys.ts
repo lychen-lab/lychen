@@ -1,9 +1,9 @@
 /**
  * The cache keys of a resource of an API, from the widest to the narrowest, so that one call
  * reaches a whole family: `invalidateQueries({ queryKey: lists() })` refetches every page,
- * whatever its filters. Every resource identifies its items by one string id (its concept's
- * `id`, a uuid or a ulid), so the same keys fit them all; a read of an item's own (its workflow diagram, say) goes under
- * its key: `[...detail(id), 'workflow']`, and goes stale with it.
+ * whatever its filters. Every resource identifies its items by their uuid, so the same keys
+ * fit them all; a read of an item's own (its workflow diagram, say) goes under its key:
+ * `[...detail(uuid), 'workflow']`, and goes stale with it.
  *
  *   export const areaProposalKeys = createResourceQueryKeys<
  *     ApiAreaProposalsGetCollectionData['query']
@@ -25,8 +25,8 @@ export function createResourceQueryKeys<TFilters>(api: string, resource: string)
       [...all, 'list', 'infinite', filters] as const,
     /** Every item of the resource. */
     details: () => [...all, 'detail'] as const,
-    /** The item with this id, and whatever is read of it. */
-    detail: (id: string) => [...all, 'detail', id] as const,
+    /** The item with this uuid, and whatever is read of it. */
+    detail: (uuid: string) => [...all, 'detail', uuid] as const,
   };
 }
 

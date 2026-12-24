@@ -54,6 +54,7 @@
     "projects/*/*",
     "libs/*/*",
     "libs/*/*/*",
+    "libs/*/*/*/*",
     "tools/*",
     ".github/scripts"
   ]

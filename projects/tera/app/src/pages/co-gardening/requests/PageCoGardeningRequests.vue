@@ -9,7 +9,7 @@
     >
       <DialogTeraLandRequestView
         v-for="landRequest in landRequests.member"
-        :key="landRequest.id"
+        :key="landRequest.uuid"
         :title="landRequest.title"
         :description="landRequest.message"
         :sharing-conditions="landRequest.sharingConditions"
@@ -28,9 +28,9 @@
 <script lang="ts" setup>
 import { BaseHeading } from '@lychen/vue-components-app/base-heading';
 
-import { useGetPublicLandRequests } from '@lychen/vue-tera-api/endpoint/land-request/get-public-land-requests';
-import CardTeraLandRequest from '@lychen/vue-tera/components/land-request/card/CardTeraLandRequest.vue';
-import DialogTeraLandRequestView from '@lychen/vue-tera/components/land-request/dialogs/view/DialogTeraLandRequestView.vue';
+import { useGetPublicLandRequests } from '@lychen/vue-business-tera-api/endpoints/land-request/get-public-land-requests';
+import CardTeraLandRequest from '@lychen/vue-business-tera-core/land-request/components/card/CardTeraLandRequest.vue';
+import DialogTeraLandRequestView from '@lychen/vue-business-tera-core/land-request/components/dialogs/view/DialogTeraLandRequestView.vue';
 
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { messages, TRANSLATION_KEY } from './i18n';

@@ -16,9 +16,8 @@ the source of truth for what the app does. This file is the source of truth for 
 | App (Vue 3 PWA) | `projects/myko/app` | `myko-app` | `@lychen/myko-app` |
 | API SDK (generated) | `libs/typescript/myko-api-sdk` | `typescript-myko-api-sdk` | `@lychen/typescript-myko-api-sdk` |
 | PHP API SDK (generated, for the APIs that call Myko) | `libs/php/myko-api-sdk` | `lychen-php-myko-api-sdk` | `lychen/myko-api-sdk` |
-| API front lib (endpoint composables) | `libs/vue/myko-api` | `vue-myko-api` | `@lychen/vue-myko-api` |
-| Front concepts | `libs/typescript/front-model-business/mushroom/` | `typescript-front-model-business` | |
-| Domain components | `libs/vue/myko` (exists) | `vue-myko` | `@lychen/vue-myko` |
+| API front lib (endpoint composables) | `libs/vue/business/myko/api` | `vue-business-myko-api` | `@lychen/vue-business-myko-api` |
+| Domain components | `libs/vue/business/myko/core` (exists) | `vue-business-myko-core` | `@lychen/vue-business-myko-core` |
 | Domain logic and reference data | `libs/typescript/myko` (exists) | `typescript-myko` | `@lychen/typescript-myko` |
 | Brand assets | `libs/assets/myko` (exists) | `assets-myko` | |
 | End-to-end tests (Playwright, fake login, mocked API) | `projects/myko/tests-e2e` | `myko-tests-e2e` | `@lychen/myko-tests-e2e` |
@@ -43,9 +42,9 @@ Demo data, for local runs only, from `projects/myko/api`:
   (`LandLinkOwnerListener`), query extensions filter collections and items by owner
   (`LandRequestExtension`), voters guard writes.
 - **App**: `projects/espace/app` (`views/<name>/View.vue` with its `i18n/` folder, `router/`,
-  `layouts/`). Endpoint composables: `libs/vue/espace-api`. Concepts:
-  `libs/typescript/front-model-business` (see
-  [`docs/conventions/api-front-libs.md`](../../docs/conventions/api-front-libs.md)).
+  `layouts/`). Endpoint composables: `libs/vue/business/espace/api`
+  (see [`docs/conventions/api-front-libs.md`](../../docs/conventions/api-front-libs.md)). A component
+  declares the data it needs: there is no central model.
 
 ## Glossary
 
@@ -74,7 +73,7 @@ logging everywhere.
   `shiitake`) and `scientificName` (e.g. `Quercus`, `Lentinula edodes`). No translated names in the
   database: the app translates `code` with i18n. The seeded codes and scientific names are listed
   once, in `libs/typescript/myko/constants/` (`FungusSpecies.ts`, `WoodSpecies.ts`): the API's story
-  seeds exactly those, and `useSpeciesLabels` (`libs/vue/myko`) translates them to fr-FR and en-US.
+  seeds exactly those, and `useSpeciesLabels` (`libs/vue/business/myko/core`) translates them to fr-FR and en-US.
   A species the story does not know has no translation: the app falls back to its scientific name,
   then to its code. Adding a species means adding it to the constants, to the story, to both locale
   files and to a new migration, which is what production runs.
@@ -137,8 +136,8 @@ in Flora.
   the group `key: null`, `label: null` (the app writes "Non renseigné"); a species' label is its
   `code`.
 - A log's timeline is not an endpoint: the app merges its inoculation, journal entries and
-  harvests (`useMushroomLogTimeline` in `vue-myko-api`), with the pure
-  `buildMushroomLogTimeline` (`front-model-business/mushroom/MushroomLogTimeline.ts`).
+  harvests (`useMushroomLogTimeline` in `vue-business-myko-api`), with the pure
+  `buildMushroomLogTimeline` (`typescript-myko/timeline/mushroomLogTimeline.ts`).
 
 ## App conventions
 
@@ -152,7 +151,7 @@ in Flora.
   and will later be engraved on steel. One function writes it, one reads it, a test pins it. In a
   production build the origin comes from `VITE_MYKO_APP_URL` only, never from wherever the app
   happens to run, and the app is served at the root of its domain.
-- Forms use the repository's form stack, as Tera's (`libs/vue/tera/components/land/forms/`): a zod
+- Forms use the repository's form stack, as Tera's (`libs/vue/business/tera/core/land/forms/`): a zod
   schema, TanStack Form's `useForm` (the schema as its `validators.onChange`, parsed again in
   `onSubmit` to give the input), the `components-core/form` fields inside its `<Form :form>`. A
   form emits its input; the screen adds the log it applies to, calls the endpoint and shows its
@@ -165,7 +164,7 @@ in Flora.
   `en-US` file is typed from its `fr-FR` (`satisfies typeof frFr`), so a missing key fails the
   type check.
 - Reuse `components-core` and `components-app` before writing a component.
-  Myko-specific components go in `libs/vue/myko`.
+  Myko-specific components go in `libs/vue/business/myko/core`.
 - Quick entries (journal, harvest, inoculation, transitions) open in a bottom sheet: three taps at
   most for a common entry.
 
@@ -197,7 +196,7 @@ M01, M02…), mostly by a night agent that merges its own PRs. To keep that safe
   fails.
 - Myko is not deployed: never add the `dokploy` tag or Dokploy ids, a dedicated ticket does it.
 - PR titles are Conventional Commits, scoped by project: `feat(myko-api): …`,
-  `feat(myko-app): …`, `feat(vue-myko-api): …`, `docs(myko): …`. A PR body says `Closes #<issue>`,
+  `feat(myko-app): …`, `feat(vue-business-myko-api): …`, `docs(myko): …`. A PR body says `Closes #<issue>`,
   so that merging it closes its issue.
 - Library code ships with its first consumer: the screen or endpoint that uses it, in the same PR.
   No code for a screen or an endpoint that does not exist yet.

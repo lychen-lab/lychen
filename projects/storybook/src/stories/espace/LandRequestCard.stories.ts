@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
-import LandRequestCard from '@lychen/vue-espace/components/land-request-card/LandRequestCard.vue';
+import LandRequestCard from '@lychen/vue-business-espace-core/area-request/components/card/LandRequestCard.vue';
 
 const meta = {
   title: 'Espace/Terrain (Land)/ Card - Demande',
@@ -13,8 +13,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const request = {
-  id: '019b705c-46db-7974-ad15-84b918ecbdcb',
-  requester: { firstName: 'John', lastName: 'Doe' },
+  uuid: '019b705c-46db-7974-ad15-84b918ecbdcb',
+  requesterFirstName: 'John',
+  requesterLastName: 'Doe',
   minimalSurfaceRequested: 50,
   description:
     'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam nec metus vel ante finibus facilisis.',

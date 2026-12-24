@@ -9,8 +9,11 @@ Every API's TypeScript SDK follows one norm, so that they all expose the same cl
   addition sits next to `generated/`, listed with `./generated/*` in the package.json `exports`.
 - Its `openapi-ts.config.ts` only calls `defineApiSdkConfig({ api, input })` from
   `libs/typescript/api-sdk-config`: the one configuration of every SDK (plugins, spec patches) and
-  the only place `@hey-api/openapi-ts` is pinned. Change the generator there, never in one SDK.
-- Its front lib's `use<Api>Api()` (`libs/vue/<api>-api`, see [API front libs](api-front-libs.md))
+  the only place `@hey-api/openapi-ts` is pinned. One of its patches declares the `uuid` of every
+  returned resource (`.jsonld` schemas) required, which API Platform documents as nullable. Change
+  the generator there, never in one SDK.
+- Its front lib's `use<Api>Api()` (`libs/vue/business/<api>/api`, see [the front's business
+  libraries](api-front-libs.md))
   sets up its client with `createApiClient(createClient, { baseUrl, bearerToken? })`
   (`libs/typescript/api-client`). Every API's client therefore rejects on non-2xx responses and
   runs the same default interceptors (`defaultInterceptors()`): the JSON-LD / Merge Patch

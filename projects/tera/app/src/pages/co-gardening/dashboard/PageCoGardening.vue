@@ -47,12 +47,12 @@ import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { messages, TRANSLATION_KEY } from './i18n';
 import BannerTeraShareYourLand from '@/components/banners/BannerTeraShareYourLand.vue';
 import { RoutePageCoGardeningProposals } from '../proposals';
-import GridTeraLandProposal from '@lychen/vue-tera/components/land-proposal/grid/GridTeraLandProposal.vue';
-import ToggleGroupTeraLandSharingConditions from '@lychen/vue-tera/components/land-sharing-condition/ToggleGroupTeraLandSharingConditions.vue';
-import ToggleGroupTeraLandInteractionMode from '@lychen/vue-tera/components/land-interaction-mode/ToggleGroupTeraLandInteractionMode.vue';
-import { type LandInteractionMode } from '@lychen/typescript-front-model-business/land/LandInteractionMode';
-import { type LandSharingCondition } from '@lychen/typescript-front-model-business/land/LandSharingCondition';
-import { useGetPublicLandProposals } from '@lychen/vue-tera-api/endpoint/land-proposal/get-public-land-proposals';
+import GridTeraLandProposal from '@lychen/vue-business-tera-core/land-proposal/components/grid/GridTeraLandProposal.vue';
+import ToggleGroupTeraLandSharingConditions from '@lychen/vue-business-tera-core/land-sharing-condition/components/toggle-group/ToggleGroupTeraLandSharingConditions.vue';
+import ToggleGroupTeraLandInteractionMode from '@lychen/vue-business-tera-core/land-interaction-mode/components/toggle-group/ToggleGroupTeraLandInteractionMode.vue';
+import type { LandInteractionMode } from '@lychen/vue-business-tera-core/land-interaction-mode/immutable/landInteractionMode';
+import type { LandSharingCondition } from '@lychen/vue-business-tera-core/land-sharing-condition/immutable/landSharingCondition';
+import { useGetPublicLandProposals } from '@lychen/vue-business-tera-api/endpoints/land-proposal/get-public-land-proposals';
 import { ref } from 'vue';
 
 const { t } = useI18nExtended({

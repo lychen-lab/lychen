@@ -1,4 +1,3 @@
-import type { PersonName } from '@lychen/typescript-front-model-business/person/PersonName';
 import areaPlaceholder from '@/assets/area-placeholder.svg';
 
 /**
@@ -7,6 +6,6 @@ import areaPlaceholder from '@/assets/area-placeholder.svg';
  */
 export const AREA_PLACEHOLDER_IMAGE = areaPlaceholder;
 
-export function fullName(person: PersonName | undefined): string {
-  return [person?.firstName, person?.lastName].filter(Boolean).join(' ');
+export function fullName(firstName?: string | null, lastName?: string | null): string {
+  return [firstName, lastName].filter(Boolean).join(' ');
 }

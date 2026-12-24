@@ -19,8 +19,8 @@
           <SelectContent>
             <SelectItem
               v-for="zone in zoneOptions"
-              :key="zone.id"
-              :value="zone.id"
+              :key="zone.uuid"
+              :value="zone.uuid"
             >
               {{ zone.name }}
             </SelectItem>
@@ -136,9 +136,9 @@ import {
 } from '@lychen/vue-components-core/select';
 import { Skeleton } from '@lychen/vue-components-core/skeleton';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import MushroomLogLabelSheets from '@lychen/vue-myko/components/mushroom-log-label-sheets/MushroomLogLabelSheets.vue';
-import { useGetMushroomLogs } from '@lychen/vue-myko-api/endpoint/mushroom-log/get-mushroom-logs';
-import { useGetZones } from '@lychen/vue-myko-api/endpoint/zone/get-zones';
+import MushroomLogLabelSheets from '@lychen/vue-business-myko-core/mushroom-log/components/label-sheets/MushroomLogLabelSheets.vue';
+import { useGetMushroomLogs } from '@lychen/vue-business-myko-api/endpoints/mushroom-log/get-mushroom-logs';
+import { useGetZones } from '@lychen/vue-business-myko-api/endpoints/zone/get-zones';
 
 import { getMushroomLogQrOrigin } from '@/config/mushroomLogQrOrigin';
 
@@ -186,7 +186,7 @@ const logs = useGetMushroomLogs(() => ({ zone: query.value.zone, pagination: fal
 const zones = useGetZones({ pagination: false });
 const zoneOptions = computed(() =>
   [...(zones.data.value?.member ?? [])].sort((first, second) =>
-    first.name.localeCompare(second.name),
+    (first.name ?? '').localeCompare(second.name ?? ''),
   ),
 );
 
@@ -197,7 +197,7 @@ const page = computed(() =>
   labelsPageState(
     origin,
     query.value,
-    (logs.data.value?.member ?? []).map((log) => ({ uuid: log.id, label: log.label })),
+    (logs.data.value?.member ?? []).map((log) => ({ uuid: log.uuid, label: log.label ?? '' })),
   ),
 );
 

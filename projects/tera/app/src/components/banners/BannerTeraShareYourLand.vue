@@ -34,8 +34,8 @@ import IconShare2 from '@lychen/vue-icons/IconShare2.vue';
 
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { messages, TRANSLATION_KEY } from './i18n';
-import { useGetPublicLandRequests } from '@lychen/vue-tera-api/endpoint/land-request/get-public-land-requests';
-import DialogTeraLandProposalManage from '@lychen/vue-tera/components/land-proposal/dialogs/manage/DialogTeraLandProposalManage.vue';
+import { useGetPublicLandRequests } from '@lychen/vue-business-tera-api/endpoints/land-request/get-public-land-requests';
+import DialogTeraLandProposalManage from '@lychen/vue-business-tera-core/land-proposal/components/dialogs/manage/DialogTeraLandProposalManage.vue';
 
 const { t } = useI18nExtended({
   messages,

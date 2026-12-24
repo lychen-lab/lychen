@@ -30,7 +30,7 @@
           variant="negative"
           :label="t('confirm')"
           :loading="deletion.isPending.value"
-          @click="deletion.mutate(zone.id)"
+          @click="deletion.mutate(zone.uuid)"
         />
       </DialogFooter>
     </DialogContent>
@@ -41,8 +41,6 @@
 import { computed } from 'vue';
 
 import { readApiStatus } from '@lychen/typescript-api-client/readApiStatus';
-import type { Zone } from '@lychen/typescript-front-model-business/mushroom/Zone';
-import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 import { Button } from '@lychen/vue-components-core/button';
 import {
   Dialog,
@@ -55,11 +53,11 @@ import {
   DialogTrigger,
 } from '@lychen/vue-components-core/dialog';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import { useDeleteZone } from '@lychen/vue-myko-api/endpoint/zone/delete-zone';
+import { useDeleteZone } from '@lychen/vue-business-myko-api/endpoints/zone/delete-zone';
 
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
 
-defineProps<{ zone: WithRequired<Zone, 'id' | 'name'> }>();
+defineProps<{ zone: { uuid: string; name?: string | null } }>();
 
 const { t } = useI18nExtended({ messages: MESSAGES, rootKey: TRANSLATION_KEY, prefixed: true });
 

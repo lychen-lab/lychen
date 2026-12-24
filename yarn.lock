@@ -2326,12 +2326,11 @@ __metadata:
   dependencies:
     "@lychen/css-core": "workspace:*"
     "@lychen/typescript-api-client": "workspace:*"
-    "@lychen/typescript-front-model-business": "workspace:*"
     "@lychen/vite-pwa": "workspace:*"
+    "@lychen/vue-business-espace-api": "workspace:*"
+    "@lychen/vue-business-espace-core": "workspace:*"
     "@lychen/vue-color-scheme": "workspace:*"
     "@lychen/vue-components-core": "workspace:*"
-    "@lychen/vue-espace": "workspace:*"
-    "@lychen/vue-espace-api": "workspace:*"
     "@lychen/vue-i18n": "workspace:*"
     "@lychen/vue-icons": "workspace:*"
     "@lychen/vue-zitadel": "workspace:*"
@@ -2382,16 +2381,15 @@ __metadata:
   dependencies:
     "@lychen/css-core": "workspace:*"
     "@lychen/typescript-api-client": "workspace:*"
-    "@lychen/typescript-api-mapping": "workspace:*"
-    "@lychen/typescript-front-model-business": "workspace:*"
     "@lychen/typescript-myko": "workspace:*"
+    "@lychen/typescript-utils": "workspace:*"
     "@lychen/vite-pwa": "workspace:*"
+    "@lychen/vue-business-myko-api": "workspace:*"
+    "@lychen/vue-business-myko-core": "workspace:*"
     "@lychen/vue-color-scheme": "workspace:*"
     "@lychen/vue-components-core": "workspace:*"
     "@lychen/vue-i18n": "workspace:*"
     "@lychen/vue-icons": "workspace:*"
-    "@lychen/vue-myko": "workspace:*"
-    "@lychen/vue-myko-api": "workspace:*"
     "@lychen/vue-zitadel": "workspace:*"
     "@tanstack/vue-query": "catalog:"
     "@vite-pwa/assets-generator": "catalog:"
@@ -2444,8 +2442,8 @@ __metadata:
   resolution: "@lychen/storybook@workspace:projects/storybook"
   dependencies:
     "@lychen/css-core": "workspace:*"
+    "@lychen/vue-business-espace-core": "workspace:*"
     "@lychen/vue-components-core": "workspace:*"
-    "@lychen/vue-espace": "workspace:*"
     "@lychen/vue-i18n": "workspace:*"
     "@storybook/addon-a11y": "npm:^10.6.10"
     "@storybook/addon-docs": "npm:^10.6.10"
@@ -2473,8 +2471,9 @@ __metadata:
   dependencies:
     "@lychen/css-core": "workspace:*"
     "@lychen/typescript-api-client": "workspace:*"
-    "@lychen/typescript-front-model-business": "workspace:*"
     "@lychen/vite-pwa": "workspace:*"
+    "@lychen/vue-business-tera-api": "workspace:*"
+    "@lychen/vue-business-tera-core": "workspace:*"
     "@lychen/vue-color-scheme": "workspace:*"
     "@lychen/vue-components-app": "workspace:*"
     "@lychen/vue-components-core": "workspace:*"
@@ -2483,8 +2482,6 @@ __metadata:
     "@lychen/vue-i18n": "workspace:*"
     "@lychen/vue-icons": "workspace:*"
     "@lychen/vue-layouts": "workspace:*"
-    "@lychen/vue-tera": "workspace:*"
-    "@lychen/vue-tera-api": "workspace:*"
     "@lychen/vue-zitadel": "workspace:*"
     "@tanstack/vue-query": "catalog:"
     "@tanstack/vue-table": "catalog:"
@@ -2517,6 +2514,7 @@ __metadata:
     "@lychen/typescript-applications": "workspace:*"
     "@lychen/vite-ssg": "workspace:*"
     "@lychen/vue-applications": "workspace:*"
+    "@lychen/vue-business-tera-core": "workspace:*"
     "@lychen/vue-color-scheme": "workspace:*"
     "@lychen/vue-components-core": "workspace:*"
     "@lychen/vue-components-extra": "workspace:*"
@@ -2524,7 +2522,6 @@ __metadata:
     "@lychen/vue-i18n": "workspace:*"
     "@lychen/vue-icons": "workspace:*"
     "@lychen/vue-layouts": "workspace:*"
-    "@lychen/vue-tera": "workspace:*"
     "@lychen/vue-unhead": "workspace:*"
     "@unhead/schema-org": "catalog:"
     "@unhead/vue": "catalog:"
@@ -2541,12 +2538,6 @@ __metadata:
   resolution: "@lychen/typescript-api-client@workspace:libs/typescript/api-client"
   dependencies:
     "@lychen/typescript-espace-api-sdk": "workspace:*"
-  languageName: unknown
-  linkType: soft
-
-"@lychen/typescript-api-mapping@workspace:*, @lychen/typescript-api-mapping@workspace:libs/typescript/api-mapping":
-  version: 0.0.0-use.local
-  resolution: "@lychen/typescript-api-mapping@workspace:libs/typescript/api-mapping"
   languageName: unknown
   linkType: soft
 
@@ -2594,14 +2585,6 @@ __metadata:
   dependencies:
     "@lychen/typescript-api-sdk-config": "workspace:*"
     typescript: "catalog:"
-  languageName: unknown
-  linkType: soft
-
-"@lychen/typescript-front-model-business@workspace:*, @lychen/typescript-front-model-business@workspace:libs/typescript/front-model-business":
-  version: 0.0.0-use.local
-  resolution: "@lychen/typescript-front-model-business@workspace:libs/typescript/front-model-business"
-  dependencies:
-    "@lychen/typescript-utils": "workspace:*"
   languageName: unknown
   linkType: soft
 
@@ -2719,6 +2702,108 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@lychen/vue-business-espace-api@workspace:*, @lychen/vue-business-espace-api@workspace:libs/vue/business/espace/api":
+  version: 0.0.0-use.local
+  resolution: "@lychen/vue-business-espace-api@workspace:libs/vue/business/espace/api"
+  dependencies:
+    "@lychen/typescript-api-client": "workspace:*"
+    "@lychen/typescript-espace-api-sdk": "workspace:*"
+    "@lychen/vue-api-query": "workspace:*"
+    "@tanstack/vue-query": "catalog:"
+    vue: "catalog:"
+  languageName: unknown
+  linkType: soft
+
+"@lychen/vue-business-espace-core@workspace:*, @lychen/vue-business-espace-core@workspace:libs/vue/business/espace/core":
+  version: 0.0.0-use.local
+  resolution: "@lychen/vue-business-espace-core@workspace:libs/vue/business/espace/core"
+  dependencies:
+    "@lychen/vue-components-core": "workspace:*"
+    "@lychen/vue-i18n": "workspace:*"
+    "@lychen/vue-icons": "workspace:*"
+    vue: "catalog:"
+  languageName: unknown
+  linkType: soft
+
+"@lychen/vue-business-flora-api@workspace:libs/vue/business/flora/api":
+  version: 0.0.0-use.local
+  resolution: "@lychen/vue-business-flora-api@workspace:libs/vue/business/flora/api"
+  dependencies:
+    "@lychen/typescript-api-client": "workspace:*"
+    "@lychen/typescript-flora-api-sdk": "workspace:*"
+    "@lychen/vue-api-query": "workspace:*"
+    "@tanstack/vue-query": "catalog:"
+    vue: "catalog:"
+  languageName: unknown
+  linkType: soft
+
+"@lychen/vue-business-myko-api@workspace:*, @lychen/vue-business-myko-api@workspace:libs/vue/business/myko/api":
+  version: 0.0.0-use.local
+  resolution: "@lychen/vue-business-myko-api@workspace:libs/vue/business/myko/api"
+  dependencies:
+    "@lychen/typescript-api-client": "workspace:*"
+    "@lychen/typescript-myko": "workspace:*"
+    "@lychen/typescript-myko-api-sdk": "workspace:*"
+    "@lychen/vue-api-query": "workspace:*"
+    "@tanstack/vue-query": "catalog:"
+    vue: "catalog:"
+  languageName: unknown
+  linkType: soft
+
+"@lychen/vue-business-myko-core@workspace:*, @lychen/vue-business-myko-core@workspace:libs/vue/business/myko/core":
+  version: 0.0.0-use.local
+  resolution: "@lychen/vue-business-myko-core@workspace:libs/vue/business/myko/core"
+  dependencies:
+    "@lucide/vue": "catalog:"
+    "@lychen/typescript-myko": "workspace:*"
+    "@lychen/typescript-utils": "workspace:*"
+    "@lychen/vue-components-core": "workspace:*"
+    "@lychen/vue-i18n": "workspace:*"
+    "@tanstack/vue-form": "catalog:"
+    "@vitejs/plugin-vue": "catalog:"
+    vite: "catalog:"
+    vue: "catalog:"
+    vue-i18n: "catalog:"
+    zod: "catalog:"
+  languageName: unknown
+  linkType: soft
+
+"@lychen/vue-business-tera-api@workspace:*, @lychen/vue-business-tera-api@workspace:libs/vue/business/tera/api":
+  version: 0.0.0-use.local
+  resolution: "@lychen/vue-business-tera-api@workspace:libs/vue/business/tera/api"
+  dependencies:
+    "@lychen/typescript-api-client": "workspace:*"
+    "@lychen/typescript-tera-api-sdk": "workspace:*"
+    "@lychen/vue-api-query": "workspace:*"
+    "@tanstack/vue-query": "catalog:"
+    vue: "catalog:"
+  languageName: unknown
+  linkType: soft
+
+"@lychen/vue-business-tera-core@workspace:*, @lychen/vue-business-tera-core@workspace:libs/vue/business/tera/core":
+  version: 0.0.0-use.local
+  resolution: "@lychen/vue-business-tera-core@workspace:libs/vue/business/tera/core"
+  dependencies:
+    "@internationalized/date": "catalog:"
+    "@lychen/typescript-tera": "workspace:*"
+    "@lychen/typescript-utils": "workspace:*"
+    "@lychen/vue-applications": "workspace:*"
+    "@lychen/vue-business-tera-api": "workspace:*"
+    "@lychen/vue-components-app": "workspace:*"
+    "@lychen/vue-components-core": "workspace:*"
+    "@lychen/vue-i18n": "workspace:*"
+    "@lychen/vue-icons": "workspace:*"
+    "@tanstack/vue-form": "catalog:"
+    "@tanstack/vue-query": "catalog:"
+    "@tanstack/vue-table": "catalog:"
+    "@vueuse/core": "catalog:"
+    reka-ui: "catalog:"
+    vue: "catalog:"
+    vue-router: "catalog:"
+    zod: "catalog:"
+  languageName: unknown
+  linkType: soft
+
 "@lychen/vue-color-scheme@workspace:*, @lychen/vue-color-scheme@workspace:libs/vue/color-scheme":
   version: 0.0.0-use.local
   resolution: "@lychen/vue-color-scheme@workspace:libs/vue/color-scheme"
@@ -2815,46 +2900,6 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@lychen/vue-espace-api@workspace:*, @lychen/vue-espace-api@workspace:libs/vue/espace-api":
-  version: 0.0.0-use.local
-  resolution: "@lychen/vue-espace-api@workspace:libs/vue/espace-api"
-  dependencies:
-    "@lychen/typescript-api-client": "workspace:*"
-    "@lychen/typescript-api-mapping": "workspace:*"
-    "@lychen/typescript-espace-api-sdk": "workspace:*"
-    "@lychen/typescript-front-model-business": "workspace:*"
-    "@lychen/vue-api-query": "workspace:*"
-    "@tanstack/vue-query": "catalog:"
-    vue: "catalog:"
-  languageName: unknown
-  linkType: soft
-
-"@lychen/vue-espace@workspace:*, @lychen/vue-espace@workspace:libs/vue/espace":
-  version: 0.0.0-use.local
-  resolution: "@lychen/vue-espace@workspace:libs/vue/espace"
-  dependencies:
-    "@lychen/typescript-front-model-business": "workspace:*"
-    "@lychen/vue-components-core": "workspace:*"
-    "@lychen/vue-i18n": "workspace:*"
-    "@lychen/vue-icons": "workspace:*"
-    vue: "catalog:"
-  languageName: unknown
-  linkType: soft
-
-"@lychen/vue-flora-api@workspace:libs/vue/flora-api":
-  version: 0.0.0-use.local
-  resolution: "@lychen/vue-flora-api@workspace:libs/vue/flora-api"
-  dependencies:
-    "@lychen/typescript-api-client": "workspace:*"
-    "@lychen/typescript-api-mapping": "workspace:*"
-    "@lychen/typescript-flora-api-sdk": "workspace:*"
-    "@lychen/typescript-front-model-business": "workspace:*"
-    "@lychen/vue-api-query": "workspace:*"
-    "@tanstack/vue-query": "catalog:"
-    vue: "catalog:"
-  languageName: unknown
-  linkType: soft
-
 "@lychen/vue-i18n@workspace:*, @lychen/vue-i18n@workspace:libs/vue/i18n":
   version: 0.0.0-use.local
   resolution: "@lychen/vue-i18n@workspace:libs/vue/i18n"
@@ -2895,39 +2940,6 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@lychen/vue-myko-api@workspace:*, @lychen/vue-myko-api@workspace:libs/vue/myko-api":
-  version: 0.0.0-use.local
-  resolution: "@lychen/vue-myko-api@workspace:libs/vue/myko-api"
-  dependencies:
-    "@lychen/typescript-api-client": "workspace:*"
-    "@lychen/typescript-api-mapping": "workspace:*"
-    "@lychen/typescript-front-model-business": "workspace:*"
-    "@lychen/typescript-myko": "workspace:*"
-    "@lychen/typescript-myko-api-sdk": "workspace:*"
-    "@lychen/vue-api-query": "workspace:*"
-    "@tanstack/vue-query": "catalog:"
-    vue: "catalog:"
-  languageName: unknown
-  linkType: soft
-
-"@lychen/vue-myko@workspace:*, @lychen/vue-myko@workspace:libs/vue/myko":
-  version: 0.0.0-use.local
-  resolution: "@lychen/vue-myko@workspace:libs/vue/myko"
-  dependencies:
-    "@lucide/vue": "catalog:"
-    "@lychen/typescript-front-model-business": "workspace:*"
-    "@lychen/typescript-myko": "workspace:*"
-    "@lychen/vue-components-core": "workspace:*"
-    "@lychen/vue-i18n": "workspace:*"
-    "@tanstack/vue-form": "catalog:"
-    "@vitejs/plugin-vue": "catalog:"
-    vite: "catalog:"
-    vue: "catalog:"
-    vue-i18n: "catalog:"
-    zod: "catalog:"
-  languageName: unknown
-  linkType: soft
-
 "@lychen/vue-router@workspace:*, @lychen/vue-router@workspace:libs/vue/router":
   version: 0.0.0-use.local
   resolution: "@lychen/vue-router@workspace:libs/vue/router"
@@ -2943,45 +2955,6 @@ __metadata:
   dependencies:
     "@lychen/vue-i18n": "workspace:*"
     vue: "catalog:"
-  languageName: unknown
-  linkType: soft
-
-"@lychen/vue-tera-api@workspace:*, @lychen/vue-tera-api@workspace:libs/vue/tera-api":
-  version: 0.0.0-use.local
-  resolution: "@lychen/vue-tera-api@workspace:libs/vue/tera-api"
-  dependencies:
-    "@lychen/typescript-api-client": "workspace:*"
-    "@lychen/typescript-api-mapping": "workspace:*"
-    "@lychen/typescript-front-model-business": "workspace:*"
-    "@lychen/typescript-tera-api-sdk": "workspace:*"
-    "@lychen/vue-api-query": "workspace:*"
-    "@tanstack/vue-query": "catalog:"
-    vue: "catalog:"
-  languageName: unknown
-  linkType: soft
-
-"@lychen/vue-tera@workspace:*, @lychen/vue-tera@workspace:libs/vue/tera":
-  version: 0.0.0-use.local
-  resolution: "@lychen/vue-tera@workspace:libs/vue/tera"
-  dependencies:
-    "@internationalized/date": "catalog:"
-    "@lychen/typescript-front-model-business": "workspace:*"
-    "@lychen/typescript-tera": "workspace:*"
-    "@lychen/typescript-utils": "workspace:*"
-    "@lychen/vue-applications": "workspace:*"
-    "@lychen/vue-components-app": "workspace:*"
-    "@lychen/vue-components-core": "workspace:*"
-    "@lychen/vue-i18n": "workspace:*"
-    "@lychen/vue-icons": "workspace:*"
-    "@lychen/vue-tera-api": "workspace:*"
-    "@tanstack/vue-form": "catalog:"
-    "@tanstack/vue-query": "catalog:"
-    "@tanstack/vue-table": "catalog:"
-    "@vueuse/core": "catalog:"
-    reka-ui: "catalog:"
-    vue: "catalog:"
-    vue-router: "catalog:"
-    zod: "catalog:"
   languageName: unknown
   linkType: soft
 

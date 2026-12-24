@@ -11,7 +11,7 @@ import { messages, TRANSLATION_KEY } from './i18n';
 import PageHomeHero from './PageHomeHero.vue';
 import { useExtendedHead } from '@lychen/vue-unhead/useExtendedHead';
 import SectionApplicationFeatures from '@lychen/vue-components-website/section-application-features/SectionApplicationFeatures.vue';
-import { useFeatures } from '@lychen/vue-tera/composables/use-features/useFeatures';
+import { useFeatures } from '@lychen/vue-business-tera-core/common/composables/use-features/useFeatures';
 import { ref } from 'vue';
 
 const { t } = useI18nExtended({ messages, rootKey: TRANSLATION_KEY, prefixed: true });
