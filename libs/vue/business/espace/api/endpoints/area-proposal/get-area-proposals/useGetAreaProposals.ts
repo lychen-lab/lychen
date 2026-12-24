@@ -2,15 +2,17 @@ import type {
   ApiAreaProposalsGetCollectionData,
   ApiAreaProposalsGetCollectionResponse,
 } from '@lychen/typescript-espace-api-sdk/generated/espace-api';
+import { useLiveList } from '@lychen/vue-api-query/mercure/useLiveList';
 import type { ApiQueryOptions } from '@lychen/vue-api-query/options';
-import { useQuery, useQueryClient, type QueryKey } from '@tanstack/vue-query';
+import { useQuery, type QueryKey } from '@tanstack/vue-query';
 import { computed, toValue, type MaybeRefOrGetter } from 'vue';
 import { useEspaceApi } from '../../../client/useEspaceApi';
 import { useEspaceMercure } from '../../../mercure/useEspaceMercure';
 import { areaProposalKeys } from '../queryKeys';
+import { LIVE_LIST_MATCHERS, listRules } from './liveList';
 
 export type UseGetAreaProposalsOptions = ApiQueryOptions<ApiAreaProposalsGetCollectionResponse> & {
-  /** Refetches the pages whenever anyone creates, changes or deletes a proposal. */
+  /** Keeps the page in step with the changes anyone makes, pushed over Mercure: no refetch. */
   live?: boolean;
 };
 
@@ -23,7 +25,11 @@ export function useGetAreaProposals(
   options: UseGetAreaProposalsOptions = {},
 ) {
   const { api } = useEspaceApi();
-  const { live = false, ...queryOptions } = options;
+  const {
+    live = false,
+    queryKey = computed(() => areaProposalKeys.list(toValue(filters))),
+    ...queryOptions
+  } = options;
 
   const query = useQuery<
     ApiAreaProposalsGetCollectionResponse,
@@ -31,8 +37,8 @@ export function useGetAreaProposals(
     ApiAreaProposalsGetCollectionResponse,
     QueryKey
   >({
-    queryKey: computed(() => areaProposalKeys.list(toValue(filters))),
     ...queryOptions,
+    queryKey,
     async queryFn() {
       const { data } = await api.apiAreaProposalsGetCollection({
         query: toValue(filters),
@@ -43,12 +49,12 @@ export function useGetAreaProposals(
   });
 
   if (live) {
-    // A page is built from the collection representation, not the item one an update
-    // carries, so refetch every page rather than patch them.
-    const queryClient = useQueryClient();
-    useEspaceMercure([{ match: '/api/area_proposals/:uuid', matchType: 'urlpattern' }], () =>
-      queryClient.invalidateQueries({ queryKey: areaProposalKeys.lists() }),
-    );
+    const onUpdate = useLiveList(query, {
+      queryKey: () => toValue(queryKey) as QueryKey,
+      listsKey: areaProposalKeys.lists(),
+      rules: () => listRules(toValue(filters)),
+    });
+    useEspaceMercure(LIVE_LIST_MATCHERS, onUpdate);
   }
 
   return query;

@@ -1,5 +1,5 @@
 import type { ApiAreaProposalsUuidGetResponse } from '@lychen/typescript-espace-api-sdk/generated/espace-api';
-import { isDeletion } from '@lychen/vue-api-query/mercure/useMercure';
+import { isDeletion, updatedUuid } from '@lychen/vue-api-query/mercure/useMercure';
 import type { ApiQueryOptions } from '@lychen/vue-api-query/options';
 import {
   useQueries,
@@ -72,7 +72,7 @@ export function useGetEachAreaProposal(
     useEspaceMercure(
       [{ match: '/api/area_proposals/:uuid', matchType: 'urlpattern' }],
       (update) => {
-        const uuid = update['@id'].split('/').pop() ?? '';
+        const uuid = updatedUuid(update);
         if (!toValue(uuids).includes(uuid)) {
           return;
         }

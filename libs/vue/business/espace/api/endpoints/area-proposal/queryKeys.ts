@@ -13,7 +13,7 @@ export const areaProposalKeys = {
   ...keys,
   /**
    * The counts by state of the lists these filters select. Under `lists()`, so that whatever
-   * refetches the lists (a mutation's upkeep, a live list) refetches them too.
+   * refetches the lists (a mutation's upkeep) refetches them too.
    */
   stateCounts: (filters: ApiAreaProposalsplaceCountsGetData['query']) =>
     [...keys.lists(), 'state-counts', filters] as const,

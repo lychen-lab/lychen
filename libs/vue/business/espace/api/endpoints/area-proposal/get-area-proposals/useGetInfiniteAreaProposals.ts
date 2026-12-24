@@ -2,22 +2,22 @@ import type {
   ApiAreaProposalsGetCollectionData,
   ApiAreaProposalsGetCollectionResponse,
 } from '@lychen/typescript-espace-api-sdk/generated/espace-api';
+import { useLiveInfiniteList } from '@lychen/vue-api-query/mercure/useLiveList';
 import type { ApiInfiniteQueryOptions } from '@lychen/vue-api-query/options';
 import type { InfiniteFilters } from '@lychen/vue-api-query/queryKeys';
-import {
-  useInfiniteQuery,
-  useQueryClient,
-  type InfiniteData,
-  type QueryKey,
-} from '@tanstack/vue-query';
+import { useInfiniteQuery, type InfiniteData, type QueryKey } from '@tanstack/vue-query';
 import { computed, toValue, type MaybeRefOrGetter } from 'vue';
 import { useEspaceApi } from '../../../client/useEspaceApi';
 import { useEspaceMercure } from '../../../mercure/useEspaceMercure';
 import { areaProposalKeys } from '../queryKeys';
+import { LIVE_LIST_MATCHERS, listRules } from './liveList';
 
 export type UseGetInfiniteAreaProposalsOptions =
   ApiInfiniteQueryOptions<ApiAreaProposalsGetCollectionResponse> & {
-    /** Refetches every loaded page whenever anyone creates, changes or deletes a proposal. */
+    /**
+     * Keeps the loaded pages in step with the changes anyone makes, pushed over Mercure: no
+     * refetch, but before the next page once a proposal joined or left the list.
+     */
     live?: boolean;
   };
 
@@ -30,7 +30,11 @@ export function useGetInfiniteAreaProposals(
   options: UseGetInfiniteAreaProposalsOptions = {},
 ) {
   const { api } = useEspaceApi();
-  const { live = false, ...queryOptions } = options;
+  const {
+    live = false,
+    queryKey = computed(() => areaProposalKeys.infiniteList(toValue(filters))),
+    ...queryOptions
+  } = options;
 
   const query = useInfiniteQuery<
     ApiAreaProposalsGetCollectionResponse,
@@ -39,8 +43,8 @@ export function useGetInfiniteAreaProposals(
     QueryKey,
     number
   >({
-    queryKey: computed(() => areaProposalKeys.infiniteList(toValue(filters))),
     ...queryOptions,
+    queryKey,
     initialPageParam: 1,
     // API Platform only gives `next` while there is a next page.
     getNextPageParam: (lastPage, _pages, page) => (lastPage.view?.next ? page + 1 : undefined),
@@ -56,12 +60,16 @@ export function useGetInfiniteAreaProposals(
     },
   });
 
-  if (live) {
-    const queryClient = useQueryClient();
-    useEspaceMercure([{ match: '/api/area_proposals/:uuid', matchType: 'urlpattern' }], () =>
-      queryClient.invalidateQueries({ queryKey: areaProposalKeys.lists() }),
-    );
+  if (!live) {
+    return query;
   }
 
-  return query;
+  const { onUpdate, fetchNextPage } = useLiveInfiniteList(query, {
+    queryKey: () => toValue(queryKey) as QueryKey,
+    listsKey: areaProposalKeys.lists(),
+    rules: () => listRules(toValue(filters)),
+  });
+  useEspaceMercure(LIVE_LIST_MATCHERS, onUpdate);
+
+  return { ...query, fetchNextPage };
 }
