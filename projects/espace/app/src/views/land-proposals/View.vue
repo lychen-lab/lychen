@@ -31,8 +31,8 @@
       >
         <RouterLink
           v-for="proposal in proposals"
-          :key="proposal.id"
-          :to="{ name: ROUTE_LAND_PROPOSAL.name, params: { uuid: proposal.id } }"
+          :key="proposal.uuid"
+          :to="{ name: ROUTE_LAND_PROPOSAL.name, params: { uuid: proposal.uuid } }"
           class="contents"
         >
           <LandProposalCard
@@ -41,9 +41,9 @@
             :clickable="true"
             :display-city="true"
             :display-favorite-button="true"
-            :is-favorite="isFavorite(proposal.id)"
+            :is-favorite="isFavorite(proposal.uuid)"
             class="w-full max-w-full! min-w-0!"
-            @favorite="toggleFavorite(proposal.id)"
+            @favorite="toggleFavorite(proposal.uuid)"
           />
         </RouterLink>
       </div>
@@ -76,11 +76,11 @@ import { useIntersectionObserver } from '@vueuse/core';
 import { computed, useTemplateRef } from 'vue';
 import { RouterLink } from 'vue-router';
 import { keepPreviousData } from '@tanstack/vue-query';
-import { AREA_PROPOSAL_STATE } from '@lychen/typescript-front-model-business/area/AreaProposal';
+import { AREA_PROPOSAL_STATE } from '@lychen/vue-business-espace-core/area-proposal/immutable/areaProposalState';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import { useGetInfiniteAreaProposals } from '@lychen/vue-espace-api/endpoint/area-proposal/get-area-proposals';
+import { useGetInfiniteAreaProposals } from '@lychen/vue-business-espace-api/endpoints/area-proposal/get-area-proposals';
 import { Button } from '@lychen/vue-components-core/button';
-import LandProposalCard from '@lychen/vue-espace/components/land-proposal-card/LandProposalCard.vue';
+import LandProposalCard from '@lychen/vue-business-espace-core/area-proposal/components/card/LandProposalCard.vue';
 import CollectionFilters from '@/components/CollectionFilters.vue';
 import QueryState from '@/components/QueryState.vue';
 import { useCollectionFilters } from '@/composables/useCollectionFilters';

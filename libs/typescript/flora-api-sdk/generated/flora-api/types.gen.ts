@@ -31,7 +31,7 @@ export type CharacteristicCharacteristicPost = {
  */
 export type CharacteristicJsonld = HydraItemBaseSchema & {
     label?: string | null;
-    uuid?: string | null;
+    uuid: string;
     createdAt?: string | null;
     updatedAt?: string | null;
     code?: string | null;
@@ -120,27 +120,27 @@ export type ConsumptionMethodJsonld = HydraItemBaseSchema & {
     code?: string;
     plantParts?: Array<string>;
     createdAt?: string;
-    updatedAt?: string | null;
-    readonly id?: number;
-    ulid?: string;
+    updatedAt?: string;
+    readonly uuid: string;
 };
 
 export type ConsumptionMethodJsonldConsumptionMethodCollection = HydraItemBaseSchema & {
-    [key: string]: unknown;
+    readonly uuid: string;
 };
 
 export type ConsumptionMethodJsonldConsumptionMethodGet = HydraItemBaseSchema & {
     code?: string;
     createdAt?: string;
-    updatedAt?: string | null;
+    updatedAt?: string;
+    readonly uuid: string;
 };
 
 export type ConsumptionMethodJsonldConsumptionMethodPatchConsumptionMethodPatchOutput = HydraItemBaseSchema & {
-    [key: string]: unknown;
+    readonly uuid: string;
 };
 
 export type ConsumptionMethodJsonldConsumptionMethodPostConsumptionMethodPostOutput = HydraItemBaseSchema & {
-    [key: string]: unknown;
+    readonly uuid: string;
 };
 
 export type CultivationCultivationPatchCultivationPatchInputJsonMergePatch = {
@@ -196,13 +196,12 @@ export type CultivationJsonld = HydraItemBaseSchema & {
      */
     maximalDaysToGermination?: number | null;
     createdAt?: string;
-    updatedAt?: string | null;
-    readonly id?: number;
-    ulid?: string | null;
+    updatedAt?: string;
+    uuid: string;
 };
 
 export type CultivationJsonldCultivationCollection = HydraItemBaseSchema & {
-    [key: string]: unknown;
+    uuid: string;
 };
 
 export type CultivationJsonldCultivationGet = HydraItemBaseSchema & {
@@ -247,15 +246,16 @@ export type CultivationJsonldCultivationGet = HydraItemBaseSchema & {
      */
     maximalDaysToGermination?: number | null;
     createdAt?: string;
-    updatedAt?: string | null;
+    updatedAt?: string;
+    uuid: string;
 };
 
 export type CultivationJsonldCultivationPatchCultivationPatchOutput = HydraItemBaseSchema & {
-    [key: string]: unknown;
+    uuid: string;
 };
 
 export type CultivationJsonldCultivationPostCultivationPostOutput = HydraItemBaseSchema & {
-    [key: string]: unknown;
+    uuid: string;
 };
 
 /**
@@ -317,27 +317,27 @@ export type ExposureJsonld = HydraItemBaseSchema & {
     code?: string;
     cultivations?: Array<string>;
     createdAt?: string;
-    updatedAt?: string | null;
-    readonly id?: number;
-    ulid?: string;
+    updatedAt?: string;
+    readonly uuid: string;
 };
 
 export type ExposureJsonldExposureCollection = HydraItemBaseSchema & {
-    [key: string]: unknown;
+    readonly uuid: string;
 };
 
 export type ExposureJsonldExposureGet = HydraItemBaseSchema & {
     code?: string;
     createdAt?: string;
-    updatedAt?: string | null;
+    updatedAt?: string;
+    readonly uuid: string;
 };
 
 export type ExposureJsonldExposurePatchExposurePatchOutput = HydraItemBaseSchema & {
-    [key: string]: unknown;
+    readonly uuid: string;
 };
 
 export type ExposureJsonldExposurePostExposurePostOutput = HydraItemBaseSchema & {
-    [key: string]: unknown;
+    readonly uuid: string;
 };
 
 export type FamilyFamilyPatchFamilyPatchInputJsonMergePatch = {
@@ -352,27 +352,27 @@ export type FamilyJsonld = HydraItemBaseSchema & {
     code?: string;
     species?: Array<string>;
     createdAt?: string;
-    updatedAt?: string | null;
-    readonly id?: number;
-    ulid?: string;
+    updatedAt?: string;
+    readonly uuid: string;
 };
 
 export type FamilyJsonldFamilyCollection = HydraItemBaseSchema & {
-    [key: string]: unknown;
+    readonly uuid: string;
 };
 
 export type FamilyJsonldFamilyGet = HydraItemBaseSchema & {
     code?: string;
     createdAt?: string;
-    updatedAt?: string | null;
+    updatedAt?: string;
+    readonly uuid: string;
 };
 
 export type FamilyJsonldFamilyPatchFamilyPatchOutput = HydraItemBaseSchema & {
-    [key: string]: unknown;
+    readonly uuid: string;
 };
 
 export type FamilyJsonldFamilyPostFamilyPostOutput = HydraItemBaseSchema & {
-    [key: string]: unknown;
+    readonly uuid: string;
 };
 
 export type HydraCollectionBaseSchema = HydraCollectionBaseSchemaNoPagination & {
@@ -423,27 +423,27 @@ export type LunarTypeJsonld = HydraItemBaseSchema & {
     code?: string;
     plants?: Array<string>;
     createdAt?: string;
-    updatedAt?: string | null;
-    readonly id?: number;
-    ulid?: string;
+    updatedAt?: string;
+    readonly uuid: string;
 };
 
 export type LunarTypeJsonldLunarTypeCollection = HydraItemBaseSchema & {
-    [key: string]: unknown;
+    readonly uuid: string;
 };
 
 export type LunarTypeJsonldLunarTypeGet = HydraItemBaseSchema & {
     code?: string;
     createdAt?: string;
-    updatedAt?: string | null;
+    updatedAt?: string;
+    readonly uuid: string;
 };
 
 export type LunarTypeJsonldLunarTypePatchLunarTypePatchOutput = HydraItemBaseSchema & {
-    [key: string]: unknown;
+    readonly uuid: string;
 };
 
 export type LunarTypeJsonldLunarTypePostLunarTypePostOutput = HydraItemBaseSchema & {
-    [key: string]: unknown;
+    readonly uuid: string;
 };
 
 export type MaturityMaturityPatchMaturityPatchInputJsonMergePatch = {
@@ -458,27 +458,27 @@ export type MaturityJsonld = HydraItemBaseSchema & {
     code?: string;
     cultivations?: Array<string>;
     createdAt?: string;
-    updatedAt?: string | null;
-    readonly id?: number;
-    ulid?: string;
+    updatedAt?: string;
+    readonly uuid: string;
 };
 
 export type MaturityJsonldMaturityCollection = HydraItemBaseSchema & {
-    [key: string]: unknown;
+    readonly uuid: string;
 };
 
 export type MaturityJsonldMaturityGet = HydraItemBaseSchema & {
     code?: string;
     createdAt?: string;
-    updatedAt?: string | null;
+    updatedAt?: string;
+    readonly uuid: string;
 };
 
 export type MaturityJsonldMaturityPatchMaturityPatchOutput = HydraItemBaseSchema & {
-    [key: string]: unknown;
+    readonly uuid: string;
 };
 
 export type MaturityJsonldMaturityPostMaturityPostOutput = HydraItemBaseSchema & {
-    [key: string]: unknown;
+    readonly uuid: string;
 };
 
 export type PartPartPatchPartPatchInputJsonMergePatch = {
@@ -493,27 +493,27 @@ export type PartJsonld = HydraItemBaseSchema & {
     code?: string;
     plantParts?: Array<string>;
     createdAt?: string;
-    updatedAt?: string | null;
-    readonly id?: number;
-    ulid?: string;
+    updatedAt?: string;
+    readonly uuid: string;
 };
 
 export type PartJsonldPartCollection = HydraItemBaseSchema & {
-    [key: string]: unknown;
+    readonly uuid: string;
 };
 
 export type PartJsonldPartGet = HydraItemBaseSchema & {
     code?: string;
     createdAt?: string;
-    updatedAt?: string | null;
+    updatedAt?: string;
+    readonly uuid: string;
 };
 
 export type PartJsonldPartPatchPartPatchOutput = HydraItemBaseSchema & {
-    [key: string]: unknown;
+    readonly uuid: string;
 };
 
 export type PartJsonldPartPostPartPostOutput = HydraItemBaseSchema & {
-    [key: string]: unknown;
+    readonly uuid: string;
 };
 
 export type PlantPlantPatchPlantPatchInputJsonMergePatch = {
@@ -544,13 +544,12 @@ export type PlantJsonld = HydraItemBaseSchema & {
     plantParts?: Array<string>;
     soilTypes?: Array<string>;
     createdAt?: string;
-    updatedAt?: string | null;
-    readonly id?: number;
-    ulid?: string;
+    updatedAt?: string;
+    readonly uuid: string;
 };
 
 export type PlantJsonldPlantCollection = HydraItemBaseSchema & {
-    [key: string]: unknown;
+    readonly uuid: string;
 };
 
 export type PlantJsonldPlantGet = HydraItemBaseSchema & {
@@ -564,16 +563,16 @@ export type PlantJsonldPlantGet = HydraItemBaseSchema & {
      */
     medicinal?: boolean;
     createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string;
+    updatedAt?: string;
+    readonly uuid: string;
 };
 
 export type PlantJsonldPlantPatchPlantPatchOutput = HydraItemBaseSchema & {
-    [key: string]: unknown;
+    readonly uuid: string;
 };
 
 export type PlantJsonldPlantPostPlantPostOutput = HydraItemBaseSchema & {
-    [key: string]: unknown;
+    readonly uuid: string;
 };
 
 export type PlantPartPlantPartPatchPlantPartPatchInputJsonMergePatch = {
@@ -590,27 +589,26 @@ export type PlantPartJsonld = HydraItemBaseSchema & {
     consumable?: boolean;
     consumptionMethods?: Array<string>;
     createdAt?: string;
-    updatedAt?: string | null;
-    readonly id?: number;
-    ulid?: string;
+    updatedAt?: string;
+    readonly uuid: string;
 };
 
 export type PlantPartJsonldPlantPartCollection = HydraItemBaseSchema & {
-    [key: string]: unknown;
+    readonly uuid: string;
 };
 
 export type PlantPartJsonldPlantPartGet = HydraItemBaseSchema & {
     createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string;
+    updatedAt?: string;
+    readonly uuid: string;
 };
 
 export type PlantPartJsonldPlantPartPatchPlantPartPatchOutput = HydraItemBaseSchema & {
-    [key: string]: unknown;
+    readonly uuid: string;
 };
 
 export type PlantPartJsonldPlantPartPostPlantPartPostOutput = HydraItemBaseSchema & {
-    [key: string]: unknown;
+    readonly uuid: string;
 };
 
 /**
@@ -670,7 +668,7 @@ export type SeedLibraryJsonld = HydraItemBaseSchema & {
      * moves to another library through PATCH /api/seed_lots/{uuid} {"seedLibrary": uuid}.
      */
     seedLots?: Array<string>;
-    uuid?: string | null;
+    uuid: string;
     createdAt?: string | null;
     updatedAt?: string | null;
 };
@@ -692,6 +690,7 @@ export type SeedLibraryJsonld = HydraItemBaseSchema & {
  * Its state follows SeedLotWorkflow, changed through one PATCH per transition
  * (/api/seed_lots/{uuid}/reserve, /release, /give) handled by lychen/api's
  * WorkflowTransitionProcessor: 200 with the lot, or 409 when its state does not allow it.
+ * /api/seed_lots/workflow gives the places and transitions, the same for every lot.
  */
 export type SeedLotSeedLotPatchJsonMergePatch = {
     variety?: string;
@@ -723,6 +722,7 @@ export type SeedLotSeedLotPatchJsonMergePatch = {
  * Its state follows SeedLotWorkflow, changed through one PATCH per transition
  * (/api/seed_lots/{uuid}/reserve, /release, /give) handled by lychen/api's
  * WorkflowTransitionProcessor: 200 with the lot, or 409 when its state does not allow it.
+ * /api/seed_lots/workflow gives the places and transitions, the same for every lot.
  */
 export type SeedLotSeedLotPost = {
     variety: string;
@@ -749,6 +749,37 @@ export type SeedLotSeedLotPost = {
  * Its state follows SeedLotWorkflow, changed through one PATCH per transition
  * (/api/seed_lots/{uuid}/reserve, /release, /give) handled by lychen/api's
  * WorkflowTransitionProcessor: 200 with the lot, or 409 when its state does not allow it.
+ * /api/seed_lots/workflow gives the places and transitions, the same for every lot.
+ */
+export type SeedLotWorkflowDefinitionJsonld = HydraItemBaseSchema & {
+    /**
+     * Every place of the workflow.
+     */
+    places?: Array<string>;
+    /**
+     * Every transition of the workflow.
+     */
+    transitions?: Array<WorkflowTransitionJsonldNoid>;
+};
+
+/**
+ * The API representation of a SeedLot entity (see SeedLibrary for the read/write flow).
+ *
+ * Its relations are exposed by uuid, not by IRI nor as nested resources:
+ *
+ * {
+ * "@id": "/api/seed_lots/0199...",
+ * "uuid": "0199...",
+ * "seedLibrary": "0199...",
+ * "characteristics": ["0199...", "0199..."]
+ * }
+ *
+ * and written the same way, through SeedLotPost and SeedLotPatch.
+ *
+ * Its state follows SeedLotWorkflow, changed through one PATCH per transition
+ * (/api/seed_lots/{uuid}/reserve, /release, /give) handled by lychen/api's
+ * WorkflowTransitionProcessor: 200 with the lot, or 409 when its state does not allow it.
+ * /api/seed_lots/workflow gives the places and transitions, the same for every lot.
  */
 export type SeedLotJsonld = HydraItemBaseSchema & {
     variety?: string | null;
@@ -762,7 +793,7 @@ export type SeedLotJsonld = HydraItemBaseSchema & {
      * ManyToMany: the uuids of the lot's characteristics.
      */
     characteristics?: Array<string>;
-    uuid?: string | null;
+    uuid: string;
     createdAt?: string | null;
     updatedAt?: string | null;
     state?: string | null;
@@ -780,27 +811,27 @@ export type SoilTypeJsonld = HydraItemBaseSchema & {
     code?: string;
     plants?: Array<string>;
     createdAt?: string;
-    updatedAt?: string | null;
-    readonly id?: number;
-    ulid?: string;
+    updatedAt?: string;
+    readonly uuid: string;
 };
 
 export type SoilTypeJsonldSoilTypeCollection = HydraItemBaseSchema & {
-    [key: string]: unknown;
+    readonly uuid: string;
 };
 
 export type SoilTypeJsonldSoilTypeGet = HydraItemBaseSchema & {
     code?: string;
     createdAt?: string;
-    updatedAt?: string | null;
+    updatedAt?: string;
+    readonly uuid: string;
 };
 
 export type SoilTypeJsonldSoilTypePatchSoilTypePatchOutput = HydraItemBaseSchema & {
-    [key: string]: unknown;
+    readonly uuid: string;
 };
 
 export type SoilTypeJsonldSoilTypePostSoilTypePostOutput = HydraItemBaseSchema & {
-    [key: string]: unknown;
+    readonly uuid: string;
 };
 
 export type SpeciesSpeciesPatchSpeciesPatchInputJsonMergePatch = {
@@ -816,27 +847,42 @@ export type SpeciesJsonld = HydraItemBaseSchema & {
     family?: string;
     plants?: Array<string>;
     createdAt?: string;
-    updatedAt?: string | null;
-    readonly id?: number;
-    ulid?: string;
+    updatedAt?: string;
+    readonly uuid: string;
 };
 
 export type SpeciesJsonldSpeciesCollection = HydraItemBaseSchema & {
-    [key: string]: unknown;
+    readonly uuid: string;
 };
 
 export type SpeciesJsonldSpeciesGet = HydraItemBaseSchema & {
     code?: string;
     createdAt?: string;
-    updatedAt?: string | null;
+    updatedAt?: string;
+    readonly uuid: string;
 };
 
 export type SpeciesJsonldSpeciesPatchSpeciesPatchOutput = HydraItemBaseSchema & {
-    [key: string]: unknown;
+    readonly uuid: string;
 };
 
 export type SpeciesJsonldSpeciesPostSpeciesPostOutput = HydraItemBaseSchema & {
-    [key: string]: unknown;
+    readonly uuid: string;
+};
+
+export type WorkflowTransitionJsonldNoid = {
+    /**
+     * Name of the transition, e.g. `reserve`.
+     */
+    name?: string;
+    /**
+     * Every place it leaves.
+     */
+    from?: Array<string>;
+    /**
+     * Every place it leads to.
+     */
+    to?: Array<string>;
 };
 
 /**
@@ -905,58 +951,20 @@ export type ConsumptionMethodJsonldWritable = HydraItemBaseSchema & {
     code?: string;
     plantParts?: Array<string>;
     createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string;
+    updatedAt?: string;
 };
 
-export type CultivationJsonldWritable = HydraItemBaseSchema & {
-    /**
-     * An integer indicating the minimal temperature for the sowing in degrees Celsius
-     */
-    sowingMinimalTemperature?: number | null;
-    /**
-     * An integer indicating the optimal temperature for the sowing in degrees Celsius
-     */
-    sowingMaximalTemperature?: number | null;
-    /**
-     * An integer indicating the spacing between two plants in millimeters
-     */
-    plantingSpacing?: number | null;
-    /**
-     * An integer indicating the minimal number of days to harvest
-     */
-    minimalDaysToHarvest?: number | null;
-    /**
-     * An integer indicating the maximal number of days to harvest
-     */
-    maximalDaysToHarvest?: number | null;
-    /**
-     * An integer indicating the temperature where the plant stop growing in degrees Celsius
-     */
-    vegetationTemperatureThreshold?: number | null;
-    /**
-     * An array of integer indicating the recommended sowing months
-     */
-    sowingMonths?: unknown;
-    /**
-     * An array of integer indicating the expected harvesting months
-     */
-    harvestingMonths?: unknown;
-    plant?: string | null;
-    maturity?: string;
-    exposure?: string;
-    /**
-     * An integer indicating the minimal number of days to germination
-     */
-    minimalDaysToGermination?: number | null;
-    /**
-     * An integer indicating the maximal number of days to germination
-     */
-    maximalDaysToGermination?: number | null;
+export type ConsumptionMethodJsonldConsumptionMethodCollectionWritable = HydraItemBaseSchema;
+
+export type ConsumptionMethodJsonldConsumptionMethodGetWritable = HydraItemBaseSchema & {
+    code?: string;
     createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string | null;
+    updatedAt?: string;
 };
+
+export type ConsumptionMethodJsonldConsumptionMethodPatchConsumptionMethodPatchOutputWritable = HydraItemBaseSchema;
+
+export type ConsumptionMethodJsonldConsumptionMethodPostConsumptionMethodPostOutputWritable = HydraItemBaseSchema;
 
 /**
  * A representation of common errors.
@@ -976,41 +984,96 @@ export type ExposureJsonldWritable = HydraItemBaseSchema & {
     code?: string;
     cultivations?: Array<string>;
     createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string;
+    updatedAt?: string;
 };
+
+export type ExposureJsonldExposureCollectionWritable = HydraItemBaseSchema;
+
+export type ExposureJsonldExposureGetWritable = HydraItemBaseSchema & {
+    code?: string;
+    createdAt?: string;
+    updatedAt?: string;
+};
+
+export type ExposureJsonldExposurePatchExposurePatchOutputWritable = HydraItemBaseSchema;
+
+export type ExposureJsonldExposurePostExposurePostOutputWritable = HydraItemBaseSchema;
 
 export type FamilyJsonldWritable = HydraItemBaseSchema & {
     code?: string;
     species?: Array<string>;
     createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string;
+    updatedAt?: string;
 };
+
+export type FamilyJsonldFamilyCollectionWritable = HydraItemBaseSchema;
+
+export type FamilyJsonldFamilyGetWritable = HydraItemBaseSchema & {
+    code?: string;
+    createdAt?: string;
+    updatedAt?: string;
+};
+
+export type FamilyJsonldFamilyPatchFamilyPatchOutputWritable = HydraItemBaseSchema;
+
+export type FamilyJsonldFamilyPostFamilyPostOutputWritable = HydraItemBaseSchema;
 
 export type LunarTypeJsonldWritable = HydraItemBaseSchema & {
     code?: string;
     plants?: Array<string>;
     createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string;
+    updatedAt?: string;
 };
+
+export type LunarTypeJsonldLunarTypeCollectionWritable = HydraItemBaseSchema;
+
+export type LunarTypeJsonldLunarTypeGetWritable = HydraItemBaseSchema & {
+    code?: string;
+    createdAt?: string;
+    updatedAt?: string;
+};
+
+export type LunarTypeJsonldLunarTypePatchLunarTypePatchOutputWritable = HydraItemBaseSchema;
+
+export type LunarTypeJsonldLunarTypePostLunarTypePostOutputWritable = HydraItemBaseSchema;
 
 export type MaturityJsonldWritable = HydraItemBaseSchema & {
     code?: string;
     cultivations?: Array<string>;
     createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string;
+    updatedAt?: string;
 };
+
+export type MaturityJsonldMaturityCollectionWritable = HydraItemBaseSchema;
+
+export type MaturityJsonldMaturityGetWritable = HydraItemBaseSchema & {
+    code?: string;
+    createdAt?: string;
+    updatedAt?: string;
+};
+
+export type MaturityJsonldMaturityPatchMaturityPatchOutputWritable = HydraItemBaseSchema;
+
+export type MaturityJsonldMaturityPostMaturityPostOutputWritable = HydraItemBaseSchema;
 
 export type PartJsonldWritable = HydraItemBaseSchema & {
     code?: string;
     plantParts?: Array<string>;
     createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string;
+    updatedAt?: string;
 };
+
+export type PartJsonldPartCollectionWritable = HydraItemBaseSchema;
+
+export type PartJsonldPartGetWritable = HydraItemBaseSchema & {
+    code?: string;
+    createdAt?: string;
+    updatedAt?: string;
+};
+
+export type PartJsonldPartPatchPartPatchOutputWritable = HydraItemBaseSchema;
+
+export type PartJsonldPartPostPartPostOutputWritable = HydraItemBaseSchema;
 
 export type PlantJsonldWritable = HydraItemBaseSchema & {
     /**
@@ -1032,9 +1095,28 @@ export type PlantJsonldWritable = HydraItemBaseSchema & {
     plantParts?: Array<string>;
     soilTypes?: Array<string>;
     createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string;
+    updatedAt?: string;
 };
+
+export type PlantJsonldPlantCollectionWritable = HydraItemBaseSchema;
+
+export type PlantJsonldPlantGetWritable = HydraItemBaseSchema & {
+    name?: string;
+    /**
+     * A boolean indicating if the plant is melliferous (used by bees) or not
+     */
+    melliferous?: boolean;
+    /**
+     * A boolean indicating if the plant is medicinal or not
+     */
+    medicinal?: boolean;
+    createdAt?: string;
+    updatedAt?: string;
+};
+
+export type PlantJsonldPlantPatchPlantPatchOutputWritable = HydraItemBaseSchema;
+
+export type PlantJsonldPlantPostPlantPostOutputWritable = HydraItemBaseSchema;
 
 export type PlantPartJsonldWritable = HydraItemBaseSchema & {
     plant?: string;
@@ -1042,26 +1124,58 @@ export type PlantPartJsonldWritable = HydraItemBaseSchema & {
     consumable?: boolean;
     consumptionMethods?: Array<string>;
     createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string;
+    updatedAt?: string;
 };
+
+export type PlantPartJsonldPlantPartCollectionWritable = HydraItemBaseSchema;
+
+export type PlantPartJsonldPlantPartGetWritable = HydraItemBaseSchema & {
+    createdAt?: string;
+    updatedAt?: string;
+};
+
+export type PlantPartJsonldPlantPartPatchPlantPartPatchOutputWritable = HydraItemBaseSchema;
+
+export type PlantPartJsonldPlantPartPostPlantPartPostOutputWritable = HydraItemBaseSchema;
 
 export type SoilTypeJsonldWritable = HydraItemBaseSchema & {
     code?: string;
     plants?: Array<string>;
     createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string;
+    updatedAt?: string;
 };
+
+export type SoilTypeJsonldSoilTypeCollectionWritable = HydraItemBaseSchema;
+
+export type SoilTypeJsonldSoilTypeGetWritable = HydraItemBaseSchema & {
+    code?: string;
+    createdAt?: string;
+    updatedAt?: string;
+};
+
+export type SoilTypeJsonldSoilTypePatchSoilTypePatchOutputWritable = HydraItemBaseSchema;
+
+export type SoilTypeJsonldSoilTypePostSoilTypePostOutputWritable = HydraItemBaseSchema;
 
 export type SpeciesJsonldWritable = HydraItemBaseSchema & {
     code?: string;
     family?: string;
     plants?: Array<string>;
     createdAt?: string;
-    updatedAt?: string | null;
-    ulid?: string;
+    updatedAt?: string;
 };
+
+export type SpeciesJsonldSpeciesCollectionWritable = HydraItemBaseSchema;
+
+export type SpeciesJsonldSpeciesGetWritable = HydraItemBaseSchema & {
+    code?: string;
+    createdAt?: string;
+    updatedAt?: string;
+};
+
+export type SpeciesJsonldSpeciesPatchSpeciesPatchOutputWritable = HydraItemBaseSchema;
+
+export type SpeciesJsonldSpeciesPostSpeciesPostOutputWritable = HydraItemBaseSchema;
 
 export type ApiCharacteristicsGetCollectionData = {
     body?: never;
@@ -1290,67 +1404,67 @@ export type ApiConsumptionMethodsPostResponses = {
 
 export type ApiConsumptionMethodsPostResponse = ApiConsumptionMethodsPostResponses[keyof ApiConsumptionMethodsPostResponses];
 
-export type ApiConsumptionMethodsUlidDeleteData = {
+export type ApiConsumptionMethodsUuidDeleteData = {
     body?: never;
     path: {
         /**
          * ConsumptionMethod identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/consumption_methods/{ulid}';
+    url: '/api/consumption_methods/{uuid}';
 };
 
-export type ApiConsumptionMethodsUlidDeleteErrors = {
+export type ApiConsumptionMethodsUuidDeleteErrors = {
     /**
      * Not found
      */
     404: ErrorJsonld;
 };
 
-export type ApiConsumptionMethodsUlidDeleteError = ApiConsumptionMethodsUlidDeleteErrors[keyof ApiConsumptionMethodsUlidDeleteErrors];
+export type ApiConsumptionMethodsUuidDeleteError = ApiConsumptionMethodsUuidDeleteErrors[keyof ApiConsumptionMethodsUuidDeleteErrors];
 
-export type ApiConsumptionMethodsUlidDeleteResponses = {
+export type ApiConsumptionMethodsUuidDeleteResponses = {
     /**
      * ConsumptionMethod resource deleted
      */
     204: void;
 };
 
-export type ApiConsumptionMethodsUlidDeleteResponse = ApiConsumptionMethodsUlidDeleteResponses[keyof ApiConsumptionMethodsUlidDeleteResponses];
+export type ApiConsumptionMethodsUuidDeleteResponse = ApiConsumptionMethodsUuidDeleteResponses[keyof ApiConsumptionMethodsUuidDeleteResponses];
 
-export type ApiConsumptionMethodsUlidGetData = {
+export type ApiConsumptionMethodsUuidGetData = {
     body?: never;
     path: {
         /**
          * ConsumptionMethod identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/consumption_methods/{ulid}';
+    url: '/api/consumption_methods/{uuid}';
 };
 
-export type ApiConsumptionMethodsUlidGetErrors = {
+export type ApiConsumptionMethodsUuidGetErrors = {
     /**
      * Not found
      */
     404: ErrorJsonld;
 };
 
-export type ApiConsumptionMethodsUlidGetError = ApiConsumptionMethodsUlidGetErrors[keyof ApiConsumptionMethodsUlidGetErrors];
+export type ApiConsumptionMethodsUuidGetError = ApiConsumptionMethodsUuidGetErrors[keyof ApiConsumptionMethodsUuidGetErrors];
 
-export type ApiConsumptionMethodsUlidGetResponses = {
+export type ApiConsumptionMethodsUuidGetResponses = {
     /**
      * ConsumptionMethod resource
      */
     200: ConsumptionMethodJsonldConsumptionMethodGet;
 };
 
-export type ApiConsumptionMethodsUlidGetResponse = ApiConsumptionMethodsUlidGetResponses[keyof ApiConsumptionMethodsUlidGetResponses];
+export type ApiConsumptionMethodsUuidGetResponse = ApiConsumptionMethodsUuidGetResponses[keyof ApiConsumptionMethodsUuidGetResponses];
 
-export type ApiConsumptionMethodsUlidPatchData = {
+export type ApiConsumptionMethodsUuidPatchData = {
     /**
      * The updated ConsumptionMethod resource
      */
@@ -1359,13 +1473,13 @@ export type ApiConsumptionMethodsUlidPatchData = {
         /**
          * ConsumptionMethod identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/consumption_methods/{ulid}';
+    url: '/api/consumption_methods/{uuid}';
 };
 
-export type ApiConsumptionMethodsUlidPatchErrors = {
+export type ApiConsumptionMethodsUuidPatchErrors = {
     /**
      * Invalid input
      */
@@ -1380,16 +1494,16 @@ export type ApiConsumptionMethodsUlidPatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiConsumptionMethodsUlidPatchError = ApiConsumptionMethodsUlidPatchErrors[keyof ApiConsumptionMethodsUlidPatchErrors];
+export type ApiConsumptionMethodsUuidPatchError = ApiConsumptionMethodsUuidPatchErrors[keyof ApiConsumptionMethodsUuidPatchErrors];
 
-export type ApiConsumptionMethodsUlidPatchResponses = {
+export type ApiConsumptionMethodsUuidPatchResponses = {
     /**
      * ConsumptionMethod resource updated
      */
     200: ConsumptionMethodJsonldConsumptionMethodPatchConsumptionMethodPatchOutput;
 };
 
-export type ApiConsumptionMethodsUlidPatchResponse = ApiConsumptionMethodsUlidPatchResponses[keyof ApiConsumptionMethodsUlidPatchResponses];
+export type ApiConsumptionMethodsUuidPatchResponse = ApiConsumptionMethodsUuidPatchResponses[keyof ApiConsumptionMethodsUuidPatchResponses];
 
 export type ApiCultivationsGetCollectionData = {
     body?: never;
@@ -1454,67 +1568,67 @@ export type ApiCultivationsPostResponses = {
 
 export type ApiCultivationsPostResponse = ApiCultivationsPostResponses[keyof ApiCultivationsPostResponses];
 
-export type ApiCultivationsUlidDeleteData = {
+export type ApiCultivationsUuidDeleteData = {
     body?: never;
     path: {
         /**
          * Cultivation identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/cultivations/{ulid}';
+    url: '/api/cultivations/{uuid}';
 };
 
-export type ApiCultivationsUlidDeleteErrors = {
+export type ApiCultivationsUuidDeleteErrors = {
     /**
      * Not found
      */
     404: ErrorJsonld;
 };
 
-export type ApiCultivationsUlidDeleteError = ApiCultivationsUlidDeleteErrors[keyof ApiCultivationsUlidDeleteErrors];
+export type ApiCultivationsUuidDeleteError = ApiCultivationsUuidDeleteErrors[keyof ApiCultivationsUuidDeleteErrors];
 
-export type ApiCultivationsUlidDeleteResponses = {
+export type ApiCultivationsUuidDeleteResponses = {
     /**
      * Cultivation resource deleted
      */
     204: void;
 };
 
-export type ApiCultivationsUlidDeleteResponse = ApiCultivationsUlidDeleteResponses[keyof ApiCultivationsUlidDeleteResponses];
+export type ApiCultivationsUuidDeleteResponse = ApiCultivationsUuidDeleteResponses[keyof ApiCultivationsUuidDeleteResponses];
 
-export type ApiCultivationsUlidGetData = {
+export type ApiCultivationsUuidGetData = {
     body?: never;
     path: {
         /**
          * Cultivation identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/cultivations/{ulid}';
+    url: '/api/cultivations/{uuid}';
 };
 
-export type ApiCultivationsUlidGetErrors = {
+export type ApiCultivationsUuidGetErrors = {
     /**
      * Not found
      */
     404: ErrorJsonld;
 };
 
-export type ApiCultivationsUlidGetError = ApiCultivationsUlidGetErrors[keyof ApiCultivationsUlidGetErrors];
+export type ApiCultivationsUuidGetError = ApiCultivationsUuidGetErrors[keyof ApiCultivationsUuidGetErrors];
 
-export type ApiCultivationsUlidGetResponses = {
+export type ApiCultivationsUuidGetResponses = {
     /**
      * Cultivation resource
      */
     200: CultivationJsonldCultivationGet;
 };
 
-export type ApiCultivationsUlidGetResponse = ApiCultivationsUlidGetResponses[keyof ApiCultivationsUlidGetResponses];
+export type ApiCultivationsUuidGetResponse = ApiCultivationsUuidGetResponses[keyof ApiCultivationsUuidGetResponses];
 
-export type ApiCultivationsUlidPatchData = {
+export type ApiCultivationsUuidPatchData = {
     /**
      * The updated Cultivation resource
      */
@@ -1523,13 +1637,13 @@ export type ApiCultivationsUlidPatchData = {
         /**
          * Cultivation identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/cultivations/{ulid}';
+    url: '/api/cultivations/{uuid}';
 };
 
-export type ApiCultivationsUlidPatchErrors = {
+export type ApiCultivationsUuidPatchErrors = {
     /**
      * Invalid input
      */
@@ -1544,16 +1658,16 @@ export type ApiCultivationsUlidPatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiCultivationsUlidPatchError = ApiCultivationsUlidPatchErrors[keyof ApiCultivationsUlidPatchErrors];
+export type ApiCultivationsUuidPatchError = ApiCultivationsUuidPatchErrors[keyof ApiCultivationsUuidPatchErrors];
 
-export type ApiCultivationsUlidPatchResponses = {
+export type ApiCultivationsUuidPatchResponses = {
     /**
      * Cultivation resource updated
      */
     200: CultivationJsonldCultivationPatchCultivationPatchOutput;
 };
 
-export type ApiCultivationsUlidPatchResponse = ApiCultivationsUlidPatchResponses[keyof ApiCultivationsUlidPatchResponses];
+export type ApiCultivationsUuidPatchResponse = ApiCultivationsUuidPatchResponses[keyof ApiCultivationsUuidPatchResponses];
 
 export type ApiExposuresGetCollectionData = {
     body?: never;
@@ -1618,67 +1732,67 @@ export type ApiExposuresPostResponses = {
 
 export type ApiExposuresPostResponse = ApiExposuresPostResponses[keyof ApiExposuresPostResponses];
 
-export type ApiExposuresUlidDeleteData = {
+export type ApiExposuresUuidDeleteData = {
     body?: never;
     path: {
         /**
          * Exposure identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/exposures/{ulid}';
+    url: '/api/exposures/{uuid}';
 };
 
-export type ApiExposuresUlidDeleteErrors = {
+export type ApiExposuresUuidDeleteErrors = {
     /**
      * Not found
      */
     404: ErrorJsonld;
 };
 
-export type ApiExposuresUlidDeleteError = ApiExposuresUlidDeleteErrors[keyof ApiExposuresUlidDeleteErrors];
+export type ApiExposuresUuidDeleteError = ApiExposuresUuidDeleteErrors[keyof ApiExposuresUuidDeleteErrors];
 
-export type ApiExposuresUlidDeleteResponses = {
+export type ApiExposuresUuidDeleteResponses = {
     /**
      * Exposure resource deleted
      */
     204: void;
 };
 
-export type ApiExposuresUlidDeleteResponse = ApiExposuresUlidDeleteResponses[keyof ApiExposuresUlidDeleteResponses];
+export type ApiExposuresUuidDeleteResponse = ApiExposuresUuidDeleteResponses[keyof ApiExposuresUuidDeleteResponses];
 
-export type ApiExposuresUlidGetData = {
+export type ApiExposuresUuidGetData = {
     body?: never;
     path: {
         /**
          * Exposure identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/exposures/{ulid}';
+    url: '/api/exposures/{uuid}';
 };
 
-export type ApiExposuresUlidGetErrors = {
+export type ApiExposuresUuidGetErrors = {
     /**
      * Not found
      */
     404: ErrorJsonld;
 };
 
-export type ApiExposuresUlidGetError = ApiExposuresUlidGetErrors[keyof ApiExposuresUlidGetErrors];
+export type ApiExposuresUuidGetError = ApiExposuresUuidGetErrors[keyof ApiExposuresUuidGetErrors];
 
-export type ApiExposuresUlidGetResponses = {
+export type ApiExposuresUuidGetResponses = {
     /**
      * Exposure resource
      */
     200: ExposureJsonldExposureGet;
 };
 
-export type ApiExposuresUlidGetResponse = ApiExposuresUlidGetResponses[keyof ApiExposuresUlidGetResponses];
+export type ApiExposuresUuidGetResponse = ApiExposuresUuidGetResponses[keyof ApiExposuresUuidGetResponses];
 
-export type ApiExposuresUlidPatchData = {
+export type ApiExposuresUuidPatchData = {
     /**
      * The updated Exposure resource
      */
@@ -1687,13 +1801,13 @@ export type ApiExposuresUlidPatchData = {
         /**
          * Exposure identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/exposures/{ulid}';
+    url: '/api/exposures/{uuid}';
 };
 
-export type ApiExposuresUlidPatchErrors = {
+export type ApiExposuresUuidPatchErrors = {
     /**
      * Invalid input
      */
@@ -1708,16 +1822,16 @@ export type ApiExposuresUlidPatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiExposuresUlidPatchError = ApiExposuresUlidPatchErrors[keyof ApiExposuresUlidPatchErrors];
+export type ApiExposuresUuidPatchError = ApiExposuresUuidPatchErrors[keyof ApiExposuresUuidPatchErrors];
 
-export type ApiExposuresUlidPatchResponses = {
+export type ApiExposuresUuidPatchResponses = {
     /**
      * Exposure resource updated
      */
     200: ExposureJsonldExposurePatchExposurePatchOutput;
 };
 
-export type ApiExposuresUlidPatchResponse = ApiExposuresUlidPatchResponses[keyof ApiExposuresUlidPatchResponses];
+export type ApiExposuresUuidPatchResponse = ApiExposuresUuidPatchResponses[keyof ApiExposuresUuidPatchResponses];
 
 export type ApiFamiliesGetCollectionData = {
     body?: never;
@@ -1782,67 +1896,67 @@ export type ApiFamiliesPostResponses = {
 
 export type ApiFamiliesPostResponse = ApiFamiliesPostResponses[keyof ApiFamiliesPostResponses];
 
-export type ApiFamiliesUlidDeleteData = {
+export type ApiFamiliesUuidDeleteData = {
     body?: never;
     path: {
         /**
          * Family identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/families/{ulid}';
+    url: '/api/families/{uuid}';
 };
 
-export type ApiFamiliesUlidDeleteErrors = {
+export type ApiFamiliesUuidDeleteErrors = {
     /**
      * Not found
      */
     404: ErrorJsonld;
 };
 
-export type ApiFamiliesUlidDeleteError = ApiFamiliesUlidDeleteErrors[keyof ApiFamiliesUlidDeleteErrors];
+export type ApiFamiliesUuidDeleteError = ApiFamiliesUuidDeleteErrors[keyof ApiFamiliesUuidDeleteErrors];
 
-export type ApiFamiliesUlidDeleteResponses = {
+export type ApiFamiliesUuidDeleteResponses = {
     /**
      * Family resource deleted
      */
     204: void;
 };
 
-export type ApiFamiliesUlidDeleteResponse = ApiFamiliesUlidDeleteResponses[keyof ApiFamiliesUlidDeleteResponses];
+export type ApiFamiliesUuidDeleteResponse = ApiFamiliesUuidDeleteResponses[keyof ApiFamiliesUuidDeleteResponses];
 
-export type ApiFamiliesUlidGetData = {
+export type ApiFamiliesUuidGetData = {
     body?: never;
     path: {
         /**
          * Family identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/families/{ulid}';
+    url: '/api/families/{uuid}';
 };
 
-export type ApiFamiliesUlidGetErrors = {
+export type ApiFamiliesUuidGetErrors = {
     /**
      * Not found
      */
     404: ErrorJsonld;
 };
 
-export type ApiFamiliesUlidGetError = ApiFamiliesUlidGetErrors[keyof ApiFamiliesUlidGetErrors];
+export type ApiFamiliesUuidGetError = ApiFamiliesUuidGetErrors[keyof ApiFamiliesUuidGetErrors];
 
-export type ApiFamiliesUlidGetResponses = {
+export type ApiFamiliesUuidGetResponses = {
     /**
      * Family resource
      */
     200: FamilyJsonldFamilyGet;
 };
 
-export type ApiFamiliesUlidGetResponse = ApiFamiliesUlidGetResponses[keyof ApiFamiliesUlidGetResponses];
+export type ApiFamiliesUuidGetResponse = ApiFamiliesUuidGetResponses[keyof ApiFamiliesUuidGetResponses];
 
-export type ApiFamiliesUlidPatchData = {
+export type ApiFamiliesUuidPatchData = {
     /**
      * The updated Family resource
      */
@@ -1851,13 +1965,13 @@ export type ApiFamiliesUlidPatchData = {
         /**
          * Family identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/families/{ulid}';
+    url: '/api/families/{uuid}';
 };
 
-export type ApiFamiliesUlidPatchErrors = {
+export type ApiFamiliesUuidPatchErrors = {
     /**
      * Invalid input
      */
@@ -1872,16 +1986,16 @@ export type ApiFamiliesUlidPatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiFamiliesUlidPatchError = ApiFamiliesUlidPatchErrors[keyof ApiFamiliesUlidPatchErrors];
+export type ApiFamiliesUuidPatchError = ApiFamiliesUuidPatchErrors[keyof ApiFamiliesUuidPatchErrors];
 
-export type ApiFamiliesUlidPatchResponses = {
+export type ApiFamiliesUuidPatchResponses = {
     /**
      * Family resource updated
      */
     200: FamilyJsonldFamilyPatchFamilyPatchOutput;
 };
 
-export type ApiFamiliesUlidPatchResponse = ApiFamiliesUlidPatchResponses[keyof ApiFamiliesUlidPatchResponses];
+export type ApiFamiliesUuidPatchResponse = ApiFamiliesUuidPatchResponses[keyof ApiFamiliesUuidPatchResponses];
 
 export type ApiLunarTypesGetCollectionData = {
     body?: never;
@@ -1946,67 +2060,67 @@ export type ApiLunarTypesPostResponses = {
 
 export type ApiLunarTypesPostResponse = ApiLunarTypesPostResponses[keyof ApiLunarTypesPostResponses];
 
-export type ApiLunarTypesUlidDeleteData = {
+export type ApiLunarTypesUuidDeleteData = {
     body?: never;
     path: {
         /**
          * LunarType identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/lunar_types/{ulid}';
+    url: '/api/lunar_types/{uuid}';
 };
 
-export type ApiLunarTypesUlidDeleteErrors = {
+export type ApiLunarTypesUuidDeleteErrors = {
     /**
      * Not found
      */
     404: ErrorJsonld;
 };
 
-export type ApiLunarTypesUlidDeleteError = ApiLunarTypesUlidDeleteErrors[keyof ApiLunarTypesUlidDeleteErrors];
+export type ApiLunarTypesUuidDeleteError = ApiLunarTypesUuidDeleteErrors[keyof ApiLunarTypesUuidDeleteErrors];
 
-export type ApiLunarTypesUlidDeleteResponses = {
+export type ApiLunarTypesUuidDeleteResponses = {
     /**
      * LunarType resource deleted
      */
     204: void;
 };
 
-export type ApiLunarTypesUlidDeleteResponse = ApiLunarTypesUlidDeleteResponses[keyof ApiLunarTypesUlidDeleteResponses];
+export type ApiLunarTypesUuidDeleteResponse = ApiLunarTypesUuidDeleteResponses[keyof ApiLunarTypesUuidDeleteResponses];
 
-export type ApiLunarTypesUlidGetData = {
+export type ApiLunarTypesUuidGetData = {
     body?: never;
     path: {
         /**
          * LunarType identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/lunar_types/{ulid}';
+    url: '/api/lunar_types/{uuid}';
 };
 
-export type ApiLunarTypesUlidGetErrors = {
+export type ApiLunarTypesUuidGetErrors = {
     /**
      * Not found
      */
     404: ErrorJsonld;
 };
 
-export type ApiLunarTypesUlidGetError = ApiLunarTypesUlidGetErrors[keyof ApiLunarTypesUlidGetErrors];
+export type ApiLunarTypesUuidGetError = ApiLunarTypesUuidGetErrors[keyof ApiLunarTypesUuidGetErrors];
 
-export type ApiLunarTypesUlidGetResponses = {
+export type ApiLunarTypesUuidGetResponses = {
     /**
      * LunarType resource
      */
     200: LunarTypeJsonldLunarTypeGet;
 };
 
-export type ApiLunarTypesUlidGetResponse = ApiLunarTypesUlidGetResponses[keyof ApiLunarTypesUlidGetResponses];
+export type ApiLunarTypesUuidGetResponse = ApiLunarTypesUuidGetResponses[keyof ApiLunarTypesUuidGetResponses];
 
-export type ApiLunarTypesUlidPatchData = {
+export type ApiLunarTypesUuidPatchData = {
     /**
      * The updated LunarType resource
      */
@@ -2015,13 +2129,13 @@ export type ApiLunarTypesUlidPatchData = {
         /**
          * LunarType identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/lunar_types/{ulid}';
+    url: '/api/lunar_types/{uuid}';
 };
 
-export type ApiLunarTypesUlidPatchErrors = {
+export type ApiLunarTypesUuidPatchErrors = {
     /**
      * Invalid input
      */
@@ -2036,16 +2150,16 @@ export type ApiLunarTypesUlidPatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiLunarTypesUlidPatchError = ApiLunarTypesUlidPatchErrors[keyof ApiLunarTypesUlidPatchErrors];
+export type ApiLunarTypesUuidPatchError = ApiLunarTypesUuidPatchErrors[keyof ApiLunarTypesUuidPatchErrors];
 
-export type ApiLunarTypesUlidPatchResponses = {
+export type ApiLunarTypesUuidPatchResponses = {
     /**
      * LunarType resource updated
      */
     200: LunarTypeJsonldLunarTypePatchLunarTypePatchOutput;
 };
 
-export type ApiLunarTypesUlidPatchResponse = ApiLunarTypesUlidPatchResponses[keyof ApiLunarTypesUlidPatchResponses];
+export type ApiLunarTypesUuidPatchResponse = ApiLunarTypesUuidPatchResponses[keyof ApiLunarTypesUuidPatchResponses];
 
 export type ApiMaturitiesGetCollectionData = {
     body?: never;
@@ -2110,67 +2224,67 @@ export type ApiMaturitiesPostResponses = {
 
 export type ApiMaturitiesPostResponse = ApiMaturitiesPostResponses[keyof ApiMaturitiesPostResponses];
 
-export type ApiMaturitiesUlidDeleteData = {
+export type ApiMaturitiesUuidDeleteData = {
     body?: never;
     path: {
         /**
          * Maturity identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/maturities/{ulid}';
+    url: '/api/maturities/{uuid}';
 };
 
-export type ApiMaturitiesUlidDeleteErrors = {
+export type ApiMaturitiesUuidDeleteErrors = {
     /**
      * Not found
      */
     404: ErrorJsonld;
 };
 
-export type ApiMaturitiesUlidDeleteError = ApiMaturitiesUlidDeleteErrors[keyof ApiMaturitiesUlidDeleteErrors];
+export type ApiMaturitiesUuidDeleteError = ApiMaturitiesUuidDeleteErrors[keyof ApiMaturitiesUuidDeleteErrors];
 
-export type ApiMaturitiesUlidDeleteResponses = {
+export type ApiMaturitiesUuidDeleteResponses = {
     /**
      * Maturity resource deleted
      */
     204: void;
 };
 
-export type ApiMaturitiesUlidDeleteResponse = ApiMaturitiesUlidDeleteResponses[keyof ApiMaturitiesUlidDeleteResponses];
+export type ApiMaturitiesUuidDeleteResponse = ApiMaturitiesUuidDeleteResponses[keyof ApiMaturitiesUuidDeleteResponses];
 
-export type ApiMaturitiesUlidGetData = {
+export type ApiMaturitiesUuidGetData = {
     body?: never;
     path: {
         /**
          * Maturity identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/maturities/{ulid}';
+    url: '/api/maturities/{uuid}';
 };
 
-export type ApiMaturitiesUlidGetErrors = {
+export type ApiMaturitiesUuidGetErrors = {
     /**
      * Not found
      */
     404: ErrorJsonld;
 };
 
-export type ApiMaturitiesUlidGetError = ApiMaturitiesUlidGetErrors[keyof ApiMaturitiesUlidGetErrors];
+export type ApiMaturitiesUuidGetError = ApiMaturitiesUuidGetErrors[keyof ApiMaturitiesUuidGetErrors];
 
-export type ApiMaturitiesUlidGetResponses = {
+export type ApiMaturitiesUuidGetResponses = {
     /**
      * Maturity resource
      */
     200: MaturityJsonldMaturityGet;
 };
 
-export type ApiMaturitiesUlidGetResponse = ApiMaturitiesUlidGetResponses[keyof ApiMaturitiesUlidGetResponses];
+export type ApiMaturitiesUuidGetResponse = ApiMaturitiesUuidGetResponses[keyof ApiMaturitiesUuidGetResponses];
 
-export type ApiMaturitiesUlidPatchData = {
+export type ApiMaturitiesUuidPatchData = {
     /**
      * The updated Maturity resource
      */
@@ -2179,13 +2293,13 @@ export type ApiMaturitiesUlidPatchData = {
         /**
          * Maturity identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/maturities/{ulid}';
+    url: '/api/maturities/{uuid}';
 };
 
-export type ApiMaturitiesUlidPatchErrors = {
+export type ApiMaturitiesUuidPatchErrors = {
     /**
      * Invalid input
      */
@@ -2200,16 +2314,16 @@ export type ApiMaturitiesUlidPatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiMaturitiesUlidPatchError = ApiMaturitiesUlidPatchErrors[keyof ApiMaturitiesUlidPatchErrors];
+export type ApiMaturitiesUuidPatchError = ApiMaturitiesUuidPatchErrors[keyof ApiMaturitiesUuidPatchErrors];
 
-export type ApiMaturitiesUlidPatchResponses = {
+export type ApiMaturitiesUuidPatchResponses = {
     /**
      * Maturity resource updated
      */
     200: MaturityJsonldMaturityPatchMaturityPatchOutput;
 };
 
-export type ApiMaturitiesUlidPatchResponse = ApiMaturitiesUlidPatchResponses[keyof ApiMaturitiesUlidPatchResponses];
+export type ApiMaturitiesUuidPatchResponse = ApiMaturitiesUuidPatchResponses[keyof ApiMaturitiesUuidPatchResponses];
 
 export type ApiPartsGetCollectionData = {
     body?: never;
@@ -2274,67 +2388,67 @@ export type ApiPartsPostResponses = {
 
 export type ApiPartsPostResponse = ApiPartsPostResponses[keyof ApiPartsPostResponses];
 
-export type ApiPartsUlidDeleteData = {
+export type ApiPartsUuidDeleteData = {
     body?: never;
     path: {
         /**
          * Part identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/parts/{ulid}';
+    url: '/api/parts/{uuid}';
 };
 
-export type ApiPartsUlidDeleteErrors = {
+export type ApiPartsUuidDeleteErrors = {
     /**
      * Not found
      */
     404: ErrorJsonld;
 };
 
-export type ApiPartsUlidDeleteError = ApiPartsUlidDeleteErrors[keyof ApiPartsUlidDeleteErrors];
+export type ApiPartsUuidDeleteError = ApiPartsUuidDeleteErrors[keyof ApiPartsUuidDeleteErrors];
 
-export type ApiPartsUlidDeleteResponses = {
+export type ApiPartsUuidDeleteResponses = {
     /**
      * Part resource deleted
      */
     204: void;
 };
 
-export type ApiPartsUlidDeleteResponse = ApiPartsUlidDeleteResponses[keyof ApiPartsUlidDeleteResponses];
+export type ApiPartsUuidDeleteResponse = ApiPartsUuidDeleteResponses[keyof ApiPartsUuidDeleteResponses];
 
-export type ApiPartsUlidGetData = {
+export type ApiPartsUuidGetData = {
     body?: never;
     path: {
         /**
          * Part identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/parts/{ulid}';
+    url: '/api/parts/{uuid}';
 };
 
-export type ApiPartsUlidGetErrors = {
+export type ApiPartsUuidGetErrors = {
     /**
      * Not found
      */
     404: ErrorJsonld;
 };
 
-export type ApiPartsUlidGetError = ApiPartsUlidGetErrors[keyof ApiPartsUlidGetErrors];
+export type ApiPartsUuidGetError = ApiPartsUuidGetErrors[keyof ApiPartsUuidGetErrors];
 
-export type ApiPartsUlidGetResponses = {
+export type ApiPartsUuidGetResponses = {
     /**
      * Part resource
      */
     200: PartJsonldPartGet;
 };
 
-export type ApiPartsUlidGetResponse = ApiPartsUlidGetResponses[keyof ApiPartsUlidGetResponses];
+export type ApiPartsUuidGetResponse = ApiPartsUuidGetResponses[keyof ApiPartsUuidGetResponses];
 
-export type ApiPartsUlidPatchData = {
+export type ApiPartsUuidPatchData = {
     /**
      * The updated Part resource
      */
@@ -2343,13 +2457,13 @@ export type ApiPartsUlidPatchData = {
         /**
          * Part identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/parts/{ulid}';
+    url: '/api/parts/{uuid}';
 };
 
-export type ApiPartsUlidPatchErrors = {
+export type ApiPartsUuidPatchErrors = {
     /**
      * Invalid input
      */
@@ -2364,16 +2478,16 @@ export type ApiPartsUlidPatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiPartsUlidPatchError = ApiPartsUlidPatchErrors[keyof ApiPartsUlidPatchErrors];
+export type ApiPartsUuidPatchError = ApiPartsUuidPatchErrors[keyof ApiPartsUuidPatchErrors];
 
-export type ApiPartsUlidPatchResponses = {
+export type ApiPartsUuidPatchResponses = {
     /**
      * Part resource updated
      */
     200: PartJsonldPartPatchPartPatchOutput;
 };
 
-export type ApiPartsUlidPatchResponse = ApiPartsUlidPatchResponses[keyof ApiPartsUlidPatchResponses];
+export type ApiPartsUuidPatchResponse = ApiPartsUuidPatchResponses[keyof ApiPartsUuidPatchResponses];
 
 export type ApiPlantsGetCollectionData = {
     body?: never;
@@ -2438,67 +2552,67 @@ export type ApiPlantsPostResponses = {
 
 export type ApiPlantsPostResponse = ApiPlantsPostResponses[keyof ApiPlantsPostResponses];
 
-export type ApiPlantsUlidDeleteData = {
+export type ApiPlantsUuidDeleteData = {
     body?: never;
     path: {
         /**
          * Plant identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/plants/{ulid}';
+    url: '/api/plants/{uuid}';
 };
 
-export type ApiPlantsUlidDeleteErrors = {
+export type ApiPlantsUuidDeleteErrors = {
     /**
      * Not found
      */
     404: ErrorJsonld;
 };
 
-export type ApiPlantsUlidDeleteError = ApiPlantsUlidDeleteErrors[keyof ApiPlantsUlidDeleteErrors];
+export type ApiPlantsUuidDeleteError = ApiPlantsUuidDeleteErrors[keyof ApiPlantsUuidDeleteErrors];
 
-export type ApiPlantsUlidDeleteResponses = {
+export type ApiPlantsUuidDeleteResponses = {
     /**
      * Plant resource deleted
      */
     204: void;
 };
 
-export type ApiPlantsUlidDeleteResponse = ApiPlantsUlidDeleteResponses[keyof ApiPlantsUlidDeleteResponses];
+export type ApiPlantsUuidDeleteResponse = ApiPlantsUuidDeleteResponses[keyof ApiPlantsUuidDeleteResponses];
 
-export type ApiPlantsUlidGetData = {
+export type ApiPlantsUuidGetData = {
     body?: never;
     path: {
         /**
          * Plant identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/plants/{ulid}';
+    url: '/api/plants/{uuid}';
 };
 
-export type ApiPlantsUlidGetErrors = {
+export type ApiPlantsUuidGetErrors = {
     /**
      * Not found
      */
     404: ErrorJsonld;
 };
 
-export type ApiPlantsUlidGetError = ApiPlantsUlidGetErrors[keyof ApiPlantsUlidGetErrors];
+export type ApiPlantsUuidGetError = ApiPlantsUuidGetErrors[keyof ApiPlantsUuidGetErrors];
 
-export type ApiPlantsUlidGetResponses = {
+export type ApiPlantsUuidGetResponses = {
     /**
      * Plant resource
      */
     200: PlantJsonldPlantGet;
 };
 
-export type ApiPlantsUlidGetResponse = ApiPlantsUlidGetResponses[keyof ApiPlantsUlidGetResponses];
+export type ApiPlantsUuidGetResponse = ApiPlantsUuidGetResponses[keyof ApiPlantsUuidGetResponses];
 
-export type ApiPlantsUlidPatchData = {
+export type ApiPlantsUuidPatchData = {
     /**
      * The updated Plant resource
      */
@@ -2507,13 +2621,13 @@ export type ApiPlantsUlidPatchData = {
         /**
          * Plant identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/plants/{ulid}';
+    url: '/api/plants/{uuid}';
 };
 
-export type ApiPlantsUlidPatchErrors = {
+export type ApiPlantsUuidPatchErrors = {
     /**
      * Invalid input
      */
@@ -2528,16 +2642,16 @@ export type ApiPlantsUlidPatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiPlantsUlidPatchError = ApiPlantsUlidPatchErrors[keyof ApiPlantsUlidPatchErrors];
+export type ApiPlantsUuidPatchError = ApiPlantsUuidPatchErrors[keyof ApiPlantsUuidPatchErrors];
 
-export type ApiPlantsUlidPatchResponses = {
+export type ApiPlantsUuidPatchResponses = {
     /**
      * Plant resource updated
      */
     200: PlantJsonldPlantPatchPlantPatchOutput;
 };
 
-export type ApiPlantsUlidPatchResponse = ApiPlantsUlidPatchResponses[keyof ApiPlantsUlidPatchResponses];
+export type ApiPlantsUuidPatchResponse = ApiPlantsUuidPatchResponses[keyof ApiPlantsUuidPatchResponses];
 
 export type ApiPlantPartsGetCollectionData = {
     body?: never;
@@ -2602,67 +2716,67 @@ export type ApiPlantPartsPostResponses = {
 
 export type ApiPlantPartsPostResponse = ApiPlantPartsPostResponses[keyof ApiPlantPartsPostResponses];
 
-export type ApiPlantPartsUlidDeleteData = {
+export type ApiPlantPartsUuidDeleteData = {
     body?: never;
     path: {
         /**
          * PlantPart identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/plant_parts/{ulid}';
+    url: '/api/plant_parts/{uuid}';
 };
 
-export type ApiPlantPartsUlidDeleteErrors = {
+export type ApiPlantPartsUuidDeleteErrors = {
     /**
      * Not found
      */
     404: ErrorJsonld;
 };
 
-export type ApiPlantPartsUlidDeleteError = ApiPlantPartsUlidDeleteErrors[keyof ApiPlantPartsUlidDeleteErrors];
+export type ApiPlantPartsUuidDeleteError = ApiPlantPartsUuidDeleteErrors[keyof ApiPlantPartsUuidDeleteErrors];
 
-export type ApiPlantPartsUlidDeleteResponses = {
+export type ApiPlantPartsUuidDeleteResponses = {
     /**
      * PlantPart resource deleted
      */
     204: void;
 };
 
-export type ApiPlantPartsUlidDeleteResponse = ApiPlantPartsUlidDeleteResponses[keyof ApiPlantPartsUlidDeleteResponses];
+export type ApiPlantPartsUuidDeleteResponse = ApiPlantPartsUuidDeleteResponses[keyof ApiPlantPartsUuidDeleteResponses];
 
-export type ApiPlantPartsUlidGetData = {
+export type ApiPlantPartsUuidGetData = {
     body?: never;
     path: {
         /**
          * PlantPart identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/plant_parts/{ulid}';
+    url: '/api/plant_parts/{uuid}';
 };
 
-export type ApiPlantPartsUlidGetErrors = {
+export type ApiPlantPartsUuidGetErrors = {
     /**
      * Not found
      */
     404: ErrorJsonld;
 };
 
-export type ApiPlantPartsUlidGetError = ApiPlantPartsUlidGetErrors[keyof ApiPlantPartsUlidGetErrors];
+export type ApiPlantPartsUuidGetError = ApiPlantPartsUuidGetErrors[keyof ApiPlantPartsUuidGetErrors];
 
-export type ApiPlantPartsUlidGetResponses = {
+export type ApiPlantPartsUuidGetResponses = {
     /**
      * PlantPart resource
      */
     200: PlantPartJsonldPlantPartGet;
 };
 
-export type ApiPlantPartsUlidGetResponse = ApiPlantPartsUlidGetResponses[keyof ApiPlantPartsUlidGetResponses];
+export type ApiPlantPartsUuidGetResponse = ApiPlantPartsUuidGetResponses[keyof ApiPlantPartsUuidGetResponses];
 
-export type ApiPlantPartsUlidPatchData = {
+export type ApiPlantPartsUuidPatchData = {
     /**
      * The updated PlantPart resource
      */
@@ -2671,13 +2785,13 @@ export type ApiPlantPartsUlidPatchData = {
         /**
          * PlantPart identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/plant_parts/{ulid}';
+    url: '/api/plant_parts/{uuid}';
 };
 
-export type ApiPlantPartsUlidPatchErrors = {
+export type ApiPlantPartsUuidPatchErrors = {
     /**
      * Invalid input
      */
@@ -2692,16 +2806,16 @@ export type ApiPlantPartsUlidPatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiPlantPartsUlidPatchError = ApiPlantPartsUlidPatchErrors[keyof ApiPlantPartsUlidPatchErrors];
+export type ApiPlantPartsUuidPatchError = ApiPlantPartsUuidPatchErrors[keyof ApiPlantPartsUuidPatchErrors];
 
-export type ApiPlantPartsUlidPatchResponses = {
+export type ApiPlantPartsUuidPatchResponses = {
     /**
      * PlantPart resource updated
      */
     200: PlantPartJsonldPlantPartPatchPlantPartPatchOutput;
 };
 
-export type ApiPlantPartsUlidPatchResponse = ApiPlantPartsUlidPatchResponses[keyof ApiPlantPartsUlidPatchResponses];
+export type ApiPlantPartsUuidPatchResponse = ApiPlantPartsUuidPatchResponses[keyof ApiPlantPartsUuidPatchResponses];
 
 export type ApiSeedLibrariesGetCollectionData = {
     body?: never;
@@ -2929,6 +3043,31 @@ export type ApiSeedLotsPostResponses = {
 };
 
 export type ApiSeedLotsPostResponse = ApiSeedLotsPostResponses[keyof ApiSeedLotsPostResponses];
+
+export type ApiSeedLotsworkflowGetData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/seed_lots/workflow';
+};
+
+export type ApiSeedLotsworkflowGetErrors = {
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+};
+
+export type ApiSeedLotsworkflowGetError = ApiSeedLotsworkflowGetErrors[keyof ApiSeedLotsworkflowGetErrors];
+
+export type ApiSeedLotsworkflowGetResponses = {
+    /**
+     * SeedLot resource
+     */
+    200: SeedLotWorkflowDefinitionJsonld;
+};
+
+export type ApiSeedLotsworkflowGetResponse = ApiSeedLotsworkflowGetResponses[keyof ApiSeedLotsworkflowGetResponses];
 
 export type ApiSeedLotsUuidDeleteData = {
     body?: never;
@@ -3208,67 +3347,67 @@ export type ApiSoilTypesPostResponses = {
 
 export type ApiSoilTypesPostResponse = ApiSoilTypesPostResponses[keyof ApiSoilTypesPostResponses];
 
-export type ApiSoilTypesUlidDeleteData = {
+export type ApiSoilTypesUuidDeleteData = {
     body?: never;
     path: {
         /**
          * SoilType identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/soil_types/{ulid}';
+    url: '/api/soil_types/{uuid}';
 };
 
-export type ApiSoilTypesUlidDeleteErrors = {
+export type ApiSoilTypesUuidDeleteErrors = {
     /**
      * Not found
      */
     404: ErrorJsonld;
 };
 
-export type ApiSoilTypesUlidDeleteError = ApiSoilTypesUlidDeleteErrors[keyof ApiSoilTypesUlidDeleteErrors];
+export type ApiSoilTypesUuidDeleteError = ApiSoilTypesUuidDeleteErrors[keyof ApiSoilTypesUuidDeleteErrors];
 
-export type ApiSoilTypesUlidDeleteResponses = {
+export type ApiSoilTypesUuidDeleteResponses = {
     /**
      * SoilType resource deleted
      */
     204: void;
 };
 
-export type ApiSoilTypesUlidDeleteResponse = ApiSoilTypesUlidDeleteResponses[keyof ApiSoilTypesUlidDeleteResponses];
+export type ApiSoilTypesUuidDeleteResponse = ApiSoilTypesUuidDeleteResponses[keyof ApiSoilTypesUuidDeleteResponses];
 
-export type ApiSoilTypesUlidGetData = {
+export type ApiSoilTypesUuidGetData = {
     body?: never;
     path: {
         /**
          * SoilType identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/soil_types/{ulid}';
+    url: '/api/soil_types/{uuid}';
 };
 
-export type ApiSoilTypesUlidGetErrors = {
+export type ApiSoilTypesUuidGetErrors = {
     /**
      * Not found
      */
     404: ErrorJsonld;
 };
 
-export type ApiSoilTypesUlidGetError = ApiSoilTypesUlidGetErrors[keyof ApiSoilTypesUlidGetErrors];
+export type ApiSoilTypesUuidGetError = ApiSoilTypesUuidGetErrors[keyof ApiSoilTypesUuidGetErrors];
 
-export type ApiSoilTypesUlidGetResponses = {
+export type ApiSoilTypesUuidGetResponses = {
     /**
      * SoilType resource
      */
     200: SoilTypeJsonldSoilTypeGet;
 };
 
-export type ApiSoilTypesUlidGetResponse = ApiSoilTypesUlidGetResponses[keyof ApiSoilTypesUlidGetResponses];
+export type ApiSoilTypesUuidGetResponse = ApiSoilTypesUuidGetResponses[keyof ApiSoilTypesUuidGetResponses];
 
-export type ApiSoilTypesUlidPatchData = {
+export type ApiSoilTypesUuidPatchData = {
     /**
      * The updated SoilType resource
      */
@@ -3277,13 +3416,13 @@ export type ApiSoilTypesUlidPatchData = {
         /**
          * SoilType identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/soil_types/{ulid}';
+    url: '/api/soil_types/{uuid}';
 };
 
-export type ApiSoilTypesUlidPatchErrors = {
+export type ApiSoilTypesUuidPatchErrors = {
     /**
      * Invalid input
      */
@@ -3298,16 +3437,16 @@ export type ApiSoilTypesUlidPatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiSoilTypesUlidPatchError = ApiSoilTypesUlidPatchErrors[keyof ApiSoilTypesUlidPatchErrors];
+export type ApiSoilTypesUuidPatchError = ApiSoilTypesUuidPatchErrors[keyof ApiSoilTypesUuidPatchErrors];
 
-export type ApiSoilTypesUlidPatchResponses = {
+export type ApiSoilTypesUuidPatchResponses = {
     /**
      * SoilType resource updated
      */
     200: SoilTypeJsonldSoilTypePatchSoilTypePatchOutput;
 };
 
-export type ApiSoilTypesUlidPatchResponse = ApiSoilTypesUlidPatchResponses[keyof ApiSoilTypesUlidPatchResponses];
+export type ApiSoilTypesUuidPatchResponse = ApiSoilTypesUuidPatchResponses[keyof ApiSoilTypesUuidPatchResponses];
 
 export type ApiSpeciesGetCollectionData = {
     body?: never;
@@ -3372,67 +3511,67 @@ export type ApiSpeciesPostResponses = {
 
 export type ApiSpeciesPostResponse = ApiSpeciesPostResponses[keyof ApiSpeciesPostResponses];
 
-export type ApiSpeciesUlidDeleteData = {
+export type ApiSpeciesUuidDeleteData = {
     body?: never;
     path: {
         /**
          * Species identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/species/{ulid}';
+    url: '/api/species/{uuid}';
 };
 
-export type ApiSpeciesUlidDeleteErrors = {
+export type ApiSpeciesUuidDeleteErrors = {
     /**
      * Not found
      */
     404: ErrorJsonld;
 };
 
-export type ApiSpeciesUlidDeleteError = ApiSpeciesUlidDeleteErrors[keyof ApiSpeciesUlidDeleteErrors];
+export type ApiSpeciesUuidDeleteError = ApiSpeciesUuidDeleteErrors[keyof ApiSpeciesUuidDeleteErrors];
 
-export type ApiSpeciesUlidDeleteResponses = {
+export type ApiSpeciesUuidDeleteResponses = {
     /**
      * Species resource deleted
      */
     204: void;
 };
 
-export type ApiSpeciesUlidDeleteResponse = ApiSpeciesUlidDeleteResponses[keyof ApiSpeciesUlidDeleteResponses];
+export type ApiSpeciesUuidDeleteResponse = ApiSpeciesUuidDeleteResponses[keyof ApiSpeciesUuidDeleteResponses];
 
-export type ApiSpeciesUlidGetData = {
+export type ApiSpeciesUuidGetData = {
     body?: never;
     path: {
         /**
          * Species identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/species/{ulid}';
+    url: '/api/species/{uuid}';
 };
 
-export type ApiSpeciesUlidGetErrors = {
+export type ApiSpeciesUuidGetErrors = {
     /**
      * Not found
      */
     404: ErrorJsonld;
 };
 
-export type ApiSpeciesUlidGetError = ApiSpeciesUlidGetErrors[keyof ApiSpeciesUlidGetErrors];
+export type ApiSpeciesUuidGetError = ApiSpeciesUuidGetErrors[keyof ApiSpeciesUuidGetErrors];
 
-export type ApiSpeciesUlidGetResponses = {
+export type ApiSpeciesUuidGetResponses = {
     /**
      * Species resource
      */
     200: SpeciesJsonldSpeciesGet;
 };
 
-export type ApiSpeciesUlidGetResponse = ApiSpeciesUlidGetResponses[keyof ApiSpeciesUlidGetResponses];
+export type ApiSpeciesUuidGetResponse = ApiSpeciesUuidGetResponses[keyof ApiSpeciesUuidGetResponses];
 
-export type ApiSpeciesUlidPatchData = {
+export type ApiSpeciesUuidPatchData = {
     /**
      * The updated Species resource
      */
@@ -3441,13 +3580,13 @@ export type ApiSpeciesUlidPatchData = {
         /**
          * Species identifier
          */
-        ulid: string;
+        uuid: string;
     };
     query?: never;
-    url: '/api/species/{ulid}';
+    url: '/api/species/{uuid}';
 };
 
-export type ApiSpeciesUlidPatchErrors = {
+export type ApiSpeciesUuidPatchErrors = {
     /**
      * Invalid input
      */
@@ -3462,13 +3601,13 @@ export type ApiSpeciesUlidPatchErrors = {
     422: ConstraintViolationJsonld;
 };
 
-export type ApiSpeciesUlidPatchError = ApiSpeciesUlidPatchErrors[keyof ApiSpeciesUlidPatchErrors];
+export type ApiSpeciesUuidPatchError = ApiSpeciesUuidPatchErrors[keyof ApiSpeciesUuidPatchErrors];
 
-export type ApiSpeciesUlidPatchResponses = {
+export type ApiSpeciesUuidPatchResponses = {
     /**
      * Species resource updated
      */
     200: SpeciesJsonldSpeciesPatchSpeciesPatchOutput;
 };
 
-export type ApiSpeciesUlidPatchResponse = ApiSpeciesUlidPatchResponses[keyof ApiSpeciesUlidPatchResponses];
+export type ApiSpeciesUuidPatchResponse = ApiSpeciesUuidPatchResponses[keyof ApiSpeciesUuidPatchResponses];

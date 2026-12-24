@@ -59,7 +59,7 @@
         <header class="flex flex-col gap-2">
           <!-- Only its proposer reads a proposal that is not published. -->
           <p
-            v-if="proposal.state !== AREA_PROPOSAL_STATE.Published"
+            v-if="proposal.place !== AREA_PROPOSAL_STATE.Published"
             class="self-start rounded-full bg-warning px-3 py-1 text-xs font-medium text-on-warning"
           >
             {{ t('not_published') }}
@@ -109,13 +109,13 @@
         </section>
 
         <section
-          v-if="proposal.activityCodes.length"
+          v-if="proposal.activities?.length"
           class="flex flex-col gap-3"
         >
           <h2 class="font-semibold">{{ t('activities') }}</h2>
           <ul class="flex flex-wrap gap-2">
             <li
-              v-for="code in proposal.activityCodes"
+              v-for="code in proposal.activities"
               :key="code"
               class="rounded-full bg-lime-50 px-3 py-1 text-xs font-medium text-lime-800"
             >
@@ -139,7 +139,7 @@
               v-if="proposal.createdAt"
               class="text-xs text-on-surface/60"
             >
-              {{ t('created_at', { date: d(proposal.createdAt, 'short') }) }}
+              {{ t('created_at', { date: d(new Date(proposal.createdAt), 'short') }) }}
             </p>
           </div>
         </footer>
@@ -151,9 +151,9 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { AREA_PROPOSAL_STATE } from '@lychen/typescript-front-model-business/area/AreaProposal';
+import { AREA_PROPOSAL_STATE } from '@lychen/vue-business-espace-core/area-proposal/immutable/areaProposalState';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import { useGetAreaProposal } from '@lychen/vue-espace-api/endpoint/area-proposal/get-area-proposal';
+import { useGetAreaProposal } from '@lychen/vue-business-espace-api/endpoints/area-proposal/get-area-proposal';
 import IconArrowLeft from '@lychen/vue-icons/IconArrowLeft.vue';
 import IconFence from '@lychen/vue-icons/IconFence.vue';
 import IconHeart from '@lychen/vue-icons/IconHeart.vue';
@@ -208,7 +208,9 @@ const {
 });
 
 const isNotFound = computed(() => isNotFoundError(error.value));
-const proposerName = computed(() => fullName(proposal.value?.proposer));
+const proposerName = computed(() =>
+  fullName(proposal.value?.proposerFirstName, proposal.value?.proposerLastName),
+);
 
 // Opened from a shared link, there is no previous screen to go back to.
 function goBack() {

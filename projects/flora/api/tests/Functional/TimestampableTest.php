@@ -53,7 +53,7 @@ class TimestampableTest extends AbstractApiTestCase
         $family = FamilyFactory::createOne();
 
         $this->browser()
-            ->get('/api/families/'.$family->getUlid())
+            ->get('/api/families/'.$family->getUuid())
             ->assertStatus(200)
             ->assertJsonMatches('createdAt', '2026-06-01T10:00:00+00:00')
             ->assertJsonMatches('updatedAt', '2026-06-01T10:00:00+00:00');

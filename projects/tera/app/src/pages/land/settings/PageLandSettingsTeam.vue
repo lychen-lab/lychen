@@ -4,7 +4,7 @@
     :description="t('tabs.team.members.description')"
   >
     <div
-      v-if="landMembers && landId"
+      v-if="landMembers && landUuid"
       class="flex flex-col gap-4"
     >
       <CardTeraLandMember
@@ -14,9 +14,9 @@
       />
       <DialogTeraLandMemberUpdate
         v-for="item in landMembers.member.filter((item) => !item.owner)"
-        :key="item.id"
+        :key="item.uuid"
         :land-member="item"
-        :land-id="landId"
+        :land-uuid="landUuid"
       >
         <CardTeraLandMember :land-member="item" />
       </DialogTeraLandMemberUpdate>
@@ -28,8 +28,8 @@
   >
     <template #subTitle>
       <DialogTeraLandMemberInvitationCreate
-        v-if="landId"
-        :land-id="landId"
+        v-if="landUuid"
+        :land-uuid="landUuid"
       >
         <Button
           variant="outline"
@@ -41,14 +41,14 @@
       </DialogTeraLandMemberInvitationCreate>
     </template>
     <div
-      v-if="landMemberInvitations && landMemberInvitations.member.length !== 0 && landId"
+      v-if="landMemberInvitations && landMemberInvitations.member.length !== 0 && landUuid"
       class="flex flex-col gap-4"
     >
       <DialogTeraLandMemberInvitationUpdate
         v-for="item in landMemberInvitations.member"
-        :key="item.id"
+        :key="item.uuid"
         :land-member-invitation="item"
-        :land-id="landId"
+        :land-uuid="landUuid"
       >
         <CardTeraLandMemberInvitation :land-member-invitation="item" />
       </DialogTeraLandMemberInvitationUpdate>
@@ -66,8 +66,8 @@
   >
     <template #subTitle>
       <DialogTeraLandRoleCreate
-        v-if="landId"
-        :land-id="landId"
+        v-if="landUuid"
+        :land-uuid="landUuid"
       >
         <Button
           variant="outline"
@@ -84,7 +84,7 @@
     >
       <DialogTeraLandRoleUpdate
         v-for="item in landRoles.member"
-        :key="item.id"
+        :key="item.uuid"
         :land-role="item"
       >
         <CardTeraLandRole :land-role="item" />
@@ -98,26 +98,26 @@ import { SectionSetting } from '@lychen/vue-components-app/section-setting';
 
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { messages, TRANSLATION_KEY } from './i18n';
-import { useLandRoleLabels } from '@lychen/vue-tera/composables/use-land-role-labels/useLandRoleLabels';
-import { useLandMemberInvitationLabels } from '@lychen/vue-tera/composables/use-land-member-invitation-labels/useLandMemberInvitationLabels';
+import { useLandRoleLabels } from '@lychen/vue-business-tera-core/land-role/i18n/useLandRoleLabels';
+import { useLandMemberInvitationLabels } from '@lychen/vue-business-tera-core/land-member-invitation/i18n/useLandMemberInvitationLabels';
 import { computed, inject } from 'vue';
 import { INJECTION_KEY_LAND } from '@/layouts/land-layout';
 import IconPlus from '@lychen/vue-icons/IconPlus.vue';
 import Button from '@lychen/vue-components-core/button/Button.vue';
-import CardTeraLandRole from '@lychen/vue-tera/components/land-role/card/CardTeraLandRole.vue';
-import DialogTeraLandRoleCreate from '@lychen/vue-tera/components/land-role/dialogs/create/DialogTeraLandRoleCreate.vue';
-import DialogTeraLandMemberInvitationCreate from '@lychen/vue-tera/components/land-member-invitation/dialogs/create/DialogTeraLandMemberInvitationCreate.vue';
-import DialogTeraLandRoleUpdate from '@lychen/vue-tera/components/land-role/dialogs/update/DialogTeraLandRoleUpdate.vue';
-import DialogTeraLandMemberInvitationUpdate from '@lychen/vue-tera/components/land-member-invitation/dialogs/update/DialogTeraLandMemberInvitationUpdate.vue';
-import CardTeraLandMember from '@lychen/vue-tera/components/land-member/card/CardTeraLandMember.vue';
-import DialogTeraLandMemberUpdate from '@lychen/vue-tera/components/land-member/dialogs/update/DialogTeraLandMemberUpdate.vue';
-import CardTeraLandMemberInvitation from '@lychen/vue-tera/components/land-member-invitation/card/CardTeraLandMemberInvitation.vue';
-import { useGetLandMembers } from '@lychen/vue-tera-api/endpoint/land-member/get-land-members';
-import { useGetLandMemberInvitations } from '@lychen/vue-tera-api/endpoint/land-member-invitation/get-land-member-invitations';
-import { useGetLandRoles } from '@lychen/vue-tera-api/endpoint/land-role/get-land-roles';
+import CardTeraLandRole from '@lychen/vue-business-tera-core/land-role/components/card/CardTeraLandRole.vue';
+import DialogTeraLandRoleCreate from '@lychen/vue-business-tera-core/land-role/components/dialogs/create/DialogTeraLandRoleCreate.vue';
+import DialogTeraLandMemberInvitationCreate from '@lychen/vue-business-tera-core/land-member-invitation/components/dialogs/create/DialogTeraLandMemberInvitationCreate.vue';
+import DialogTeraLandRoleUpdate from '@lychen/vue-business-tera-core/land-role/components/dialogs/update/DialogTeraLandRoleUpdate.vue';
+import DialogTeraLandMemberInvitationUpdate from '@lychen/vue-business-tera-core/land-member-invitation/components/dialogs/update/DialogTeraLandMemberInvitationUpdate.vue';
+import CardTeraLandMember from '@lychen/vue-business-tera-core/land-member/components/card/CardTeraLandMember.vue';
+import DialogTeraLandMemberUpdate from '@lychen/vue-business-tera-core/land-member/components/dialogs/update/DialogTeraLandMemberUpdate.vue';
+import CardTeraLandMemberInvitation from '@lychen/vue-business-tera-core/land-member-invitation/components/card/CardTeraLandMemberInvitation.vue';
+import { useGetLandMembers } from '@lychen/vue-business-tera-api/endpoints/land-member/get-land-members';
+import { useGetLandMemberInvitations } from '@lychen/vue-business-tera-api/endpoints/land-member-invitation/get-land-member-invitations';
+import { useGetLandRoles } from '@lychen/vue-business-tera-api/endpoints/land-role/get-land-roles';
 
 const land = inject(INJECTION_KEY_LAND);
-const landId = computed(() => land?.value?.id);
+const landUuid = computed(() => land?.value?.uuid);
 
 const { t } = useI18nExtended({
   messages,
@@ -131,7 +131,7 @@ const { t: tLandMemberInvitation } = useLandMemberInvitationLabels();
 
 // What the land's lists are filtered by, once it is known. They refetch on their own after a change
 // (the default onSuccess of the composables the dialogs use).
-const landFilter = computed(() => (landId.value ? { land: landId.value } : undefined));
+const landFilter = computed(() => (landUuid.value ? { land: landUuid.value } : undefined));
 
 const { data: landRoles } = useGetLandRoles(landFilter);
 const { data: landMemberInvitations } = useGetLandMemberInvitations(landFilter);

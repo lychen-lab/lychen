@@ -28,11 +28,15 @@ class ConsumptionMethodJsonldConsumptionMethodGet implements AdditionalPropertie
      */
     public \DateTime $createdAt;
     /**
-     * @var \DateTime|null
+     * @var \DateTime
      */
-    public ?\DateTime $updatedAt;
+    public \DateTime $updatedAt;
+    /**
+     * @var string
+     */
+    public string $uuid;
     public function definedProperties(): array
     {
-        return ['context' => '@context', 'id' => '@id', 'type' => '@type', 'code' => 'code', 'createdAt' => 'createdAt', 'updatedAt' => 'updatedAt'];
+        return ['context' => '@context', 'id' => '@id', 'type' => '@type', 'code' => 'code', 'createdAt' => 'createdAt', 'updatedAt' => 'updatedAt', 'uuid' => 'uuid'];
     }
 }

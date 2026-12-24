@@ -55,9 +55,23 @@ class CultivationJsonldCultivationPatchCultivationPatchOutputNormalizer implemen
             $object->type = $data['@type'];
             unset($data['@type']);
         }
-        foreach ($data as $key => $value_1) {
+        if (\array_key_exists('uuid', $data) && $data['uuid'] !== null) {
+            $value_1 = $data['uuid'];
+            if (is_string($data['uuid'])) {
+                $value_1 = $data['uuid'];
+            } elseif (is_null($data['uuid'])) {
+                $value_1 = $data['uuid'];
+            }
+            $object->uuid = $value_1;
+            unset($data['uuid']);
+        }
+        elseif (\array_key_exists('uuid', $data)) {
+            $object->uuid = null;
+            unset($data['uuid']);
+        }
+        foreach ($data as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_1;
+                $object[$key] = $value_2;
             }
         }
         return $object;
@@ -83,9 +97,18 @@ class CultivationJsonldCultivationPatchCultivationPatchOutputNormalizer implemen
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Lychen\FloraApiSdk\Generated\Model\CultivationJsonldCultivationPatchCultivationPatchOutput::class, 'type');
         }
         $dataArray['@type'] = $data->type;
-        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
+        if (array_key_exists('uuid', get_object_vars($data)) && null !== ($data->uuid ?? null)) {
+            $value_1 = $data->uuid;
+            if (is_string($data->uuid)) {
+                $value_1 = $data->uuid;
+            } elseif (is_null($data->uuid)) {
+                $value_1 = $data->uuid;
+            }
+            $dataArray['uuid'] = $value_1;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_1;
+                $dataArray[$key] = $value_2;
             }
         }
         return $dataArray;

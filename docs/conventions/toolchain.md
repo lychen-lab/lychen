@@ -30,5 +30,5 @@ in `yarn.config.cjs` with its advisory and when it goes: a same-major security f
 override scoped to its parent (`<parent>/<package>`) when it forces another major. The
 constraints also report a resolution that applies to nothing in `yarn.lock` and a catalog entry
 that no workspace uses: remove them. The Yarn workspaces are the listed depths only
-(`projects/*`, `projects/*/*`, `libs/*/*`, `libs/*/*/*`, `tools/*`, `.github/scripts`): a
-workspace elsewhere needs its glob.
+(`projects/*`, `projects/*/*`, `libs/*/*`, `libs/*/*/*`, `libs/*/*/*/*`, `tools/*`,
+`.github/scripts`): a workspace elsewhere needs its glob.

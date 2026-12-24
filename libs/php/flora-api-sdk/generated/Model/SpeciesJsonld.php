@@ -36,19 +36,15 @@ class SpeciesJsonld implements AdditionalPropertiesInterface
      */
     public \DateTime $createdAt;
     /**
-     * @var \DateTime|null
+     * @var \DateTime
      */
-    public ?\DateTime $updatedAt;
-    /**
-     * @var int
-     */
-    public int $id2;
+    public \DateTime $updatedAt;
     /**
      * @var string
      */
-    public string $ulid;
+    public string $uuid;
     public function definedProperties(): array
     {
-        return ['context' => '@context', 'id' => '@id', 'type' => '@type', 'code' => 'code', 'family' => 'family', 'plants' => 'plants', 'createdAt' => 'createdAt', 'updatedAt' => 'updatedAt', 'id2' => 'id', 'ulid' => 'ulid'];
+        return ['context' => '@context', 'id' => '@id', 'type' => '@type', 'code' => 'code', 'family' => 'family', 'plants' => 'plants', 'createdAt' => 'createdAt', 'updatedAt' => 'updatedAt', 'uuid' => 'uuid'];
     }
 }

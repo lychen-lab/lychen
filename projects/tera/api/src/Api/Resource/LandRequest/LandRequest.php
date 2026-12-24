@@ -18,7 +18,6 @@ use App\Api\Security\Subject;
 use App\Constant\GardeningLevel;
 use App\Constant\LandInteractionMode;
 use App\Constant\LandSharingCondition;
-use App\Constant\UuidRequirement;
 use App\Entity\LandRequest as LandRequestEntity;
 use App\Security\Voter\LandRequestVoter;
 use App\Workflow\LandRequest\LandRequestWorkflowPlace;
@@ -28,6 +27,7 @@ use Lychen\Api\Trait\CreatedAtProperty;
 use Lychen\Api\Trait\UpdatedAtProperty;
 use Lychen\Api\Trait\UuidIdentifierProperty;
 use Symfony\Component\ObjectMapper\Attribute\Map;
+use Symfony\Component\Routing\Requirement\Requirement;
 
 /**
  * A person looking for a land to garden. /api/land_requests lists the person's own (whatever
@@ -39,7 +39,7 @@ use Symfony\Component\ObjectMapper\Attribute\Map;
 )]
 // The requirement keeps /land_requests/public off this route.
 #[Get(
-    requirements: ['uuid' => UuidRequirement::PATTERN],
+    requirements: ['uuid' => Requirement::UUID_V7],
     security: "is_granted('".LandRequestVoter::GET."', ".Subject::ENTITY.')',
 )]
 #[GetCollection(

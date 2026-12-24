@@ -2,7 +2,7 @@ import {
   NOT_UNIQUE_CODE,
   readApiViolations,
 } from '@lychen/typescript-api-client/readApiViolations';
-import type { MushroomLogBatchItem } from '@lychen/vue-myko-api/composables/use-create-mushroom-log-batch/useCreateMushroomLogBatch';
+import type { MushroomLogBatchItem } from '@lychen/vue-business-myko-api/composables/use-create-mushroom-log-batch/useCreateMushroomLogBatch';
 
 /** Why a log of a batch failed, as the key of its message in the view's i18n. */
 const BATCH_FAILURE = {
@@ -27,7 +27,7 @@ export function batchFailure(item: MushroomLogBatchItem, error: unknown): BatchF
   const violations = readApiViolations(error);
   const detail = violations.map((violation) => violation.message).join(' ') || undefined;
 
-  if (item.mushroomLogId) {
+  if (item.mushroomLogUuid) {
     return { reason: BATCH_FAILURE.NotInoculated, detail };
   }
   if (violations.some((violation) => violation.code === NOT_UNIQUE_CODE)) {

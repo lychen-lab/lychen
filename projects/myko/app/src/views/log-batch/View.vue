@@ -96,12 +96,12 @@ import { Button } from '@lychen/vue-components-core/button';
 import { Progress } from '@lychen/vue-components-core/progress';
 import { Skeleton } from '@lychen/vue-components-core/skeleton';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import MushroomLogBatchForm from '@lychen/vue-myko/components/mushroom-log-batch-form/MushroomLogBatchForm.vue';
-import { useCreateMushroomLogBatch } from '@lychen/vue-myko-api/composables/use-create-mushroom-log-batch/useCreateMushroomLogBatch';
-import { useGetFungusSpecies } from '@lychen/vue-myko-api/endpoint/fungus-species/get-fungus-species';
-import { useGetStrains } from '@lychen/vue-myko-api/endpoint/strain/get-strains';
-import { useGetWoodSpecies } from '@lychen/vue-myko-api/endpoint/wood-species/get-wood-species';
-import { useGetZones } from '@lychen/vue-myko-api/endpoint/zone/get-zones';
+import MushroomLogBatchForm from '@lychen/vue-business-myko-core/mushroom-log/forms/batch/MushroomLogBatchForm.vue';
+import { useCreateMushroomLogBatch } from '@lychen/vue-business-myko-api/composables/use-create-mushroom-log-batch/useCreateMushroomLogBatch';
+import { useGetFungusSpecies } from '@lychen/vue-business-myko-api/endpoints/fungus-species/get-fungus-species';
+import { useGetStrains } from '@lychen/vue-business-myko-api/endpoints/strain/get-strains';
+import { useGetWoodSpecies } from '@lychen/vue-business-myko-api/endpoints/wood-species/get-wood-species';
+import { useGetZones } from '@lychen/vue-business-myko-api/endpoints/zone/get-zones';
 
 import { ROUTE_NAME } from '@/router/routeNames';
 
@@ -132,8 +132,7 @@ const strainOptions = computed(() => {
   const species = fungusSpecies.data.value.member;
   return strains.data.value.member.map((strain) => ({
     ...strain,
-    fungusSpecies:
-      species.find((item) => item.id === strain.fungusSpecies.id) ?? strain.fungusSpecies,
+    species: species.find((item) => item.uuid === strain.fungusSpecies),
   }));
 });
 
@@ -143,7 +142,7 @@ const results = computed(() => mutation.data.value);
 
 // A log whose inoculation failed exists: it counts here, and shows in the failures below.
 const created = computed(
-  () => results.value?.filter((result) => result.item.mushroomLogId).length ?? 0,
+  () => results.value?.filter((result) => result.item.mushroomLogUuid).length ?? 0,
 );
 
 const failures = computed(() =>

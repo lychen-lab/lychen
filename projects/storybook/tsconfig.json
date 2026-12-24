@@ -12,7 +12,7 @@
       "path": "../../libs/vue/components-core"
     },
     {
-      "path": "../../libs/vue/espace"
+      "path": "../../libs/vue/business/espace/core"
     },
     {
       "path": "../../libs/vue/i18n"

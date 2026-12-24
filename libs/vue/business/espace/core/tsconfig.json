@@ -1,0 +1,21 @@
+{
+  "extends": "../../../../../tsconfig.options.json",
+  "include": ["**/*"],
+  "references": [
+    {
+      "path": "../../../../typescript/utils"
+    },
+    {
+      "path": "../../../components-core"
+    },
+    {
+      "path": "../../../i18n"
+    },
+    {
+      "path": "../../../icons"
+    }
+  ],
+  "compilerOptions": {
+    "outDir": "../../../../../.moon/cache/types/libs/vue/business/espace/core"
+  }
+}

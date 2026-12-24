@@ -58,7 +58,7 @@
         <template v-if="landMemberInvitations">
           <CardTeraLandMemberInvitation
             v-for="landMemberInvitation in landMemberInvitations.member"
-            :key="landMemberInvitation.id"
+            :key="landMemberInvitation.uuid"
             :land-member-invitation="landMemberInvitation"
             :variant="VARIANT.ForUser"
             :hoverable="false"
@@ -68,15 +68,15 @@
         <template v-if="lands?.member">
           <RouterLink
             v-for="land in lands.member"
-            :key="land.id"
-            :to="{ name: RoutePageLandDashboard.name, params: { landUuid: land.id } }"
+            :key="land.uuid"
+            :to="{ name: RoutePageLandDashboard.name, params: { landUuid: land.uuid } }"
           >
             <CardTeraLand
               :name="land.name"
               :altitude="land.altitude"
               :surface="land.surface"
-              :number-of-area="land.landAreaIds.length"
-              :number-of-member="land.landMemberIds.length"
+              :number-of-area="land.landAreas?.length"
+              :number-of-member="land.landMembers?.length"
             />
           </RouterLink>
         </template>
@@ -87,21 +87,21 @@
 
 <script lang="ts" setup>
 import bannerImg from './assets/banner.webp';
-import CardTeraLand from '@lychen/vue-tera/components/land/card/CardTeraLand.vue';
+import CardTeraLand from '@lychen/vue-business-tera-core/land/components/card/CardTeraLand.vue';
 import { RoutePageLandDashboard } from '@/pages/land/dashboard';
 import Button from '@lychen/vue-components-core/button/Button.vue';
 import SectionWithTitle from '@lychen/vue-components-app/section-with-title/SectionWithTitle.vue';
 import { defineAsyncComponent } from 'vue';
-import DialogTeraLandCreate from '@lychen/vue-tera/components/land/dialogs/create/DialogTeraLandCreate.vue';
+import DialogTeraLandCreate from '@lychen/vue-business-tera-core/land/components/dialogs/create/DialogTeraLandCreate.vue';
 import BaseHeading from '@lychen/vue-components-app/base-heading/BaseHeading.vue';
 import { messages, TRANSLATION_KEY } from './i18n';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import { useGetLands } from '@lychen/vue-tera-api/endpoint/land/get-lands';
-import { useGetLandMemberInvitationsByEmail } from '@lychen/vue-tera-api/endpoint/land-member-invitation/get-land-member-invitations-by-email';
-import CardTeraLandMemberInvitation from '@lychen/vue-tera/components/land-member-invitation/card/CardTeraLandMemberInvitation.vue';
+import { useGetLands } from '@lychen/vue-business-tera-api/endpoints/land/get-lands';
+import { useGetLandMemberInvitationsByEmail } from '@lychen/vue-business-tera-api/endpoints/land-member-invitation/get-land-member-invitations-by-email';
+import CardTeraLandMemberInvitation from '@lychen/vue-business-tera-core/land-member-invitation/components/card/CardTeraLandMemberInvitation.vue';
 import { useZitadelAuth } from '@lychen/vue-zitadel/useZitadelAuth';
-import { VARIANT } from '@lychen/vue-tera/components/land-member-invitation/card';
-import { LAND_MEMBER_INVITATION_STATE } from '@lychen/typescript-front-model-business/land/LandMemberInvitation';
+import { VARIANT } from '@lychen/vue-business-tera-core/land-member-invitation/components/card';
+import { LAND_MEMBER_INVITATION_STATE } from '@lychen/vue-business-tera-core/land-member-invitation/immutable/landMemberInvitationState';
 import { RoutePageCoGardening } from '../co-gardening/dashboard';
 import IconPlus from '@lychen/vue-icons/IconPlus.vue';
 import IconSearch from '@lychen/vue-icons/IconSearch.vue';

@@ -56,7 +56,7 @@ export type ErrorJsonld = HydraItemBaseSchema & {
  */
 export type FungusSpeciesJsonld = HydraItemBaseSchema & {
     scientificName?: string | null;
-    uuid?: string | null;
+    uuid: string;
     code?: string | null;
 };
 

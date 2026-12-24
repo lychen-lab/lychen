@@ -101,20 +101,20 @@
           >
             <li
               v-for="harvest in harvests.data.value?.member"
-              :key="harvest.id"
+              :key="harvest.uuid"
             >
               <RouterLink
-                :to="{ name: ROUTE_NAME.LogDetail, params: { uuid: harvest.mushroomLog.id } }"
+                :to="{ name: ROUTE_NAME.LogDetail, params: { uuid: harvest.mushroomLog } }"
                 class="flex min-h-14 items-center justify-between gap-3 px-4 py-2"
               >
                 <span class="flex min-w-0 flex-col">
-                  <span class="truncate font-medium">{{ logLabel(harvest.mushroomLog.id) }}</span>
+                  <span class="truncate font-medium">{{ logLabel(harvest.mushroomLog) }}</span>
                   <span class="text-sm text-on-surface/70">{{
-                    d(harvest.harvestedAt, 'short')
+                    shortDate(harvest.harvestedAt && fromDayInputValue(harvest.harvestedAt))
                   }}</span>
                 </span>
                 <span class="shrink-0 font-medium">
-                  {{ formatHarvestWeight(harvest.weightGrams, locale) }}
+                  {{ formatHarvestWeight(harvest.weightGrams ?? 0, locale) }}
                 </span>
               </RouterLink>
             </li>
@@ -135,10 +135,10 @@
           >
             <li
               v-for="entry in journal.data.value?.member"
-              :key="entry.id"
+              :key="entry.uuid"
             >
               <RouterLink
-                :to="{ name: ROUTE_NAME.LogDetail, params: { uuid: entry.mushroomLog.id } }"
+                :to="{ name: ROUTE_NAME.LogDetail, params: { uuid: entry.mushroomLog } }"
                 class="flex min-h-14 items-center gap-3 px-4 py-2"
               >
                 <JournalEntryKindIcon
@@ -147,7 +147,7 @@
                 />
                 <span class="flex min-w-0 flex-col">
                   <span class="truncate">
-                    <span class="font-medium">{{ logLabel(entry.mushroomLog.id) }}</span>
+                    <span class="font-medium">{{ logLabel(entry.mushroomLog) }}</span>
                     · {{ journalEntryKindLabel(entry.kind) }}
                   </span>
                   <span
@@ -156,7 +156,7 @@
                   >
                     {{ entry.text }}
                   </span>
-                  <span class="text-sm text-on-surface/70">{{ d(entry.occurredAt, 'short') }}</span>
+                  <span class="text-sm text-on-surface/70">{{ shortDate(entry.occurredAt) }}</span>
                 </span>
               </RouterLink>
             </li>
@@ -172,16 +172,17 @@ import { computed } from 'vue';
 
 import { useTitle } from '@vueuse/core';
 
-import { HARVEST_STAT_GROUP_BY } from '@lychen/typescript-front-model-business/mushroom/HarvestStat';
+import { HARVEST_STAT_GROUP_BY } from '@lychen/vue-business-myko-core/harvest-stat/immutable/harvestStatGroupBy';
 import {
   JOURNAL_ENTRY_KIND,
   type JournalEntryKind,
-} from '@lychen/typescript-front-model-business/mushroom/JournalEntry';
+} from '@lychen/vue-business-myko-core/journal-entry/immutable/journalEntryKind';
 import {
   MUSHROOM_LOG_STATE,
   type MushroomLogState,
-} from '@lychen/typescript-front-model-business/mushroom/MushroomLog';
+} from '@lychen/vue-business-myko-core/mushroom-log/immutable/mushroomLogState';
 import { TITLE_TEMPLATE } from '@lychen/typescript-myko/constants/App';
+import { fromDayInputValue } from '@lychen/typescript-myko/form/dayInput';
 import { formatHarvestWeight } from '@lychen/typescript-myko/harvest/formatHarvestWeight';
 import {
   HARVEST_PERIOD,
@@ -190,13 +191,13 @@ import {
 import { Button } from '@lychen/vue-components-core/button';
 import { Skeleton } from '@lychen/vue-components-core/skeleton';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import JournalEntryKindIcon from '@lychen/vue-myko/components/journal-entry-kind-icon/JournalEntryKindIcon.vue';
-import { useMushroomLabels } from '@lychen/vue-myko/composables/use-mushroom-labels/useMushroomLabels';
-import { useGetHarvestStats } from '@lychen/vue-myko-api/endpoint/harvest-stat/get-harvest-stats';
-import { useGetHarvests } from '@lychen/vue-myko-api/endpoint/harvest/get-harvests';
-import { useGetJournalEntries } from '@lychen/vue-myko-api/endpoint/journal-entry/get-journal-entries';
-import { useGetMushroomLogs } from '@lychen/vue-myko-api/endpoint/mushroom-log/get-mushroom-logs';
-import { useGetZones } from '@lychen/vue-myko-api/endpoint/zone/get-zones';
+import JournalEntryKindIcon from '@lychen/vue-business-myko-core/journal-entry/components/kind-icon/JournalEntryKindIcon.vue';
+import { useMushroomLabels } from '@lychen/vue-business-myko-core/mushroom-log/i18n/useMushroomLabels';
+import { useGetHarvestStats } from '@lychen/vue-business-myko-api/endpoints/harvest-stat/get-harvest-stats';
+import { useGetHarvests } from '@lychen/vue-business-myko-api/endpoints/harvest/get-harvests';
+import { useGetJournalEntries } from '@lychen/vue-business-myko-api/endpoints/journal-entry/get-journal-entries';
+import { useGetMushroomLogs } from '@lychen/vue-business-myko-api/endpoints/mushroom-log/get-mushroom-logs';
+import { useGetZones } from '@lychen/vue-business-myko-api/endpoints/zone/get-zones';
 
 import { ROUTE_NAME } from '@/router/routeNames';
 
@@ -231,8 +232,12 @@ function countLogs(state: MushroomLogState): number {
   return logs.data.value?.member.filter((log) => log.state === state).length ?? 0;
 }
 
-function logLabel(id: string): string {
-  return logs.data.value?.member.find((log) => log.id === id)?.label ?? '';
+function shortDate(value: Date | string | null | undefined): string {
+  return value ? d(new Date(value), 'short') : '';
+}
+
+function logLabel(uuid?: string | null): string {
+  return logs.data.value?.member.find((log) => log.uuid === uuid)?.label ?? '';
 }
 
 // The season's harvests added up, by zone: the fewest groups.
@@ -241,7 +246,7 @@ const seasonStats = useGetHarvestStats(() => ({
   ...getHarvestPeriodRange(HARVEST_PERIOD.Season, new Date()),
 }));
 const seasonGrams = computed(() =>
-  (seasonStats.data.value ?? []).reduce((sum, group) => sum + group.totalGrams, 0),
+  (seasonStats.data.value?.member ?? []).reduce((sum, group) => sum + (group.totalGrams ?? 0), 0),
 );
 
 const harvests = useGetHarvests({ itemsPerPage: 5 });

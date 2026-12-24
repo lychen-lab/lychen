@@ -1,13 +1,22 @@
-import type { Land } from '@lychen/typescript-front-model-business/land/Land';
-import type { LandMember } from '@lychen/typescript-front-model-business/land/LandMember';
-import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 import type { InjectionKey, Ref } from 'vue';
 
-export const INJECTION_KEY_LAND: InjectionKey<Ref<WithRequired<Land, 'id' | 'name'> | undefined>> =
-  Symbol();
+/** What the pages of a land need of it. */
+interface LayoutLand {
+  uuid: string;
+  name?: string | null;
+  altitude?: number | null;
+  surface?: number | null;
+}
 
-export const INJECTION_KEY_LAND_MEMBER: InjectionKey<
-  Ref<WithRequired<LandMember, 'id' | 'owner' | 'permissions'> | undefined>
-> = Symbol();
+/** What they need of the user's membership of it. */
+interface LayoutLandMember {
+  uuid: string;
+  owner?: boolean | null;
+  permissions?: string[] | null;
+}
+
+export const INJECTION_KEY_LAND: InjectionKey<Ref<LayoutLand | undefined>> = Symbol();
+
+export const INJECTION_KEY_LAND_MEMBER: InjectionKey<Ref<LayoutLandMember | undefined>> = Symbol();
 
 export { default as LandLayout } from './LandLayout.vue';

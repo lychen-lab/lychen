@@ -1,7 +1,12 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { buttonByText, chooseOption, click, mountComponent } from '@lychen/vue-myko/testing/dom';
+import {
+  buttonByText,
+  chooseOption,
+  click,
+  mountComponent,
+} from '@lychen/vue-business-myko-core/testing/dom';
 
 import type { LogFilters } from './filters';
 import LogsFilterSheet from './LogsFilterSheet.vue';

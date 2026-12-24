@@ -20,7 +20,6 @@ use App\Api\Resource\LandMemberInvitation\Dto\LandMemberInvitationPost;
 use App\Api\Security\Subject;
 use App\Api\Transform\LandRoleNames;
 use App\Api\Transform\LandSummary;
-use App\Constant\UuidRequirement;
 use App\Entity\LandMemberInvitation as LandMemberInvitationEntity;
 use App\Filter\EmailFilter;
 use App\Filter\LandFilter;
@@ -34,6 +33,7 @@ use Lychen\Api\Trait\UuidIdentifierProperty;
 use Lychen\Api\Transform\RelationToUuid;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\ObjectMapper\Attribute\Map;
+use Symfony\Component\Routing\Requirement\Requirement;
 use Symfony\Component\Uid\Uuid;
 
 /**
@@ -46,7 +46,7 @@ use Symfony\Component\Uid\Uuid;
 )]
 #[Get(
     uriTemplate: '/land_member_invitations/{uuid}',
-    requirements: ['uuid' => UuidRequirement::PATTERN],
+    requirements: ['uuid' => Requirement::UUID_V7],
     priority: 10,
     security: "is_granted('".LandMemberInvitationVoter::GET."', ".Subject::ENTITY.')',
 )]

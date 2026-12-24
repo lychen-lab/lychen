@@ -1,6 +1,6 @@
 /**
  * The values of the browser's date fields (`<input type="date">` and `<input type="datetime-local">`)
- * and the `Date`s of the front's model. Both sides are in the person's local time zone: a harvest
+ * and the `Date`s of a form. Both sides are in the person's local time zone: a harvest
  * weighed at 23:30 belongs to that evening's day, whatever UTC says. A field's value is a plain
  * string without a zone, so it is read and written here, never through `toISOString()`.
  */

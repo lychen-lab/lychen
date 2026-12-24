@@ -12,10 +12,11 @@ use App\Repository\ExposureRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
-use Lychen\UtilModel\Abstract\AbstractIdOrmAndUlidApiIdentified;
+use Lychen\UtilModel\Abstract\AbstractIdOrmAndUuidApiIdentified;
 use Lychen\UtilModel\Trait\CreatedAtTrait;
 use Lychen\UtilModel\Trait\UpdatedAtTrait;
 use Symfony\Component\Serializer\Attribute\Groups;
+use Symfony\Component\Uid\Uuid;
 
 #[ORM\Entity(repositoryClass: ExposureRepository::class)]
 #[ApiResource]
@@ -32,7 +33,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
 #[GetCollection(
     normalizationContext: ['groups' => ['exposure:collection']],
 )]
-class Exposure extends AbstractIdOrmAndUlidApiIdentified
+class Exposure extends AbstractIdOrmAndUuidApiIdentified
 {
     use CreatedAtTrait;
     use UpdatedAtTrait;
@@ -51,6 +52,12 @@ class Exposure extends AbstractIdOrmAndUlidApiIdentified
     {
         parent::__construct();
         $this->cultivations = new ArrayCollection();
+    }
+
+    #[Groups(['exposure:get', 'exposure:collection', 'exposure:post:output', 'exposure:patch:output'])]
+    public function getUuid(): Uuid
+    {
+        return parent::getUuid();
     }
 
     public function getCode(): ?string

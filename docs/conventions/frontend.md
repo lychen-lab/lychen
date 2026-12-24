@@ -17,10 +17,10 @@
   - `api-sdk` [no rule]: the API SDKs, [TypeScript](api-sdks.md) and [PHP](php-api-sdks.md)
   - `api-client` [foundation, api-sdk]: `libs/typescript/api-client`, the SDKs' client, in a
     layer of its own because its tests run on espace's SDK (exception)
-  - `api-front` [foundation, api-client, api-sdk]: the API front libs (`libs/vue/<api>-api`, see
-    [their own page](api-front-libs.md)), no component
-  - `domain` [all of the above but `api-sdk`]: `libs/vue/<domain>` → Domain-specific components
-    (`tera`, `espace`, `myko`), typed on the front model's concepts
+  - `api-front` [foundation, api-client, api-sdk]: the API front libs
+    (`libs/vue/business/<api>/api`, see [their own page](api-front-libs.md)), no component
+  - `domain` [all of the above but `api-sdk`]: `libs/vue/business/<domain>/core` →
+    Domain-specific components (`tera`, `espace`, `myko`), each declaring the data it needs
   - No tag, so no tagged library may depend on them: `libs/vite/*`, `libs/assets/*`,
     `api-sdk-config`
 - **Headless components** via Reka UI, styled with Tailwind CSS v4
@@ -41,12 +41,13 @@
   strings sit in an `i18n/` folder next to it (`fr-FR.ts`, `en-US.ts`, and an `index.ts` giving
   `messages` and `TRANSLATION_KEY`). The labels of a domain's entities and codes (properties,
   states, kinds, permissions, the messages of its actions…), which several screens need, live in
-  that domain's vue lib, one composable per family: `libs/vue/<domain>/composables/use-<x>-labels/`.
-  A new one gives a typed function per code, which returns an empty string for a value the front
+  that domain's core, in the `i18n/` of their entity
+  (`libs/vue/business/<domain>/core/<entity>/i18n/`), one composable per family. A new one gives a
+  typed function per code, which returns an empty string for a value the front
   does not know (undefined), as myko's `useMushroomLabels` does (`mushroomLogStateLabel(state?)`);
   tera's (`useLandLabels`…) still return the prefixed `t`. Espace's labels still sit in its app's
-  `src/i18n/`: its domain lib (`libs/vue/espace`) holds no label composable yet. Every `en-US.ts`
-  is typed from the French map next to it (`import type frFr from './fr-FR'`,
+  `src/i18n/`: its core (`libs/vue/business/espace/core`) holds no label composable yet. Every
+  `en-US.ts` is typed from the French map next to it (`import type frFr from './fr-FR'`,
   `export default { … } satisfies typeof frFr`), so a missing or extra key fails the typecheck. A
   new map is `.ts`: the older JSON maps cannot carry the type, so the `locale-parity` workspace
   check, which requires it, compares their keys instead

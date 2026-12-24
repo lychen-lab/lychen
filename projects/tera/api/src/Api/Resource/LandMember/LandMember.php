@@ -13,7 +13,6 @@ use App\Api\Resource\LandMember\Dto\LandMemberPatch;
 use App\Api\Security\Subject;
 use App\Api\Transform\LandRoleNames;
 use App\Api\Transform\PersonName;
-use App\Constant\UuidRequirement;
 use App\Entity\LandMember as LandMemberEntity;
 use App\Filter\LandFilter;
 use App\Provider\LandMembersMeProvider;
@@ -21,6 +20,7 @@ use App\Security\Voter\LandMemberVoter;
 use Lychen\Api\Trait\UuidIdentifierProperty;
 use Lychen\Api\Transform\RelationToUuid;
 use Symfony\Component\ObjectMapper\Attribute\Map;
+use Symfony\Component\Routing\Requirement\Requirement;
 use Symfony\Component\Uid\Uuid;
 
 /**
@@ -35,7 +35,7 @@ use Symfony\Component\Uid\Uuid;
 )]
 #[Get(
     uriTemplate: '/land_members/{uuid}',
-    requirements: ['uuid' => UuidRequirement::PATTERN],
+    requirements: ['uuid' => Requirement::UUID_V7],
     security: "is_granted('".LandMemberVoter::GET."', ".Subject::ENTITY.')',
 )]
 #[GetCollection(

@@ -1,0 +1,21 @@
+{
+  "extends": "../../../../../tsconfig.options.json",
+  "include": ["**/*"],
+  "references": [
+    {
+      "path": "../../../../typescript/api-client"
+    },
+    {
+      "path": "../../../../typescript/myko-api-sdk"
+    },
+    {
+      "path": "../../../../typescript/myko"
+    },
+    {
+      "path": "../../../api-query"
+    }
+  ],
+  "compilerOptions": {
+    "outDir": "../../../../../.moon/cache/types/libs/vue/business/myko/api"
+  }
+}

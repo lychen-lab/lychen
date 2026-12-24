@@ -148,26 +148,26 @@ one class of its own.
 
 ## 7. Its front lib
 
-`libs/vue/<domain>-api`, when the first frontend needs it: `moon generate vue-lib`, with the name
-`<domain>-api`, the layer `api-front` and no text. [The norm](conventions/api-front-libs.md) gives
-its content; copy `libs/vue/flora-api` for the shape:
+`libs/vue/business/<domain>/api`, when the first frontend needs it: copy `libs/vue/business/flora/api`
+(`moon generate vue-lib` only writes to `libs/vue/<name>`) and rename it, moon id
+`vue-business-<domain>-api`, package `@lychen/vue-business-<domain>-api`.
+[The norm](conventions/api-front-libs.md) gives its content:
 
 - `moon.yml` `dependsOn` and `package.json` `dependencies`, the same list: `typescript-api-client`,
-  `typescript-api-mapping`, `typescript-<domain>-api-sdk`, `typescript-front-model-business` and
-  `vue-api-query`, plus `typescript-<domain>` if it uses it. `@tanstack/vue-query` and `vue` as
-  `catalog:`.
-- `package.json` `exports`: `"./endpoint/*": "./endpoint/*/index.ts"`, and never the client.
+  `typescript-<domain>-api-sdk` and `vue-api-query`, plus `typescript-<domain>` if it uses it.
+  `@tanstack/vue-query` and `vue` as `catalog:`.
+- `package.json` `exports`: `"./endpoints/*": "./endpoints/*/index.ts"`, and never the client.
 - `env.d.ts`: `VITE_<DOMAIN>_API_URL`, the only variable it reads.
 - `client/use<Domain>Api.ts`: the SDK on `createApiClient`, with `configuredBearerToken`.
-- `endpoint/<resource>/`: `queryKeys.ts` and one folder per endpoint.
+- `endpoints/<resource>/`: `queryKeys.ts` and one folder per endpoint.
 
-The front's concepts go in `libs/typescript/front-model-business/`. The frontend that uses the lib
-sets `VITE_<DOMAIN>_API_URL` in its `.env` (a `${<DOMAIN>_API_URL}` placeholder) and its
+The components declare the data they need themselves: there is no central model. The frontend that
+uses the lib sets `VITE_<DOMAIN>_API_URL` in its `.env` (a `${<DOMAIN>_API_URL}` placeholder) and its
 `src/vite-env.d.ts`, and gives its token in `main.ts` (`configureApiClients`). ESLint's boundary
 (`eslint.config.js`) covers every front lib and SDK by its name.
 
-A new domain's libraries (`libs/typescript/<domain>`, `libs/vue/<domain>`, `libs/assets/<domain>`)
-come with its app, and start from its alias in the catalog:
+A new domain's libraries (`libs/typescript/<domain>`, `libs/vue/business/<domain>/core`,
+`libs/assets/<domain>`) come with its app, and start from its alias in the catalog:
 [CONTRIBUTING.md](../CONTRIBUTING.md#-creating-a-new-library).
 
 ## 8. Deploy it

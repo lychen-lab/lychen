@@ -94,7 +94,7 @@
       <Skeleton class="h-16" />
     </div>
     <p
-      v-else-if="stats.data.value.length === 0"
+      v-else-if="stats.data.value.member.length === 0"
       class="text-on-surface/70"
     >
       {{ t('empty') }}
@@ -109,7 +109,7 @@
       <ul class="flex flex-col divide-y divide-current/10 rounded-xl bg-surface-container">
         <li
           v-for="(row, index) in rows"
-          :key="row.id ?? index"
+          :key="row.key ?? index"
           class="flex flex-col gap-2 px-4 py-3"
         >
           <div class="flex items-baseline justify-between gap-3">
@@ -138,7 +138,7 @@ import { useRoute, useRouter } from 'vue-router';
 
 import { useTitle } from '@vueuse/core';
 
-import { HARVEST_STAT_GROUP_BY } from '@lychen/typescript-front-model-business/mushroom/HarvestStat';
+import { HARVEST_STAT_GROUP_BY } from '@lychen/vue-business-myko-core/harvest-stat/immutable/harvestStatGroupBy';
 import { TITLE_TEMPLATE } from '@lychen/typescript-myko/constants/App';
 import { formatHarvestWeight } from '@lychen/typescript-myko/harvest/formatHarvestWeight';
 import {
@@ -157,9 +157,9 @@ import {
 } from '@lychen/vue-components-core/select';
 import { Skeleton } from '@lychen/vue-components-core/skeleton';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import { useHarvestStatLabels } from '@lychen/vue-myko/composables/use-harvest-stat-labels/useHarvestStatLabels';
-import { useSpeciesLabels } from '@lychen/vue-myko/composables/use-species-labels/useSpeciesLabels';
-import { useGetHarvestStats } from '@lychen/vue-myko-api/endpoint/harvest-stat/get-harvest-stats';
+import { useHarvestStatLabels } from '@lychen/vue-business-myko-core/harvest-stat/i18n/useHarvestStatLabels';
+import { useSpeciesLabels } from '@lychen/vue-business-myko-core/species/i18n/useSpeciesLabels';
+import { useGetHarvestStats } from '@lychen/vue-business-myko-api/endpoints/harvest-stat/get-harvest-stats';
 
 import { formatMonth } from './formatMonth';
 import { readStatsFilters } from './filters';
@@ -195,7 +195,7 @@ const stats = useGetHarvestStats(() => ({
 
 // What the API calls a group: a species is its code (translated here), a month is `2026-03`, and
 // the harvests of logs with no strain or no wood have no name at all.
-function groupLabel(label: string | undefined): string {
+function groupLabel(label: string | null | undefined): string {
   if (!label) {
     return t('unknown');
   }
@@ -214,7 +214,11 @@ function groupLabel(label: string | undefined): string {
 
 // The API sorts them: the heaviest first, the months in calendar order.
 const rows = computed(() => {
-  const groups = stats.data.value ?? [];
+  const groups = (stats.data.value?.member ?? []).map((group) => ({
+    ...group,
+    totalGrams: group.totalGrams ?? 0,
+    harvestCount: group.harvestCount ?? 0,
+  }));
   const heaviest = Math.max(...groups.map((group) => group.totalGrams));
 
   return groups.map((group) => ({

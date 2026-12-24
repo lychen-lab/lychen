@@ -1,0 +1,14 @@
+dependsOn:
+  - typescript-utils
+  - vue-components-core
+  - vue-i18n
+  - vue-icons
+id: vue-business-espace-core
+language: typescript
+layer: library
+project:
+  description: "Espace's domain components: the land proposal and land request cards"
+# Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
+stack: frontend
+tags:
+  - domain

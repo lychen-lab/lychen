@@ -13,10 +13,11 @@ use App\Constant\Month;
 use App\Repository\CultivationRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
-use Lychen\UtilModel\Abstract\AbstractIdOrmAndUlidApiIdentified;
+use Lychen\UtilModel\Abstract\AbstractIdOrmAndUuidApiIdentified;
 use Lychen\UtilModel\Trait\CreatedAtTrait;
 use Lychen\UtilModel\Trait\UpdatedAtTrait;
 use Symfony\Component\Serializer\Attribute\Groups;
+use Symfony\Component\Uid\Uuid;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: CultivationRepository::class)]
@@ -34,7 +35,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[GetCollection(
     normalizationContext: ['groups' => ['cultivation:collection']],
 )]
-class Cultivation extends AbstractIdOrmAndUlidApiIdentified
+class Cultivation extends AbstractIdOrmAndUuidApiIdentified
 {
     use CreatedAtTrait;
     use UpdatedAtTrait;
@@ -121,6 +122,12 @@ class Cultivation extends AbstractIdOrmAndUlidApiIdentified
         description: 'An integer indicating the maximal number of days to germination',
     )]
     private ?int $maximalDaysToGermination = null;
+
+    #[Groups(['cultivation:get', 'cultivation:collection', 'cultivation:post:output', 'cultivation:patch:output'])]
+    public function getUuid(): Uuid
+    {
+        return parent::getUuid();
+    }
 
     public function getSowingMinimalTemperature(): ?int
     {

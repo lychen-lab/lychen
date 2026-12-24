@@ -1,0 +1,16 @@
+{
+  "name": "@lychen/vue-business-espace-api",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./endpoints/*": "./endpoints/*/index.ts",
+    "./mercure/*": "./mercure/*.ts"
+  },
+  "dependencies": {
+    "@lychen/typescript-api-client": "workspace:*",
+    "@lychen/typescript-espace-api-sdk": "workspace:*",
+    "@lychen/vue-api-query": "workspace:*",
+    "@tanstack/vue-query": "catalog:",
+    "vue": "catalog:"
+  }
+}

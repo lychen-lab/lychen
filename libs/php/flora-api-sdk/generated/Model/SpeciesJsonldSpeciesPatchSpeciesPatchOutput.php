@@ -19,8 +19,12 @@ class SpeciesJsonldSpeciesPatchSpeciesPatchOutput implements AdditionalPropertie
      * @var string
      */
     public string $type;
+    /**
+     * @var string
+     */
+    public string $uuid;
     public function definedProperties(): array
     {
-        return ['context' => '@context', 'id' => '@id', 'type' => '@type'];
+        return ['context' => '@context', 'id' => '@id', 'type' => '@type', 'uuid' => 'uuid'];
     }
 }

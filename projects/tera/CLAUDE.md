@@ -24,15 +24,15 @@ main agricultural platform (lands, their members and tasks, seed stocks, harvest
 | Website (Vite-SSG), parked: not deployed                | `projects/tera/website`                                 | `tera-website`                                       |
 | End-to-end tests (Playwright, real Zitadel, local only) | `projects/tera/tests-e2e`                               | `tera-tests-e2e`                                     |
 | API SDKs (generated)                                    | `libs/typescript/tera-api-sdk`, `libs/php/tera-api-sdk` | `typescript-tera-api-sdk`, `lychen-php-tera-api-sdk` |
-| API front lib (endpoint composables)                    | `libs/vue/tera-api`                                     | `vue-tera-api`                                       |
-| Domain components and the labels of tera's codes        | `libs/vue/tera`                                         | `vue-tera`                                           |
+| API front lib (endpoint composables)                    | `libs/vue/business/tera/api`                            | `vue-business-tera-api`                              |
+| Domain components and the labels of tera's codes        | `libs/vue/business/tera/core`                           | `vue-business-tera-core`                             |
 | Constants                                               | `libs/typescript/tera`                                  | `typescript-tera`                                    |
 | Brand assets                                            | `libs/assets/tera`                                      | `assets-tera`                                        |
 
 - tera-api calls flora-api through flora's PHP SDK, wrapped in `Service/Flora/FloraPlantClient`.
   Its fixtures refer to flora's plants by the frozen ids of `libs/php/fixtures`.
 - tera's components and pages know no API: they use the endpoint composables of
-  `libs/vue/tera-api` and the concepts of `libs/typescript/front-model-business`.
+  `libs/vue/business/tera/api`, and each declares the data it needs.
 - Its local ports are in the registry,
   [`docs/getting-started.md`](../../docs/getting-started.md#local-ports).
 - Its E2E suite needs a running stack: `moon run tera-api:dev`, then `moon run tera-app:dev`.

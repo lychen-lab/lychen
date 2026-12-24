@@ -33,7 +33,7 @@
             <h1 class="truncate font-lexend text-2xl font-bold">{{ log.data.value.label }}</h1>
             <MushroomLogStateBadge :state="log.data.value.state" />
           </div>
-          <RouterLink :to="{ name: ROUTE_NAME.LogEdit, params: { uuid: log.data.value.id } }">
+          <RouterLink :to="{ name: ROUTE_NAME.LogEdit, params: { uuid: log.data.value.uuid } }">
             <Button
               variant="outline"
               size="sm"
@@ -55,12 +55,12 @@
         <div class="flex flex-col rounded-xl bg-surface-container px-4 py-3">
           <dt class="text-sm text-on-surface/70">{{ t('total_harvested') }}</dt>
           <dd class="font-lexend text-xl font-bold">
-            {{ formatHarvestWeight(log.data.value.totalHarvestedGrams, locale) }}
+            {{ formatHarvestWeight(log.data.value.totalHarvestedGrams ?? 0, locale) }}
           </dd>
         </div>
         <div class="flex flex-col rounded-xl bg-surface-container px-4 py-3">
           <dt class="text-sm text-on-surface/70">{{ t('harvest_count') }}</dt>
-          <dd class="font-lexend text-xl font-bold">{{ n(log.data.value.harvestCount) }}</dd>
+          <dd class="font-lexend text-xl font-bold">{{ n(log.data.value.harvestCount ?? 0) }}</dd>
         </div>
       </dl>
 
@@ -83,7 +83,7 @@
         v-if="qrOrigin"
         class="size-40 self-center rounded-lg bg-white text-black"
         :app-origin="qrOrigin"
-        :log-uuid="log.data.value.id"
+        :log-uuid="log.data.value.uuid"
         :title="t('qr_title', { label: log.data.value.label })"
       />
 
@@ -125,19 +125,20 @@ import { useRoute } from 'vue-router';
 import { useTitle } from '@vueuse/core';
 
 import { TITLE_TEMPLATE } from '@lychen/typescript-myko/constants/App';
+import { fromDayInputValue } from '@lychen/typescript-myko/form/dayInput';
 import { formatHarvestWeight } from '@lychen/typescript-myko/harvest/formatHarvestWeight';
 import { Button } from '@lychen/vue-components-core/button';
 import { Skeleton } from '@lychen/vue-components-core/skeleton';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import MushroomLogQrCode from '@lychen/vue-myko/components/mushroom-log-qr-code/MushroomLogQrCode.vue';
-import MushroomLogStateBadge from '@lychen/vue-myko/components/mushroom-log-state-badge/MushroomLogStateBadge.vue';
-import { useSpeciesLabels } from '@lychen/vue-myko/composables/use-species-labels/useSpeciesLabels';
-import { useMushroomLogTimeline } from '@lychen/vue-myko-api/composables/use-mushroom-log-timeline/useMushroomLogTimeline';
-import { useGetFungusSpecies } from '@lychen/vue-myko-api/endpoint/fungus-species/get-fungus-species';
-import { useGetMushroomLog } from '@lychen/vue-myko-api/endpoint/mushroom-log/get-mushroom-log';
-import { useGetStrains } from '@lychen/vue-myko-api/endpoint/strain/get-strains';
-import { useGetWoodSpecies } from '@lychen/vue-myko-api/endpoint/wood-species/get-wood-species';
-import { useGetZones } from '@lychen/vue-myko-api/endpoint/zone/get-zones';
+import MushroomLogQrCode from '@lychen/vue-business-myko-core/mushroom-log/components/qr-code/MushroomLogQrCode.vue';
+import MushroomLogStateBadge from '@lychen/vue-business-myko-core/mushroom-log/components/state/MushroomLogStateBadge.vue';
+import { useSpeciesLabels } from '@lychen/vue-business-myko-core/species/i18n/useSpeciesLabels';
+import { useMushroomLogTimeline } from '@lychen/vue-business-myko-api/composables/use-mushroom-log-timeline/useMushroomLogTimeline';
+import { useGetFungusSpecies } from '@lychen/vue-business-myko-api/endpoints/fungus-species/get-fungus-species';
+import { useGetMushroomLog } from '@lychen/vue-business-myko-api/endpoints/mushroom-log/get-mushroom-log';
+import { useGetStrains } from '@lychen/vue-business-myko-api/endpoints/strain/get-strains';
+import { useGetWoodSpecies } from '@lychen/vue-business-myko-api/endpoints/wood-species/get-wood-species';
+import { useGetZones } from '@lychen/vue-business-myko-api/endpoints/zone/get-zones';
 
 import { getMushroomLogQrOrigin } from '@/config/mushroomLogQrOrigin';
 import { ROUTE_NAME } from '@/router/routeNames';
@@ -193,15 +194,15 @@ const header = computed(() => {
   ) {
     return undefined;
   }
-  const { zone, woodSpecies: wood, inoculation } = log.data.value;
-  const strain = strains.data.value.member.find((item) => item.id === inoculation?.strain.id);
+  const { zone, woodSpecies: wood, strain: strainUuid } = log.data.value;
+  const strain = strains.data.value.member.find((item) => item.uuid === strainUuid);
   const fungus = fungusSpecies.data.value.member.find(
-    (item) => item.id === strain?.fungusSpecies.id,
+    (item) => item.uuid === strain?.fungusSpecies,
   );
 
   return [
-    zones.data.value.member.find((item) => item.id === zone.id)?.name,
-    wood && woodSpeciesLabel(woodSpecies.data.value.member.find((item) => item.id === wood.id)),
+    zones.data.value.member.find((item) => item.uuid === zone)?.name,
+    wood && woodSpeciesLabel(woodSpecies.data.value.member.find((item) => item.uuid === wood)),
     strain && [fungusSpeciesLabel(fungus), strain.name].filter(Boolean).join(' '),
   ]
     .filter(Boolean)
@@ -215,8 +216,10 @@ const infos = computed(() => {
     return [];
   }
 
+  const cutAt = current.cutAt ? fromDayInputValue(current.cutAt) : undefined;
+
   return [
-    { label: t('cut_at'), value: current.cutAt && d(current.cutAt, 'short') },
+    { label: t('cut_at'), value: cutAt && d(cutAt, 'short') },
     {
       label: t('diameter'),
       value: current.diameterCm && t('centimetres', { value: n(current.diameterCm) }),

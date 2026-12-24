@@ -12,10 +12,11 @@ use App\Repository\PartRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
-use Lychen\UtilModel\Abstract\AbstractIdOrmAndUlidApiIdentified;
+use Lychen\UtilModel\Abstract\AbstractIdOrmAndUuidApiIdentified;
 use Lychen\UtilModel\Trait\CreatedAtTrait;
 use Lychen\UtilModel\Trait\UpdatedAtTrait;
 use Symfony\Component\Serializer\Attribute\Groups;
+use Symfony\Component\Uid\Uuid;
 
 #[ORM\Entity(repositoryClass: PartRepository::class)]
 #[ApiResource]
@@ -32,7 +33,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
 #[GetCollection(
     normalizationContext: ['groups' => ['part:collection']],
 )]
-class Part extends AbstractIdOrmAndUlidApiIdentified
+class Part extends AbstractIdOrmAndUuidApiIdentified
 {
     use CreatedAtTrait;
     use UpdatedAtTrait;
@@ -51,6 +52,12 @@ class Part extends AbstractIdOrmAndUlidApiIdentified
     {
         parent::__construct();
         $this->plantParts = new ArrayCollection();
+    }
+
+    #[Groups(['part:get', 'part:collection', 'part:post:output', 'part:patch:output'])]
+    public function getUuid(): Uuid
+    {
+        return parent::getUuid();
     }
 
     public function getCode(): ?string

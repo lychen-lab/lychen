@@ -127,7 +127,7 @@ export type ErrorJsonld = HydraItemBaseSchema & {
  */
 export type FungusSpeciesJsonld = HydraItemBaseSchema & {
     scientificName?: string | null;
-    uuid?: string | null;
+    uuid: string;
     code?: string | null;
 };
 
@@ -179,7 +179,7 @@ export type HarvestJsonld = HydraItemBaseSchema & {
     harvestedAt?: string | null;
     weightGrams?: number | null;
     notes?: string | null;
-    uuid?: string | null;
+    uuid: string;
     createdAt?: string | null;
     updatedAt?: string | null;
 };
@@ -300,7 +300,7 @@ export type InoculationJsonld = HydraItemBaseSchema & {
     method?: string | null;
     quantity?: number | null;
     notes?: string | null;
-    uuid?: string | null;
+    uuid: string;
     createdAt?: string | null;
     updatedAt?: string | null;
 };
@@ -356,7 +356,7 @@ export type JournalEntryJsonld = HydraItemBaseSchema & {
     occurredAt?: string | null;
     kind?: string | null;
     text?: string | null;
-    uuid?: string | null;
+    uuid: string;
     createdAt?: string | null;
     updatedAt?: string | null;
 };
@@ -461,7 +461,7 @@ export type MushroomLogJsonld = HydraItemBaseSchema & {
      * The number of the log's harvests. Read-only.
      */
     harvestCount?: number;
-    uuid?: string | null;
+    uuid: string;
     createdAt?: string | null;
     updatedAt?: string | null;
 };
@@ -512,7 +512,7 @@ export type StrainJsonld = HydraItemBaseSchema & {
      * ManyToOne: the uuid of the strain's fungus species.
      */
     fungusSpecies?: string | null;
-    uuid?: string | null;
+    uuid: string;
     createdAt?: string | null;
     updatedAt?: string | null;
 };
@@ -522,7 +522,7 @@ export type StrainJsonld = HydraItemBaseSchema & {
  */
 export type WoodSpeciesJsonld = HydraItemBaseSchema & {
     scientificName?: string | null;
-    uuid?: string | null;
+    uuid: string;
     code?: string | null;
 };
 
@@ -560,7 +560,7 @@ export type ZoneZonePost = {
 export type ZoneJsonld = HydraItemBaseSchema & {
     name?: string | null;
     description?: string | null;
-    uuid?: string | null;
+    uuid: string;
     createdAt?: string | null;
     updatedAt?: string | null;
 };

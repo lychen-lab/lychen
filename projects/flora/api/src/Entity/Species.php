@@ -12,10 +12,11 @@ use App\Repository\SpeciesRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
-use Lychen\UtilModel\Abstract\AbstractIdOrmAndUlidApiIdentified;
+use Lychen\UtilModel\Abstract\AbstractIdOrmAndUuidApiIdentified;
 use Lychen\UtilModel\Trait\CreatedAtTrait;
 use Lychen\UtilModel\Trait\UpdatedAtTrait;
 use Symfony\Component\Serializer\Attribute\Groups;
+use Symfony\Component\Uid\Uuid;
 
 #[ORM\Entity(repositoryClass: SpeciesRepository::class)]
 #[ApiResource]
@@ -32,7 +33,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
 #[GetCollection(
     normalizationContext: ['groups' => ['species:collection']],
 )]
-class Species extends AbstractIdOrmAndUlidApiIdentified
+class Species extends AbstractIdOrmAndUuidApiIdentified
 {
     use CreatedAtTrait;
     use UpdatedAtTrait;
@@ -55,6 +56,12 @@ class Species extends AbstractIdOrmAndUlidApiIdentified
     {
         parent::__construct();
         $this->plants = new ArrayCollection();
+    }
+
+    #[Groups(['species:get', 'species:collection', 'species:post:output', 'species:patch:output'])]
+    public function getUuid(): Uuid
+    {
+        return parent::getUuid();
     }
 
     public function getCode(): ?string

@@ -24,13 +24,9 @@ and flora-api (`libs/php/api/README.md`); this file only says where tera differs
 
 ## Identifiers: uuid v7
 
-Rows are identified by a uuid (`AbstractIdOrmAndUuidApiIdentified`), new ones by a uuid v7.
-They used to be identified by a ULID: `Version20261129120000` renamed each `ulid` column to
-`uuid`. Both were stored in a native PostgreSQL UUID column, so every row kept its 128 bits;
-the API gives them in RFC 4122 form. A row created before has any version and variant digits,
-which Symfony's `Requirement::UUID` refuses: a route whose `{uuid}` needs a requirement (to keep
-a literal path such as `/land_members/me` or `/land_requests/public` off it) uses
-`App\Constant\UuidRequirement::PATTERN`.
+Rows are identified by a uuid v7 (`AbstractIdOrmAndUuidApiIdentified`), which the API gives in
+RFC 4122 form. A route whose `{uuid}` needs a requirement (to keep a literal path such as
+`/land_members/me` or `/land_requests/public` off it) uses Symfony's `Requirement::UUID_V7`.
 
 A plant of Flora's catalogue (`LandHarvestEntry::$plantId`, `/api/plants/{uuid}`) is named by
 Flora's identifier, in the same RFC 4122 form.

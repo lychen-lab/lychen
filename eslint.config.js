@@ -13,13 +13,13 @@ import tailwind from 'eslint-plugin-tailwindcss';
 import path from 'node:path';
 
 // The API front-lib boundary (docs/conventions/api-front-libs.md): an API's SDK and its client
-// belong to its front lib, libs/vue/<api>-api; everything else imports an endpoint composable from
+// belong to its front lib, libs/vue/business/<domain>/api; everything else imports an endpoint composable from
 // its folder. Each front lib's package.json `exports` makes Vite, vue-tsc and Vitest refuse any
 // other path into it, but eslint-plugin-import ignores `exports`, so ESLint names them here.
 const SDK_MESSAGE =
-  "Only libs/vue/<api>-api uses an API's SDK: import an endpoint composable from it (docs/conventions/api-front-libs.md).";
+  "Only libs/vue/business/<domain>/api uses an API's SDK: import an endpoint composable from it (docs/conventions/api-front-libs.md).";
 const CLIENT_MESSAGE =
-  "An API's client is its front lib's own: import an endpoint composable from @lychen/vue-<api>-api/endpoint/<resource>/<endpoint>.";
+  "An API's client is its front lib's own: import an endpoint composable from @lychen/vue-business-<domain>-api/endpoints/<resource>/<endpoint>.";
 const API_BOUNDARY = {
   patterns: [
     {
@@ -27,7 +27,7 @@ const API_BOUNDARY = {
       message: SDK_MESSAGE,
     },
     {
-      group: ['@lychen/vue-*-api/client', '@lychen/vue-*-api/client/**'],
+      group: ['@lychen/vue-business-*-api/client', '@lychen/vue-business-*-api/client/**'],
       message: CLIENT_MESSAGE,
     },
   ],
@@ -40,7 +40,7 @@ const API_BOUNDARY_DYNAMIC = [
     message: SDK_MESSAGE,
   },
   {
-    selector: String.raw`ImportExpression[source.value=/^@lychen\u002Fvue-[a-z0-9-]+-api\u002Fclient(\u002F|$)/]`,
+    selector: String.raw`ImportExpression[source.value=/^@lychen\u002Fvue-business-[a-z0-9-]+-api\u002Fclient(\u002F|$)/]`,
     message: CLIENT_MESSAGE,
   },
 ];
@@ -168,7 +168,7 @@ export default defineConfig([
     // The boundary itself: each API's front lib and SDK, and createApiClient's tests, which run
     // it against a generated client.
     files: [
-      'libs/vue/*-api/**',
+      'libs/vue/business/*/api/**',
       'libs/typescript/*-api-sdk/**',
       'libs/typescript/api-client/**/*.test.ts',
     ],

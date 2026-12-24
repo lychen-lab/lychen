@@ -15,8 +15,8 @@ import { BaseHeading } from '@lychen/vue-components-app/base-heading';
 
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { messages, TRANSLATION_KEY } from './i18n';
-import GridTeraLandProposal from '@lychen/vue-tera/components/land-proposal/grid/GridTeraLandProposal.vue';
-import { useGetPublicLandProposals } from '@lychen/vue-tera-api/endpoint/land-proposal/get-public-land-proposals';
+import GridTeraLandProposal from '@lychen/vue-business-tera-core/land-proposal/components/grid/GridTeraLandProposal.vue';
+import { useGetPublicLandProposals } from '@lychen/vue-business-tera-api/endpoints/land-proposal/get-public-land-proposals';
 
 const { t } = useI18nExtended({
   messages,
