@@ -23,6 +23,14 @@ export function isDeletion(update: MercureUpdate): boolean {
 }
 
 /**
+ * The uuid of the resource an update is about: the end of its `@id`, the one thing a
+ * deletion carries too.
+ */
+export function updatedUuid(update: MercureUpdate): string {
+  return update['@id'].split('/').pop() ?? '';
+}
+
+/**
  * Selects the topics to listen to, as the Mercure 1.0 protocol does: a resource IRI
  * (`/api/area_proposals/0198…`), or, with `matchType: 'urlpattern'`, a URL pattern
  * matching a family of them (`/api/area_proposals/:uuid`).

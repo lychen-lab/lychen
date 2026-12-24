@@ -108,3 +108,13 @@ endpoints/land-task/get-land-tasks/      endpoints/land-task/create-land-task/
   `detail(uuid)`. A read of an item's own goes under its key (`[...detail(uuid), 'workflow']`).
 - Live data: `useMercure(subscribe, matchers, onUpdate)` (`libs/vue/api-query/mercure`), which an
   API's lib wraps with the request for its subscriber token, as `useEspaceMercure` does.
+- A live list never refetches on an update: with every front that shows it asking the API at once,
+  one change would cost as many requests. Its composable passes the updates to `useLiveList`
+  (`useQuery`) or `useLiveInfiniteList` (`useInfiniteQuery`), from
+  `vue-api-query/mercure/useLiveList`, which change the cached pages in place, finding an item by
+  its `uuid`; the infinite one also gives the `fetchNextPage` to return, which realigns the pages
+  first once an item joined or left. The update must carry every field the list gives. The
+  endpoint's `liveList.ts` holds the `ListRules` both need (espace's `get-area-proposals`):
+  `matches` (the filters as the API applies them, undefined when the front cannot tell: the item
+  is then never added) and `compare` (the order; without it nothing is added). Change them with
+  the API's filters.

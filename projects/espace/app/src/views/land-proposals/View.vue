@@ -99,7 +99,7 @@ const { isFavorite, toggleFavorite } = useFavorites();
 // The collection also returns the user's own drafts: this screen is the public listing.
 // The pages load one after the other, so the filters go without theirs: changing them starts
 // over from the first page.
-// Live: any proposal created, edited or deleted, by anyone, refetches every loaded page.
+// Live: a proposal published, edited or withdrawn, by anyone, changes in the loaded pages.
 const {
   data,
   isPending,
