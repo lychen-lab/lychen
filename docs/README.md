@@ -26,6 +26,7 @@ or a library, see [projects.md](projects.md), the generated catalogue of every m
 | [decouple-apis-from-frontends.md](decouple-apis-from-frontends.md) | Decision, proposal | Its decision (the English summary, §7) applies; the proposal before it (§1 to §6) is kept as background. In French |
 | [design-system-audit.md](design-system-audit.md)                   | Audit, proposal    | June 2026. Its recommendations are not decided                                                                     |
 | [CLAUDE.md](../CLAUDE.md)                                          | Norm               | Current. Read by Claude Code: the map of the repository, and the conventions below, which it imports               |
+| [REVIEW.md](../REVIEW.md)                                          | Norm               | Current. Read by Claude's code review, from the default branch: what to report, what to skip                       |
 | [CONTRIBUTING.md](../CONTRIBUTING.md)                              | Guide              | Current                                                                                                            |
 | [SECURITY.md](../SECURITY.md)                                      | Guide              | Current. How to report a vulnerability                                                                             |
 | [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md)                        | Norm               | Current                                                                                                            |
