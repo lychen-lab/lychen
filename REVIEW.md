@@ -50,6 +50,10 @@ refactors the PR did not set out to do.
 - A new write goes through an endpoint composable of the API's front lib, never the SDK, and its
   page compares against the constants of its entity's `immutable/`, never SDK values
   (`docs/conventions/api-front-libs.md`).
+- Nothing brings the central front model back: no import of `front-model-business` (removed), no
+  library of shared entity types under another name, no `mapToModel` or other mapper that only
+  copies or renames fields. A component declares the fields it reads in its own props
+  (`docs/conventions/api-front-libs.md`).
 - A new user-facing string has its `fr-FR` and `en-US` entries.
 - A rule the PR changes is changed in its document under `docs/` too.
 
@@ -59,6 +63,9 @@ CI already fails on these, do not report them: formatting (Prettier, php-cs-fixe
 PHPStan and its baseline, types (vue-tsc), the workspace checks of `tools/workspace-checks/checks/`
 (dependencies, library paths, event examples, locale parity, PHPUnit suites, project catalogue,
 Yarn constraints, deploy dependencies, dates in UTC), the PR title and the Myko agent's scope.
+
+One exception, a deliberate double check: report an import of `front-model-business`, or of an SDK
+outside its front lib, even though the QG should fail on it.
 
 Do not review generated or locked files: `libs/*/*-api-sdk/generated/`, `yarn.lock`,
 `composer.lock`, `symfony.lock`, `docs/projects.md`, `CHANGELOG.md`, `phpstan-baseline.neon`,
