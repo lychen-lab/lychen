@@ -21,10 +21,9 @@ refactors the PR did not set out to do.
     them, or a voter that decides on the resource rather than the entity, is a finding.
   - espace and myko: query extensions (`src/Doctrine/QueryExtension`) keep each user to what they
     may see; another's item answers 404, never 403 (`docs/espace/architecture.md`,
-    `projects/myko/CLAUDE.md`). Their operations carry no `security`: a new resource without its
-    extension, or one that answers 403, is the finding.
-  - flora and funga: every endpoint but `/api/docs` needs a signed-in user
-    (`config/packages/security.php`).
+    `projects/myko/CLAUDE.md`). Their operations carry no `security`: a new resource holding a
+    person's data without its extension, or one that answers 403, is the finding.
+  - funga: read-only, for a signed-in user (`projects/funga/CLAUDE.md`).
 
   In every API: a collection that lists what the user may not see, a route that exposes an int
   id, a Mercure topic published or subscribed without its authorization.
@@ -37,7 +36,7 @@ refactors the PR did not set out to do.
   breaks a committed SDK's callers, fixtures of two APIs that stop agreeing on the frozen ids of
   `libs/php/fixtures`.
 - **Behaviour.** A bug the change adds: wrong condition, unhandled state of a workflow, a
-  mutation that leaves the Tanstack Query cache stale (its `onSuccess` upkeep), a `mapToModel`
+  mutation that leaves the Tanstack Query cache stale (its `onSuccess` upkeep), a `mapToRequest`
   that drops or mistypes a field, an error swallowed.
 - **Secrets and personal data.** A secret, token or key in the code, a `.env` committed with real
   values, personal data (email, name, Zitadel id with a name) in a log or an error message.
@@ -49,7 +48,7 @@ refactors the PR did not set out to do.
 - A new endpoint has tests: functional for what it does, security for who may call it, in a
   suite the QG runs (`docs/conventions/testing.md`).
 - A new write goes through an endpoint composable of the API's front lib, never the SDK, and its
-  page compares against `front-model-business` or domain constants, never SDK values
+  page compares against the constants of its entity's `immutable/`, never SDK values
   (`docs/conventions/api-front-libs.md`).
 - A new user-facing string has its `fr-FR` and `en-US` entries.
 - A rule the PR changes is changed in its document under `docs/` too.
@@ -59,7 +58,7 @@ refactors the PR did not set out to do.
 CI already fails on these, do not report them: formatting (Prettier, php-cs-fixer), ESLint,
 PHPStan and its baseline, types (vue-tsc), the workspace checks of `tools/workspace-checks/checks/`
 (dependencies, library paths, event examples, locale parity, PHPUnit suites, project catalogue,
-Yarn constraints, deploy dependencies), the PR title and the Myko agent's scope.
+Yarn constraints, deploy dependencies, dates in UTC), the PR title and the Myko agent's scope.
 
 Do not review generated or locked files: `libs/*/*-api-sdk/generated/`, `yarn.lock`,
 `composer.lock`, `symfony.lock`, `docs/projects.md`, `CHANGELOG.md`, `phpstan-baseline.neon`,
