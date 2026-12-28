@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { actionErrorKey, canArchiveIn, canDeleteIn } from './ownerActions';
+import { actionErrorKey, canArchiveIn, canDeleteIn, deletionErrorKey } from './ownerActions';
 
 describe('owner actions', () => {
   it.each([
@@ -22,5 +22,15 @@ describe('actionErrorKey', () => {
     [undefined, 'error'],
   ] as const)('words a %s as %s', (status, key) => {
     expect(actionErrorKey(status)).toBe(key);
+  });
+});
+
+describe('deletionErrorKey', () => {
+  it.each([
+    [409, 'has_contacts'],
+    [404, 'not_yours'],
+    [undefined, 'error'],
+  ] as const)('words a %s as %s', (status, key) => {
+    expect(deletionErrorKey(status)).toBe(key);
   });
 });

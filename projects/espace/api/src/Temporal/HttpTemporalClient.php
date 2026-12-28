@@ -35,14 +35,14 @@ final readonly class HttpTemporalClient implements TemporalClient
             'taskQueue' => ['name' => $this->taskQueue],
             'input' => array_values($ids),
             'workflowIdConflictPolicy' => 'WORKFLOW_ID_CONFLICT_POLICY_USE_EXISTING',
-        ], $workflowId);
+        ]);
     }
 
     public function signal(string $workflowId, string $signal, string ...$ids): void
     {
         $this->post($this->workflowPath($workflowId).'/signal/'.rawurlencode($signal), [
             'input' => array_values($ids),
-        ], $workflowId);
+        ], notFound: new WorkflowNotFound(\sprintf('No running workflow "%s".', $workflowId)));
     }
 
     public function signalWithStart(string $type, string $workflowId, string $signal, string ...$ids): void
@@ -65,14 +65,18 @@ final readonly class HttpTemporalClient implements TemporalClient
         return 'api/v1/namespaces/'.rawurlencode($this->namespace).'/workflows/'.rawurlencode($workflowId);
     }
 
-    /** @param array<string, mixed> $body */
-    private function post(string $path, array $body, string $workflowId): void
+    /**
+     * @param array<string, mixed>  $body
+     * @param WorkflowNotFound|null $notFound what a 404 means, where the workflow must be running:
+     *                                        elsewhere, the namespace or the route does not exist
+     */
+    private function post(string $path, array $body, ?WorkflowNotFound $notFound = null): void
     {
         try {
             $response = $this->client->request('POST', $path, ['json' => $body]);
             $status = $response->getStatusCode();
-            if (404 === $status) {
-                throw new WorkflowNotFound(\sprintf('No running workflow "%s".', $workflowId));
+            if (404 === $status && null !== $notFound) {
+                throw $notFound;
             }
             if ($status >= 300) {
                 throw new TemporalUnavailable(\sprintf('Temporal answered %d to POST %s: %s', $status, $path, $response->getContent(false)));

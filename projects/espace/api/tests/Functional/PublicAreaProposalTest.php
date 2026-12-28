@@ -96,6 +96,22 @@ class PublicAreaProposalTest extends AbstractApiTestCase
             ->assertJsonMatches('totalItems', 3)
             ->assertJsonMatches('length(member)', 2)
             ->assertJsonMatches('view.next', '/api/public/area_proposals?itemsPerPage=2&page=2');
+
+        // No client turns the pages off, which would read every proposal at once.
+        $this->browser()
+            ->get('/api/public/area_proposals?itemsPerPage=2&pagination=false')
+            ->assertStatus(200)
+            ->assertJsonMatches('totalItems', 3)
+            ->assertJsonMatches('length(member)', 2);
+    }
+
+    public function testASurfaceThatIsNotAWholeNumberIsRefused(): void
+    {
+        foreach (['[gte]=12.5', '[gte]=abc', '[lte]=99999999999', '[between]=10..12.5'] as $filter) {
+            $this->browser()
+                ->get('/api/public/area_proposals?surfaceToShare'.$filter)
+                ->assertStatus(422);
+        }
     }
 
     public function testAResponseIsCachedPubliclyAndRevalidatedWithItsETag(): void

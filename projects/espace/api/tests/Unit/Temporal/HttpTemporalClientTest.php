@@ -67,7 +67,8 @@ final class HttpTemporalClientTest extends TestCase
 
     public function testAnotherAnswerOrNoneMeansTemporalIsUnavailable(): void
     {
-        foreach ([new MockResponse('{"code":14}', ['http_code' => 503]), new MockResponse('', ['error' => 'Connection refused'])] as $response) {
+        // A start needs no workflow: a 404 is a namespace, or a route, that does not exist.
+        foreach ([new MockResponse('{"code":5}', ['http_code' => 404]), new MockResponse('{"code":14}', ['http_code' => 503]), new MockResponse('', ['error' => 'Connection refused'])] as $response) {
             try {
                 $this->client($response)->start('MatchingWorkflow', 'matching-01', '01');
                 self::fail('TemporalUnavailable expected.');

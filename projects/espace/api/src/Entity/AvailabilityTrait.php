@@ -4,6 +4,7 @@ namespace App\Entity;
 
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * When a listing holds: from a day, until a day, either left open.
@@ -14,6 +15,7 @@ trait AvailabilityTrait
     private ?\DateTimeImmutable $availableFrom = null;
 
     #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
+    #[Assert\GreaterThanOrEqual(propertyPath: 'availableFrom')]
     private ?\DateTimeImmutable $availableUntil = null;
 
     public function getAvailableFrom(): ?\DateTimeImmutable
