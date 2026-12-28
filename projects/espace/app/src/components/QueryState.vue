@@ -20,12 +20,14 @@
       {{ t('state.retry') }}
     </Button>
   </div>
-  <p
+  <div
     v-else-if="isEmpty"
-    class="py-8 text-center text-sm text-on-surface/60"
+    class="flex flex-col items-center gap-3 py-8 text-center"
   >
-    {{ emptyText }}
-  </p>
+    <p class="text-sm text-on-surface/60">{{ emptyText }}</p>
+    <!-- What to do instead, a link say. -->
+    <slot name="empty-action" />
+  </div>
   <slot v-else />
 </template>
 
