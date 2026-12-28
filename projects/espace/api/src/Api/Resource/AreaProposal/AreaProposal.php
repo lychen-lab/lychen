@@ -35,6 +35,7 @@ use App\Entity\Enum\SoilType;
 use App\Entity\Enum\SunExposure;
 use App\Geocoding\Coordinates;
 use App\Geocoding\PublicLocation;
+use App\Validator\SurfaceComparison;
 use App\Workflow\AreaProposal\AreaProposalWorkflow;
 use Lychen\Api\Output\Counts;
 use Lychen\Api\Output\WorkflowDiagram;
@@ -97,6 +98,7 @@ use Symfony\Component\Validator\Constraints as Assert;
         'surfaceToShare' => new QueryParameter(
             filter: new ComparisonFilter(new ExactFilter()),
             property: 'surfaceToShare',
+            constraints: [new SurfaceComparison()],
             description: 'Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)',
         ),
         'near' => new QueryParameter(
@@ -148,6 +150,7 @@ use Symfony\Component\Validator\Constraints as Assert;
         'surfaceToShare' => new QueryParameter(
             filter: new ComparisonFilter(new ExactFilter()),
             property: 'surfaceToShare',
+            constraints: [new SurfaceComparison()],
             description: 'Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)',
         ),
         'near' => new QueryParameter(
