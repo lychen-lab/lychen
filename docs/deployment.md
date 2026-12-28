@@ -145,8 +145,10 @@ base stage. Their layer cache is exported to its own registry tag,
 extensions are only recompiled when the base stage changes — about 25 minutes per
 API from a cold cache. Keep heavy extensions out of the base stage until an API
 actually needs them: grpc + protobuf, compiled under QEMU, pushed every API build
-past the 6-hour limit from June to October 2026. They will come back with the
-espace Temporal worker.
+past the 6-hour limit from June to October 2026. They stay out of every production
+image: espace-api, whose Temporal worker needed them, has its own Dockerfile, with
+grpc in its dev and test images only, which are built for the runner's own platform
+(docs/espace/architecture.md).
 
 ## Releases & production (on demand)
 

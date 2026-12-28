@@ -18,6 +18,9 @@
         <server name="APP_ENV" value="test" force="true"/>
         <server name="SHELL_VERBOSITY" value="-1"/>
         <server name="BROWSER_ALWAYS_START_WEBSERVER" value="1"/>
+        <!-- The Temporal test server of the workflow tests, for the Temporal Test Framework and
+             RoadRunner, which read it from the process's environment. -->
+        <env name="TEMPORAL_ADDRESS" value="127.0.0.1:7233" force="true"/>
     </php>
 
     <!-- CI runs these suites by name (.moon/tasks/tag-symfony.yml): unit and functional, then
