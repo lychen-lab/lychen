@@ -373,14 +373,22 @@ class AreaProposalJsonldNormalizer implements DenormalizerInterface, NormalizerI
             $object->compensation = null;
             unset($data['compensation']);
         }
-        if (\array_key_exists('proposerFirstName', $data) && $data['proposerFirstName'] !== null) {
-            $value_21 = $data['proposerFirstName'];
-            if (is_string($data['proposerFirstName'])) {
-                $value_21 = $data['proposerFirstName'];
-            } elseif (is_null($data['proposerFirstName'])) {
-                $value_21 = $data['proposerFirstName'];
+        if (\array_key_exists('photos', $data)) {
+            $values_1 = [];
+            foreach ($data['photos'] as $value_21) {
+                $values_1[] = $this->denormalizer->denormalize($value_21, \Lychen\EspaceApiSdk\Generated\Model\PhotoJsonld::class, 'json', $context);
             }
-            $object->proposerFirstName = $value_21;
+            $object->photos = $values_1;
+            unset($data['photos']);
+        }
+        if (\array_key_exists('proposerFirstName', $data) && $data['proposerFirstName'] !== null) {
+            $value_22 = $data['proposerFirstName'];
+            if (is_string($data['proposerFirstName'])) {
+                $value_22 = $data['proposerFirstName'];
+            } elseif (is_null($data['proposerFirstName'])) {
+                $value_22 = $data['proposerFirstName'];
+            }
+            $object->proposerFirstName = $value_22;
             unset($data['proposerFirstName']);
         }
         elseif (\array_key_exists('proposerFirstName', $data)) {
@@ -388,13 +396,13 @@ class AreaProposalJsonldNormalizer implements DenormalizerInterface, NormalizerI
             unset($data['proposerFirstName']);
         }
         if (\array_key_exists('proposerLastName', $data) && $data['proposerLastName'] !== null) {
-            $value_22 = $data['proposerLastName'];
+            $value_23 = $data['proposerLastName'];
             if (is_string($data['proposerLastName'])) {
-                $value_22 = $data['proposerLastName'];
+                $value_23 = $data['proposerLastName'];
             } elseif (is_null($data['proposerLastName'])) {
-                $value_22 = $data['proposerLastName'];
+                $value_23 = $data['proposerLastName'];
             }
-            $object->proposerLastName = $value_22;
+            $object->proposerLastName = $value_23;
             unset($data['proposerLastName']);
         }
         elseif (\array_key_exists('proposerLastName', $data)) {
@@ -402,13 +410,13 @@ class AreaProposalJsonldNormalizer implements DenormalizerInterface, NormalizerI
             unset($data['proposerLastName']);
         }
         if (\array_key_exists('uuid', $data) && $data['uuid'] !== null) {
-            $value_23 = $data['uuid'];
+            $value_24 = $data['uuid'];
             if (is_string($data['uuid'])) {
-                $value_23 = $data['uuid'];
+                $value_24 = $data['uuid'];
             } elseif (is_null($data['uuid'])) {
-                $value_23 = $data['uuid'];
+                $value_24 = $data['uuid'];
             }
-            $object->uuid = $value_23;
+            $object->uuid = $value_24;
             unset($data['uuid']);
         }
         elseif (\array_key_exists('uuid', $data)) {
@@ -436,13 +444,13 @@ class AreaProposalJsonldNormalizer implements DenormalizerInterface, NormalizerI
             unset($data['createdAt']);
         }
         if (\array_key_exists('place', $data) && $data['place'] !== null) {
-            $value_24 = $data['place'];
+            $value_25 = $data['place'];
             if (is_string($data['place'])) {
-                $value_24 = $data['place'];
+                $value_25 = $data['place'];
             } elseif (is_null($data['place'])) {
-                $value_24 = $data['place'];
+                $value_25 = $data['place'];
             }
-            $object->place = $value_24;
+            $object->place = $value_25;
             unset($data['place']);
         }
         elseif (\array_key_exists('place', $data)) {
@@ -450,16 +458,16 @@ class AreaProposalJsonldNormalizer implements DenormalizerInterface, NormalizerI
             unset($data['place']);
         }
         if (\array_key_exists('activities', $data)) {
-            $values_1 = [];
-            foreach ($data['activities'] as $value_25) {
-                $values_1[] = $value_25;
+            $values_2 = [];
+            foreach ($data['activities'] as $value_26) {
+                $values_2[] = $value_26;
             }
-            $object->activities = $values_1;
+            $object->activities = $values_2;
             unset($data['activities']);
         }
-        foreach ($data as $key => $value_26) {
+        foreach ($data as $key => $value_27) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_26;
+                $object[$key] = $value_27;
             }
         }
         return $object;
@@ -672,55 +680,63 @@ class AreaProposalJsonldNormalizer implements DenormalizerInterface, NormalizerI
             }
             $dataArray['compensation'] = $value_20;
         }
-        if (array_key_exists('proposerFirstName', get_object_vars($data)) && null !== ($data->proposerFirstName ?? null)) {
-            $value_21 = $data->proposerFirstName;
-            if (is_string($data->proposerFirstName)) {
-                $value_21 = $data->proposerFirstName;
-            } elseif (is_null($data->proposerFirstName)) {
-                $value_21 = $data->proposerFirstName;
+        if (array_key_exists('photos', get_object_vars($data)) && null !== ($data->photos ?? null)) {
+            $values_1 = [];
+            foreach ($data->photos as $value_21) {
+                $normalized_1 = $value_21 === null ? null : $this->normalizer->normalize($value_21, 'json', $context);
+                $values_1[] = \is_iterable($normalized_1) ? new \Lychen\EspaceApiSdk\Generated\Runtime\JsonObject($normalized_1) : $normalized_1;
             }
-            $dataArray['proposerFirstName'] = $value_21;
+            $dataArray['photos'] = $values_1;
+        }
+        if (array_key_exists('proposerFirstName', get_object_vars($data)) && null !== ($data->proposerFirstName ?? null)) {
+            $value_22 = $data->proposerFirstName;
+            if (is_string($data->proposerFirstName)) {
+                $value_22 = $data->proposerFirstName;
+            } elseif (is_null($data->proposerFirstName)) {
+                $value_22 = $data->proposerFirstName;
+            }
+            $dataArray['proposerFirstName'] = $value_22;
         }
         if (array_key_exists('proposerLastName', get_object_vars($data)) && null !== ($data->proposerLastName ?? null)) {
-            $value_22 = $data->proposerLastName;
+            $value_23 = $data->proposerLastName;
             if (is_string($data->proposerLastName)) {
-                $value_22 = $data->proposerLastName;
+                $value_23 = $data->proposerLastName;
             } elseif (is_null($data->proposerLastName)) {
-                $value_22 = $data->proposerLastName;
+                $value_23 = $data->proposerLastName;
             }
-            $dataArray['proposerLastName'] = $value_22;
+            $dataArray['proposerLastName'] = $value_23;
         }
         if (array_key_exists('uuid', get_object_vars($data)) && null !== ($data->uuid ?? null)) {
-            $value_23 = $data->uuid;
+            $value_24 = $data->uuid;
             if (is_string($data->uuid)) {
-                $value_23 = $data->uuid;
+                $value_24 = $data->uuid;
             } elseif (is_null($data->uuid)) {
-                $value_23 = $data->uuid;
+                $value_24 = $data->uuid;
             }
-            $dataArray['uuid'] = $value_23;
+            $dataArray['uuid'] = $value_24;
         }
         if (array_key_exists('createdAt', get_object_vars($data)) && null !== ($data->createdAt ?? null)) {
             $dataArray['createdAt'] = $data->createdAt?->format('000000' === $data->createdAt?->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('place', get_object_vars($data)) && null !== ($data->place ?? null)) {
-            $value_24 = $data->place;
+            $value_25 = $data->place;
             if (is_string($data->place)) {
-                $value_24 = $data->place;
+                $value_25 = $data->place;
             } elseif (is_null($data->place)) {
-                $value_24 = $data->place;
+                $value_25 = $data->place;
             }
-            $dataArray['place'] = $value_24;
+            $dataArray['place'] = $value_25;
         }
         if (array_key_exists('activities', get_object_vars($data)) && null !== ($data->activities ?? null)) {
-            $values_1 = [];
-            foreach ($data->activities as $value_25) {
-                $values_1[] = $value_25;
+            $values_2 = [];
+            foreach ($data->activities as $value_26) {
+                $values_2[] = $value_26;
             }
-            $dataArray['activities'] = $values_1;
+            $dataArray['activities'] = $values_2;
         }
-        foreach ($data->additionalPropertyEntries() as $key => $value_26) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_27) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_26;
+                $dataArray[$key] = $value_27;
             }
         }
         return $dataArray;

@@ -67,7 +67,8 @@ Never add a library of shared entity types, nor a mapper that only copies or ren
   `use<Domain>Api()`, which ESLint (`eslint.config.js`) forbids outside the lib.
 - The package.json `exports` is the lib's public API, never the client: `./endpoints/*` (each
   folder's `index.ts`) and, where the lib has them, the composables that span several endpoints
-  (`./composables/*`, myko's) and its live updates (`./mercure/*`, espace's `useEspaceLiveUpdates`).
+  (`./composables/*`, myko's, espace's `useUploadAreaProposalPhoto`) and its live updates
+  (`./mercure/*`, espace's `useEspaceLiveUpdates`).
 - Environment: it reads its API's base URL from `VITE_<API>_API_URL` (`VITE_ESPACE_API_URL`,
   `VITE_TERA_API_URL`…) and nothing else, next to the shared `VITE_ZITADEL_*` (the app's auth) and
   `VITE_APP_ID`. A library declares each variable it reads in its own `env.d.ts` (augmenting

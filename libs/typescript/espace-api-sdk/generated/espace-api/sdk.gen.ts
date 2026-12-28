@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { ApiAreaActivitiesGetCollectionData, ApiAreaActivitiesGetCollectionResponses, ApiAreaActivitiesPostData, ApiAreaActivitiesPostErrors, ApiAreaActivitiesPostResponses, ApiAreaActivitiesUuidDeleteData, ApiAreaActivitiesUuidDeleteErrors, ApiAreaActivitiesUuidDeleteResponses, ApiAreaActivitiesUuidGetData, ApiAreaActivitiesUuidGetErrors, ApiAreaActivitiesUuidGetResponses, ApiAreaActivitiesUuidPatchData, ApiAreaActivitiesUuidPatchErrors, ApiAreaActivitiesUuidPatchResponses, ApiAreaProposalsGetCollectionData, ApiAreaProposalsGetCollectionResponses, ApiAreaProposalsplaceCountsGetData, ApiAreaProposalsplaceCountsGetErrors, ApiAreaProposalsplaceCountsGetResponses, ApiAreaProposalsPostData, ApiAreaProposalsPostErrors, ApiAreaProposalsPostResponses, ApiAreaProposalsUuidarchivePatchData, ApiAreaProposalsUuidarchivePatchErrors, ApiAreaProposalsUuidarchivePatchResponses, ApiAreaProposalsUuidDeleteData, ApiAreaProposalsUuidDeleteErrors, ApiAreaProposalsUuidDeleteResponses, ApiAreaProposalsUuidGetData, ApiAreaProposalsUuidGetErrors, ApiAreaProposalsUuidGetResponses, ApiAreaProposalsUuidPatchData, ApiAreaProposalsUuidPatchErrors, ApiAreaProposalsUuidPatchResponses, ApiAreaProposalsUuidpublishPatchData, ApiAreaProposalsUuidpublishPatchErrors, ApiAreaProposalsUuidpublishPatchResponses, ApiAreaProposalsUuidrejectPatchData, ApiAreaProposalsUuidrejectPatchErrors, ApiAreaProposalsUuidrejectPatchResponses, ApiAreaProposalsUuidsubmitPatchData, ApiAreaProposalsUuidsubmitPatchErrors, ApiAreaProposalsUuidsubmitPatchResponses, ApiAreaProposalsUuidworkflowMermaidGetData, ApiAreaProposalsUuidworkflowMermaidGetErrors, ApiAreaProposalsUuidworkflowMermaidGetResponses, ApiAreaRequestsGetCollectionData, ApiAreaRequestsGetCollectionResponses, ApiAreaRequestsplaceCountsGetData, ApiAreaRequestsplaceCountsGetErrors, ApiAreaRequestsplaceCountsGetResponses, ApiAreaRequestsPostData, ApiAreaRequestsPostErrors, ApiAreaRequestsPostResponses, ApiAreaRequestsUuidapprovePatchData, ApiAreaRequestsUuidapprovePatchErrors, ApiAreaRequestsUuidapprovePatchResponses, ApiAreaRequestsUuidarchivePatchData, ApiAreaRequestsUuidarchivePatchErrors, ApiAreaRequestsUuidarchivePatchResponses, ApiAreaRequestsUuidDeleteData, ApiAreaRequestsUuidDeleteErrors, ApiAreaRequestsUuidDeleteResponses, ApiAreaRequestsUuidGetData, ApiAreaRequestsUuidGetErrors, ApiAreaRequestsUuidGetResponses, ApiAreaRequestsUuidPatchData, ApiAreaRequestsUuidPatchErrors, ApiAreaRequestsUuidPatchResponses, ApiAreaRequestsUuidrejectPatchData, ApiAreaRequestsUuidrejectPatchErrors, ApiAreaRequestsUuidrejectPatchResponses, ApiAreaRequestsUuidsubmitPatchData, ApiAreaRequestsUuidsubmitPatchErrors, ApiAreaRequestsUuidsubmitPatchResponses, ApiAreaRequestsUuidworkflowMermaidGetData, ApiAreaRequestsUuidworkflowMermaidGetErrors, ApiAreaRequestsUuidworkflowMermaidGetResponses, ApiMercureSubscriptionGetData, ApiMercureSubscriptionGetErrors, ApiMercureSubscriptionGetResponses } from './types.gen';
+import type { ApiAreaActivitiesGetCollectionData, ApiAreaActivitiesGetCollectionResponses, ApiAreaActivitiesPostData, ApiAreaActivitiesPostErrors, ApiAreaActivitiesPostResponses, ApiAreaActivitiesUuidDeleteData, ApiAreaActivitiesUuidDeleteErrors, ApiAreaActivitiesUuidDeleteResponses, ApiAreaActivitiesUuidGetData, ApiAreaActivitiesUuidGetErrors, ApiAreaActivitiesUuidGetResponses, ApiAreaActivitiesUuidPatchData, ApiAreaActivitiesUuidPatchErrors, ApiAreaActivitiesUuidPatchResponses, ApiAreaProposalPhotosUuidconfirmPatchData, ApiAreaProposalPhotosUuidconfirmPatchErrors, ApiAreaProposalPhotosUuidconfirmPatchResponses, ApiAreaProposalPhotosUuidDeleteData, ApiAreaProposalPhotosUuidDeleteErrors, ApiAreaProposalPhotosUuidDeleteResponses, ApiAreaProposalPhotosUuidGetData, ApiAreaProposalPhotosUuidGetErrors, ApiAreaProposalPhotosUuidGetResponses, ApiAreaProposalPhotosUuidPatchData, ApiAreaProposalPhotosUuidPatchErrors, ApiAreaProposalPhotosUuidPatchResponses, ApiAreaProposalsGetCollectionData, ApiAreaProposalsGetCollectionResponses, ApiAreaProposalsplaceCountsGetData, ApiAreaProposalsplaceCountsGetErrors, ApiAreaProposalsplaceCountsGetResponses, ApiAreaProposalsPostData, ApiAreaProposalsPostErrors, ApiAreaProposalsPostResponses, ApiAreaProposalsUuidarchivePatchData, ApiAreaProposalsUuidarchivePatchErrors, ApiAreaProposalsUuidarchivePatchResponses, ApiAreaProposalsUuidDeleteData, ApiAreaProposalsUuidDeleteErrors, ApiAreaProposalsUuidDeleteResponses, ApiAreaProposalsUuidGetData, ApiAreaProposalsUuidGetErrors, ApiAreaProposalsUuidGetResponses, ApiAreaProposalsUuidPatchData, ApiAreaProposalsUuidPatchErrors, ApiAreaProposalsUuidPatchResponses, ApiAreaProposalsUuidphotosPostData, ApiAreaProposalsUuidphotosPostErrors, ApiAreaProposalsUuidphotosPostResponses, ApiAreaProposalsUuidpublishPatchData, ApiAreaProposalsUuidpublishPatchErrors, ApiAreaProposalsUuidpublishPatchResponses, ApiAreaProposalsUuidrejectPatchData, ApiAreaProposalsUuidrejectPatchErrors, ApiAreaProposalsUuidrejectPatchResponses, ApiAreaProposalsUuidsubmitPatchData, ApiAreaProposalsUuidsubmitPatchErrors, ApiAreaProposalsUuidsubmitPatchResponses, ApiAreaProposalsUuidworkflowMermaidGetData, ApiAreaProposalsUuidworkflowMermaidGetErrors, ApiAreaProposalsUuidworkflowMermaidGetResponses, ApiAreaRequestsGetCollectionData, ApiAreaRequestsGetCollectionResponses, ApiAreaRequestsplaceCountsGetData, ApiAreaRequestsplaceCountsGetErrors, ApiAreaRequestsplaceCountsGetResponses, ApiAreaRequestsPostData, ApiAreaRequestsPostErrors, ApiAreaRequestsPostResponses, ApiAreaRequestsUuidapprovePatchData, ApiAreaRequestsUuidapprovePatchErrors, ApiAreaRequestsUuidapprovePatchResponses, ApiAreaRequestsUuidarchivePatchData, ApiAreaRequestsUuidarchivePatchErrors, ApiAreaRequestsUuidarchivePatchResponses, ApiAreaRequestsUuidDeleteData, ApiAreaRequestsUuidDeleteErrors, ApiAreaRequestsUuidDeleteResponses, ApiAreaRequestsUuidGetData, ApiAreaRequestsUuidGetErrors, ApiAreaRequestsUuidGetResponses, ApiAreaRequestsUuidPatchData, ApiAreaRequestsUuidPatchErrors, ApiAreaRequestsUuidPatchResponses, ApiAreaRequestsUuidrejectPatchData, ApiAreaRequestsUuidrejectPatchErrors, ApiAreaRequestsUuidrejectPatchResponses, ApiAreaRequestsUuidsubmitPatchData, ApiAreaRequestsUuidsubmitPatchErrors, ApiAreaRequestsUuidsubmitPatchResponses, ApiAreaRequestsUuidworkflowMermaidGetData, ApiAreaRequestsUuidworkflowMermaidGetErrors, ApiAreaRequestsUuidworkflowMermaidGetResponses, ApiMercureSubscriptionGetData, ApiMercureSubscriptionGetErrors, ApiMercureSubscriptionGetResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -230,6 +230,23 @@ export class EspaceApi extends HeyApiClient {
     }
     
     /**
+     * Adds a photo to the draft AreaProposal: answers with the URL to upload it to (owner only).
+     *
+     * Adds a photo to the draft AreaProposal: answers with the URL to upload it to (owner only).
+     */
+    public apiAreaProposalsUuidphotosPost<ThrowOnError extends boolean = false>(options: Options<ApiAreaProposalsUuidphotosPostData, ThrowOnError>): RequestResult<ApiAreaProposalsUuidphotosPostResponses, ApiAreaProposalsUuidphotosPostErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<ApiAreaProposalsUuidphotosPostResponses, ApiAreaProposalsUuidphotosPostErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/area_proposals/{uuid}/photos',
+            ...options,
+            headers: {
+                'Content-Type': 'application/ld+json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
      * Publishes the AreaProposal waiting for verification (moderators only).
      *
      * Publishes the AreaProposal waiting for verification (moderators only).
@@ -281,6 +298,62 @@ export class EspaceApi extends HeyApiClient {
         return (options.client ?? this.client).get<ApiAreaProposalsUuidworkflowMermaidGetResponses, ApiAreaProposalsUuidworkflowMermaidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
             url: '/api/area_proposals/{uuid}/workflow_mermaid',
+            ...options
+        });
+    }
+    
+    /**
+     * Removes the AreaProposalPhoto resource.
+     *
+     * Removes the AreaProposalPhoto resource.
+     */
+    public apiAreaProposalPhotosUuidDelete<ThrowOnError extends boolean = false>(options: Options<ApiAreaProposalPhotosUuidDeleteData, ThrowOnError>): RequestResult<ApiAreaProposalPhotosUuidDeleteResponses, ApiAreaProposalPhotosUuidDeleteErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<ApiAreaProposalPhotosUuidDeleteResponses, ApiAreaProposalPhotosUuidDeleteErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/area_proposal_photos/{uuid}',
+            ...options
+        });
+    }
+    
+    /**
+     * Retrieves a AreaProposalPhoto resource.
+     *
+     * Retrieves a AreaProposalPhoto resource.
+     */
+    public apiAreaProposalPhotosUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiAreaProposalPhotosUuidGetData, ThrowOnError>): RequestResult<ApiAreaProposalPhotosUuidGetResponses, ApiAreaProposalPhotosUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiAreaProposalPhotosUuidGetResponses, ApiAreaProposalPhotosUuidGetErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/area_proposal_photos/{uuid}',
+            ...options
+        });
+    }
+    
+    /**
+     * Moves a ready photo among the proposal's ones (owner only, draft only).
+     *
+     * Moves a ready photo among the proposal's ones (owner only, draft only).
+     */
+    public apiAreaProposalPhotosUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiAreaProposalPhotosUuidPatchData, ThrowOnError>): RequestResult<ApiAreaProposalPhotosUuidPatchResponses, ApiAreaProposalPhotosUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiAreaProposalPhotosUuidPatchResponses, ApiAreaProposalPhotosUuidPatchErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/area_proposal_photos/{uuid}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/merge-patch+json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Checks the file uploaded to the photo's uploadUrl and shows it (owner only, draft only).
+     *
+     * Checks the file uploaded to the photo's uploadUrl and shows it (owner only, draft only).
+     */
+    public apiAreaProposalPhotosUuidconfirmPatch<ThrowOnError extends boolean = false>(options: Options<ApiAreaProposalPhotosUuidconfirmPatchData, ThrowOnError>): RequestResult<ApiAreaProposalPhotosUuidconfirmPatchResponses, ApiAreaProposalPhotosUuidconfirmPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiAreaProposalPhotosUuidconfirmPatchResponses, ApiAreaProposalPhotosUuidconfirmPatchErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/area_proposal_photos/{uuid}/confirm',
             ...options
         });
     }
