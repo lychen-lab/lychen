@@ -35,7 +35,7 @@ export default {
     {
       title: "L'application Espace",
       content:
-        "L'application app.espace.lychen.org est réservée aux personnes qui ont un compte. Le compte est géré par le service d'identité de l'association (Zitadel, hébergé par l'association elle-même), qui conserve vos nom, prénom, adresse électronique et vos rôles.\nL'application traite ce que vous y publiez : vos annonces d'espace (titre, description, surfaces, commune, altitude, activités possibles), vos demandes d'espace, leur état et, le cas échéant, le motif d'un refus de publication. Vos prénom et nom sont visibles des autres utilisateurs connectés sur vos annonces publiées. Chaque annonce est relue par un membre de l'association (modération) avant sa publication.\nLes espaces que vous mettez en favoris sont enregistrés sur votre appareil uniquement.",
+        "L'application app.espace.lychen.org est réservée aux personnes qui ont un compte. Le compte est géré par le service d'identité de l'association (Zitadel, hébergé par l'association elle-même), qui conserve vos nom, prénom, adresse électronique et vos rôles.\nL'application traite ce que vous y publiez : vos annonces d'espace (titre, description, surfaces, commune, altitude, activités possibles), vos demandes d'espace, leur état et, le cas échéant, le motif d'un refus de publication. Une fois publiées, vos annonces et vos demandes sont visibles des autres utilisateurs connectés, avec vos prénom et nom. Chaque annonce ou demande est relue par un membre de l'association (modération) avant sa publication.\nLes espaces que vous mettez en favoris sont enregistrés sur votre appareil uniquement.",
     },
     {
       title: 'Finalités et bases légales',
@@ -45,7 +45,7 @@ export default {
     {
       title: 'Destinataires et sous-traitants',
       content:
-        "Vos données sont accessibles aux seules personnes habilitées de l'association. Elles ne sont ni vendues, ni louées, ni cédées.\nInterviennent en qualité de sous-traitants :\n- l'hébergeur du site, de l'application et de l'API : [À compléter : nom, adresse et téléphone de l'hébergeur] ;\n- Tally, pour les formulaires ;\n- [À compléter : préciser si un intermédiaire réseau (CDN, protection DDoS, par exemple Cloudflare) se trouve devant le site, et lequel].",
+        "Les autres utilisateurs connectés de l'application peuvent lire vos annonces et vos demandes publiées, avec vos prénom et nom. Vos autres données ne sont accessibles qu'aux personnes habilitées de l'association. Elles ne sont ni vendues, ni louées, ni cédées.\nInterviennent en qualité de sous-traitants :\n- l'hébergeur du site, de l'application et de l'API : [À compléter : nom, adresse et téléphone de l'hébergeur] ;\n- Tally, pour les formulaires ;\n- [À compléter : préciser si un intermédiaire réseau (CDN, protection DDoS, par exemple Cloudflare) se trouve devant le site, et lequel].",
     },
     {
       title: "Transferts hors de l'Union européenne",

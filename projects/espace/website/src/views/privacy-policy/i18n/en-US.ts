@@ -37,7 +37,7 @@ export default {
     {
       title: 'The Espace app',
       content:
-        "The app.espace.lychen.org application is for account holders only. The account is managed by the association's identity service (Zitadel, hosted by the association itself), which keeps your first and last names, email address and roles.\nThe app processes what you publish there: your space listings (title, description, areas, town, altitude, possible activities), your space requests, their state and, where relevant, the reason a listing was not published. Your first and last names are visible to other signed-in users on your published listings. Every listing is reviewed by a member of the association (moderation) before it is published.\nThe spaces you add to your favourites are stored on your device only.",
+        "The app.espace.lychen.org application is for account holders only. The account is managed by the association's identity service (Zitadel, hosted by the association itself), which keeps your first and last names, email address and roles.\nThe app processes what you publish there: your space listings (title, description, areas, town, altitude, possible activities), your space requests, their state and, where relevant, the reason a listing was not published. Once published, your listings and requests are visible to other signed-in users, with your first and last names. Every listing or request is reviewed by a member of the association (moderation) before it is published.\nThe spaces you add to your favourites are stored on your device only.",
     },
     {
       title: 'Purposes and legal bases',
@@ -47,7 +47,7 @@ export default {
     {
       title: 'Recipients and processors',
       content:
-        'Your data is only accessible to authorised people of the association. It is not sold, rented or transferred.\nProcessors:\n- the host of the website, the app and the API: [To be completed: name, address and phone number of the host];\n- Tally, for the forms;\n- [To be completed: whether a network intermediary (CDN, DDoS protection, Cloudflare for instance) sits in front of the site, and which one].',
+        'The other signed-in users of the app can read your published listings and requests, with your first and last names. Your other data is only accessible to authorised people of the association. It is not sold, rented or transferred.\nProcessors:\n- the host of the website, the app and the API: [To be completed: name, address and phone number of the host];\n- Tally, for the forms;\n- [To be completed: whether a network intermediary (CDN, DDoS protection, Cloudflare for instance) sits in front of the site, and which one].',
     },
     {
       title: 'Transfers outside the European Union',
