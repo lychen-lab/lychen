@@ -1,0 +1,5 @@
+# The git-ignored files that Claude Code copies into a worktree it creates (.claude/worktrees/):
+# the values a developer set for the applications and the APIs. Same syntax as .gitignore.
+projects/**/.env.local
+projects/**/.env.*.local
+projects/**/.env.dev

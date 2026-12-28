@@ -25,7 +25,7 @@ or a library, see [projects.md](projects.md), the generated catalogue of every m
 | [deployment.md](deployment.md)                                     | Runbook            | Current. Deploys, rollback, PostgreSQL, the RabbitMQ broker, the Mercure hub                                       |
 | [decouple-apis-from-frontends.md](decouple-apis-from-frontends.md) | Decision, proposal | Its decision (the English summary, §7) applies; the proposal before it (§1 to §6) is kept as background. In French |
 | [design-system-audit.md](design-system-audit.md)                   | Audit, proposal    | June 2026. Its recommendations are not decided                                                                     |
-| [CLAUDE.md](../CLAUDE.md)                                          | Norm               | Current. Read by Claude Code: the map of the repository, and the conventions below, which it imports               |
+| [CLAUDE.md](../CLAUDE.md)                                          | Norm               | Current. Read by Claude Code: its commands, the traps, how an agent works, the conventions below                   |
 | [REVIEW.md](../REVIEW.md)                                          | Norm               | Current. Read by Claude's code review, from the default branch: what to report, what to skip                       |
 | [CONTRIBUTING.md](../CONTRIBUTING.md)                              | Guide              | Current                                                                                                            |
 | [SECURITY.md](../SECURITY.md)                                      | Guide              | Current. How to report a vulnerability                                                                             |
@@ -34,13 +34,16 @@ or a library, see [projects.md](projects.md), the generated catalogue of every m
 
 ### Conventions
 
-Norms, all current, for people and agents alike. The root `CLAUDE.md` imports each one.
+Norms, all current, for people and agents alike. Claude Code loads one, through its link in
+`.claude/rules/`, when it reads a file that the `paths` of its first lines match. The
+`conventions` workspace check verifies the paths, the links and this list.
 
 | Document                                                       | What it rules                                                                               |
 | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| [tasks.md](conventions/tasks.md)                               | Running moon, the tasks every project has, the CI, the shared images, the code style of PHP |
+| [tasks.md](conventions/tasks.md)                               | Running moon, the tasks every project has, the pre-commit hook, the checks a PR has to pass |
+| [ci-and-images.md](conventions/ci-and-images.md)               | moon's task files, what a change reruns in the CI, the shared images, Caddy                 |
 | [toolchain.md](conventions/toolchain.md)                       | Tool versions, `yarn.lock`, the catalog, the Yarn constraints                               |
-| [testing.md](conventions/testing.md)                           | Playwright, PHPUnit                                                                         |
+| [testing.md](conventions/testing.md)                           | Vitest, Playwright, PHPUnit                                                                 |
 | [naming-and-placement.md](conventions/naming-and-placement.md) | Where a project or a library goes, its moon id, its package name                            |
 | [frontend.md](conventions/frontend.md)                         | Vue, the component layers, forms, auth, translations, Vite                                  |
 | [backend.md](conventions/backend.md)                           | Symfony, API Platform, events, fixtures, Mercure                                            |
@@ -48,7 +51,7 @@ Norms, all current, for people and agents alike. The root `CLAUDE.md` imports ea
 | [php-api-sdks.md](conventions/php-api-sdks.md)                 | The PHP SDKs, through which an API calls another                                            |
 | [api-front-libs.md](conventions/api-front-libs.md)             | The front's business libraries, and endpoint composables                                    |
 | [monorepo-wiring.md](conventions/monorepo-wiring.md)           | Where a dependency is declared, and what moon writes from it                                |
-| [code-style.md](conventions/code-style.md)                     | TypeScript, YAML, Prettier, the order of a Vue component                                    |
+| [code-style.md](conventions/code-style.md)                     | What ESLint and Prettier enforce that surprises, in TypeScript, Vue and YAML                |
 
 ### Shared libraries and services
 
@@ -84,8 +87,9 @@ Norms, all current, for people and agents alike. The root `CLAUDE.md` imports ea
 
 ## Where a document goes
 
-- A rule of the whole repository: `docs/conventions/`, one file per topic, imported by the root
-  `CLAUDE.md` with an `@docs/conventions/<file>.md`.
+- A rule of the whole repository: `docs/conventions/`, one file per topic. Start it with the `paths`
+  it applies to, link it (`ln -s ../../docs/conventions/<file>.md .claude/rules/`) and list it in
+  the root `CLAUDE.md`.
 - A document on the whole repository: `docs/`.
 - A product's architecture or spec: `docs/<product>/`. What to read before changing it:
   `projects/<product>/CLAUDE.md`. How to run it, when it differs from

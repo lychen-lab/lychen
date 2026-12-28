@@ -1,3 +1,11 @@
+---
+paths:
+  - 'libs/typescript/*-api-sdk/**'
+  - 'libs/typescript/{api-client,api-sdk-config}/**'
+  - 'libs/vue/business/*/api/**'
+  - '.moon/tasks/tag-api-sdk.yml'
+---
+
 # API SDKs
 
 Every API's TypeScript SDK follows one norm, so that they all expose the same client:

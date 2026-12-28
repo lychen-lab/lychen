@@ -1,3 +1,12 @@
+---
+paths:
+  - '.prototools'
+  - '.moon/toolchains.yml'
+  - '**/package.json'
+  - '.yarnrc.yml'
+  - 'yarn.config.cjs'
+---
+
 # Toolchain setup
 
 Toolchain versions are enforced via [proto](https://moonrepo.dev/proto) (`.prototools`):
