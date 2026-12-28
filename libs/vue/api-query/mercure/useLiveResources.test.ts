@@ -274,7 +274,9 @@ describe('useLiveResources', () => {
     expect(takeRequests()).toEqual(['page 1']);
   });
 
-  it('refetches the lists of a window that is not seen too', async () => {
+  it('refetches nothing while hidden, but once looked at again', async () => {
+    // Without a window, the plugin does not have it follow the focus.
+    queryClient.mount();
     setupList();
     await settle();
     takeRequests();
@@ -282,7 +284,12 @@ describe('useLiveResources', () => {
     focusManager.setFocused(false);
     hub.push(item(8));
     await settle();
+    expect(takeRequests()).toEqual([]);
+
+    focusManager.setFocused(true);
+    await settle();
     expect(takeRequests()).toEqual(['page 1']);
+    queryClient.unmount();
   });
 
   it('asks nothing for a screen that was left', async () => {

@@ -1,4 +1,4 @@
-import { useQueryClient } from '@tanstack/vue-query';
+import { focusManager, useQueryClient } from '@tanstack/vue-query';
 import { applyUpdate, updatedCollection, type LiveResource } from './applyUpdate';
 import { useMercure, type MercureSubscription } from './useMercure';
 
@@ -29,9 +29,9 @@ export function useLiveResources(
     }
     refetching.add(resource);
     const queryKey = resource.keys.lists();
-    // Whether the window is seen or not: a browser also calls hidden one that another covers, and
-    // it would look frozen once uncovered.
-    while (outdated.has(resource)) {
+    // Hidden, the app shows its lists to no one: they are stale, so Tanstack Query refetches them
+    // when it is looked at again.
+    while (outdated.has(resource) && focusManager.isFocused()) {
       outdated.delete(resource);
       // A refetch sends again a request on its way, but a list's first one, which it waits for.
       await queryClient.cancelQueries({
@@ -41,6 +41,7 @@ export function useLiveResources(
       });
       await queryClient.refetchQueries({ queryKey, type: 'active' });
     }
+    outdated.delete(resource);
     refetching.delete(resource);
   }
 
