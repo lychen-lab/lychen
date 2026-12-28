@@ -33,4 +33,9 @@ export default {
   not_yours:
     'Cette annonce n’est pas la vôtre : seul son propriétaire peut la soumettre, l’archiver ou la supprimer.',
   error: 'L’opération a échoué. Réessayez.',
+  photo_conflict:
+    'Les photos ne changent que sur un brouillon : cette annonce a été soumise ou archivée.',
+  photo_refused:
+    'Cette photo a été refusée : un JPEG, PNG ou WebP de 5 Mo au plus, 10 photos au plus.',
+  photo_error: 'L’envoi de la photo a échoué. Réessayez.',
 };

@@ -47,5 +47,4 @@ export default {
     failed: 'Impossible de partager ou de copier le lien.',
   },
   back: 'Retour',
-  image_alt: "Illustration générique : aucune photo n'est disponible",
 };

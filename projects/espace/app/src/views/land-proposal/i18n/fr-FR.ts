@@ -7,6 +7,4 @@ export default {
   altitude: "d'altitude",
   about: 'À propos du terrain',
   activities: 'Activités possibles',
-  proposed_by: 'Proposé par {name}',
-  created_at: 'Annonce créée le {date}',
 };

@@ -1,21 +1,10 @@
-import type {
-  ApiAreaProposalPhotosUuidconfirmPatchResponse,
-  ApiAreaProposalsUuidphotosPostData,
-} from '@lychen/typescript-espace-api-sdk/generated/espace-api';
+import type { ApiAreaProposalPhotosUuidconfirmPatchResponse } from '@lychen/typescript-espace-api-sdk/generated/espace-api';
 import type { ApiMutationOptions } from '@lychen/vue-api-query/options';
 import { useMutation } from '@tanstack/vue-query';
 import { useAddAreaProposalPhoto } from '../../endpoints/area-proposal-photo/add-area-proposal-photo';
 import { useConfirmAreaProposalPhoto } from '../../endpoints/area-proposal-photo/confirm-area-proposal-photo';
 import { useDeleteAreaProposalPhoto } from '../../endpoints/area-proposal-photo/delete-area-proposal-photo';
-
-type PhotoContentType = ApiAreaProposalsUuidphotosPostData['body']['contentType'];
-
-/** The file types a photo may be. */
-export const PHOTO_CONTENT_TYPES: readonly PhotoContentType[] = [
-  'image/jpeg',
-  'image/png',
-  'image/webp',
-];
+import { PHOTO_CONTENT_TYPES, type PhotoContentType } from './photoContentTypes';
 
 export interface UploadAreaProposalPhotoVariables {
   proposalUuid: string;
