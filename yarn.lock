@@ -2353,6 +2353,7 @@ __metadata:
   resolution: "@lychen/espace-website@workspace:projects/espace/website"
   dependencies:
     "@lychen/css-core": "workspace:*"
+    "@lychen/typescript-api-client": "workspace:*"
     "@lychen/typescript-espace": "workspace:*"
     "@lychen/vite-ssg": "workspace:*"
     "@lychen/vue-business-espace-api": "workspace:*"

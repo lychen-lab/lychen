@@ -1,4 +1,4 @@
-import areaPlaceholder from '@/assets/area-placeholder.svg';
+import areaPlaceholder from '@lychen/vue-business-espace-core/area-proposal/assets/area-placeholder.svg';
 
 /**
  * What a proposal without a photo shows: a neutral illustration, which cannot be mistaken for a

@@ -11,11 +11,13 @@
       class="flex w-full flex-col gap-6"
       data-proposal
     >
-      <LandProposalGallery
-        :photos="proposal.photo ? [proposal.photo] : []"
-        :title="proposal.title ?? ''"
-        :placeholder="t('no_photo')"
-      />
+      <div class="aspect-4/3 w-full overflow-hidden rounded-3xl">
+        <LandProposalGallery
+          :photos="proposal.photo ? [proposal.photo] : []"
+          :title="proposal.title ?? ''"
+          :placeholder="areaPlaceholder"
+        />
+      </div>
       <div class="flex flex-col gap-2">
         <Title variant="h1">{{ proposal.title }}</Title>
         <p
@@ -48,10 +50,21 @@
       </section>
     </article>
     <Paragraph
-      v-else-if="isError || (mounted && !uuid)"
+      v-else-if="isUnavailable"
       data-state
       >{{ t('unavailable') }}</Paragraph
     >
+    <div
+      v-else-if="isError && !isFetching"
+      class="flex flex-col items-start gap-3"
+    >
+      <Paragraph data-state>{{ t('error') }}</Paragraph>
+      <Button
+        data-retry
+        @click="refetch()"
+        >{{ t('retry') }}</Button
+      >
+    </div>
     <p
       v-else
       role="status"
@@ -67,7 +80,9 @@ import { computed } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import { useHead } from '@unhead/vue';
 import { definePlace, useSchemaOrg } from '@unhead/schema-org/vue';
+import { readApiStatus } from '@lychen/typescript-api-client/readApiStatus';
 import { useGetPublicAreaProposal } from '@lychen/vue-business-espace-api/endpoints/public-area-proposal/get-public-area-proposal';
+import areaPlaceholder from '@lychen/vue-business-espace-core/area-proposal/assets/area-placeholder.svg';
 import LandProposalCharacteristics from '@lychen/vue-business-espace-core/area-proposal/components/characteristics/LandProposalCharacteristics.vue';
 import LandProposalGallery from '@lychen/vue-business-espace-core/area-proposal/components/gallery/LandProposalGallery.vue';
 import LandProposalRules from '@lychen/vue-business-espace-core/area-proposal/components/rules/LandProposalRules.vue';
@@ -91,7 +106,11 @@ const uuid = computed(() => {
   const value = route.query.id;
   return mounted.value && typeof value === 'string' && value !== '' ? value : undefined;
 });
-const { data: proposal, isError } = useGetPublicAreaProposal(uuid);
+const { data: proposal, error, isError, isFetching, refetch } = useGetPublicAreaProposal(uuid);
+// A 404 only: the network, the API or its limit of requests failing says nothing of the space.
+const isUnavailable = computed(
+  () => (mounted.value && !uuid.value) || readApiStatus(error.value) === 404,
+);
 
 const place = computed(() =>
   [proposal.value?.postalCode, proposal.value?.city].filter(Boolean).join(' '),

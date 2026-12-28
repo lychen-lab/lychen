@@ -43,9 +43,13 @@
             n(proposal.surfaceToShare ?? 0, 'square-meter')
           }}
         </div>
-        <div class="flex items-center gap-1">
+        <div
+          v-if="proposal.altitude != null"
+          class="flex items-center gap-1"
+          data-altitude
+        >
           <IconMountain class="size-4! text-lime-700 dark:text-lime-200" />{{
-            n(proposal.altitude ?? 0, 'meter')
+            n(proposal.altitude, 'meter')
           }}
         </div>
         <div
