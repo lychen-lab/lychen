@@ -6,19 +6,22 @@
       "path": "../../../libs/typescript/api-client"
     },
     {
+      "path": "../../../libs/typescript/utils"
+    },
+    {
       "path": "../../../libs/vite/pwa"
+    },
+    {
+      "path": "../../../libs/vue/business/espace/api"
+    },
+    {
+      "path": "../../../libs/vue/business/espace/core"
     },
     {
       "path": "../../../libs/vue/color-scheme"
     },
     {
       "path": "../../../libs/vue/components-core"
-    },
-    {
-      "path": "../../../libs/vue/business/espace/core"
-    },
-    {
-      "path": "../../../libs/vue/business/espace/api"
     },
     {
       "path": "../../../libs/vue/i18n"

@@ -634,7 +634,7 @@ export type ApiAreaProposalsGetCollectionData = {
          */
         'place[]'?: Array<'draft' | 'verification' | 'published' | 'archived'>;
         /**
-         * true: only the current user's own, whatever their place
+         * true: only the current user's own, whatever their place; false: all but theirs
          */
         mine?: boolean;
         /**
@@ -657,10 +657,6 @@ export type ApiAreaProposalsGetCollectionData = {
          * AreaProposal order[createdAt]
          */
         'order[createdAt]'?: 'asc' | 'desc' | 'ASC' | 'DESC';
-        /**
-         * AreaProposal order[createdAt]
-         */
-        'order[createdAt][]'?: Array<'asc' | 'desc' | 'ASC' | 'DESC'>;
     };
     url: '/api/area_proposals';
 };
@@ -713,7 +709,7 @@ export type ApiAreaProposalsplaceCountsGetData = {
     path?: never;
     query?: {
         /**
-         * true: only the current user's own, whatever their place
+         * true: only the current user's own, whatever their place; false: all but theirs
          */
         mine?: boolean;
         /**
@@ -1065,7 +1061,7 @@ export type ApiAreaRequestsGetCollectionData = {
          */
         'place[]'?: Array<'draft' | 'pending_validation' | 'active' | 'archived'>;
         /**
-         * true: only the current user's own, whatever their place
+         * true: only the current user's own, whatever their place; false: all but theirs
          */
         mine?: boolean;
         /**
@@ -1088,10 +1084,6 @@ export type ApiAreaRequestsGetCollectionData = {
          * AreaRequest order[createdAt]
          */
         'order[createdAt]'?: 'asc' | 'desc' | 'ASC' | 'DESC';
-        /**
-         * AreaRequest order[createdAt]
-         */
-        'order[createdAt][]'?: Array<'asc' | 'desc' | 'ASC' | 'DESC'>;
     };
     url: '/api/area_requests';
 };
