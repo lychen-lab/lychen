@@ -49,6 +49,42 @@ class AreaRequestJsonld implements AdditionalPropertiesInterface
     /**
      * @var string|null
      */
+    public ?string $postalCode;
+    /**
+     * Rounded to about a kilometre (PublicLocation): never the precise coordinates.
+     *
+     * @var float|null
+     */
+    public ?float $latitude;
+    /**
+     * @var float|null
+     */
+    public ?float $longitude;
+    /**
+     * In km, from the point of `?near=`: null without one.
+     *
+     * @var float|null
+     */
+    public ?float $distance;
+    /**
+     * @var \DateTime|null
+     */
+    public ?\DateTime $availableFrom;
+    /**
+     * @var \DateTime|null
+     */
+    public ?\DateTime $availableUntil;
+    /**
+     * @var list<string>
+     */
+    public array $areaTypes;
+    /**
+     * @var int|null
+     */
+    public ?int $searchRadius;
+    /**
+     * @var string|null
+     */
     public ?string $requesterFirstName;
     /**
      * @var string|null
@@ -72,6 +108,6 @@ class AreaRequestJsonld implements AdditionalPropertiesInterface
     public array $activities;
     public function definedProperties(): array
     {
-        return ['context' => '@context', 'id' => '@id', 'type' => '@type', 'title' => 'title', 'description' => 'description', 'archivedAt' => 'archivedAt', 'rejectionReason' => 'rejectionReason', 'minimalSurfaceRequested' => 'minimalSurfaceRequested', 'city' => 'city', 'requesterFirstName' => 'requesterFirstName', 'requesterLastName' => 'requesterLastName', 'uuid' => 'uuid', 'createdAt' => 'createdAt', 'place' => 'place', 'activities' => 'activities'];
+        return ['context' => '@context', 'id' => '@id', 'type' => '@type', 'title' => 'title', 'description' => 'description', 'archivedAt' => 'archivedAt', 'rejectionReason' => 'rejectionReason', 'minimalSurfaceRequested' => 'minimalSurfaceRequested', 'city' => 'city', 'postalCode' => 'postalCode', 'latitude' => 'latitude', 'longitude' => 'longitude', 'distance' => 'distance', 'availableFrom' => 'availableFrom', 'availableUntil' => 'availableUntil', 'areaTypes' => 'areaTypes', 'searchRadius' => 'searchRadius', 'requesterFirstName' => 'requesterFirstName', 'requesterLastName' => 'requesterLastName', 'uuid' => 'uuid', 'createdAt' => 'createdAt', 'place' => 'place', 'activities' => 'activities'];
     }
 }
