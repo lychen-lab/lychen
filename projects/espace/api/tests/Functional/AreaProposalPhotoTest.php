@@ -10,6 +10,7 @@ use App\Factory\AreaProposalPhotoFactory;
 use App\Factory\PersonFactory;
 use App\Storage\PhotoRules;
 use App\Tests\Utils\InMemoryPhotoStorage;
+use App\Tests\Utils\TestImage;
 use App\Workflow\AreaProposal\AreaProposalWorkflow;
 use Lychen\Test\AbstractApiTestCase;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
@@ -106,6 +107,64 @@ class AreaProposalPhotoTest extends AbstractApiTestCase
         $this->browser()->actingAs($owner)->patch($confirm)->assertStatus(200)->assertJsonMatches('status', 'ready');
         // Confirming it again changes nothing.
         $this->browser()->actingAs($owner)->patch($confirm)->assertStatus(200)->assertJsonMatches('status', 'ready');
+    }
+
+    /**
+     * The upload URL still holds after the confirmation, and the file of a phone says where it was
+     * taken: what is shown is a copy, cleaned, under a key no one was given a URL to write to.
+     */
+    public function testThePhotoShownIsACleanCopyTheUploadUrlCannotReach(): void
+    {
+        $owner = PersonFactory::createOne();
+        $proposal = AreaProposalFactory::createOne(['proposer' => $owner]);
+        $photo = AreaProposalPhotoFactory::createOne(['proposal' => $proposal, 'size' => 1000, 'contentType' => 'image/jpeg']);
+        $uploadKey = (string) $photo->getObjectKey();
+        InMemoryPhotoStorage::upload($uploadKey, 1000, 'image/jpeg');
+        self::assertStringContainsString(TestImage::SECRET, (string) InMemoryPhotoStorage::content($uploadKey));
+
+        $url = $this->browser()
+            ->actingAs($owner)
+            ->patch(\sprintf('/api/area_proposal_photos/%s/confirm', $photo->getUuid()))
+            ->assertStatus(200)
+            ->json()->decoded()['url'];
+
+        self::assertStringNotContainsString($uploadKey, $url);
+        self::assertCount(1, InMemoryPhotoStorage::keys(), 'What was uploaded is gone.');
+        [$shownKey] = InMemoryPhotoStorage::keys();
+        self::assertStringContainsString($shownKey, $url);
+        $shown = (string) InMemoryPhotoStorage::content($shownKey);
+        self::assertStringNotContainsString(TestImage::SECRET, $shown);
+
+        // The size is the one of the file shown.
+        $this->browser()
+            ->actingAs($owner)
+            ->get(\sprintf('/api/area_proposal_photos/%s', $photo->getUuid()))
+            ->assertStatus(200)
+            ->assertJsonMatches('size', \strlen($shown));
+
+        // Uploaded again to the same URL: the photo does not change.
+        InMemoryPhotoStorage::upload($uploadKey, 2000, 'image/jpeg');
+        $this->browser()->actingAs($owner)->patch(\sprintf('/api/area_proposal_photos/%s/confirm', $photo->getUuid()))->assertStatus(200);
+        self::assertSame($shown, InMemoryPhotoStorage::content($shownKey));
+    }
+
+    public function testAFileThatIsNoImageIsRefusedWhateverItSaysItIs(): void
+    {
+        $owner = PersonFactory::createOne();
+        $photo = AreaProposalPhotoFactory::createOne([
+            'proposal' => AreaProposalFactory::createOne(['proposer' => $owner]),
+            'size' => 13,
+            'contentType' => 'image/jpeg',
+        ]);
+        InMemoryPhotoStorage::upload((string) $photo->getObjectKey(), 13, 'image/jpeg', '<html></html>');
+
+        $this->browser()
+            ->actingAs($owner)
+            ->patch(\sprintf('/api/area_proposal_photos/%s/confirm', $photo->getUuid()))
+            ->assertStatus(422);
+
+        self::assertSame([], InMemoryPhotoStorage::keys());
+        self::assertSame(PhotoStatus::Pending, $photo->getStatus());
     }
 
     public function testAPhotoIsAJpegPngOrWebpOfFiveMegabytesAtMost(): void
