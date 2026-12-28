@@ -49,5 +49,4 @@ export default {
     failed: 'Unable to share or copy the link.',
   },
   back: 'Back',
-  image_alt: 'Generic illustration: no photo is available',
 } satisfies typeof frFr;

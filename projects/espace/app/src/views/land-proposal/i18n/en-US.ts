@@ -9,6 +9,4 @@ export default {
   altitude: 'altitude',
   about: 'About the space',
   activities: 'Possible activities',
-  proposed_by: 'Offered by {name}',
-  created_at: 'Listing created on {date}',
 } satisfies typeof frFr;

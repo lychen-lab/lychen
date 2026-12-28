@@ -1,0 +1,15 @@
+export default {
+  title: 'Photos ({count}/{max})',
+  hint: 'La première photo est la couverture de l’annonce. JPEG, PNG ou WebP, {size} Mo au plus.',
+  empty: 'Aucune photo pour l’instant.',
+  add: 'Ajouter des photos',
+  cover: 'Couverture',
+  photo_alt: 'Photo {position}',
+  move_before: 'Avancer la photo {position}',
+  move_after: 'Reculer la photo {position}',
+  remove: 'Supprimer la photo {position}',
+  uploading: 'Envoi en cours…',
+  rejected_type: '{name} n’est ni un JPEG, ni un PNG, ni un WebP.',
+  rejected_size: '{name} dépasse {size} Mo.',
+  rejected_count: 'Une annonce a {max} photos au plus : {count} fichier(s) laissé(s) de côté.',
+};

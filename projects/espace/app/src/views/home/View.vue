@@ -91,7 +91,7 @@
         >
           <LandProposalCard
             :proposal="proposal"
-            :image="AREA_PLACEHOLDER_IMAGE"
+            :image="coverImage(proposal)"
             :clickable="true"
             :display-city="true"
           />
@@ -115,7 +115,7 @@ import IconHeartHandshake from '@lychen/vue-icons/IconHeartHandshake.vue';
 import IconSearch from '@lychen/vue-icons/IconSearch.vue';
 import IconSprout from '@lychen/vue-icons/IconSprout.vue';
 import QueryState from '@/components/QueryState.vue';
-import { AREA_PLACEHOLDER_IMAGE } from '@/helpers/cards';
+import { coverImage } from '@/helpers/cards';
 import SectionLuk from '@/views/home/SectionLuk.vue';
 import { ROUTE_LAND_PROPOSAL } from '@/views/land-proposal';
 import { ROUTE_LAND_PROPOSALS } from '@/views/land-proposals';

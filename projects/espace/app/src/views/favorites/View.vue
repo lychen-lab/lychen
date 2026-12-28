@@ -52,7 +52,7 @@
           >
             <LandProposalCard
               :proposal="proposal"
-              :image="AREA_PLACEHOLDER_IMAGE"
+              :image="coverImage(proposal)"
               :clickable="true"
               :display-city="true"
               :display-favorite-button="true"
@@ -77,7 +77,7 @@ import Button from '@lychen/vue-components-core/button/Button.vue';
 import IconHeart from '@lychen/vue-icons/IconHeart.vue';
 import QueryState from '@/components/QueryState.vue';
 import { useFavorites } from '@/composables/useFavorites';
-import { AREA_PLACEHOLDER_IMAGE } from '@/helpers/cards';
+import { coverImage } from '@/helpers/cards';
 import { isNotFoundError } from '@/helpers/errors';
 import { ROUTE_LAND_PROPOSAL } from '@/views/land-proposal';
 import { ROUTE_LAND_PROPOSALS } from '@/views/land-proposals';
