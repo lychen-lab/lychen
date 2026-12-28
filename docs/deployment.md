@@ -581,6 +581,8 @@ another API.
   replaces the item wherever the query cache holds it, and the lists on screen are refetched at
   once: every open front that shows one asks the API for it at each change
   ([the rules](conventions/api-front-libs.md#the-api-part)).
+- Each open tab holds one connection. Over HTTP/1.1, as on the local hub, a browser opens six per
+  server at most: a seventh tab gets no update. HTTP/2 has no such limit.
 
 **Configuration**, on the API's compose (the dev defaults live in
 [`compose.yml`](../projects/espace/api/compose.yml)):
