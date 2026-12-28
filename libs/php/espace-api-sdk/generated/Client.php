@@ -82,10 +82,10 @@ class Client extends \Lychen\EspaceApiSdk\Generated\Runtime\Client\Client
      *    "itemsPerPage"?: int, //The number of items per page
      *    "pagination"?: bool, //Enable or disable pagination
      *    "place"?: string|array, //Filter by workflow place
-     *    "mine"?: bool, //true: only the current user's own, whatever their place
+     *    "mine"?: bool, //true: only the current user's own, whatever their place; false: all but theirs
      *    "activity"?: string|array, //Filter by activity code
      *    "city"?: string|array, //Filter by city (partial, case-insensitive)
-     *    "order[createdAt]"?: string|array, //AreaProposal order[createdAt]
+     *    "order[createdAt]"?: string, //AreaProposal order[createdAt]
      * } $queryParameters
      * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
      *
@@ -112,7 +112,7 @@ class Client extends \Lychen\EspaceApiSdk\Generated\Runtime\Client\Client
     /**
      * Counts the AreaProposals the user may see by workflow place, under the filters of the collection.
      * @param array{
-     *    "mine"?: bool, //true: only the current user's own, whatever their place
+     *    "mine"?: bool, //true: only the current user's own, whatever their place; false: all but theirs
      *    "activity"?: string|array, //Filter by activity code
      *    "city"?: string|array, //Filter by city (partial, case-insensitive)
      * } $queryParameters
@@ -249,10 +249,10 @@ class Client extends \Lychen\EspaceApiSdk\Generated\Runtime\Client\Client
      *    "itemsPerPage"?: int, //The number of items per page
      *    "pagination"?: bool, //Enable or disable pagination
      *    "place"?: string|array, //Filter by workflow place
-     *    "mine"?: bool, //true: only the current user's own, whatever their place
+     *    "mine"?: bool, //true: only the current user's own, whatever their place; false: all but theirs
      *    "activity"?: string|array, //Filter by activity code
      *    "city"?: string|array, //Filter by city (partial, case-insensitive)
-     *    "order[createdAt]"?: string|array, //AreaRequest order[createdAt]
+     *    "order[createdAt]"?: string, //AreaRequest order[createdAt]
      * } $queryParameters
      * @throws \Lychen\EspaceApiSdk\Generated\Exception\BadResponseException
      *

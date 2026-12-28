@@ -5,7 +5,7 @@ import type {
 import type { ApiMutationOptions } from '@lychen/vue-api-query/options';
 import { useMutation, useQueryClient } from '@tanstack/vue-query';
 import { useEspaceApi } from '../../../client/useEspaceApi';
-import { areaProposalKeys } from '../queryKeys';
+import { refetchChanged, refetchOnConflict } from '../upkeep';
 
 export interface UpdateAreaProposalVariables {
   uuid: string;
@@ -15,7 +15,8 @@ export interface UpdateAreaProposalVariables {
 
 /**
  * Changes an area proposal, `PATCH /api/area_proposals/{uuid}`, and resolves with it. By default, it then
- * refetches that area proposal and the lists.
+ * refetches that area proposal and the lists. Only a draft can be edited: any other place is a 409
+ * (`readApiStatus`), after which the proposal is refetched.
  */
 export function useUpdateAreaProposal(
   options: ApiMutationOptions<ApiAreaProposalsUuidPatchResponse, UpdateAreaProposalVariables> = {},
@@ -24,11 +25,8 @@ export function useUpdateAreaProposal(
   const queryClient = useQueryClient();
 
   return useMutation({
-    onSuccess: (_, { uuid }) =>
-      Promise.all([
-        queryClient.invalidateQueries({ queryKey: areaProposalKeys.detail(uuid) }),
-        queryClient.invalidateQueries({ queryKey: areaProposalKeys.lists() }),
-      ]),
+    onSuccess: (_, { uuid }) => refetchChanged(queryClient, uuid),
+    onError: (error, { uuid }) => refetchOnConflict(queryClient, error, uuid),
     ...options,
     async mutationFn({ uuid, body }: UpdateAreaProposalVariables) {
       const { data } = await api.apiAreaProposalsUuidPatch({
