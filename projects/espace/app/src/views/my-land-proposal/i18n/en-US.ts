@@ -32,6 +32,8 @@ export default {
   delete_confirm: 'Delete',
   conflict:
     'This listing changed state in the meantime: it has just been reloaded, check where it stands.',
+  has_contacts:
+    'People have contacted you about this listing: it cannot be deleted, as their messages would go with it. Once archived, no one sees it any more.',
   not_yours: 'This listing is not yours: only its owner can submit, archive or delete it.',
   error: 'The operation failed. Try again.',
 } satisfies typeof frFr;

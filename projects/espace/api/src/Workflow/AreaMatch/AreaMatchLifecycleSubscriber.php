@@ -15,7 +15,8 @@ use Symfony\Component\Workflow\TransitionBlocker;
  * transition: the API today, the Temporal activities of the MatchLifecycleWorkflow later.
  *
  * - Only a request still in time is answered: past its deadline it only expires.
- * - An answer dates the contact (answeredAt), an end too (endedAt).
+ * - An answer dates the contact (answeredAt), an end too (endedAt), and each is its latest
+ *   activity.
  * - The agreement closes the requester's request it answers, if it is still open.
  */
 final readonly class AreaMatchLifecycleSubscriber implements EventSubscriberInterface
@@ -70,11 +71,13 @@ final readonly class AreaMatchLifecycleSubscriber implements EventSubscriberInte
             return;
         }
 
+        $now = $this->clock->now();
+        $match->setLastActivityAt($now);
         if (\in_array($transition, self::ANSWERS, true)) {
-            $match->setAnsweredAt($this->clock->now());
+            $match->setAnsweredAt($now);
         }
         if (\in_array($transition, self::ENDS, true)) {
-            $match->setEndedAt($this->clock->now());
+            $match->setEndedAt($now);
         }
     }
 

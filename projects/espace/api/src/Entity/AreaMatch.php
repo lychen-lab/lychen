@@ -57,6 +57,10 @@ class AreaMatch extends AbstractIdOrmAndUuidApiIdentified
     #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $endedAt = null;
 
+    /** The latest of the request, the answer, the messages and the end: what orders the contacts. */
+    #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE)]
+    private \DateTimeImmutable $lastActivityAt;
+
     /**
      * @var Collection<int, AreaMatchMessage>
      */
@@ -67,6 +71,7 @@ class AreaMatch extends AbstractIdOrmAndUuidApiIdentified
     public function __construct()
     {
         parent::__construct();
+        $this->lastActivityAt = new \DateTimeImmutable();
         $this->messages = new ArrayCollection();
     }
 
@@ -183,6 +188,18 @@ class AreaMatch extends AbstractIdOrmAndUuidApiIdentified
     public function setEndedAt(?\DateTimeImmutable $endedAt): static
     {
         $this->endedAt = $endedAt;
+
+        return $this;
+    }
+
+    public function getLastActivityAt(): \DateTimeImmutable
+    {
+        return $this->lastActivityAt;
+    }
+
+    public function setLastActivityAt(\DateTimeImmutable $lastActivityAt): static
+    {
+        $this->lastActivityAt = $lastActivityAt;
 
         return $this;
     }

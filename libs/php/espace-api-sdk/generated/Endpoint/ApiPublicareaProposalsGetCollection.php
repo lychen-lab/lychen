@@ -9,7 +9,6 @@ class ApiPublicareaProposalsGetCollection extends \Lychen\EspaceApiSdk\Generated
      * @param array{
      *    "page"?: int, //The collection page number
      *    "itemsPerPage"?: int, //The number of items per page
-     *    "pagination"?: bool, //Enable or disable pagination
      *    "activity"?: string|array, //Filter by activity code
      *    "city"?: string|array, //Filter by city (partial, case-insensitive)
      *    "areaType"?: string|array, //Filter by kind of space
@@ -48,12 +47,11 @@ class ApiPublicareaProposalsGetCollection extends \Lychen\EspaceApiSdk\Generated
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
         $optionsResolver = parent::getQueryOptionsResolver();
-        $optionsResolver->setDefined(['page', 'itemsPerPage', 'pagination', 'activity', 'city', 'areaType', 'surfaceToShare[gt]', 'surfaceToShare[gte]', 'surfaceToShare[lt]', 'surfaceToShare[lte]', 'surfaceToShare[ne]', 'surfaceToShare[between]', 'near', 'radius', 'order[createdAt]']);
+        $optionsResolver->setDefined(['page', 'itemsPerPage', 'activity', 'city', 'areaType', 'surfaceToShare[gt]', 'surfaceToShare[gte]', 'surfaceToShare[lt]', 'surfaceToShare[lte]', 'surfaceToShare[ne]', 'surfaceToShare[between]', 'near', 'radius', 'order[createdAt]']);
         $optionsResolver->setRequired([]);
         $optionsResolver->setDefaults([]);
         $optionsResolver->addAllowedTypes('page', ['int']);
         $optionsResolver->addAllowedTypes('itemsPerPage', ['int']);
-        $optionsResolver->addAllowedTypes('pagination', ['bool']);
         $optionsResolver->addAllowedTypes('activity', ['string', 'array']);
         $optionsResolver->addAllowedTypes('city', ['string', 'array']);
         $optionsResolver->addAllowedTypes('areaType', ['string', 'array']);
@@ -70,7 +68,7 @@ class ApiPublicareaProposalsGetCollection extends \Lychen\EspaceApiSdk\Generated
     }
     protected function getQueryStyles(): array
     {
-        return ['page' => ['style' => 'form', 'explode' => true], 'itemsPerPage' => ['style' => 'form', 'explode' => true], 'pagination' => ['style' => 'form', 'explode' => true], 'activity' => ['style' => 'deepObject', 'explode' => true], 'city' => ['style' => 'deepObject', 'explode' => true], 'areaType' => ['style' => 'deepObject', 'explode' => true], 'surfaceToShare[gt]' => ['style' => 'form', 'explode' => false], 'surfaceToShare[gte]' => ['style' => 'form', 'explode' => false], 'surfaceToShare[lt]' => ['style' => 'form', 'explode' => false], 'surfaceToShare[lte]' => ['style' => 'form', 'explode' => false], 'surfaceToShare[ne]' => ['style' => 'form', 'explode' => false], 'surfaceToShare[between]' => ['style' => 'form', 'explode' => false], 'near' => ['style' => 'form', 'explode' => true], 'radius' => ['style' => 'form', 'explode' => true], 'order[createdAt]' => ['style' => 'form', 'explode' => true]];
+        return ['page' => ['style' => 'form', 'explode' => true], 'itemsPerPage' => ['style' => 'form', 'explode' => true], 'activity' => ['style' => 'deepObject', 'explode' => true], 'city' => ['style' => 'deepObject', 'explode' => true], 'areaType' => ['style' => 'deepObject', 'explode' => true], 'surfaceToShare[gt]' => ['style' => 'form', 'explode' => false], 'surfaceToShare[gte]' => ['style' => 'form', 'explode' => false], 'surfaceToShare[lt]' => ['style' => 'form', 'explode' => false], 'surfaceToShare[lte]' => ['style' => 'form', 'explode' => false], 'surfaceToShare[ne]' => ['style' => 'form', 'explode' => false], 'surfaceToShare[between]' => ['style' => 'form', 'explode' => false], 'near' => ['style' => 'form', 'explode' => true], 'radius' => ['style' => 'form', 'explode' => true], 'order[createdAt]' => ['style' => 'form', 'explode' => true]];
     }
     /**
      * {@inheritdoc}
