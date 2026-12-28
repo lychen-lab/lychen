@@ -2,10 +2,12 @@
 
 namespace App\Api\Resource\AreaProposal;
 
+use ApiPlatform\Doctrine\Orm\Filter\ComparisonFilter;
 use ApiPlatform\Doctrine\Orm\Filter\ExactFilter;
 use ApiPlatform\Doctrine\Orm\Filter\PartialSearchFilter;
 use ApiPlatform\Doctrine\Orm\Filter\SortFilter;
 use ApiPlatform\Doctrine\Orm\State\Options;
+use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
@@ -18,12 +20,21 @@ use App\Api\Resource\AreaProposal\Dto\AreaProposalPatch;
 use App\Api\Resource\AreaProposal\Dto\AreaProposalPost;
 use App\Api\Resource\AreaProposal\Dto\AreaProposalReject;
 use App\Api\State\DraftContentProcessor;
+use App\Api\State\GeolocateProcessor;
 use App\Api\Trait\ActivitiesAsStringTrait;
 use App\Api\Trait\PlaceTrait;
 use App\Api\Trait\UninitializedUuidIdentifierProperty;
+use App\Api\Transform\DistanceFromSearchPoint;
 use App\Api\Transform\PersonName;
 use App\Doctrine\Filter\MineFilter;
+use App\Doctrine\Filter\NearFilter;
 use App\Entity\AreaProposal as AreaProposalEntity;
+use App\Entity\Enum\AreaType;
+use App\Entity\Enum\Compensation;
+use App\Entity\Enum\SoilType;
+use App\Entity\Enum\SunExposure;
+use App\Geocoding\Coordinates;
+use App\Geocoding\PublicLocation;
 use App\Workflow\AreaProposal\AreaProposalWorkflow;
 use Lychen\Api\Output\Counts;
 use Lychen\Api\Output\WorkflowDiagram;
@@ -32,6 +43,9 @@ use Lychen\Api\State\WorkflowDiagramProvider;
 use Lychen\Api\State\WorkflowTransitionProcessor;
 use Lychen\Api\Trait\CreatedAtProperty;
 use Symfony\Component\ObjectMapper\Attribute\Map;
+use Symfony\Component\Serializer\Attribute\Context;
+use Symfony\Component\Serializer\Normalizer\DateTimeNormalizer;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * Keep this the only class mapped from the AreaProposal entity: Symfony registers a
@@ -74,6 +88,28 @@ use Symfony\Component\ObjectMapper\Attribute\Map;
             property: 'city',
             description: 'Filter by city (partial, case-insensitive)',
         ),
+        'areaType' => new QueryParameter(
+            schema: ['type' => 'string', 'enum' => AreaType::VALUES],
+            filter: new ExactFilter(),
+            property: 'areaType',
+            description: 'Filter by kind of space',
+        ),
+        'surfaceToShare' => new QueryParameter(
+            filter: new ComparisonFilter(new ExactFilter()),
+            property: 'surfaceToShare',
+            description: 'Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)',
+        ),
+        'near' => new QueryParameter(
+            schema: ['type' => 'string', 'example' => '45.76,4.83'],
+            filter: NearFilter::class,
+            constraints: [new Assert\Regex(pattern: Coordinates::PATTERN, message: 'Write the point latitude,longitude, in decimal degrees.')],
+            description: 'latitude,longitude: only the listings within radius km of this point, each with its distance',
+        ),
+        'radius' => new QueryParameter(
+            schema: ['type' => 'integer', 'minimum' => 1, 'maximum' => 200, 'default' => NearFilter::DEFAULT_RADIUS_KM],
+            constraints: [new Assert\Range(min: 1, max: 200)],
+            description: 'The radius of near, in km',
+        ),
     ],
     output: Counts::class,
     map: false,
@@ -103,13 +139,36 @@ use Symfony\Component\ObjectMapper\Attribute\Map;
             property: 'city',
             description: 'Filter by city (partial, case-insensitive)',
         ),
+        'areaType' => new QueryParameter(
+            schema: ['type' => 'string', 'enum' => AreaType::VALUES],
+            filter: new ExactFilter(),
+            property: 'areaType',
+            description: 'Filter by kind of space',
+        ),
+        'surfaceToShare' => new QueryParameter(
+            filter: new ComparisonFilter(new ExactFilter()),
+            property: 'surfaceToShare',
+            description: 'Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)',
+        ),
+        'near' => new QueryParameter(
+            schema: ['type' => 'string', 'example' => '45.76,4.83'],
+            filter: NearFilter::class,
+            constraints: [new Assert\Regex(pattern: Coordinates::PATTERN, message: 'Write the point latitude,longitude, in decimal degrees.')],
+            description: 'latitude,longitude: only the listings within radius km of this point, each with its distance',
+        ),
+        'radius' => new QueryParameter(
+            schema: ['type' => 'integer', 'minimum' => 1, 'maximum' => 200, 'default' => NearFilter::DEFAULT_RADIUS_KM],
+            constraints: [new Assert\Range(min: 1, max: 200)],
+            description: 'The radius of near, in km',
+        ),
         'order[createdAt]' => new QueryParameter(
             filter: new SortFilter(),
             property: 'createdAt',
         ),
     ],
 )]
-#[Post(input: AreaProposalPost::class, collectDenormalizationErrors: true)]
+// Geocoded from the postal code and city before it is persisted.
+#[Post(input: AreaProposalPost::class, collectDenormalizationErrors: true, processor: GeolocateProcessor::class)]
 // Only a draft can be edited (409 otherwise).
 #[Patch(input: AreaProposalPatch::class, collectDenormalizationErrors: true, processor: DraftContentProcessor::class)]
 // One PATCH per workflow transition. map: false hands the entity itself to the processor,
@@ -171,6 +230,43 @@ final class AreaProposal
     public ?int $surfaceToShare = null;
     public ?string $city = null;
     public ?int $altitude = null;
+    public ?string $postalCode = null;
+
+    /**
+     * Rounded to about a kilometre (PublicLocation): never the precise coordinates.
+     */
+    #[Map(transform: [PublicLocation::class, 'round'])]
+    public ?float $latitude = null;
+
+    #[Map(transform: [PublicLocation::class, 'round'])]
+    public ?float $longitude = null;
+
+    /**
+     * In km, from the point of `?near=`: null without one.
+     */
+    #[Map(source: 'latitude', transform: DistanceFromSearchPoint::class)]
+    public ?float $distance = null;
+
+    #[ApiProperty(schema: ['type' => ['string', 'null'], 'format' => 'date'])]
+    #[Context(normalizationContext: [DateTimeNormalizer::FORMAT_KEY => 'Y-m-d'], denormalizationContext: [DateTimeNormalizer::FORMAT_KEY => '!Y-m-d'])]
+    public ?\DateTimeImmutable $availableFrom = null;
+
+    #[ApiProperty(schema: ['type' => ['string', 'null'], 'format' => 'date'])]
+    #[Context(normalizationContext: [DateTimeNormalizer::FORMAT_KEY => 'Y-m-d'], denormalizationContext: [DateTimeNormalizer::FORMAT_KEY => '!Y-m-d'])]
+    public ?\DateTimeImmutable $availableUntil = null;
+    public ?AreaType $areaType = null;
+    public ?bool $waterAccess = null;
+    public ?bool $toolsAvailable = null;
+    public ?bool $storageAvailable = null;
+    public ?bool $accessibleForReducedMobility = null;
+    public ?SunExposure $sunExposure = null;
+    public ?SoilType $soilType = null;
+
+    /**
+     * @var list<string>
+     */
+    public array $rules = [];
+    public ?Compensation $compensation = null;
 
     #[Map(source: 'proposer', transform: [PersonName::class, 'givenName'])]
     public ?string $proposerFirstName = null;

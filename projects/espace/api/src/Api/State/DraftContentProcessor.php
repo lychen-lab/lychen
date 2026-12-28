@@ -6,7 +6,6 @@ use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
 use App\Entity\AreaListingInterface;
 use App\Workflow\AreaLifecycle;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 
 /**
@@ -21,12 +20,9 @@ use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
  */
 final readonly class DraftContentProcessor implements ProcessorInterface
 {
-    /**
-     * @param ProcessorInterface<object, object> $persistProcessor
-     */
     public function __construct(
-        #[Autowire(service: 'api_platform.doctrine.orm.state.persist_processor')]
-        private ProcessorInterface $persistProcessor,
+        // Persists the draft, geocoded again if its postal code or city changed.
+        private GeolocateProcessor $persistProcessor,
         private AreaLifecycle $lifecycle,
     ) {
     }

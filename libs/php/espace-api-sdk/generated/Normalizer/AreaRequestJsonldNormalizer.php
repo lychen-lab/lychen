@@ -145,14 +145,116 @@ class AreaRequestJsonldNormalizer implements DenormalizerInterface, NormalizerIn
             $object->city = null;
             unset($data['city']);
         }
-        if (\array_key_exists('requesterFirstName', $data) && $data['requesterFirstName'] !== null) {
-            $value_6 = $data['requesterFirstName'];
-            if (is_string($data['requesterFirstName'])) {
-                $value_6 = $data['requesterFirstName'];
-            } elseif (is_null($data['requesterFirstName'])) {
-                $value_6 = $data['requesterFirstName'];
+        if (\array_key_exists('postalCode', $data) && $data['postalCode'] !== null) {
+            $value_6 = $data['postalCode'];
+            if (is_string($data['postalCode'])) {
+                $value_6 = $data['postalCode'];
+            } elseif (is_null($data['postalCode'])) {
+                $value_6 = $data['postalCode'];
             }
-            $object->requesterFirstName = $value_6;
+            $object->postalCode = $value_6;
+            unset($data['postalCode']);
+        }
+        elseif (\array_key_exists('postalCode', $data)) {
+            $object->postalCode = null;
+            unset($data['postalCode']);
+        }
+        if (\array_key_exists('latitude', $data) && $data['latitude'] !== null) {
+            $value_7 = $data['latitude'];
+            if (is_float($data['latitude'])) {
+                $value_7 = $data['latitude'];
+            } elseif (is_null($data['latitude'])) {
+                $value_7 = $data['latitude'];
+            }
+            $object->latitude = $value_7;
+            unset($data['latitude']);
+        }
+        elseif (\array_key_exists('latitude', $data)) {
+            $object->latitude = null;
+            unset($data['latitude']);
+        }
+        if (\array_key_exists('longitude', $data) && $data['longitude'] !== null) {
+            $value_8 = $data['longitude'];
+            if (is_float($data['longitude'])) {
+                $value_8 = $data['longitude'];
+            } elseif (is_null($data['longitude'])) {
+                $value_8 = $data['longitude'];
+            }
+            $object->longitude = $value_8;
+            unset($data['longitude']);
+        }
+        elseif (\array_key_exists('longitude', $data)) {
+            $object->longitude = null;
+            unset($data['longitude']);
+        }
+        if (\array_key_exists('distance', $data) && $data['distance'] !== null) {
+            $value_9 = $data['distance'];
+            if (is_float($data['distance'])) {
+                $value_9 = $data['distance'];
+            } elseif (is_null($data['distance'])) {
+                $value_9 = $data['distance'];
+            }
+            $object->distance = $value_9;
+            unset($data['distance']);
+        }
+        elseif (\array_key_exists('distance', $data)) {
+            $object->distance = null;
+            unset($data['distance']);
+        }
+        if (\array_key_exists('availableFrom', $data) && $data['availableFrom'] !== null) {
+            $date_1 = \DateTime::createFromFormat('Y-m-d', $data['availableFrom']);
+            if (false === $date_1) {
+                throw new \Lychen\EspaceApiSdk\Generated\Runtime\Normalizer\InvalidDateException($data['availableFrom'], 'Y-m-d');
+            }
+            $object->availableFrom = $date_1->setTime(0, 0, 0);
+            unset($data['availableFrom']);
+        }
+        elseif (\array_key_exists('availableFrom', $data)) {
+            $object->availableFrom = null;
+            unset($data['availableFrom']);
+        }
+        if (\array_key_exists('availableUntil', $data) && $data['availableUntil'] !== null) {
+            $date_2 = \DateTime::createFromFormat('Y-m-d', $data['availableUntil']);
+            if (false === $date_2) {
+                throw new \Lychen\EspaceApiSdk\Generated\Runtime\Normalizer\InvalidDateException($data['availableUntil'], 'Y-m-d');
+            }
+            $object->availableUntil = $date_2->setTime(0, 0, 0);
+            unset($data['availableUntil']);
+        }
+        elseif (\array_key_exists('availableUntil', $data)) {
+            $object->availableUntil = null;
+            unset($data['availableUntil']);
+        }
+        if (\array_key_exists('areaTypes', $data)) {
+            $values = [];
+            foreach ($data['areaTypes'] as $value_10) {
+                $values[] = $value_10;
+            }
+            $object->areaTypes = $values;
+            unset($data['areaTypes']);
+        }
+        if (\array_key_exists('searchRadius', $data) && $data['searchRadius'] !== null) {
+            $value_11 = $data['searchRadius'];
+            if (is_int($data['searchRadius'])) {
+                $value_11 = $data['searchRadius'];
+            } elseif (is_null($data['searchRadius'])) {
+                $value_11 = $data['searchRadius'];
+            }
+            $object->searchRadius = $value_11;
+            unset($data['searchRadius']);
+        }
+        elseif (\array_key_exists('searchRadius', $data)) {
+            $object->searchRadius = null;
+            unset($data['searchRadius']);
+        }
+        if (\array_key_exists('requesterFirstName', $data) && $data['requesterFirstName'] !== null) {
+            $value_12 = $data['requesterFirstName'];
+            if (is_string($data['requesterFirstName'])) {
+                $value_12 = $data['requesterFirstName'];
+            } elseif (is_null($data['requesterFirstName'])) {
+                $value_12 = $data['requesterFirstName'];
+            }
+            $object->requesterFirstName = $value_12;
             unset($data['requesterFirstName']);
         }
         elseif (\array_key_exists('requesterFirstName', $data)) {
@@ -160,13 +262,13 @@ class AreaRequestJsonldNormalizer implements DenormalizerInterface, NormalizerIn
             unset($data['requesterFirstName']);
         }
         if (\array_key_exists('requesterLastName', $data) && $data['requesterLastName'] !== null) {
-            $value_7 = $data['requesterLastName'];
+            $value_13 = $data['requesterLastName'];
             if (is_string($data['requesterLastName'])) {
-                $value_7 = $data['requesterLastName'];
+                $value_13 = $data['requesterLastName'];
             } elseif (is_null($data['requesterLastName'])) {
-                $value_7 = $data['requesterLastName'];
+                $value_13 = $data['requesterLastName'];
             }
-            $object->requesterLastName = $value_7;
+            $object->requesterLastName = $value_13;
             unset($data['requesterLastName']);
         }
         elseif (\array_key_exists('requesterLastName', $data)) {
@@ -174,13 +276,13 @@ class AreaRequestJsonldNormalizer implements DenormalizerInterface, NormalizerIn
             unset($data['requesterLastName']);
         }
         if (\array_key_exists('uuid', $data) && $data['uuid'] !== null) {
-            $value_8 = $data['uuid'];
+            $value_14 = $data['uuid'];
             if (is_string($data['uuid'])) {
-                $value_8 = $data['uuid'];
+                $value_14 = $data['uuid'];
             } elseif (is_null($data['uuid'])) {
-                $value_8 = $data['uuid'];
+                $value_14 = $data['uuid'];
             }
-            $object->uuid = $value_8;
+            $object->uuid = $value_14;
             unset($data['uuid']);
         }
         elseif (\array_key_exists('uuid', $data)) {
@@ -188,11 +290,11 @@ class AreaRequestJsonldNormalizer implements DenormalizerInterface, NormalizerIn
             unset($data['uuid']);
         }
         if (\array_key_exists('createdAt', $data) && $data['createdAt'] !== null) {
-            $date_1 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['createdAt']);
-            if (false === $date_1) {
+            $date_3 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['createdAt']);
+            if (false === $date_3) {
                 if (is_string($data['createdAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['createdAt'])) {
                     try {
-                        $date_1 = new \DateTime($data['createdAt']);
+                        $date_3 = new \DateTime($data['createdAt']);
                     } catch (\Exception) {
                         throw new \Lychen\EspaceApiSdk\Generated\Runtime\Normalizer\InvalidDateException($data['createdAt'], 'Y-m-d\TH:i:sP');
                     }
@@ -200,7 +302,7 @@ class AreaRequestJsonldNormalizer implements DenormalizerInterface, NormalizerIn
                     throw new \Lychen\EspaceApiSdk\Generated\Runtime\Normalizer\InvalidDateException($data['createdAt'], 'Y-m-d\TH:i:sP');
                 }
             }
-            $object->createdAt = $date_1;
+            $object->createdAt = $date_3;
             unset($data['createdAt']);
         }
         elseif (\array_key_exists('createdAt', $data)) {
@@ -208,13 +310,13 @@ class AreaRequestJsonldNormalizer implements DenormalizerInterface, NormalizerIn
             unset($data['createdAt']);
         }
         if (\array_key_exists('place', $data) && $data['place'] !== null) {
-            $value_9 = $data['place'];
+            $value_15 = $data['place'];
             if (is_string($data['place'])) {
-                $value_9 = $data['place'];
+                $value_15 = $data['place'];
             } elseif (is_null($data['place'])) {
-                $value_9 = $data['place'];
+                $value_15 = $data['place'];
             }
-            $object->place = $value_9;
+            $object->place = $value_15;
             unset($data['place']);
         }
         elseif (\array_key_exists('place', $data)) {
@@ -222,16 +324,16 @@ class AreaRequestJsonldNormalizer implements DenormalizerInterface, NormalizerIn
             unset($data['place']);
         }
         if (\array_key_exists('activities', $data)) {
-            $values = [];
-            foreach ($data['activities'] as $value_10) {
-                $values[] = $value_10;
+            $values_1 = [];
+            foreach ($data['activities'] as $value_16) {
+                $values_1[] = $value_16;
             }
-            $object->activities = $values;
+            $object->activities = $values_1;
             unset($data['activities']);
         }
-        foreach ($data as $key => $value_11) {
+        foreach ($data as $key => $value_17) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_11;
+                $object[$key] = $value_17;
             }
         }
         return $object;
@@ -305,55 +407,113 @@ class AreaRequestJsonldNormalizer implements DenormalizerInterface, NormalizerIn
             }
             $dataArray['city'] = $value_5;
         }
-        if (array_key_exists('requesterFirstName', get_object_vars($data)) && null !== ($data->requesterFirstName ?? null)) {
-            $value_6 = $data->requesterFirstName;
-            if (is_string($data->requesterFirstName)) {
-                $value_6 = $data->requesterFirstName;
-            } elseif (is_null($data->requesterFirstName)) {
-                $value_6 = $data->requesterFirstName;
+        if (array_key_exists('postalCode', get_object_vars($data)) && null !== ($data->postalCode ?? null)) {
+            $value_6 = $data->postalCode;
+            if (is_string($data->postalCode)) {
+                $value_6 = $data->postalCode;
+            } elseif (is_null($data->postalCode)) {
+                $value_6 = $data->postalCode;
             }
-            $dataArray['requesterFirstName'] = $value_6;
+            $dataArray['postalCode'] = $value_6;
+        }
+        if (array_key_exists('latitude', get_object_vars($data)) && null !== ($data->latitude ?? null)) {
+            $value_7 = $data->latitude;
+            if (is_float($data->latitude)) {
+                $value_7 = $data->latitude;
+            } elseif (is_null($data->latitude)) {
+                $value_7 = $data->latitude;
+            }
+            $dataArray['latitude'] = $value_7;
+        }
+        if (array_key_exists('longitude', get_object_vars($data)) && null !== ($data->longitude ?? null)) {
+            $value_8 = $data->longitude;
+            if (is_float($data->longitude)) {
+                $value_8 = $data->longitude;
+            } elseif (is_null($data->longitude)) {
+                $value_8 = $data->longitude;
+            }
+            $dataArray['longitude'] = $value_8;
+        }
+        if (array_key_exists('distance', get_object_vars($data)) && null !== ($data->distance ?? null)) {
+            $value_9 = $data->distance;
+            if (is_float($data->distance)) {
+                $value_9 = $data->distance;
+            } elseif (is_null($data->distance)) {
+                $value_9 = $data->distance;
+            }
+            $dataArray['distance'] = $value_9;
+        }
+        if (array_key_exists('availableFrom', get_object_vars($data)) && null !== ($data->availableFrom ?? null)) {
+            $dataArray['availableFrom'] = $data->availableFrom?->format('Y-m-d');
+        }
+        if (array_key_exists('availableUntil', get_object_vars($data)) && null !== ($data->availableUntil ?? null)) {
+            $dataArray['availableUntil'] = $data->availableUntil?->format('Y-m-d');
+        }
+        if (array_key_exists('areaTypes', get_object_vars($data)) && null !== ($data->areaTypes ?? null)) {
+            $values = [];
+            foreach ($data->areaTypes as $value_10) {
+                $values[] = $value_10;
+            }
+            $dataArray['areaTypes'] = $values;
+        }
+        if (array_key_exists('searchRadius', get_object_vars($data)) && null !== ($data->searchRadius ?? null)) {
+            $value_11 = $data->searchRadius;
+            if (is_int($data->searchRadius)) {
+                $value_11 = $data->searchRadius;
+            } elseif (is_null($data->searchRadius)) {
+                $value_11 = $data->searchRadius;
+            }
+            $dataArray['searchRadius'] = $value_11;
+        }
+        if (array_key_exists('requesterFirstName', get_object_vars($data)) && null !== ($data->requesterFirstName ?? null)) {
+            $value_12 = $data->requesterFirstName;
+            if (is_string($data->requesterFirstName)) {
+                $value_12 = $data->requesterFirstName;
+            } elseif (is_null($data->requesterFirstName)) {
+                $value_12 = $data->requesterFirstName;
+            }
+            $dataArray['requesterFirstName'] = $value_12;
         }
         if (array_key_exists('requesterLastName', get_object_vars($data)) && null !== ($data->requesterLastName ?? null)) {
-            $value_7 = $data->requesterLastName;
+            $value_13 = $data->requesterLastName;
             if (is_string($data->requesterLastName)) {
-                $value_7 = $data->requesterLastName;
+                $value_13 = $data->requesterLastName;
             } elseif (is_null($data->requesterLastName)) {
-                $value_7 = $data->requesterLastName;
+                $value_13 = $data->requesterLastName;
             }
-            $dataArray['requesterLastName'] = $value_7;
+            $dataArray['requesterLastName'] = $value_13;
         }
         if (array_key_exists('uuid', get_object_vars($data)) && null !== ($data->uuid ?? null)) {
-            $value_8 = $data->uuid;
+            $value_14 = $data->uuid;
             if (is_string($data->uuid)) {
-                $value_8 = $data->uuid;
+                $value_14 = $data->uuid;
             } elseif (is_null($data->uuid)) {
-                $value_8 = $data->uuid;
+                $value_14 = $data->uuid;
             }
-            $dataArray['uuid'] = $value_8;
+            $dataArray['uuid'] = $value_14;
         }
         if (array_key_exists('createdAt', get_object_vars($data)) && null !== ($data->createdAt ?? null)) {
             $dataArray['createdAt'] = $data->createdAt?->format('000000' === $data->createdAt?->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('place', get_object_vars($data)) && null !== ($data->place ?? null)) {
-            $value_9 = $data->place;
+            $value_15 = $data->place;
             if (is_string($data->place)) {
-                $value_9 = $data->place;
+                $value_15 = $data->place;
             } elseif (is_null($data->place)) {
-                $value_9 = $data->place;
+                $value_15 = $data->place;
             }
-            $dataArray['place'] = $value_9;
+            $dataArray['place'] = $value_15;
         }
         if (array_key_exists('activities', get_object_vars($data)) && null !== ($data->activities ?? null)) {
-            $values = [];
-            foreach ($data->activities as $value_10) {
-                $values[] = $value_10;
+            $values_1 = [];
+            foreach ($data->activities as $value_16) {
+                $values_1[] = $value_16;
             }
-            $dataArray['activities'] = $values;
+            $dataArray['activities'] = $values_1;
         }
-        foreach ($data->additionalPropertyEntries() as $key => $value_11) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_17) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_11;
+                $dataArray[$key] = $value_17;
             }
         }
         return $dataArray;

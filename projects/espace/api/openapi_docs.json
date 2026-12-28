@@ -574,6 +574,151 @@
                         "explode": true
                     },
                     {
+                        "name": "areaType",
+                        "in": "query",
+                        "description": "Filter by kind of space",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "garden",
+                                "field",
+                                "orchard",
+                                "cellar",
+                                "greenhouse",
+                                "rooftop",
+                                "other"
+                            ]
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "areaType[]",
+                        "in": "query",
+                        "description": "Filter by kind of space",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "garden",
+                                    "field",
+                                    "orchard",
+                                    "cellar",
+                                    "greenhouse",
+                                    "rooftop",
+                                    "other"
+                                ]
+                            }
+                        },
+                        "style": "deepObject",
+                        "explode": true
+                    },
+                    {
+                        "name": "surfaceToShare[gt]",
+                        "in": "query",
+                        "description": "Filter by surface to share, in m\u00b2: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": false
+                    },
+                    {
+                        "name": "surfaceToShare[gte]",
+                        "in": "query",
+                        "description": "Filter by surface to share, in m\u00b2: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": false
+                    },
+                    {
+                        "name": "surfaceToShare[lt]",
+                        "in": "query",
+                        "description": "Filter by surface to share, in m\u00b2: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": false
+                    },
+                    {
+                        "name": "surfaceToShare[lte]",
+                        "in": "query",
+                        "description": "Filter by surface to share, in m\u00b2: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": false
+                    },
+                    {
+                        "name": "surfaceToShare[ne]",
+                        "in": "query",
+                        "description": "Filter by surface to share, in m\u00b2: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": false
+                    },
+                    {
+                        "name": "surfaceToShare[between]",
+                        "in": "query",
+                        "description": "Filter by surface to share, in m\u00b2: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": false
+                    },
+                    {
+                        "name": "near",
+                        "in": "query",
+                        "description": "latitude,longitude: only the listings within radius km of this point, each with its distance",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "45.76,4.83"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "radius",
+                        "in": "query",
+                        "description": "The radius of near, in km",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 200,
+                            "default": 10
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
                         "name": "order[createdAt]",
                         "in": "query",
                         "description": "AreaProposal order[createdAt]",
@@ -775,6 +920,151 @@
                             }
                         },
                         "style": "deepObject",
+                        "explode": true
+                    },
+                    {
+                        "name": "areaType",
+                        "in": "query",
+                        "description": "Filter by kind of space",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "garden",
+                                "field",
+                                "orchard",
+                                "cellar",
+                                "greenhouse",
+                                "rooftop",
+                                "other"
+                            ]
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "areaType[]",
+                        "in": "query",
+                        "description": "Filter by kind of space",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "garden",
+                                    "field",
+                                    "orchard",
+                                    "cellar",
+                                    "greenhouse",
+                                    "rooftop",
+                                    "other"
+                                ]
+                            }
+                        },
+                        "style": "deepObject",
+                        "explode": true
+                    },
+                    {
+                        "name": "surfaceToShare[gt]",
+                        "in": "query",
+                        "description": "Filter by surface to share, in m\u00b2: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": false
+                    },
+                    {
+                        "name": "surfaceToShare[gte]",
+                        "in": "query",
+                        "description": "Filter by surface to share, in m\u00b2: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": false
+                    },
+                    {
+                        "name": "surfaceToShare[lt]",
+                        "in": "query",
+                        "description": "Filter by surface to share, in m\u00b2: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": false
+                    },
+                    {
+                        "name": "surfaceToShare[lte]",
+                        "in": "query",
+                        "description": "Filter by surface to share, in m\u00b2: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": false
+                    },
+                    {
+                        "name": "surfaceToShare[ne]",
+                        "in": "query",
+                        "description": "Filter by surface to share, in m\u00b2: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": false
+                    },
+                    {
+                        "name": "surfaceToShare[between]",
+                        "in": "query",
+                        "description": "Filter by surface to share, in m\u00b2: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": false
+                    },
+                    {
+                        "name": "near",
+                        "in": "query",
+                        "description": "latitude,longitude: only the listings within radius km of this point, each with its distance",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "45.76,4.83"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "radius",
+                        "in": "query",
+                        "description": "The radius of near, in km",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 200,
+                            "default": 10
+                        },
+                        "style": "form",
                         "explode": true
                     }
                 ]
@@ -1650,6 +1940,34 @@
                         "explode": true
                     },
                     {
+                        "name": "near",
+                        "in": "query",
+                        "description": "latitude,longitude: only the listings within radius km of this point, each with its distance",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "45.76,4.83"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "radius",
+                        "in": "query",
+                        "description": "The radius of near, in km",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 200,
+                            "default": 10
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
                         "name": "order[createdAt]",
                         "in": "query",
                         "description": "AreaRequest order[createdAt]",
@@ -1851,6 +2169,34 @@
                             }
                         },
                         "style": "deepObject",
+                        "explode": true
+                    },
+                    {
+                        "name": "near",
+                        "in": "query",
+                        "description": "latitude,longitude: only the listings within radius km of this point, each with its distance",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "45.76,4.83"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "radius",
+                        "in": "query",
+                        "description": "The radius of near, in km",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 200,
+                            "default": 10
+                        },
+                        "style": "form",
                         "explode": true
                     }
                 ]
@@ -2703,6 +3049,113 @@
                     "altitude": {
                         "type": "integer"
                     },
+                    "postalCode": {
+                        "pattern": "^(\\d{5})$",
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "areaType": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "enum": [
+                            "garden",
+                            "field",
+                            "orchard",
+                            "cellar",
+                            "greenhouse",
+                            "rooftop",
+                            "other",
+                            null
+                        ]
+                    },
+                    "waterAccess": {
+                        "type": [
+                            "boolean",
+                            "null"
+                        ]
+                    },
+                    "toolsAvailable": {
+                        "type": [
+                            "boolean",
+                            "null"
+                        ]
+                    },
+                    "storageAvailable": {
+                        "type": [
+                            "boolean",
+                            "null"
+                        ]
+                    },
+                    "accessibleForReducedMobility": {
+                        "type": [
+                            "boolean",
+                            "null"
+                        ]
+                    },
+                    "sunExposure": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "enum": [
+                            "full_sun",
+                            "partial_shade",
+                            "shade",
+                            null
+                        ]
+                    },
+                    "soilType": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "enum": [
+                            "clay",
+                            "sandy",
+                            "loamy",
+                            "chalky",
+                            "stony",
+                            "humus",
+                            null
+                        ]
+                    },
+                    "rules": {
+                        "maxItems": 20,
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "compensation": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "enum": [
+                            "free",
+                            "harvest_sharing",
+                            "maintenance",
+                            null
+                        ]
+                    },
+                    "availableFrom": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date"
+                    },
+                    "availableUntil": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date"
+                    },
                     "activities": {
                         "type": [
                             "array",
@@ -2745,6 +3198,113 @@
                     },
                     "altitude": {
                         "type": "integer"
+                    },
+                    "postalCode": {
+                        "pattern": "^(\\d{5})$",
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "areaType": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "enum": [
+                            "garden",
+                            "field",
+                            "orchard",
+                            "cellar",
+                            "greenhouse",
+                            "rooftop",
+                            "other",
+                            null
+                        ]
+                    },
+                    "waterAccess": {
+                        "type": [
+                            "boolean",
+                            "null"
+                        ]
+                    },
+                    "toolsAvailable": {
+                        "type": [
+                            "boolean",
+                            "null"
+                        ]
+                    },
+                    "storageAvailable": {
+                        "type": [
+                            "boolean",
+                            "null"
+                        ]
+                    },
+                    "accessibleForReducedMobility": {
+                        "type": [
+                            "boolean",
+                            "null"
+                        ]
+                    },
+                    "sunExposure": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "enum": [
+                            "full_sun",
+                            "partial_shade",
+                            "shade",
+                            null
+                        ]
+                    },
+                    "soilType": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "enum": [
+                            "clay",
+                            "sandy",
+                            "loamy",
+                            "chalky",
+                            "stony",
+                            "humus",
+                            null
+                        ]
+                    },
+                    "rules": {
+                        "maxItems": 20,
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "compensation": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "enum": [
+                            "free",
+                            "harvest_sharing",
+                            "maintenance",
+                            null
+                        ]
+                    },
+                    "availableFrom": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date"
+                    },
+                    "availableUntil": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date"
                     },
                     "activities": {
                         "type": "array",
@@ -2875,6 +3435,131 @@
                                     "null"
                                 ]
                             },
+                            "postalCode": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "latitude": {
+                                "description": "Rounded to about a kilometre (PublicLocation): never the precise coordinates.",
+                                "type": [
+                                    "number",
+                                    "null"
+                                ]
+                            },
+                            "longitude": {
+                                "type": [
+                                    "number",
+                                    "null"
+                                ]
+                            },
+                            "distance": {
+                                "description": "In km, from the point of `?near=`: null without one.",
+                                "type": [
+                                    "number",
+                                    "null"
+                                ]
+                            },
+                            "availableFrom": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "date"
+                            },
+                            "availableUntil": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "date"
+                            },
+                            "areaType": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "enum": [
+                                    "garden",
+                                    "field",
+                                    "orchard",
+                                    "cellar",
+                                    "greenhouse",
+                                    "rooftop",
+                                    "other",
+                                    null
+                                ]
+                            },
+                            "waterAccess": {
+                                "type": [
+                                    "boolean",
+                                    "null"
+                                ]
+                            },
+                            "toolsAvailable": {
+                                "type": [
+                                    "boolean",
+                                    "null"
+                                ]
+                            },
+                            "storageAvailable": {
+                                "type": [
+                                    "boolean",
+                                    "null"
+                                ]
+                            },
+                            "accessibleForReducedMobility": {
+                                "type": [
+                                    "boolean",
+                                    "null"
+                                ]
+                            },
+                            "sunExposure": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "enum": [
+                                    "full_sun",
+                                    "partial_shade",
+                                    "shade",
+                                    null
+                                ]
+                            },
+                            "soilType": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "enum": [
+                                    "clay",
+                                    "sandy",
+                                    "loamy",
+                                    "chalky",
+                                    "stony",
+                                    "humus",
+                                    null
+                                ]
+                            },
+                            "rules": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string"
+                                }
+                            },
+                            "compensation": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "enum": [
+                                    "free",
+                                    "harvest_sharing",
+                                    "maintenance",
+                                    null
+                                ]
+                            },
                             "proposerFirstName": {
                                 "type": [
                                     "string",
@@ -2938,6 +3623,41 @@
                         "maxLength": 255,
                         "type": "string"
                     },
+                    "postalCode": {
+                        "pattern": "^(\\d{5})$",
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "areaTypes": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "searchRadius": {
+                        "minimum": 1,
+                        "maximum": 200,
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "availableFrom": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date"
+                    },
+                    "availableUntil": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date"
+                    },
                     "activities": {
                         "type": [
                             "array",
@@ -2972,6 +3692,43 @@
                     "city": {
                         "maxLength": 255,
                         "type": "string"
+                    },
+                    "postalCode": {
+                        "pattern": "^(\\d{5})$",
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "areaTypes": {
+                        "description": "The kinds of space the requester would take: none, any kind.",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "searchRadius": {
+                        "minimum": 1,
+                        "maximum": 200,
+                        "description": "How far from the postal code the requester would go, in km.",
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "availableFrom": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date"
+                    },
+                    "availableUntil": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date"
                     },
                     "activities": {
                         "type": "array",
@@ -3085,6 +3842,58 @@
                             "city": {
                                 "type": [
                                     "string",
+                                    "null"
+                                ]
+                            },
+                            "postalCode": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "latitude": {
+                                "description": "Rounded to about a kilometre (PublicLocation): never the precise coordinates.",
+                                "type": [
+                                    "number",
+                                    "null"
+                                ]
+                            },
+                            "longitude": {
+                                "type": [
+                                    "number",
+                                    "null"
+                                ]
+                            },
+                            "distance": {
+                                "description": "In km, from the point of `?near=`: null without one.",
+                                "type": [
+                                    "number",
+                                    "null"
+                                ]
+                            },
+                            "availableFrom": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "date"
+                            },
+                            "availableUntil": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "date"
+                            },
+                            "areaTypes": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string"
+                                }
+                            },
+                            "searchRadius": {
+                                "type": [
+                                    "integer",
                                     "null"
                                 ]
                             },
