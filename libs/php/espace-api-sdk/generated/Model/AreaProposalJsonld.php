@@ -119,6 +119,13 @@ class AreaProposalJsonld implements AdditionalPropertiesInterface
      */
     public ?string $compensation;
     /**
+     * Its ready photos in their order, the first one its cover, each with a URL that shows it
+     * for an hour.
+     *
+     * @var list<PhotoJsonld>
+     */
+    public array $photos;
+    /**
      * @var string|null
      */
     public ?string $proposerFirstName;
@@ -144,6 +151,6 @@ class AreaProposalJsonld implements AdditionalPropertiesInterface
     public array $activities;
     public function definedProperties(): array
     {
-        return ['context' => '@context', 'id' => '@id', 'type' => '@type', 'title' => 'title', 'description' => 'description', 'archivedAt' => 'archivedAt', 'rejectionReason' => 'rejectionReason', 'surfaceTotal' => 'surfaceTotal', 'surfaceToShare' => 'surfaceToShare', 'city' => 'city', 'altitude' => 'altitude', 'postalCode' => 'postalCode', 'latitude' => 'latitude', 'longitude' => 'longitude', 'distance' => 'distance', 'availableFrom' => 'availableFrom', 'availableUntil' => 'availableUntil', 'areaType' => 'areaType', 'waterAccess' => 'waterAccess', 'toolsAvailable' => 'toolsAvailable', 'storageAvailable' => 'storageAvailable', 'accessibleForReducedMobility' => 'accessibleForReducedMobility', 'sunExposure' => 'sunExposure', 'soilType' => 'soilType', 'rules' => 'rules', 'compensation' => 'compensation', 'proposerFirstName' => 'proposerFirstName', 'proposerLastName' => 'proposerLastName', 'uuid' => 'uuid', 'createdAt' => 'createdAt', 'place' => 'place', 'activities' => 'activities'];
+        return ['context' => '@context', 'id' => '@id', 'type' => '@type', 'title' => 'title', 'description' => 'description', 'archivedAt' => 'archivedAt', 'rejectionReason' => 'rejectionReason', 'surfaceTotal' => 'surfaceTotal', 'surfaceToShare' => 'surfaceToShare', 'city' => 'city', 'altitude' => 'altitude', 'postalCode' => 'postalCode', 'latitude' => 'latitude', 'longitude' => 'longitude', 'distance' => 'distance', 'availableFrom' => 'availableFrom', 'availableUntil' => 'availableUntil', 'areaType' => 'areaType', 'waterAccess' => 'waterAccess', 'toolsAvailable' => 'toolsAvailable', 'storageAvailable' => 'storageAvailable', 'accessibleForReducedMobility' => 'accessibleForReducedMobility', 'sunExposure' => 'sunExposure', 'soilType' => 'soilType', 'rules' => 'rules', 'compensation' => 'compensation', 'photos' => 'photos', 'proposerFirstName' => 'proposerFirstName', 'proposerLastName' => 'proposerLastName', 'uuid' => 'uuid', 'createdAt' => 'createdAt', 'place' => 'place', 'activities' => 'activities'];
     }
 }
