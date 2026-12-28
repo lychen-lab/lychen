@@ -67,6 +67,21 @@ describe('LandProposalFilters', () => {
     expect(onUpdate.mock.calls).toEqual([[{ radius: 50 }], [{ near: undefined }]]);
   });
 
+  it('says a point is the person’s only when it is, and still offers to locate them', async () => {
+    const near = { latitude: 45.77, longitude: 4.83 };
+    const mine = render({ filters: { near, radius: 10 } });
+    expect(mine.textContent).toContain('Autour de moi');
+    mounted?.unmount();
+
+    const onLocate = vi.fn();
+    const shared = render({ filters: { near, radius: 10 }, isPointShared: true, onLocate });
+    expect(shared.textContent).toContain('Autour d’un point');
+    const locate = shared.querySelector('[data-locate]');
+    expect(locate?.textContent?.trim()).toBe('Autour de moi');
+    await click(locate);
+    expect(onLocate).toHaveBeenCalledOnce();
+  });
+
   it('keeps a value a shared link carries that its lists do not offer', () => {
     const element = render({ filters: { minSurface: 250, radius: 10 } });
     const surfaces = [
