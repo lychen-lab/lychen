@@ -10,8 +10,9 @@ use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
 /**
- * Expires the contact requests whose owner did not answer in time. Schedule it hourly until
- * Temporal's MatchLifecycleWorkflow times them out itself (B5).
+ * Expires the contact requests whose owner did not answer in time. MatchLifecycleWorkflow
+ * expires each at its deadline: run daily, this catches those whose workflow never started
+ * (requested before it was deployed, or while Temporal was out of reach, and unanswered since).
  */
 #[AsCommand(name: 'app:area-matches:expire', description: 'Expires the contact requests unanswered past their deadline')]
 final readonly class ExpireAreaMatchesCommand

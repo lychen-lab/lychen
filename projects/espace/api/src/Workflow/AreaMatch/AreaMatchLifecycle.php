@@ -12,14 +12,15 @@ use Symfony\Component\Workflow\Exception\NotEnabledTransitionException;
 use Symfony\Component\Workflow\WorkflowInterface;
 
 /**
- * The domain service of a contact, which the API calls today and the Temporal activities of the
- * MatchLifecycleWorkflow will call as they are (B5): every rule of the lifecycle is here or in
+ * The domain service of a contact, which the API and the Temporal activities of
+ * MatchLifecycleWorkflow call as they are: every rule of the lifecycle is here or in
  * AreaMatchLifecycleSubscriber, bound to the workflow, never in a controller.
  */
 final readonly class AreaMatchLifecycle
 {
-    /** How long the owner has to answer. */
-    public const string RESPONSE_DELAY = '+14 days';
+    /** How long the owner has to answer: MatchLifecycleWorkflow waits as long. */
+    public const int RESPONSE_DAYS = 14;
+    public const string RESPONSE_DELAY = '+'.self::RESPONSE_DAYS.' days';
 
     public function __construct(
         #[Target(AreaMatchWorkflow::NAME)]

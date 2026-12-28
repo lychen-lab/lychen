@@ -50,6 +50,6 @@ final class AreaMatchWorkflow
     /** The requester withdraws, or confirms the agreement. */
     public const array REQUESTER_TRANSITIONS = [self::TRANSITION_CANCEL, self::TRANSITION_AGREE];
 
-    /** Nobody applies it through the API: app:area-matches:expire, Temporal's timer later. */
+    /** Nobody applies it through the API: MatchLifecycleWorkflow at the deadline, app:area-matches:expire as a backstop. */
     public const array SYSTEM_TRANSITIONS = [self::TRANSITION_EXPIRE];
 }
