@@ -3403,18 +3403,6 @@
                         "explode": true
                     },
                     {
-                        "name": "pagination",
-                        "in": "query",
-                        "description": "Enable or disable pagination",
-                        "required": false,
-                        "deprecated": false,
-                        "schema": {
-                            "type": "boolean"
-                        },
-                        "style": "form",
-                        "explode": true
-                    },
-                    {
                         "name": "activity",
                         "in": "query",
                         "description": "Filter by activity code",

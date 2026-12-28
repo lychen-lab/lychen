@@ -520,7 +520,6 @@ class Client extends \Lychen\EspaceApiSdk\Generated\Runtime\Client\Client
      * @param array{
      *    "page"?: int, //The collection page number
      *    "itemsPerPage"?: int, //The number of items per page
-     *    "pagination"?: bool, //Enable or disable pagination
      *    "activity"?: string|array, //Filter by activity code
      *    "city"?: string|array, //Filter by city (partial, case-insensitive)
      *    "areaType"?: string|array, //Filter by kind of space

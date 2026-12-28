@@ -2001,10 +2001,6 @@ export type ApiPublicareaProposalsGetCollectionData = {
          */
         itemsPerPage?: number;
         /**
-         * Enable or disable pagination
-         */
-        pagination?: boolean;
-        /**
          * Filter by activity code
          */
         activity?: string;
