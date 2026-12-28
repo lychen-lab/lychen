@@ -2,8 +2,11 @@ dependsOn:
   - caddy-ssg
   - css-core
   - docker-frontend
+  - typescript-api-client
   - typescript-espace
   - vite-ssg
+  - vue-business-espace-api
+  - vue-business-espace-core
   - vue-color-scheme
   - vue-components-core
   - vue-components-website

@@ -117,4 +117,17 @@ describe('LandProposalCard', () => {
     mounted = mountComponent(LandProposalCard, { proposal: PROPOSAL, image: '/a.jpg' });
     expect(mounted.element.querySelector('[data-distance]')).toBeNull();
   });
+
+  it('shows an altitude, sea level included, only when it knows one', () => {
+    mounted = mountComponent(LandProposalCard, {
+      proposal: { ...PROPOSAL, altitude: 0 },
+      image: '/a.jpg',
+    });
+    expect(mounted.element.querySelector('[data-altitude]')?.textContent?.trim()).toBe('0\u202Fm');
+    mounted.unmount();
+
+    // The public read says nothing of it.
+    mounted = mountComponent(LandProposalCard, { proposal: PROPOSAL, image: '/a.jpg' });
+    expect(mounted.element.querySelector('[data-altitude]')).toBeNull();
+  });
 });

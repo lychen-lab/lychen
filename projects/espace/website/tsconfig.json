@@ -3,10 +3,19 @@
   "include": ["**/*"],
   "references": [
     {
+      "path": "../../../libs/typescript/api-client"
+    },
+    {
       "path": "../../../libs/typescript/espace"
     },
     {
       "path": "../../../libs/vite/ssg"
+    },
+    {
+      "path": "../../../libs/vue/business/espace/api"
+    },
+    {
+      "path": "../../../libs/vue/business/espace/core"
     },
     {
       "path": "../../../libs/vue/color-scheme"
