@@ -409,14 +409,28 @@ class AreaProposalJsonldNormalizer implements DenormalizerInterface, NormalizerI
             $object->proposerLastName = null;
             unset($data['proposerLastName']);
         }
-        if (\array_key_exists('uuid', $data) && $data['uuid'] !== null) {
-            $value_24 = $data['uuid'];
-            if (is_string($data['uuid'])) {
-                $value_24 = $data['uuid'];
-            } elseif (is_null($data['uuid'])) {
-                $value_24 = $data['uuid'];
+        if (\array_key_exists('mine', $data) && $data['mine'] !== null) {
+            $value_24 = $data['mine'];
+            if (is_bool($data['mine'])) {
+                $value_24 = $data['mine'];
+            } elseif (is_null($data['mine'])) {
+                $value_24 = $data['mine'];
             }
-            $object->uuid = $value_24;
+            $object->mine = $value_24;
+            unset($data['mine']);
+        }
+        elseif (\array_key_exists('mine', $data)) {
+            $object->mine = null;
+            unset($data['mine']);
+        }
+        if (\array_key_exists('uuid', $data) && $data['uuid'] !== null) {
+            $value_25 = $data['uuid'];
+            if (is_string($data['uuid'])) {
+                $value_25 = $data['uuid'];
+            } elseif (is_null($data['uuid'])) {
+                $value_25 = $data['uuid'];
+            }
+            $object->uuid = $value_25;
             unset($data['uuid']);
         }
         elseif (\array_key_exists('uuid', $data)) {
@@ -444,13 +458,13 @@ class AreaProposalJsonldNormalizer implements DenormalizerInterface, NormalizerI
             unset($data['createdAt']);
         }
         if (\array_key_exists('place', $data) && $data['place'] !== null) {
-            $value_25 = $data['place'];
+            $value_26 = $data['place'];
             if (is_string($data['place'])) {
-                $value_25 = $data['place'];
+                $value_26 = $data['place'];
             } elseif (is_null($data['place'])) {
-                $value_25 = $data['place'];
+                $value_26 = $data['place'];
             }
-            $object->place = $value_25;
+            $object->place = $value_26;
             unset($data['place']);
         }
         elseif (\array_key_exists('place', $data)) {
@@ -459,15 +473,15 @@ class AreaProposalJsonldNormalizer implements DenormalizerInterface, NormalizerI
         }
         if (\array_key_exists('activities', $data)) {
             $values_2 = [];
-            foreach ($data['activities'] as $value_26) {
-                $values_2[] = $value_26;
+            foreach ($data['activities'] as $value_27) {
+                $values_2[] = $value_27;
             }
             $object->activities = $values_2;
             unset($data['activities']);
         }
-        foreach ($data as $key => $value_27) {
+        foreach ($data as $key => $value_28) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_27;
+                $object[$key] = $value_28;
             }
         }
         return $object;
@@ -706,37 +720,46 @@ class AreaProposalJsonldNormalizer implements DenormalizerInterface, NormalizerI
             }
             $dataArray['proposerLastName'] = $value_23;
         }
-        if (array_key_exists('uuid', get_object_vars($data)) && null !== ($data->uuid ?? null)) {
-            $value_24 = $data->uuid;
-            if (is_string($data->uuid)) {
-                $value_24 = $data->uuid;
-            } elseif (is_null($data->uuid)) {
-                $value_24 = $data->uuid;
+        if (array_key_exists('mine', get_object_vars($data)) && null !== ($data->mine ?? null)) {
+            $value_24 = $data->mine;
+            if (is_bool($data->mine)) {
+                $value_24 = $data->mine;
+            } elseif (is_null($data->mine)) {
+                $value_24 = $data->mine;
             }
-            $dataArray['uuid'] = $value_24;
+            $dataArray['mine'] = $value_24;
+        }
+        if (array_key_exists('uuid', get_object_vars($data)) && null !== ($data->uuid ?? null)) {
+            $value_25 = $data->uuid;
+            if (is_string($data->uuid)) {
+                $value_25 = $data->uuid;
+            } elseif (is_null($data->uuid)) {
+                $value_25 = $data->uuid;
+            }
+            $dataArray['uuid'] = $value_25;
         }
         if (array_key_exists('createdAt', get_object_vars($data)) && null !== ($data->createdAt ?? null)) {
             $dataArray['createdAt'] = $data->createdAt?->format('000000' === $data->createdAt?->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('place', get_object_vars($data)) && null !== ($data->place ?? null)) {
-            $value_25 = $data->place;
+            $value_26 = $data->place;
             if (is_string($data->place)) {
-                $value_25 = $data->place;
+                $value_26 = $data->place;
             } elseif (is_null($data->place)) {
-                $value_25 = $data->place;
+                $value_26 = $data->place;
             }
-            $dataArray['place'] = $value_25;
+            $dataArray['place'] = $value_26;
         }
         if (array_key_exists('activities', get_object_vars($data)) && null !== ($data->activities ?? null)) {
             $values_2 = [];
-            foreach ($data->activities as $value_26) {
-                $values_2[] = $value_26;
+            foreach ($data->activities as $value_27) {
+                $values_2[] = $value_27;
             }
             $dataArray['activities'] = $values_2;
         }
-        foreach ($data->additionalPropertyEntries() as $key => $value_27) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_28) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_27;
+                $dataArray[$key] = $value_28;
             }
         }
         return $dataArray;

@@ -22,6 +22,7 @@ use App\Api\Resource\AreaProposal\Dto\AreaProposalPost;
 use App\Api\Resource\AreaProposal\Dto\AreaProposalReject;
 use App\Api\Resource\AreaProposalPhoto\AreaProposalPhoto as AreaProposalPhotoResource;
 use App\Api\Resource\AreaProposalPhoto\Dto\AreaProposalPhotoPost;
+use App\Api\State\DeleteAreaProposalProcessor;
 use App\Api\State\DraftContentProcessor;
 use App\Api\State\GeolocateProcessor;
 use App\Api\State\Photo\AddPhotoProcessor;
@@ -29,6 +30,7 @@ use App\Api\Trait\ActivitiesAsStringTrait;
 use App\Api\Trait\PlaceTrait;
 use App\Api\Trait\UninitializedUuidIdentifierProperty;
 use App\Api\Transform\DistanceFromSearchPoint;
+use App\Api\Transform\OwnedByCurrentUser;
 use App\Api\Transform\PersonName;
 use App\Api\Transform\ReadyPhotos;
 use App\Doctrine\Filter\MineFilter;
@@ -230,7 +232,8 @@ use Symfony\Component\Validator\Constraints as Assert;
     processor: AddPhotoProcessor::class,
 )]
 // A deletion needs no representation: skip mapping the entity to the resource and back.
-#[Delete(map: false)]
+// A 409 once someone contacted its owner about it.
+#[Delete(map: false, processor: DeleteAreaProposalProcessor::class)]
 #[Map(source: AreaProposalEntity::class)]
 final class AreaProposal
 {
@@ -304,4 +307,8 @@ final class AreaProposal
 
     #[Map(source: 'proposer', transform: [PersonName::class, 'familyName'])]
     public ?string $proposerLastName = null;
+
+    /** Whether the user proposed it; never in a Mercure update. */
+    #[Map(source: 'proposer', transform: OwnedByCurrentUser::class)]
+    public ?bool $mine = null;
 }

@@ -3,6 +3,7 @@
 namespace App\Tests\Functional;
 
 use App\Factory\PersonFactory;
+use App\Mercure\AreaMatchTopics;
 use Lcobucci\JWT\Configuration;
 use Lcobucci\JWT\Signer\Hmac\Sha256;
 use Lcobucci\JWT\Signer\Key\InMemory;
@@ -54,6 +55,8 @@ class MercureSubscriptionTest extends AbstractApiTestCase
                 'actions' => ['subscribe'],
                 'topics' => [
                     ['match' => '/api/area_proposals/:uuid', 'match_type' => 'urlpattern'],
+                    // Their contacts' private topic, theirs only: an exact match, the default type.
+                    ['match' => AreaMatchTopics::forPerson($person)],
                 ],
             ],
         ], $token->claims()->get('authorization_details'));

@@ -26,6 +26,18 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \Lychen\EspaceApiSdk\Generated\Model\AreaActivityJsonld::class => \Lychen\EspaceApiSdk\Generated\Normalizer\AreaActivityJsonldNormalizer::class,
         
+        \Lychen\EspaceApiSdk\Generated\Model\AreaMatchAreaMatchMessageJsonld::class => \Lychen\EspaceApiSdk\Generated\Normalizer\AreaMatchAreaMatchMessageJsonldNormalizer::class,
+        
+        \Lychen\EspaceApiSdk\Generated\Model\AreaMatchAreaMatchMessagePost::class => \Lychen\EspaceApiSdk\Generated\Normalizer\AreaMatchAreaMatchMessagePostNormalizer::class,
+        
+        \Lychen\EspaceApiSdk\Generated\Model\AreaMatchAreaMatchPost::class => \Lychen\EspaceApiSdk\Generated\Normalizer\AreaMatchAreaMatchPostNormalizer::class,
+        
+        \Lychen\EspaceApiSdk\Generated\Model\AreaMatchCountsJsonld::class => \Lychen\EspaceApiSdk\Generated\Normalizer\AreaMatchCountsJsonldNormalizer::class,
+        
+        \Lychen\EspaceApiSdk\Generated\Model\AreaMatchJsonld::class => \Lychen\EspaceApiSdk\Generated\Normalizer\AreaMatchJsonldNormalizer::class,
+        
+        \Lychen\EspaceApiSdk\Generated\Model\AreaMatchMessageJsonld::class => \Lychen\EspaceApiSdk\Generated\Normalizer\AreaMatchMessageJsonldNormalizer::class,
+        
         \Lychen\EspaceApiSdk\Generated\Model\AreaProposalAreaProposalPatchJsonMergePatch::class => \Lychen\EspaceApiSdk\Generated\Normalizer\AreaProposalAreaProposalPatchJsonMergePatchNormalizer::class,
         
         \Lychen\EspaceApiSdk\Generated\Model\AreaProposalAreaProposalPhotoJsonld::class => \Lychen\EspaceApiSdk\Generated\Normalizer\AreaProposalAreaProposalPhotoJsonldNormalizer::class,
@@ -94,6 +106,10 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \Lychen\EspaceApiSdk\Generated\Model\ApiAreaActivitiesGetResponse200::class => \Lychen\EspaceApiSdk\Generated\Normalizer\ApiAreaActivitiesGetResponse200Normalizer::class,
         
+        \Lychen\EspaceApiSdk\Generated\Model\ApiAreaMatchesGetResponse200::class => \Lychen\EspaceApiSdk\Generated\Normalizer\ApiAreaMatchesGetResponse200Normalizer::class,
+        
+        \Lychen\EspaceApiSdk\Generated\Model\ApiAreaMatchMessagesGetResponse200::class => \Lychen\EspaceApiSdk\Generated\Normalizer\ApiAreaMatchMessagesGetResponse200Normalizer::class,
+        
         \Lychen\EspaceApiSdk\Generated\Model\ApiAreaProposalsGetResponse200::class => \Lychen\EspaceApiSdk\Generated\Normalizer\ApiAreaProposalsGetResponse200Normalizer::class,
         
         \Lychen\EspaceApiSdk\Generated\Model\ApiAreaRequestsGetResponse200::class => \Lychen\EspaceApiSdk\Generated\Normalizer\ApiAreaRequestsGetResponse200Normalizer::class,
@@ -143,6 +159,12 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \Lychen\EspaceApiSdk\Generated\Normalizer\AreaActivityAreaActivityPatchJsonMergePatchNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\AreaActivityAreaActivityPatchJsonMergePatchNormalizer(),
             \Lychen\EspaceApiSdk\Generated\Normalizer\AreaActivityAreaActivityPostNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\AreaActivityAreaActivityPostNormalizer(),
             \Lychen\EspaceApiSdk\Generated\Normalizer\AreaActivityJsonldNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\AreaActivityJsonldNormalizer(),
+            \Lychen\EspaceApiSdk\Generated\Normalizer\AreaMatchAreaMatchMessageJsonldNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\AreaMatchAreaMatchMessageJsonldNormalizer(),
+            \Lychen\EspaceApiSdk\Generated\Normalizer\AreaMatchAreaMatchMessagePostNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\AreaMatchAreaMatchMessagePostNormalizer(),
+            \Lychen\EspaceApiSdk\Generated\Normalizer\AreaMatchAreaMatchPostNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\AreaMatchAreaMatchPostNormalizer(),
+            \Lychen\EspaceApiSdk\Generated\Normalizer\AreaMatchCountsJsonldNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\AreaMatchCountsJsonldNormalizer(),
+            \Lychen\EspaceApiSdk\Generated\Normalizer\AreaMatchJsonldNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\AreaMatchJsonldNormalizer(),
+            \Lychen\EspaceApiSdk\Generated\Normalizer\AreaMatchMessageJsonldNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\AreaMatchMessageJsonldNormalizer(),
             \Lychen\EspaceApiSdk\Generated\Normalizer\AreaProposalAreaProposalPatchJsonMergePatchNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\AreaProposalAreaProposalPatchJsonMergePatchNormalizer(),
             \Lychen\EspaceApiSdk\Generated\Normalizer\AreaProposalAreaProposalPhotoJsonldNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\AreaProposalAreaProposalPhotoJsonldNormalizer(),
             \Lychen\EspaceApiSdk\Generated\Normalizer\AreaProposalAreaProposalPhotoPostNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\AreaProposalAreaProposalPhotoPostNormalizer(),
@@ -177,6 +199,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \Lychen\EspaceApiSdk\Generated\Normalizer\PhotoJsonldNoidNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\PhotoJsonldNoidNormalizer(),
             \Lychen\EspaceApiSdk\Generated\Normalizer\PublicAreaProposalJsonldNormalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\PublicAreaProposalJsonldNormalizer(),
             \Lychen\EspaceApiSdk\Generated\Normalizer\ApiAreaActivitiesGetResponse200Normalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\ApiAreaActivitiesGetResponse200Normalizer(),
+            \Lychen\EspaceApiSdk\Generated\Normalizer\ApiAreaMatchesGetResponse200Normalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\ApiAreaMatchesGetResponse200Normalizer(),
+            \Lychen\EspaceApiSdk\Generated\Normalizer\ApiAreaMatchMessagesGetResponse200Normalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\ApiAreaMatchMessagesGetResponse200Normalizer(),
             \Lychen\EspaceApiSdk\Generated\Normalizer\ApiAreaProposalsGetResponse200Normalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\ApiAreaProposalsGetResponse200Normalizer(),
             \Lychen\EspaceApiSdk\Generated\Normalizer\ApiAreaRequestsGetResponse200Normalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\ApiAreaRequestsGetResponse200Normalizer(),
             \Lychen\EspaceApiSdk\Generated\Normalizer\ApiPublicAreaProposalsGetResponse200Normalizer::class => new \Lychen\EspaceApiSdk\Generated\Normalizer\ApiPublicAreaProposalsGetResponse200Normalizer(),
