@@ -16,9 +16,10 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 final readonly class MercureSubscriptionProvider implements ProviderInterface
 {
     /**
-     * Topics any signed-in user may subscribe to, by matcher type: the same audience as the
-     * matching GET operations. Add a resource's IRI here, as a URL pattern
-     * (`/api/things/:uuid`), when it starts publishing.
+     * Topics any signed-in user may subscribe to, by matcher type. What is published there
+     * reaches them all: whole, only what they may all read with a GET, and the `@id` alone
+     * otherwise (ResourceUpdatePublisher::publishIri()). Add a resource's IRI here, as a URL
+     * pattern (`/api/things/:uuid`), when it starts publishing.
      */
     public const TOPICS = [
         'urlpattern' => [

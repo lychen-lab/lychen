@@ -126,15 +126,11 @@ const LATEST_COUNT = 6;
 
 const { t } = useI18nExtended({ messages: MESSAGES, rootKey: TRANSLATION_KEY, prefixed: true });
 
-// Live: a proposal published, edited or deleted while the screen is open refetches them.
-const { data, isPending, isError, refetch } = useGetAreaProposals(
-  {
-    place: AREA_PROPOSAL_STATE.Published,
-    'order[createdAt]': 'desc',
-    itemsPerPage: LATEST_COUNT,
-  },
-  { live: true },
-);
+const { data, isPending, isError, refetch } = useGetAreaProposals({
+  place: AREA_PROPOSAL_STATE.Published,
+  'order[createdAt]': 'desc',
+  itemsPerPage: LATEST_COUNT,
+});
 
 const proposals = computed(() => data.value?.member ?? []);
 </script>

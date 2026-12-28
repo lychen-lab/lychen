@@ -16,7 +16,7 @@
 # restarts in a loop, so read its logs after changing its env.
 #
 # The hub speaks the Mercure 1.0 protocol: its clients must too (see the
-# `espace` API and `useEspaceMercure` for one that does).
+# `espace` API and `useEspaceLiveUpdates` for one that does).
 #
 # Dev-only bits (published port, `lychen-network`, permissive directives) live in
 # compose.override.yml, so this file stays deployable as-is to staging and

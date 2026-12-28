@@ -200,9 +200,6 @@ const {
   error,
   refetch,
 } = useGetAreaProposal(uuid, {
-  // Live: anyone's edits of this proposal replace it on screen as they are made; a deletion
-  // refetches it, and the query finds out.
-  live: true,
   // A proposal that does not exist, or is not visible, will not appear by asking again.
   retry: (failureCount, failure) => !isNotFoundError(failure) && failureCount < 3,
 });
