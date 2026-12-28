@@ -37,6 +37,20 @@ final class HttpTemporalClientTest extends TestCase
         self::assertSame(['input' => ['0193']], json_decode($response->getRequestOptions()['body'], true));
     }
 
+    public function testItSignalsAWorkflowStartingItIfNoneRuns(): void
+    {
+        $response = new MockResponse('{}');
+        $this->client($response)->signalWithStart('ValidationAreaProposalWorkflow', 'area-proposal-validation-0193', 'decided', '0193');
+
+        self::assertSame('http://temporal:7243/api/v1/namespaces/espace-ns/workflows/area-proposal-validation-0193/signal-with-start/decided', $response->getRequestUrl());
+        self::assertSame([
+            'workflowType' => ['name' => 'ValidationAreaProposalWorkflow'],
+            'taskQueue' => ['name' => 'espace'],
+            'input' => ['0193'],
+            'workflowIdConflictPolicy' => 'WORKFLOW_ID_CONFLICT_POLICY_USE_EXISTING',
+        ], json_decode($response->getRequestOptions()['body'], true));
+    }
+
     public function testASignalToNoRunningWorkflowSaysSo(): void
     {
         $this->expectException(WorkflowNotFound::class);
@@ -62,6 +76,13 @@ final class HttpTemporalClientTest extends TestCase
                 self::addToAssertionCount(1);
             }
         }
+    }
+
+    public function testASignalWithStartNeedsNoRunningWorkflowEither(): void
+    {
+        $this->expectException(TemporalUnavailable::class);
+
+        $this->client(new MockResponse('{"code":5}', ['http_code' => 404]))->signalWithStart('MatchingWorkflow', 'matching-01', 'decided', '01');
     }
 
     private function client(MockResponse $response): HttpTemporalClient

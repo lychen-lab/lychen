@@ -2,6 +2,8 @@
 
 namespace Lychen\Api;
 
+use Lychen\Api\Doctrine\AfterCommit;
+use Lychen\Api\Doctrine\AfterCommitMiddleware;
 use Lychen\Api\Doctrine\MappedAssociationResolver;
 use Lychen\Api\Doctrine\UuidEntityFinder;
 use Lychen\Api\Serializer\WorkflowTransitionContextBuilder;
@@ -44,6 +46,12 @@ final class LychenApiBundle extends AbstractBundle
 
         $services->set(UuidEntityFinder::class);
         $services->set(MappedAssociationResolver::class);
+
+        // The middleware wraps the connection of every API: without a call to run, it does nothing.
+        $services->set(AfterCommit::class)
+            ->tag('kernel.reset', ['method' => 'reset']);
+        $services->set(AfterCommitMiddleware::class)
+            ->tag('doctrine.middleware');
 
         $services->set(UuidExistsValidator::class)
             ->tag('validator.constraint_validator');

@@ -27,4 +27,13 @@ interface TemporalClient
      * @throws TemporalUnavailable
      */
     public function signal(string $workflowId, string $signal, string ...$ids): void;
+
+    /**
+     * Sends the signal $signal, which takes no argument, to the workflow $workflowId,
+     * starting it first as $type with the arguments $ids when none of that id is running:
+     * the signal reaches a workflow whether or not its start went through.
+     *
+     * @throws TemporalUnavailable
+     */
+    public function signalWithStart(string $type, string $workflowId, string $signal, string ...$ids): void;
 }
