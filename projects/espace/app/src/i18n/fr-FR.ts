@@ -4,6 +4,7 @@ export default {
     proposals: 'Terrains',
     requests: 'Recherches',
     mine: 'Mes espaces',
+    my_requests: 'Mes demandes',
     favorites: 'Favoris',
     moderation: 'Modération',
   },
@@ -30,12 +31,6 @@ export default {
     newest_first: "Les plus récentes d'abord",
     oldest_first: "Les plus anciennes d'abord",
     reset: 'Effacer les filtres',
-  },
-  pagination: {
-    label: 'Pagination',
-    previous: 'Page précédente',
-    next: 'Page suivante',
-    position: 'Page {page} sur {total}',
   },
   favorite: {
     add: 'Ajouter aux favoris',

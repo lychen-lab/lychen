@@ -1,0 +1,16 @@
+export default {
+  title_label: 'Titre',
+  title_required: 'Donnez un titre à votre recherche.',
+  description_label: 'Description',
+  description_required: 'Décrivez ce que vous cherchez.',
+  minimal_surface_label: 'Surface minimale (m²)',
+  minimal_surface_required: 'Indiquez la surface minimale.',
+  surface_invalid: 'Une surface est un nombre entier de m², 1 au moins.',
+  city_label: 'Ville',
+  city_required: 'Indiquez la ville.',
+  too_long: 'Trop long ({max} caractères au plus).',
+  activities_label: 'Activités envisagées',
+  activities_loading: 'Chargement des activités…',
+  submit_create: 'Créer le brouillon',
+  submit_edit: 'Enregistrer',
+};
