@@ -13,7 +13,11 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
  * Notifies through Novu (`novu.client`, at NOVU_API_URL, with NOVU_API_KEY): a
  * trigger of the workflow, to the subscriber that is the person's Zitadel id, whom
  * Novu creates or updates from the names and email sent along. Without a key (a
- * local stack, TODO: the shared DEV instance's), it only logs the notification.
+ * local stack, TODO: the shared DEV instance's), it only logs the notification;
+ * production, where nobody would read that, fails until it has one.
+ *
+ * Its exceptions fail an activity: Temporal keeps their message in its history, so they
+ * never carry the payload, nor the errors of Novu that quote it.
  */
 final readonly class NovuNotifier implements Notifier
 {
@@ -23,6 +27,8 @@ final readonly class NovuNotifier implements Notifier
         #[Autowire('%env(NOVU_API_KEY)%')]
         private string $apiKey,
         private LoggerInterface $logger,
+        #[Autowire('%kernel.environment%')]
+        private string $environment,
     ) {
     }
 
@@ -34,6 +40,10 @@ final readonly class NovuNotifier implements Notifier
         }
 
         if ('' === $this->apiKey) {
+            if ('prod' === $this->environment) {
+                throw new \RuntimeException(\sprintf('NOVU_API_KEY is not set: the notification "%s" cannot be sent.', $workflow));
+            }
+
             $this->logger->info('Novu is not configured: notification "{workflow}" to {subscriber} not sent.', [
                 'workflow' => $workflow,
                 'subscriber' => $subscriberId,
@@ -61,8 +71,20 @@ final readonly class NovuNotifier implements Notifier
         // Novu ignores a transactionId it already has (a retry of a notification it took):
         // a 409 for it counts as sent too.
         $status = $response->getStatusCode();
-        if ($status >= 300 && 409 !== $status) {
-            throw new \RuntimeException(\sprintf('Novu answered %d to the trigger of "%s": %s', $status, $workflow, $response->getContent(false)));
+        if (409 === $status) {
+            return;
+        }
+
+        $answer = json_decode($response->getContent(false), true);
+        if ($status >= 300) {
+            $message = \is_array($answer) && \is_string($answer['message'] ?? null) ? $answer['message'] : 'no message';
+            throw new \RuntimeException(\sprintf('Novu answered %d to the trigger of "%s": %s', $status, $workflow, $message));
+        }
+
+        // It also acknowledges a trigger it does nothing with: a workflow that is off, or has no step.
+        $outcome = \is_array($answer) && \is_string($answer['data']['status'] ?? null) ? $answer['data']['status'] : 'unknown';
+        if ('processed' !== $outcome) {
+            throw new \RuntimeException(\sprintf('Novu took the trigger of "%s" but did not process it: %s.', $workflow, $outcome));
         }
     }
 }

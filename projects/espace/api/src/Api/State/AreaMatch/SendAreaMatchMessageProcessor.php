@@ -11,6 +11,7 @@ use App\Entity\AreaMatchMessage;
 use App\Entity\Person;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 use Symfony\Component\ObjectMapper\ObjectMapperInterface;
 
@@ -27,6 +28,7 @@ final readonly class SendAreaMatchMessageProcessor implements ProcessorInterface
         private Security $security,
         private EntityManagerInterface $entityManager,
         private ObjectMapperInterface $objectMapper,
+        private ClockInterface $clock,
     ) {
     }
 
@@ -44,7 +46,7 @@ final readonly class SendAreaMatchMessageProcessor implements ProcessorInterface
         $message = new AreaMatchMessage()
             ->setAuthor($this->entityManager->getReference(Person::class, $user->getId()))
             ->setContent(trim($data->content));
-        $match->addMessage($message);
+        $match->addMessage($message)->setLastActivityAt($this->clock->now());
         $this->entityManager->persist($message);
         $this->entityManager->flush();
 

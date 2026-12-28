@@ -28,3 +28,13 @@ export function actionErrorKey(status: number | undefined): 'conflict' | 'not_yo
   }
   return status === 404 ? 'not_yours' : 'error';
 }
+
+/**
+ * The message of a failed deletion: a 409 is a proposal people were in contact about, whose
+ * messages belong to them too. It stays archived.
+ */
+export function deletionErrorKey(
+  status: number | undefined,
+): 'has_contacts' | ReturnType<typeof actionErrorKey> {
+  return status === 409 ? 'has_contacts' : actionErrorKey(status);
+}

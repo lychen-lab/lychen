@@ -32,12 +32,15 @@ final readonly class AreaMatchLifecycle
     /** A new contact, requested: its deadline runs from now. */
     public function request(AreaProposal $proposal, Person $requester, string $introduction, ?AreaRequest $request = null): AreaMatch
     {
+        $now = $this->clock->now();
+
         return new AreaMatch()
             ->setProposal($proposal)
             ->setRequester($requester)
             ->setRequest($request)
             ->setIntroduction($introduction)
-            ->setRespondBy($this->clock->now()->modify(self::RESPONSE_DELAY));
+            ->setRespondBy($now->modify(self::RESPONSE_DELAY))
+            ->setLastActivityAt($now);
     }
 
     /**

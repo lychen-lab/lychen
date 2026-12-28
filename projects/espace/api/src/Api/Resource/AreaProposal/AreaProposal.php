@@ -22,6 +22,7 @@ use App\Api\Resource\AreaProposal\Dto\AreaProposalPost;
 use App\Api\Resource\AreaProposal\Dto\AreaProposalReject;
 use App\Api\Resource\AreaProposalPhoto\AreaProposalPhoto as AreaProposalPhotoResource;
 use App\Api\Resource\AreaProposalPhoto\Dto\AreaProposalPhotoPost;
+use App\Api\State\DeleteAreaProposalProcessor;
 use App\Api\State\DraftContentProcessor;
 use App\Api\State\GeolocateProcessor;
 use App\Api\State\Photo\AddPhotoProcessor;
@@ -41,6 +42,7 @@ use App\Entity\Enum\SoilType;
 use App\Entity\Enum\SunExposure;
 use App\Geocoding\Coordinates;
 use App\Geocoding\PublicLocation;
+use App\Validator\SurfaceComparison;
 use App\Workflow\AreaProposal\AreaProposalWorkflow;
 use Lychen\Api\Output\Counts;
 use Lychen\Api\Output\WorkflowDiagram;
@@ -103,6 +105,7 @@ use Symfony\Component\Validator\Constraints as Assert;
         'surfaceToShare' => new QueryParameter(
             filter: new ComparisonFilter(new ExactFilter()),
             property: 'surfaceToShare',
+            constraints: [new SurfaceComparison()],
             description: 'Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)',
         ),
         'near' => new QueryParameter(
@@ -154,6 +157,7 @@ use Symfony\Component\Validator\Constraints as Assert;
         'surfaceToShare' => new QueryParameter(
             filter: new ComparisonFilter(new ExactFilter()),
             property: 'surfaceToShare',
+            constraints: [new SurfaceComparison()],
             description: 'Filter by surface to share, in m²: surfaceToShare[gte]=100 (also gt, lt, lte, between=50..200)',
         ),
         'near' => new QueryParameter(
@@ -228,7 +232,8 @@ use Symfony\Component\Validator\Constraints as Assert;
     processor: AddPhotoProcessor::class,
 )]
 // A deletion needs no representation: skip mapping the entity to the resource and back.
-#[Delete(map: false)]
+// A 409 once someone contacted its owner about it.
+#[Delete(map: false, processor: DeleteAreaProposalProcessor::class)]
 #[Map(source: AreaProposalEntity::class)]
 final class AreaProposal
 {

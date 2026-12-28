@@ -3,6 +3,7 @@
 namespace App\Tests\Functional;
 
 use App\Api\State\AreaMatch\CreateAreaMatchProcessor;
+use App\Entity\AreaMatch;
 use App\Entity\AreaProposal;
 use App\Entity\Person;
 use App\Factory\AreaMatchFactory;
@@ -192,6 +193,37 @@ class AreaMatchTest extends AbstractApiTestCase
             ->assertJsonMatches('counts.requested', 1)
             ->assertJsonMatches('counts.accepted', 1);
         $this->browser()->actingAs($requester)->get('/api/area_matches')->assertJsonMatches('totalItems', 1);
+    }
+
+    public function testTheContactsAreListedByTheirLatestActivity(): void
+    {
+        [$owner, $proposal] = $this->publishedProposal();
+        $long = new \DateTimeImmutable('-1 month');
+        [$written, $answered, $asked] = array_map(
+            static fn (string $lastActivity, string $place): AreaMatch => AreaMatchFactory::createOne([
+                'proposal' => $proposal,
+                'place' => $place,
+                'createdAt' => $long,
+                'lastActivityAt' => new \DateTimeImmutable($lastActivity),
+            ]),
+            ['-3 days', '-2 days', '-1 day'],
+            [AreaMatchWorkflow::PLACE_ACCEPTED, AreaMatchWorkflow::PLACE_REQUESTED, AreaMatchWorkflow::PLACE_REQUESTED],
+        );
+        $order = fn (): array => array_column($this->browser()->actingAs($owner)->get('/api/area_matches')->assertStatus(200)->json()->decoded()['member'], 'uuid');
+        $uuids = static fn (AreaMatch ...$matches): array => array_map(static fn (AreaMatch $match): string => (string) $match->getUuid(), array_values($matches));
+        self::assertSame($uuids($asked, $answered, $written), $order());
+
+        $this->browser()->actingAs($owner)->patch('/api/area_matches/'.$answered->getUuid().'/accept')->assertStatus(200);
+        self::assertSame($uuids($answered, $asked, $written), $order());
+
+        // The database counts in seconds, and this test takes less: the answer was an hour ago.
+        self::getContainer()->get('doctrine')->getConnection()->executeStatement('UPDATE area_match SET last_activity_at = ? WHERE uuid = ?', [new \DateTimeImmutable('-1 hour', new \DateTimeZone('UTC'))->format('Y-m-d H:i:s'), (string) $answered->getUuid()]);
+        $this->write($written->getRequester(), '/api/area_matches/'.$written->getUuid(), 'Toujours là ?')->assertStatus(201);
+        self::assertSame($uuids($written, $answered, $asked), $order());
+
+        // Reading is no activity: the list would move under the reader.
+        $this->browser()->actingAs($asked->getRequester())->patch('/api/area_matches/'.$asked->getUuid().'/read')->assertStatus(200);
+        self::assertSame($uuids($written, $answered, $asked), $order());
     }
 
     public function testAContactAndItsMessagesGoToBothPartiesTopicsOnly(): void

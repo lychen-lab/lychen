@@ -10,6 +10,7 @@ use App\Mercure\AreaMatchTopics;
 use App\Mercure\ResourceUpdatePublisher;
 use Doctrine\Bundle\DoctrineBundle\Attribute\AsDoctrineListener;
 use Doctrine\Bundle\DoctrineBundle\Attribute\AsEntityListener;
+use Doctrine\ORM\Event\PostUpdateEventArgs;
 use Doctrine\ORM\Events;
 use Symfony\Component\ObjectMapper\ObjectMapperInterface;
 use Symfony\Contracts\Service\ResetInterface;
@@ -21,7 +22,7 @@ use Symfony\Contracts\Service\ResetInterface;
  * on who reads it (myRole, unreadMessages, mine): a subscriber refetches for those.
  */
 #[AsEntityListener(event: Events::postPersist, method: 'onMatch', entity: AreaMatch::class)]
-#[AsEntityListener(event: Events::postUpdate, method: 'onMatch', entity: AreaMatch::class)]
+#[AsEntityListener(event: Events::postUpdate, method: 'onMatchUpdate', entity: AreaMatch::class)]
 #[AsEntityListener(event: Events::postPersist, method: 'onMessage', entity: AreaMatchMessage::class)]
 #[AsEntityListener(event: Events::postUpdate, method: 'onMessage', entity: AreaMatchMessage::class)]
 #[AsDoctrineListener(event: Events::postFlush)]
@@ -42,6 +43,15 @@ final class AreaMatchMercureListener implements ResetInterface
     public function onMatch(AreaMatch $match): void
     {
         $this->matches[(string) $match->getUuid()] = $match;
+    }
+
+    /** A message that only dates the contact goes out itself. */
+    public function onMatchUpdate(AreaMatch $match, PostUpdateEventArgs $event): void
+    {
+        $changes = $event->getObjectManager()->getUnitOfWork()->getEntityChangeSet($match);
+        if (['lastActivityAt'] !== array_keys($changes)) {
+            $this->onMatch($match);
+        }
     }
 
     public function onMessage(AreaMatchMessage $message): void
