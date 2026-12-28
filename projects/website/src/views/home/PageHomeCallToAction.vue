@@ -22,7 +22,7 @@
         }}</span>
         <Title
           variant="h2"
-          class="max-w-3xl font-lexend text-4xl font-extrabold tracking-tight text-white drop-shadow-[0_2px_20px_rgba(0,0,0,0.5)] md:text-5xl lg:text-6xl"
+          class="font-lexend max-w-3xl text-4xl font-extrabold tracking-tight text-white drop-shadow-[0_2px_20px_rgba(0,0,0,0.5)] md:text-5xl lg:text-6xl"
           >{{ t('cta.title') }}</Title
         >
         <Paragraph
@@ -36,7 +36,7 @@
               size="lg"
               data-umami-event="cta-partnership-button"
               :label="t('cta.partner')"
-              class="border-0 bg-[oklch(0.87_0.12_131)] text-[oklch(0.22_0.06_135)] shadow-[0_8px_30px_oklch(0.87_0.12_131/0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[oklch(0.91_0.12_131)] hover:shadow-[0_12px_40px_oklch(0.87_0.12_131/0.5)]"
+              class="border-0 bg-[oklch(0.87_0.12_131)] text-[oklch(0.22_0.06_135)] shadow-[0_8px_30px_oklch(0.87_0.12_131_/_0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[oklch(0.91_0.12_131)] hover:shadow-[0_12px_40px_oklch(0.87_0.12_131_/_0.5)]"
             />
           </RouterLink>
           <RouterLink :to="{ name: ROUTE_APPLICATIONS.name }">

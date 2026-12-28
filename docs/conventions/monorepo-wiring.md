@@ -1,3 +1,11 @@
+---
+paths:
+  - '**/moon.yml'
+  - '**/package.json'
+  - '**/composer.json'
+  - '.moon/toolchains.yml'
+---
+
 # Monorepo wiring
 
 - Workspace dependencies use `@lychen/<lib-name>` with `workspace:*` protocol. A TypeScript or Vue

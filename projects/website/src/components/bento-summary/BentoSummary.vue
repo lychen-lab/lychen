@@ -61,7 +61,7 @@
     <div class="item justify-center">
       <p class="text-2xl">{{ t('team.title') }}</p>
     </div>
-    <div class="item text-on-surface-container justify-center bg-surface-container">
+    <div class="item bg-surface-container text-on-surface-container justify-center">
       {{ t('transparency.title') }}
       <p class="gradient text-2xl">
         {{ t('transparency.subtitle') }}

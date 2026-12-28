@@ -10,7 +10,7 @@
         class="reveal-group flex max-w-2xl flex-col gap-4"
         :class="{ 'is-visible': headerVisible }"
       >
-        <span class="text-xs font-bold tracking-[0.2em] text-primary uppercase">{{
+        <span class="text-primary text-xs font-bold tracking-[0.2em] uppercase">{{
           t('goals.kicker')
         }}</span>
         <Title

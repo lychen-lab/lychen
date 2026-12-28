@@ -24,10 +24,10 @@
 
         <Title
           variant="h1"
-          class="max-w-5xl font-lexend text-[clamp(2.75rem,7vw,5.5rem)] leading-[1.04] font-extrabold tracking-tight text-[oklch(0.985_0.01_120)] drop-shadow-[0_2px_24px_rgba(0,0,0,0.45)]"
+          class="font-lexend max-w-5xl text-[clamp(2.75rem,7vw,5.5rem)] leading-[1.04] font-extrabold tracking-tight text-[oklch(0.985_0.01_120)] drop-shadow-[0_2px_24px_rgba(0,0,0,0.45)]"
           >{{ t('hero.titlePrepend')
           }}<span
-            class="bg-linear-to-r from-[oklch(0.88_0.13_131)] via-[oklch(0.85_0.11_150)] to-[oklch(0.82_0.1_180)] bg-clip-text text-transparent"
+            class="bg-gradient-to-r from-[oklch(0.88_0.13_131)] via-[oklch(0.85_0.11_150)] to-[oklch(0.82_0.1_180)] bg-clip-text text-transparent"
             >{{ t('hero.titleHighlight') }}</span
           >{{ t('hero.titleAppend') }}</Title
         >
@@ -44,7 +44,7 @@
               size="lg"
               data-umami-event="mission-hero-pillars"
               :label="t('hero.primaryCta')"
-              class="border-0 bg-[oklch(0.87_0.12_131)] text-[oklch(0.22_0.06_135)] shadow-[0_8px_30px_oklch(0.87_0.12_131/0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[oklch(0.91_0.12_131)] hover:shadow-[0_12px_40px_oklch(0.87_0.12_131/0.5)]"
+              class="border-0 bg-[oklch(0.87_0.12_131)] text-[oklch(0.22_0.06_135)] shadow-[0_8px_30px_oklch(0.87_0.12_131_/_0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[oklch(0.91_0.12_131)] hover:shadow-[0_12px_40px_oklch(0.87_0.12_131_/_0.5)]"
             >
               <template #icon><IconArrowRight class="size-4" /></template>
             </Button>
@@ -83,7 +83,7 @@
         class="reveal-group flex flex-col items-start gap-5"
         :class="{ 'is-visible': convictionVisible }"
       >
-        <span class="text-xs font-bold tracking-[0.2em] text-primary uppercase">{{
+        <span class="text-primary text-xs font-bold tracking-[0.2em] uppercase">{{
           t('conviction.kicker')
         }}</span>
         <Title
@@ -91,7 +91,7 @@
           class="font-lexend text-4xl font-extrabold tracking-tight md:text-5xl"
           >{{ t('conviction.title')
           }}<span
-            class="bg-linear-to-r from-primary via-[oklch(0.65_0.1_150)] to-[oklch(0.55_0.12_180)] bg-clip-text text-transparent"
+            class="from-primary bg-gradient-to-r via-[oklch(0.65_0.1_150)] to-[oklch(0.55_0.12_180)] bg-clip-text text-transparent"
             >{{ t('conviction.titleHighlight') }}</span
           ></Title
         >
@@ -101,7 +101,7 @@
           >{{ t('conviction.description') }}</Paragraph
         >
         <blockquote
-          class="mt-1 border-l-2 border-primary/40 pl-4 text-lg leading-relaxed font-medium text-on-surface/90 italic"
+          class="border-primary/40 text-on-surface/90 mt-1 border-l-2 pl-4 text-lg leading-relaxed font-medium italic"
         >
           «&nbsp;{{ t('conviction.quote') }}&nbsp;»
         </blockquote>
@@ -109,9 +109,9 @@
           <li
             v-for="tag in CONVICTION_TAGS"
             :key="tag"
-            class="flex items-center gap-2 rounded-full border border-on-surface/10 bg-surface-container-low px-3 py-1.5 text-xs font-semibold"
+            class="border-on-surface/10 bg-surface-container-low flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold"
           >
-            <span class="size-1.5 rounded-full bg-primary" />
+            <span class="bg-primary size-1.5 rounded-full" />
             {{ t(`conviction.tags.${tag}`) }}
           </li>
         </ul>
@@ -122,7 +122,7 @@
         :class="{ 'is-visible': convictionVisible }"
       >
         <figure
-          class="relative aspect-4/5 overflow-hidden rounded-3xl shadow-xl ring-1 ring-on-surface/10"
+          class="ring-on-surface/10 relative aspect-[4/5] overflow-hidden rounded-3xl shadow-xl ring-1"
         >
           <img
             :src="convictionLandscapeUrl"
@@ -135,26 +135,26 @@
             class="mission-photo-grade absolute inset-0"
           />
           <figcaption
-            class="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-surface/85 px-3 py-1 text-[11px] font-bold text-on-surface backdrop-blur-md"
+            class="bg-surface/85 text-on-surface absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold backdrop-blur-md"
           >
-            <span class="size-1.5 rounded-full bg-positive" />
+            <span class="bg-positive size-1.5 rounded-full" />
             {{ t('conviction.imageLandscapeLabel') }}
           </figcaption>
         </figure>
 
         <figure
-          class="absolute -bottom-8 -left-8 hidden w-44 overflow-hidden rounded-2xl border-4 border-surface shadow-2xl ring-1 ring-on-surface/10 sm:block lg:w-52"
+          class="ring-on-surface/10 border-surface absolute -bottom-8 -left-8 hidden w-44 overflow-hidden rounded-2xl border-4 shadow-2xl ring-1 sm:block lg:w-52"
         >
           <img
             :src="convictionHandsUrl"
             :alt="t('conviction.imageHandsLabel')"
             loading="lazy"
-            class="aspect-4/3 w-full object-cover"
+            class="aspect-[4/3] w-full object-cover"
           />
           <figcaption
-            class="absolute bottom-2 left-2 flex items-center gap-1.5 rounded-full bg-surface/85 px-2.5 py-0.5 text-[10px] font-bold text-on-surface backdrop-blur-md"
+            class="bg-surface/85 text-on-surface absolute bottom-2 left-2 flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-bold backdrop-blur-md"
           >
-            <span class="size-1.5 rounded-full bg-primary" />
+            <span class="bg-primary size-1.5 rounded-full" />
             {{ t('conviction.imageHandsLabel') }}
           </figcaption>
         </figure>
@@ -177,7 +177,7 @@
         class="reveal-group flex max-w-2xl flex-col items-center gap-4 text-center"
         :class="{ 'is-visible': pillarsVisible }"
       >
-        <span class="text-xs font-bold tracking-[0.2em] text-primary uppercase">{{
+        <span class="text-primary text-xs font-bold tracking-[0.2em] uppercase">{{
           t('goals.kicker')
         }}</span>
         <Title
@@ -205,7 +205,9 @@
           ]"
           :style="{ '--reveal-delay': `${0.1 + index * 0.12}s` }"
         >
-          <figure class="relative aspect-4/3 overflow-hidden rounded-2xl ring-1 ring-on-surface/10">
+          <figure
+            class="ring-on-surface/10 relative aspect-[4/3] overflow-hidden rounded-2xl ring-1"
+          >
             <img
               :src="pillar.image"
               :alt="t(`goals.${pillar.key}.title`)"
@@ -256,12 +258,12 @@
   </section>
 
   <!-- APPROACH — feature image + numbered steps -->
-  <section class="relative overflow-hidden bg-surface-container-low/50">
+  <section class="bg-surface-container-low/50 relative overflow-hidden">
     <div
       class="relative container grid items-center gap-12 py-20 md:grid-cols-2 md:py-28 lg:gap-16"
     >
       <figure
-        class="reveal-card relative order-2 aspect-4/3 overflow-hidden rounded-3xl shadow-xl ring-1 ring-on-surface/10 md:order-1"
+        class="reveal-card ring-on-surface/10 relative order-2 aspect-[4/3] overflow-hidden rounded-3xl shadow-xl ring-1 md:order-1"
         :class="{ 'is-visible': approachVisible }"
       >
         <img
@@ -275,9 +277,9 @@
           class="mission-photo-grade absolute inset-0"
         />
         <figcaption
-          class="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-surface/85 px-3 py-1 text-[11px] font-bold text-on-surface backdrop-blur-md"
+          class="bg-surface/85 text-on-surface absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold backdrop-blur-md"
         >
-          <span class="size-1.5 rounded-full bg-tertiary" />
+          <span class="bg-tertiary size-1.5 rounded-full" />
           {{ t('approach.imageLabel') }}
         </figcaption>
       </figure>
@@ -287,7 +289,7 @@
         class="reveal-group order-1 flex flex-col gap-6 md:order-2"
         :class="{ 'is-visible': approachVisible }"
       >
-        <span class="text-xs font-bold tracking-[0.2em] text-primary uppercase">{{
+        <span class="text-primary text-xs font-bold tracking-[0.2em] uppercase">{{
           t('approach.kicker')
         }}</span>
         <Title
@@ -295,7 +297,7 @@
           class="font-lexend text-4xl font-extrabold tracking-tight md:text-5xl"
           >{{ t('approach.title')
           }}<span
-            class="bg-linear-to-r from-primary via-[oklch(0.65_0.1_150)] to-[oklch(0.55_0.12_180)] bg-clip-text text-transparent"
+            class="from-primary bg-gradient-to-r via-[oklch(0.65_0.1_150)] to-[oklch(0.55_0.12_180)] bg-clip-text text-transparent"
             >{{ t('approach.titleHighlight') }}</span
           ></Title
         >
@@ -316,7 +318,7 @@
               <div class="flex items-center gap-2">
                 <component
                   :is="step.icon"
-                  class="size-4 text-primary"
+                  class="text-primary size-4"
                 />
                 <Title
                   variant="h3"
@@ -344,7 +346,7 @@
       />
       <div
         aria-hidden="true"
-        class="absolute inset-0 bg-linear-to-b from-black/60 via-black/35 to-black/60"
+        class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/35 to-black/60"
       />
       <div
         class="relative z-10 container flex max-w-3xl flex-col items-center gap-5 py-20 text-center"
@@ -372,7 +374,7 @@
       class="relative container grid items-start gap-12 py-20 md:grid-cols-[0.85fr_1.15fr] md:py-28 lg:gap-16"
     >
       <figure
-        class="relative aspect-square overflow-hidden rounded-3xl shadow-xl ring-1 ring-on-surface/10 md:sticky md:top-28"
+        class="ring-on-surface/10 relative aspect-square overflow-hidden rounded-3xl shadow-xl ring-1 md:sticky md:top-28"
       >
         <img
           :src="statusLichenUrl"
@@ -385,19 +387,19 @@
           class="mission-photo-grade absolute inset-0"
         />
         <figcaption
-          class="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-surface/85 px-3 py-1 text-[11px] font-bold text-on-surface backdrop-blur-md"
+          class="bg-surface/85 text-on-surface absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold backdrop-blur-md"
         >
-          <span class="size-1.5 rounded-full bg-positive" />
+          <span class="bg-positive size-1.5 rounded-full" />
           {{ t('status.imageLabel') }}
         </figcaption>
       </figure>
 
       <div
         ref="statusRef"
-        class="reveal-group mission-status-panel flex flex-col items-start gap-5 rounded-3xl border border-on-surface/10 p-8 shadow-sm md:p-10"
+        class="reveal-group mission-status-panel border-on-surface/10 flex flex-col items-start gap-5 rounded-3xl border p-8 shadow-sm md:p-10"
         :class="{ 'is-visible': statusVisible }"
       >
-        <span class="text-xs font-bold tracking-[0.2em] text-primary uppercase">{{
+        <span class="text-primary text-xs font-bold tracking-[0.2em] uppercase">{{
           t('status.kicker')
         }}</span>
         <Title
@@ -415,7 +417,7 @@
         </p>
         <RouterLink
           :to="{ name: ROUTE_CHARTER.name }"
-          class="mt-1 inline-flex items-center gap-1.5 font-semibold text-primary transition-all hover:gap-2.5"
+          class="text-primary mt-1 inline-flex items-center gap-1.5 font-semibold transition-all hover:gap-2.5"
         >
           {{ t('status.linkLabel') }}
           <IconArrowRight class="size-4" />
@@ -436,7 +438,7 @@
       />
       <div
         aria-hidden="true"
-        class="absolute inset-0 bg-linear-to-b from-black/50 via-black/35 to-black/70"
+        class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/35 to-black/70"
       />
       <span
         aria-hidden="true"
@@ -451,7 +453,7 @@
           class="font-lexend text-[clamp(2rem,5vw,3.5rem)] leading-[1.08] font-extrabold tracking-tight text-white drop-shadow-[0_2px_20px_rgba(0,0,0,0.5)]"
           >{{ t('cta.title')
           }}<span
-            class="bg-linear-to-r from-[oklch(0.88_0.13_131)] via-[oklch(0.85_0.11_150)] to-[oklch(0.82_0.1_180)] bg-clip-text text-transparent"
+            class="bg-gradient-to-r from-[oklch(0.88_0.13_131)] via-[oklch(0.85_0.11_150)] to-[oklch(0.82_0.1_180)] bg-clip-text text-transparent"
             >{{ t('cta.titleHighlight') }}</span
           ></Title
         >
@@ -466,7 +468,7 @@
               size="lg"
               data-umami-event="mission-cta-applications"
               :label="t('cta.primary')"
-              class="border-0 bg-[oklch(0.87_0.12_131)] text-[oklch(0.22_0.06_135)] shadow-[0_8px_30px_oklch(0.87_0.12_131/0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[oklch(0.91_0.12_131)] hover:shadow-[0_12px_40px_oklch(0.87_0.12_131/0.5)]"
+              class="border-0 bg-[oklch(0.87_0.12_131)] text-[oklch(0.22_0.06_135)] shadow-[0_8px_30px_oklch(0.87_0.12_131_/_0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[oklch(0.91_0.12_131)] hover:shadow-[0_12px_40px_oklch(0.87_0.12_131_/_0.5)]"
             >
               <template #icon><IconArrowRight class="size-4" /></template>
             </Button>

@@ -5,7 +5,7 @@
       exact-active-class="bg-surface-container"
       :class="
         cn(
-          'menu-item -mx-3 flex flex-row items-center justify-start gap-2 rounded-xl px-3 py-2 hover:bg-surface-container-highest',
+          'menu-item flex flex-row items-center justify-start gap-2 px-3 -mx-3 py-2 rounded-xl hover:bg-surface-container-highest',
           props.class,
         )
       "
@@ -13,7 +13,7 @@
       <Icon
         v-if="icon"
         :icon="icon"
-        class="size-5 shrink-0"
+        class="h-5 w-5 shrink-0"
       />
       <span>{{ label }}</span>
       <slot />
@@ -27,7 +27,7 @@
           exact-active-class="bg-surface-container"
           :class="
             cn(
-              'menu-item -mx-3 flex flex-row items-center justify-start gap-4 rounded-xl px-3 py-2 hover:bg-surface-container-highest',
+              'menu-item flex flex-row items-center justify-start gap-4 px-3 -mx-3 py-2 rounded-xl hover:bg-surface-container-highest',
               props.class,
             )
           "
@@ -36,7 +36,7 @@
         </RouterLink>
       </TooltipTrigger>
       <TooltipContent
-        class="text-on-surface-container z-30 rounded-lg bg-surface-container px-2 py-1"
+        class="bg-surface-container text-on-surface-container z-30 rounded-lg px-2 py-1"
         side="right"
         :side-offset="20"
       >

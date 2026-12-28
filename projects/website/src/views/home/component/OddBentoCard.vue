@@ -11,7 +11,7 @@
       :alt="`ODD n°${goal.index}`"
     />
     <div class="bento-overlay absolute inset-0" />
-    <div class="absolute inset-x-0 bottom-0 flex flex-col gap-2 p-5 text-white">
+    <div class="absolute right-0 bottom-0 left-0 flex flex-col gap-2 p-5 text-white">
       <h3
         class="font-lexend leading-tight font-bold"
         :class="large ? 'text-2xl md:text-3xl' : 'text-lg md:text-xl'"
@@ -31,7 +31,7 @@
         class="mt-0.5 inline-flex items-center gap-1.5 text-sm font-semibold opacity-90 hover:opacity-100"
       >
         <span class="underline underline-offset-2">{{ linkTitle }}</span>
-        <IconArrowUpRight class="size-4 shrink-0" />
+        <IconArrowUpRight class="h-4 w-4 shrink-0" />
       </a>
     </div>
   </article>

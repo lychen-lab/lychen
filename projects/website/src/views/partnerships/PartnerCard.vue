@@ -1,6 +1,6 @@
 <template>
   <div
-    class="flex max-w-[500px] flex-col items-center justify-center gap-8 rounded-2xl bg-surface-container p-4 md:flex-row"
+    class="bg-surface-container flex max-w-[500px] flex-col items-center justify-center gap-8 rounded-2xl p-4 md:flex-row"
   >
     <img
       v-if="image"

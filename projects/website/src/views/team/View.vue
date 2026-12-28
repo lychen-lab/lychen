@@ -91,7 +91,7 @@
       <img
         src="https://res.cloudinary.com/ddhvfiezg/image/upload/v1765534714/ecosystem_y3ufwm.jpg"
         :alt="t('ecosystem_section.image_alt')"
-        class="size-full object-cover"
+        class="h-full w-full object-cover"
       />
     </div>
   </Container>

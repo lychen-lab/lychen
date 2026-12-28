@@ -1,8 +1,21 @@
+---
+paths:
+  - '**/*.{ts,vue,js,mjs,cjs,yml}'
+---
+
 # Code conventions
 
-The style of the code is set in the configuration of TypeScript (`tsconfig.options.json`), ESLint
-(`eslint.config.js`) and Prettier (`prettier.config.js`), and the `typecheck`, `lint` and `format`
-tasks of the frontend stack's projects check it ([tasks](tasks.md)). One rule that they do not
-check:
+`lint` and `format` check the style of the frontend stack's projects: Prettier
+(`prettier.config.js`), ESLint (`eslint.config.js`), strict TypeScript (`tsconfig.options.json`).
+What surprises in them, all errors:
 
-- **Props/emits**: `defineProps<T>()` and `defineEmits<E>()` with full TypeScript types
+- A named function is a declaration, never `const f = () => …` (`func-style`)
+- No `console.*` at all, not only `console.log`
+- A Vue component is `<template>`, then `<script>`, then `<style>`, in a PascalCase file; a folder
+  under `components/` is kebab-case
+- YAML: `.yml`, single quotes, keys in alphabetical order. A `moon.yml` starts with `dependsOn`,
+  itself sorted. Nothing checks the files outside the frontend projects (`.moon/`, workflows, APIs):
+  they follow the extension and the quotes, not always the order
+
+Not checked, and followed everywhere: `defineProps<T>()` and `defineEmits<E>()` with full TypeScript
+types.

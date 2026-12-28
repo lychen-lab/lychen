@@ -4,7 +4,7 @@
     :class="expanded ? 'expanded' : ''"
   >
     <div class="badge-track mt-[3px] h-4/5 w-full rounded-full">
-      <div class="badge h-2/5 w-full rounded-full bg-primary"></div>
+      <div class="bg-primary badge h-2/5 w-full rounded-full"></div>
     </div>
     <div class="flex flex-col gap-2">
       <Title variant="h3">{{ title }}</Title>
@@ -15,7 +15,7 @@
       >
       <a
         :href="link.href"
-        class="link flex flex-row items-center gap-2 text-primary"
+        class="text-primary link flex flex-row items-center gap-2"
         target="_blank"
         ><span class="underline">{{ link.title }}</span>
         <IconArrowUpRight />

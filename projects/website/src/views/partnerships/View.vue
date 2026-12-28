@@ -35,7 +35,7 @@
       <img
         src="https://res.cloudinary.com/ddhvfiezg/image/upload/v1766332300/019b419c-380d-7968-86d2-86ce334f7e67.webp"
         :alt="t('become_section.image_alt')"
-        class="size-full object-cover"
+        class="h-full w-full object-cover"
         loading="lazy"
         decoding="async"
       />

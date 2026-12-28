@@ -3,10 +3,10 @@
     <div
       :class="
         cn(
-          'flex h-full flex-col gap-8 rounded-xl',
+          'flex flex-col h-full rounded-xl gap-8',
           'bg-surface-container-low',
           'relative transition-all duration-200 ease-in-out',
-          expanded ? 'w-[250px] p-4' : 'w-[60px] items-center px-2 py-4',
+          expanded ? 'w-[250px] p-4' : 'w-[60px] px-2 py-4 items-center',
           props.class,
         )
       "

@@ -1,7 +1,7 @@
 <template>
   <DivWithBackgroundImg
     :background-image="backgroundImage"
-    class="flex min-h-[250px] flex-col justify-end gap-6 rounded-3xl bg-surface-container bg-cover bg-center p-6 text-on-surface"
+    class="bg-surface-container text-on-surface flex min-h-[250px] flex-col justify-end gap-6 rounded-3xl bg-cover bg-center p-6"
     overlay
     overlay-class="bg-gradient-to-tr from-surface/80 to-surface/10"
   >

@@ -6,12 +6,12 @@
     <img
       v-if="image"
       :src="image"
-      class="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-110"
+      class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
       :alt="`${firstname} ${lastname}`"
     />
     <div
       v-else
-      class="absolute inset-0 size-full bg-stone-300"
+      class="absolute inset-0 h-full w-full bg-stone-300"
     ></div>
 
     <!-- Gradient Overlay -->
@@ -32,7 +32,7 @@
     </div>
 
     <!-- Bottom Content -->
-    <div class="absolute inset-x-0 bottom-0 flex flex-col gap-2 p-6 text-white">
+    <div class="absolute right-0 bottom-0 left-0 flex flex-col gap-2 p-6 text-white">
       <div class="flex items-center gap-2">
         <h3 class="text-xl leading-tight font-bold">{{ firstname }} {{ lastname }}</h3>
       </div>

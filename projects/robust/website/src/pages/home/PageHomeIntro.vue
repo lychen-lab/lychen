@@ -6,7 +6,7 @@
         {{ t('intro.title.2') }} <br />
 
         <TextHighlight
-          class="rounded-lg bg-linear-to-r from-indigo-300 to-purple-300 md:text-8xl"
+          class="rounded-lg bg-gradient-to-r from-indigo-300 to-purple-300 md:text-8xl"
           text-end-color="var(--color-surface)"
           >{{ t('intro.title.3') }}</TextHighlight
         ></Title
@@ -28,13 +28,13 @@
         class="z-30 -mt-40 flex w-8/10 flex-col items-center gap-4 md:absolute md:w-auto lg:-bottom-1/3 lg:left-1/5 xl:-bottom-3/5 2xl:-bottom-2/5"
       >
         <div
-          class="text-on-surface-container flex flex-col items-center rounded-xl bg-surface-container/50 px-4 py-2 backdrop-blur-lg"
+          class="bg-surface-container/50 text-on-surface-container flex flex-col items-center rounded-xl px-4 py-2 backdrop-blur-lg"
         >
           <p class="text-md font-medium">{{ t('intro.inspire_others') }}</p>
           <IconChevronDown />
         </div>
         <div
-          class="flex flex-col gap-4 self-stretch rounded-xl bg-surface-container/80 p-6 shadow-2xl shadow-primary/50 outline outline-offset-4 outline-surface/50 backdrop-blur-lg md:w-[300px] md:self-center dark:shadow-primary-container/50"
+          class="bg-surface-container/80 shadow-primary/50 dark:shadow-primary-container/50 outline-surface/50 flex flex-col gap-4 self-stretch rounded-xl p-6 shadow-2xl outline outline-offset-4 backdrop-blur-lg md:w-[300px] md:self-center"
         >
           <div class="flex flex-row items-center justify-between gap-6">
             <img
@@ -82,14 +82,14 @@
         class="flex flex-col items-center gap-4 md:absolute md:w-2/3 md:flex-row lg:top-8 lg:-right-8"
       >
         <div
-          class="text-on-surface-container flex flex-row items-center rounded-xl bg-surface-container/50 px-4 py-2 backdrop-blur-lg"
+          class="bg-surface-container/50 text-on-surface-container flex flex-row items-center rounded-xl px-4 py-2 backdrop-blur-lg"
         >
           <p class="text-md font-medium">{{ t('intro.win_success') }}</p>
 
           <IconChevronRight class="w-8" />
         </div>
         <div
-          class="flex flex-col items-center justify-center gap-4 rounded-md bg-surface-container/80 p-6 shadow-2xl shadow-primary/50 backdrop-blur-lg md:flex-row dark:shadow-primary-container/50"
+          class="bg-surface-container/80 shadow-primary/50 dark:shadow-primary-container/50 flex flex-col items-center justify-center gap-4 rounded-md p-6 shadow-2xl backdrop-blur-lg md:flex-row"
         >
           <img
             :src="AwardImageUrl"
@@ -105,11 +105,11 @@
       </div>
 
       <div
-        class="hidden flex-col items-center justify-center gap-2 rounded-xl bg-surface-container/80 p-6 shadow-xl shadow-primary/50 backdrop-blur-lg md:absolute md:flex lg:right-10 lg:bottom-20 dark:shadow-primary-container/50"
+        class="bg-surface-container/80 shadow-primary/50 dark:shadow-primary-container/50 hidden flex-col items-center justify-center gap-2 rounded-xl p-6 shadow-xl backdrop-blur-lg md:absolute md:flex lg:right-10 lg:bottom-20"
       >
         <img
           :src="CompanyImageUrl"
-          class="h-16 rounded-full bg-on-surface"
+          class="bg-on-surface h-16 rounded-full"
         />
         <p class="font-lexend text-lg font-bold">alpsify</p>
         <div class="flex flex-row items-center justify-center gap-1 text-orange-400">

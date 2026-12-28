@@ -1,7 +1,7 @@
 <template>
   <DivScalingDown class="flex flex-col justify-start">
     <Hero
-      class="flex min-h-dvh flex-row items-center justify-start gap-4 text-surface dark:text-on-surface"
+      class="text-surface dark:text-on-surface flex min-h-dvh flex-row items-center justify-start gap-4"
       overlay
       :background-image="heroImg"
       overlay-class="bg-on-surface dark:bg-surface opacity-40"
