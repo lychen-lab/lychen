@@ -43,6 +43,7 @@ final class DefaultAreaMatchesStory extends Story
                 'proposal' => $proposal,
                 'requester' => $requester,
                 'place' => $place,
+                'lastActivityAt' => new \DateTimeImmutable(\sprintf('-%d hours', $i + 1)),
                 'answeredAt' => AreaMatchWorkflow::PLACE_REQUESTED === $place ? null : new \DateTimeImmutable('-2 days'),
             ]);
 

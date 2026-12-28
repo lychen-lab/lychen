@@ -183,7 +183,13 @@ import { ROUTE_LAND_PROPOSAL_EDIT } from '@/views/land-proposal-form';
 import { ROUTE_MY_LAND_PROPOSALS } from '@/views/my-land-proposals';
 import ConfirmDialog from './ConfirmDialog.vue';
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
-import { actionErrorKey, canArchiveIn, canDeleteIn, photoErrorKey } from './ownerActions';
+import {
+  actionErrorKey,
+  canArchiveIn,
+  canDeleteIn,
+  deletionErrorKey,
+  photoErrorKey,
+} from './ownerActions';
 
 const { t, n } = useI18nExtended({
   messages: MESSAGES,
@@ -231,24 +237,24 @@ const details = computed(() => {
   ];
 });
 
-// The last action's failure, worded by what the API answered (`actionErrorKey`).
-const lastError = ref<unknown>();
-const actionError = computed(() =>
-  lastError.value === undefined ? undefined : t(actionErrorKey(readApiStatus(lastError.value))),
-);
+// The last action's failure, worded by what the API answered.
+const lastErrorKey = ref<ReturnType<typeof deletionErrorKey>>();
+const actionError = computed(() => lastErrorKey.value && t(lastErrorKey.value));
 
 type Transition = ReturnType<typeof useSubmitAreaProposal>;
 
 function run(transition: Transition, target: string) {
-  lastError.value = undefined;
-  transition.mutate(target, { onError: (error) => (lastError.value = error) });
+  lastErrorKey.value = undefined;
+  transition.mutate(target, {
+    onError: (error) => (lastErrorKey.value = actionErrorKey(readApiStatus(error))),
+  });
 }
 
 function remove(target: string) {
-  lastError.value = undefined;
+  lastErrorKey.value = undefined;
   deletion.mutate(target, {
     onSuccess: () => void router.replace({ name: ROUTE_MY_LAND_PROPOSALS.name }),
-    onError: (error) => (lastError.value = error),
+    onError: (error) => (lastErrorKey.value = deletionErrorKey(readApiStatus(error))),
   });
 }
 

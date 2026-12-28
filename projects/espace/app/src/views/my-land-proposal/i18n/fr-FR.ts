@@ -30,6 +30,8 @@ export default {
   delete_confirm: 'Supprimer',
   conflict:
     'Cette annonce a changé d’état entre-temps : elle vient d’être rechargée, vérifiez où elle en est.',
+  has_contacts:
+    'Des personnes vous ont contacté au sujet de cette annonce : elle ne peut pas être supprimée, car leurs échanges le seraient aussi. Une fois archivée, elle n’est plus visible.',
   not_yours:
     'Cette annonce n’est pas la vôtre : seul son propriétaire peut la soumettre, l’archiver ou la supprimer.',
   error: 'L’opération a échoué. Réessayez.',

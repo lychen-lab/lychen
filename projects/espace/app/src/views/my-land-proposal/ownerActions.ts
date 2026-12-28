@@ -46,3 +46,13 @@ export function photoErrorKey(error: unknown): 'photo_conflict' | 'photo_refused
     ? 'photo_refused'
     : 'photo_error';
 }
+
+/**
+ * The message of a failed deletion: a 409 is a proposal people were in contact about, whose
+ * messages belong to them too. It stays archived.
+ */
+export function deletionErrorKey(
+  status: number | undefined,
+): 'has_contacts' | ReturnType<typeof actionErrorKey> {
+  return status === 409 ? 'has_contacts' : actionErrorKey(status);
+}

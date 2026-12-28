@@ -63,7 +63,8 @@ use Symfony\Component\ObjectMapper\Attribute\Map;
     provider: CountByProvider::class,
 )]
 #[GetCollection(
-    order: ['createdAt' => 'DESC'],
+    // The latest activity first: a contact someone just wrote in is never pages away.
+    order: ['lastActivityAt' => 'DESC', 'id' => 'DESC'],
     parameters: [
         'role' => new QueryParameter(
             schema: ['type' => 'string', 'enum' => [CurrentParty::OWNER, CurrentParty::REQUESTER]],

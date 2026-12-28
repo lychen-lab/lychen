@@ -13,7 +13,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  * Symfony's HttpClient, where the AWS SDK would bring Guzzle and every AWS service.
  *
  * Two clients, as the API and the browser reach the storage at different addresses: `client`
- * (S3_ENDPOINT, from the API's network) heads and deletes, `presigner` (S3_PUBLIC_ENDPOINT, the
+ * (S3_ENDPOINT, from the API's network) heads, reads, writes and deletes, `presigner` (S3_PUBLIC_ENDPOINT, the
  * address the browser sees) signs the URLs, which carry their host in their signature. Signing
  * sends nothing.
  */
@@ -56,6 +56,36 @@ final readonly class S3PhotoStorage implements PhotoStorage
         }
 
         return new StoredObject((int) $object->getContentLength(), $object->getContentType());
+    }
+
+    public function read(string $key, int $maxSize): ?string
+    {
+        $object = $this->client->getObject([
+            'Bucket' => $this->bucket,
+            'Key' => $key,
+            'Range' => \sprintf('bytes=0-%d', $maxSize - 1),
+        ]);
+        try {
+            $object->resolve();
+        } catch (HttpException $exception) {
+            if (404 === $exception->getResponse()->getStatusCode()) {
+                return null;
+            }
+
+            throw $exception;
+        }
+
+        return $object->getBody()->getContentAsString();
+    }
+
+    public function write(string $key, string $content, string $contentType): void
+    {
+        $this->client->putObject([
+            'Bucket' => $this->bucket,
+            'Key' => $key,
+            'Body' => $content,
+            'ContentType' => $contentType,
+        ])->resolve();
     }
 
     public function delete(string $key): void

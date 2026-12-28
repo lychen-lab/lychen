@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { UnsupportedPhotoTypeError } from '@lychen/vue-business-espace-api/composables/use-upload-area-proposal-photo/useUploadAreaProposalPhoto';
-import { actionErrorKey, canArchiveIn, canDeleteIn, photoErrorKey } from './ownerActions';
+import {
+  actionErrorKey,
+  canArchiveIn,
+  canDeleteIn,
+  deletionErrorKey,
+  photoErrorKey,
+} from './ownerActions';
 
 describe('owner actions', () => {
   it.each([
@@ -43,5 +49,15 @@ describe('photoErrorKey', () => {
     [new TypeError('Failed to fetch'), 'photo_error'],
   ] as const)('words %s as %s', (error, key) => {
     expect(photoErrorKey(error)).toBe(key);
+  });
+});
+
+describe('deletionErrorKey', () => {
+  it.each([
+    [409, 'has_contacts'],
+    [404, 'not_yours'],
+    [undefined, 'error'],
+  ] as const)('words a %s as %s', (status, key) => {
+    expect(deletionErrorKey(status)).toBe(key);
   });
 });

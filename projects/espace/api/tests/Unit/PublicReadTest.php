@@ -33,11 +33,23 @@ class PublicReadTest extends TestCase
         }
     }
 
+    /** The router and the firewall read a path decoded: so does the limit, or a client writes around it. */
+    public function testAnEncodedPathCountsAsTheSamePath(): void
+    {
+        $publicRead = new PublicRead(new RateLimiterFactory(['id' => 'public_read', 'policy' => 'sliding_window', 'limit' => 2, 'interval' => '1 minute'], new InMemoryStorage()));
+
+        $publicRead->limit($this->requestEvent('/api/public%2Farea_proposals', '203.0.113.1'));
+        $publicRead->limit($this->requestEvent('/api/%70ublic/area_proposals', '203.0.113.1'));
+
+        $this->expectException(TooManyRequestsHttpException::class);
+        $publicRead->limit($this->requestEvent('/api/public/area_proposals', '203.0.113.1'));
+    }
+
     public function testARequestThatHasTheETagAlreadyGetsA304(): void
     {
         $publicRead = new PublicRead(new RateLimiterFactory(['id' => 'public_read', 'policy' => 'no_limit'], new InMemoryStorage()));
 
-        foreach (['/api/public/area_proposals' => 304, '/api/area_proposals' => 200] as $path => $status) {
+        foreach (['/api/public/area_proposals' => 304, '/api/public%2Farea_proposals' => 304, '/api/area_proposals' => 200] as $path => $status) {
             $request = Request::create($path, server: ['HTTP_IF_NONE_MATCH' => '"abc"']);
             $response = new Response('{}');
             $response->setEtag('abc');

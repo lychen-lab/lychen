@@ -16,17 +16,38 @@ final class InMemoryPhotoStorage implements PhotoStorage
      */
     private static array $objects = [];
 
+    /**
+     * @var array<string, string>
+     */
+    private static array $contents = [];
+
     public static function reset(): void
     {
         self::$objects = [];
+        self::$contents = [];
     }
 
     /**
-     * What the browser would PUT to the upload URL.
+     * What the browser would PUT to the upload URL: an image of that size, with the metadata of a
+     * camera, unless $content says otherwise.
      */
-    public static function upload(string $key, int $size, string $contentType): void
+    public static function upload(string $key, int $size, string $contentType, ?string $content = null): void
     {
         self::$objects[$key] = new StoredObject($size, $contentType);
+        self::$contents[$key] = $content ?? TestImage::of($contentType, $size);
+    }
+
+    public static function content(string $key): ?string
+    {
+        return self::$contents[$key] ?? null;
+    }
+
+    /**
+     * @return list<string>
+     */
+    public static function keys(): array
+    {
+        return array_keys(self::$objects);
     }
 
     public static function has(string $key): bool
@@ -49,9 +70,22 @@ final class InMemoryPhotoStorage implements PhotoStorage
         return self::$objects[$key] ?? null;
     }
 
+    public function read(string $key, int $maxSize): ?string
+    {
+        $content = self::content($key);
+
+        return null === $content ? null : substr($content, 0, $maxSize);
+    }
+
+    public function write(string $key, string $content, string $contentType): void
+    {
+        self::$objects[$key] = new StoredObject(\strlen($content), $contentType);
+        self::$contents[$key] = $content;
+    }
+
     public function delete(string $key): void
     {
-        unset(self::$objects[$key]);
+        unset(self::$objects[$key], self::$contents[$key]);
     }
 
     public function createBucket(): bool

@@ -4,6 +4,7 @@ namespace App\Security;
 
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\HttpKernel\Event\ResponseEvent;
 use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
@@ -42,7 +43,7 @@ final readonly class PublicRead implements EventSubscriberInterface
     public function limit(RequestEvent $event): void
     {
         $request = $event->getRequest();
-        if (!$event->isMainRequest() || !str_starts_with($request->getPathInfo(), self::PATH_PREFIX)) {
+        if (!$event->isMainRequest() || !self::isPublic($request)) {
             return;
         }
 
@@ -55,8 +56,14 @@ final readonly class PublicRead implements EventSubscriberInterface
     public function answerNotModified(ResponseEvent $event): void
     {
         $request = $event->getRequest();
-        if ($event->isMainRequest() && str_starts_with($request->getPathInfo(), self::PATH_PREFIX)) {
+        if ($event->isMainRequest() && self::isPublic($request)) {
             $event->getResponse()->isNotModified($request);
         }
+    }
+
+    /** Decoded, as the router and the firewall read it: `/api/public%2Farea_proposals` is public too. */
+    private static function isPublic(Request $request): bool
+    {
+        return str_starts_with(rawurldecode($request->getPathInfo()), self::PATH_PREFIX);
     }
 }
