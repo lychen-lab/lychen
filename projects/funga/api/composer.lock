@@ -8,16 +8,16 @@
     "packages": [
         {
             "name": "api-platform/core",
-            "version": "v5.0.13",
+            "version": "v5.0.16",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/core.git",
-                "reference": "b1ef45d04dadebb0f8812399d796e4c6f334bf4e"
+                "reference": "07cd752aa43ae39ca307ba43202204ab68a248c0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/api-platform/core/zipball/b1ef45d04dadebb0f8812399d796e4c6f334bf4e",
-                "reference": "b1ef45d04dadebb0f8812399d796e4c6f334bf4e",
+                "url": "https://api.github.com/repos/api-platform/core/zipball/07cd752aa43ae39ca307ba43202204ab68a248c0",
+                "reference": "07cd752aa43ae39ca307ba43202204ab68a248c0",
                 "shasum": ""
             },
             "require": {
@@ -221,10 +221,10 @@
             ],
             "support": {
                 "issues": "https://github.com/api-platform/core/issues",
-                "source": "https://github.com/api-platform/core/tree/v5.0.13"
+                "source": "https://github.com/api-platform/core/tree/v5.0.16"
             },
-            "time": "2026-12-08T14:52:47+00:00",
-            "published-time": "2026-12-08T15:07:29+00:00"
+            "time": "2026-12-28T08:01:11+00:00",
+            "published-time": "2026-12-28T08:01:23+00:00"
         },
         {
             "name": "composer/semver",
