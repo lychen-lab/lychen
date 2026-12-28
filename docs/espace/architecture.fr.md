@@ -156,8 +156,13 @@ Temporal ne la fait pas encore tourner, les opérations de l'API si.
   propriétaire sur `agree`). Une transition que sa place n'autorise pas est un 409
   (`WorkflowTransitionProcessor`). `GET /api/area_matches` liste celles de l'utilisateur,
   `?role=owner` celles reçues sur ses propositions, `?role=requester` celles qu'il a demandées,
-  `?place=`, et `/place_counts` les compte. Chacune donne l'id, le titre et la ville de la
+  `?place=`, la dernière activité d'abord (`last_activity_at` : la demande, une réponse, un
+  message ou la fin, jamais une lecture), et `/place_counts` les compte. Chacune donne l'id, le titre et la ville de la
   proposition, le prénom des deux parties, le dernier message (`lastMessage`, 140 caractères, et `lastMessageAt`), le `myRole` de l'utilisateur et ses `unreadMessages`.
+- **Une mise en relation garde sa proposition** : `DELETE /api/area_proposals/{uuid}` est un 409
+  dès que quelqu'un a demandé une mise en relation à son sujet, quelle que soit sa place, car
+  les messages appartiennent aussi à l'autre partie (`DeleteAreaProposalProcessor`). L'archiver
+  la retire.
 - **La conversation** s'ouvre quand le propriétaire accepte, et reste ouverte après l'accord :
   `POST /api/area_matches/{uuid}/messages` (`{content}`, 2 000 caractères, texte brut ; 409 dans
   toute autre place), `GET /api/area_match_messages?match=<uuid>` (du plus ancien, `order[createdAt]=desc` du plus récent, par date puis id ; 30 par page ;

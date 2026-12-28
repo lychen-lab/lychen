@@ -22,6 +22,7 @@ use App\Api\Resource\AreaProposal\Dto\AreaProposalPost;
 use App\Api\Resource\AreaProposal\Dto\AreaProposalReject;
 use App\Api\Resource\AreaProposalPhoto\AreaProposalPhoto as AreaProposalPhotoResource;
 use App\Api\Resource\AreaProposalPhoto\Dto\AreaProposalPhotoPost;
+use App\Api\State\DeleteAreaProposalProcessor;
 use App\Api\State\DraftContentProcessor;
 use App\Api\State\GeolocateProcessor;
 use App\Api\State\Photo\AddPhotoProcessor;
@@ -231,7 +232,8 @@ use Symfony\Component\Validator\Constraints as Assert;
     processor: AddPhotoProcessor::class,
 )]
 // A deletion needs no representation: skip mapping the entity to the resource and back.
-#[Delete(map: false)]
+// A 409 once someone contacted its owner about it.
+#[Delete(map: false, processor: DeleteAreaProposalProcessor::class)]
 #[Map(source: AreaProposalEntity::class)]
 final class AreaProposal
 {

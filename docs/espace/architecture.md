@@ -145,8 +145,12 @@ does not run it yet, the API's operations do.
   option: the requester gets a 404 on `accept`, the owner on `agree`). A transition its place
   does not allow is a 409 (`WorkflowTransitionProcessor`). `GET /api/area_matches` lists the
   user's, `?role=owner` those on their proposals, `?role=requester` those they asked for,
-  `?place=`, and `/place_counts` counts them. Each gives the proposal's id, title and city, both
+  `?place=`, the latest activity first (`last_activity_at`: the request, an answer, a message or
+  the end, never a reading), and `/place_counts` counts them. Each gives the proposal's id, title and city, both
   parties' first names, the latest message (`lastMessage`, 140 characters, and `lastMessageAt`), the user's `myRole` and their `unreadMessages`.
+- **A contact keeps its proposal**: `DELETE /api/area_proposals/{uuid}` is a 409 as soon as
+  someone asked for a contact about it, whatever its place, since the messages are the other
+  party's as well (`DeleteAreaProposalProcessor`). Archiving withdraws it.
 - **The conversation** opens once the owner accepts, and stays open after the agreement:
   `POST /api/area_matches/{uuid}/messages` (`{content}`, 2,000 characters, plain text; 409 in any
   other place), `GET /api/area_match_messages?match=<uuid>` (oldest first, `order[createdAt]=desc` the newest, by date then id; 30 a page; `mine`
