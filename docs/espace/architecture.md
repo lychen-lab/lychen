@@ -19,8 +19,10 @@ exists yet.
   today: it lists the land proposals and requests, shows one, and keeps favourites in the
   browser's `localStorage` (not tied to the account). It has no screen to create or submit a
   listing, to follow one's own, or to moderate.
-- **`espace-website`** (`projects/espace/website`): static site (SSG), a home page and the terms
-  of use.
+- **`espace-website`** (`projects/espace/website`): static site (SSG): a home page, how it works
+  (with a FAQ), the terms of use and Espace's own privacy policy (the forms and the app it leads
+  to, which the static sites' shared policy does not cover). Its calls to action still open the
+  Tally forms.
 
 All three are deployed through Dokploy by the monorepo's pipeline
 ([deployment.md](../deployment.md)). The API relies on the shared services:

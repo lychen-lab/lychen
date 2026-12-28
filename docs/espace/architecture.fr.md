@@ -23,8 +23,11 @@ et Minio : rien n'en existe encore.
   en lecture seule aujourd'hui : elle liste les propositions et les demandes de terrain, en
   affiche une, et garde des favoris dans le `localStorage` du navigateur (non liés au compte).
   Elle n'a pas d'écran pour créer ou soumettre une annonce, suivre les siennes, ou modérer.
-- **`espace-website`** (`projects/espace/website`) : site statique (SSG), une page d'accueil et
-  les conditions d'utilisation.
+- **`espace-website`** (`projects/espace/website`) : site statique (SSG) : une page d'accueil, le
+  fonctionnement (avec une FAQ), les conditions d'utilisation et la politique de confidentialité
+  propre à Espace (les formulaires et l'application vers lesquels il mène, que la politique
+  commune des sites statiques ne couvre pas). Ses appels à l'action ouvrent encore les
+  formulaires Tally.
 
 Les trois sont déployés via Dokploy par le pipeline du monorepo
 ([deployment.md](../deployment.md)). L'API s'appuie sur les services partagés :

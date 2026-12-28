@@ -12,7 +12,8 @@
   "search": {
     "title": "Find a cultivation space",
     "subtitle": "Available spaces soon here, in the meantime tell us about your search",
-    "cta_form": "Answer the questionnaire"
+    "cta_form": "Answer the questionnaire",
+    "how_it_works": "How does it work?"
   },
   "cta_bottom": {
     "line_1": "Currently,",

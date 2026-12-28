@@ -52,6 +52,11 @@
           >{{ t('search.cta_form') }} <template #icon><IconArrowRight /></template
         ></Button>
       </a>
+      <RouterLink
+        :to="{ name: ROUTE_HOW_IT_WORKS.name }"
+        class="text-sm underline"
+        >{{ t('search.how_it_works') }}</RouterLink
+      >
     </div>
   </Container>
   <Container class="flex flex-col items-start justify-center gap-8 text-left">
@@ -109,6 +114,7 @@ import heroImage from './assets/hero-market-garden.webp';
 import videoThumbnail from './assets/video-gardening-differently.webp';
 import { LINK } from '@lychen/typescript-espace/constants/App';
 import { useExtendedHead } from '@lychen/vue-unhead/useExtendedHead';
+import { ROUTE_HOW_IT_WORKS } from '@/views/how-it-works';
 
 const { t } = usePrefixedI18n(CONFIG);
 
