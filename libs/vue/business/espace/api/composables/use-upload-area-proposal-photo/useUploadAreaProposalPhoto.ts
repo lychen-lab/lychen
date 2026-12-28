@@ -33,8 +33,8 @@ export class UnsupportedPhotoTypeError extends Error {
 /**
  * Uploads a photo to a draft area proposal in its three steps, and resolves with the ready photo:
  * adds it (`useAddAreaProposalPhoto`), PUTs the file straight to the storage at its `uploadUrl`,
- * then has the API check it (`useConfirmAreaProposalPhoto`), which refetches the proposal and the
- * lists. The storage gets the file alone, never the API's token. Should the upload or its check
+ * then has the API check it and remove its metadata, the GPS position of a phone first
+ * (`useConfirmAreaProposalPhoto`), which refetches the proposal and the lists. The storage gets the file alone, never the API's token. Should the upload or its check
  * fail, the pending photo is removed, so that it takes none of the proposal's ten places, and the
  * error reaches the caller: an API's through `readApiStatus` and `readApiViolations`, the
  * storage's as an `Error` naming its status, a type no photo may be as an
