@@ -7,6 +7,7 @@ export default {
   see_space: "Voir l'espace",
   not_found: "Cette conversation n'existe pas, ou n'est pas la vôtre.",
   error: 'Impossible de charger cette conversation.',
+  messages_error: 'Impossible de charger les messages.',
   conversation: 'Messages',
   introduction: 'Message de présentation',
   older: 'Messages précédents',

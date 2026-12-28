@@ -28,9 +28,10 @@
       />
     </header>
 
+    <!-- A failed refetch keeps the conversation, and what is being written in it. -->
     <QueryState
       :is-pending="isPending"
-      :is-error="isError"
+      :is-error="isError && (!match || isNotFound)"
       :error-text="isNotFound ? t('not_found') : t('error')"
       @retry="refetch()"
     >
@@ -102,44 +103,50 @@
             @click="messages.fetchNextPage()"
           />
           <!-- New messages are announced, the older ones loaded on demand are not. -->
-          <ol
-            class="flex flex-col gap-2"
-            aria-live="polite"
-            aria-relevant="additions"
-            :aria-label="t('conversation')"
+          <QueryState
+            :is-pending="messages.isPending.value"
+            :is-error="messages.isError.value && !messages.data.value"
+            :error-text="t('messages_error')"
+            @retry="messages.refetch()"
           >
-            <li
-              v-if="!messages.hasNextPage.value"
-              :class="bubble(match.myRole === AREA_MATCH_ROLE.Requester)"
-              data-introduction
+            <ol
+              class="flex flex-col gap-2"
+              aria-live="polite"
+              aria-relevant="additions"
+              :aria-label="t('conversation')"
             >
-              <span class="text-xs font-medium opacity-70">{{ t('introduction') }}</span>
-              <span class="whitespace-pre-line">{{ match.introduction }}</span>
-            </li>
-            <li
-              v-for="message in chronological"
-              :key="message.uuid"
-              :ref="(element) => message.uuid === newestUuid && (newest = element as HTMLElement)"
-              :class="bubble(message.mine === true)"
-              :data-message="message.uuid"
-            >
-              <span class="sr-only">{{ message.mine ? t('you') : otherParty }}</span>
-              <!-- Plain text, never HTML: the API stores what the party typed. -->
-              <span class="whitespace-pre-line">{{ message.content }}</span>
-              <time
-                v-if="message.createdAt"
-                class="self-end text-[0.65rem] opacity-60"
-                :datetime="message.createdAt"
+              <li
+                v-if="!messages.hasNextPage.value"
+                :class="bubble(match.myRole === AREA_MATCH_ROLE.Requester)"
+                data-introduction
               >
-                {{ d(new Date(message.createdAt), 'time') }}
-              </time>
-            </li>
-          </ol>
+                <span class="text-xs font-medium opacity-70">{{ t('introduction') }}</span>
+                <span class="whitespace-pre-line">{{ match.introduction }}</span>
+              </li>
+              <li
+                v-for="message in chronological"
+                :key="message.uuid"
+                :ref="(element) => message.uuid === newestUuid && (newest = element as HTMLElement)"
+                :class="bubble(message.mine === true)"
+                :data-message="message.uuid"
+              >
+                <span class="sr-only">{{ message.mine ? t('you') : otherParty }}</span>
+                <!-- Plain text, never HTML: the API stores what the party typed. -->
+                <span class="whitespace-pre-line">{{ message.content }}</span>
+                <time
+                  v-if="message.createdAt"
+                  class="self-end text-[0.65rem] opacity-60"
+                  :datetime="message.createdAt"
+                >
+                  {{ d(new Date(message.createdAt), 'time') }}
+                </time>
+              </li>
+            </ol>
+          </QueryState>
         </div>
 
         <ChatComposer
           v-if="isConversationOpen(match.place)"
-          :is-pending="send.isPending.value"
           @send="sendMessage"
         />
         <p
@@ -155,6 +162,7 @@
 </template>
 
 <script lang="ts" setup>
+import { useDocumentVisibility } from '@vueuse/core';
 import { computed, nextTick, ref, watch } from 'vue';
 import { RouterLink, useRoute, useRouter } from 'vue-router';
 import { oneOf } from '@lychen/typescript-utils/transformers/oneOf';
@@ -239,12 +247,19 @@ watch(newestUuid, async (current, previous) => {
   }
 });
 
-// What the other party wrote is read once it is on screen, and again as more comes in.
+// What the other party wrote is read once it is on a screen someone looks at. Each newest message
+// is marked once: it does not insist when that fails, and the next message marks them all.
 const markRead = useMarkAreaMatchRead();
+const visibility = useDocumentVisibility();
+const newestUnread = computed(
+  () => chronological.value.findLast((message) => !message.mine && !message.readAt)?.uuid,
+);
+let markedUpTo: string | undefined;
 watch(
-  () => match.value?.unreadMessages,
-  (unread) => {
-    if (unread && !markRead.isPending.value) {
+  [newestUnread, visibility, markRead.isPending],
+  ([unread, visible, isMarking]) => {
+    if (unread && unread !== markedUpTo && visible === 'visible' && !isMarking) {
+      markedUpTo = unread;
       markRead.mutate(uuid.value);
     }
   },

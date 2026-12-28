@@ -22,8 +22,8 @@
               PRESETS.InputField,
             ]"
             @input="field.handleChange(($event.target as HTMLTextAreaElement).value)"
-            @keydown.enter.ctrl.prevent="form.handleSubmit()"
-            @keydown.enter.meta.prevent="form.handleSubmit()"
+            @keydown.enter.ctrl.prevent="submit"
+            @keydown.enter.meta.prevent="submit"
           />
         </FormControl>
         <FormMessage />
@@ -32,7 +32,7 @@
     <Button
       type="submit"
       :aria-label="t('composer.send')"
-      :loading="isPending"
+      :loading="isSending"
       data-send
     >
       <template #icon>
@@ -44,6 +44,7 @@
 
 <script lang="ts" setup>
 import { useForm } from '@tanstack/vue-form';
+import { ref } from 'vue';
 import * as z from 'zod';
 import { AREA_MATCH_MESSAGE_MAX_LENGTH } from '@lychen/typescript-espace/area-match/areaMatchRules';
 import { Button } from '@lychen/vue-components-core/button';
@@ -61,11 +62,10 @@ import IconSendHorizontal from '@lychen/vue-icons/IconSendHorizontal.vue';
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
 
 /**
- * The message box of a conversation: it emits the message, trimmed, and resolves the promise the
- * screen gives back before it empties itself, so that a message that did not go stays there.
+ * The message box of a conversation: it emits the message, trimmed, one at a time, and empties
+ * itself at once for the next one. A message that did not go comes back, before what was typed
+ * since.
  */
-const { isPending } = defineProps<{ isPending: boolean }>();
-
 const emit = defineEmits<{
   (e: 'send', content: string, done: (sent: boolean) => void): void;
 }>();
@@ -83,18 +83,34 @@ const schema = z.object({
     ),
 });
 
+// From the press to the screen's answer: TanStack Form lets a second submission through.
+const isSending = ref(false);
+
 const form = useForm({
   defaultValues: { content: '' },
   validators: { onSubmit: schema },
   // TanStack Form gives the values as typed, not the schema's output: parse them to trim.
-  onSubmit: ({ value }) =>
-    new Promise<void>((resolve) =>
-      emit('send', schema.parse(value).content, (sent) => {
-        if (sent) {
-          form.reset();
-        }
-        resolve();
-      }),
-    ),
+  onSubmit({ value }) {
+    if (isSending.value) {
+      return;
+    }
+    isSending.value = true;
+    const { content } = schema.parse(value);
+    form.reset();
+    emit('send', content, (sent) => {
+      isSending.value = false;
+      if (!sent) {
+        const typedSince = form.state.values.content;
+        form.setFieldValue('content', typedSince ? `${content}\n${typedSince}` : content);
+      }
+    });
+  },
 });
+
+/** The keyboard's way to send. A key held down repeats, which is no second message. */
+function submit(event: KeyboardEvent) {
+  if (!event.repeat && !isSending.value) {
+    void form.handleSubmit();
+  }
+}
 </script>

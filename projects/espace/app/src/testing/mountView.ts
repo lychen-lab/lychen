@@ -29,7 +29,9 @@ export async function mountView(
 
   const element = document.createElement('div');
   document.body.append(element);
-  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false, retryDelay: 0 } },
+  });
   const app = createApp(() => h(RouterView));
   app.use(router);
   app.use(createI18n({ ...configDefault(), locale: 'fr-FR' }));

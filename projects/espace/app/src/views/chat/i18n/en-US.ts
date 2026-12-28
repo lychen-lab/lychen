@@ -9,6 +9,7 @@ export default {
   see_space: 'See the space',
   not_found: 'This conversation does not exist, or is not yours.',
   error: 'This conversation could not be loaded.',
+  messages_error: 'The messages could not be loaded.',
   conversation: 'Messages',
   introduction: 'Introduction',
   older: 'Earlier messages',
