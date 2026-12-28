@@ -101,7 +101,8 @@ own Symfony workflow, with the same shape:
 - **Front:** espace-app's `/moderation` screen (`views/moderation`, `views/moderation-listing`)
   shows both queues and applies the transitions through `usePublishAreaProposal`,
   `useRejectAreaProposal`, `useApproveAreaRequest` and `useRejectAreaRequest`
-  (`libs/vue/business/espace/api`). The app reads the role from the user profile's
+  (`libs/vue/business/espace/api`). A listing shows there all that publishing it makes public, its
+  photos, details and rules included. The app reads the role from the user profile's
   `urn:zitadel:iam:org:project:roles` claim (`hasRole()` of the auth that `createZitadelAuth`
   gives, `libs/vue/zitadel`) only to show the entry and guard the routes. A transition on a
   listing another moderator handled first is a 409 (or a 404 once it is a draft again):

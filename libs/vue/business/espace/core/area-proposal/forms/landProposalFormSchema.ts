@@ -99,7 +99,13 @@ export function landProposalFormSchema(t: Translate) {
         )
         .pipe(
           z
-            .array(z.string().max(LAND_PROPOSAL_TEXT_MAX_LENGTH, tooLong))
+            .array(z.string())
+            // Checked on the list, not on its items: the form has one field for all the rules,
+            // and an error on `rules[2]` would block it without a word.
+            .refine(
+              (rules) => rules.every((rule) => rule.length <= LAND_PROPOSAL_TEXT_MAX_LENGTH),
+              tooLong,
+            )
             .max(LAND_PROPOSAL_RULES_MAX, t('rules_too_many', { max: LAND_PROPOSAL_RULES_MAX })),
         ),
       availableFrom: z
