@@ -20,19 +20,37 @@
 
     <CollectionFilters
       :filters="filters"
-      :has-active-filters="hasActiveFilters"
+      :has-active-filters="anyFilter"
       @update="update"
-      @reset="reset"
+      @reset="resetAll"
+    />
+    <LandProposalFilters
+      :filters="searchFilters"
+      :locating="locating"
+      :location-error="locationError"
+      :is-point-shared="isPointShared"
+      @update="updateSearch"
+      @locate="locate"
     />
 
     <QueryState
       :is-pending="isPending"
       :is-error="isLoadingError"
       :is-empty="proposals.length === 0"
-      :empty-text="hasActiveFilters ? t('empty_filtered') : t('empty')"
+      :empty-text="anyFilter ? t('empty_filtered') : t('empty')"
       :error-text="t('error')"
       @retry="refetch()"
     >
+      <template #empty-action>
+        <p class="text-sm text-on-surface/60">{{ t('request_hint') }}</p>
+        <RouterLink :to="{ name: ROUTE_LAND_REQUESTS.name }">
+          <Button
+            variant="outline"
+            size="sm"
+            :label="t('request')"
+          />
+        </RouterLink>
+      </template>
       <div
         class="grid grid-cols-2 gap-3 transition-opacity"
         :class="{ 'opacity-50': isPlaceholderData }"
@@ -82,13 +100,15 @@
 <script lang="ts" setup>
 import { useIntersectionObserver } from '@vueuse/core';
 import { computed, useTemplateRef } from 'vue';
-import { RouterLink } from 'vue-router';
+import { RouterLink, useRoute, useRouter } from 'vue-router';
 import { keepPreviousData } from '@tanstack/vue-query';
 import { AREA_PROPOSAL_STATE } from '@lychen/vue-business-espace-core/area-proposal/immutable/areaProposalState';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import { useGetInfiniteAreaProposals } from '@lychen/vue-business-espace-api/endpoints/area-proposal/get-area-proposals';
 import { Button } from '@lychen/vue-components-core/button';
 import LandProposalCard from '@lychen/vue-business-espace-core/area-proposal/components/card/LandProposalCard.vue';
+import LandProposalFilters from '@lychen/vue-business-espace-core/area-proposal/components/filters/LandProposalFilters.vue';
+import type { LandProposalSearchFilters } from '@lychen/vue-business-espace-core/area-proposal/components/filters/landProposalFilters';
 import CollectionFilters from '@/components/CollectionFilters.vue';
 import QueryState from '@/components/QueryState.vue';
 import { useCollectionFilters } from '@/composables/useCollectionFilters';
@@ -97,12 +117,55 @@ import { coverImage } from '@/helpers/cards';
 import { useAppI18n } from '@/i18n';
 import { ROUTE_LAND_PROPOSAL } from '@/views/land-proposal';
 import { ROUTE_LAND_PROPOSAL_NEW } from '@/views/land-proposal-form';
+import { ROUTE_LAND_REQUESTS } from '@/views/land-requests';
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
+import {
+  hasProposalFilters,
+  readProposalFilters,
+  toApiQuery,
+  writeProposalFilters,
+} from './proposalFilters';
+import { useAroundMe } from './useAroundMe';
 
 const { t } = useI18nExtended({ messages: MESSAGES, rootKey: TRANSLATION_KEY, prefixed: true });
 const { t: appT } = useAppI18n();
 
-const { filters, hasActiveFilters, apiQuery, update, reset } = useCollectionFilters();
+const route = useRoute();
+const router = useRouter();
+const { filters, hasActiveFilters, apiQuery, update } = useCollectionFilters();
+
+// The filters on the details sit in the URL too (`proposalFilters`), next to those of every
+// listing: a search around a point is shared, reloaded and navigated back to as the others.
+const searchFilters = computed(() => readProposalFilters(route.query));
+const anyFilter = computed(() => hasActiveFilters.value || hasProposalFilters(searchFilters.value));
+
+function updateSearch(changes: Partial<LandProposalSearchFilters>) {
+  if ('near' in changes && changes.near === undefined) {
+    cancel();
+  }
+  void router.replace({
+    query: {
+      ...writeProposalFilters(route.query, { ...searchFilters.value, ...changes }),
+      page: undefined,
+    },
+  });
+}
+
+function resetAll() {
+  cancel();
+  void router.replace({ query: {} });
+}
+
+// "Around me": the person's own point, which a shared link's is not said to be.
+const { locating, failure, locate, cancel, isAroundMe } = useAroundMe((near) =>
+  updateSearch({ near }),
+);
+const locationError = computed(() => (failure.value ? t(failure.value) : undefined));
+const isPointShared = computed(() => {
+  const { near } = searchFilters.value;
+  return near !== undefined && !isAroundMe(near);
+});
+
 const { isFavorite, toggleFavorite } = useFavorites();
 
 // The collection also returns the user's own drafts: this screen is the public listing.
@@ -122,7 +185,7 @@ const {
 } = useGetInfiniteAreaProposals(
   () => {
     const { page: _page, ...query } = apiQuery.value;
-    return { ...query, place: AREA_PROPOSAL_STATE.Published };
+    return { ...query, ...toApiQuery(searchFilters.value), place: AREA_PROPOSAL_STATE.Published };
   },
   {
     // Keep the current list on screen while a new search loads.
