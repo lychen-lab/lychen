@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { ApiAreaActivitiesGetCollectionData, ApiAreaActivitiesGetCollectionResponses, ApiAreaActivitiesPostData, ApiAreaActivitiesPostErrors, ApiAreaActivitiesPostResponses, ApiAreaActivitiesUuidDeleteData, ApiAreaActivitiesUuidDeleteErrors, ApiAreaActivitiesUuidDeleteResponses, ApiAreaActivitiesUuidGetData, ApiAreaActivitiesUuidGetErrors, ApiAreaActivitiesUuidGetResponses, ApiAreaActivitiesUuidPatchData, ApiAreaActivitiesUuidPatchErrors, ApiAreaActivitiesUuidPatchResponses, ApiAreaProposalPhotosUuidconfirmPatchData, ApiAreaProposalPhotosUuidconfirmPatchErrors, ApiAreaProposalPhotosUuidconfirmPatchResponses, ApiAreaProposalPhotosUuidDeleteData, ApiAreaProposalPhotosUuidDeleteErrors, ApiAreaProposalPhotosUuidDeleteResponses, ApiAreaProposalPhotosUuidGetData, ApiAreaProposalPhotosUuidGetErrors, ApiAreaProposalPhotosUuidGetResponses, ApiAreaProposalPhotosUuidPatchData, ApiAreaProposalPhotosUuidPatchErrors, ApiAreaProposalPhotosUuidPatchResponses, ApiAreaProposalsGetCollectionData, ApiAreaProposalsGetCollectionResponses, ApiAreaProposalsplaceCountsGetData, ApiAreaProposalsplaceCountsGetErrors, ApiAreaProposalsplaceCountsGetResponses, ApiAreaProposalsPostData, ApiAreaProposalsPostErrors, ApiAreaProposalsPostResponses, ApiAreaProposalsUuidarchivePatchData, ApiAreaProposalsUuidarchivePatchErrors, ApiAreaProposalsUuidarchivePatchResponses, ApiAreaProposalsUuidDeleteData, ApiAreaProposalsUuidDeleteErrors, ApiAreaProposalsUuidDeleteResponses, ApiAreaProposalsUuidGetData, ApiAreaProposalsUuidGetErrors, ApiAreaProposalsUuidGetResponses, ApiAreaProposalsUuidPatchData, ApiAreaProposalsUuidPatchErrors, ApiAreaProposalsUuidPatchResponses, ApiAreaProposalsUuidphotosPostData, ApiAreaProposalsUuidphotosPostErrors, ApiAreaProposalsUuidphotosPostResponses, ApiAreaProposalsUuidpublishPatchData, ApiAreaProposalsUuidpublishPatchErrors, ApiAreaProposalsUuidpublishPatchResponses, ApiAreaProposalsUuidrejectPatchData, ApiAreaProposalsUuidrejectPatchErrors, ApiAreaProposalsUuidrejectPatchResponses, ApiAreaProposalsUuidsubmitPatchData, ApiAreaProposalsUuidsubmitPatchErrors, ApiAreaProposalsUuidsubmitPatchResponses, ApiAreaProposalsUuidworkflowMermaidGetData, ApiAreaProposalsUuidworkflowMermaidGetErrors, ApiAreaProposalsUuidworkflowMermaidGetResponses, ApiAreaRequestsGetCollectionData, ApiAreaRequestsGetCollectionResponses, ApiAreaRequestsplaceCountsGetData, ApiAreaRequestsplaceCountsGetErrors, ApiAreaRequestsplaceCountsGetResponses, ApiAreaRequestsPostData, ApiAreaRequestsPostErrors, ApiAreaRequestsPostResponses, ApiAreaRequestsUuidapprovePatchData, ApiAreaRequestsUuidapprovePatchErrors, ApiAreaRequestsUuidapprovePatchResponses, ApiAreaRequestsUuidarchivePatchData, ApiAreaRequestsUuidarchivePatchErrors, ApiAreaRequestsUuidarchivePatchResponses, ApiAreaRequestsUuidDeleteData, ApiAreaRequestsUuidDeleteErrors, ApiAreaRequestsUuidDeleteResponses, ApiAreaRequestsUuidGetData, ApiAreaRequestsUuidGetErrors, ApiAreaRequestsUuidGetResponses, ApiAreaRequestsUuidPatchData, ApiAreaRequestsUuidPatchErrors, ApiAreaRequestsUuidPatchResponses, ApiAreaRequestsUuidrejectPatchData, ApiAreaRequestsUuidrejectPatchErrors, ApiAreaRequestsUuidrejectPatchResponses, ApiAreaRequestsUuidsubmitPatchData, ApiAreaRequestsUuidsubmitPatchErrors, ApiAreaRequestsUuidsubmitPatchResponses, ApiAreaRequestsUuidworkflowMermaidGetData, ApiAreaRequestsUuidworkflowMermaidGetErrors, ApiAreaRequestsUuidworkflowMermaidGetResponses, ApiMercureSubscriptionGetData, ApiMercureSubscriptionGetErrors, ApiMercureSubscriptionGetResponses, ApiPublicareaProposalsGetCollectionData, ApiPublicareaProposalsGetCollectionResponses, ApiPublicareaProposalsUuidGetData, ApiPublicareaProposalsUuidGetErrors, ApiPublicareaProposalsUuidGetResponses } from './types.gen';
+import type { ApiAreaActivitiesGetCollectionData, ApiAreaActivitiesGetCollectionResponses, ApiAreaActivitiesPostData, ApiAreaActivitiesPostErrors, ApiAreaActivitiesPostResponses, ApiAreaActivitiesUuidDeleteData, ApiAreaActivitiesUuidDeleteErrors, ApiAreaActivitiesUuidDeleteResponses, ApiAreaActivitiesUuidGetData, ApiAreaActivitiesUuidGetErrors, ApiAreaActivitiesUuidGetResponses, ApiAreaActivitiesUuidPatchData, ApiAreaActivitiesUuidPatchErrors, ApiAreaActivitiesUuidPatchResponses, ApiAreaMatchesGetCollectionData, ApiAreaMatchesGetCollectionResponses, ApiAreaMatchesplaceCountsGetData, ApiAreaMatchesplaceCountsGetErrors, ApiAreaMatchesplaceCountsGetResponses, ApiAreaMatchesPostData, ApiAreaMatchesPostErrors, ApiAreaMatchesPostResponses, ApiAreaMatchesUuidacceptPatchData, ApiAreaMatchesUuidacceptPatchErrors, ApiAreaMatchesUuidacceptPatchResponses, ApiAreaMatchesUuidagreePatchData, ApiAreaMatchesUuidagreePatchErrors, ApiAreaMatchesUuidagreePatchResponses, ApiAreaMatchesUuidcancelPatchData, ApiAreaMatchesUuidcancelPatchErrors, ApiAreaMatchesUuidcancelPatchResponses, ApiAreaMatchesUuiddeclinePatchData, ApiAreaMatchesUuiddeclinePatchErrors, ApiAreaMatchesUuiddeclinePatchResponses, ApiAreaMatchesUuidGetData, ApiAreaMatchesUuidGetErrors, ApiAreaMatchesUuidGetResponses, ApiAreaMatchesUuidmessagesPostData, ApiAreaMatchesUuidmessagesPostErrors, ApiAreaMatchesUuidmessagesPostResponses, ApiAreaMatchesUuidreadPatchData, ApiAreaMatchesUuidreadPatchErrors, ApiAreaMatchesUuidreadPatchResponses, ApiAreaMatchMessagesGetCollectionData, ApiAreaMatchMessagesGetCollectionResponses, ApiAreaMatchMessagesUuidGetData, ApiAreaMatchMessagesUuidGetErrors, ApiAreaMatchMessagesUuidGetResponses, ApiAreaProposalPhotosUuidconfirmPatchData, ApiAreaProposalPhotosUuidconfirmPatchErrors, ApiAreaProposalPhotosUuidconfirmPatchResponses, ApiAreaProposalPhotosUuidDeleteData, ApiAreaProposalPhotosUuidDeleteErrors, ApiAreaProposalPhotosUuidDeleteResponses, ApiAreaProposalPhotosUuidGetData, ApiAreaProposalPhotosUuidGetErrors, ApiAreaProposalPhotosUuidGetResponses, ApiAreaProposalPhotosUuidPatchData, ApiAreaProposalPhotosUuidPatchErrors, ApiAreaProposalPhotosUuidPatchResponses, ApiAreaProposalsGetCollectionData, ApiAreaProposalsGetCollectionResponses, ApiAreaProposalsplaceCountsGetData, ApiAreaProposalsplaceCountsGetErrors, ApiAreaProposalsplaceCountsGetResponses, ApiAreaProposalsPostData, ApiAreaProposalsPostErrors, ApiAreaProposalsPostResponses, ApiAreaProposalsUuidarchivePatchData, ApiAreaProposalsUuidarchivePatchErrors, ApiAreaProposalsUuidarchivePatchResponses, ApiAreaProposalsUuidDeleteData, ApiAreaProposalsUuidDeleteErrors, ApiAreaProposalsUuidDeleteResponses, ApiAreaProposalsUuidGetData, ApiAreaProposalsUuidGetErrors, ApiAreaProposalsUuidGetResponses, ApiAreaProposalsUuidPatchData, ApiAreaProposalsUuidPatchErrors, ApiAreaProposalsUuidPatchResponses, ApiAreaProposalsUuidphotosPostData, ApiAreaProposalsUuidphotosPostErrors, ApiAreaProposalsUuidphotosPostResponses, ApiAreaProposalsUuidpublishPatchData, ApiAreaProposalsUuidpublishPatchErrors, ApiAreaProposalsUuidpublishPatchResponses, ApiAreaProposalsUuidrejectPatchData, ApiAreaProposalsUuidrejectPatchErrors, ApiAreaProposalsUuidrejectPatchResponses, ApiAreaProposalsUuidsubmitPatchData, ApiAreaProposalsUuidsubmitPatchErrors, ApiAreaProposalsUuidsubmitPatchResponses, ApiAreaProposalsUuidworkflowMermaidGetData, ApiAreaProposalsUuidworkflowMermaidGetErrors, ApiAreaProposalsUuidworkflowMermaidGetResponses, ApiAreaRequestsGetCollectionData, ApiAreaRequestsGetCollectionResponses, ApiAreaRequestsplaceCountsGetData, ApiAreaRequestsplaceCountsGetErrors, ApiAreaRequestsplaceCountsGetResponses, ApiAreaRequestsPostData, ApiAreaRequestsPostErrors, ApiAreaRequestsPostResponses, ApiAreaRequestsUuidapprovePatchData, ApiAreaRequestsUuidapprovePatchErrors, ApiAreaRequestsUuidapprovePatchResponses, ApiAreaRequestsUuidarchivePatchData, ApiAreaRequestsUuidarchivePatchErrors, ApiAreaRequestsUuidarchivePatchResponses, ApiAreaRequestsUuidDeleteData, ApiAreaRequestsUuidDeleteErrors, ApiAreaRequestsUuidDeleteResponses, ApiAreaRequestsUuidGetData, ApiAreaRequestsUuidGetErrors, ApiAreaRequestsUuidGetResponses, ApiAreaRequestsUuidPatchData, ApiAreaRequestsUuidPatchErrors, ApiAreaRequestsUuidPatchResponses, ApiAreaRequestsUuidrejectPatchData, ApiAreaRequestsUuidrejectPatchErrors, ApiAreaRequestsUuidrejectPatchResponses, ApiAreaRequestsUuidsubmitPatchData, ApiAreaRequestsUuidsubmitPatchErrors, ApiAreaRequestsUuidsubmitPatchResponses, ApiAreaRequestsUuidworkflowMermaidGetData, ApiAreaRequestsUuidworkflowMermaidGetErrors, ApiAreaRequestsUuidworkflowMermaidGetResponses, ApiMercureSubscriptionGetData, ApiMercureSubscriptionGetErrors, ApiMercureSubscriptionGetResponses, ApiPublicareaProposalsGetCollectionData, ApiPublicareaProposalsGetCollectionResponses, ApiPublicareaProposalsUuidGetData, ApiPublicareaProposalsUuidGetErrors, ApiPublicareaProposalsUuidGetResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -127,6 +127,170 @@ export class EspaceApi extends HeyApiClient {
                 'Content-Type': 'application/merge-patch+json',
                 ...options.headers
             }
+        });
+    }
+    
+    /**
+     * Retrieves the collection of AreaMatch resources.
+     *
+     * Retrieves the collection of AreaMatch resources.
+     */
+    public apiAreaMatchesGetCollection<ThrowOnError extends boolean = false>(options?: Options<ApiAreaMatchesGetCollectionData, ThrowOnError>): RequestResult<ApiAreaMatchesGetCollectionResponses, unknown, ThrowOnError> {
+        return (options?.client ?? this.client).get<ApiAreaMatchesGetCollectionResponses, unknown, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/area_matches',
+            ...options
+        });
+    }
+    
+    /**
+     * Asks a published AreaProposal's owner for a contact, with the first words they read (10 a day at most).
+     *
+     * Asks a published AreaProposal's owner for a contact, with the first words they read (10 a day at most).
+     */
+    public apiAreaMatchesPost<ThrowOnError extends boolean = false>(options: Options<ApiAreaMatchesPostData, ThrowOnError>): RequestResult<ApiAreaMatchesPostResponses, ApiAreaMatchesPostErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<ApiAreaMatchesPostResponses, ApiAreaMatchesPostErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/area_matches',
+            ...options,
+            headers: {
+                'Content-Type': 'application/ld+json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Counts the user's AreaMatches by workflow place, under the role filter of the collection.
+     *
+     * Counts the user's AreaMatches by workflow place, under the role filter of the collection.
+     */
+    public apiAreaMatchesplaceCountsGet<ThrowOnError extends boolean = false>(options?: Options<ApiAreaMatchesplaceCountsGetData, ThrowOnError>): RequestResult<ApiAreaMatchesplaceCountsGetResponses, ApiAreaMatchesplaceCountsGetErrors, ThrowOnError> {
+        return (options?.client ?? this.client).get<ApiAreaMatchesplaceCountsGetResponses, ApiAreaMatchesplaceCountsGetErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/area_matches/place_counts',
+            ...options
+        });
+    }
+    
+    /**
+     * Retrieves a AreaMatch resource.
+     *
+     * Retrieves a AreaMatch resource.
+     */
+    public apiAreaMatchesUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiAreaMatchesUuidGetData, ThrowOnError>): RequestResult<ApiAreaMatchesUuidGetResponses, ApiAreaMatchesUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiAreaMatchesUuidGetResponses, ApiAreaMatchesUuidGetErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/area_matches/{uuid}',
+            ...options
+        });
+    }
+    
+    /**
+     * Accepts the contact: both parties may then write (the proposal's owner only).
+     *
+     * Accepts the contact: both parties may then write (the proposal's owner only).
+     */
+    public apiAreaMatchesUuidacceptPatch<ThrowOnError extends boolean = false>(options: Options<ApiAreaMatchesUuidacceptPatchData, ThrowOnError>): RequestResult<ApiAreaMatchesUuidacceptPatchResponses, ApiAreaMatchesUuidacceptPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiAreaMatchesUuidacceptPatchResponses, ApiAreaMatchesUuidacceptPatchErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/area_matches/{uuid}/accept',
+            ...options
+        });
+    }
+    
+    /**
+     * Confirms the agreement of an accepted contact, which closes the request it answers (the requester only).
+     *
+     * Confirms the agreement of an accepted contact, which closes the request it answers (the requester only).
+     */
+    public apiAreaMatchesUuidagreePatch<ThrowOnError extends boolean = false>(options: Options<ApiAreaMatchesUuidagreePatchData, ThrowOnError>): RequestResult<ApiAreaMatchesUuidagreePatchResponses, ApiAreaMatchesUuidagreePatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiAreaMatchesUuidagreePatchResponses, ApiAreaMatchesUuidagreePatchErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/area_matches/{uuid}/agree',
+            ...options
+        });
+    }
+    
+    /**
+     * Withdraws the contact, requested or accepted (the requester only).
+     *
+     * Withdraws the contact, requested or accepted (the requester only).
+     */
+    public apiAreaMatchesUuidcancelPatch<ThrowOnError extends boolean = false>(options: Options<ApiAreaMatchesUuidcancelPatchData, ThrowOnError>): RequestResult<ApiAreaMatchesUuidcancelPatchResponses, ApiAreaMatchesUuidcancelPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiAreaMatchesUuidcancelPatchResponses, ApiAreaMatchesUuidcancelPatchErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/area_matches/{uuid}/cancel',
+            ...options
+        });
+    }
+    
+    /**
+     * Declines the contact (the proposal's owner only).
+     *
+     * Declines the contact (the proposal's owner only).
+     */
+    public apiAreaMatchesUuiddeclinePatch<ThrowOnError extends boolean = false>(options: Options<ApiAreaMatchesUuiddeclinePatchData, ThrowOnError>): RequestResult<ApiAreaMatchesUuiddeclinePatchResponses, ApiAreaMatchesUuiddeclinePatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiAreaMatchesUuiddeclinePatchResponses, ApiAreaMatchesUuiddeclinePatchErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/area_matches/{uuid}/decline',
+            ...options
+        });
+    }
+    
+    /**
+     * Writes to the other party of an accepted contact (2,000 characters at most).
+     *
+     * Writes to the other party of an accepted contact (2,000 characters at most).
+     */
+    public apiAreaMatchesUuidmessagesPost<ThrowOnError extends boolean = false>(options: Options<ApiAreaMatchesUuidmessagesPostData, ThrowOnError>): RequestResult<ApiAreaMatchesUuidmessagesPostResponses, ApiAreaMatchesUuidmessagesPostErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<ApiAreaMatchesUuidmessagesPostResponses, ApiAreaMatchesUuidmessagesPostErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/area_matches/{uuid}/messages',
+            ...options,
+            headers: {
+                'Content-Type': 'application/ld+json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Marks the other party's messages of the contact as read by the user.
+     *
+     * Marks the other party's messages of the contact as read by the user.
+     */
+    public apiAreaMatchesUuidreadPatch<ThrowOnError extends boolean = false>(options: Options<ApiAreaMatchesUuidreadPatchData, ThrowOnError>): RequestResult<ApiAreaMatchesUuidreadPatchResponses, ApiAreaMatchesUuidreadPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiAreaMatchesUuidreadPatchResponses, ApiAreaMatchesUuidreadPatchErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/area_matches/{uuid}/read',
+            ...options
+        });
+    }
+    
+    /**
+     * Retrieves the collection of AreaMatchMessage resources.
+     *
+     * Retrieves the collection of AreaMatchMessage resources.
+     */
+    public apiAreaMatchMessagesGetCollection<ThrowOnError extends boolean = false>(options?: Options<ApiAreaMatchMessagesGetCollectionData, ThrowOnError>): RequestResult<ApiAreaMatchMessagesGetCollectionResponses, unknown, ThrowOnError> {
+        return (options?.client ?? this.client).get<ApiAreaMatchMessagesGetCollectionResponses, unknown, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/area_match_messages',
+            ...options
+        });
+    }
+    
+    /**
+     * Retrieves a AreaMatchMessage resource.
+     *
+     * Retrieves a AreaMatchMessage resource.
+     */
+    public apiAreaMatchMessagesUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiAreaMatchMessagesUuidGetData, ThrowOnError>): RequestResult<ApiAreaMatchMessagesUuidGetResponses, ApiAreaMatchMessagesUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiAreaMatchMessagesUuidGetResponses, ApiAreaMatchMessagesUuidGetErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/area_match_messages/{uuid}',
+            ...options
         });
     }
     

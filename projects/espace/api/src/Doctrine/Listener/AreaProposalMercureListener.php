@@ -73,6 +73,8 @@ final class AreaProposalMercureListener implements ResetInterface
             $resource = $this->objectMapper->map($areaProposal, AreaProposalResource::class);
             // For the proposer alone, whatever the place: they read it with a GET.
             $resource->rejectionReason = null;
+            // Whose it is depends on who reads it: here, the user who made the change.
+            $resource->mine = null;
 
             $this->publisher->publish($resource);
         }

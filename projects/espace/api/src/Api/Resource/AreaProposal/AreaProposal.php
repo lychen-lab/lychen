@@ -29,6 +29,7 @@ use App\Api\Trait\ActivitiesAsStringTrait;
 use App\Api\Trait\PlaceTrait;
 use App\Api\Trait\UninitializedUuidIdentifierProperty;
 use App\Api\Transform\DistanceFromSearchPoint;
+use App\Api\Transform\OwnedByCurrentUser;
 use App\Api\Transform\PersonName;
 use App\Api\Transform\ReadyPhotos;
 use App\Doctrine\Filter\MineFilter;
@@ -301,4 +302,8 @@ final class AreaProposal
 
     #[Map(source: 'proposer', transform: [PersonName::class, 'familyName'])]
     public ?string $proposerLastName = null;
+
+    /** Whether the user proposed it; never in a Mercure update. */
+    #[Map(source: 'proposer', transform: OwnedByCurrentUser::class)]
+    public ?bool $mine = null;
 }

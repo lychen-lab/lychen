@@ -32,7 +32,9 @@ class AreaProposalMercureTest extends AbstractApiTestCase
         // moderator.
         $reader = PersonFactory::createOne();
         $item = $this->browser()->actingAs($reader)->get($iri)->assertStatus(200)->json()->decoded();
-        self::assertSame($item, self::payload($update));
+        // But whose it is: every subscriber gets the update, `mine` depends on who reads it.
+        self::assertFalse($item['mine']);
+        self::assertSame(array_diff_key($item, ['mine' => true]), self::payload($update));
         // In the lists too, which give the same fields.
         $list = $this->browser()->actingAs($reader)->get('/api/area_proposals')->assertStatus(200)->json()->decoded();
         self::assertSame(array_diff_key($item, ['@context' => true]), $list['member'][0]);
