@@ -45,6 +45,16 @@ final readonly class HttpTemporalClient implements TemporalClient
         ], $workflowId);
     }
 
+    public function signalWithStart(string $type, string $workflowId, string $signal, string ...$ids): void
+    {
+        $this->post($this->workflowPath($workflowId).'/signal-with-start/'.rawurlencode($signal), [
+            'workflowType' => ['name' => $type],
+            'taskQueue' => ['name' => $this->taskQueue],
+            'input' => array_values($ids),
+            'workflowIdConflictPolicy' => 'WORKFLOW_ID_CONFLICT_POLICY_USE_EXISTING',
+        ], $workflowId);
+    }
+
     private function workflowPath(string $workflowId): string
     {
         // The HTTP API routes on the path: a `/`, even encoded, makes it a 404.
