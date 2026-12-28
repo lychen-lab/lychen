@@ -27,7 +27,8 @@ Novu : rien n'en existe encore. Sa part Minio, les photos des propositions, est 
   `LandProposalCharacteristics`, `LandProposalRules`, `LandProposalHost` de `libs/vue/business/espace/core`),
   une carte sa première photo. La liste des propositions se cherche par ville, activité, type
   d'espace, surface minimale et autour de la personne (la position du navigateur, gardée à deux
-  décimales, avec un rayon ; chaque carte donne alors sa distance), chaque filtre dans l'URL
+  décimales, avec un rayon ; chaque carte donne alors sa distance ; un point venu d'un lien
+  partagé n'est pas dit autour de la personne), chaque filtre dans l'URL
   (`views/land-proposals/proposalFilters.ts`, `LandProposalFilters`). Dans « Mes espaces » (`/my-land-proposals`), un propriétaire crée
   une proposition avec ses détails, la modifie tant qu'elle est en brouillon, ajoute, ordonne et
   supprime ses photos sur la page du brouillon (`LandProposalPhotosEditor`), la soumet à la

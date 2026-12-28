@@ -43,7 +43,7 @@
         class="flex h-10 items-center gap-1.5 rounded-2xl bg-lime-50 px-3 text-sm font-medium text-lime-800"
       >
         <IconMapPin class="size-4" />
-        {{ t('around_me') }}
+        {{ isPointShared ? t('around_point') : t('around_me') }}
       </span>
       <select
         :value="filters.radius"
@@ -75,7 +75,7 @@
       </button>
     </div>
     <button
-      v-else
+      v-if="!filters.near || isPointShared"
       type="button"
       :class="[FIELD, 'flex items-center gap-1.5 self-start']"
       :disabled="locating"
@@ -119,6 +119,8 @@ const props = defineProps<{
   locating?: boolean;
   /** Why it could not, already worded. */
   locationError?: string;
+  /** `near` is not known to be where the person is: it came with a link, say. */
+  isPointShared?: boolean;
 }>();
 
 const emit = defineEmits<{
