@@ -64,12 +64,29 @@
           </div>
         </dl>
 
+        <!-- Nothing in place of photos that are not there: an illustration is not to be judged. -->
+        <div
+          v-if="proposal?.photos?.length"
+          class="aspect-4/3 w-full overflow-hidden rounded-2xl"
+        >
+          <LandProposalGallery
+            :photos="proposal.photos"
+            :title="proposal.title ?? ''"
+            :placeholder="AREA_PLACEHOLDER_IMAGE"
+          />
+        </div>
+
         <section class="flex flex-col gap-2">
           <h2 class="font-semibold">{{ t('listing.description') }}</h2>
           <p class="text-sm leading-relaxed whitespace-pre-line text-on-surface/70">
             {{ listing.description }}
           </p>
         </section>
+
+        <template v-if="proposal">
+          <LandProposalCharacteristics :proposal="proposal" />
+          <LandProposalRules :rules="proposal.rules" />
+        </template>
 
         <section
           v-if="listing.activities.length"
@@ -123,6 +140,9 @@
 <script lang="ts" setup>
 import { computed, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import LandProposalCharacteristics from '@lychen/vue-business-espace-core/area-proposal/components/characteristics/LandProposalCharacteristics.vue';
+import LandProposalGallery from '@lychen/vue-business-espace-core/area-proposal/components/gallery/LandProposalGallery.vue';
+import LandProposalRules from '@lychen/vue-business-espace-core/area-proposal/components/rules/LandProposalRules.vue';
 import { AREA_PROPOSAL_STATE } from '@lychen/vue-business-espace-core/area-proposal/immutable/areaProposalState';
 import { AREA_REQUEST_STATE } from '@lychen/vue-business-espace-core/area-request/immutable/areaRequestState';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
@@ -141,7 +161,7 @@ import IconArrowLeft from '@lychen/vue-icons/IconArrowLeft.vue';
 import IconMapPin from '@lychen/vue-icons/IconMapPin.vue';
 import QueryState from '@/components/QueryState.vue';
 import { useActivities } from '@/composables/useActivities';
-import { fullName } from '@/helpers/cards';
+import { AREA_PLACEHOLDER_IMAGE, fullName } from '@/helpers/cards';
 import { isNotFoundError } from '@/helpers/errors';
 import { MODERATION_TAB, ROUTE_MODERATION, toModerationTab } from '@/views/moderation';
 import { MESSAGES, TRANSLATION_KEY } from '@/views/moderation/i18n';
@@ -182,27 +202,30 @@ function refetch() {
   return query.value.refetch();
 }
 
+// What only a proposal has, its photos, its rules…: publishing it shows it all, so does this.
+const proposal = computed(() => (isProposal.value ? proposalQuery.data.value : undefined));
+
 /** The listing as this screen shows it, whatever its kind. */
 const listing = computed(() => {
   if (isProposal.value) {
-    const proposal = proposalQuery.data.value;
+    const data = proposal.value;
     return (
-      proposal && {
-        title: proposal.title,
-        description: proposal.description,
-        city: proposal.city,
-        activities: proposal.activities ?? [],
-        author: fullName(proposal.proposerFirstName, proposal.proposerLastName),
-        createdAt: proposal.createdAt,
-        isPending: proposal.place === AREA_PROPOSAL_STATE.Verification,
+      data && {
+        title: data.title,
+        description: data.description,
+        city: [data.postalCode, data.city].filter(Boolean).join(' '),
+        activities: data.activities ?? [],
+        author: fullName(data.proposerFirstName, data.proposerLastName),
+        createdAt: data.createdAt,
+        isPending: data.place === AREA_PROPOSAL_STATE.Verification,
         figures: [
           {
             label: t('listing.surface_to_share'),
-            value: proposal.surfaceToShare,
+            value: data.surfaceToShare,
             unit: 'square-meter',
           },
-          { label: t('listing.surface_total'), value: proposal.surfaceTotal, unit: 'square-meter' },
-          { label: t('listing.altitude'), value: proposal.altitude, unit: 'meter' },
+          { label: t('listing.surface_total'), value: data.surfaceTotal, unit: 'square-meter' },
+          { label: t('listing.altitude'), value: data.altitude, unit: 'meter' },
         ].flatMap(({ label, value, unit }) =>
           value == null ? [] : [{ label, value: n(value, unit) }],
         ),

@@ -22,9 +22,13 @@ Novu : rien n'en existe encore. Sa part Minio, les photos des propositions, est 
   PostgreSQL (`compose.yml`). Pas de conteneur worker.
 - **`espace-app`** (`projects/espace/app`) : PWA Vue 3, réservée aux utilisateurs connectés.
   Elle liste les propositions et les demandes de terrain, en affiche une, et garde des favoris
-  dans le `localStorage` du navigateur (non liés au compte). Dans « Mes espaces »
-  (`/my-land-proposals`), un propriétaire crée une proposition, la modifie tant qu'elle est en
-  brouillon, la soumet à la modération, suit son état, l'archive ou la supprime. Les modérateurs
+  dans le `localStorage` du navigateur (non liés au compte). La page d'une proposition montre ses
+  photos, ses caractéristiques, ses règles et son hôte (`LandProposalGallery`,
+  `LandProposalCharacteristics`, `LandProposalRules`, `LandProposalHost` de `libs/vue/business/espace/core`),
+  une carte sa première photo. Dans « Mes espaces » (`/my-land-proposals`), un propriétaire crée
+  une proposition avec ses détails, la modifie tant qu'elle est en brouillon, ajoute, ordonne et
+  supprime ses photos sur la page du brouillon (`LandProposalPhotosEditor`), la soumet à la
+  modération, suit son état, l'archive ou la supprime. Les modérateurs
   examinent les annonces soumises sous `/moderation`. Les demandes n'ont pas encore d'écrans
   pour leur auteur.
 - **`espace-website`** (`projects/espace/website`) : site statique (SSG), une page d'accueil et
@@ -107,7 +111,8 @@ ou renvoyées par la modération. Chacune a son workflow Symfony, de même forme
 - **Front :** l'écran `/moderation` d'espace-app (`views/moderation`, `views/moderation-listing`)
   montre les deux files et applique les transitions via `usePublishAreaProposal`,
   `useRejectAreaProposal`, `useApproveAreaRequest` et `useRejectAreaRequest`
-  (`libs/vue/business/espace/api`). L'app lit le rôle dans le claim `urn:zitadel:iam:org:project:roles`
+  (`libs/vue/business/espace/api`). Une annonce y montre tout ce que sa publication rend public,
+  photos, détails et règles compris. L'app lit le rôle dans le claim `urn:zitadel:iam:org:project:roles`
   du profil utilisateur (`hasRole()` de l'auth que donne `createZitadelAuth`,
   `libs/vue/zitadel`), seulement pour afficher l'entrée et protéger les routes. Une transition
   sur un listing qu'un autre modérateur a déjà traité est un 409 (ou un 404 une fois redevenu

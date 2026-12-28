@@ -17,9 +17,12 @@ yet. Its Minio part, the proposals' photos, is built (see [Photos](#api-exposure
   (`compose.yml`). No worker container.
 - **`espace-app`** (`projects/espace/app`): Vue 3 PWA, for signed-in users only. It lists the
   land proposals and requests, shows one, and keeps favourites in the browser's `localStorage`
-  (not tied to the account). Under "My spaces" (`/my-land-proposals`), an owner creates a land
-  proposal, edits it as a draft, submits it to moderation, follows its state, archives or deletes
-  it. Moderators review the submitted listings under `/moderation`. Requests have no screens of
+  (not tied to the account). A proposal's page shows its photos, characteristics, rules and host
+  (`libs/vue/business/espace/core`'s `LandProposalGallery`, `LandProposalCharacteristics`, `LandProposalRules`,
+  `LandProposalHost`), a card its first photo. Under "My spaces" (`/my-land-proposals`), an owner
+  creates a land proposal with its details, edits it as a draft, adds, orders and removes its
+  photos on the draft's page (`LandProposalPhotosEditor`), submits it to moderation, follows its
+  state, archives or deletes it. Moderators review the submitted listings under `/moderation`. Requests have no screens of
   their owner's yet.
 - **`espace-website`** (`projects/espace/website`): static site (SSG), a home page and the terms
   of use.
@@ -98,7 +101,8 @@ own Symfony workflow, with the same shape:
 - **Front:** espace-app's `/moderation` screen (`views/moderation`, `views/moderation-listing`)
   shows both queues and applies the transitions through `usePublishAreaProposal`,
   `useRejectAreaProposal`, `useApproveAreaRequest` and `useRejectAreaRequest`
-  (`libs/vue/business/espace/api`). The app reads the role from the user profile's
+  (`libs/vue/business/espace/api`). A listing shows there all that publishing it makes public, its
+  photos, details and rules included. The app reads the role from the user profile's
   `urn:zitadel:iam:org:project:roles` claim (`hasRole()` of the auth that `createZitadelAuth`
   gives, `libs/vue/zitadel`) only to show the entry and guard the routes. A transition on a
   listing another moderator handled first is a 409 (or a 404 once it is a draft again):
