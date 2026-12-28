@@ -56,6 +56,7 @@ whole, the files that were staged: a file staged in part (`git add -p`) is commi
 skips PHP projects (their fixer needs Docker): run `moon run <project>:format-fix` by hand. No
 project holds the root's files, `docs/`, `.moon/` or the workflows, so nothing formats them: run
 `yarn prettier --write <file>` on a document you change.
+moon writes the hook files in `.moon/hooks/` from `vcs.hooks`: never edit them.
 
 PHP has one code style for the whole monorepo, as ESLint and Prettier do: `/.php-cs-fixer.php`,
 which `.moon/scripts/php-cs-fixer.sh` runs from php-cs-fixer's official image. VSCode formats PHP on

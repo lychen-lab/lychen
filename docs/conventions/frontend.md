@@ -13,10 +13,10 @@ paths:
 - **Component layers**, lowest first. A library's moon.yml carries its layer's tag, and
   `constraints.tagRelationships` (`.moon/workspace.yml`) checks every `dependsOn` entry,
   development ones included: a library depends only on its own layer and those in brackets.
-  - `foundation` [none], no component but the icons: `libs/css/core` (design tokens),
-    the framework-free `libs/typescript/*` (but the SDKs, `api-client` and
-    `api-sdk-config`), `libs/vue/icons`, `libs/vue/i18n` (set-up, helpers) and the other UI-free
-    `libs/vue/*` (`unhead`, `router`, `zitadel`, `api-query`)
+  - `foundation` [none], no component but the icons: `libs/css/core` (design tokens and
+    fonts, which each frontend's Vite build emits), the framework-free `libs/typescript/*` (but the
+    SDKs, `api-client` and `api-sdk-config`), `libs/vue/icons`, `libs/vue/i18n` (set-up, helpers)
+    and the other UI-free `libs/vue/*` (`unhead`, `router`, `zitadel`, `api-query`)
   - `ui-core` [foundation]: `libs/vue/components-core` → Base UI (buttons, inputs, dialogs, tables)
   - `ui-shared` [foundation, ui-core], composites on core: `components-extra` (logo, effects,
     kanban, gantt), `components-app` (an app's menus, settings, dialogs), `color-scheme`
@@ -36,8 +36,6 @@ paths:
 - **Imports** name the component's folder or file
   (`@lychen/vue-components-core/button/Button.vue`), never a library's root. An icon comes from
   `@lychen/vue-icons/Icon<Name>.vue`, not from `@lucide/vue`
-- **Headless components** via Reka UI, styled with Tailwind CSS v4
-- **Server state** managed by Tanstack Query; table logic via Tanstack Table
 - **Forms** via TanStack Form (`@tanstack/vue-form`): `useForm` in the form, its fields from
   `libs/vue/components-core/form` inside `<Form :form="form">` (`<FormField name>` binds its
   control to `field.state.value`, `field.handleChange`, `field.handleBlur`). A zod schema is a
@@ -67,7 +65,6 @@ paths:
   `export default { … } satisfies typeof frFr`), so a missing or extra key fails the typecheck. A
   new map is `.ts`: the older JSON maps cannot carry the type, so the `locale-parity` workspace
   check, which requires it, compares their keys instead
-- **Websites** use Vite-SSG for static generation
 - **Vite config**: a website's `vite.config.ts` calls `defineSsgViteConfig` (`libs/vite/ssg`), a
   PWA app's `definePwaViteConfig` (`libs/vite/pwa`), and passes only what is its own (`dirname` and
   the port; a PWA's mkcert host, manifest, extra plugins or `overrides` too). Change a shared
