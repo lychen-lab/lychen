@@ -5,6 +5,8 @@ namespace App\Mercure;
 use ApiPlatform\Metadata\IriConverterInterface;
 use ApiPlatform\Metadata\Resource\Factory\ResourceMetadataCollectionFactoryInterface;
 use ApiPlatform\Metadata\UrlGeneratorInterface;
+use Doctrine\DBAL\Connection;
+use Lychen\Api\Doctrine\AfterCommit;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Mercure\Exception\RuntimeException;
 use Symfony\Component\Mercure\HubInterface;
@@ -23,6 +25,11 @@ use Symfony\Component\Serializer\SerializerInterface;
  * (`/api/area_proposals/…`) rather than an absolute URL, so that a change made from the
  * CLI or a worker — where no request tells the router which host it serves — lands on
  * the same topic as one made through the API.
+ *
+ * An update made in a transaction leaves once the outermost one is committed (AfterCommit), so
+ * that a subscriber who refetches reads the change, and never if it is rolled back. It is
+ * serialized at once, as that may read the database; of several updates of a resource in the
+ * same transaction, only the last one leaves.
  */
 final readonly class ResourceUpdatePublisher
 {
@@ -32,6 +39,8 @@ final readonly class ResourceUpdatePublisher
         private ResourceMetadataCollectionFactoryInterface $resourceMetadataCollectionFactory,
         private SerializerInterface $serializer,
         private LoggerInterface $logger,
+        private Connection $connection,
+        private AfterCommit $afterCommit,
     ) {
     }
 
@@ -56,7 +65,7 @@ final readonly class ResourceUpdatePublisher
 
         $iri = $this->iriConverter->getIriFromResource($resource, UrlGeneratorInterface::ABS_PATH, $operation);
 
-        $this->send(new Update([$iri, ...$topics], $this->serializer->serialize($resource, 'jsonld', $context), private: true));
+        $this->sendOnceCommitted(new Update([$iri, ...$topics], $this->serializer->serialize($resource, 'jsonld', $context), private: true));
     }
 
     /**
@@ -75,7 +84,20 @@ final readonly class ResourceUpdatePublisher
             context: ['uri_variables' => $uriVariables],
         );
 
-        $this->send(new Update($iri, json_encode(['@id' => $iri], \JSON_THROW_ON_ERROR), private: true));
+        $this->sendOnceCommitted(new Update($iri, json_encode(['@id' => $iri], \JSON_THROW_ON_ERROR), private: true));
+    }
+
+    private function sendOnceCommitted(Update $update): void
+    {
+        // Without a transaction in progress, AfterCommit would wait for the next one.
+        if (!$this->connection->isTransactionActive()) {
+            $this->send($update);
+
+            return;
+        }
+
+        // The first topic is the resource's IRI.
+        $this->afterCommit->run('publish '.$update->getTopics()[0], fn () => $this->send($update));
     }
 
     private function send(Update $update): void
