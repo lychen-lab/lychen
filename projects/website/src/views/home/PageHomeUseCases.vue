@@ -12,7 +12,7 @@
         class="reveal-group flex max-w-2xl flex-col items-center gap-4 text-center"
         :class="{ 'is-visible': headerVisible }"
       >
-        <span class="text-primary text-xs font-bold tracking-[0.2em] uppercase">{{
+        <span class="text-xs font-bold tracking-[0.2em] text-primary uppercase">{{
           t('ecosystem.kicker')
         }}</span>
         <Title
@@ -20,7 +20,7 @@
           class="font-lexend text-4xl font-extrabold tracking-tight md:text-5xl"
           >{{ t('ecosystem.title.prepend')
           }}<span
-            class="from-primary bg-gradient-to-r via-[oklch(0.65_0.1_150)] to-[oklch(0.55_0.12_180)] bg-clip-text text-transparent"
+            class="bg-linear-to-r from-primary via-[oklch(0.65_0.1_150)] to-[oklch(0.55_0.12_180)] bg-clip-text text-transparent"
             >{{ t('ecosystem.title.key_word') }}</span
           >{{ t('ecosystem.title.append') }}</Title
         >
@@ -34,7 +34,7 @@
       <!-- Interconnection band — hub & spokes constellation -->
       <div
         ref="bandRef"
-        class="reveal-card ecosystem-band ring-on-surface/10 relative w-full overflow-hidden rounded-3xl shadow-xl ring-1"
+        class="reveal-card ecosystem-band relative w-full overflow-hidden rounded-3xl shadow-xl ring-1 ring-on-surface/10"
         :class="{ 'is-visible': bandVisible }"
       >
         <img
@@ -117,7 +117,7 @@
             </svg>
 
             <span
-              class="ecosystem-hub absolute top-1/2 left-1/2 flex size-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 shadow-[0_8px_30px_rgba(0,0,0,0.35)] backdrop-blur-md"
+              class="ecosystem-hub absolute top-1/2 left-1/2 flex size-20 -translate-1/2 items-center justify-center rounded-full bg-white/95 shadow-[0_8px_30px_rgba(0,0,0,0.35)] backdrop-blur-md"
             >
               <LogoLychenIconOnly class="size-10 text-[oklch(0.4_0.09_150)]" />
             </span>
@@ -189,7 +189,7 @@
           size="lg"
           data-umami-event="ecosystem-applications-button"
           :label="t('ecosystem.explore')"
-          class="border-0 bg-[oklch(0.87_0.12_131)] text-[oklch(0.22_0.06_135)] shadow-[0_8px_30px_oklch(0.87_0.12_131_/_0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[oklch(0.91_0.12_131)] hover:shadow-[0_12px_40px_oklch(0.87_0.12_131_/_0.45)]"
+          class="border-0 bg-[oklch(0.87_0.12_131)] text-[oklch(0.22_0.06_135)] shadow-[0_8px_30px_oklch(0.87_0.12_131/0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[oklch(0.91_0.12_131)] hover:shadow-[0_12px_40px_oklch(0.87_0.12_131/0.45)]"
         >
           <template #icon><IconArrowRight class="size-4" /></template>
         </Button>

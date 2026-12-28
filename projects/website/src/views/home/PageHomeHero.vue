@@ -18,10 +18,10 @@
 
         <Title
           variant="h1"
-          class="font-lexend max-w-5xl text-[clamp(2.75rem,7vw,5.5rem)] leading-[1.04] font-extrabold tracking-tight text-[oklch(0.985_0.01_120)] drop-shadow-[0_2px_24px_rgba(0,0,0,0.45)]"
+          class="max-w-5xl font-lexend text-[clamp(2.75rem,7vw,5.5rem)] leading-[1.04] font-extrabold tracking-tight text-[oklch(0.985_0.01_120)] drop-shadow-[0_2px_24px_rgba(0,0,0,0.45)]"
           >{{ t('hero.title.prepend')
           }}<span
-            class="bg-gradient-to-r from-[oklch(0.88_0.13_131)] via-[oklch(0.85_0.11_150)] to-[oklch(0.82_0.1_180)] bg-clip-text text-transparent"
+            class="bg-linear-to-r from-[oklch(0.88_0.13_131)] via-[oklch(0.85_0.11_150)] to-[oklch(0.82_0.1_180)] bg-clip-text text-transparent"
             >{{ t('hero.title.key_word') }}</span
           >{{ t('hero.title.append') }}</Title
         >
@@ -38,7 +38,7 @@
               size="lg"
               data-umami-event="discover-button"
               :label="t('hero.discover')"
-              class="border-0 bg-[oklch(0.87_0.12_131)] text-[oklch(0.22_0.06_135)] shadow-[0_8px_30px_oklch(0.87_0.12_131_/_0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[oklch(0.91_0.12_131)] hover:shadow-[0_12px_40px_oklch(0.87_0.12_131_/_0.5)]"
+              class="border-0 bg-[oklch(0.87_0.12_131)] text-[oklch(0.22_0.06_135)] shadow-[0_8px_30px_oklch(0.87_0.12_131/0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[oklch(0.91_0.12_131)] hover:shadow-[0_12px_40px_oklch(0.87_0.12_131/0.5)]"
             >
               <template #icon><IconArrowRight class="size-4" /></template>
             </Button>

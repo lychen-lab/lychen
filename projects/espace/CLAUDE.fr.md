@@ -2,7 +2,7 @@
 
 > **Traduction** de [`CLAUDE.md`](CLAUDE.md), pour les lecteurs francophones. Elle n'est **pas** chargée automatiquement par Claude Code, qui lit `CLAUDE.md`. La version anglaise fait foi : en cas de divergence, c'est elle qui s'applique, et toute modification se fait d'abord en anglais.
 
-Ce fichier complète le `CLAUDE.md` racine du monorepo. Il s'applique à tout travail dans `projects/espace/` (`api`, `app`, `website`). Ses bibliothèques : `libs/vue/espace` (composants du domaine), `libs/vue/espace-api` (composables d'endpoint), `libs/typescript/espace` (constantes), et les SDK générés `libs/typescript/espace-api-sdk` et `libs/php/espace-api-sdk`.
+Ce fichier complète le `CLAUDE.md` racine du monorepo. Il s'applique à tout travail dans `projects/espace/` (`api`, `app`, `website`). Ses bibliothèques : `libs/vue/business/espace/core` (composants du domaine), `libs/vue/business/espace/api` (composables d'endpoint), `libs/typescript/espace` (constantes), et les SDK générés `libs/typescript/espace-api-sdk` et `libs/php/espace-api-sdk`.
 
 ## Contexte à charger obligatoirement
 

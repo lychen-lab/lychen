@@ -1,0 +1,23 @@
+{
+  "name": "@lychen/vue-business-tera-core",
+  "private": true,
+  "dependencies": {
+    "@internationalized/date": "catalog:",
+    "@lychen/typescript-tera": "workspace:*",
+    "@lychen/typescript-utils": "workspace:*",
+    "@lychen/vue-applications": "workspace:*",
+    "@lychen/vue-business-tera-api": "workspace:*",
+    "@lychen/vue-components-app": "workspace:*",
+    "@lychen/vue-components-core": "workspace:*",
+    "@lychen/vue-i18n": "workspace:*",
+    "@lychen/vue-icons": "workspace:*",
+    "@tanstack/vue-form": "catalog:",
+    "@tanstack/vue-query": "catalog:",
+    "@tanstack/vue-table": "catalog:",
+    "@vueuse/core": "catalog:",
+    "reka-ui": "catalog:",
+    "vue": "catalog:",
+    "vue-router": "catalog:",
+    "zod": "catalog:"
+  }
+}

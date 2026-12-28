@@ -18,9 +18,9 @@ type QueryOptionsObject<TData> = Extract<
 
 /**
  * What the caller of an endpoint composable that reads may set: every Tanstack Query option
- * but `queryFn`, which holds the endpoint's URL and mapper. The composable's `queryKey` is a
+ * but `queryFn`, which holds the endpoint's URL. The composable's `queryKey` is a
  * default the caller may replace; its `enabled` is combined with what the composable waits
- * for (an id, say).
+ * for (a uuid, say).
  */
 export type ApiQueryOptions<TData> = Omit<
   QueryOptionsObject<TData>,
@@ -32,7 +32,7 @@ export type ApiQueryOptions<TData> = Omit<
 
 /**
  * What the caller of an endpoint composable that writes may set: every Tanstack mutation
- * option but `mutationFn`, which holds the endpoint's URL and mappers. The composable's
+ * option but `mutationFn`, which holds the endpoint's URL and request. The composable's
  * callbacks, its cache upkeep in `onSuccess`, are defaults the caller may replace; to react
  * to a success and keep the upkeep, pass the callback to `mutate(variables, { onSuccess })`, or
  * await `mutateAsync()` in a component that may be gone before the answer (a dialog, a form):

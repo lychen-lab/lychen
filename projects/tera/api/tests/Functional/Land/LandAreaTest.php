@@ -75,7 +75,7 @@ class LandAreaTest extends AbstractApiTestCase
             ->assertJsonMatches('state', $landArea->getState())
             ->use(function (Json $json) {
                 $json->assertThat('createdAt', fn (Json $json) => $json->isNotNull());
-                $json->assertThat('updatedAt', fn (Json $json) => $json->isNull());
+                $json->assertThat('updatedAt', fn (Json $json) => $json->isNotNull());
                 $json->assertThat('landAreaSetting', fn (Json $json) => $json->isNotNull());
                 $json->assertThat('landAreaParameter', fn (Json $json) => $json->isNotNull());
             });
@@ -93,7 +93,7 @@ class LandAreaTest extends AbstractApiTestCase
             ->assertJsonMatches('state', $landArea->getState())
             ->use(function (Json $json) {
                 $json->assertThat('createdAt', fn (Json $json) => $json->isNotNull());
-                $json->assertThat('updatedAt', fn (Json $json) => $json->isNull());
+                $json->assertThat('updatedAt', fn (Json $json) => $json->isNotNull());
                 $json->assertThat('landAreaSetting', fn (Json $json) => $json->isNotNull());
                 $json->assertThat('landAreaParameter', fn (Json $json) => $json->isNotNull());
             });

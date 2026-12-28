@@ -20,7 +20,6 @@ use Lychen\UtilModel\Trait\UpdatedAtTrait;
  * reserved it, so who received it once given (see SeedLotWorkflowSubscriber).
  */
 #[ORM\Entity(repositoryClass: SeedLotRepository::class)]
-#[ORM\HasLifecycleCallbacks]
 class SeedLot extends AbstractIdOrmAndUuidApiIdentified
 {
     use CreatedAtTrait;

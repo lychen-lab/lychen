@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { ApiCharacteristicsGetCollectionData, ApiCharacteristicsGetCollectionResponses, ApiCharacteristicsPostData, ApiCharacteristicsPostErrors, ApiCharacteristicsPostResponses, ApiCharacteristicsUuidDeleteData, ApiCharacteristicsUuidDeleteErrors, ApiCharacteristicsUuidDeleteResponses, ApiCharacteristicsUuidGetData, ApiCharacteristicsUuidGetErrors, ApiCharacteristicsUuidGetResponses, ApiCharacteristicsUuidPatchData, ApiCharacteristicsUuidPatchErrors, ApiCharacteristicsUuidPatchResponses, ApiConsumptionMethodsGetCollectionData, ApiConsumptionMethodsGetCollectionResponses, ApiConsumptionMethodsPostData, ApiConsumptionMethodsPostErrors, ApiConsumptionMethodsPostResponses, ApiConsumptionMethodsUlidDeleteData, ApiConsumptionMethodsUlidDeleteErrors, ApiConsumptionMethodsUlidDeleteResponses, ApiConsumptionMethodsUlidGetData, ApiConsumptionMethodsUlidGetErrors, ApiConsumptionMethodsUlidGetResponses, ApiConsumptionMethodsUlidPatchData, ApiConsumptionMethodsUlidPatchErrors, ApiConsumptionMethodsUlidPatchResponses, ApiCultivationsGetCollectionData, ApiCultivationsGetCollectionResponses, ApiCultivationsPostData, ApiCultivationsPostErrors, ApiCultivationsPostResponses, ApiCultivationsUlidDeleteData, ApiCultivationsUlidDeleteErrors, ApiCultivationsUlidDeleteResponses, ApiCultivationsUlidGetData, ApiCultivationsUlidGetErrors, ApiCultivationsUlidGetResponses, ApiCultivationsUlidPatchData, ApiCultivationsUlidPatchErrors, ApiCultivationsUlidPatchResponses, ApiExposuresGetCollectionData, ApiExposuresGetCollectionResponses, ApiExposuresPostData, ApiExposuresPostErrors, ApiExposuresPostResponses, ApiExposuresUlidDeleteData, ApiExposuresUlidDeleteErrors, ApiExposuresUlidDeleteResponses, ApiExposuresUlidGetData, ApiExposuresUlidGetErrors, ApiExposuresUlidGetResponses, ApiExposuresUlidPatchData, ApiExposuresUlidPatchErrors, ApiExposuresUlidPatchResponses, ApiFamiliesGetCollectionData, ApiFamiliesGetCollectionResponses, ApiFamiliesPostData, ApiFamiliesPostErrors, ApiFamiliesPostResponses, ApiFamiliesUlidDeleteData, ApiFamiliesUlidDeleteErrors, ApiFamiliesUlidDeleteResponses, ApiFamiliesUlidGetData, ApiFamiliesUlidGetErrors, ApiFamiliesUlidGetResponses, ApiFamiliesUlidPatchData, ApiFamiliesUlidPatchErrors, ApiFamiliesUlidPatchResponses, ApiLunarTypesGetCollectionData, ApiLunarTypesGetCollectionResponses, ApiLunarTypesPostData, ApiLunarTypesPostErrors, ApiLunarTypesPostResponses, ApiLunarTypesUlidDeleteData, ApiLunarTypesUlidDeleteErrors, ApiLunarTypesUlidDeleteResponses, ApiLunarTypesUlidGetData, ApiLunarTypesUlidGetErrors, ApiLunarTypesUlidGetResponses, ApiLunarTypesUlidPatchData, ApiLunarTypesUlidPatchErrors, ApiLunarTypesUlidPatchResponses, ApiMaturitiesGetCollectionData, ApiMaturitiesGetCollectionResponses, ApiMaturitiesPostData, ApiMaturitiesPostErrors, ApiMaturitiesPostResponses, ApiMaturitiesUlidDeleteData, ApiMaturitiesUlidDeleteErrors, ApiMaturitiesUlidDeleteResponses, ApiMaturitiesUlidGetData, ApiMaturitiesUlidGetErrors, ApiMaturitiesUlidGetResponses, ApiMaturitiesUlidPatchData, ApiMaturitiesUlidPatchErrors, ApiMaturitiesUlidPatchResponses, ApiPartsGetCollectionData, ApiPartsGetCollectionResponses, ApiPartsPostData, ApiPartsPostErrors, ApiPartsPostResponses, ApiPartsUlidDeleteData, ApiPartsUlidDeleteErrors, ApiPartsUlidDeleteResponses, ApiPartsUlidGetData, ApiPartsUlidGetErrors, ApiPartsUlidGetResponses, ApiPartsUlidPatchData, ApiPartsUlidPatchErrors, ApiPartsUlidPatchResponses, ApiPlantPartsGetCollectionData, ApiPlantPartsGetCollectionResponses, ApiPlantPartsPostData, ApiPlantPartsPostErrors, ApiPlantPartsPostResponses, ApiPlantPartsUlidDeleteData, ApiPlantPartsUlidDeleteErrors, ApiPlantPartsUlidDeleteResponses, ApiPlantPartsUlidGetData, ApiPlantPartsUlidGetErrors, ApiPlantPartsUlidGetResponses, ApiPlantPartsUlidPatchData, ApiPlantPartsUlidPatchErrors, ApiPlantPartsUlidPatchResponses, ApiPlantsGetCollectionData, ApiPlantsGetCollectionResponses, ApiPlantsPostData, ApiPlantsPostErrors, ApiPlantsPostResponses, ApiPlantsUlidDeleteData, ApiPlantsUlidDeleteErrors, ApiPlantsUlidDeleteResponses, ApiPlantsUlidGetData, ApiPlantsUlidGetErrors, ApiPlantsUlidGetResponses, ApiPlantsUlidPatchData, ApiPlantsUlidPatchErrors, ApiPlantsUlidPatchResponses, ApiSeedLibrariesGetCollectionData, ApiSeedLibrariesGetCollectionResponses, ApiSeedLibrariesPostData, ApiSeedLibrariesPostErrors, ApiSeedLibrariesPostResponses, ApiSeedLibrariesUuidDeleteData, ApiSeedLibrariesUuidDeleteErrors, ApiSeedLibrariesUuidDeleteResponses, ApiSeedLibrariesUuidGetData, ApiSeedLibrariesUuidGetErrors, ApiSeedLibrariesUuidGetResponses, ApiSeedLibrariesUuidPatchData, ApiSeedLibrariesUuidPatchErrors, ApiSeedLibrariesUuidPatchResponses, ApiSeedLotsGetCollectionData, ApiSeedLotsGetCollectionResponses, ApiSeedLotsPostData, ApiSeedLotsPostErrors, ApiSeedLotsPostResponses, ApiSeedLotsUuidDeleteData, ApiSeedLotsUuidDeleteErrors, ApiSeedLotsUuidDeleteResponses, ApiSeedLotsUuidGetData, ApiSeedLotsUuidGetErrors, ApiSeedLotsUuidGetResponses, ApiSeedLotsUuidgivePatchData, ApiSeedLotsUuidgivePatchErrors, ApiSeedLotsUuidgivePatchResponses, ApiSeedLotsUuidPatchData, ApiSeedLotsUuidPatchErrors, ApiSeedLotsUuidPatchResponses, ApiSeedLotsUuidreleasePatchData, ApiSeedLotsUuidreleasePatchErrors, ApiSeedLotsUuidreleasePatchResponses, ApiSeedLotsUuidreservePatchData, ApiSeedLotsUuidreservePatchErrors, ApiSeedLotsUuidreservePatchResponses, ApiSoilTypesGetCollectionData, ApiSoilTypesGetCollectionResponses, ApiSoilTypesPostData, ApiSoilTypesPostErrors, ApiSoilTypesPostResponses, ApiSoilTypesUlidDeleteData, ApiSoilTypesUlidDeleteErrors, ApiSoilTypesUlidDeleteResponses, ApiSoilTypesUlidGetData, ApiSoilTypesUlidGetErrors, ApiSoilTypesUlidGetResponses, ApiSoilTypesUlidPatchData, ApiSoilTypesUlidPatchErrors, ApiSoilTypesUlidPatchResponses, ApiSpeciesGetCollectionData, ApiSpeciesGetCollectionResponses, ApiSpeciesPostData, ApiSpeciesPostErrors, ApiSpeciesPostResponses, ApiSpeciesUlidDeleteData, ApiSpeciesUlidDeleteErrors, ApiSpeciesUlidDeleteResponses, ApiSpeciesUlidGetData, ApiSpeciesUlidGetErrors, ApiSpeciesUlidGetResponses, ApiSpeciesUlidPatchData, ApiSpeciesUlidPatchErrors, ApiSpeciesUlidPatchResponses } from './types.gen';
+import type { ApiCharacteristicsGetCollectionData, ApiCharacteristicsGetCollectionResponses, ApiCharacteristicsPostData, ApiCharacteristicsPostErrors, ApiCharacteristicsPostResponses, ApiCharacteristicsUuidDeleteData, ApiCharacteristicsUuidDeleteErrors, ApiCharacteristicsUuidDeleteResponses, ApiCharacteristicsUuidGetData, ApiCharacteristicsUuidGetErrors, ApiCharacteristicsUuidGetResponses, ApiCharacteristicsUuidPatchData, ApiCharacteristicsUuidPatchErrors, ApiCharacteristicsUuidPatchResponses, ApiConsumptionMethodsGetCollectionData, ApiConsumptionMethodsGetCollectionResponses, ApiConsumptionMethodsPostData, ApiConsumptionMethodsPostErrors, ApiConsumptionMethodsPostResponses, ApiConsumptionMethodsUuidDeleteData, ApiConsumptionMethodsUuidDeleteErrors, ApiConsumptionMethodsUuidDeleteResponses, ApiConsumptionMethodsUuidGetData, ApiConsumptionMethodsUuidGetErrors, ApiConsumptionMethodsUuidGetResponses, ApiConsumptionMethodsUuidPatchData, ApiConsumptionMethodsUuidPatchErrors, ApiConsumptionMethodsUuidPatchResponses, ApiCultivationsGetCollectionData, ApiCultivationsGetCollectionResponses, ApiCultivationsPostData, ApiCultivationsPostErrors, ApiCultivationsPostResponses, ApiCultivationsUuidDeleteData, ApiCultivationsUuidDeleteErrors, ApiCultivationsUuidDeleteResponses, ApiCultivationsUuidGetData, ApiCultivationsUuidGetErrors, ApiCultivationsUuidGetResponses, ApiCultivationsUuidPatchData, ApiCultivationsUuidPatchErrors, ApiCultivationsUuidPatchResponses, ApiExposuresGetCollectionData, ApiExposuresGetCollectionResponses, ApiExposuresPostData, ApiExposuresPostErrors, ApiExposuresPostResponses, ApiExposuresUuidDeleteData, ApiExposuresUuidDeleteErrors, ApiExposuresUuidDeleteResponses, ApiExposuresUuidGetData, ApiExposuresUuidGetErrors, ApiExposuresUuidGetResponses, ApiExposuresUuidPatchData, ApiExposuresUuidPatchErrors, ApiExposuresUuidPatchResponses, ApiFamiliesGetCollectionData, ApiFamiliesGetCollectionResponses, ApiFamiliesPostData, ApiFamiliesPostErrors, ApiFamiliesPostResponses, ApiFamiliesUuidDeleteData, ApiFamiliesUuidDeleteErrors, ApiFamiliesUuidDeleteResponses, ApiFamiliesUuidGetData, ApiFamiliesUuidGetErrors, ApiFamiliesUuidGetResponses, ApiFamiliesUuidPatchData, ApiFamiliesUuidPatchErrors, ApiFamiliesUuidPatchResponses, ApiLunarTypesGetCollectionData, ApiLunarTypesGetCollectionResponses, ApiLunarTypesPostData, ApiLunarTypesPostErrors, ApiLunarTypesPostResponses, ApiLunarTypesUuidDeleteData, ApiLunarTypesUuidDeleteErrors, ApiLunarTypesUuidDeleteResponses, ApiLunarTypesUuidGetData, ApiLunarTypesUuidGetErrors, ApiLunarTypesUuidGetResponses, ApiLunarTypesUuidPatchData, ApiLunarTypesUuidPatchErrors, ApiLunarTypesUuidPatchResponses, ApiMaturitiesGetCollectionData, ApiMaturitiesGetCollectionResponses, ApiMaturitiesPostData, ApiMaturitiesPostErrors, ApiMaturitiesPostResponses, ApiMaturitiesUuidDeleteData, ApiMaturitiesUuidDeleteErrors, ApiMaturitiesUuidDeleteResponses, ApiMaturitiesUuidGetData, ApiMaturitiesUuidGetErrors, ApiMaturitiesUuidGetResponses, ApiMaturitiesUuidPatchData, ApiMaturitiesUuidPatchErrors, ApiMaturitiesUuidPatchResponses, ApiPartsGetCollectionData, ApiPartsGetCollectionResponses, ApiPartsPostData, ApiPartsPostErrors, ApiPartsPostResponses, ApiPartsUuidDeleteData, ApiPartsUuidDeleteErrors, ApiPartsUuidDeleteResponses, ApiPartsUuidGetData, ApiPartsUuidGetErrors, ApiPartsUuidGetResponses, ApiPartsUuidPatchData, ApiPartsUuidPatchErrors, ApiPartsUuidPatchResponses, ApiPlantPartsGetCollectionData, ApiPlantPartsGetCollectionResponses, ApiPlantPartsPostData, ApiPlantPartsPostErrors, ApiPlantPartsPostResponses, ApiPlantPartsUuidDeleteData, ApiPlantPartsUuidDeleteErrors, ApiPlantPartsUuidDeleteResponses, ApiPlantPartsUuidGetData, ApiPlantPartsUuidGetErrors, ApiPlantPartsUuidGetResponses, ApiPlantPartsUuidPatchData, ApiPlantPartsUuidPatchErrors, ApiPlantPartsUuidPatchResponses, ApiPlantsGetCollectionData, ApiPlantsGetCollectionResponses, ApiPlantsPostData, ApiPlantsPostErrors, ApiPlantsPostResponses, ApiPlantsUuidDeleteData, ApiPlantsUuidDeleteErrors, ApiPlantsUuidDeleteResponses, ApiPlantsUuidGetData, ApiPlantsUuidGetErrors, ApiPlantsUuidGetResponses, ApiPlantsUuidPatchData, ApiPlantsUuidPatchErrors, ApiPlantsUuidPatchResponses, ApiSeedLibrariesGetCollectionData, ApiSeedLibrariesGetCollectionResponses, ApiSeedLibrariesPostData, ApiSeedLibrariesPostErrors, ApiSeedLibrariesPostResponses, ApiSeedLibrariesUuidDeleteData, ApiSeedLibrariesUuidDeleteErrors, ApiSeedLibrariesUuidDeleteResponses, ApiSeedLibrariesUuidGetData, ApiSeedLibrariesUuidGetErrors, ApiSeedLibrariesUuidGetResponses, ApiSeedLibrariesUuidPatchData, ApiSeedLibrariesUuidPatchErrors, ApiSeedLibrariesUuidPatchResponses, ApiSeedLotsGetCollectionData, ApiSeedLotsGetCollectionResponses, ApiSeedLotsPostData, ApiSeedLotsPostErrors, ApiSeedLotsPostResponses, ApiSeedLotsUuidDeleteData, ApiSeedLotsUuidDeleteErrors, ApiSeedLotsUuidDeleteResponses, ApiSeedLotsUuidGetData, ApiSeedLotsUuidGetErrors, ApiSeedLotsUuidGetResponses, ApiSeedLotsUuidgivePatchData, ApiSeedLotsUuidgivePatchErrors, ApiSeedLotsUuidgivePatchResponses, ApiSeedLotsUuidPatchData, ApiSeedLotsUuidPatchErrors, ApiSeedLotsUuidPatchResponses, ApiSeedLotsUuidreleasePatchData, ApiSeedLotsUuidreleasePatchErrors, ApiSeedLotsUuidreleasePatchResponses, ApiSeedLotsUuidreservePatchData, ApiSeedLotsUuidreservePatchErrors, ApiSeedLotsUuidreservePatchResponses, ApiSeedLotsworkflowGetData, ApiSeedLotsworkflowGetErrors, ApiSeedLotsworkflowGetResponses, ApiSoilTypesGetCollectionData, ApiSoilTypesGetCollectionResponses, ApiSoilTypesPostData, ApiSoilTypesPostErrors, ApiSoilTypesPostResponses, ApiSoilTypesUuidDeleteData, ApiSoilTypesUuidDeleteErrors, ApiSoilTypesUuidDeleteResponses, ApiSoilTypesUuidGetData, ApiSoilTypesUuidGetErrors, ApiSoilTypesUuidGetResponses, ApiSoilTypesUuidPatchData, ApiSoilTypesUuidPatchErrors, ApiSoilTypesUuidPatchResponses, ApiSpeciesGetCollectionData, ApiSpeciesGetCollectionResponses, ApiSpeciesPostData, ApiSpeciesPostErrors, ApiSpeciesPostResponses, ApiSpeciesUuidDeleteData, ApiSpeciesUuidDeleteErrors, ApiSpeciesUuidDeleteResponses, ApiSpeciesUuidGetData, ApiSpeciesUuidGetErrors, ApiSpeciesUuidGetResponses, ApiSpeciesUuidPatchData, ApiSpeciesUuidPatchErrors, ApiSpeciesUuidPatchResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -165,10 +165,10 @@ export class FloraApi extends HeyApiClient {
      *
      * Removes the ConsumptionMethod resource.
      */
-    public apiConsumptionMethodsUlidDelete<ThrowOnError extends boolean = false>(options: Options<ApiConsumptionMethodsUlidDeleteData, ThrowOnError>): RequestResult<ApiConsumptionMethodsUlidDeleteResponses, ApiConsumptionMethodsUlidDeleteErrors, ThrowOnError> {
-        return (options.client ?? this.client).delete<ApiConsumptionMethodsUlidDeleteResponses, ApiConsumptionMethodsUlidDeleteErrors, ThrowOnError>({
+    public apiConsumptionMethodsUuidDelete<ThrowOnError extends boolean = false>(options: Options<ApiConsumptionMethodsUuidDeleteData, ThrowOnError>): RequestResult<ApiConsumptionMethodsUuidDeleteResponses, ApiConsumptionMethodsUuidDeleteErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<ApiConsumptionMethodsUuidDeleteResponses, ApiConsumptionMethodsUuidDeleteErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/consumption_methods/{ulid}',
+            url: '/api/consumption_methods/{uuid}',
             ...options
         });
     }
@@ -178,10 +178,10 @@ export class FloraApi extends HeyApiClient {
      *
      * Retrieves a ConsumptionMethod resource.
      */
-    public apiConsumptionMethodsUlidGet<ThrowOnError extends boolean = false>(options: Options<ApiConsumptionMethodsUlidGetData, ThrowOnError>): RequestResult<ApiConsumptionMethodsUlidGetResponses, ApiConsumptionMethodsUlidGetErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<ApiConsumptionMethodsUlidGetResponses, ApiConsumptionMethodsUlidGetErrors, ThrowOnError>({
+    public apiConsumptionMethodsUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiConsumptionMethodsUuidGetData, ThrowOnError>): RequestResult<ApiConsumptionMethodsUuidGetResponses, ApiConsumptionMethodsUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiConsumptionMethodsUuidGetResponses, ApiConsumptionMethodsUuidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/consumption_methods/{ulid}',
+            url: '/api/consumption_methods/{uuid}',
             ...options
         });
     }
@@ -191,10 +191,10 @@ export class FloraApi extends HeyApiClient {
      *
      * Updates the ConsumptionMethod resource.
      */
-    public apiConsumptionMethodsUlidPatch<ThrowOnError extends boolean = false>(options: Options<ApiConsumptionMethodsUlidPatchData, ThrowOnError>): RequestResult<ApiConsumptionMethodsUlidPatchResponses, ApiConsumptionMethodsUlidPatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiConsumptionMethodsUlidPatchResponses, ApiConsumptionMethodsUlidPatchErrors, ThrowOnError>({
+    public apiConsumptionMethodsUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiConsumptionMethodsUuidPatchData, ThrowOnError>): RequestResult<ApiConsumptionMethodsUuidPatchResponses, ApiConsumptionMethodsUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiConsumptionMethodsUuidPatchResponses, ApiConsumptionMethodsUuidPatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/consumption_methods/{ulid}',
+            url: '/api/consumption_methods/{uuid}',
             ...options,
             headers: {
                 'Content-Type': 'application/merge-patch+json',
@@ -238,10 +238,10 @@ export class FloraApi extends HeyApiClient {
      *
      * Removes the Cultivation resource.
      */
-    public apiCultivationsUlidDelete<ThrowOnError extends boolean = false>(options: Options<ApiCultivationsUlidDeleteData, ThrowOnError>): RequestResult<ApiCultivationsUlidDeleteResponses, ApiCultivationsUlidDeleteErrors, ThrowOnError> {
-        return (options.client ?? this.client).delete<ApiCultivationsUlidDeleteResponses, ApiCultivationsUlidDeleteErrors, ThrowOnError>({
+    public apiCultivationsUuidDelete<ThrowOnError extends boolean = false>(options: Options<ApiCultivationsUuidDeleteData, ThrowOnError>): RequestResult<ApiCultivationsUuidDeleteResponses, ApiCultivationsUuidDeleteErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<ApiCultivationsUuidDeleteResponses, ApiCultivationsUuidDeleteErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/cultivations/{ulid}',
+            url: '/api/cultivations/{uuid}',
             ...options
         });
     }
@@ -251,10 +251,10 @@ export class FloraApi extends HeyApiClient {
      *
      * Retrieves a Cultivation resource.
      */
-    public apiCultivationsUlidGet<ThrowOnError extends boolean = false>(options: Options<ApiCultivationsUlidGetData, ThrowOnError>): RequestResult<ApiCultivationsUlidGetResponses, ApiCultivationsUlidGetErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<ApiCultivationsUlidGetResponses, ApiCultivationsUlidGetErrors, ThrowOnError>({
+    public apiCultivationsUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiCultivationsUuidGetData, ThrowOnError>): RequestResult<ApiCultivationsUuidGetResponses, ApiCultivationsUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiCultivationsUuidGetResponses, ApiCultivationsUuidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/cultivations/{ulid}',
+            url: '/api/cultivations/{uuid}',
             ...options
         });
     }
@@ -264,10 +264,10 @@ export class FloraApi extends HeyApiClient {
      *
      * Updates the Cultivation resource.
      */
-    public apiCultivationsUlidPatch<ThrowOnError extends boolean = false>(options: Options<ApiCultivationsUlidPatchData, ThrowOnError>): RequestResult<ApiCultivationsUlidPatchResponses, ApiCultivationsUlidPatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiCultivationsUlidPatchResponses, ApiCultivationsUlidPatchErrors, ThrowOnError>({
+    public apiCultivationsUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiCultivationsUuidPatchData, ThrowOnError>): RequestResult<ApiCultivationsUuidPatchResponses, ApiCultivationsUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiCultivationsUuidPatchResponses, ApiCultivationsUuidPatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/cultivations/{ulid}',
+            url: '/api/cultivations/{uuid}',
             ...options,
             headers: {
                 'Content-Type': 'application/merge-patch+json',
@@ -311,10 +311,10 @@ export class FloraApi extends HeyApiClient {
      *
      * Removes the Exposure resource.
      */
-    public apiExposuresUlidDelete<ThrowOnError extends boolean = false>(options: Options<ApiExposuresUlidDeleteData, ThrowOnError>): RequestResult<ApiExposuresUlidDeleteResponses, ApiExposuresUlidDeleteErrors, ThrowOnError> {
-        return (options.client ?? this.client).delete<ApiExposuresUlidDeleteResponses, ApiExposuresUlidDeleteErrors, ThrowOnError>({
+    public apiExposuresUuidDelete<ThrowOnError extends boolean = false>(options: Options<ApiExposuresUuidDeleteData, ThrowOnError>): RequestResult<ApiExposuresUuidDeleteResponses, ApiExposuresUuidDeleteErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<ApiExposuresUuidDeleteResponses, ApiExposuresUuidDeleteErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/exposures/{ulid}',
+            url: '/api/exposures/{uuid}',
             ...options
         });
     }
@@ -324,10 +324,10 @@ export class FloraApi extends HeyApiClient {
      *
      * Retrieves a Exposure resource.
      */
-    public apiExposuresUlidGet<ThrowOnError extends boolean = false>(options: Options<ApiExposuresUlidGetData, ThrowOnError>): RequestResult<ApiExposuresUlidGetResponses, ApiExposuresUlidGetErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<ApiExposuresUlidGetResponses, ApiExposuresUlidGetErrors, ThrowOnError>({
+    public apiExposuresUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiExposuresUuidGetData, ThrowOnError>): RequestResult<ApiExposuresUuidGetResponses, ApiExposuresUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiExposuresUuidGetResponses, ApiExposuresUuidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/exposures/{ulid}',
+            url: '/api/exposures/{uuid}',
             ...options
         });
     }
@@ -337,10 +337,10 @@ export class FloraApi extends HeyApiClient {
      *
      * Updates the Exposure resource.
      */
-    public apiExposuresUlidPatch<ThrowOnError extends boolean = false>(options: Options<ApiExposuresUlidPatchData, ThrowOnError>): RequestResult<ApiExposuresUlidPatchResponses, ApiExposuresUlidPatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiExposuresUlidPatchResponses, ApiExposuresUlidPatchErrors, ThrowOnError>({
+    public apiExposuresUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiExposuresUuidPatchData, ThrowOnError>): RequestResult<ApiExposuresUuidPatchResponses, ApiExposuresUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiExposuresUuidPatchResponses, ApiExposuresUuidPatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/exposures/{ulid}',
+            url: '/api/exposures/{uuid}',
             ...options,
             headers: {
                 'Content-Type': 'application/merge-patch+json',
@@ -384,10 +384,10 @@ export class FloraApi extends HeyApiClient {
      *
      * Removes the Family resource.
      */
-    public apiFamiliesUlidDelete<ThrowOnError extends boolean = false>(options: Options<ApiFamiliesUlidDeleteData, ThrowOnError>): RequestResult<ApiFamiliesUlidDeleteResponses, ApiFamiliesUlidDeleteErrors, ThrowOnError> {
-        return (options.client ?? this.client).delete<ApiFamiliesUlidDeleteResponses, ApiFamiliesUlidDeleteErrors, ThrowOnError>({
+    public apiFamiliesUuidDelete<ThrowOnError extends boolean = false>(options: Options<ApiFamiliesUuidDeleteData, ThrowOnError>): RequestResult<ApiFamiliesUuidDeleteResponses, ApiFamiliesUuidDeleteErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<ApiFamiliesUuidDeleteResponses, ApiFamiliesUuidDeleteErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/families/{ulid}',
+            url: '/api/families/{uuid}',
             ...options
         });
     }
@@ -397,10 +397,10 @@ export class FloraApi extends HeyApiClient {
      *
      * Retrieves a Family resource.
      */
-    public apiFamiliesUlidGet<ThrowOnError extends boolean = false>(options: Options<ApiFamiliesUlidGetData, ThrowOnError>): RequestResult<ApiFamiliesUlidGetResponses, ApiFamiliesUlidGetErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<ApiFamiliesUlidGetResponses, ApiFamiliesUlidGetErrors, ThrowOnError>({
+    public apiFamiliesUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiFamiliesUuidGetData, ThrowOnError>): RequestResult<ApiFamiliesUuidGetResponses, ApiFamiliesUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiFamiliesUuidGetResponses, ApiFamiliesUuidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/families/{ulid}',
+            url: '/api/families/{uuid}',
             ...options
         });
     }
@@ -410,10 +410,10 @@ export class FloraApi extends HeyApiClient {
      *
      * Updates the Family resource.
      */
-    public apiFamiliesUlidPatch<ThrowOnError extends boolean = false>(options: Options<ApiFamiliesUlidPatchData, ThrowOnError>): RequestResult<ApiFamiliesUlidPatchResponses, ApiFamiliesUlidPatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiFamiliesUlidPatchResponses, ApiFamiliesUlidPatchErrors, ThrowOnError>({
+    public apiFamiliesUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiFamiliesUuidPatchData, ThrowOnError>): RequestResult<ApiFamiliesUuidPatchResponses, ApiFamiliesUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiFamiliesUuidPatchResponses, ApiFamiliesUuidPatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/families/{ulid}',
+            url: '/api/families/{uuid}',
             ...options,
             headers: {
                 'Content-Type': 'application/merge-patch+json',
@@ -457,10 +457,10 @@ export class FloraApi extends HeyApiClient {
      *
      * Removes the LunarType resource.
      */
-    public apiLunarTypesUlidDelete<ThrowOnError extends boolean = false>(options: Options<ApiLunarTypesUlidDeleteData, ThrowOnError>): RequestResult<ApiLunarTypesUlidDeleteResponses, ApiLunarTypesUlidDeleteErrors, ThrowOnError> {
-        return (options.client ?? this.client).delete<ApiLunarTypesUlidDeleteResponses, ApiLunarTypesUlidDeleteErrors, ThrowOnError>({
+    public apiLunarTypesUuidDelete<ThrowOnError extends boolean = false>(options: Options<ApiLunarTypesUuidDeleteData, ThrowOnError>): RequestResult<ApiLunarTypesUuidDeleteResponses, ApiLunarTypesUuidDeleteErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<ApiLunarTypesUuidDeleteResponses, ApiLunarTypesUuidDeleteErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/lunar_types/{ulid}',
+            url: '/api/lunar_types/{uuid}',
             ...options
         });
     }
@@ -470,10 +470,10 @@ export class FloraApi extends HeyApiClient {
      *
      * Retrieves a LunarType resource.
      */
-    public apiLunarTypesUlidGet<ThrowOnError extends boolean = false>(options: Options<ApiLunarTypesUlidGetData, ThrowOnError>): RequestResult<ApiLunarTypesUlidGetResponses, ApiLunarTypesUlidGetErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<ApiLunarTypesUlidGetResponses, ApiLunarTypesUlidGetErrors, ThrowOnError>({
+    public apiLunarTypesUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiLunarTypesUuidGetData, ThrowOnError>): RequestResult<ApiLunarTypesUuidGetResponses, ApiLunarTypesUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiLunarTypesUuidGetResponses, ApiLunarTypesUuidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/lunar_types/{ulid}',
+            url: '/api/lunar_types/{uuid}',
             ...options
         });
     }
@@ -483,10 +483,10 @@ export class FloraApi extends HeyApiClient {
      *
      * Updates the LunarType resource.
      */
-    public apiLunarTypesUlidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLunarTypesUlidPatchData, ThrowOnError>): RequestResult<ApiLunarTypesUlidPatchResponses, ApiLunarTypesUlidPatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiLunarTypesUlidPatchResponses, ApiLunarTypesUlidPatchErrors, ThrowOnError>({
+    public apiLunarTypesUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiLunarTypesUuidPatchData, ThrowOnError>): RequestResult<ApiLunarTypesUuidPatchResponses, ApiLunarTypesUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiLunarTypesUuidPatchResponses, ApiLunarTypesUuidPatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/lunar_types/{ulid}',
+            url: '/api/lunar_types/{uuid}',
             ...options,
             headers: {
                 'Content-Type': 'application/merge-patch+json',
@@ -530,10 +530,10 @@ export class FloraApi extends HeyApiClient {
      *
      * Removes the Maturity resource.
      */
-    public apiMaturitiesUlidDelete<ThrowOnError extends boolean = false>(options: Options<ApiMaturitiesUlidDeleteData, ThrowOnError>): RequestResult<ApiMaturitiesUlidDeleteResponses, ApiMaturitiesUlidDeleteErrors, ThrowOnError> {
-        return (options.client ?? this.client).delete<ApiMaturitiesUlidDeleteResponses, ApiMaturitiesUlidDeleteErrors, ThrowOnError>({
+    public apiMaturitiesUuidDelete<ThrowOnError extends boolean = false>(options: Options<ApiMaturitiesUuidDeleteData, ThrowOnError>): RequestResult<ApiMaturitiesUuidDeleteResponses, ApiMaturitiesUuidDeleteErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<ApiMaturitiesUuidDeleteResponses, ApiMaturitiesUuidDeleteErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/maturities/{ulid}',
+            url: '/api/maturities/{uuid}',
             ...options
         });
     }
@@ -543,10 +543,10 @@ export class FloraApi extends HeyApiClient {
      *
      * Retrieves a Maturity resource.
      */
-    public apiMaturitiesUlidGet<ThrowOnError extends boolean = false>(options: Options<ApiMaturitiesUlidGetData, ThrowOnError>): RequestResult<ApiMaturitiesUlidGetResponses, ApiMaturitiesUlidGetErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<ApiMaturitiesUlidGetResponses, ApiMaturitiesUlidGetErrors, ThrowOnError>({
+    public apiMaturitiesUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiMaturitiesUuidGetData, ThrowOnError>): RequestResult<ApiMaturitiesUuidGetResponses, ApiMaturitiesUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiMaturitiesUuidGetResponses, ApiMaturitiesUuidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/maturities/{ulid}',
+            url: '/api/maturities/{uuid}',
             ...options
         });
     }
@@ -556,10 +556,10 @@ export class FloraApi extends HeyApiClient {
      *
      * Updates the Maturity resource.
      */
-    public apiMaturitiesUlidPatch<ThrowOnError extends boolean = false>(options: Options<ApiMaturitiesUlidPatchData, ThrowOnError>): RequestResult<ApiMaturitiesUlidPatchResponses, ApiMaturitiesUlidPatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiMaturitiesUlidPatchResponses, ApiMaturitiesUlidPatchErrors, ThrowOnError>({
+    public apiMaturitiesUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiMaturitiesUuidPatchData, ThrowOnError>): RequestResult<ApiMaturitiesUuidPatchResponses, ApiMaturitiesUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiMaturitiesUuidPatchResponses, ApiMaturitiesUuidPatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/maturities/{ulid}',
+            url: '/api/maturities/{uuid}',
             ...options,
             headers: {
                 'Content-Type': 'application/merge-patch+json',
@@ -603,10 +603,10 @@ export class FloraApi extends HeyApiClient {
      *
      * Removes the Part resource.
      */
-    public apiPartsUlidDelete<ThrowOnError extends boolean = false>(options: Options<ApiPartsUlidDeleteData, ThrowOnError>): RequestResult<ApiPartsUlidDeleteResponses, ApiPartsUlidDeleteErrors, ThrowOnError> {
-        return (options.client ?? this.client).delete<ApiPartsUlidDeleteResponses, ApiPartsUlidDeleteErrors, ThrowOnError>({
+    public apiPartsUuidDelete<ThrowOnError extends boolean = false>(options: Options<ApiPartsUuidDeleteData, ThrowOnError>): RequestResult<ApiPartsUuidDeleteResponses, ApiPartsUuidDeleteErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<ApiPartsUuidDeleteResponses, ApiPartsUuidDeleteErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/parts/{ulid}',
+            url: '/api/parts/{uuid}',
             ...options
         });
     }
@@ -616,10 +616,10 @@ export class FloraApi extends HeyApiClient {
      *
      * Retrieves a Part resource.
      */
-    public apiPartsUlidGet<ThrowOnError extends boolean = false>(options: Options<ApiPartsUlidGetData, ThrowOnError>): RequestResult<ApiPartsUlidGetResponses, ApiPartsUlidGetErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<ApiPartsUlidGetResponses, ApiPartsUlidGetErrors, ThrowOnError>({
+    public apiPartsUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiPartsUuidGetData, ThrowOnError>): RequestResult<ApiPartsUuidGetResponses, ApiPartsUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiPartsUuidGetResponses, ApiPartsUuidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/parts/{ulid}',
+            url: '/api/parts/{uuid}',
             ...options
         });
     }
@@ -629,10 +629,10 @@ export class FloraApi extends HeyApiClient {
      *
      * Updates the Part resource.
      */
-    public apiPartsUlidPatch<ThrowOnError extends boolean = false>(options: Options<ApiPartsUlidPatchData, ThrowOnError>): RequestResult<ApiPartsUlidPatchResponses, ApiPartsUlidPatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiPartsUlidPatchResponses, ApiPartsUlidPatchErrors, ThrowOnError>({
+    public apiPartsUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiPartsUuidPatchData, ThrowOnError>): RequestResult<ApiPartsUuidPatchResponses, ApiPartsUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiPartsUuidPatchResponses, ApiPartsUuidPatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/parts/{ulid}',
+            url: '/api/parts/{uuid}',
             ...options,
             headers: {
                 'Content-Type': 'application/merge-patch+json',
@@ -676,10 +676,10 @@ export class FloraApi extends HeyApiClient {
      *
      * Removes the Plant resource.
      */
-    public apiPlantsUlidDelete<ThrowOnError extends boolean = false>(options: Options<ApiPlantsUlidDeleteData, ThrowOnError>): RequestResult<ApiPlantsUlidDeleteResponses, ApiPlantsUlidDeleteErrors, ThrowOnError> {
-        return (options.client ?? this.client).delete<ApiPlantsUlidDeleteResponses, ApiPlantsUlidDeleteErrors, ThrowOnError>({
+    public apiPlantsUuidDelete<ThrowOnError extends boolean = false>(options: Options<ApiPlantsUuidDeleteData, ThrowOnError>): RequestResult<ApiPlantsUuidDeleteResponses, ApiPlantsUuidDeleteErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<ApiPlantsUuidDeleteResponses, ApiPlantsUuidDeleteErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/plants/{ulid}',
+            url: '/api/plants/{uuid}',
             ...options
         });
     }
@@ -689,10 +689,10 @@ export class FloraApi extends HeyApiClient {
      *
      * Retrieves a Plant resource.
      */
-    public apiPlantsUlidGet<ThrowOnError extends boolean = false>(options: Options<ApiPlantsUlidGetData, ThrowOnError>): RequestResult<ApiPlantsUlidGetResponses, ApiPlantsUlidGetErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<ApiPlantsUlidGetResponses, ApiPlantsUlidGetErrors, ThrowOnError>({
+    public apiPlantsUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiPlantsUuidGetData, ThrowOnError>): RequestResult<ApiPlantsUuidGetResponses, ApiPlantsUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiPlantsUuidGetResponses, ApiPlantsUuidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/plants/{ulid}',
+            url: '/api/plants/{uuid}',
             ...options
         });
     }
@@ -702,10 +702,10 @@ export class FloraApi extends HeyApiClient {
      *
      * Updates the Plant resource.
      */
-    public apiPlantsUlidPatch<ThrowOnError extends boolean = false>(options: Options<ApiPlantsUlidPatchData, ThrowOnError>): RequestResult<ApiPlantsUlidPatchResponses, ApiPlantsUlidPatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiPlantsUlidPatchResponses, ApiPlantsUlidPatchErrors, ThrowOnError>({
+    public apiPlantsUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiPlantsUuidPatchData, ThrowOnError>): RequestResult<ApiPlantsUuidPatchResponses, ApiPlantsUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiPlantsUuidPatchResponses, ApiPlantsUuidPatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/plants/{ulid}',
+            url: '/api/plants/{uuid}',
             ...options,
             headers: {
                 'Content-Type': 'application/merge-patch+json',
@@ -749,10 +749,10 @@ export class FloraApi extends HeyApiClient {
      *
      * Removes the PlantPart resource.
      */
-    public apiPlantPartsUlidDelete<ThrowOnError extends boolean = false>(options: Options<ApiPlantPartsUlidDeleteData, ThrowOnError>): RequestResult<ApiPlantPartsUlidDeleteResponses, ApiPlantPartsUlidDeleteErrors, ThrowOnError> {
-        return (options.client ?? this.client).delete<ApiPlantPartsUlidDeleteResponses, ApiPlantPartsUlidDeleteErrors, ThrowOnError>({
+    public apiPlantPartsUuidDelete<ThrowOnError extends boolean = false>(options: Options<ApiPlantPartsUuidDeleteData, ThrowOnError>): RequestResult<ApiPlantPartsUuidDeleteResponses, ApiPlantPartsUuidDeleteErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<ApiPlantPartsUuidDeleteResponses, ApiPlantPartsUuidDeleteErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/plant_parts/{ulid}',
+            url: '/api/plant_parts/{uuid}',
             ...options
         });
     }
@@ -762,10 +762,10 @@ export class FloraApi extends HeyApiClient {
      *
      * Retrieves a PlantPart resource.
      */
-    public apiPlantPartsUlidGet<ThrowOnError extends boolean = false>(options: Options<ApiPlantPartsUlidGetData, ThrowOnError>): RequestResult<ApiPlantPartsUlidGetResponses, ApiPlantPartsUlidGetErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<ApiPlantPartsUlidGetResponses, ApiPlantPartsUlidGetErrors, ThrowOnError>({
+    public apiPlantPartsUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiPlantPartsUuidGetData, ThrowOnError>): RequestResult<ApiPlantPartsUuidGetResponses, ApiPlantPartsUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiPlantPartsUuidGetResponses, ApiPlantPartsUuidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/plant_parts/{ulid}',
+            url: '/api/plant_parts/{uuid}',
             ...options
         });
     }
@@ -775,10 +775,10 @@ export class FloraApi extends HeyApiClient {
      *
      * Updates the PlantPart resource.
      */
-    public apiPlantPartsUlidPatch<ThrowOnError extends boolean = false>(options: Options<ApiPlantPartsUlidPatchData, ThrowOnError>): RequestResult<ApiPlantPartsUlidPatchResponses, ApiPlantPartsUlidPatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiPlantPartsUlidPatchResponses, ApiPlantPartsUlidPatchErrors, ThrowOnError>({
+    public apiPlantPartsUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiPlantPartsUuidPatchData, ThrowOnError>): RequestResult<ApiPlantPartsUuidPatchResponses, ApiPlantPartsUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiPlantPartsUuidPatchResponses, ApiPlantPartsUuidPatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/plant_parts/{ulid}',
+            url: '/api/plant_parts/{uuid}',
             ...options,
             headers: {
                 'Content-Type': 'application/merge-patch+json',
@@ -887,6 +887,19 @@ export class FloraApi extends HeyApiClient {
                 'Content-Type': 'application/ld+json',
                 ...options.headers
             }
+        });
+    }
+    
+    /**
+     * Retrieves the places and transitions of the SeedLot workflow.
+     *
+     * Retrieves the places and transitions of the SeedLot workflow.
+     */
+    public apiSeedLotsworkflowGet<ThrowOnError extends boolean = false>(options?: Options<ApiSeedLotsworkflowGetData, ThrowOnError>): RequestResult<ApiSeedLotsworkflowGetResponses, ApiSeedLotsworkflowGetErrors, ThrowOnError> {
+        return (options?.client ?? this.client).get<ApiSeedLotsworkflowGetResponses, ApiSeedLotsworkflowGetErrors, ThrowOnError>({
+            security: [{ name: 'Authorization', type: 'apiKey' }],
+            url: '/api/seed_lots/workflow',
+            ...options
         });
     }
     
@@ -1007,10 +1020,10 @@ export class FloraApi extends HeyApiClient {
      *
      * Removes the SoilType resource.
      */
-    public apiSoilTypesUlidDelete<ThrowOnError extends boolean = false>(options: Options<ApiSoilTypesUlidDeleteData, ThrowOnError>): RequestResult<ApiSoilTypesUlidDeleteResponses, ApiSoilTypesUlidDeleteErrors, ThrowOnError> {
-        return (options.client ?? this.client).delete<ApiSoilTypesUlidDeleteResponses, ApiSoilTypesUlidDeleteErrors, ThrowOnError>({
+    public apiSoilTypesUuidDelete<ThrowOnError extends boolean = false>(options: Options<ApiSoilTypesUuidDeleteData, ThrowOnError>): RequestResult<ApiSoilTypesUuidDeleteResponses, ApiSoilTypesUuidDeleteErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<ApiSoilTypesUuidDeleteResponses, ApiSoilTypesUuidDeleteErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/soil_types/{ulid}',
+            url: '/api/soil_types/{uuid}',
             ...options
         });
     }
@@ -1020,10 +1033,10 @@ export class FloraApi extends HeyApiClient {
      *
      * Retrieves a SoilType resource.
      */
-    public apiSoilTypesUlidGet<ThrowOnError extends boolean = false>(options: Options<ApiSoilTypesUlidGetData, ThrowOnError>): RequestResult<ApiSoilTypesUlidGetResponses, ApiSoilTypesUlidGetErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<ApiSoilTypesUlidGetResponses, ApiSoilTypesUlidGetErrors, ThrowOnError>({
+    public apiSoilTypesUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiSoilTypesUuidGetData, ThrowOnError>): RequestResult<ApiSoilTypesUuidGetResponses, ApiSoilTypesUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiSoilTypesUuidGetResponses, ApiSoilTypesUuidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/soil_types/{ulid}',
+            url: '/api/soil_types/{uuid}',
             ...options
         });
     }
@@ -1033,10 +1046,10 @@ export class FloraApi extends HeyApiClient {
      *
      * Updates the SoilType resource.
      */
-    public apiSoilTypesUlidPatch<ThrowOnError extends boolean = false>(options: Options<ApiSoilTypesUlidPatchData, ThrowOnError>): RequestResult<ApiSoilTypesUlidPatchResponses, ApiSoilTypesUlidPatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiSoilTypesUlidPatchResponses, ApiSoilTypesUlidPatchErrors, ThrowOnError>({
+    public apiSoilTypesUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiSoilTypesUuidPatchData, ThrowOnError>): RequestResult<ApiSoilTypesUuidPatchResponses, ApiSoilTypesUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiSoilTypesUuidPatchResponses, ApiSoilTypesUuidPatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/soil_types/{ulid}',
+            url: '/api/soil_types/{uuid}',
             ...options,
             headers: {
                 'Content-Type': 'application/merge-patch+json',
@@ -1080,10 +1093,10 @@ export class FloraApi extends HeyApiClient {
      *
      * Removes the Species resource.
      */
-    public apiSpeciesUlidDelete<ThrowOnError extends boolean = false>(options: Options<ApiSpeciesUlidDeleteData, ThrowOnError>): RequestResult<ApiSpeciesUlidDeleteResponses, ApiSpeciesUlidDeleteErrors, ThrowOnError> {
-        return (options.client ?? this.client).delete<ApiSpeciesUlidDeleteResponses, ApiSpeciesUlidDeleteErrors, ThrowOnError>({
+    public apiSpeciesUuidDelete<ThrowOnError extends boolean = false>(options: Options<ApiSpeciesUuidDeleteData, ThrowOnError>): RequestResult<ApiSpeciesUuidDeleteResponses, ApiSpeciesUuidDeleteErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<ApiSpeciesUuidDeleteResponses, ApiSpeciesUuidDeleteErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/species/{ulid}',
+            url: '/api/species/{uuid}',
             ...options
         });
     }
@@ -1093,10 +1106,10 @@ export class FloraApi extends HeyApiClient {
      *
      * Retrieves a Species resource.
      */
-    public apiSpeciesUlidGet<ThrowOnError extends boolean = false>(options: Options<ApiSpeciesUlidGetData, ThrowOnError>): RequestResult<ApiSpeciesUlidGetResponses, ApiSpeciesUlidGetErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<ApiSpeciesUlidGetResponses, ApiSpeciesUlidGetErrors, ThrowOnError>({
+    public apiSpeciesUuidGet<ThrowOnError extends boolean = false>(options: Options<ApiSpeciesUuidGetData, ThrowOnError>): RequestResult<ApiSpeciesUuidGetResponses, ApiSpeciesUuidGetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ApiSpeciesUuidGetResponses, ApiSpeciesUuidGetErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/species/{ulid}',
+            url: '/api/species/{uuid}',
             ...options
         });
     }
@@ -1106,10 +1119,10 @@ export class FloraApi extends HeyApiClient {
      *
      * Updates the Species resource.
      */
-    public apiSpeciesUlidPatch<ThrowOnError extends boolean = false>(options: Options<ApiSpeciesUlidPatchData, ThrowOnError>): RequestResult<ApiSpeciesUlidPatchResponses, ApiSpeciesUlidPatchErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<ApiSpeciesUlidPatchResponses, ApiSpeciesUlidPatchErrors, ThrowOnError>({
+    public apiSpeciesUuidPatch<ThrowOnError extends boolean = false>(options: Options<ApiSpeciesUuidPatchData, ThrowOnError>): RequestResult<ApiSpeciesUuidPatchResponses, ApiSpeciesUuidPatchErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<ApiSpeciesUuidPatchResponses, ApiSpeciesUuidPatchErrors, ThrowOnError>({
             security: [{ name: 'Authorization', type: 'apiKey' }],
-            url: '/api/species/{ulid}',
+            url: '/api/species/{uuid}',
             ...options,
             headers: {
                 'Content-Type': 'application/merge-patch+json',

@@ -2,7 +2,7 @@ import type { ObjectValues } from '@lychen/typescript-utils/transformers/ObjectV
 
 /**
  * The fungus species Myko's API seeds as reference data (`/api/fungus_species`), by `code`, the
- * slug the app translates (`libs/vue/myko`, `useSpeciesLabels`). The API's story seeds exactly
+ * slug the app translates (`libs/vue/business/myko/core`, `useSpeciesLabels`). The API's story seeds exactly
  * these codes; a species added in the database later has no translation and the app shows its
  * scientific name.
  */

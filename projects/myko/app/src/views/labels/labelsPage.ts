@@ -9,25 +9,25 @@ import {
 export interface LabelsQuery {
   zone?: string;
   /** The uuids of the logs picked in the list (`?logs=<uuid>,<uuid>`). */
-  logIds?: string[];
+  logUuids?: string[];
   size: LabelSheetSize;
 }
 
 /** A missing, empty or repeated parameter is no choice; an unknown size is the standard one. */
 export function readLabelsQuery(query: LocationQuery): LabelsQuery {
   const { zone, logs, size } = query;
-  const logIds = typeof logs === 'string' ? logs.split(',').filter(Boolean) : [];
+  const logUuids = typeof logs === 'string' ? logs.split(',').filter(Boolean) : [];
 
   return {
     zone: typeof zone === 'string' && zone !== '' ? zone : undefined,
-    logIds: logIds.length > 0 ? logIds : undefined,
+    logUuids: logUuids.length > 0 ? logUuids : undefined,
     size:
       Object.values(LABEL_SHEET_SIZE).find((known) => known === size) ?? LABEL_SHEET_SIZE.Standard,
   };
 }
 
-export function hasLabelsTarget(query: Pick<LabelsQuery, 'zone' | 'logIds'>): boolean {
-  return query.zone !== undefined || query.logIds !== undefined;
+export function hasLabelsTarget(query: Pick<LabelsQuery, 'zone' | 'logUuids'>): boolean {
+  return query.zone !== undefined || query.logUuids !== undefined;
 }
 
 type LabelLog = { uuid: string; label: string };
@@ -45,7 +45,7 @@ export type LabelsPageState =
  */
 export function labelsPageState(
   origin: string | undefined,
-  query: Pick<LabelsQuery, 'zone' | 'logIds'>,
+  query: Pick<LabelsQuery, 'zone' | 'logUuids'>,
   logs: readonly LabelLog[],
 ): LabelsPageState {
   if (origin === undefined) {
@@ -57,8 +57,8 @@ export function labelsPageState(
   }
 
   // The logs of the zone, or among them the picked ones: what the API no longer gives is left out.
-  const ids = query.logIds;
-  const printed = ids ? logs.filter((log) => ids.includes(log.uuid)) : [...logs];
+  const uuids = query.logUuids;
+  const printed = uuids ? logs.filter((log) => uuids.includes(log.uuid)) : [...logs];
 
   return printed.length === 0 ? { kind: 'empty' } : { kind: 'ready', origin, logs: printed };
 }

@@ -26,12 +26,12 @@
           <NavigationMenuItem>
             <NavigationMenuTrigger>{{ t(`navigation.initiatives.title`) }}</NavigationMenuTrigger>
             <NavigationMenuContent
-              class="bg-surface-container/70 grid grid-cols-2 gap-4 rounded-lg p-4 backdrop-blur-lg md:w-150"
+              class="grid grid-cols-2 gap-4 rounded-lg bg-surface-container/70 p-4 backdrop-blur-lg md:w-150"
             >
               <div class="h-50 overflow-hidden rounded-lg">
                 <img
                   :src="initiativesMenuUrl"
-                  class="h-full w-full object-cover"
+                  class="size-full object-cover"
                   alt=""
                   loading="lazy"
                   decoding="async"
@@ -55,7 +55,7 @@
           <NavigationMenuItem>
             <NavigationMenuTrigger>{{ t(`navigation.about.title`) }}</NavigationMenuTrigger>
             <NavigationMenuContent
-              class="bg-surface-container/70 grid grid-cols-2 gap-4 rounded-lg p-4 backdrop-blur-lg md:w-150"
+              class="grid grid-cols-2 gap-4 rounded-lg bg-surface-container/70 p-4 backdrop-blur-lg md:w-150"
             >
               <div class="flex flex-col justify-between gap-4">
                 <NavigationMenuSubLink
@@ -77,7 +77,7 @@
               <div class="h-70 overflow-hidden rounded-lg">
                 <img
                   :src="aboutMenuUrl"
-                  class="h-full w-full object-cover"
+                  class="size-full object-cover"
                   alt=""
                   loading="lazy"
                   decoding="async"

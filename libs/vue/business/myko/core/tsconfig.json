@@ -1,0 +1,21 @@
+{
+  "extends": "../../../../../tsconfig.options.json",
+  "include": ["**/*", "**/*.json"],
+  "references": [
+    {
+      "path": "../../../../typescript/myko"
+    },
+    {
+      "path": "../../../../typescript/utils"
+    },
+    {
+      "path": "../../../components-core"
+    },
+    {
+      "path": "../../../i18n"
+    }
+  ],
+  "compilerOptions": {
+    "outDir": "../../../../../.moon/cache/types/libs/vue/business/myko/core"
+  }
+}

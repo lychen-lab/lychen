@@ -26,6 +26,13 @@ export interface ApiSdkOptions {
   input: string;
 }
 
+/** What requireUuid reads of a schema: its own properties, or those of the parts it combines. */
+interface ResourceSchema {
+  allOf?: ResourceSchema[];
+  properties?: Record<string, { type?: unknown }>;
+  required?: string[];
+}
+
 const KEBAB_CASE = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 
 export function defineApiSdkConfig({ api, input }: ApiSdkOptions) {
@@ -52,6 +59,14 @@ export function defineApiSdkConfig({ api, input }: ApiSdkOptions) {
             }
           }
         },
+        // Every resource an API returns has its uuid, but API Platform documents it as optional and
+        // nullable, the DTO's property being so (`?Uuid $uuid = null`) until it is read. Declared
+        // here once, no component has to doubt the uuid of the data it receives.
+        schemas: (name, schema) => {
+          if (name.includes('.jsonld')) {
+            requireUuid(schema as ResourceSchema);
+          }
+        },
       },
     },
     plugins: [
@@ -69,6 +84,15 @@ export function defineApiSdkConfig({ api, input }: ApiSdkOptions) {
       '@hey-api/client-fetch',
     ],
   });
+}
+
+function requireUuid(schema: ResourceSchema): void {
+  for (const part of [schema, ...(schema.allOf ?? [])]) {
+    if (part.properties?.uuid) {
+      part.properties.uuid.type = 'string';
+      part.required = [...new Set([...(part.required ?? []), 'uuid'])];
+    }
+  }
 }
 
 function pascalCase(kebab: string): string {

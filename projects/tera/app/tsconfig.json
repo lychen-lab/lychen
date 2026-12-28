@@ -6,9 +6,6 @@
       "path": "../../../libs/typescript/api-client"
     },
     {
-      "path": "../../../libs/typescript/front-model-business"
-    },
-    {
       "path": "../../../libs/vite/pwa"
     },
     {
@@ -36,10 +33,10 @@
       "path": "../../../libs/vue/layouts"
     },
     {
-      "path": "../../../libs/vue/tera"
+      "path": "../../../libs/vue/business/tera/core"
     },
     {
-      "path": "../../../libs/vue/tera-api"
+      "path": "../../../libs/vue/business/tera/api"
     },
     {
       "path": "../../../libs/vue/zitadel"

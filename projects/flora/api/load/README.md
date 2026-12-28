@@ -4,7 +4,7 @@ Several instances of the API's production image behind a load balancer, on one d
 [k6](https://grafana.com/docs/k6/) to send them requests along a curve.
 
 ```
-k6 ──> lb (Caddy, round robin) ──> api × 3 (production image) ──> database (Postgres), redis
+k6 ──> lb (Caddy, round robin) ──> api × 3 (production image) ──> database (Postgres)
 ```
 
 It is a stack of its own (`compose.load.yml`, project `flora-api-load`): it never touches the
@@ -62,7 +62,7 @@ plants, 200 seed libraries and 20 000 seed lots. Change its constants for anothe
 
 | File                             | Role                                                    |
 | -------------------------------- | ------------------------------------------------------- |
-| `compose.load.yml`               | The stack: database, redis, seed, api × N, lb, k6       |
+| `compose.load.yml`               | The stack: database, seed, api × N, lb, k6              |
 | `load/Caddyfile`                 | The load balancer                                       |
 | `load/script.js`                 | The curves, and what a user does (`requests`)           |
 | `src/Story/LoadTestStory.php`    | The data                                                |

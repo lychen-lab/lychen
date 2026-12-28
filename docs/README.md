@@ -26,6 +26,7 @@ or a library, see [projects.md](projects.md), the generated catalogue of every m
 | [decouple-apis-from-frontends.md](decouple-apis-from-frontends.md) | Decision, proposal | Its decision (the English summary, §7) applies; the proposal before it (§1 to §6) is kept as background. In French |
 | [design-system-audit.md](design-system-audit.md)                   | Audit, proposal    | June 2026. Its recommendations are not decided                                                                     |
 | [CLAUDE.md](../CLAUDE.md)                                          | Norm               | Current. Read by Claude Code: what to read before changing a product, and the conventions below                    |
+| [REVIEW.md](../REVIEW.md)                                          | Norm               | Current. Read by Claude's code review, from the default branch: what to report, what to skip                       |
 | [CONTRIBUTING.md](../CONTRIBUTING.md)                              | Guide              | Current                                                                                                            |
 | [SECURITY.md](../SECURITY.md)                                      | Guide              | Current. How to report a vulnerability                                                                             |
 | [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md)                        | Norm               | Current                                                                                                            |
@@ -48,7 +49,7 @@ API SDKs through the [`api-sdks` skill](../.claude/skills/api-sdks/SKILL.md).
 | [backend.md](conventions/backend.md)                           | Symfony, API Platform, events, fixtures, Mercure                                            |
 | [api-sdks.md](conventions/api-sdks.md)                         | The TypeScript SDKs and their client                                                        |
 | [php-api-sdks.md](conventions/php-api-sdks.md)                 | The PHP SDKs, through which an API calls another                                            |
-| [api-front-libs.md](conventions/api-front-libs.md)             | The front's business model and the endpoint composables                                     |
+| [api-front-libs.md](conventions/api-front-libs.md)             | The front's business libraries, and endpoint composables                                    |
 | [monorepo-wiring.md](conventions/monorepo-wiring.md)           | Where a dependency is declared, and what moon writes from it                                |
 | [code-style.md](conventions/code-style.md)                     | Where the code style is configured, the types of props and emits                            |
 

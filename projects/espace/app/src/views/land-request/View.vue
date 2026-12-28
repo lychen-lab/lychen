@@ -39,7 +39,7 @@
         <header class="flex flex-col gap-2">
           <!-- Only its requester reads a request that is not active. -->
           <p
-            v-if="request.state !== AREA_REQUEST_STATE.Active"
+            v-if="request.place !== AREA_REQUEST_STATE.Active"
             class="self-start rounded-full bg-warning px-3 py-1 text-xs font-medium text-on-warning"
           >
             {{ t('not_published') }}
@@ -72,13 +72,13 @@
         </section>
 
         <section
-          v-if="request.activityCodes.length"
+          v-if="request.activities?.length"
           class="flex flex-col gap-3"
         >
           <h2 class="font-semibold">{{ t('activities') }}</h2>
           <ul class="flex flex-wrap gap-2">
             <li
-              v-for="code in request.activityCodes"
+              v-for="code in request.activities"
               :key="code"
               class="rounded-full bg-lime-50 px-3 py-1 text-xs font-medium text-lime-800"
             >
@@ -102,7 +102,7 @@
               v-if="request.createdAt"
               class="text-xs text-on-surface/60"
             >
-              {{ t('created_at', { date: d(request.createdAt, 'short') }) }}
+              {{ t('created_at', { date: d(new Date(request.createdAt), 'short') }) }}
             </p>
           </div>
         </footer>
@@ -114,9 +114,9 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { AREA_REQUEST_STATE } from '@lychen/typescript-front-model-business/area/AreaRequest';
+import { AREA_REQUEST_STATE } from '@lychen/vue-business-espace-core/area-request/immutable/areaRequestState';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import { useGetAreaRequest } from '@lychen/vue-espace-api/endpoint/area-request/get-area-request';
+import { useGetAreaRequest } from '@lychen/vue-business-espace-api/endpoints/area-request/get-area-request';
 import Button from '@lychen/vue-components-core/button/Button.vue';
 import IconArrowLeft from '@lychen/vue-icons/IconArrowLeft.vue';
 import IconMapPin from '@lychen/vue-icons/IconMapPin.vue';
@@ -159,7 +159,9 @@ const {
 });
 
 const isNotFound = computed(() => isNotFoundError(error.value));
-const requesterName = computed(() => fullName(request.value?.requester));
+const requesterName = computed(() =>
+  fullName(request.value?.requesterFirstName, request.value?.requesterLastName),
+);
 
 // Opened from a shared link, there is no previous screen to go back to.
 function goBack() {

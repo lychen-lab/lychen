@@ -76,7 +76,7 @@ class LandTaskTest extends AbstractApiTestCase
             ->assertJsonMatches('state', $landTask->getState())
             ->use(function (Json $json) {
                 $json->assertThat('createdAt', fn (Json $json) => $json->isNotNull());
-                $json->assertThat('updatedAt', fn (Json $json) => $json->isNull());
+                $json->assertThat('updatedAt', fn (Json $json) => $json->isNotNull());
             });
 
         // Member with permissions
@@ -92,7 +92,7 @@ class LandTaskTest extends AbstractApiTestCase
             ->assertJsonMatches('state', $landTask->getState())
             ->use(function (Json $json) {
                 $json->assertThat('createdAt', fn (Json $json) => $json->isNotNull());
-                $json->assertThat('updatedAt', fn (Json $json) => $json->isNull());
+                $json->assertThat('updatedAt', fn (Json $json) => $json->isNotNull());
             });
     }
 

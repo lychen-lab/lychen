@@ -43,8 +43,8 @@
               #actions
             >
               <DialogTeraLandTaskCreate
-                v-if="landId"
-                :land-id="landId"
+                v-if="landUuid"
+                :land-uuid="landUuid"
               >
                 <Button
                   variant="ghost"
@@ -57,7 +57,7 @@
             <template v-if="landTasks">
               <KanbanItem
                 v-for="landTask in landTasks.member"
-                :key="landTask.id"
+                :key="landTask.uuid"
                 :state="state"
               >
                 <CardTeraLandTask
@@ -91,9 +91,9 @@
 
 <script lang="ts" setup>
 import { INJECTION_KEY_LAND } from '@/layouts/land-layout';
-import CardTeraLandTask from '@lychen/vue-tera/components/land-task/card/CardTeraLandTask.vue';
-import { useGetLandTask } from '@lychen/vue-tera-api/endpoint/land-task/get-land-task';
-import { useGetLandTasks } from '@lychen/vue-tera-api/endpoint/land-task/get-land-tasks';
+import CardTeraLandTask from '@lychen/vue-business-tera-core/land-task/components/card/CardTeraLandTask.vue';
+import { useGetLandTask } from '@lychen/vue-business-tera-api/endpoints/land-task/get-land-task';
+import { useGetLandTasks } from '@lychen/vue-business-tera-api/endpoints/land-task/get-land-tasks';
 import Button from '@lychen/vue-components-core/button/Button.vue';
 import Kanban from '@lychen/vue-components-extra/kanban/Kanban.vue';
 import KanbanColumn from '@lychen/vue-components-extra/kanban/KanbanColumn.vue';
@@ -101,19 +101,15 @@ import { computed, inject, watch, ref, provide, onMounted } from 'vue';
 import KanbanItem from '@lychen/vue-components-extra/kanban/KanbanItem.vue';
 import { Tabs, TabsList, TabsTrigger } from '@lychen/vue-components-core/tabs';
 import TabsContent from '@lychen/vue-components-core/tabs/TabsContent.vue';
-import DataTableTeraLandTask from '@lychen/vue-tera/components/land-task/data-table/DataTableTeraLandTask.vue';
-import BadgeTeraLandTaskState from '@lychen/vue-tera/components/land-task/badges/state/BadgeTeraLandTaskState.vue';
-import DialogTeraLandTaskUpdate from '@lychen/vue-tera/components/land-task/dialogs/update/DialogTeraLandTaskUpdate.vue';
-import DialogTeraLandTaskCreate from '@lychen/vue-tera/components/land-task/dialogs/create/DialogTeraLandTaskCreate.vue';
-import {
-  LAND_TASK_STATE,
-  type LandTask,
-} from '@lychen/typescript-front-model-business/land/LandTask';
-import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
+import DataTableTeraLandTask from '@lychen/vue-business-tera-core/land-task/components/data-table/DataTableTeraLandTask.vue';
+import BadgeTeraLandTaskState from '@lychen/vue-business-tera-core/land-task/components/badges/state/BadgeTeraLandTaskState.vue';
+import DialogTeraLandTaskUpdate from '@lychen/vue-business-tera-core/land-task/components/dialogs/update/DialogTeraLandTaskUpdate.vue';
+import DialogTeraLandTaskCreate from '@lychen/vue-business-tera-core/land-task/components/dialogs/create/DialogTeraLandTaskCreate.vue';
+import { LAND_TASK_STATE } from '@lychen/vue-business-tera-core/land-task/immutable/landTaskState';
 import SectionDevelopmentInProgress from '@lychen/vue-components-app/section-development-in-progress/SectionDevelopmentInProgress.vue';
 import { whenever } from '@vueuse/core';
 import { useRoute } from 'vue-router';
-import { INJECTKEY_DIALOG_LAND_TASK_UPDATE_LAND } from '@lychen/vue-tera/components/land-task/dialogs/update';
+import { INJECTKEY_DIALOG_LAND_TASK_UPDATE_LAND } from '@lychen/vue-business-tera-core/land-task/components/dialogs/update';
 import IconPlus from '@lychen/vue-icons/IconPlus.vue';
 import IconKanban from '@lychen/vue-icons/IconKanban.vue';
 import IconList from '@lychen/vue-icons/IconList.vue';
@@ -121,12 +117,12 @@ import IconList from '@lychen/vue-icons/IconList.vue';
 const land = inject(INJECTION_KEY_LAND);
 provide(INJECTKEY_DIALOG_LAND_TASK_UPDATE_LAND, land);
 
-const landId = computed(() => land?.value?.id);
+const landUuid = computed(() => land?.value?.uuid);
 
 // One list per state, in the order of the workflow.
 const lists = Object.values(LAND_TASK_STATE).map((state) => {
   const { data } = useGetLandTasks(() =>
-    landId.value ? { land: landId.value, state, 'order[dueDate]': 'asc' } : undefined,
+    landUuid.value ? { land: landUuid.value, state, 'order[dueDate]': 'asc' } : undefined,
   );
   return { state, data };
 });
@@ -136,14 +132,20 @@ const landTasksByState = computed(() =>
 
 const isDialogForTaskVisible = ref(false);
 
-const currentLandTask = ref<WithRequired<LandTask, 'id' | 'title'>>();
+interface OpenedLandTask {
+  uuid: string;
+  title?: string | null;
+  createdAt?: string | null;
+}
 
-function openDialog(landTask: WithRequired<LandTask, 'id' | 'title'>) {
+const currentLandTask = ref<OpenedLandTask>();
+
+function openDialog(landTask: OpenedLandTask) {
   currentLandTask.value = landTask;
   isDialogForTaskVisible.value = true;
 }
 
-// A link to a task opens it, once: the dialog writes the id of each task it shows in the URL too.
+// A link to a task opens it, once: the dialog writes the uuid of each task it shows in the URL too.
 const { taskId } = useRoute().query;
 const { data: linkedLandTask } = useGetLandTask(typeof taskId === 'string' ? taskId : undefined);
 

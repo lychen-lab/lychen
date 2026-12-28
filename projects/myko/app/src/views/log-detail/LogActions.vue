@@ -72,7 +72,7 @@
             class="flex-1"
             :label="t('confirm_retire')"
             :loading="submitting"
-            @click="retire.mutate(log.id, { onSuccess: () => done(t('retired')) })"
+            @click="retire.mutate(log.uuid, { onSuccess: () => done(t('retired')) })"
           />
         </div>
       </template>
@@ -83,11 +83,6 @@
 <script lang="ts" setup>
 import { computed, ref } from 'vue';
 
-import type { HarvestInput } from '@lychen/typescript-front-model-business/mushroom/Harvest';
-import type { InoculationInput } from '@lychen/typescript-front-model-business/mushroom/Inoculation';
-import type { JournalEntryInput } from '@lychen/typescript-front-model-business/mushroom/JournalEntry';
-import type { MushroomLog } from '@lychen/typescript-front-model-business/mushroom/MushroomLog';
-import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 import { Button } from '@lychen/vue-components-core/button';
 import {
   Sheet,
@@ -98,15 +93,24 @@ import {
 } from '@lychen/vue-components-core/sheet';
 import { toast } from '@lychen/vue-components-core/toast/use-toast';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import MushroomLogHarvestForm from '@lychen/vue-myko/components/mushroom-log-harvest-form/MushroomLogHarvestForm.vue';
-import MushroomLogInoculationForm from '@lychen/vue-myko/components/mushroom-log-inoculation-form/MushroomLogInoculationForm.vue';
-import MushroomLogJournalEntryForm from '@lychen/vue-myko/components/mushroom-log-journal-entry-form/MushroomLogJournalEntryForm.vue';
-import { useCreateHarvest } from '@lychen/vue-myko-api/endpoint/harvest/create-harvest';
-import { useCreateInoculation } from '@lychen/vue-myko-api/endpoint/inoculation/create-inoculation';
-import { useCreateJournalEntry } from '@lychen/vue-myko-api/endpoint/journal-entry/create-journal-entry';
-import { useRetireMushroomLog } from '@lychen/vue-myko-api/endpoint/mushroom-log/retire-mushroom-log';
-import { useStartFruitingMushroomLog } from '@lychen/vue-myko-api/endpoint/mushroom-log/start-fruiting-mushroom-log';
-import { useGetStrains } from '@lychen/vue-myko-api/endpoint/strain/get-strains';
+import MushroomLogHarvestForm from '@lychen/vue-business-myko-core/harvest/forms/MushroomLogHarvestForm.vue';
+import MushroomLogInoculationForm from '@lychen/vue-business-myko-core/inoculation/forms/MushroomLogInoculationForm.vue';
+import MushroomLogJournalEntryForm from '@lychen/vue-business-myko-core/journal-entry/forms/MushroomLogJournalEntryForm.vue';
+import {
+  useCreateHarvest,
+  type CreateHarvestVariables,
+} from '@lychen/vue-business-myko-api/endpoints/harvest/create-harvest';
+import {
+  useCreateInoculation,
+  type CreateInoculationVariables,
+} from '@lychen/vue-business-myko-api/endpoints/inoculation/create-inoculation';
+import {
+  useCreateJournalEntry,
+  type CreateJournalEntryVariables,
+} from '@lychen/vue-business-myko-api/endpoints/journal-entry/create-journal-entry';
+import { useRetireMushroomLog } from '@lychen/vue-business-myko-api/endpoints/mushroom-log/retire-mushroom-log';
+import { useStartFruitingMushroomLog } from '@lychen/vue-business-myko-api/endpoints/mushroom-log/start-fruiting-mushroom-log';
+import { useGetStrains } from '@lychen/vue-business-myko-api/endpoints/strain/get-strains';
 
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
 import { LOG_ACTION, logActionsFor, type LogAction } from './logActions';
@@ -116,7 +120,9 @@ import { LOG_ACTION, logActionsFor, type LogAction } from './logActions';
  * that rises from the bottom, "elle fructifie" is one tap. The log's page, its totals and its
  * timeline update by themselves, as every endpoint refetches what it changes.
  */
-const props = defineProps<{ log: WithRequired<MushroomLog, 'id' | 'label'> }>();
+const props = defineProps<{
+  log: { uuid: string; label?: string | null; state?: string | null };
+}>();
 
 const { t } = useI18nExtended({ messages: MESSAGES, rootKey: TRANSLATION_KEY, prefixed: true });
 
@@ -148,7 +154,7 @@ const errorMessage = computed(() => (current.value?.isError.value ? t('save_erro
 
 function choose(action: LogAction) {
   if (action === LOG_ACTION.StartFruiting) {
-    startFruiting.mutate(props.log.id, {
+    startFruiting.mutate(props.log.uuid, {
       onSuccess: () => toast({ title: t('started_fruiting'), variant: 'positive' }),
     });
     return;
@@ -168,23 +174,23 @@ function done(message: string) {
   toast({ title: message, variant: 'positive' });
 }
 
-function saveJournalEntry(input: JournalEntryInput) {
+function saveJournalEntry(input: CreateJournalEntryVariables['input']) {
   journalEntry.mutate(
-    { mushroomLogId: props.log.id, input },
+    { mushroomLog: props.log.uuid, input },
     { onSuccess: () => done(t('journal_saved')) },
   );
 }
 
-function saveHarvest(input: HarvestInput) {
+function saveHarvest(input: CreateHarvestVariables['input']) {
   harvest.mutate(
-    { mushroomLogId: props.log.id, input },
+    { mushroomLog: props.log.uuid, input },
     { onSuccess: () => done(t('harvest_saved')) },
   );
 }
 
-function saveInoculation(input: InoculationInput) {
+function saveInoculation(input: CreateInoculationVariables['input']) {
   inoculation.mutate(
-    { mushroomLogId: props.log.id, input },
+    { mushroomLog: props.log.uuid, input },
     { onSuccess: () => done(t('inoculation_saved')) },
   );
 }

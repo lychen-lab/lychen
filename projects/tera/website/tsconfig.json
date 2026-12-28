@@ -33,7 +33,7 @@
       "path": "../../../libs/vue/layouts"
     },
     {
-      "path": "../../../libs/vue/tera"
+      "path": "../../../libs/vue/business/tera/core"
     },
     {
       "path": "../../../libs/vue/unhead"

@@ -34,7 +34,7 @@ readonly class FloraPlantClient
     public function find(string $uuid): ?Plant
     {
         try {
-            $plant = $this->flora->apiPlantsUlidGet($uuid);
+            $plant = $this->flora->apiPlantsUuidGet($uuid);
         } catch (NotFoundException) {
             return null;
         } catch (ApiException|HttpClientException|SerializerException|JaneExceptionInterface|InvalidDateException|\TypeError $e) { // @phpstan-ignore catch.neverThrown, catch.neverThrown

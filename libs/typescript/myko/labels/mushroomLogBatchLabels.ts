@@ -11,7 +11,7 @@ export const MUSHROOM_LOG_BATCH_NUMBERING_BOUNDS = {
 } as const;
 
 /** The part of a batch that makes its labels. */
-interface MushroomLogBatchNumbering {
+export interface MushroomLogBatchNumbering {
   prefix: string;
   startNumber: number;
   count: number;

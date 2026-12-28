@@ -8,7 +8,7 @@ export interface ApiClientsConfiguration {
 }
 
 /**
- * What the app gives the clients of every API front lib (libs/vue/<api>-api), once, in its
+ * What the app gives the clients of every API front lib (libs/vue/business/<api>/api), once, in its
  * main.ts before it mounts:
  *
  *   configureApiClients({ bearerToken: auth.getAccessToken });

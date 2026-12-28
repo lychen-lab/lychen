@@ -4,11 +4,10 @@
     "projects/myko/**",
     "libs/assets/myko/**",
     "libs/php/myko-api-sdk/**",
-    "libs/typescript/front-model-business/mushroom/**",
     "libs/typescript/myko/**",
     "libs/typescript/myko-api-sdk/**",
-    "libs/vue/myko/**",
-    "libs/vue/myko-api/**",
+    "libs/vue/business/myko/core/**",
+    "libs/vue/business/myko/api/**",
     "docs/myko/**",
     "yarn.lock"
   ],

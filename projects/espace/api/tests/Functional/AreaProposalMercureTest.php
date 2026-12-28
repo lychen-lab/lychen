@@ -9,16 +9,40 @@ use App\Security\Role;
 use App\Workflow\AreaProposal\AreaProposalWorkflow;
 use Doctrine\ORM\EntityManagerInterface;
 use Lychen\Test\AbstractApiTestCase;
+use PHPUnit\Framework\Attributes\TestWith;
 use Symfony\Component\Mercure\Update;
 
 class AreaProposalMercureTest extends AbstractApiTestCase
 {
-    public function testCreatedProposalIsPublishedAsGetReturnsIt(): void
+    public function testPublishedProposalIsPushedAsGetReturnsIt(): void
     {
-        $person = PersonFactory::createOne();
+        $proposal = AreaProposalFactory::createOne(['place' => AreaProposalWorkflow::PLACE_VERIFICATION]);
+        $iri = '/api/area_proposals/'.$proposal->getUuid();
+        self::getMercureHub()->reset();
 
+        $this->browser()
+            ->actingAs(PersonFactory::createOne(['roles' => [Role::MODERATOR]]))
+            ->patch($iri.'/publish')
+            ->assertStatus(200);
+
+        $update = self::assertPublishedOnce($iri);
+
+        // The app applies this payload in place of a refetch, so it has to be the proposal
+        // exactly as GET returns it, to anyone: the reader here is neither its proposer nor a
+        // moderator.
+        $reader = PersonFactory::createOne();
+        $item = $this->browser()->actingAs($reader)->get($iri)->assertStatus(200)->json()->decoded();
+        self::assertSame($item, self::payload($update));
+        // In the lists too, which give the same fields.
+        $list = $this->browser()->actingAs($reader)->get('/api/area_proposals')->assertStatus(200)->json()->decoded();
+        self::assertSame(array_diff_key($item, ['@context' => true]), $list['member'][0]);
+        self::assertSame(AreaProposalWorkflow::PLACE_PUBLISHED, $item['place']);
+    }
+
+    public function testCreatedDraftIsPushedAsItsIriAlone(): void
+    {
         $iri = $this->browser()
-            ->actingAs($person)
+            ->actingAs(PersonFactory::createOne())
             ->post('/api/area_proposals', ['json' => [
                 'title' => 'Jardin partagé de la Croix-Rousse',
                 'description' => 'Parcelles, composteur et outils sur place.',
@@ -30,64 +54,32 @@ class AreaProposalMercureTest extends AbstractApiTestCase
             ->assertStatus(201)
             ->json()->decoded()['@id'];
 
-        $update = self::assertPublishedOnce($iri);
-
-        // The app applies this payload in place of a refetch, so it has to be the proposal
-        // exactly as GET returns it. A fresh browser, because the firewall is stateless and
-        // the login above only held for the POST, but still the proposer: a draft proposal
-        // is only visible to its own.
-        $item = $this->browser()->actingAs($person)->get($iri)->assertStatus(200)->json()->decoded();
-        self::assertSame($item, json_decode($update->getData(), true, flags: \JSON_THROW_ON_ERROR));
+        self::assertSame(['@id' => $iri], self::payload(self::assertPublishedOnce($iri)));
     }
 
-    public function testUpdatedProposalIsPublishedWithItsNewState(): void
+    /**
+     * Every signed-in user may subscribe to the proposals' topics, but GET hides these from
+     * them: what the hub delivers must not say more.
+     */
+    #[TestWith([AreaProposalWorkflow::PLACE_DRAFT, 'submit'])]
+    #[TestWith([AreaProposalWorkflow::PLACE_VERIFICATION, 'reject'])]
+    #[TestWith([AreaProposalWorkflow::PLACE_PUBLISHED, 'archive'])]
+    public function testProposalThatIsNotPublishedIsPushedAsItsIriAlone(string $place, string $transition): void
     {
-        $proposal = self::createProposal();
-        $iri = '/api/area_proposals/'.$proposal->getUuid();
-        // Writes only reach the proposer's own proposals.
-        $browser = $this->browser()->actingAs($proposal->getProposer());
-        self::getMercureHub()->reset();
-
-        $browser->patch($iri, ['json' => ['title' => 'Verger familial']])->assertStatus(200);
-
-        $update = self::assertPublishedOnce($iri);
-        self::assertSame('Verger familial', json_decode($update->getData(), true, flags: \JSON_THROW_ON_ERROR)['title']);
-    }
-
-    public function testTransitionIsPublishedWithTheNewPlace(): void
-    {
-        $proposal = AreaProposalFactory::createOne(['place' => AreaProposalWorkflow::PLACE_DRAFT]);
+        $proposal = AreaProposalFactory::createOne(['place' => $place]);
         $iri = '/api/area_proposals/'.$proposal->getUuid();
         self::getMercureHub()->reset();
 
-        $this->browser()->actingAs($proposal->getProposer())->patch($iri.'/submit')->assertStatus(200);
-
-        $update = self::assertPublishedOnce($iri);
-        self::assertSame(AreaProposalWorkflow::PLACE_VERIFICATION, json_decode($update->getData(), true, flags: \JSON_THROW_ON_ERROR)['place']);
-    }
-
-    public function testRejectionIsPublishedWithoutItsReason(): void
-    {
-        $proposal = AreaProposalFactory::createOne(['place' => AreaProposalWorkflow::PLACE_VERIFICATION]);
-        $iri = '/api/area_proposals/'.$proposal->getUuid();
-        self::getMercureHub()->reset();
-
+        $isModeration = 'reject' === $transition;
         $this->browser()
-            ->actingAs(PersonFactory::createOne(['roles' => [Role::MODERATOR]]))
-            ->patch($iri.'/reject', ['json' => ['rejectionReason' => 'Annonce incomplète.']])
-            ->assertStatus(200)
-            ->assertJsonMatches('rejectionReason', 'Annonce incomplète.');
+            ->actingAs($isModeration ? PersonFactory::createOne(['roles' => [Role::MODERATOR]]) : $proposal->getProposer())
+            ->patch($iri.'/'.$transition, $isModeration ? ['json' => ['rejectionReason' => 'Annonce incomplète.']] : [])
+            ->assertStatus(200);
 
-        // Every signed-in user may subscribe to the proposals' topics, and the reason is
-        // for the proposer alone.
-        $update = self::assertPublishedOnce($iri);
-        $published = json_decode($update->getData(), true, flags: \JSON_THROW_ON_ERROR);
-        self::assertSame(AreaProposalWorkflow::PLACE_DRAFT, $published['place']);
-        self::assertArrayNotHasKey('rejectionReason', $published);
-        self::assertStringNotContainsString('Annonce incomplète.', $update->getData());
+        self::assertSame(['@id' => $iri], self::payload(self::assertPublishedOnce($iri)));
     }
 
-    public function testRemovedProposalIsPublishedAsItsIriAlone(): void
+    public function testRemovedProposalIsPushedAsItsIriAlone(): void
     {
         $proposal = self::createProposal();
         $iri = '/api/area_proposals/'.$proposal->getUuid();
@@ -98,7 +90,7 @@ class AreaProposalMercureTest extends AbstractApiTestCase
         $entityManager->flush();
 
         $update = self::assertPublishedOnce($iri);
-        self::assertSame(['@id' => $iri], json_decode($update->getData(), true, flags: \JSON_THROW_ON_ERROR));
+        self::assertSame(['@id' => $iri], self::payload($update));
     }
 
     public function testChangeMadeOutsideTheApiIsPublishedToTheSameTopic(): void
@@ -122,6 +114,14 @@ class AreaProposalMercureTest extends AbstractApiTestCase
         self::assertTrue($updates[0]->isPrivate(), 'Area proposals must only reach authorised subscribers.');
 
         return $updates[0];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private static function payload(Update $update): array
+    {
+        return json_decode($update->getData(), true, flags: \JSON_THROW_ON_ERROR);
     }
 
     private static function createProposal(): AreaProposal

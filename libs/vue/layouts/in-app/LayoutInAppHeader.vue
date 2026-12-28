@@ -3,7 +3,7 @@
     :class="
       cn(
         'layout-in-app-header',
-        'flex flex-row justify-between items-center gap-2 p-3',
+        'flex flex-row items-center justify-between gap-2 p-3',
         props.class,
       )
     "

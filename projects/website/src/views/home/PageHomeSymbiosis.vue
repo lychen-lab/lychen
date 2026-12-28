@@ -27,7 +27,7 @@
           :class="{ 'symbiosis-revealed': revealed }"
         >
           <span
-            class="text-primary dark:text-primary text-xs font-bold tracking-[0.2em] uppercase"
+            class="text-xs font-bold tracking-[0.2em] text-primary uppercase dark:text-primary"
             >{{ t('symbiosis.kicker') }}</span
           >
           <Title
@@ -35,7 +35,7 @@
             class="font-lexend text-4xl font-extrabold tracking-tight md:text-5xl lg:text-6xl"
             >{{ t('symbiosis.title.prepend')
             }}<span
-              class="from-primary bg-gradient-to-r via-[oklch(0.65_0.1_150)] to-[oklch(0.55_0.12_180)] bg-clip-text text-transparent"
+              class="bg-linear-to-r from-primary via-[oklch(0.65_0.1_150)] to-[oklch(0.55_0.12_180)] bg-clip-text text-transparent"
               >{{ t('symbiosis.title.key_word') }}</span
             >{{ t('symbiosis.title.append') }}</Title
           >
@@ -48,7 +48,7 @@
             <li
               v-for="actor in ACTORS"
               :key="actor.key"
-              class="border-on-surface/10 bg-surface-container-low flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold"
+              class="flex items-center gap-2 rounded-full border border-on-surface/10 bg-surface-container-low px-3 py-1.5 text-xs font-semibold"
             >
               <span
                 class="size-1.5 rounded-full"
@@ -65,7 +65,7 @@
           <figure
             v-for="(card, index) in CARDS"
             :key="card.key"
-            class="symbiosis-card ring-on-surface/10 group relative overflow-hidden rounded-2xl shadow-xl ring-1 lg:absolute lg:rounded-3xl"
+            class="symbiosis-card group relative overflow-hidden rounded-2xl shadow-xl ring-1 ring-on-surface/10 lg:absolute lg:rounded-3xl"
             :class="[card.positionClass, { 'symbiosis-revealed': revealed }]"
             :style="{
               '--depth': card.depth,
@@ -82,7 +82,7 @@
               :class="card.imageClass"
             />
             <figcaption
-              class="bg-surface/85 text-on-surface absolute bottom-2.5 left-2.5 flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold backdrop-blur-md lg:bottom-3 lg:left-3 lg:text-xs"
+              class="absolute bottom-2.5 left-2.5 flex items-center gap-1.5 rounded-full bg-surface/85 px-3 py-1 text-[11px] font-bold text-on-surface backdrop-blur-md lg:bottom-3 lg:left-3 lg:text-xs"
             >
               <span
                 class="size-1.5 rounded-full"

@@ -40,19 +40,15 @@ class PlantPartJsonld implements AdditionalPropertiesInterface
      */
     public \DateTime $createdAt;
     /**
-     * @var \DateTime|null
+     * @var \DateTime
      */
-    public ?\DateTime $updatedAt;
-    /**
-     * @var int
-     */
-    public int $id2;
+    public \DateTime $updatedAt;
     /**
      * @var string
      */
-    public string $ulid;
+    public string $uuid;
     public function definedProperties(): array
     {
-        return ['context' => '@context', 'id' => '@id', 'type' => '@type', 'plant' => 'plant', 'part' => 'part', 'consumable' => 'consumable', 'consumptionMethods' => 'consumptionMethods', 'createdAt' => 'createdAt', 'updatedAt' => 'updatedAt', 'id2' => 'id', 'ulid' => 'ulid'];
+        return ['context' => '@context', 'id' => '@id', 'type' => '@type', 'plant' => 'plant', 'part' => 'part', 'consumable' => 'consumable', 'consumptionMethods' => 'consumptionMethods', 'createdAt' => 'createdAt', 'updatedAt' => 'updatedAt', 'uuid' => 'uuid'];
     }
 }

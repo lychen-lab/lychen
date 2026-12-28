@@ -3,6 +3,7 @@ dependsOn:
   - typescript-applications
   - vite-ssg
   - vue-applications
+  - vue-business-tera-core
   - vue-color-scheme
   - vue-components-core
   - vue-components-extra
@@ -10,7 +11,6 @@ dependsOn:
   - vue-i18n
   - vue-icons
   - vue-layouts
-  - vue-tera
   - vue-unhead
 id: tera-website
 language: typescript

@@ -1,6 +1,6 @@
 # CLAUDE.md — espace.lychen
 
-This file complements the monorepo root `CLAUDE.md`. It applies to all work in `projects/espace/` (`api`, `app`, `website`). Its libraries: `libs/vue/espace` (domain components), `libs/vue/espace-api` (endpoint composables), `libs/typescript/espace` (constants), and the generated SDKs `libs/typescript/espace-api-sdk` and `libs/php/espace-api-sdk`.
+This file complements the monorepo root `CLAUDE.md`. It applies to all work in `projects/espace/` (`api`, `app`, `website`). Its libraries: `libs/vue/business/espace/core` (domain components), `libs/vue/business/espace/api` (endpoint composables), `libs/typescript/espace` (constants), and the generated SDKs `libs/typescript/espace-api-sdk` and `libs/php/espace-api-sdk`.
 
 ## Required reading before implementation
 

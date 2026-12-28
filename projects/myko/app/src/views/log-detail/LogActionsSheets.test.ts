@@ -11,7 +11,7 @@ import {
   flushPromises,
   mountComponent,
   submitForm,
-} from '@lychen/vue-myko/testing/dom';
+} from '@lychen/vue-business-myko-core/testing/dom';
 
 import LogActions from './LogActions.vue';
 
@@ -40,23 +40,23 @@ const endpoints = await vi.hoisted(async () => {
     startFruiting: mutation(),
   };
 });
-vi.mock('@lychen/vue-myko-api/endpoint/journal-entry/create-journal-entry', () => ({
+vi.mock('@lychen/vue-business-myko-api/endpoints/journal-entry/create-journal-entry', () => ({
   useCreateJournalEntry: () => endpoints.journalEntry,
 }));
-vi.mock('@lychen/vue-myko-api/endpoint/harvest/create-harvest', () => ({
+vi.mock('@lychen/vue-business-myko-api/endpoints/harvest/create-harvest', () => ({
   useCreateHarvest: () => endpoints.harvest,
 }));
-vi.mock('@lychen/vue-myko-api/endpoint/inoculation/create-inoculation', () => ({
+vi.mock('@lychen/vue-business-myko-api/endpoints/inoculation/create-inoculation', () => ({
   useCreateInoculation: () => endpoints.inoculation,
 }));
-vi.mock('@lychen/vue-myko-api/endpoint/mushroom-log/retire-mushroom-log', () => ({
+vi.mock('@lychen/vue-business-myko-api/endpoints/mushroom-log/retire-mushroom-log', () => ({
   useRetireMushroomLog: () => endpoints.retire,
 }));
-vi.mock('@lychen/vue-myko-api/endpoint/mushroom-log/start-fruiting-mushroom-log', () => ({
+vi.mock('@lychen/vue-business-myko-api/endpoints/mushroom-log/start-fruiting-mushroom-log', () => ({
   useStartFruitingMushroomLog: () => endpoints.startFruiting,
 }));
-vi.mock('@lychen/vue-myko-api/endpoint/strain/get-strains', () => ({
-  useGetStrains: () => ({ data: { value: { member: [{ id: 'strain-1', name: 'M3782' }] } } }),
+vi.mock('@lychen/vue-business-myko-api/endpoints/strain/get-strains', () => ({
+  useGetStrains: () => ({ data: { value: { member: [{ uuid: 'strain-1', name: 'M3782' }] } } }),
 }));
 const toast = vi.hoisted(() => vi.fn());
 vi.mock('@lychen/vue-components-core/toast/use-toast', () => ({ toast }));
@@ -72,7 +72,7 @@ beforeEach(() => {
 afterEach(() => mounted?.unmount());
 
 function renderActions(state: 'prepared' | 'incubating' | 'fruiting' | 'retired') {
-  mounted = mountComponent(LogActions, { log: { id: 'log-1', label: 'B-012', state } });
+  mounted = mountComponent(LogActions, { log: { uuid: 'log-1', label: 'B-012', state } });
 }
 
 function buttonLabels() {
@@ -115,7 +115,7 @@ describe('LogActions', () => {
     await submitForm(document.body);
 
     const [variables, options] = endpoints.harvest.mutate.mock.calls[0] ?? [];
-    expect(variables).toMatchObject({ mushroomLogId: 'log-1', input: { weightGrams: 350 } });
+    expect(variables).toMatchObject({ mushroomLog: 'log-1', input: { weightGrams: 350 } });
 
     options?.onSuccess();
     await flushPromises();
@@ -143,7 +143,7 @@ describe('LogActions', () => {
     await submitForm(document.body);
 
     expect(endpoints.journalEntry.mutate).toHaveBeenCalledWith(
-      { mushroomLogId: 'log-1', input: expect.objectContaining({ kind: 'soaking' }) },
+      { mushroomLog: 'log-1', input: expect.objectContaining({ kind: 'soaking' }) },
       expect.any(Object),
     );
   });
@@ -156,7 +156,7 @@ describe('LogActions', () => {
     await submitForm(document.body);
 
     expect(endpoints.inoculation.mutate).toHaveBeenCalledWith(
-      { mushroomLogId: 'log-1', input: expect.objectContaining({ strain: { id: 'strain-1' } }) },
+      { mushroomLog: 'log-1', input: expect.objectContaining({ strain: 'strain-1' }) },
       expect.any(Object),
     );
   });

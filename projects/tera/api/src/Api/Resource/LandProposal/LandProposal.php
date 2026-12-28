@@ -21,7 +21,6 @@ use App\Constant\LandInteractionMode;
 use App\Constant\LandSharingCondition;
 use App\Constant\Orientation;
 use App\Constant\SoilType;
-use App\Constant\UuidRequirement;
 use App\Entity\LandProposal as LandProposalEntity;
 use App\Filter\JsonbContainsFilter;
 use App\Filter\LandFilter;
@@ -34,6 +33,7 @@ use Lychen\Api\Trait\UpdatedAtProperty;
 use Lychen\Api\Trait\UuidIdentifierProperty;
 use Lychen\Api\Transform\RelationToUuid;
 use Symfony\Component\ObjectMapper\Attribute\Map;
+use Symfony\Component\Routing\Requirement\Requirement;
 use Symfony\Component\Uid\Uuid;
 
 /**
@@ -48,7 +48,7 @@ use Symfony\Component\Uid\Uuid;
 )]
 // The requirement keeps /land_proposals/public off this route.
 #[Get(
-    requirements: ['uuid' => UuidRequirement::PATTERN],
+    requirements: ['uuid' => Requirement::UUID_V7],
     security: "is_granted('".LandProposalVoter::GET."', ".Subject::ENTITY.')',
 )]
 #[GetCollection(

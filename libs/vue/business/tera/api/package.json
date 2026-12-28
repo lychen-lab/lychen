@@ -1,0 +1,15 @@
+{
+  "name": "@lychen/vue-business-tera-api",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./endpoints/*": "./endpoints/*/index.ts"
+  },
+  "dependencies": {
+    "@lychen/typescript-api-client": "workspace:*",
+    "@lychen/typescript-tera-api-sdk": "workspace:*",
+    "@lychen/vue-api-query": "workspace:*",
+    "@tanstack/vue-query": "catalog:",
+    "vue": "catalog:"
+  }
+}

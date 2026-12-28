@@ -1,4 +1,4 @@
-import { MUSHROOM_LOG_STATE } from '@lychen/typescript-front-model-business/mushroom/MushroomLog';
+import { MUSHROOM_LOG_STATE } from '@lychen/vue-business-myko-core/mushroom-log/immutable/mushroomLogState';
 import { describe, expect, it } from 'vitest';
 import { BULK_ACTION, bulkTargets } from './bulkTargets';
 

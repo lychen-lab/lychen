@@ -1,7 +1,7 @@
 <template>
   <Container class="relative flex flex-col justify-start gap-8 xl:flex-row xl:items-center">
     <div
-      class="bg-tertiary-container text-on-tertiary-container flex flex-col gap-6 rounded-3xl p-8 xl:w-1/2"
+      class="flex flex-col gap-6 rounded-3xl bg-tertiary-container p-8 text-on-tertiary-container xl:w-1/2"
     >
       <Title
         variant="h2"

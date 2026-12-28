@@ -67,9 +67,9 @@ services:
     networks: &dev-networks
       # `default` is kept explicitly: naming any network opts a service out
       # of the implicit one, which would cut the API off from its own
-      # database and redis. Only the PHP processes (`api`, and the `worker`
-      # and `outbox-relay` below) join the shared network — database and
-      # redis keep private, non-colliding names on the stack's own.
+      # database. Only the PHP processes (`api`, and the `worker`
+      # and `outbox-relay` below) join the shared network — the database
+      # keeps a private, non-colliding name on the stack's own.
       - default
       - lychen-network
 

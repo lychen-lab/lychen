@@ -3,16 +3,15 @@ dependsOn:
   - css-core
   - docker-frontend
   - typescript-api-client
-  - typescript-api-mapping
-  - typescript-front-model-business
   - typescript-myko
+  - typescript-utils
   - vite-pwa
+  - vue-business-myko-api
+  - vue-business-myko-core
   - vue-color-scheme
   - vue-components-core
   - vue-i18n
   - vue-icons
-  - vue-myko
-  - vue-myko-api
   - vue-zitadel
 id: myko-app
 language: typescript

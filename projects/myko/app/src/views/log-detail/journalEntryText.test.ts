@@ -1,13 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import type { MushroomLogState } from '@lychen/typescript-front-model-business/mushroom/MushroomLog';
-
 import { journalEntryText } from './journalEntryText';
 
 const labels: Record<string, string> = { prepared: 'Préparée', incubating: 'En incubation' };
 
-function stateLabel(state?: MushroomLogState): string {
-  return (state && labels[state]) || '';
+function stateLabel(state: string): string {
+  return labels[state] ?? '';
 }
 
 describe('journalEntryText', () => {

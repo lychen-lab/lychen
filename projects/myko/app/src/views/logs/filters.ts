@@ -1,6 +1,6 @@
 import type { LocationQuery } from 'vue-router';
 
-import type { MushroomLogFilters } from '@lychen/vue-myko-api/endpoint/mushroom-log/get-mushroom-logs';
+import type { MushroomLogFilters } from '@lychen/vue-business-myko-api/endpoints/mushroom-log/get-mushroom-logs';
 
 /**
  * What narrows the list of logs, named as the API names its filters (`GET /api/mushroom_logs`),

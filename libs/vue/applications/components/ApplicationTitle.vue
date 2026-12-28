@@ -1,7 +1,7 @@
 <template>
   <span
     :class="
-      cn('text-lg font-black font-lexend leading-none tracking-wide antialiased', props.class)
+      cn('font-lexend text-lg leading-none font-black tracking-wide antialiased', props.class)
     "
   >
     {{ value }}

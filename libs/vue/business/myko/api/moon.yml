@@ -1,0 +1,14 @@
+dependsOn:
+  - typescript-api-client
+  - typescript-myko
+  - typescript-myko-api-sdk
+  - vue-api-query
+id: vue-business-myko-api
+language: typescript
+layer: library
+project:
+  description: "The front's only access to myko-api: one Tanstack Query composable per endpoint"
+# Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
+stack: frontend
+tags:
+  - api-front

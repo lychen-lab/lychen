@@ -1,0 +1,14 @@
+dependsOn:
+  - typescript-myko
+  - typescript-utils
+  - vue-components-core
+  - vue-i18n
+id: vue-business-myko-core
+language: typescript
+layer: library
+project:
+  description: Myko's domain components (forms, QR codes, label sheets) and the labels of its codes
+# Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
+stack: frontend
+tags:
+  - domain

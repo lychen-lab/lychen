@@ -16,7 +16,7 @@
       >
       <div class="flex flex-col gap-8 md:flex-row">
         <div
-          class="from-primary to-primary/60 shadow-primary/50 dark:shadow-primary-container/50 text-on-primary outline-primary-container/90 flex flex-col items-center justify-center gap-4 rounded-2xl bg-gradient-to-tr p-8 shadow-2xl outline-1 outline-offset-4 md:basis-1/3"
+          class="flex flex-col items-center justify-center gap-4 rounded-2xl bg-linear-to-tr from-primary to-primary/60 p-8 text-on-primary shadow-2xl shadow-primary/50 outline-1 outline-offset-4 outline-primary-container/90 md:basis-1/3 dark:shadow-primary-container/50"
         >
           <Title variant="h4">{{ t('engage.ecosystem.title') }}</Title>
           <p>
@@ -24,7 +24,7 @@
           </p>
         </div>
         <div
-          class="bg-surface-container-high outline-surface-container-high/50 flex flex-col items-center justify-center gap-4 rounded-2xl p-8 outline-1 outline-offset-4 md:basis-1/3"
+          class="flex flex-col items-center justify-center gap-4 rounded-2xl bg-surface-container-high p-8 outline-1 outline-offset-4 outline-surface-container-high/50 md:basis-1/3"
         >
           <Title variant="h4">{{ t('engage.connections.title') }}</Title>
           <p>
@@ -32,7 +32,7 @@
           </p>
         </div>
         <div
-          class="bg-surface-container-high outline-surface-container-high/50 flex flex-col items-center justify-center gap-4 rounded-2xl p-8 outline-1 outline-offset-4 md:basis-1/3"
+          class="flex flex-col items-center justify-center gap-4 rounded-2xl bg-surface-container-high p-8 outline-1 outline-offset-4 outline-surface-container-high/50 md:basis-1/3"
         >
           <Title variant="h4">{{ t('engage.commitments.title') }}</Title>
           <p>

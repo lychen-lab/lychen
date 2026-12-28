@@ -78,7 +78,7 @@ import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
 import {
   QR_SCANNER_STATE,
   useQrScanner,
-} from '@lychen/vue-myko/composables/use-qr-scanner/useQrScanner';
+} from '@lychen/vue-business-myko-core/common/composables/use-qr-scanner/useQrScanner';
 
 import { ROUTE_NAME } from '@/router/routeNames';
 

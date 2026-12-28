@@ -70,7 +70,7 @@ class LandGreenhouseTest extends AbstractApiTestCase
             ->assertJsonMatches('constructionDate', $landGreenhouse->getConstructionDate())
             ->use(function (Json $json) {
                 $json->assertThat('createdAt', fn (Json $json) => $json->isNotNull());
-                $json->assertThat('updatedAt', fn (Json $json) => $json->isNull());
+                $json->assertThat('updatedAt', fn (Json $json) => $json->isNotNull());
                 $json->assertThat('landGreenhouseSetting', fn (Json $json) => $json->isNotNull());
                 $json->assertThat('landGreenhouseParameter', fn (Json $json) => $json->isNotNull());
             });
@@ -87,7 +87,7 @@ class LandGreenhouseTest extends AbstractApiTestCase
             ->assertJsonMatches('constructionDate', $landGreenhouse->getConstructionDate())
             ->use(function (Json $json) {
                 $json->assertThat('createdAt', fn (Json $json) => $json->isNotNull());
-                $json->assertThat('updatedAt', fn (Json $json) => $json->isNull());
+                $json->assertThat('updatedAt', fn (Json $json) => $json->isNotNull());
                 $json->assertThat('landGreenhouseSetting', fn (Json $json) => $json->isNotNull());
                 $json->assertThat('landGreenhouseParameter', fn (Json $json) => $json->isNotNull());
             });

@@ -15,7 +15,6 @@ use Lychen\UtilModel\Trait\CreatedAtTrait;
 use Lychen\UtilModel\Trait\UpdatedAtTrait;
 
 #[ORM\Entity(repositoryClass: LandRequestRepository::class)]
-#[ORM\HasLifecycleCallbacks]
 #[UniqueStatePerPerson(states: [LandRequestWorkflowPlace::DRAFT, LandRequestWorkflowPlace::PUBLISHED])]
 class LandRequest extends AbstractIdOrmAndUuidApiIdentified implements StatePersonInterface
 {
@@ -61,13 +60,13 @@ class LandRequest extends AbstractIdOrmAndUuidApiIdentified implements StatePers
     #[ORM\Column(type: Types::JSON, nullable: true)]
     private ?array $sharingConditions = null;
 
-    #[ORM\Column(nullable: true)]
+    #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $publishedAt = null;
 
-    #[ORM\Column(nullable: true)]
+    #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $archivedAt = null;
 
-    #[ORM\Column(nullable: true)]
+    #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $expirationDate = null;
 
     public function getPerson(): ?Person

@@ -30,7 +30,7 @@
           variant="negative"
           :label="t('confirm_delete')"
           :loading="deletion.isPending.value"
-          @click="deletion.mutate(log.id, { onSuccess: () => emit('deleted') })"
+          @click="deletion.mutate(log.uuid, { onSuccess: () => emit('deleted') })"
         />
       </DialogFooter>
     </DialogContent>
@@ -38,8 +38,6 @@
 </template>
 
 <script lang="ts" setup>
-import type { MushroomLog } from '@lychen/typescript-front-model-business/mushroom/MushroomLog';
-import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
 import { Button } from '@lychen/vue-components-core/button';
 import {
   Dialog,
@@ -52,11 +50,11 @@ import {
   DialogTrigger,
 } from '@lychen/vue-components-core/dialog';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import { useDeleteMushroomLog } from '@lychen/vue-myko-api/endpoint/mushroom-log/delete-mushroom-log';
+import { useDeleteMushroomLog } from '@lychen/vue-business-myko-api/endpoints/mushroom-log/delete-mushroom-log';
 
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
 
-defineProps<{ log: WithRequired<MushroomLog, 'id' | 'label'> }>();
+defineProps<{ log: { uuid: string; label?: string | null } }>();
 
 const emit = defineEmits<{ deleted: [] }>();
 

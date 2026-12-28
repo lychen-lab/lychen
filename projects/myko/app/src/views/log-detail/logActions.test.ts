@@ -1,4 +1,4 @@
-import { MUSHROOM_LOG_STATE } from '@lychen/typescript-front-model-business/mushroom/MushroomLog';
+import { MUSHROOM_LOG_STATE } from '@lychen/vue-business-myko-core/mushroom-log/immutable/mushroomLogState';
 import { describe, expect, it } from 'vitest';
 import { logActionsFor } from './logActions';
 
@@ -12,7 +12,7 @@ describe('logActionsFor', () => {
     expect(logActionsFor(state)).toStrictEqual(actions);
   });
 
-  it('offers nothing while the state is unknown', () => {
-    expect(logActionsFor(undefined)).toStrictEqual([]);
+  it.each([undefined, null, 'dried'])('offers nothing for the state %j', (state) => {
+    expect(logActionsFor(state)).toStrictEqual([]);
   });
 });

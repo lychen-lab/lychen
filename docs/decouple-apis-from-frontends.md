@@ -36,10 +36,10 @@ spec OpenAPI de l'API correspondante. Pour `tera` :
   `projects/tera/api/openapi_docs.json` par `@hey-api/openapi-ts`
   (`moon run typescript-tera-api-sdk:generate-api`, avec la configuration commune à
   tous les SDK de `libs/typescript/api-sdk-config`).
-- `libs/vue/tera-api/moon.yml` déclare `dependsOn: [… typescript-tera-api-sdk …]`
-  et `libs/vue/tera-api/package.json` la consomme via
+- `libs/vue/business/tera/api/moon.yml` déclare `dependsOn: [… typescript-tera-api-sdk …]`
+  et `libs/vue/business/tera/api/package.json` la consomme via
   `"@lychen/typescript-tera-api-sdk": "workspace:*"`. `projects/tera/app` ne dépend
-  que de cette lib front (`vue-tera-api`), jamais du SDK directement.
+  que de cette lib front (`vue-business-tera-api`), jamais du SDK directement.
 
 La chaîne de redéploiement qui en découle :
 
@@ -267,7 +267,7 @@ détection de breaking changes (axe B) + cycle de dépréciation (axe C).
 
 Les deux propriétés visées se lisent directement dans le graphe moon, sans
 exécution : un front déclare en `dependsOn` la lib front de son API
-(`vue-tera-api` / `vue-espace-api`), qui déclare la **lib SDK**
+(`vue-business-tera-api` / `vue-business-espace-api`), qui déclare la **lib SDK**
 (`typescript-tera-api-sdk` / `typescript-espace-api-sdk`), **pas** le projet API
 (`tera-api` / `espace-api`).
 

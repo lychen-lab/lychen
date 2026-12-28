@@ -1,13 +1,13 @@
 <template>
   <DivWithBackgroundImg
-    :class="cn('flex flex-col gap-2 p-6 rounded-xl group justify-between', $props.class)"
+    :class="cn('group flex flex-col justify-between gap-2 rounded-xl p-6', $props.class)"
     :background-image="`applications/covers/${application.alias}.webp`"
     overlay
     data-theme="light"
     overlay-class="bg-on-surface opacity-30 group-hover:opacity-15 transition duration-300 ease-in-out"
   >
     <div
-      class="bg-surface/80 text-on-surface z-10 flex flex-col gap-2 rounded-3xl p-4 backdrop-blur-lg"
+      class="z-10 flex flex-col gap-2 rounded-3xl bg-surface/80 p-4 text-on-surface backdrop-blur-lg"
     >
       <div class="flex flex-row justify-between self-stretch">
         <ApplicationTitle :value="application.title" /><Badge v-if="displayState">{{

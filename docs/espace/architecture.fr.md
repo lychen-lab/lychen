@@ -18,7 +18,7 @@ et Minio : rien n'en existe encore.
 ### Projets et services partagés
 
 - **`espace-api`** (`projects/espace/api`) : Symfony + API Platform, avec sa propre base
-  PostgreSQL et son Redis (`compose.yml`). Pas de conteneur worker.
+  PostgreSQL (`compose.yml`). Pas de conteneur worker.
 - **`espace-app`** (`projects/espace/app`) : PWA Vue 3, réservée aux utilisateurs connectés, et
   en lecture seule aujourd'hui : elle liste les propositions et les demandes de terrain, en
   affiche une, et garde des favoris dans le `localStorage` du navigateur (non liés au compte).
@@ -118,13 +118,14 @@ du monorepo, sur le tenant `espace` — voir [deployment.md](../deployment.md#ce
 - **Protocole Mercure 1.0 de bout en bout :** tokens d'accès OAuth 2.0 (`iss`
   `urn:lychen:espace-api`, `aud` l'URL publique du hub), sélecteurs `match` /
   `match_urlpattern`, et le token dans un en-tête `Authorization`, jamais dans l'URL.
-- **Front :** `useEspaceMercure(matchers, onUpdate)` dans `libs/vue/espace-api`, derrière les
-  composables d'endpoint : `useGetAreaProposal(uuid, { live: true })` et
-  `useGetAreaProposals(filters, { live: true })` tiennent leur cache à jour avec lui.
-- **Le motif de refus n'est jamais publié** : tout utilisateur connecté peut s'abonner aux
-  topics des propositions, donc une mise à jour porte la proposition sans son
-  `rejectionReason`. Un écran qui voit sa propre proposition revenir en `draft` lit le motif
-  par un `GET`.
+- **Front :** `useEspaceLiveUpdates()` dans `libs/vue/business/espace/api`, appelé une fois par le
+  layout de l'app, tient à jour ce qu'ont lu tous les composables d'endpoint : une proposition
+  change sur place, et les listes affichées sont relues, aussitôt.
+- **Seule une proposition publiée est poussée entière** : tout utilisateur connecté peut s'abonner
+  aux topics des propositions, alors que l'API cache à la plupart une proposition dans un autre
+  état. Un tel changement, comme une suppression, est poussé sous la forme du seul `@id`, et un
+  écran qui affiche la proposition la relit par un `GET` (200 pour son auteur, avec son
+  `rejectionReason` ; 404 pour les autres).
 - **Pas un canal de notification.** Mercure reflète les données sur les écrans ouverts.
   espace n'envoie encore aucune notification : l'architecture cible les envoie depuis les
   activités Temporal, via Novu.

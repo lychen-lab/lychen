@@ -40,15 +40,17 @@ import { useRoute, useRouter } from 'vue-router';
 
 import { useTitle } from '@vueuse/core';
 
-import type { ZoneInput } from '@lychen/typescript-front-model-business/mushroom/Zone';
 import { TITLE_TEMPLATE } from '@lychen/typescript-myko/constants/App';
 import { Button } from '@lychen/vue-components-core/button';
 import { Skeleton } from '@lychen/vue-components-core/skeleton';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import ZoneForm from '@lychen/vue-myko/components/zone-form/ZoneForm.vue';
-import { useCreateZone } from '@lychen/vue-myko-api/endpoint/zone/create-zone';
-import { useGetZone } from '@lychen/vue-myko-api/endpoint/zone/get-zone';
-import { useUpdateZone } from '@lychen/vue-myko-api/endpoint/zone/update-zone';
+import ZoneForm from '@lychen/vue-business-myko-core/zone/forms/ZoneForm.vue';
+import { useCreateZone } from '@lychen/vue-business-myko-api/endpoints/zone/create-zone';
+import { useGetZone } from '@lychen/vue-business-myko-api/endpoints/zone/get-zone';
+import {
+  useUpdateZone,
+  type UpdateZoneVariables,
+} from '@lychen/vue-business-myko-api/endpoints/zone/update-zone';
 
 import { ROUTE_NAME } from '@/router/routeNames';
 
@@ -77,12 +79,12 @@ const errorMessage = computed(() =>
   create.error.value || update.error.value ? t('error') : undefined,
 );
 
-function save(input: ZoneInput) {
+function save(input: UpdateZoneVariables['input']) {
   function onSuccess() {
     router.push({ name: ROUTE_NAME.Zones });
   }
   if (uuid.value) {
-    update.mutate({ id: uuid.value, input }, { onSuccess });
+    update.mutate({ uuid: uuid.value, input }, { onSuccess });
   } else {
     create.mutate(input, { onSuccess });
   }

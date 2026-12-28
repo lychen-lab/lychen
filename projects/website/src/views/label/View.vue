@@ -26,10 +26,10 @@
 
           <Title
             variant="h1"
-            class="font-lexend max-w-3xl text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.05] font-extrabold tracking-tight text-balance text-[oklch(0.985_0.01_120)] drop-shadow-[0_2px_24px_rgba(0,0,0,0.45)]"
+            class="max-w-3xl font-lexend text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.05] font-extrabold tracking-tight text-balance text-[oklch(0.985_0.01_120)] drop-shadow-[0_2px_24px_rgba(0,0,0,0.45)]"
             >{{ t('hero.title.prepend')
             }}<span
-              class="bg-gradient-to-r from-[oklch(0.88_0.13_131)] via-[oklch(0.85_0.11_150)] to-[oklch(0.82_0.1_180)] bg-clip-text text-transparent"
+              class="bg-linear-to-r from-[oklch(0.88_0.13_131)] via-[oklch(0.85_0.11_150)] to-[oklch(0.82_0.1_180)] bg-clip-text text-transparent"
               >{{ t('hero.title.key_word') }}</span
             >{{ t('hero.title.append') }}</Title
           >
@@ -46,7 +46,7 @@
                 size="lg"
                 data-umami-event="label-scale-button"
                 :label="t('hero.cta_primary')"
-                class="border-0 bg-[oklch(0.87_0.12_131)] text-[oklch(0.22_0.06_135)] shadow-[0_8px_30px_oklch(0.87_0.12_131_/_0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[oklch(0.91_0.12_131)] hover:shadow-[0_12px_40px_oklch(0.87_0.12_131_/_0.5)]"
+                class="border-0 bg-[oklch(0.87_0.12_131)] text-[oklch(0.22_0.06_135)] shadow-[0_8px_30px_oklch(0.87_0.12_131/0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[oklch(0.91_0.12_131)] hover:shadow-[0_12px_40px_oklch(0.87_0.12_131/0.5)]"
               >
                 {{ t('hero.cta_primary') }}
                 <template #icon><IconArrowRight class="size-4" /></template>
@@ -66,12 +66,12 @@
 
         <!-- Scale card — below the copy, superimposed on the hero image -->
         <aside
-          class="label-reveal-card border-on-surface/10 bg-surface/85 flex w-full max-w-3xl flex-col gap-5 rounded-3xl border p-6 shadow-2xl backdrop-blur-2xl md:p-8"
+          class="label-reveal-card flex w-full max-w-3xl flex-col gap-5 rounded-3xl border border-on-surface/10 bg-surface/85 p-6 shadow-2xl backdrop-blur-2xl md:p-8"
           :class="{ 'label-card-revealed': heroRevealed }"
         >
           <div class="flex items-center gap-2">
             <span
-              class="bg-primary/12 text-primary flex size-9 items-center justify-center rounded-xl"
+              class="flex size-9 items-center justify-center rounded-xl bg-primary/12 text-primary"
             >
               <IconSprout class="size-5" />
             </span>
@@ -95,10 +95,10 @@
             <div
               v-for="stat in HERO_STATS"
               :key="stat.key"
-              class="border-on-surface/5 bg-surface-container-low/70 flex flex-col items-center gap-1 rounded-2xl border px-2 py-3.5 md:py-4"
+              class="flex flex-col items-center gap-1 rounded-2xl border border-on-surface/5 bg-surface-container-low/70 px-2 py-3.5 md:py-4"
             >
               <dt
-                class="from-primary font-lexend bg-gradient-to-r to-[oklch(0.6_0.12_180)] bg-clip-text text-2xl font-black text-transparent md:text-3xl"
+                class="bg-linear-to-r from-primary to-[oklch(0.6_0.12_180)] bg-clip-text font-lexend text-2xl font-black text-transparent md:text-3xl"
               >
                 {{ t(`hero.stats.${stat.key}.value`) }}
               </dt>
@@ -129,7 +129,7 @@
         class="label-reveal-group mx-auto flex max-w-3xl flex-col items-center gap-5 text-center"
         :class="{ 'label-revealed': scaleRevealed }"
       >
-        <span class="text-primary text-xs font-bold tracking-[0.2em] uppercase">{{
+        <span class="text-xs font-bold tracking-[0.2em] text-primary uppercase">{{
           t('scale.kicker')
         }}</span>
         <Title
@@ -137,7 +137,7 @@
           class="font-lexend text-4xl font-extrabold tracking-tight md:text-5xl"
           >{{ t('scale.title.prepend')
           }}<span
-            class="from-primary bg-gradient-to-r via-[oklch(0.65_0.1_150)] to-[oklch(0.55_0.12_180)] bg-clip-text text-transparent"
+            class="bg-linear-to-r from-primary via-[oklch(0.65_0.1_150)] to-[oklch(0.55_0.12_180)] bg-clip-text text-transparent"
             >{{ t('scale.title.key_word') }}</span
           >{{ t('scale.title.append') }}</Title
         >
@@ -162,7 +162,7 @@
         <article
           v-for="(tranche, index) in TRANCHES"
           :key="tranche.key"
-          class="label-tranche group border-on-surface/10 relative flex flex-col gap-5 overflow-hidden rounded-3xl border p-6"
+          class="label-tranche group relative flex flex-col gap-5 overflow-hidden rounded-3xl border border-on-surface/10 p-6"
           :class="[tranche.surfaceClass, { 'label-tranche-revealed': scaleRevealed }]"
           :style="{ '--reveal-delay': `${0.1 + index * 0.14}s` }"
         >
@@ -175,10 +175,10 @@
             />
             <div
               aria-hidden="true"
-              class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"
+              class="absolute inset-0 bg-linear-to-t from-black/45 via-transparent to-transparent"
             />
             <span
-              class="bg-surface/80 text-on-surface absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold backdrop-blur-md"
+              class="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-surface/80 px-2.5 py-1 text-[11px] font-bold text-on-surface backdrop-blur-md"
             >
               <component
                 :is="tranche.icon"
@@ -188,7 +188,7 @@
               {{ t(`tranches.${tranche.key}.subtitle`) }}
             </span>
             <span
-              class="font-lexend absolute right-3 bottom-2 text-4xl font-black text-white/80 drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]"
+              class="absolute right-3 bottom-2 font-lexend text-4xl font-black text-white/80 drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]"
             >
               {{ tranche.levels }}
             </span>
@@ -235,7 +235,7 @@
           class="label-reveal-group flex flex-col gap-6"
           :class="{ 'label-revealed': gamificationRevealed }"
         >
-          <span class="text-primary text-xs font-bold tracking-[0.2em] uppercase">{{
+          <span class="text-xs font-bold tracking-[0.2em] text-primary uppercase">{{
             t('gamification.kicker')
           }}</span>
           <Title
@@ -250,7 +250,7 @@
             <li
               v-for="(example, i) in GAMIFICATION_EXAMPLES"
               :key="i"
-              class="border-on-surface/10 bg-surface-container-low/60 flex items-center gap-4 rounded-2xl border p-3 backdrop-blur-sm transition-transform duration-300 hover:translate-x-1"
+              class="flex items-center gap-4 rounded-2xl border border-on-surface/10 bg-surface-container-low/60 p-3 backdrop-blur-sm transition-transform duration-300 hover:translate-x-1"
             >
               <LevelBadge
                 :level="example.level"
@@ -270,7 +270,7 @@
           :class="{ 'label-figure-revealed': gamificationRevealed }"
         >
           <figure
-            class="ring-on-surface/10 relative aspect-[4/3] overflow-hidden rounded-3xl shadow-xl ring-1"
+            class="relative aspect-4/3 overflow-hidden rounded-3xl shadow-xl ring-1 ring-on-surface/10"
           >
             <img
               :src="communityUrl"
@@ -280,16 +280,16 @@
             />
             <div
               aria-hidden="true"
-              class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"
+              class="absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-transparent"
             />
             <span
-              class="bg-surface/80 text-on-surface absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold backdrop-blur-md"
+              class="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-surface/80 px-3 py-1 text-xs font-bold text-on-surface backdrop-blur-md"
             >
-              <IconUsers class="text-primary size-3.5" />
+              <IconUsers class="size-3.5 text-primary" />
               {{ t('gamification.figure_caption') }}
             </span>
             <span
-              class="bg-primary absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold text-[oklch(0.22_0.06_135)] shadow-lg"
+              class="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-1 text-xs font-bold text-[oklch(0.22_0.06_135)] shadow-lg"
             >
               <IconStar class="size-3.5" />
               {{ t('gamification.score_highlight') }}
@@ -310,7 +310,7 @@
           :class="{ 'label-figure-revealed': visionRevealed }"
         >
           <figure
-            class="ring-on-surface/10 relative aspect-[4/3] overflow-hidden rounded-3xl shadow-xl ring-1"
+            class="relative aspect-4/3 overflow-hidden rounded-3xl shadow-xl ring-1 ring-on-surface/10"
           >
             <img
               :src="visionProductUrl"
@@ -320,11 +320,11 @@
             />
             <div
               aria-hidden="true"
-              class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent"
+              class="absolute inset-0 bg-linear-to-t from-black/35 via-transparent to-transparent"
             />
             <!-- Product certification sticker — the label as it appears in the field. -->
             <div
-              class="border-on-surface/10 bg-surface/90 absolute top-4 left-4 flex items-center gap-3 rounded-2xl border px-3.5 py-2.5 shadow-lg backdrop-blur-md"
+              class="absolute top-4 left-4 flex items-center gap-3 rounded-2xl border border-on-surface/10 bg-surface/90 px-3.5 py-2.5 shadow-lg backdrop-blur-md"
             >
               <LevelBadge
                 :level="9"
@@ -334,7 +334,7 @@
                 <span
                   class="inline-flex items-center gap-1 text-[11px] font-semibold tracking-wider uppercase opacity-60"
                 >
-                  <IconBadgeCheck class="text-primary size-3.5" />
+                  <IconBadgeCheck class="size-3.5 text-primary" />
                   {{ t('vision.sticker_label') }}
                 </span>
                 <span class="font-lexend text-lg leading-tight font-extrabold">{{
@@ -350,7 +350,7 @@
           class="label-reveal-group flex flex-col gap-6"
           :class="{ 'label-revealed': visionRevealed }"
         >
-          <span class="text-primary text-xs font-bold tracking-[0.2em] uppercase">{{
+          <span class="text-xs font-bold tracking-[0.2em] text-primary uppercase">{{
             t('vision.kicker')
           }}</span>
           <Title

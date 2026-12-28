@@ -23,7 +23,7 @@ use Symfony\Component\Uid\Uuid;
 #[ORM\Index(name: 'outbox_event_published_at_idx', columns: ['published_at'])]
 class OutboxEvent
 {
-    #[ORM\Column(name: 'published_at', type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    #[ORM\Column(name: 'published_at', type: Types::DATETIME_UTC_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $publishedAt = null;
 
     /**
@@ -40,7 +40,7 @@ class OutboxEvent
         private string $payload,
         #[ORM\Column(name: 'headers', type: Types::JSON)]
         private array $headers,
-        #[ORM\Column(name: 'occurred_at', type: Types::DATETIME_IMMUTABLE)]
+        #[ORM\Column(name: 'occurred_at', type: Types::DATETIME_UTC_IMMUTABLE)]
         private \DateTimeImmutable $occurredAt,
     ) {
     }

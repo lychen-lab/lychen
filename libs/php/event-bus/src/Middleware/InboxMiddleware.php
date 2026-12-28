@@ -70,7 +70,7 @@ final readonly class InboxMiddleware implements MiddlewareInterface
         $recorded = $connection->executeStatement(
             'INSERT INTO processed_event (event_id, type, processed_at) VALUES (:id, :type, :processedAt) ON CONFLICT (event_id) DO NOTHING',
             ['id' => $event->eventId, 'type' => $event->type, 'processedAt' => $this->clock->now()],
-            ['processedAt' => Types::DATETIME_IMMUTABLE],
+            ['processedAt' => Types::DATETIME_UTC_IMMUTABLE],
         );
 
         if (0 === $recorded) {

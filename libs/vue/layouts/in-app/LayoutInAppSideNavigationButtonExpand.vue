@@ -2,7 +2,7 @@
   <div
     :class="
       cn(
-        'border-3 border-surface bg-surface-container-low absolute top-1/2 -left-3 h-6 w-6 rounded-full cursor-pointer flex items-center justify-center hover:bg-surface-container-highest',
+        'absolute top-1/2 -left-3 flex size-6 cursor-pointer items-center justify-center rounded-full border-3 border-surface bg-surface-container-low hover:bg-surface-container-highest',
         props.class,
       )
     "

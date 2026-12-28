@@ -2,7 +2,7 @@ import type { ObjectValues } from '@lychen/typescript-utils/transformers/ObjectV
 
 /**
  * The wood species Myko's API seeds as reference data (`/api/wood_species`), by `code`, the slug
- * the app translates (`libs/vue/myko`, `useSpeciesLabels`). The API's story seeds exactly these
+ * the app translates (`libs/vue/business/myko/core`, `useSpeciesLabels`). The API's story seeds exactly these
  * codes; a species added in the database later has no translation and the app shows its
  * scientific name.
  */

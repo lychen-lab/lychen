@@ -1,7 +1,4 @@
-import {
-  MUSHROOM_LOG_STATE,
-  type MushroomLogState,
-} from '@lychen/typescript-front-model-business/mushroom/MushroomLog';
+import { MUSHROOM_LOG_STATE } from '@lychen/vue-business-myko-core/mushroom-log/immutable/mushroomLogState';
 
 /** What a person can write on every selected log at once. */
 export const BULK_ACTION = {
@@ -16,7 +13,7 @@ export type BulkAction = (typeof BULK_ACTION)[keyof typeof BULK_ACTION];
  * selection. A journal entry fits any log; an inoculation only a prepared one, the lifecycle
  * refusing it on the others.
  */
-export function bulkTargets<Log extends { state?: MushroomLogState }>(
+export function bulkTargets<Log extends { state?: string | null }>(
   action: BulkAction,
   logs: readonly Log[],
 ) {

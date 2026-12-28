@@ -13,8 +13,8 @@ exists yet.
 
 ### Projects and shared services
 
-- **`espace-api`** (`projects/espace/api`): Symfony + API Platform, with its own PostgreSQL and
-  Redis (`compose.yml`). No worker container.
+- **`espace-api`** (`projects/espace/api`): Symfony + API Platform, with its own PostgreSQL
+  (`compose.yml`). No worker container.
 - **`espace-app`** (`projects/espace/app`): Vue 3 PWA, for signed-in users only, and read-only
   today: it lists the land proposals and requests, shows one, and keeps favourites in the
   browser's `localStorage` (not tied to the account). It has no screen to create or submit a
@@ -111,12 +111,13 @@ on the `espace` tenant — see [deployment.md](../deployment.md#central-mercure-
 - **Mercure 1.0 protocol end to end:** OAuth 2.0 access tokens (`iss`
   `urn:lychen:espace-api`, `aud` the hub's public URL), `match` / `match_urlpattern`
   selectors, and the token in an `Authorization` header, never in the URL.
-- **Front:** `useEspaceMercure(matchers, onUpdate)` in `libs/vue/espace-api`, behind the
-  endpoint composables: `useGetAreaProposal(uuid, { live: true })` and
-  `useGetAreaProposals(filters, { live: true })` keep their cache in step with it.
-- **The rejection reason is never published**: every signed-in user may subscribe to the
-  proposals' topics, so an update carries the proposal without its `rejectionReason`. A
-  screen that sees its own proposal come back to `draft` reads the reason with a `GET`.
+- **Front:** `useEspaceLiveUpdates()` in `libs/vue/business/espace/api`, called once by the app's
+  layout, keeps what every endpoint composable read in step: a proposal changes in place, and the
+  lists on screen are refetched, at once.
+- **Only a published proposal is pushed whole**: every signed-in user may subscribe to the
+  proposals' topics, while the API hides a proposal in any other place from most of them. Such a
+  change, like a deletion, is pushed as the `@id` alone, and a screen that shows the proposal reads
+  it with a `GET` (200 for its proposer, with its `rejectionReason`; 404 for the others).
 - **Not a notification channel.** Mercure mirrors data to screens that are open. espace
   sends no notification yet: the target design sends them from Temporal activities, through
   Novu.
