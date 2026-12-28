@@ -28,6 +28,7 @@
       :filters="searchFilters"
       :locating="locating"
       :location-error="locationError"
+      :is-point-shared="isPointShared"
       @update="updateSearch"
       @locate="locate"
     />
@@ -98,7 +99,7 @@
 
 <script lang="ts" setup>
 import { useIntersectionObserver } from '@vueuse/core';
-import { computed, ref, useTemplateRef } from 'vue';
+import { computed, useTemplateRef } from 'vue';
 import { RouterLink, useRoute, useRouter } from 'vue-router';
 import { keepPreviousData } from '@tanstack/vue-query';
 import { AREA_PROPOSAL_STATE } from '@lychen/vue-business-espace-core/area-proposal/immutable/areaProposalState';
@@ -124,6 +125,7 @@ import {
   toApiQuery,
   writeProposalFilters,
 } from './proposalFilters';
+import { useAroundMe } from './useAroundMe';
 
 const { t } = useI18nExtended({ messages: MESSAGES, rootKey: TRANSLATION_KEY, prefixed: true });
 const { t: appT } = useAppI18n();
@@ -139,7 +141,7 @@ const anyFilter = computed(() => hasActiveFilters.value || hasProposalFilters(se
 
 function updateSearch(changes: Partial<LandProposalSearchFilters>) {
   if ('near' in changes && changes.near === undefined) {
-    locationError.value = undefined;
+    cancel();
   }
   void router.replace({
     query: {
@@ -150,37 +152,20 @@ function updateSearch(changes: Partial<LandProposalSearchFilters>) {
 }
 
 function resetAll() {
-  locationError.value = undefined;
+  cancel();
   void router.replace({ query: {} });
 }
 
-// "Around me": where the browser says the person is, to about a kilometre. They may refuse.
-const locating = ref(false);
-const locationError = ref<string>();
-const LOCATION_OPTIONS = { maximumAge: 10 * 60 * 1000, timeout: 10_000 };
+// "Around me": the person's own point, which a shared link's is not said to be.
+const { locating, failure, locate, cancel, isAroundMe } = useAroundMe((near) =>
+  updateSearch({ near }),
+);
+const locationError = computed(() => (failure.value ? t(failure.value) : undefined));
+const isPointShared = computed(() => {
+  const { near } = searchFilters.value;
+  return near !== undefined && !isAroundMe(near);
+});
 
-function locate() {
-  if (!('geolocation' in navigator)) {
-    locationError.value = t('location_unavailable');
-    return;
-  }
-  locating.value = true;
-  locationError.value = undefined;
-  navigator.geolocation.getCurrentPosition(
-    ({ coords }) => {
-      locating.value = false;
-      updateSearch({ near: { latitude: coords.latitude, longitude: coords.longitude } });
-    },
-    (failure) => {
-      locating.value = false;
-      locationError.value =
-        failure.code === failure.PERMISSION_DENIED
-          ? t('location_denied')
-          : t('location_unavailable');
-    },
-    LOCATION_OPTIONS,
-  );
-}
 const { isFavorite, toggleFavorite } = useFavorites();
 
 // The collection also returns the user's own drafts: this screen is the public listing.

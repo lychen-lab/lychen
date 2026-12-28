@@ -71,6 +71,18 @@ describe('landProposalFormSchema', () => {
     expect(schema.safeParse({ ...valid, rules }).success).toBe(false);
   });
 
+  it('refuses a rule too long, on the field that holds them all', () => {
+    const rule = 'a'.repeat(LAND_PROPOSAL_TEXT_MAX_LENGTH);
+    expect(schema.safeParse({ ...valid, rules: rule }).success).toBe(true);
+
+    const { error } = schema.safeParse({ ...valid, rules: `Pas de feu.\n${rule}a` });
+
+    // Not `['rules', 1]`: the form has no such field, and would say nothing.
+    expect(error?.issues.map(({ path, message }) => ({ path, message }))).toEqual([
+      { path: ['rules'], message: 'too_long' },
+    ]);
+  });
+
   it('takes no activity as none chosen', () => {
     const { activities: _, ...withoutActivities } = valid;
     expect(schema.parse(withoutActivities).activities).toEqual([]);

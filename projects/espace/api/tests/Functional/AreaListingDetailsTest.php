@@ -10,6 +10,7 @@ use App\Tests\Utils\StubGeocoder;
 use App\Workflow\AreaProposal\AreaProposalWorkflow;
 use App\Workflow\AreaRequest\AreaRequestWorkflow;
 use Lychen\Test\AbstractApiTestCase;
+use PHPUnit\Framework\Attributes\TestWith;
 
 /**
  * What a listing says beyond its title (kind of space, what it offers, rules, availability), where
@@ -129,6 +130,74 @@ class AreaListingDetailsTest extends AbstractApiTestCase
             ->assertJsonMatches('latitude', null);
     }
 
+    /**
+     * The other day may only be on the entity: a merge patch sends what changes.
+     *
+     * @param array<string, string> $patch
+     */
+    #[TestWith([['availableUntil' => '2027-02-28']])]
+    #[TestWith([['availableFrom' => '2027-11-01']])]
+    #[TestWith([['availableFrom' => '2028-03-01', 'availableUntil' => '2028-02-01']])]
+    public function testPatchRejectsAnAvailabilityThatEndsBeforeItStarts(array $patch): void
+    {
+        $owner = PersonFactory::createOne();
+        $availability = ['availableFrom' => new \DateTimeImmutable('2027-03-01'), 'availableUntil' => new \DateTimeImmutable('2027-10-31')];
+        $uris = [
+            '/api/area_proposals/'.AreaProposalFactory::createOne(['proposer' => $owner, ...$availability])->getUuid(),
+            '/api/area_requests/'.AreaRequestFactory::createOne(['requester' => $owner, ...$availability])->getUuid(),
+        ];
+
+        foreach ($uris as $uri) {
+            $this->browser()
+                ->actingAs($owner)
+                ->patch($uri, ['json' => $patch])
+                ->assertStatus(422)
+                ->assertJsonMatches("length(violations[?propertyPath=='availableUntil'])", 1);
+
+            $this->browser()
+                ->actingAs($owner)
+                ->get($uri)
+                ->assertStatus(200)
+                ->assertJsonMatches('availableFrom', '2027-03-01')
+                ->assertJsonMatches('availableUntil', '2027-10-31');
+        }
+    }
+
+    public function testSubmittingGeocodesAListingLeftWithoutCoordinates(): void
+    {
+        $owner = PersonFactory::createOne();
+        // As the geocoder's failure at their creation leaves them.
+        $location = ['postalCode' => '69001', 'latitude' => null, 'longitude' => null];
+        $proposal = AreaProposalFactory::createOne(['proposer' => $owner, 'place' => AreaProposalWorkflow::PLACE_DRAFT, ...$location]);
+        $request = AreaRequestFactory::createOne(['requester' => $owner, 'place' => AreaRequestWorkflow::PLACE_DRAFT, ...$location]);
+
+        $places = [
+            '/api/area_proposals/'.$proposal->getUuid() => AreaProposalWorkflow::PLACE_VERIFICATION,
+            '/api/area_requests/'.$request->getUuid() => AreaRequestWorkflow::PLACE_PENDING_VALIDATION,
+        ];
+        foreach ($places as $uri => $place) {
+            $this->browser()
+                ->actingAs($owner)
+                ->patch($uri.'/submit')
+                ->assertStatus(200)
+                ->assertJsonMatches('place', $place)
+                ->assertJsonMatches('latitude', 45.77)
+                ->assertJsonMatches('longitude', 4.83);
+        }
+    }
+
+    public function testAListingTheGeocoderDoesNotFindIsSubmittedAllTheSame(): void
+    {
+        $owner = PersonFactory::createOne();
+        $proposal = AreaProposalFactory::createOne(['proposer' => $owner, 'postalCode' => '99999', 'latitude' => null, 'longitude' => null]);
+
+        $this->browser()
+            ->actingAs($owner)
+            ->patch('/api/area_proposals/'.$proposal->getUuid().'/submit')
+            ->assertStatus(200)
+            ->assertJsonMatches('latitude', null);
+    }
+
     public function testPostRejectsInvalidDetails(): void
     {
         $this->browser()
@@ -167,6 +236,8 @@ class AreaListingDetailsTest extends AbstractApiTestCase
             'areaType=garden' => ['Grand jardin', 'Petit jardin'],
             'surfaceToShare[gte]=150' => ['Cave', 'Grand jardin'],
             'surfaceToShare[lt]=150' => ['Petit jardin'],
+            'surfaceToShare[between]=100..200' => ['Cave'],
+            'surfaceToShare[gte]=' => ['Cave', 'Grand jardin', 'Petit jardin'],
             'areaType=garden&surfaceToShare[gte]=100' => ['Grand jardin'],
         ];
         foreach ($expectations as $query => $titles) {
@@ -177,6 +248,23 @@ class AreaListingDetailsTest extends AbstractApiTestCase
             ->actingAs(PersonFactory::createOne())
             ->get('/api/area_proposals?areaType=castle')
             ->assertStatus(422);
+    }
+
+    #[TestWith(['gte', '12.5'])]
+    #[TestWith(['gte', 'abc'])]
+    #[TestWith(['lte', '99999999999'])]
+    #[TestWith(['gt', '-1'])]
+    #[TestWith(['ne', '1e3'])]
+    #[TestWith(['between', '10..12.5'])]
+    #[TestWith(['between', '10'])]
+    public function testASurfaceThatIsNotAWholeNumberIsRefused(string $operator, string $value): void
+    {
+        foreach (['', '/place_counts'] as $path) {
+            $this->browser()
+                ->actingAs(PersonFactory::createOne())
+                ->get(\sprintf('/api/area_proposals%s?surfaceToShare[%s]=%s', $path, $operator, $value))
+                ->assertStatus(422);
+        }
     }
 
     public function testNearFindsTheProposalsWithinTheRadiusWithTheirDistance(): void

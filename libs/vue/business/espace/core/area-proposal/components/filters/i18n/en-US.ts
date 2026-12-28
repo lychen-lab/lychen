@@ -7,8 +7,9 @@ export default {
   any_surface: 'Any surface',
   min_surface_option: '{surface} or more',
   around_me: 'Around me',
+  around_point: 'Around a point',
   locating: 'Locating…',
   radius: 'Radius',
   radius_option: '{radius} km',
-  clear_location: 'Stop searching around me',
+  clear_location: 'Stop searching around this point',
 } satisfies typeof frFr;

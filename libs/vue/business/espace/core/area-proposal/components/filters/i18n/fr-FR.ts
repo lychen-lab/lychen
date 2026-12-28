@@ -5,8 +5,9 @@ export default {
   any_surface: 'Toutes surfaces',
   min_surface_option: '{surface} au moins',
   around_me: 'Autour de moi',
+  around_point: 'Autour d’un point',
   locating: 'Localisation…',
   radius: 'Rayon',
   radius_option: '{radius} km',
-  clear_location: 'Ne plus chercher autour de moi',
+  clear_location: 'Ne plus chercher autour de ce point',
 };

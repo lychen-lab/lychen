@@ -22,7 +22,8 @@ class AreaProposalPhoto extends AbstractIdOrmAndUuidApiIdentified
     private AreaProposal $proposal;
 
     /**
-     * Where the object lies in the bucket.
+     * Where the object lies in the bucket: where the browser uploads it, then, once the photo is
+     * ready, where its clean copy is, which no URL lets anyone write to (ConfirmPhotoProcessor).
      */
     #[ORM\Column(length: 255, unique: true)]
     private string $objectKey;
@@ -31,7 +32,7 @@ class AreaProposalPhoto extends AbstractIdOrmAndUuidApiIdentified
     private string $contentType;
 
     /**
-     * In bytes, as announced before the upload, then checked against the stored object.
+     * In bytes: as announced before the upload, which is checked, then that of the clean copy.
      */
     #[ORM\Column]
     private int $size;
