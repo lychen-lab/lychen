@@ -1,3 +1,9 @@
+---
+paths:
+  - 'libs/vue/business/**'
+  - 'projects/*/app/**'
+---
+
 # The front's business libraries
 
 The front of a domain sits under `libs/vue/business/<domain>/`, cut in parts, each a library of its

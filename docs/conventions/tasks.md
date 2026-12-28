@@ -1,3 +1,16 @@
+---
+paths:
+  - '.moon/**'
+  - '**/moon.yml'
+  - '.github/**'
+  - '**/{Dockerfile,Caddyfile,*.Caddyfile}'
+  - '**/compose*.yml'
+  - 'libs/{docker,caddy}/**'
+  - 'tools/**'
+  - '**/phpstan*.neon'
+  - '.php-cs-fixer.php'
+---
+
 # Common task interface
 
 All tasks run through Moon. Use `moon run <project-id>:<task>`, or `moon run :<task>` (colon

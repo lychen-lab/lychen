@@ -1,3 +1,12 @@
+---
+paths:
+  - '**/*.vue'
+  - 'projects/*/{app,website}/**'
+  - 'projects/{website,storybook}/**'
+  - 'libs/{vue,css,vite,typescript}/**'
+  - '.moon/workspace.yml'
+---
+
 # Frontend (Vue 3 + Vite + Tailwind CSS)
 
 - **Composition API** with `<script setup lang="ts">` — no Options API

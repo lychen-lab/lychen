@@ -1,3 +1,13 @@
+---
+paths:
+  - 'libs/php/*-api-sdk/**'
+  - 'libs/php/api-sdk-config/**'
+  - '.moon/tasks/php-api-sdk.yml'
+  - '.moon/scripts/jane-openapi.sh'
+  - 'projects/*/api/{composer.json,moon.yml}'
+  - 'projects/*/api/config/packages/framework.php'
+---
+
 # PHP API SDKs
 
 An API calls another through that API's PHP SDK, never by hand-written HTTP, with the norm of the

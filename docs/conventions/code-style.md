@@ -1,3 +1,8 @@
+---
+paths:
+  - '**/*.{ts,vue,js,mjs,cjs,yml}'
+---
+
 # Code conventions
 
 - **TypeScript strict mode** everywhere; ESLint flat config with Vue + TS rules

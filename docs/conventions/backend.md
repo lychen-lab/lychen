@@ -1,3 +1,11 @@
+---
+paths:
+  - 'projects/*/api/**'
+  - 'libs/php/**'
+  - 'libs/events/**'
+  - 'projects/common/{rabbitmq,mercure}/**'
+---
+
 # Backend (Symfony 8.2 + API Platform 5.0 + PHP 8.5)
 
 - API Platform auto-generates REST APIs from Doctrine entities

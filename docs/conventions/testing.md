@@ -1,3 +1,13 @@
+---
+paths:
+  - 'projects/*/tests-e2e/**'
+  - 'projects/*/api/tests/**'
+  - '**/phpunit.xml.dist'
+  - 'libs/php/test/**'
+  - '**/*.{test,spec}.ts'
+  - '.moon/tasks/{tag-playwright,tag-symfony,symfony-ci}.yml'
+---
+
 # Testing
 
 **E2E (Playwright):** one `projects/<domain>/tests-e2e` project per app, tagged `playwright`

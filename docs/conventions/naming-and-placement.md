@@ -1,3 +1,11 @@
+---
+paths:
+  - '**/moon.yml'
+  - 'templates/**'
+  - 'libs/typescript/applications/**'
+  - 'libs/vue/applications/**'
+---
+
 # Naming and placement
 
 A path gives the moon id, so that each can be found from the other:
