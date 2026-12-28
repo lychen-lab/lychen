@@ -222,7 +222,9 @@ workflow exists yet.
 - **Notifications**: `Notifier` (`NovuNotifier`, at `NOVU_API_URL` with `NOVU_API_KEY`), called
   from activities only: a trigger of a Novu workflow, to the subscriber that is the person's
   Zitadel id, with a `transactionId` that a retry repeats. Without a key, the notification is
-  only logged. Novu's templates are not in the monorepo.
+  only logged in dev and test, and fails in production, for Temporal to retry it once the key is
+  there. So does a trigger that Novu takes without processing it (a workflow that is off, or has
+  no step). Its errors never quote the payload, as Temporal keeps them. Novu's templates are not in the monorepo.
 - **Locally**, `moon run espace-api:dev` also starts Temporal's development server (`temporal`,
   its web UI on http://localhost:19233) and the worker: the `temporal` compose profile, which
   espace-api's `up` and `down` set. TODO: the shared DEV instances of Temporal and Novu (their

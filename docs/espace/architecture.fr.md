@@ -237,7 +237,10 @@ Ce sur quoi tourneront les workflows de l'[architecture cible](#architecture-cib
 - **Notifications** : `Notifier` (`NovuNotifier`, à `NOVU_API_URL` avec `NOVU_API_KEY`), appelé
   depuis les activities uniquement : un déclenchement d'un workflow Novu, pour le subscriber
   qu'est l'ID Zitadel de la personne, avec un `transactionId` qu'une nouvelle tentative répète.
-  Sans clé, la notification est seulement journalisée. Les templates Novu ne sont pas dans le
+  Sans clé, la notification est seulement journalisée en dev et en test, et échoue en
+  production, pour que Temporal la reprenne une fois la clé en place. De même pour un
+  déclenchement que Novu accepte sans le traiter (un workflow désactivé, ou sans étape). Ses
+  erreurs ne citent jamais le contenu, car Temporal les conserve. Les templates Novu ne sont pas dans le
   monorepo.
 - **En local**, `moon run espace-api:dev` démarre aussi le serveur de développement de Temporal
   (`temporal`, son interface web sur http://localhost:19233) et le worker : le profil compose
