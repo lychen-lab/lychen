@@ -55,7 +55,7 @@
         :photos="proposal.photos ?? []"
         :editable="state === AREA_PROPOSAL_STATE.Draft"
         :uploading="uploading"
-        :busy="photoMove.isPending.value || photoRemoval.isPending.value"
+        :busy="photoArranging"
         :error-message="photoError"
         @add="addPhotos"
         @move="movePhoto"
@@ -115,7 +115,7 @@
           <Button
             :label="t('submit')"
             :loading="submission.isPending.value"
-            :disabled="busy"
+            :disabled="busy || photosChanging"
             @click="run(submission, proposal.uuid)"
           />
         </template>
@@ -264,6 +264,9 @@ const upload = useUploadAreaProposalPhoto();
 const photoMove = useMoveAreaProposalPhoto();
 const photoRemoval = useDeleteAreaProposalPhoto();
 const uploading = ref(0);
+const photoArranging = computed(() => photoMove.isPending.value || photoRemoval.isPending.value);
+// Once submitted, the proposal takes no photo any more: those still on their way would be lost.
+const photosChanging = computed(() => uploading.value > 0 || photoArranging.value);
 const photoFailure = ref<unknown>();
 const photoError = computed(() =>
   photoFailure.value === undefined ? undefined : t(photoErrorKey(photoFailure.value)),

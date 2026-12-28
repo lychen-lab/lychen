@@ -116,7 +116,8 @@ ou renvoyées par la modération. Chacune a son workflow Symfony, de même forme
 - **Front :** l'écran `/moderation` d'espace-app (`views/moderation`, `views/moderation-listing`)
   montre les deux files et applique les transitions via `usePublishAreaProposal`,
   `useRejectAreaProposal`, `useApproveAreaRequest` et `useRejectAreaRequest`
-  (`libs/vue/business/espace/api`). L'app lit le rôle dans le claim `urn:zitadel:iam:org:project:roles`
+  (`libs/vue/business/espace/api`). Une annonce y montre tout ce que sa publication rend public,
+  photos, détails et règles compris. L'app lit le rôle dans le claim `urn:zitadel:iam:org:project:roles`
   du profil utilisateur (`hasRole()` de l'auth que donne `createZitadelAuth`,
   `libs/vue/zitadel`), seulement pour afficher l'entrée et protéger les routes. Une transition
   sur un listing qu'un autre modérateur a déjà traité est un 409 (ou un 404 une fois redevenu
