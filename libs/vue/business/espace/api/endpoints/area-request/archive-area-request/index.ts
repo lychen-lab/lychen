@@ -1,0 +1,1 @@
+export { useArchiveAreaRequest } from './useArchiveAreaRequest';

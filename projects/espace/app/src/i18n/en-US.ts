@@ -6,6 +6,7 @@ export default {
     proposals: 'Spaces',
     requests: 'Requests',
     mine: 'My spaces',
+    my_requests: 'My requests',
     favorites: 'Favorites',
     moderation: 'Moderation',
   },
@@ -32,12 +33,6 @@ export default {
     newest_first: 'Newest first',
     oldest_first: 'Oldest first',
     reset: 'Clear filters',
-  },
-  pagination: {
-    label: 'Pagination',
-    previous: 'Previous page',
-    next: 'Next page',
-    position: 'Page {page} of {total}',
   },
   favorite: {
     add: 'Add to favorites',

@@ -1,7 +1,20 @@
-import type { ApiAreaRequestsGetCollectionData } from '@lychen/typescript-espace-api-sdk/generated/espace-api';
+import type {
+  ApiAreaRequestsGetCollectionData,
+  ApiAreaRequestsplaceCountsGetData,
+} from '@lychen/typescript-espace-api-sdk/generated/espace-api';
 import { createResourceQueryKeys } from '@lychen/vue-api-query/queryKeys';
 
-export const areaRequestKeys = createResourceQueryKeys<ApiAreaRequestsGetCollectionData['query']>(
+const keys = createResourceQueryKeys<ApiAreaRequestsGetCollectionData['query']>(
   'espace',
   'area-request',
 );
+
+export const areaRequestKeys = {
+  ...keys,
+  /**
+   * The counts by state of the lists these filters select. Under `lists()`, so that whatever
+   * refetches the lists (a mutation's upkeep) refetches them too.
+   */
+  stateCounts: (filters: ApiAreaRequestsplaceCountsGetData['query']) =>
+    [...keys.lists(), 'state-counts', filters] as const,
+};

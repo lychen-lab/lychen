@@ -106,8 +106,7 @@ const { filters, hasActiveFilters, apiQuery, update, reset } = useCollectionFilt
 const { isFavorite, toggleFavorite } = useFavorites();
 
 // The collection also returns the user's own drafts: this screen is the public listing.
-// The pages load one after the other, so the filters go without theirs: changing them starts
-// over from the first page.
+// The pages load one after the other: changing the filters starts over from the first page.
 const {
   data,
   isPending,
@@ -120,10 +119,7 @@ const {
   fetchNextPage,
   refetch,
 } = useGetInfiniteAreaProposals(
-  () => {
-    const { page: _page, ...query } = apiQuery.value;
-    return { ...query, place: AREA_PROPOSAL_STATE.Published };
-  },
+  () => ({ ...apiQuery.value, place: AREA_PROPOSAL_STATE.Published }),
   {
     // Keep the current list on screen while a new search loads.
     placeholderData: keepPreviousData,
