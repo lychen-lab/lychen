@@ -27,7 +27,7 @@ final class PhotoRules
     /** How long the browser has to upload a photo once it got its URL. */
     public const string UPLOAD_TTL = '+15 minutes';
 
-    /** How long a photo's URL shows it. */
+    /** How long a photo's URL shows it, at least (PhotoDownloadUrls). */
     public const string DOWNLOAD_TTL = '+1 hour';
 
     /** How long a photo may wait for its upload before PurgePendingPhotosCommand removes it. */

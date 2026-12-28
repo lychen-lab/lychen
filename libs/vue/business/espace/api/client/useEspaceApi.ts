@@ -12,10 +12,21 @@ const api = new EspaceApi({
   }),
 });
 
+// The public reads (`/api/public/`) send no token: the public site has none, and a token would
+// keep a shared cache from serving the answer to anyone else (`Vary: Authorization`).
+const publicApi = new EspaceApi({
+  client: createApiClient(createClient, { baseUrl: import.meta.env.VITE_ESPACE_API_URL }),
+});
+
 /**
  * The espace-api SDK, for this lib's endpoint composables only: the front calls those,
  * which speak its models, never the SDK and the API's representations directly.
  */
 export function useEspaceApi() {
   return { api };
+}
+
+/** The same SDK without a token, for the public reads of this lib's endpoint composables only. */
+export function usePublicEspaceApi() {
+  return { api: publicApi };
 }

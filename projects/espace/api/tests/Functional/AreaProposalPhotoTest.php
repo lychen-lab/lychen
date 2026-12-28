@@ -55,7 +55,7 @@ class AreaProposalPhotoTest extends AbstractApiTestCase
             ->assertStatus(200)
             ->assertJsonMatches('status', 'ready')
             ->assertJsonMatches('uploadUrl', null)
-            ->assertJsonMatches('url', \sprintf('https://storage.test/%s?expires=%d', $photo->getObjectKey(), new \DateTimeImmutable(PhotoRules::DOWNLOAD_TTL)->getTimestamp()));
+            ->assertJsonMatches("starts_with(url, 'https://storage.test/{$photo->getObjectKey()}?expires=')", true);
 
         $this->browser()
             ->actingAs($owner)
