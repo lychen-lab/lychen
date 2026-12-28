@@ -118,6 +118,8 @@ on the `espace` tenant — see [deployment.md](../deployment.md#central-mercure-
   proposals' topics, while the API hides a proposal in any other place from most of them. Such a
   change, like a deletion, is pushed as the `@id` alone, and a screen that shows the proposal reads
   it with a `GET` (200 for its proposer, with its `rejectionReason`; 404 for the others).
+  Topics or tokens per user were not chosen: what a moderator may read changes with every
+  submission, while a token lives an hour, and the visibility rules would be written twice.
 - **Not a notification channel.** Mercure mirrors data to screens that are open. espace
   sends no notification yet: the target design sends them from Temporal activities, through
   Novu.

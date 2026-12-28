@@ -126,6 +126,9 @@ du monorepo, sur le tenant `espace` — voir [deployment.md](../deployment.md#ce
   état. Un tel changement, comme une suppression, est poussé sous la forme du seul `@id`, et un
   écran qui affiche la proposition la relit par un `GET` (200 pour son auteur, avec son
   `rejectionReason` ; 404 pour les autres).
+  Des topics ou des jetons par utilisateur n'ont pas été retenus : ce qu'un modérateur peut lire
+  change à chaque soumission, quand un jeton vit une heure, et les règles de visibilité seraient
+  écrites deux fois.
 - **Pas un canal de notification.** Mercure reflète les données sur les écrans ouverts.
   espace n'envoie encore aucune notification : l'architecture cible les envoie depuis les
   activités Temporal, via Novu.

@@ -3,11 +3,15 @@
 namespace App\Tests\Functional;
 
 use App\Entity\AreaProposal;
+use App\Entity\Person;
 use App\Factory\AreaProposalFactory;
 use App\Factory\PersonFactory;
 use App\Security\Role;
 use App\Workflow\AreaProposal\AreaProposalWorkflow;
 use Doctrine\ORM\EntityManagerInterface;
+use Lcobucci\JWT\Encoding\JoseEncoder;
+use Lcobucci\JWT\Token\Parser;
+use Lcobucci\JWT\UnencryptedToken;
 use Lychen\Test\AbstractApiTestCase;
 use PHPUnit\Framework\Attributes\TestWith;
 use Symfony\Component\Mercure\Update;
@@ -79,6 +83,31 @@ class AreaProposalMercureTest extends AbstractApiTestCase
         self::assertSame(['@id' => $iri], self::payload(self::assertPublishedOnce($iri)));
     }
 
+    /**
+     * The same for a change made outside the API, with the reader the rule is for: someone who
+     * cannot GET the proposal, but whose token lets the hub deliver them its updates.
+     */
+    #[TestWith([AreaProposalWorkflow::PLACE_DRAFT])]
+    #[TestWith([AreaProposalWorkflow::PLACE_VERIFICATION])]
+    #[TestWith([AreaProposalWorkflow::PLACE_ARCHIVED])]
+    public function testProposalThatIsNotPublishedReachesOtherUsersAsItsIriAlone(string $place): void
+    {
+        $proposal = AreaProposalFactory::createOne(['place' => $place]);
+        $iri = '/api/area_proposals/'.$proposal->getUuid();
+        self::getMercureHub()->reset();
+
+        $proposal->setDescription('Encore plus secret.');
+        self::getContainer()->get(EntityManagerInterface::class)->flush();
+
+        // Read before any request: a request reboots the kernel, and with it the traced hub.
+        $update = self::assertPublishedOnce($iri);
+
+        $stranger = PersonFactory::createOne();
+        $this->browser()->actingAs($stranger)->get($iri)->assertStatus(404);
+        self::assertTrue($this->subscriptionAllows($stranger, $iri), 'Every signed-in user hears the proposals\' topics.');
+        self::assertSame(['@id' => $iri], self::payload($update));
+    }
+
     public function testRemovedProposalIsPushedAsItsIriAlone(): void
     {
         $proposal = self::createProposal();
@@ -100,6 +129,30 @@ class AreaProposalMercureTest extends AbstractApiTestCase
         $proposal = self::createProposal();
 
         self::assertPublishedOnce('/api/area_proposals/'.$proposal->getUuid());
+    }
+
+    /**
+     * Whether the subscriber token the API gives this person lets the hub deliver them an
+     * update on the given topic: what the hub itself checks, URL patterns included.
+     */
+    private function subscriptionAllows(Person $person, string $topic): bool
+    {
+        $subscription = $this->browser()->actingAs($person)->get('/api/mercure_subscription')->assertStatus(200)->json()->decoded();
+        $token = new Parser(new JoseEncoder())->parse($subscription['token']);
+        self::assertInstanceOf(UnencryptedToken::class, $token);
+
+        foreach ($token->claims()->get('authorization_details') as $detail) {
+            foreach ($detail['topics'] as ['match' => $match, 'match_type' => $type]) {
+                $pattern = 'urlpattern' === $type
+                    ? '#^'.preg_replace('#\\\\:[A-Za-z_]+#', '[^/]+', preg_quote($match, '#')).'$#'
+                    : '#^'.preg_quote($match, '#').'$#';
+                if (preg_match($pattern, $topic)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     /**
