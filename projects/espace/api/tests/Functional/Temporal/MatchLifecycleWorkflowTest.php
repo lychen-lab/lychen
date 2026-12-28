@@ -50,6 +50,21 @@ final class MatchLifecycleWorkflowTest extends WorkflowTestCase
         self::assertSame(MatchLifecycleWorkflow::OUTCOME_EXPIRED, $this->start()->getResult('string'));
     }
 
+    /** Novu may refuse it for days: a template missing, a key not set. */
+    public function testANotificationThatFailsHoldsNothingBack(): void
+    {
+        $this->activityMocks->expectFailure('MatchLifecycle.notifyOwner', new \RuntimeException('Novu answered 503.'));
+        $this->activityMocks->expectCompletion('MatchLifecycle.notifyRequesterOfAcceptance', true);
+        $matchId = (string) Uuid::v7();
+        $workflow = $this->workflowClient->newWorkflowStub(MatchLifecycleWorkflow::class, $this->options($matchId));
+        $run = $this->workflowClient->start($workflow, $matchId);
+
+        $workflow->answered();
+
+        // The deadline is not worth skipping: 14 days of retries take the test server half a minute.
+        self::assertSame(MatchLifecycleWorkflow::OUTCOME_ACCEPTED, $run->getResult('string', 10));
+    }
+
     public function testAnAnswerWhoseSignalWasLostIsToldAtTheDeadline(): void
     {
         $this->activityMocks->expectCompletion('MatchLifecycle.notifyOwner', true);

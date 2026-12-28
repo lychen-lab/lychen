@@ -55,7 +55,10 @@ final class MatchLifecycleWorkflow
         $execution = Workflow::getInfo()->execution;
         $run = $execution->getID().'-'.$execution->getRunID();
 
-        yield $activities->notifyOwner($matchId, $run.'-requested');
+        // Alongside the deadline, which a notification that keeps failing must not hold.
+        Workflow::async(static function () use ($activities, $matchId, $run): \Generator {
+            yield $activities->notifyOwner($matchId, $run.'-requested');
+        });
 
         $answered = yield Workflow::awaitWithTimeout(
             CarbonInterval::days(AreaMatchLifecycle::RESPONSE_DAYS),

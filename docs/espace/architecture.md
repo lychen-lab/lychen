@@ -125,9 +125,9 @@ own Symfony workflow, with the same shape:
 
 A person looking for a space asks a published proposal's owner for a contact (B4): the
 `AreaMatch` entity, its lifecycle the `area_match_lifecycle` state machine
-(`AreaMatchWorkflow`), stored in the database. It is the pair that the target's
-`MatchLifecycleWorkflow` will drive ([target architecture](#4-matchlifecycleworkflow)): Temporal
-does not run it yet, the API's operations do.
+(`AreaMatchWorkflow`), stored in the database. The API's operations
+apply the parties' transitions, and Temporal's `MatchLifecycleWorkflow` tells them and expires an
+unanswered request ([Contact lifecycle](#contact-lifecycle-matchlifecycleworkflow)).
 
 | Place       | Reached by                          | Who                                  |
 | ----------- | ----------------------------------- | ------------------------------------ |
@@ -292,7 +292,8 @@ parties are told of it, and its deadline is Temporal's timer.
   What follows the answer (the conversation, `agree`, a later `cancel`) is no longer its
   concern. As for the proposals, the calls leave once the change is committed
   (`App\Temporal\CommittedTemporalCalls`), and Temporal out of reach fails no request.
-- **Its steps**: the activity `notifyOwner`, then the wait for `answered`, 14 days at most
+- **Its steps**: the activity `notifyOwner` and, alongside, so that a notification that keeps
+  failing does not hold the deadline, the wait for `answered`, 14 days at most
   (`AreaMatchLifecycle::RESPONSE_DAYS`, the delay of `respondBy`), then:
   - unanswered, the activity `expire` applies `expire` through `AreaMatchLifecycle` (it fails,
     for Temporal to retry it, while the contact is not yet past its `respondBy`: the clocks of

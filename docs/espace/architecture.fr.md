@@ -135,9 +135,10 @@ ou renvoyées par la modération. Chacune a son workflow Symfony, de même forme
 
 Une personne qui cherche un espace demande au propriétaire d'une proposition publiée une mise en
 relation (B4) : l'entité `AreaMatch`, dont le cycle de vie est la state machine
-`area_match_lifecycle` (`AreaMatchWorkflow`), stockée en base. C'est la paire que pilotera le
-`MatchLifecycleWorkflow` de la cible ([architecture cible](#4-matchlifecycleworkflow)) :
-Temporal ne la fait pas encore tourner, les opérations de l'API si.
+`area_match_lifecycle` (`AreaMatchWorkflow`), stockée en base. Les
+opérations de l'API appliquent les transitions des deux parties, et le `MatchLifecycleWorkflow` de
+Temporal les prévient et fait expirer une demande sans réponse
+([Cycle de vie d'une mise en relation](#cycle-de-vie-dune-mise-en-relation-matchlifecycleworkflow)).
 
 | Place       | Atteinte par                        | Qui                                       |
 | ----------- | ----------------------------------- | ----------------------------------------- |
@@ -313,7 +314,8 @@ parties d'une mise en relation en sont prévenues, et son échéance est un time
   le concerne plus. Comme pour les propositions, les appels partent une fois le changement validé
   en base (`App\Temporal\CommittedTemporalCalls`), et Temporal injoignable ne fait échouer
   aucune requête.
-- **Ses étapes** : l'activity `notifyOwner`, puis l'attente d'`answered`, 14 jours au plus
+- **Ses étapes** : l'activity `notifyOwner` et, en parallèle, pour qu'une notification qui échoue
+  sans cesse ne retienne pas le délai, l'attente d'`answered`, 14 jours au plus
   (`AreaMatchLifecycle::RESPONSE_DAYS`, le délai de `respondBy`), puis :
   - sans réponse, l'activity `expire` applique `expire` par `AreaMatchLifecycle` (elle échoue,
     pour que Temporal la rejoue, tant que la mise en relation n'a pas passé son `respondBy` :

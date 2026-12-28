@@ -9,6 +9,8 @@ use App\Factory\AreaProposalFactory;
 use App\Factory\PersonFactory;
 use App\Temporal\AreaMatch\MatchLifecycleWorkflow;
 use App\Tests\Utils\RecordingTemporalClient;
+use App\Workflow\AreaMatch\AreaMatchLifecycle;
+use App\Workflow\AreaMatch\AreaMatchWorkflow;
 use App\Workflow\AreaProposal\AreaProposalWorkflow;
 use Lychen\Test\AbstractApiTestCase;
 
@@ -61,6 +63,24 @@ final class MatchLifecycleTriggerTest extends AbstractApiTestCase
         self::assertSame([
             ['signalWithStart', MatchLifecycleWorkflow::TYPE, MatchLifecycleWorkflow::workflowId($id), MatchLifecycleWorkflow::SIGNAL_ANSWERED, $id],
         ], RecordingTemporalClient::calls());
+    }
+
+    /** Its activities read the answer: before the commit, they would find none and end it. */
+    public function testTheAnswerIsSignalledOnceTheWholeTransactionIsCommitted(): void
+    {
+        $match = AreaMatchFactory::createOne();
+        RecordingTemporalClient::reset();
+        $manager = self::getContainer()->get('doctrine')->getManager();
+        $connection = $manager->getConnection();
+
+        $connection->beginTransaction();
+        self::getContainer()->get(AreaMatchLifecycle::class)->apply($match, AreaMatchWorkflow::TRANSITION_ACCEPT);
+        $manager->flush();
+        $beforeTheCommit = RecordingTemporalClient::calls();
+        $connection->commit();
+
+        self::assertSame([], $beforeTheCommit);
+        self::assertCount(1, RecordingTemporalClient::calls());
     }
 
     public function testTemporalOutOfReachFailsNoRequest(): void
