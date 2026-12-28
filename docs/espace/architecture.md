@@ -20,7 +20,10 @@ so is the lifecycle of a contact, as a Symfony workflow (see [Contacts](#contact
   land proposals and requests, shows one, and keeps favourites in the browser's `localStorage`
   (not tied to the account). A proposal's page shows its photos, characteristics, rules and host
   (`libs/vue/business/espace/core`'s `LandProposalGallery`, `LandProposalCharacteristics`, `LandProposalRules`,
-  `LandProposalHost`), a card its first photo. Under "My spaces" (`/my-land-proposals`), an owner
+  `LandProposalHost`), a card its first photo. The list of proposals searches by city, activity,
+  kind of space, smallest surface and around the person (the browser's location, kept to two
+  decimals, with a radius; each card then gives its distance), every filter in the URL
+  (`views/land-proposals/proposalFilters.ts`, `LandProposalFilters`). Under "My spaces" (`/my-land-proposals`), an owner
   creates a land proposal with its details, edits it as a draft, adds, orders and removes its
   photos on the draft's page (`LandProposalPhotosEditor`), submits it to moderation, follows its
   state, archives or deletes it. Moderators review the submitted listings under `/moderation`. Requests have no screens of
