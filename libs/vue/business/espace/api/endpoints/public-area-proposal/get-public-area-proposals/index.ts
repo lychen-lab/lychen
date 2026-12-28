@@ -1,0 +1,1 @@
+export { useGetPublicAreaProposals } from './useGetPublicAreaProposals';
