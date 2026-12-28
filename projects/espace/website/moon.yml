@@ -4,6 +4,8 @@ dependsOn:
   - docker-frontend
   - typescript-espace
   - vite-ssg
+  - vue-business-espace-api
+  - vue-business-espace-core
   - vue-color-scheme
   - vue-components-core
   - vue-components-website

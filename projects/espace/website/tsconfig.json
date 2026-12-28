@@ -9,6 +9,12 @@
       "path": "../../../libs/vite/ssg"
     },
     {
+      "path": "../../../libs/vue/business/espace/api"
+    },
+    {
+      "path": "../../../libs/vue/business/espace/core"
+    },
+    {
       "path": "../../../libs/vue/color-scheme"
     },
     {

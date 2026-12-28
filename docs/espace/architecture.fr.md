@@ -37,8 +37,15 @@ Novu : rien n'en existe encore. Sa part Minio, les photos des propositions, est 
 - **`espace-website`** (`projects/espace/website`) : site statique (SSG) : une page d'accueil, le
   fonctionnement (avec une FAQ), les conditions d'utilisation et la politique de confidentialité
   propre à Espace (les formulaires et l'application vers lesquels il mène, que la politique
-  commune des sites statiques ne couvre pas). Ses appels à l'action ouvrent encore les
-  formulaires Tally.
+  commune des sites statiques ne couvre pas). Sa page d'accueil montre les dernières
+  propositions publiées et leur nombre, par la lecture publique (`HomeListings`), chacune avec sa
+  page, `/space?id=<uuid>` (une page prérendue qui lit sa proposition dans le navigateur, en
+  `noindex`, donc hors du sitemap). Le site ne lit rien au prérendu : ses pages disent qu'elles
+  chargent, puis ce que donne l'API, ou qu'elle ne donne rien. Ses appels à l'action ouvrent les
+  formulaires Tally tant que `VITE_ESPACE_APP_URL` ne donne pas l'adresse de l'application, puis
+  ses pages, celle d'une proposition comprise (`useAppLinks`,
+  `libs/typescript/espace/links/appLinks.ts`). En local, son `.env.local` fixe
+  `VITE_ESPACE_API_URL` (et `VITE_ESPACE_APP_URL`, au besoin).
 
 Les trois sont déployés via Dokploy par le pipeline du monorepo
 ([deployment.md](../deployment.md)). L'API s'appuie sur les services partagés :
