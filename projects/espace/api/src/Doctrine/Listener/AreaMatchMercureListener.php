@@ -59,7 +59,7 @@ final class AreaMatchMercureListener implements ResetInterface
         $this->messages[(string) $message->getUuid()] = $message;
     }
 
-    /** After the commit, as AreaProposalMercureListener. */
+    /** Once the flush is over, as AreaProposalMercureListener. */
     public function postFlush(): void
     {
         [$matches, $messages] = [$this->matches, $this->messages];

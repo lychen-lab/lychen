@@ -55,8 +55,9 @@ final class AreaProposalMercureListener implements ResetInterface
     }
 
     /**
-     * The post* events above fire inside the flush's transaction, so publishing from them
-     * would announce changes a rollback can still undo. postFlush comes after the commit.
+     * The post* events above fire in the middle of the flush: the resource is mapped once the
+     * flush is over, when all it writes can be read. That is not always after the commit, as the
+     * flush may be nested in a wider transaction: the publisher waits for it.
      */
     public function postFlush(): void
     {
