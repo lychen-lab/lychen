@@ -28,12 +28,13 @@ TypeScript SDKs:
   default sent.
 - Every call answers or throws, at the call: a documented error status throws its own exception
   (`ApiPlantsUuidGetNotFoundException`, a `NotFoundException`), any other non-2xx a
-  `BadResponseException`, all an `ApiException` holding the response. Writes send the
-  `Content-Type` of their spec (JSON-LD, Merge Patch). A property a response leaves out stays
-  uninitialized: read it with `??` or `isset()`.
+  `BadResponseException`, all an `ApiException`. A network failure or a body that does not decode
+  throws something else: catch what `FloraPlantClient` catches. Writes send the `Content-Type` of
+  their spec (JSON-LD, Merge Patch). A property a response leaves out stays uninitialized (read it
+  with `??` or `isset()`), unless the spec gives it a default, which it then reads as.
 - The calling API gives the SDK its Symfony HttpClient: a scoped client (`framework.php`:
-  `base_uri` from an env var, headers, a fixed `auth_bearer`), and the `Client` as a service on it,
-  `->factory([Client::class, 'create'])->args([service('flora.client')])` (tera-api's
+  `base_uri` from an env var, headers, an `auth_bearer` if the API needs one), and the `Client` as a
+  service on it, `->factory([Client::class, 'create'])->args([service('flora.client')])` (tera-api's
   `services.php`). `create()` takes decorators of that client as its second argument.
 - One class of the calling API wraps the SDK and maps its models to its own, as the frontends'
   endpoint composables do: tera-api's `Service/Flora/FloraPlantClient`, the seam its tests mock.

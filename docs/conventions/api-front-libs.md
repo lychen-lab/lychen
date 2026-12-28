@@ -75,7 +75,7 @@ Never add a library of shared entity types, nor a mapper that only copies or ren
   app's `.env` maps each one to a `${…}` placeholder that the image's entrypoint fills in from the
   container's environment (vite-plugin-env-runtime). A new app names that container variable after
   the `VITE_` one, without the prefix (`VITE_TERA_API_URL="${TERA_API_URL}"`); espace-app and
-  myko-app keep `ESPACE_API_HOST` and `MYKO_API_HOST`, which Dokploy sets. Locally, a git-ignored
+  myko-app keep `ESPACE_API_HOST` and `MYKO_API_HOST`. Locally, a git-ignored
   `.env.local` sets the values, or a committed `.env.development` its non-secret defaults
   (myko-app's API URL), which wins over `.env.local` (only a `.env.development.local` overrides it).
 

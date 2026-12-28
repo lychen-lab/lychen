@@ -40,7 +40,7 @@ Demo data, for local runs only, from `projects/myko/api`:
   `projects/espace/api/src/Entity/Person.php`.
 - **Ownership**: as Tera's `Land`. A Doctrine listener sets the owner on creation
   (`LandLinkOwnerListener`), query extensions filter collections and items by owner
-  (`LandRequestExtension`), voters guard writes.
+  (`LandRequestExtension`), for the writes too: myko has no voter.
 - **App**: `projects/espace/app` (`views/<name>/View.vue` with its `i18n/` folder, `router/`,
   `layouts/`). Endpoint composables: `libs/vue/business/espace/api`
   (see [`docs/conventions/api-front-libs.md`](../../docs/conventions/api-front-libs.md)). A component
@@ -151,8 +151,8 @@ in Flora.
   and will later be engraved on steel. One function writes it, one reads it, a test pins it. In a
   production build the origin comes from `VITE_MYKO_APP_URL` only, never from wherever the app
   happens to run, and the app is served at the root of its domain.
-- Forms use the repository's form stack, as Tera's (`libs/vue/business/tera/core/land/forms/`): a zod
-  schema, TanStack Form's `useForm` (the schema as its `validators.onChange`, parsed again in
+- Forms use the repository's form stack, as `libs/vue/business/myko/core/zone/forms/ZoneForm.vue`: a
+  zod schema, TanStack Form's `useForm` (the schema as its `validators.onChange`, parsed again in
   `onSubmit` to give the input), the `components-core/form` fields inside its `<Form :form>`. A
   form emits its input; the screen adds the log it applies to, calls the endpoint and shows its
   errors. The API has the last word.
@@ -163,7 +163,7 @@ in Flora.
 - Every string in `fr-FR` (default) and `en-US`, in the view's `i18n/` folder, as in Espace. Each
   `en-US` file is typed from its `fr-FR` (`satisfies typeof frFr`), so a missing key fails the
   type check.
-- Reuse `components-core` and `components-app` before writing a component.
+- Reuse `components-core` before writing a component.
   Myko-specific components go in `libs/vue/business/myko/core`.
 - Quick entries (journal, harvest, inoculation, transitions) open in a bottom sheet: three taps at
   most for a common entry.

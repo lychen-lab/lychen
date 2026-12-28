@@ -10,7 +10,18 @@ paths:
 
 # Testing
 
-**E2E (Playwright):** one `projects/<domain>/tests-e2e` project per app, tagged `playwright`
+**Frontends and TypeScript libraries (Vitest):** a test sits next to the file it tests
+(`<name>.test.ts`). One that needs a DOM starts with `// @vitest-environment jsdom`.
+
+```bash
+moon run vue-business-myko-core:test                     # Every test of a project
+moon run typescript-myko:test -- qr/mushroomLogQr.test.ts # One file, its path from the project's root
+```
+
+A path that matches no file passes too (`--passWithNoTests`): check that the test ran.
+
+**E2E (Playwright):** one `projects/<domain>/tests-e2e` project per domain that has a suite (tera
+and myko; espace has none), tagged `playwright`
 (`.moon/tasks/tag-playwright.yml`), in the frontend stack for `lint`, `format` and `typecheck`
 but without its vitest `test` (`workspace.inheritedTasks.exclude`). QG runs every affected
 `test-e2e` but tera's, which needs a running stack and a real Zitadel (`runInCI: false`). Tera's

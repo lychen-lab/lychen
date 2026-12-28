@@ -84,6 +84,13 @@ tsconfig.tsbuildinfo
 .idea/runConfigurations/
 ###< JetBrain/PHPStorm ###
 
+###> Claude Code ###
+# One developer's settings and notes, and the worktrees of their sessions
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
+###< Claude Code ###
+
 ###> Project ###
 # Public folder
 projects/**/public/*
