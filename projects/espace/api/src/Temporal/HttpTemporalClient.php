@@ -52,7 +52,7 @@ final readonly class HttpTemporalClient implements TemporalClient
             'taskQueue' => ['name' => $this->taskQueue],
             'input' => array_values($ids),
             'workflowIdConflictPolicy' => 'WORKFLOW_ID_CONFLICT_POLICY_USE_EXISTING',
-        ], $workflowId);
+        ]);
     }
 
     private function workflowPath(string $workflowId): string

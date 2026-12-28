@@ -21,6 +21,7 @@ fulfill the contract as they are.
 | `Validator\UuidExists` | Reports every unknown uuid as a 422 on its property (`seedLibrary`, `characteristics[1]`), before any mapping. |
 | `Doctrine\MappedAssociationResolver` | Finds the entity a DTO property refers to, from the `#[Map]` and Doctrine mappings. |
 | `Doctrine\UuidEntityFinder` | Loads entities by uuid, one query per call. |
+| `Doctrine\AfterCommit` | Runs a call once the outermost transaction is committed, never if it is rolled back: what another process, which reads the database, must be told of a change. |
 | `State\WorkflowTransitionProcessor` | Applies a workflow transition to the entity behind a resource, in one transaction on the entity locked with `SELECT ... FOR UPDATE`, persists it, answers with the mapped resource (409 when the state does not allow it). |
 | `State\WorkflowDefinitionProvider` | Exposes the places and transitions of the workflow of the entity behind a resource, the same for every item, as an `Output\WorkflowDefinition`. |
 | `State\WorkflowDiagramProvider` | Serves a resource's `/workflow_mermaid` operation: the Mermaid diagram of its entity's workflow, current places outlined (`Output\WorkflowDiagram`), the entity loaded like the resource's Get. |
@@ -122,6 +123,11 @@ the lock, and then sees the outcome of the first: two requests cannot both pass 
 workflow's listeners persist commits with the new state or not at all, which is how an
 event recorded in lychen/event-bus's outbox from a `completed` listener is published if,
 and only if, the transition happened (see flora-api's `SeedLotWorkflowSubscriber`).
+
+Doctrine's `postFlush` comes before that commit, since the flush is nested in the processor's
+transaction. What must follow the commit, such as a call to another process that reads the
+change, goes through `AfterCommit::run()` (see espace-api's `ValidationAreaProposalTrigger`).
+The call is not kept anywhere: what must not be lost goes through the outbox.
 
 ## Workflow definition
 

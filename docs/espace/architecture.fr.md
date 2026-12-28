@@ -268,7 +268,7 @@ proposition soumise est vérifiée, attend la modération, et son propriétaire 
 
 - **Démarré par le `submit` du propriétaire, signalé par la décision de la modération** :
   `ValidationAreaProposalTrigger` relève les transitions d'`area_proposal_publishing` (quel
-  qu'en soit l'auteur) et, une fois validées en base (`postFlush` de Doctrine), démarre le
+  qu'en soit l'auteur) et, une fois validées en base (`AfterCommit`, lychen/api), démarre le
   workflow avec l'UUID de la proposition, ou lui envoie le signal `decided` (sans argument)
   après `publish` ou `reject`, par signal-with-start : une décision atteint un workflow même
   si son démarrage a été perdu. Temporal injoignable ne fait échouer aucune requête, le

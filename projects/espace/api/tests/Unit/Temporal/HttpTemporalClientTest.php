@@ -78,6 +78,13 @@ final class HttpTemporalClientTest extends TestCase
         }
     }
 
+    public function testASignalWithStartNeedsNoRunningWorkflowEither(): void
+    {
+        $this->expectException(TemporalUnavailable::class);
+
+        $this->client(new MockResponse('{"code":5}', ['http_code' => 404]))->signalWithStart('MatchingWorkflow', 'matching-01', 'decided', '01');
+    }
+
     private function client(MockResponse $response): HttpTemporalClient
     {
         return new HttpTemporalClient(new MockHttpClient($response, 'http://temporal:7243/'), 'espace-ns', 'espace');

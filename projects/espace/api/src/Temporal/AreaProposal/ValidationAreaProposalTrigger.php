@@ -8,12 +8,10 @@ use App\Entity\AreaProposal;
 use App\Temporal\TemporalClient;
 use App\Temporal\TemporalUnavailable;
 use App\Workflow\AreaProposal\AreaProposalWorkflow;
-use Doctrine\Bundle\DoctrineBundle\Attribute\AsDoctrineListener;
-use Doctrine\ORM\Events;
+use Lychen\Api\Doctrine\AfterCommit;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Workflow\Attribute\AsCompletedListener;
 use Symfony\Component\Workflow\Event\CompletedEvent;
-use Symfony\Contracts\Service\ResetInterface;
 
 /**
  * Hands a proposal's validation to Temporal: its owner's `submit` starts
@@ -21,20 +19,16 @@ use Symfony\Contracts\Service\ResetInterface;
  * (starting it first if its start was lost). Whoever applies the transition: the API's
  * operations, or any other code going through the Symfony workflow.
  *
- * Only once the change is committed, so that the activities read it: a transition is
- * noted when applied, sent after the flush. Temporal being unreachable then fails no
- * request, which has already been written: it is logged, and the next decision's
- * signal starts the workflow that is missing.
+ * Only once the change is committed (AfterCommit), so that the activities read it.
+ * Temporal being unreachable then fails no request, which has already been written: it is
+ * logged, and the next decision's signal starts the workflow that is missing.
  */
-#[AsDoctrineListener(event: Events::postFlush)]
-final class ValidationAreaProposalTrigger implements ResetInterface
+final readonly class ValidationAreaProposalTrigger
 {
-    /** @var array<string, bool> the proposals transitioned in the flush in progress: whether moderation decided, by UUID */
-    private array $transitioned = [];
-
     public function __construct(
-        private readonly TemporalClient $temporal,
-        private readonly LoggerInterface $logger,
+        private TemporalClient $temporal,
+        private LoggerInterface $logger,
+        private AfterCommit $afterCommit,
     ) {
     }
 
@@ -47,39 +41,29 @@ final class ValidationAreaProposalTrigger implements ResetInterface
             return;
         }
 
-        if (AreaProposalWorkflow::TRANSITION_SUBMIT === $transition) {
-            $this->transitioned[(string) $proposal->getUuid()] = false;
-        } elseif (\in_array($transition, AreaProposalWorkflow::MODERATION_TRANSITIONS, true)) {
-            $this->transitioned[(string) $proposal->getUuid()] = true;
+        $decided = \in_array($transition, AreaProposalWorkflow::MODERATION_TRANSITIONS, true);
+        if ($decided || AreaProposalWorkflow::TRANSITION_SUBMIT === $transition) {
+            $proposalId = (string) $proposal->getUuid();
+            $this->afterCommit->run(ValidationAreaProposalWorkflow::workflowId($proposalId), fn () => $this->send($proposalId, $decided));
         }
     }
 
-    public function postFlush(): void
+    private function send(string $proposalId, bool $decided): void
     {
-        $transitioned = $this->transitioned;
-        $this->reset();
-
-        foreach ($transitioned as $proposalId => $decided) {
-            $workflowId = ValidationAreaProposalWorkflow::workflowId($proposalId);
-            try {
-                if ($decided) {
-                    $this->temporal->signalWithStart(ValidationAreaProposalWorkflow::TYPE, $workflowId, ValidationAreaProposalWorkflow::SIGNAL_DECIDED, $proposalId);
-                } else {
-                    $this->temporal->start(ValidationAreaProposalWorkflow::TYPE, $workflowId, $proposalId);
-                }
-            } catch (TemporalUnavailable $exception) {
-                $this->logger->error('The validation workflow of area proposal {proposal} was not {action}: {message}', [
-                    'proposal' => $proposalId,
-                    'action' => $decided ? 'signalled' : 'started',
-                    'message' => $exception->getMessage(),
-                    'exception' => $exception,
-                ]);
+        $workflowId = ValidationAreaProposalWorkflow::workflowId($proposalId);
+        try {
+            if ($decided) {
+                $this->temporal->signalWithStart(ValidationAreaProposalWorkflow::TYPE, $workflowId, ValidationAreaProposalWorkflow::SIGNAL_DECIDED, $proposalId);
+            } else {
+                $this->temporal->start(ValidationAreaProposalWorkflow::TYPE, $workflowId, $proposalId);
             }
+        } catch (TemporalUnavailable $exception) {
+            $this->logger->error('The validation workflow of area proposal {proposal} was not {action}: {message}', [
+                'proposal' => $proposalId,
+                'action' => $decided ? 'signalled' : 'started',
+                'message' => $exception->getMessage(),
+                'exception' => $exception,
+            ]);
         }
-    }
-
-    public function reset(): void
-    {
-        $this->transitioned = [];
     }
 }

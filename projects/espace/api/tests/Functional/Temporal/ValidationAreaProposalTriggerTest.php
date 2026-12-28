@@ -9,6 +9,8 @@ use App\Factory\PersonFactory;
 use App\Security\Role;
 use App\Temporal\AreaProposal\ValidationAreaProposalWorkflow;
 use App\Tests\Utils\RecordingTemporalClient;
+use App\Workflow\AreaProposal\AreaProposalWorkflow;
+use Doctrine\DBAL\Connection;
 use Lychen\Test\AbstractApiTestCase;
 
 /**
@@ -50,6 +52,44 @@ final class ValidationAreaProposalTriggerTest extends AbstractApiTestCase
         self::assertSame([
             ['signalWithStart', ValidationAreaProposalWorkflow::TYPE, ValidationAreaProposalWorkflow::workflowId($id), ValidationAreaProposalWorkflow::SIGNAL_DECIDED, $id],
         ], RecordingTemporalClient::calls());
+    }
+
+    /**
+     * The API flushes inside a transaction of its own (WorkflowTransitionProcessor), and the
+     * activities run in another process, which reads nothing of it before its commit.
+     */
+    public function testTemporalIsToldOnceTheWholeTransactionIsCommitted(): void
+    {
+        $id = $this->submitInATransaction(static function (Connection $connection): void {
+            self::assertSame([], RecordingTemporalClient::calls());
+            $connection->commit();
+        });
+
+        self::assertSame([['start', ValidationAreaProposalWorkflow::TYPE, ValidationAreaProposalWorkflow::workflowId($id), $id]], RecordingTemporalClient::calls());
+    }
+
+    public function testTemporalIsNotToldOfATransitionRolledBack(): void
+    {
+        $this->submitInATransaction(static fn (Connection $connection) => $connection->rollBack());
+        // Nor by the next change that is committed.
+        AreaProposalFactory::createOne();
+
+        self::assertSame([], RecordingTemporalClient::calls());
+    }
+
+    /** @param callable(Connection): void $end */
+    private function submitInATransaction(callable $end): string
+    {
+        $proposal = AreaProposalFactory::createOne(['place' => AreaProposalWorkflow::PLACE_DRAFT]);
+        $manager = self::getContainer()->get('doctrine')->getManager();
+        $connection = $manager->getConnection();
+
+        $connection->beginTransaction();
+        self::getContainer()->get('state_machine.'.AreaProposalWorkflow::NAME)->apply($proposal, AreaProposalWorkflow::TRANSITION_SUBMIT);
+        $manager->flush();
+        $end($connection);
+
+        return (string) $proposal->getUuid();
     }
 
     public function testTemporalOutOfReachFailsNoTransition(): void

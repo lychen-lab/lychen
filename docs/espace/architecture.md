@@ -250,7 +250,7 @@ proposal is checked, waits for moderation, and its owner is told of the decision
 
 - **Started by the owner's `submit`, signalled by moderation's decision**:
   `ValidationAreaProposalTrigger` notes the transitions of `area_proposal_publishing` (whoever
-  applies them) and, once they are committed (Doctrine's `postFlush`), starts the workflow with
+  applies them) and, once they are committed (`AfterCommit`, lychen/api), starts the workflow with
   the proposal's UUID, or sends it the signal `decided` (no argument) after `publish` or
   `reject`, through signal-with-start: a decision reaches a workflow even when its start was
   lost. Temporal out of reach fails no request, as the change is already written: it is logged.
