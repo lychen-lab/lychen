@@ -96,8 +96,8 @@ const { t: appT } = useAppI18n();
 const { filters, hasActiveFilters, apiQuery, update, reset } = useCollectionFilters();
 
 // The collection also returns the user's own drafts: this screen is the public listing.
-// The pages load one after the other, so the filters go without theirs: changing them starts
-// over from the first page. No live updates: the API does not publish the requests on Mercure yet.
+// The pages load one after the other: changing the filters starts over from the first page.
+// No live updates: the API does not publish the requests on Mercure yet.
 const {
   data,
   isPending,
@@ -110,10 +110,7 @@ const {
   fetchNextPage,
   refetch,
 } = useGetInfiniteAreaRequests(
-  () => {
-    const { page: _page, ...query } = apiQuery.value;
-    return { ...query, place: AREA_REQUEST_STATE.Active };
-  },
+  () => ({ ...apiQuery.value, place: AREA_REQUEST_STATE.Active }),
   // Keep the current list on screen while a new search loads.
   { placeholderData: keepPreviousData },
 );
