@@ -2,6 +2,7 @@
   "name": "@lychen/vue-business-espace-core",
   "private": true,
   "dependencies": {
+    "@lychen/typescript-espace": "workspace:*",
     "@lychen/typescript-utils": "workspace:*",
     "@lychen/vue-business-espace-api": "workspace:*",
     "@lychen/vue-components-core": "workspace:*",

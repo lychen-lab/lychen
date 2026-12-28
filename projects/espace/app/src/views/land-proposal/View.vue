@@ -128,16 +128,36 @@
         <LandProposalRules :rules="proposal.rules" />
 
         <LandProposalHost :proposal="proposal" />
+
+        <!-- Someone else's published proposal only: the API refuses the others (422). -->
+        <template v-if="canContact">
+          <Button
+            class="w-full"
+            :label="t('contact.action')"
+            data-contact
+            @click="contacting = true"
+          >
+            <template #icon>
+              <IconMessagesSquare class="size-4" />
+            </template>
+          </Button>
+          <ContactDialog
+            v-model:open="contacting"
+            :proposal-uuid="proposal.uuid"
+            :owner-name="proposal.proposerFirstName"
+          />
+        </template>
       </article>
     </QueryState>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { AREA_PROPOSAL_STATE } from '@lychen/vue-business-espace-core/area-proposal/immutable/areaProposalState';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
+import { Button } from '@lychen/vue-components-core/button';
 import LandProposalCharacteristics from '@lychen/vue-business-espace-core/area-proposal/components/characteristics/LandProposalCharacteristics.vue';
 import LandProposalGallery from '@lychen/vue-business-espace-core/area-proposal/components/gallery/LandProposalGallery.vue';
 import LandProposalHost from '@lychen/vue-business-espace-core/area-proposal/components/host/LandProposalHost.vue';
@@ -148,6 +168,7 @@ import IconFence from '@lychen/vue-icons/IconFence.vue';
 import IconHeart from '@lychen/vue-icons/IconHeart.vue';
 import IconHeartFilled from '@lychen/vue-icons/IconHeartFilled.vue';
 import IconMapPin from '@lychen/vue-icons/IconMapPin.vue';
+import IconMessagesSquare from '@lychen/vue-icons/IconMessagesSquare.vue';
 import IconMountain from '@lychen/vue-icons/IconMountain.vue';
 import IconShare2 from '@lychen/vue-icons/IconShare2.vue';
 import IconSquareDashed from '@lychen/vue-icons/IconSquareDashed.vue';
@@ -159,6 +180,7 @@ import { AREA_PLACEHOLDER_IMAGE } from '@/helpers/cards';
 import { isNotFoundError } from '@/helpers/errors';
 import { useAppI18n } from '@/i18n';
 import { ROUTE_LAND_PROPOSALS } from '@/views/land-proposals';
+import ContactDialog from './ContactDialog.vue';
 import { MESSAGES, TRANSLATION_KEY } from './i18n';
 
 const CONTROL =
@@ -193,6 +215,12 @@ const {
 });
 
 const isNotFound = computed(() => isNotFoundError(error.value));
+
+// `mine` is false for someone else's, undefined while the API has not said.
+const canContact = computed(
+  () => proposal.value?.place === AREA_PROPOSAL_STATE.Published && proposal.value.mine === false,
+);
+const contacting = ref(false);
 
 // Opened from a shared link, there is no previous screen to go back to.
 function goBack() {

@@ -1,0 +1,58 @@
+export default {
+  title: 'Conversation',
+  back: 'Retour',
+  with: 'Avec {name}',
+  someone: 'votre interlocuteur',
+  you: 'Vous',
+  see_space: "Voir l'espace",
+  not_found: "Cette conversation n'existe pas, ou n'est pas la vôtre.",
+  error: 'Impossible de charger cette conversation.',
+  conversation: 'Messages',
+  introduction: 'Message de présentation',
+  older: 'Messages précédents',
+  status: {
+    owner: {
+      requested:
+        '{name} souhaite cultiver votre espace. Répondez avant le {date} : la conversation s’ouvre si vous acceptez.',
+      accepted: 'Vous avez accepté : échangez avec {name} pour vous mettre d’accord.',
+      agreed: '{name} a confirmé votre accord.',
+      declined: 'Vous avez refusé cette demande.',
+      cancelled: '{name} a retiré sa demande.',
+      expired: 'Cette demande a expiré sans réponse.',
+    },
+    requester: {
+      requested: 'Votre demande attend la réponse de {name}, jusqu’au {date}.',
+      accepted: '{name} a accepté : échangez pour vous mettre d’accord, puis confirmez l’accord.',
+      agreed: 'Vous avez confirmé votre accord avec {name}.',
+      declined: '{name} a décliné votre demande.',
+      cancelled: 'Vous avez retiré votre demande.',
+      expired: 'Votre demande a expiré sans réponse.',
+    },
+  },
+  action: {
+    accept: 'Accepter',
+    decline: 'Refuser',
+    cancel: 'Retirer ma demande',
+    agree: "Confirmer l'accord",
+  },
+  confirm: {
+    decline: 'Confirmer le refus',
+    cancel: 'Confirmer le retrait',
+    agree: "Oui, nous sommes d'accord",
+    back: 'Annuler',
+  },
+  action_error: {
+    conflict: 'La mise en relation a changé entretemps : voici où elle en est.',
+    not_allowed: "Cette action n'est pas la vôtre.",
+    error: "L'action n'a pas abouti. Réessayez.",
+  },
+  send_closed: 'La conversation est fermée : votre message n’est pas parti.',
+  send_error: "Votre message n'est pas parti. Réessayez.",
+  composer: {
+    label: 'Votre message',
+    placeholder: 'Écrire un message…',
+    send: 'Envoyer',
+    required: 'Écrivez un message.',
+    too_long: '{max} caractères au plus.',
+  },
+};

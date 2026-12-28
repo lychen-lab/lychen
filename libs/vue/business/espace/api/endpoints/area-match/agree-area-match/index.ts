@@ -1,0 +1,1 @@
+export { useAgreeAreaMatch } from './useAgreeAreaMatch';

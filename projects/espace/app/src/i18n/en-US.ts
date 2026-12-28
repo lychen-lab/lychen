@@ -8,6 +8,8 @@ export default {
     mine: 'My spaces',
     favorites: 'Favorites',
     moderation: 'Moderation',
+    messages: 'Messages',
+    messages_waiting: '{count} waiting | {count} waiting',
   },
   // The codes are those of the API's AreaActivity resource.
   activities: {

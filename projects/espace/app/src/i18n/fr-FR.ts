@@ -6,6 +6,8 @@ export default {
     mine: 'Mes espaces',
     favorites: 'Favoris',
     moderation: 'Modération',
+    messages: 'Messages',
+    messages_waiting: '{count} en attente | {count} en attente',
   },
   // Les codes sont ceux de la ressource AreaActivity de l'API.
   activities: {
