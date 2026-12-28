@@ -14,21 +14,21 @@ fulfill the contract as they are.
 
 ## What it holds
 
-| Class | Role |
-| --- | --- |
-| `Transform\RelationToUuid` | Entity -> resource: exposes a relation as a uuid (an entity) or a list of uuids (a collection). |
-| `Transform\UuidToEntity` | Input DTO -> entity: resolves the uuid(s) sent by the client into the entities to link. |
-| `Validator\UuidExists` | Reports every unknown uuid as a 422 on its property (`seedLibrary`, `characteristics[1]`), before any mapping. |
-| `Doctrine\MappedAssociationResolver` | Finds the entity a DTO property refers to, from the `#[Map]` and Doctrine mappings. |
-| `Doctrine\UuidEntityFinder` | Loads entities by uuid, one query per call. |
-| `Doctrine\AfterCommit` | Runs a call once the outermost transaction is committed, never if it is rolled back: what another process, which reads the database, must be told of a change. |
-| `State\WorkflowTransitionProcessor` | Applies a workflow transition to the entity behind a resource, in one transaction on the entity locked with `SELECT ... FOR UPDATE`, persists it, answers with the mapped resource (409 when the state does not allow it). |
-| `State\WorkflowDefinitionProvider` | Exposes the places and transitions of the workflow of the entity behind a resource, the same for every item, as an `Output\WorkflowDefinition`. |
-| `State\WorkflowDiagramProvider` | Serves a resource's `/workflow_mermaid` operation: the Mermaid diagram of its entity's workflow, current places outlined (`Output\WorkflowDiagram`), the entity loaded like the resource's Get. |
-| `State\CountByProvider` | Counts the items of a resource's collection by the value of one field (a workflow place), under the list's filters and query extensions (`Output\Counts`): the subtotals of a list, without the list. |
-| `Trait\*Property` | Common properties of a resource class: `uuid` (identifier), `createdAt`, `updatedAt`, `code`, `state`. Named `*Property`, never like lychen/model's entity traits (`CreatedAtTrait`: a Doctrine column and its lifecycle callback). |
-| `UuidContract` | Checks the uuid contract (`isFulfilledBy()`), reads an entity's uuid (`uuidOf()`). |
-| `LychenApiBundle` | Registers the services, with the tags the validator factory and the object mapper need. |
+| Class                                | Role                                                                                                                                                                                                                                |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Transform\RelationToUuid`           | Entity -> resource: exposes a relation as a uuid (an entity) or a list of uuids (a collection).                                                                                                                                     |
+| `Transform\UuidToEntity`             | Input DTO -> entity: resolves the uuid(s) sent by the client into the entities to link.                                                                                                                                             |
+| `Validator\UuidExists`               | Reports every unknown uuid as a 422 on its property (`seedLibrary`, `characteristics[1]`), before any mapping.                                                                                                                      |
+| `Doctrine\MappedAssociationResolver` | Finds the entity a DTO property refers to, from the `#[Map]` and Doctrine mappings.                                                                                                                                                 |
+| `Doctrine\UuidEntityFinder`          | Loads entities by uuid, one query per call.                                                                                                                                                                                         |
+| `Doctrine\AfterCommit`               | Runs a call once the outermost transaction is committed, never if it is rolled back: what another process, which reads the database, must be told of a change.                                                                      |
+| `State\WorkflowTransitionProcessor`  | Applies a workflow transition to the entity behind a resource, in one transaction on the entity locked with `SELECT ... FOR UPDATE`, persists it, answers with the mapped resource (409 when the state does not allow it).          |
+| `State\WorkflowDefinitionProvider`   | Exposes the places and transitions of the workflow of the entity behind a resource, the same for every item, as an `Output\WorkflowDefinition`.                                                                                     |
+| `State\WorkflowDiagramProvider`      | Serves a resource's `/workflow_mermaid` operation: the Mermaid diagram of its entity's workflow, current places outlined (`Output\WorkflowDiagram`), the entity loaded like the resource's Get.                                     |
+| `State\CountByProvider`              | Counts the items of a resource's collection by the value of one field (a workflow place), under the list's filters and query extensions (`Output\Counts`): the subtotals of a list, without the list.                               |
+| `Trait\*Property`                    | Common properties of a resource class: `uuid` (identifier), `createdAt`, `updatedAt`, `code`, `state`. Named `*Property`, never like lychen/model's entity traits (`CreatedAtTrait`: a Doctrine column and its lifecycle callback). |
+| `UuidContract`                       | Checks the uuid contract (`isFulfilledBy()`), reads an entity's uuid (`uuidOf()`).                                                                                                                                                  |
+| `LychenApiBundle`                    | Registers the services, with the tags the validator factory and the object mapper need.                                                                                                                                             |
 
 ## Usage
 
