@@ -37,6 +37,8 @@ final readonly class ResourceUpdatePublisher
 
     /**
      * Publishes a created or updated resource, serialized as `GET` on its IRI returns it.
+     * Every subscriber of its topic receives it whole: when some of them may not read it, use
+     * publishIri().
      */
     public function publish(object $resource): void
     {
@@ -56,9 +58,9 @@ final readonly class ResourceUpdatePublisher
     }
 
     /**
-     * Publishes nothing but a resource's `@id`: its deletion, by API Platform's convention,
-     * or a change not every subscriber of its topic may read. Either way, subscribers
-     * refetch it, and the GET answers each of them what they may see — a 404 included.
+     * Publishes the `@id` of a resource alone: it changed, and only the API can tell each
+     * subscriber what is left of it to read. That is a deletion, by API Platform's convention,
+     * but also a change to a resource that some subscribers may not read.
      *
      * @param class-string         $resourceClass
      * @param array<string, mixed> $uriVariables

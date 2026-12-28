@@ -54,16 +54,18 @@ import {
   NOT_UNIQUE_CODE,
   readApiFieldErrors,
 } from '@lychen/typescript-api-client/readApiViolations';
-import type { MushroomLogInput } from '@lychen/typescript-front-model-business/mushroom/MushroomLog';
 import { TITLE_TEMPLATE } from '@lychen/typescript-myko/constants/App';
 import { Skeleton } from '@lychen/vue-components-core/skeleton';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import MushroomLogForm from '@lychen/vue-myko/components/mushroom-log-form/MushroomLogForm.vue';
-import { useCreateMushroomLog } from '@lychen/vue-myko-api/endpoint/mushroom-log/create-mushroom-log';
-import { useGetMushroomLog } from '@lychen/vue-myko-api/endpoint/mushroom-log/get-mushroom-log';
-import { useUpdateMushroomLog } from '@lychen/vue-myko-api/endpoint/mushroom-log/update-mushroom-log';
-import { useGetWoodSpecies } from '@lychen/vue-myko-api/endpoint/wood-species/get-wood-species';
-import { useGetZones } from '@lychen/vue-myko-api/endpoint/zone/get-zones';
+import MushroomLogForm from '@lychen/vue-business-myko-core/mushroom-log/forms/log/MushroomLogForm.vue';
+import {
+  useCreateMushroomLog,
+  type CreateMushroomLogVariables,
+} from '@lychen/vue-business-myko-api/endpoints/mushroom-log/create-mushroom-log';
+import { useGetMushroomLog } from '@lychen/vue-business-myko-api/endpoints/mushroom-log/get-mushroom-log';
+import { useUpdateMushroomLog } from '@lychen/vue-business-myko-api/endpoints/mushroom-log/update-mushroom-log';
+import { useGetWoodSpecies } from '@lychen/vue-business-myko-api/endpoints/wood-species/get-wood-species';
+import { useGetZones } from '@lychen/vue-business-myko-api/endpoints/zone/get-zones';
 
 import { ROUTE_NAME } from '@/router/routeNames';
 
@@ -111,7 +113,7 @@ const errorMessage = computed(() => {
   return Object.keys(fieldErrors.value).length > 0 ? t('error_fields') : t('error');
 });
 
-function save(input: MushroomLogInput) {
+function save(input: CreateMushroomLogVariables) {
   // An edit goes back to the log's page, a new log to the list. The form leaves the history, so
   // that going back does not reopen it.
   function onSuccess() {
@@ -122,7 +124,7 @@ function save(input: MushroomLogInput) {
     );
   }
   if (uuid.value) {
-    update.mutate({ id: uuid.value, input }, { onSuccess });
+    update.mutate({ uuid: uuid.value, input }, { onSuccess });
   } else {
     create.mutate(input, { onSuccess });
   }

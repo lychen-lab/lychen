@@ -1,10 +1,10 @@
 import type { LocationQuery } from 'vue-router';
 
-import { oneOf } from '@lychen/typescript-api-mapping/mapping';
-import { HARVEST_STAT_GROUP_BY } from '@lychen/typescript-front-model-business/mushroom/HarvestStat';
+import { oneOf } from '@lychen/typescript-utils/transformers/oneOf';
+import { HARVEST_STAT_GROUP_BY } from '@lychen/vue-business-myko-core/harvest-stat/immutable/harvestStatGroupBy';
 import { fromDayInputValue } from '@lychen/typescript-myko/form/dayInput';
 import { HARVEST_PERIOD, type HarvestPeriod } from '@lychen/typescript-myko/harvest/harvestPeriod';
-import type { HarvestStatFilters } from '@lychen/vue-myko-api/endpoint/harvest-stat/get-harvest-stats';
+import type { HarvestStatFilters } from '@lychen/vue-business-myko-api/endpoints/harvest-stat/get-harvest-stats';
 
 /**
  * What the statistics are grouped by and the period they cover: all of it lives in the URL.

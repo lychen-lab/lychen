@@ -18,7 +18,6 @@ use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
  * its state: a log starts prepared.
  */
 #[ORM\Entity(repositoryClass: MushroomLogRepository::class)]
-#[ORM\HasLifecycleCallbacks]
 #[UniqueEntity(
     fields: ['label', 'zone'],
     message: 'You already have a mushroom log with this label.',

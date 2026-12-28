@@ -18,7 +18,7 @@ et Minio : rien n'en existe encore.
 ### Projets et services partagés
 
 - **`espace-api`** (`projects/espace/api`) : Symfony + API Platform, avec sa propre base
-  PostgreSQL et son Redis (`compose.yml`). Pas de conteneur worker.
+  PostgreSQL (`compose.yml`). Pas de conteneur worker.
 - **`espace-app`** (`projects/espace/app`) : PWA Vue 3, réservée aux utilisateurs connectés, et
   en lecture seule aujourd'hui : elle liste les propositions et les demandes de terrain, en
   affiche une, et garde des favoris dans le `localStorage` du navigateur (non liés au compte).
@@ -118,19 +118,17 @@ du monorepo, sur le tenant `espace` — voir [deployment.md](../deployment.md#ce
 - **Protocole Mercure 1.0 de bout en bout :** tokens d'accès OAuth 2.0 (`iss`
   `urn:lychen:espace-api`, `aud` l'URL publique du hub), sélecteurs `match` /
   `match_urlpattern`, et le token dans un en-tête `Authorization`, jamais dans l'URL.
-- **Front :** `useEspaceMercure(matchers, onUpdate)` dans `libs/vue/espace-api`, derrière les
-  composables d'endpoint : `useGetAreaProposal(uuid, { live: true })` et
-  `useGetAreaProposals(filters, { live: true })` tiennent leur cache à jour avec lui.
-- **Une mise à jour n'en dit jamais plus qu'un GET, à qui que ce soit.** Le token de tout
-  utilisateur connecté autorise les topics de toutes les propositions, donc seule une
-  proposition `published` part entière (sans son `rejectionReason`, réservé au proposeur).
-  Toute autre — brouillon, en vérification, archivée — part réduite à son IRI,
-  `{"@id": …}`, comme une suppression : un signal « modifiée, recharger ». Les écrans de son
-  propriétaire et des modérateurs la rechargent, et le GET applique les règles de visibilité
-  (`AreaVisibilityExtension`) ; les autres apprennent seulement qu'un id qu'ils ne peuvent pas
-  lire a changé. Des topics ou tokens par utilisateur n'ont pas été retenus : les annonces
-  qu'un modérateur peut lire changent à chaque soumission, quand un token vit une heure, et
-  les règles de visibilité seraient écrites deux fois.
+- **Front :** `useEspaceLiveUpdates()` dans `libs/vue/business/espace/api`, appelé une fois par le
+  layout de l'app, tient à jour ce qu'ont lu tous les composables d'endpoint : une proposition
+  change sur place, et les listes affichées sont relues, aussitôt.
+- **Seule une proposition publiée est poussée entière** : tout utilisateur connecté peut s'abonner
+  aux topics des propositions, alors que l'API cache à la plupart une proposition dans un autre
+  état. Un tel changement, comme une suppression, est poussé sous la forme du seul `@id`, et un
+  écran qui affiche la proposition la relit par un `GET` (200 pour son auteur, avec son
+  `rejectionReason` ; 404 pour les autres).
+  Des topics ou des jetons par utilisateur n'ont pas été retenus : ce qu'un modérateur peut lire
+  change à chaque soumission, quand un jeton vit une heure, et les règles de visibilité seraient
+  écrites deux fois.
 - **Pas un canal de notification.** Mercure reflète les données sur les écrans ouverts.
   espace n'envoie encore aucune notification : l'architecture cible les envoie depuis les
   activités Temporal, via Novu.

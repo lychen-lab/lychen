@@ -6,16 +6,19 @@
       "path": "../../../libs/typescript/api-client"
     },
     {
-      "path": "../../../libs/typescript/api-mapping"
-    },
-    {
-      "path": "../../../libs/typescript/front-model-business"
-    },
-    {
       "path": "../../../libs/typescript/myko"
     },
     {
+      "path": "../../../libs/typescript/utils"
+    },
+    {
       "path": "../../../libs/vite/pwa"
+    },
+    {
+      "path": "../../../libs/vue/business/myko/api"
+    },
+    {
+      "path": "../../../libs/vue/business/myko/core"
     },
     {
       "path": "../../../libs/vue/color-scheme"
@@ -28,12 +31,6 @@
     },
     {
       "path": "../../../libs/vue/icons"
-    },
-    {
-      "path": "../../../libs/vue/myko"
-    },
-    {
-      "path": "../../../libs/vue/myko-api"
     },
     {
       "path": "../../../libs/vue/zitadel"

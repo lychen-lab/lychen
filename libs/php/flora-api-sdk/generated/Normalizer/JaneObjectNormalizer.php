@@ -150,6 +150,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \Lychen\FloraApiSdk\Generated\Model\SeedLotSeedLotPost::class => \Lychen\FloraApiSdk\Generated\Normalizer\SeedLotSeedLotPostNormalizer::class,
         
+        \Lychen\FloraApiSdk\Generated\Model\SeedLotWorkflowDefinitionJsonld::class => \Lychen\FloraApiSdk\Generated\Normalizer\SeedLotWorkflowDefinitionJsonldNormalizer::class,
+        
         \Lychen\FloraApiSdk\Generated\Model\SeedLotJsonld::class => \Lychen\FloraApiSdk\Generated\Normalizer\SeedLotJsonldNormalizer::class,
         
         \Lychen\FloraApiSdk\Generated\Model\SoilTypeJsonld::class => \Lychen\FloraApiSdk\Generated\Normalizer\SoilTypeJsonldNormalizer::class,
@@ -171,6 +173,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \Lychen\FloraApiSdk\Generated\Model\SpeciesJsonldSpeciesPatchSpeciesPatchOutput::class => \Lychen\FloraApiSdk\Generated\Normalizer\SpeciesJsonldSpeciesPatchSpeciesPatchOutputNormalizer::class,
         
         \Lychen\FloraApiSdk\Generated\Model\SpeciesJsonldSpeciesPostSpeciesPostOutput::class => \Lychen\FloraApiSdk\Generated\Normalizer\SpeciesJsonldSpeciesPostSpeciesPostOutputNormalizer::class,
+        
+        \Lychen\FloraApiSdk\Generated\Model\WorkflowTransitionJsonldNoid::class => \Lychen\FloraApiSdk\Generated\Normalizer\WorkflowTransitionJsonldNoidNormalizer::class,
         
         \Lychen\FloraApiSdk\Generated\Model\ApiCharacteristicsGetResponse200::class => \Lychen\FloraApiSdk\Generated\Normalizer\ApiCharacteristicsGetResponse200Normalizer::class,
         
@@ -305,6 +309,7 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \Lychen\FloraApiSdk\Generated\Normalizer\SeedLibraryJsonldNormalizer::class => new \Lychen\FloraApiSdk\Generated\Normalizer\SeedLibraryJsonldNormalizer(),
             \Lychen\FloraApiSdk\Generated\Normalizer\SeedLotSeedLotPatchJsonMergePatchNormalizer::class => new \Lychen\FloraApiSdk\Generated\Normalizer\SeedLotSeedLotPatchJsonMergePatchNormalizer(),
             \Lychen\FloraApiSdk\Generated\Normalizer\SeedLotSeedLotPostNormalizer::class => new \Lychen\FloraApiSdk\Generated\Normalizer\SeedLotSeedLotPostNormalizer(),
+            \Lychen\FloraApiSdk\Generated\Normalizer\SeedLotWorkflowDefinitionJsonldNormalizer::class => new \Lychen\FloraApiSdk\Generated\Normalizer\SeedLotWorkflowDefinitionJsonldNormalizer(),
             \Lychen\FloraApiSdk\Generated\Normalizer\SeedLotJsonldNormalizer::class => new \Lychen\FloraApiSdk\Generated\Normalizer\SeedLotJsonldNormalizer(),
             \Lychen\FloraApiSdk\Generated\Normalizer\SoilTypeJsonldNormalizer::class => new \Lychen\FloraApiSdk\Generated\Normalizer\SoilTypeJsonldNormalizer(),
             \Lychen\FloraApiSdk\Generated\Normalizer\SoilTypeJsonldSoilTypeCollectionNormalizer::class => new \Lychen\FloraApiSdk\Generated\Normalizer\SoilTypeJsonldSoilTypeCollectionNormalizer(),
@@ -316,6 +321,7 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \Lychen\FloraApiSdk\Generated\Normalizer\SpeciesJsonldSpeciesGetNormalizer::class => new \Lychen\FloraApiSdk\Generated\Normalizer\SpeciesJsonldSpeciesGetNormalizer(),
             \Lychen\FloraApiSdk\Generated\Normalizer\SpeciesJsonldSpeciesPatchSpeciesPatchOutputNormalizer::class => new \Lychen\FloraApiSdk\Generated\Normalizer\SpeciesJsonldSpeciesPatchSpeciesPatchOutputNormalizer(),
             \Lychen\FloraApiSdk\Generated\Normalizer\SpeciesJsonldSpeciesPostSpeciesPostOutputNormalizer::class => new \Lychen\FloraApiSdk\Generated\Normalizer\SpeciesJsonldSpeciesPostSpeciesPostOutputNormalizer(),
+            \Lychen\FloraApiSdk\Generated\Normalizer\WorkflowTransitionJsonldNoidNormalizer::class => new \Lychen\FloraApiSdk\Generated\Normalizer\WorkflowTransitionJsonldNoidNormalizer(),
             \Lychen\FloraApiSdk\Generated\Normalizer\ApiCharacteristicsGetResponse200Normalizer::class => new \Lychen\FloraApiSdk\Generated\Normalizer\ApiCharacteristicsGetResponse200Normalizer(),
             \Lychen\FloraApiSdk\Generated\Normalizer\ApiConsumptionMethodsGetResponse200Normalizer::class => new \Lychen\FloraApiSdk\Generated\Normalizer\ApiConsumptionMethodsGetResponse200Normalizer(),
             \Lychen\FloraApiSdk\Generated\Normalizer\ApiCultivationsGetResponse200Normalizer::class => new \Lychen\FloraApiSdk\Generated\Normalizer\ApiCultivationsGetResponse200Normalizer(),

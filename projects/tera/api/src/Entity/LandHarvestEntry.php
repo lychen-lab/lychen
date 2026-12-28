@@ -35,7 +35,7 @@ class LandHarvestEntry extends AbstractIdOrmAndUuidApiIdentified implements Land
     #[ORM\Column(type: Types::JSON, nullable: true)]
     private ?array $notes = null;
 
-    #[ORM\Column]
+    #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE)]
     private \DateTimeImmutable $harvestedAt;
 
     #[ORM\Column(length: 255)]

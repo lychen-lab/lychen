@@ -13,7 +13,6 @@ use Lychen\UtilModel\Trait\UpdatedAtTrait;
  * mushroom logs in it. $owner is set on creation by ZoneLinkOwnerListener, never from an input.
  */
 #[ORM\Entity]
-#[ORM\HasLifecycleCallbacks]
 class Zone extends AbstractIdOrmAndUuidApiIdentified
 {
     use CreatedAtTrait;

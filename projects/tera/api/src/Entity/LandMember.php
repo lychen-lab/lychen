@@ -8,6 +8,7 @@ use App\Security\Interface\PermissionHolder;
 use App\Validator\LandRolesBelongToLand;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Lychen\UtilModel\Abstract\AbstractIdOrmAndUuidApiIdentified;
 use Symfony\Component\Uid\Uuid;
@@ -17,7 +18,7 @@ use Symfony\Component\Uid\Uuid;
 #[LandRolesBelongToLand]
 class LandMember extends AbstractIdOrmAndUuidApiIdentified implements LandAwareInterface, PermissionHolder
 {
-    #[ORM\Column]
+    #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE)]
     private \DateTimeImmutable $joinedAt;
 
     #[ORM\Column]

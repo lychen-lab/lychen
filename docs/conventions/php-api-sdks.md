@@ -6,7 +6,7 @@ TypeScript SDKs:
 - `libs/php/<api>-api-sdk`, project `lychen-php-<api>-api-sdk`, package `lychen/<api>-api-sdk`,
   tag `api-sdk` (tasks in `.moon/tasks/php-api-sdk.yml`: `generate-api`, `generate-api-from-url`).
 - JanePHP generates it in `generated/` (never edit it), namespace `Lychen\<Api>ApiSdk\Generated`:
-  one `Client` holding every operation, named as in the TypeScript SDK (`apiPlantsUlidGet()`),
+  one `Client` holding every operation, named as in the TypeScript SDK (`apiPlantsUuidGet()`),
   the models of the schemas with their Symfony Serializer normalizers, and the exceptions. A
   hand-written addition sits in `src/`, under `Lychen\<Api>ApiSdk\` (add it to the autoload).
 - Its `jane-openapi.php` only calls `defineApiSdkConfig(api: …, input: …)` from
@@ -17,7 +17,7 @@ TypeScript SDKs:
   twin (`city`, `city[]`) one argument written `city=a` or `city[0]=a&city[1]=b`, no documented
   default sent.
 - Every call answers or throws, at the call: a documented error status throws its own exception
-  (`ApiPlantsUlidGetNotFoundException`, a `NotFoundException`), any other non-2xx a
+  (`ApiPlantsUuidGetNotFoundException`, a `NotFoundException`), any other non-2xx a
   `BadResponseException`, all an `ApiException` holding the response. Writes send the
   `Content-Type` of their spec (JSON-LD, Merge Patch). A property a response leaves out stays
   uninitialized: read it with `??` or `isset()`.

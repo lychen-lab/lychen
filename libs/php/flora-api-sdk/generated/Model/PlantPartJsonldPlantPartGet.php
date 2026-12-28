@@ -24,15 +24,15 @@ class PlantPartJsonldPlantPartGet implements AdditionalPropertiesInterface
      */
     public \DateTime $createdAt;
     /**
-     * @var \DateTime|null
+     * @var \DateTime
      */
-    public ?\DateTime $updatedAt;
+    public \DateTime $updatedAt;
     /**
      * @var string
      */
-    public string $ulid;
+    public string $uuid;
     public function definedProperties(): array
     {
-        return ['context' => '@context', 'id' => '@id', 'type' => '@type', 'createdAt' => 'createdAt', 'updatedAt' => 'updatedAt', 'ulid' => 'ulid'];
+        return ['context' => '@context', 'id' => '@id', 'type' => '@type', 'createdAt' => 'createdAt', 'updatedAt' => 'updatedAt', 'uuid' => 'uuid'];
     }
 }

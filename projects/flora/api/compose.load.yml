@@ -12,7 +12,6 @@ x-env: &env
   MAILER_DSN: null://null
   # No broker in this stack: nothing the scenario calls publishes a message.
   MESSENGER_TRANSPORT_DSN: amqp://guest:guest@localhost:5672/%2f
-  REDIS_URL: redis://redis:6379
   SENTRY_DSN: ''
   ZITADEL_CLIENT_ID: load
   ZITADEL_CLIENT_SECRET: load
@@ -36,9 +35,6 @@ services:
     image: postgres:18-alpine
     volumes:
       - database_data:/var/lib/postgresql
-
-  redis:
-    image: redis:8.12-alpine
 
   # One shot, before any instance starts: the entrypoint migrates the database,
   # then the command fills it (src/Story/LoadTestStory.php). It is the dev image
@@ -80,8 +76,6 @@ services:
         packages: ../../../libs/php
       target: frankenphp_prod
     depends_on:
-      redis:
-        condition: service_started
       seed:
         condition: service_completed_successfully
     deploy:

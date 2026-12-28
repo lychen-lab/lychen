@@ -89,7 +89,7 @@ class PlantJsonldPlantGetNormalizer implements DenormalizerInterface, Normalizer
             $object->createdAt = $date;
             unset($data['createdAt']);
         }
-        if (\array_key_exists('updatedAt', $data) && $data['updatedAt'] !== null) {
+        if (\array_key_exists('updatedAt', $data)) {
             $date_1 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['updatedAt']);
             if (false === $date_1) {
                 if (is_string($data['updatedAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['updatedAt'])) {
@@ -105,13 +105,9 @@ class PlantJsonldPlantGetNormalizer implements DenormalizerInterface, Normalizer
             $object->updatedAt = $date_1;
             unset($data['updatedAt']);
         }
-        elseif (\array_key_exists('updatedAt', $data)) {
-            $object->updatedAt = null;
-            unset($data['updatedAt']);
-        }
-        if (\array_key_exists('ulid', $data)) {
-            $object->ulid = $data['ulid'];
-            unset($data['ulid']);
+        if (\array_key_exists('uuid', $data)) {
+            $object->uuid = $data['uuid'];
+            unset($data['uuid']);
         }
         foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
@@ -154,10 +150,7 @@ class PlantJsonldPlantGetNormalizer implements DenormalizerInterface, Normalizer
             $dataArray['createdAt'] = $data->createdAt->format('000000' === $data->createdAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('updatedAt', get_object_vars($data)) && null !== ($data->updatedAt ?? null)) {
-            $dataArray['updatedAt'] = $data->updatedAt?->format('000000' === $data->updatedAt?->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
-        }
-        if (array_key_exists('ulid', get_object_vars($data)) && null !== ($data->ulid ?? null)) {
-            $dataArray['ulid'] = $data->ulid;
+            $dataArray['updatedAt'] = $data->updatedAt->format('000000' === $data->updatedAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {

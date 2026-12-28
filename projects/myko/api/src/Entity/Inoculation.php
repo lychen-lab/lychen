@@ -16,7 +16,6 @@ use Symfony\Component\Validator\Constraints as Assert;
  * it `cancel_inoculation` (InoculationPostProcessor, InoculationDeleteProcessor).
  */
 #[ORM\Entity]
-#[ORM\HasLifecycleCallbacks]
 #[UniqueEntity(fields: ['mushroomLog'], message: 'This mushroom log is already inoculated.')]
 class Inoculation extends AbstractIdOrmAndUuidApiIdentified
 {

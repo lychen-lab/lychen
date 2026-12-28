@@ -84,11 +84,15 @@ class CultivationJsonldCultivationGet implements AdditionalPropertiesInterface
      */
     public \DateTime $createdAt;
     /**
-     * @var \DateTime|null
+     * @var \DateTime
      */
-    public ?\DateTime $updatedAt;
+    public \DateTime $updatedAt;
+    /**
+     * @var string|null
+     */
+    public ?string $uuid;
     public function definedProperties(): array
     {
-        return ['context' => '@context', 'id' => '@id', 'type' => '@type', 'sowingMinimalTemperature' => 'sowingMinimalTemperature', 'sowingMaximalTemperature' => 'sowingMaximalTemperature', 'plantingSpacing' => 'plantingSpacing', 'minimalDaysToHarvest' => 'minimalDaysToHarvest', 'maximalDaysToHarvest' => 'maximalDaysToHarvest', 'vegetationTemperatureThreshold' => 'vegetationTemperatureThreshold', 'sowingMonths' => 'sowingMonths', 'harvestingMonths' => 'harvestingMonths', 'minimalDaysToGermination' => 'minimalDaysToGermination', 'maximalDaysToGermination' => 'maximalDaysToGermination', 'createdAt' => 'createdAt', 'updatedAt' => 'updatedAt'];
+        return ['context' => '@context', 'id' => '@id', 'type' => '@type', 'sowingMinimalTemperature' => 'sowingMinimalTemperature', 'sowingMaximalTemperature' => 'sowingMaximalTemperature', 'plantingSpacing' => 'plantingSpacing', 'minimalDaysToHarvest' => 'minimalDaysToHarvest', 'maximalDaysToHarvest' => 'maximalDaysToHarvest', 'vegetationTemperatureThreshold' => 'vegetationTemperatureThreshold', 'sowingMonths' => 'sowingMonths', 'harvestingMonths' => 'harvestingMonths', 'minimalDaysToGermination' => 'minimalDaysToGermination', 'maximalDaysToGermination' => 'maximalDaysToGermination', 'createdAt' => 'createdAt', 'updatedAt' => 'updatedAt', 'uuid' => 'uuid'];
     }
 }

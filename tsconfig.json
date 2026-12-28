@@ -6,9 +6,6 @@
       "path": "./libs/typescript/api-client"
     },
     {
-      "path": "./libs/typescript/api-mapping"
-    },
-    {
       "path": "./libs/typescript/api-sdk-config"
     },
     {
@@ -25,9 +22,6 @@
     },
     {
       "path": "./libs/typescript/flora-api-sdk"
-    },
-    {
-      "path": "./libs/typescript/front-model-business"
     },
     {
       "path": "./libs/typescript/funga-api-sdk"
@@ -78,13 +72,13 @@
       "path": "./libs/vue/drawio"
     },
     {
-      "path": "./libs/vue/espace"
+      "path": "./libs/vue/business/espace/core"
     },
     {
-      "path": "./libs/vue/espace-api"
+      "path": "./libs/vue/business/espace/api"
     },
     {
-      "path": "./libs/vue/flora-api"
+      "path": "./libs/vue/business/flora/api"
     },
     {
       "path": "./libs/vue/i18n"
@@ -96,10 +90,10 @@
       "path": "./libs/vue/layouts"
     },
     {
-      "path": "./libs/vue/myko"
+      "path": "./libs/vue/business/myko/core"
     },
     {
-      "path": "./libs/vue/myko-api"
+      "path": "./libs/vue/business/myko/api"
     },
     {
       "path": "./libs/vue/router"
@@ -108,10 +102,10 @@
       "path": "./libs/vue/sustainable-development-goals"
     },
     {
-      "path": "./libs/vue/tera"
+      "path": "./libs/vue/business/tera/core"
     },
     {
-      "path": "./libs/vue/tera-api"
+      "path": "./libs/vue/business/tera/api"
     },
     {
       "path": "./libs/vue/unhead"

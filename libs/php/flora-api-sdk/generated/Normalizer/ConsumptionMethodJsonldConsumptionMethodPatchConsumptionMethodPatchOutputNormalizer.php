@@ -55,6 +55,10 @@ class ConsumptionMethodJsonldConsumptionMethodPatchConsumptionMethodPatchOutputN
             $object->type = $data['@type'];
             unset($data['@type']);
         }
+        if (\array_key_exists('uuid', $data)) {
+            $object->uuid = $data['uuid'];
+            unset($data['uuid']);
+        }
         foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $object[$key] = $value_1;

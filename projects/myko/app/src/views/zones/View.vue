@@ -36,11 +36,11 @@
     >
       <li
         v-for="zone in zones.data.value.member"
-        :key="zone.id"
+        :key="zone.uuid"
         class="flex items-center gap-2 pr-2"
       >
         <RouterLink
-          :to="{ name: ROUTE_NAME.ZoneEdit, params: { uuid: zone.id } }"
+          :to="{ name: ROUTE_NAME.ZoneEdit, params: { uuid: zone.uuid } }"
           class="flex min-h-14 min-w-0 flex-1 flex-col justify-center px-4 py-2"
         >
           <span class="font-medium">{{ zone.name }}</span>
@@ -64,7 +64,7 @@ import { TITLE_TEMPLATE } from '@lychen/typescript-myko/constants/App';
 import { Button } from '@lychen/vue-components-core/button';
 import { Skeleton } from '@lychen/vue-components-core/skeleton';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import { useGetZones } from '@lychen/vue-myko-api/endpoint/zone/get-zones';
+import { useGetZones } from '@lychen/vue-business-myko-api/endpoints/zone/get-zones';
 
 import { ROUTE_NAME } from '@/router/routeNames';
 

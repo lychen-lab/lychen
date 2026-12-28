@@ -41,7 +41,7 @@ export type AddressJsonld = HydraItemBaseSchema & {
      * ISO 3166-1 alpha-2.
      */
     countryCode?: string | null;
-    uuid?: string | null;
+    uuid: string;
     createdAt?: string | null;
     updatedAt?: string | null;
 };
@@ -231,7 +231,7 @@ export type LandJsonld = HydraItemBaseSchema & {
     landSetting?: string | null;
     landMembers?: Array<string>;
     landAreas?: Array<string>;
-    uuid?: string | null;
+    uuid: string;
     createdAt?: string | null;
     updatedAt?: string | null;
 };
@@ -260,7 +260,7 @@ export type LandApiKeyJsonld = HydraItemBaseSchema & {
      * The key to send as a Bearer token: given once, in the answer of its creation, null afterwards.
      */
     token?: string | null;
-    uuid?: string | null;
+    uuid: string;
 };
 
 /**
@@ -296,7 +296,7 @@ export type LandAreaJsonld = HydraItemBaseSchema & {
     landGreenhouse?: string | null;
     landTasks?: Array<string>;
     landCultivationPlans?: Array<string>;
-    uuid?: string | null;
+    uuid: string;
     createdAt?: string | null;
     updatedAt?: string | null;
 };
@@ -318,7 +318,7 @@ export type LandAreaParameterJsonld = HydraItemBaseSchema & {
     aboveGround?: boolean | null;
     width?: number | null;
     length?: number | null;
-    uuid?: string | null;
+    uuid: string;
 };
 
 /**
@@ -334,7 +334,7 @@ export type LandAreaSettingLandAreaSettingPatchJsonMergePatch = {
 export type LandAreaSettingJsonld = HydraItemBaseSchema & {
     landArea?: string | null;
     rotationActivated?: boolean | null;
-    uuid?: string | null;
+    uuid: string;
 };
 
 /**
@@ -389,7 +389,7 @@ export type LandCultivationPlanJsonld = HydraItemBaseSchema & {
     forecastedEndDate?: string | null;
     land?: string | null;
     landArea?: string | null;
-    uuid?: string | null;
+    uuid: string;
     createdAt?: string | null;
     updatedAt?: string | null;
 };
@@ -421,7 +421,7 @@ export type LandGreenhouseJsonld = HydraItemBaseSchema & {
     landGreenhouseParameter?: string | null;
     landGreenhouseSetting?: string | null;
     landAreas?: Array<string>;
-    uuid?: string | null;
+    uuid: string;
     createdAt?: string | null;
     updatedAt?: string | null;
 };
@@ -440,7 +440,7 @@ export type LandGreenhouseParameterLandGreenhouseParameterPatchJsonMergePatch = 
  */
 export type LandGreenhouseParameterJsonld = HydraItemBaseSchema & {
     landGreenhouse?: string | null;
-    uuid?: string | null;
+    uuid: string;
 };
 
 /**
@@ -457,7 +457,7 @@ export type LandGreenhouseSettingLandGreenhouseSettingPatchJsonMergePatch = {
  */
 export type LandGreenhouseSettingJsonld = HydraItemBaseSchema & {
     landGreenhouse?: string | null;
-    uuid?: string | null;
+    uuid: string;
 };
 
 /**
@@ -508,7 +508,7 @@ export type LandHarvestEntryJsonld = HydraItemBaseSchema & {
      */
     plantId?: string | null;
     land?: string | null;
-    uuid?: string | null;
+    uuid: string;
     createdAt?: string | null;
     updatedAt?: string | null;
 };
@@ -544,7 +544,7 @@ export type LandMemberJsonld = HydraItemBaseSchema & {
      * Every permission the member's roles grant (an owner may do anything, whatever its roles).
      */
     permissions?: Array<string>;
-    uuid?: string | null;
+    uuid: string;
 };
 
 /**
@@ -593,7 +593,7 @@ export type LandMemberInvitationJsonld = HydraItemBaseSchema & {
     landRoleNames?: Array<string>;
     acceptedAt?: string | null;
     refusedAt?: string | null;
-    uuid?: string | null;
+    uuid: string;
     createdAt?: string | null;
 };
 
@@ -611,7 +611,7 @@ export type LandMemberSettingLandMemberSettingPatchJsonMergePatch = {
  */
 export type LandMemberSettingJsonld = HydraItemBaseSchema & {
     emailNotificationActivated?: boolean | null;
-    uuid?: string | null;
+    uuid: string;
 };
 
 /**
@@ -706,7 +706,7 @@ export type LandProposalJsonld = HydraItemBaseSchema & {
     landSurface?: number | null;
     landAltitude?: number | null;
     landCity?: string | null;
-    uuid?: string | null;
+    uuid: string;
     createdAt?: string | null;
     updatedAt?: string | null;
 };
@@ -767,7 +767,7 @@ export type LandRequestJsonld = HydraItemBaseSchema & {
     publishedAt?: string | null;
     archivedAt?: string | null;
     expirationDate?: string | null;
-    uuid?: string | null;
+    uuid: string;
     createdAt?: string | null;
     updatedAt?: string | null;
 };
@@ -798,7 +798,7 @@ export type LandRoleJsonld = HydraItemBaseSchema & {
     permissions?: Array<'land_member:land:delete' | 'land_member:land:patch' | 'person-land_member:land:get' | 'land_member:land_member:delete' | 'land_member:land_member:patch' | 'land_member:land_member:get' | 'land_member:land_member:collection' | 'land_member:land_task:delete' | 'land_member:land_task:post' | 'land_member:land_task:patch' | 'land_member:land_task:get' | 'land_member:land_task:collection' | 'land_member:land_task:mark_as_done' | 'land_member:land_task:mark_as_in_progress' | 'land_member:land_area:delete' | 'land_member:land_area:post' | 'land_member:land_area:patch' | 'land_member:land_area:get' | 'land_member:land_area:collection' | 'land_member:land_area_setting:patch' | 'land_member:land_area_setting:get' | 'land_member:land_area_parameter:patch' | 'land_member:land_area_parameter:get' | 'land_member:land_setting:patch' | 'land_member:land_setting:get' | 'land_member:land_greenhouse:delete' | 'land_member:land_greenhouse:post' | 'land_member:land_greenhouse:patch' | 'land_member:land_greenhouse:get' | 'land_member:land_greenhouse:collection' | 'land_member:land_greenhouse_setting:patch' | 'land_member:land_greenhouse_setting:get' | 'land_member:land_greenhouse_parameter:patch' | 'land_member:land_greenhouse_parameter:get' | 'land_member:land_cultivation_plan:delete' | 'land_member:land_cultivation_plan:post' | 'land_member:land_cultivation_plan:patch' | 'land_member:land_cultivation_plan:get' | 'land_member:land_cultivation_plan:collection' | 'land_member:land_member_invitation:delete' | 'land_member:land_member_invitation:patch' | 'land_member:land_member_invitation:post' | 'land_member:land_member_invitation:get' | 'land_member:land_member_invitation:collection' | 'land_member:land_member_invitation:check_email_unicity' | 'land_member:land_api_key:delete' | 'land_member:land_api_key:post' | 'land_member:land_api_key:get' | 'land_member:land_api_key:collection' | 'land_member:land_proposal:post' | 'person-land_member:land_proposal:get' | 'land_member:land_proposal:patch' | 'land_member:land_proposal:delete' | 'land_member:land_proposal:publish' | 'land_member:land_proposal:archive' | 'land_member:land_proposal:collection' | 'land_member:land_harvest_entry:delete' | 'land_member:land_harvest_entry:post' | 'land_member:land_harvest_entry:patch' | 'land_member:land_harvest_entry:get' | 'land_member:land_harvest_entry:collection'>;
     land?: string | null;
     landMembers?: Array<string>;
-    uuid?: string | null;
+    uuid: string;
     createdAt?: string | null;
     updatedAt?: string | null;
 };
@@ -816,7 +816,7 @@ export type LandSettingLandSettingPatchJsonMergePatch = {
 export type LandSettingJsonld = HydraItemBaseSchema & {
     land?: string | null;
     lookingForMember?: boolean | null;
-    uuid?: string | null;
+    uuid: string;
 };
 
 /**
@@ -862,7 +862,7 @@ export type LandTaskJsonld = HydraItemBaseSchema & {
     state?: 'to_be_done' | 'in_progress' | 'done';
     land?: string | null;
     landArea?: string | null;
-    uuid?: string | null;
+    uuid: string;
     createdAt?: string | null;
     updatedAt?: string | null;
 };
@@ -889,7 +889,7 @@ export type PersonApiKeyJsonld = HydraItemBaseSchema & {
      * The key to send as a Bearer token: given once, in the answer of its creation, null afterwards.
      */
     token?: string | null;
-    uuid?: string | null;
+    uuid: string;
 };
 
 /**
@@ -897,7 +897,7 @@ export type PersonApiKeyJsonld = HydraItemBaseSchema & {
  * every request (PlantProvider → FloraPlantClient).
  */
 export type PlantJsonld = HydraItemBaseSchema & {
-    uuid?: string;
+    uuid: string;
     name?: string;
     melliferous?: boolean;
     medicinal?: boolean;
@@ -929,7 +929,7 @@ export type SeedStockSeedStockPost = {
 export type SeedStockJsonld = HydraItemBaseSchema & {
     name?: string | null;
     seedStockEntries?: Array<string>;
-    uuid?: string | null;
+    uuid: string;
     createdAt?: string | null;
     updatedAt?: string | null;
 };
@@ -980,7 +980,7 @@ export type SeedStockEntryJsonld = HydraItemBaseSchema & {
      * The uuid of the Flora seed lot the seeds came from, when a seed library gave them.
      */
     receivedFromSeedLot?: string | null;
-    uuid?: string | null;
+    uuid: string;
     createdAt?: string | null;
     updatedAt?: string | null;
 };

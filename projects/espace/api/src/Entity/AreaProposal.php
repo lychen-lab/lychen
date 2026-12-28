@@ -14,7 +14,6 @@ use Symfony\Component\Validator\Constraints\Choice;
 use Symfony\Component\Validator\Constraints\Positive;
 
 #[ORM\Entity(repositoryClass: AreaProposalRepository::class)]
-#[ORM\HasLifecycleCallbacks]
 class AreaProposal extends AbstractIdOrmAndUuidApiIdentified implements AreaListingInterface
 {
     use CreatedAtTrait;
@@ -33,7 +32,7 @@ class AreaProposal extends AbstractIdOrmAndUuidApiIdentified implements AreaList
     #[ORM\JoinColumn(nullable: false)]
     private Person $proposer;
 
-    #[ORM\Column(nullable: true)]
+    #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $archivedAt = null;
 
     /**

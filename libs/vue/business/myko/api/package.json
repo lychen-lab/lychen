@@ -1,0 +1,17 @@
+{
+  "name": "@lychen/vue-business-myko-api",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./composables/*": "./composables/*.ts",
+    "./endpoints/*": "./endpoints/*/index.ts"
+  },
+  "dependencies": {
+    "@lychen/typescript-api-client": "workspace:*",
+    "@lychen/typescript-myko": "workspace:*",
+    "@lychen/typescript-myko-api-sdk": "workspace:*",
+    "@lychen/vue-api-query": "workspace:*",
+    "@tanstack/vue-query": "catalog:",
+    "vue": "catalog:"
+  }
+}

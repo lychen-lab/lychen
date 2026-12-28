@@ -1,0 +1,13 @@
+dependsOn:
+  - typescript-api-client
+  - typescript-tera-api-sdk
+  - vue-api-query
+id: vue-business-tera-api
+language: typescript
+layer: library
+project:
+  description: "The front's only access to tera-api: one Tanstack Query composable per endpoint"
+# Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
+stack: frontend
+tags:
+  - api-front

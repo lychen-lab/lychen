@@ -14,8 +14,8 @@
 
 <script lang="ts" setup>
 import { RoutePageDashboard } from '@/pages/dashboard';
-import { useGetLand } from '@lychen/vue-tera-api/endpoint/land/get-land';
-import { useGetMyLandMember } from '@lychen/vue-tera-api/endpoint/land-member/get-my-land-member';
+import { useGetLand } from '@lychen/vue-business-tera-api/endpoints/land/get-land';
+import { useGetMyLandMember } from '@lychen/vue-business-tera-api/endpoints/land-member/get-my-land-member';
 import { provide, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { INJECTION_KEY_LAND, INJECTION_KEY_LAND_MEMBER } from './index';
@@ -39,7 +39,7 @@ watch(error, (failure) => {
 
 provide(INJECTION_KEY_LAND, land);
 
-const { data: landMember } = useGetMyLandMember(() => land.value?.id);
+const { data: landMember } = useGetMyLandMember(() => land.value?.uuid);
 
 provide(INJECTION_KEY_LAND_MEMBER, landMember);
 </script>

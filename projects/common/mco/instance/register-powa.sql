@@ -14,3 +14,8 @@ SELECT powa_register_server(hostname => :'srv_host', alias => :'srv_alias',
 -- powa-web "Reload collector" button sends the same command). Lost if the
 -- collector is not running yet, which then reads the new server when it starts.
 NOTIFY powa_collector, 'RELOAD';
+
+-- Stay connected until the collector has read it: it looks the sender's role up
+-- in pg_stat_activity and denies, without a log line, a NOTIFY whose session is
+-- gone. Its loop wakes up every 10 s at the latest.
+SELECT pg_sleep(11);

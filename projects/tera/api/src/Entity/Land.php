@@ -12,7 +12,6 @@ use Lychen\UtilModel\Trait\UpdatedAtTrait;
 use Symfony\Component\Uid\Uuid;
 
 #[ORM\Entity(repositoryClass: LandRepository::class)]
-#[ORM\HasLifecycleCallbacks]
 class Land extends AbstractIdOrmAndUuidApiIdentified
 {
     use CreatedAtTrait;

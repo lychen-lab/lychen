@@ -18,7 +18,9 @@
             </template>
           </Button>
         </DialogTeraLandMemberDelete>
-        <RouterLink :to="{ name: RoutePageLandMemberSettings.name, params: { landUuid: land.id } }">
+        <RouterLink
+          :to="{ name: RoutePageLandMemberSettings.name, params: { landUuid: land.uuid } }"
+        >
           <Button variant="ghost">
             <template #icon>
               <IconUserGear />
@@ -27,7 +29,7 @@
         </RouterLink>
         <RouterLink
           v-if="settingsButtonAllowed"
-          :to="{ name: RoutePageLandSettings.name, params: { landUuid: land.id } }"
+          :to="{ name: RoutePageLandSettings.name, params: { landUuid: land.uuid } }"
         >
           <Button variant="ghost">
             <template #icon>
@@ -181,7 +183,7 @@
         <CarouselContent>
           <CarouselItem
             v-for="item in landAreas.member"
-            :key="item.id"
+            :key="item.uuid"
             class="h-25 basis-3/5 md:basis-1/2 lg:basis-1/10"
           >
             <CardTeraLandArea
@@ -219,7 +221,7 @@
         <CarouselContent>
           <CarouselItem
             v-for="item in landGreenhouses.member"
-            :key="item.id"
+            :key="item.uuid"
             class="h-50 basis-3/5 md:basis-1/2 lg:basis-1/8"
           >
             <CardTeraLandGreenhouse :land-greenhouse="item" />
@@ -232,18 +234,18 @@
 
 <script lang="ts" setup>
 import { defineAsyncComponent, computed, inject } from 'vue';
-import CardTeraLandGreenhouse from '@lychen/vue-tera/components/land-greenhouse/card/CardTeraLandGreenhouse.vue';
-import CardTeraLandArea from '@lychen/vue-tera/components/land-area/card/CardTeraLandArea.vue';
-import { useGetLandAreas } from '@lychen/vue-tera-api/endpoint/land-area/get-land-areas';
-import { useGetLandGreenhouses } from '@lychen/vue-tera-api/endpoint/land-greenhouse/get-land-greenhouses';
+import CardTeraLandGreenhouse from '@lychen/vue-business-tera-core/land-greenhouse/components/card/CardTeraLandGreenhouse.vue';
+import CardTeraLandArea from '@lychen/vue-business-tera-core/land-area/components/card/CardTeraLandArea.vue';
+import { useGetLandAreas } from '@lychen/vue-business-tera-api/endpoints/land-area/get-land-areas';
+import { useGetLandGreenhouses } from '@lychen/vue-business-tera-api/endpoints/land-greenhouse/get-land-greenhouses';
 import Carousel from '@lychen/vue-components-core/carousel/Carousel.vue';
 import CarouselItem from '@lychen/vue-components-core/carousel/CarouselItem.vue';
 import CarouselContent from '@lychen/vue-components-core/carousel/CarouselContent.vue';
 import { INJECTION_KEY_LAND, INJECTION_KEY_LAND_MEMBER } from '@/layouts/land-layout';
 import { BaseHeading } from '@lychen/vue-components-app/base-heading';
-import DialogTeraLandMemberDelete from '@lychen/vue-tera/components/land-member/dialogs/delete/DialogTeraLandMemberDelete.vue';
+import DialogTeraLandMemberDelete from '@lychen/vue-business-tera-core/land-member/components/dialogs/delete/DialogTeraLandMemberDelete.vue';
 import { RoutePageLandSettings } from '../settings';
-import { useLandGuard } from '@lychen/vue-tera/composables/use-land-guard';
+import { useLandGuard } from '@lychen/vue-business-tera-core/land/composables/use-land-guard';
 import { RoutePageLandMemberSettings } from '../member-settings';
 import { RoutePageDashboard } from '@/pages/dashboard';
 import { useRouter } from 'vue-router';
@@ -259,7 +261,7 @@ import IconUserPlus from '@lychen/vue-icons/IconUserPlus.vue';
 import IconCalendarCirclePlus from '@lychen/vue-icons/IconCalendarCirclePlus.vue';
 import IconTasks from '@lychen/vue-icons/IconTasks.vue';
 import IconRightFromBracket from '@lychen/vue-icons/IconRightFromBracket.vue';
-import { LAND_MEMBER_PERMISSION } from '@lychen/typescript-front-model-business/land/LandMemberPermission';
+import { LAND_MEMBER_PERMISSION } from '@lychen/vue-business-tera-core/permission/immutable/landMemberPermission';
 
 const Title = defineAsyncComponent(() => import('@lychen/vue-components-website/title/Title.vue'));
 
@@ -274,10 +276,10 @@ const { allowed: settingsButtonAllowed } = useLandGuard(landMember, [
 
 const landMemberForDelete = computed(() => landMember?.value);
 
-const landId = computed(() => land?.value?.id);
+const landUuid = computed(() => land?.value?.uuid);
 
 // What the land's lists are filtered by, once it is known.
-const landFilter = computed(() => (landId.value ? { land: landId.value } : undefined));
+const landFilter = computed(() => (landUuid.value ? { land: landUuid.value } : undefined));
 
 const { data: landAreas } = useGetLandAreas(landFilter);
 const { data: landGreenhouses } = useGetLandGreenhouses(landFilter);

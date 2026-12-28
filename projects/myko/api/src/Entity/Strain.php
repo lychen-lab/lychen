@@ -13,7 +13,6 @@ use Lychen\UtilModel\Trait\UpdatedAtTrait;
  * with. $owner is set on creation by StrainLinkOwnerListener, never from an input.
  */
 #[ORM\Entity]
-#[ORM\HasLifecycleCallbacks]
 class Strain extends AbstractIdOrmAndUuidApiIdentified
 {
     use CreatedAtTrait;

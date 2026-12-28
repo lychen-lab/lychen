@@ -26,4 +26,4 @@ projects/espace/
 └── CLAUDE.fr.md  # French translation
 ```
 
-Its libraries: `libs/vue/espace` (domain components), `libs/vue/espace-api` (endpoint composables), `libs/typescript/espace` (constants), and the generated SDKs `libs/typescript/espace-api-sdk` and `libs/php/espace-api-sdk`.
+Its libraries: `libs/vue/business/espace/core` (domain components), `libs/vue/business/espace/api` (endpoint composables), `libs/typescript/espace` (constants), and the generated SDKs `libs/typescript/espace-api-sdk` and `libs/php/espace-api-sdk`.

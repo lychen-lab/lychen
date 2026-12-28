@@ -106,45 +106,45 @@ class Client extends \Lychen\FloraApiSdk\Generated\Runtime\Client\Client
     }
     /**
      * Removes the ConsumptionMethod resource.
-     * @param string $ulid ConsumptionMethod identifier
+     * @param string $uuid ConsumptionMethod identifier
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiConsumptionMethodsUlidDeleteNotFoundException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiConsumptionMethodsUuidDeleteNotFoundException
      * @throws \Lychen\FloraApiSdk\Generated\Exception\BadResponseException
      *
      * @return null
      */
-    public function apiConsumptionMethodsUlidDelete(string $ulid, array $accept = [])
+    public function apiConsumptionMethodsUuidDelete(string $uuid, array $accept = [])
     {
-        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiConsumptionMethodsUlidDelete($ulid, $accept));
+        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiConsumptionMethodsUuidDelete($uuid, $accept));
     }
     /**
      * Retrieves a ConsumptionMethod resource.
-     * @param string $ulid ConsumptionMethod identifier
+     * @param string $uuid ConsumptionMethod identifier
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiConsumptionMethodsUlidGetNotFoundException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiConsumptionMethodsUuidGetNotFoundException
      * @throws \Lychen\FloraApiSdk\Generated\Exception\BadResponseException
      *
      * @return \Lychen\FloraApiSdk\Generated\Model\ConsumptionMethodJsonldConsumptionMethodGet
      */
-    public function apiConsumptionMethodsUlidGet(string $ulid, array $accept = [])
+    public function apiConsumptionMethodsUuidGet(string $uuid, array $accept = [])
     {
-        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiConsumptionMethodsUlidGet($ulid, $accept));
+        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiConsumptionMethodsUuidGet($uuid, $accept));
     }
     /**
      * Updates the ConsumptionMethod resource.
-     * @param string $ulid ConsumptionMethod identifier
+     * @param string $uuid ConsumptionMethod identifier
      * @param \stdClass $requestBody
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiConsumptionMethodsUlidPatchBadRequestException
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiConsumptionMethodsUlidPatchUnprocessableEntityException
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiConsumptionMethodsUlidPatchNotFoundException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiConsumptionMethodsUuidPatchBadRequestException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiConsumptionMethodsUuidPatchUnprocessableEntityException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiConsumptionMethodsUuidPatchNotFoundException
      * @throws \Lychen\FloraApiSdk\Generated\Exception\BadResponseException
      *
      * @return \Lychen\FloraApiSdk\Generated\Model\ConsumptionMethodJsonldConsumptionMethodPatchConsumptionMethodPatchOutput
      */
-    public function apiConsumptionMethodsUlidPatch(string $ulid, \stdClass $requestBody, array $accept = [])
+    public function apiConsumptionMethodsUuidPatch(string $uuid, \stdClass $requestBody, array $accept = [])
     {
-        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiConsumptionMethodsUlidPatch($ulid, $requestBody, $accept));
+        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiConsumptionMethodsUuidPatch($uuid, $requestBody, $accept));
     }
     /**
      * Retrieves the collection of Cultivation resources.
@@ -177,45 +177,45 @@ class Client extends \Lychen\FloraApiSdk\Generated\Runtime\Client\Client
     }
     /**
      * Removes the Cultivation resource.
-     * @param string $ulid Cultivation identifier
+     * @param string $uuid Cultivation identifier
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiCultivationsUlidDeleteNotFoundException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiCultivationsUuidDeleteNotFoundException
      * @throws \Lychen\FloraApiSdk\Generated\Exception\BadResponseException
      *
      * @return null
      */
-    public function apiCultivationsUlidDelete(string $ulid, array $accept = [])
+    public function apiCultivationsUuidDelete(string $uuid, array $accept = [])
     {
-        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiCultivationsUlidDelete($ulid, $accept));
+        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiCultivationsUuidDelete($uuid, $accept));
     }
     /**
      * Retrieves a Cultivation resource.
-     * @param string $ulid Cultivation identifier
+     * @param string $uuid Cultivation identifier
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiCultivationsUlidGetNotFoundException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiCultivationsUuidGetNotFoundException
      * @throws \Lychen\FloraApiSdk\Generated\Exception\BadResponseException
      *
      * @return \Lychen\FloraApiSdk\Generated\Model\CultivationJsonldCultivationGet
      */
-    public function apiCultivationsUlidGet(string $ulid, array $accept = [])
+    public function apiCultivationsUuidGet(string $uuid, array $accept = [])
     {
-        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiCultivationsUlidGet($ulid, $accept));
+        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiCultivationsUuidGet($uuid, $accept));
     }
     /**
      * Updates the Cultivation resource.
-     * @param string $ulid Cultivation identifier
+     * @param string $uuid Cultivation identifier
      * @param \stdClass $requestBody
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiCultivationsUlidPatchBadRequestException
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiCultivationsUlidPatchUnprocessableEntityException
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiCultivationsUlidPatchNotFoundException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiCultivationsUuidPatchBadRequestException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiCultivationsUuidPatchUnprocessableEntityException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiCultivationsUuidPatchNotFoundException
      * @throws \Lychen\FloraApiSdk\Generated\Exception\BadResponseException
      *
      * @return \Lychen\FloraApiSdk\Generated\Model\CultivationJsonldCultivationPatchCultivationPatchOutput
      */
-    public function apiCultivationsUlidPatch(string $ulid, \stdClass $requestBody, array $accept = [])
+    public function apiCultivationsUuidPatch(string $uuid, \stdClass $requestBody, array $accept = [])
     {
-        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiCultivationsUlidPatch($ulid, $requestBody, $accept));
+        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiCultivationsUuidPatch($uuid, $requestBody, $accept));
     }
     /**
      * Retrieves the collection of Exposure resources.
@@ -248,45 +248,45 @@ class Client extends \Lychen\FloraApiSdk\Generated\Runtime\Client\Client
     }
     /**
      * Removes the Exposure resource.
-     * @param string $ulid Exposure identifier
+     * @param string $uuid Exposure identifier
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiExposuresUlidDeleteNotFoundException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiExposuresUuidDeleteNotFoundException
      * @throws \Lychen\FloraApiSdk\Generated\Exception\BadResponseException
      *
      * @return null
      */
-    public function apiExposuresUlidDelete(string $ulid, array $accept = [])
+    public function apiExposuresUuidDelete(string $uuid, array $accept = [])
     {
-        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiExposuresUlidDelete($ulid, $accept));
+        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiExposuresUuidDelete($uuid, $accept));
     }
     /**
      * Retrieves a Exposure resource.
-     * @param string $ulid Exposure identifier
+     * @param string $uuid Exposure identifier
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiExposuresUlidGetNotFoundException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiExposuresUuidGetNotFoundException
      * @throws \Lychen\FloraApiSdk\Generated\Exception\BadResponseException
      *
      * @return \Lychen\FloraApiSdk\Generated\Model\ExposureJsonldExposureGet
      */
-    public function apiExposuresUlidGet(string $ulid, array $accept = [])
+    public function apiExposuresUuidGet(string $uuid, array $accept = [])
     {
-        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiExposuresUlidGet($ulid, $accept));
+        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiExposuresUuidGet($uuid, $accept));
     }
     /**
      * Updates the Exposure resource.
-     * @param string $ulid Exposure identifier
+     * @param string $uuid Exposure identifier
      * @param \stdClass $requestBody
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiExposuresUlidPatchBadRequestException
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiExposuresUlidPatchUnprocessableEntityException
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiExposuresUlidPatchNotFoundException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiExposuresUuidPatchBadRequestException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiExposuresUuidPatchUnprocessableEntityException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiExposuresUuidPatchNotFoundException
      * @throws \Lychen\FloraApiSdk\Generated\Exception\BadResponseException
      *
      * @return \Lychen\FloraApiSdk\Generated\Model\ExposureJsonldExposurePatchExposurePatchOutput
      */
-    public function apiExposuresUlidPatch(string $ulid, \stdClass $requestBody, array $accept = [])
+    public function apiExposuresUuidPatch(string $uuid, \stdClass $requestBody, array $accept = [])
     {
-        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiExposuresUlidPatch($ulid, $requestBody, $accept));
+        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiExposuresUuidPatch($uuid, $requestBody, $accept));
     }
     /**
      * Retrieves the collection of Family resources.
@@ -319,45 +319,45 @@ class Client extends \Lychen\FloraApiSdk\Generated\Runtime\Client\Client
     }
     /**
      * Removes the Family resource.
-     * @param string $ulid Family identifier
+     * @param string $uuid Family identifier
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiFamiliesUlidDeleteNotFoundException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiFamiliesUuidDeleteNotFoundException
      * @throws \Lychen\FloraApiSdk\Generated\Exception\BadResponseException
      *
      * @return null
      */
-    public function apiFamiliesUlidDelete(string $ulid, array $accept = [])
+    public function apiFamiliesUuidDelete(string $uuid, array $accept = [])
     {
-        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiFamiliesUlidDelete($ulid, $accept));
+        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiFamiliesUuidDelete($uuid, $accept));
     }
     /**
      * Retrieves a Family resource.
-     * @param string $ulid Family identifier
+     * @param string $uuid Family identifier
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiFamiliesUlidGetNotFoundException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiFamiliesUuidGetNotFoundException
      * @throws \Lychen\FloraApiSdk\Generated\Exception\BadResponseException
      *
      * @return \Lychen\FloraApiSdk\Generated\Model\FamilyJsonldFamilyGet
      */
-    public function apiFamiliesUlidGet(string $ulid, array $accept = [])
+    public function apiFamiliesUuidGet(string $uuid, array $accept = [])
     {
-        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiFamiliesUlidGet($ulid, $accept));
+        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiFamiliesUuidGet($uuid, $accept));
     }
     /**
      * Updates the Family resource.
-     * @param string $ulid Family identifier
+     * @param string $uuid Family identifier
      * @param \stdClass $requestBody
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiFamiliesUlidPatchBadRequestException
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiFamiliesUlidPatchUnprocessableEntityException
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiFamiliesUlidPatchNotFoundException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiFamiliesUuidPatchBadRequestException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiFamiliesUuidPatchUnprocessableEntityException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiFamiliesUuidPatchNotFoundException
      * @throws \Lychen\FloraApiSdk\Generated\Exception\BadResponseException
      *
      * @return \Lychen\FloraApiSdk\Generated\Model\FamilyJsonldFamilyPatchFamilyPatchOutput
      */
-    public function apiFamiliesUlidPatch(string $ulid, \stdClass $requestBody, array $accept = [])
+    public function apiFamiliesUuidPatch(string $uuid, \stdClass $requestBody, array $accept = [])
     {
-        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiFamiliesUlidPatch($ulid, $requestBody, $accept));
+        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiFamiliesUuidPatch($uuid, $requestBody, $accept));
     }
     /**
      * Retrieves the collection of LunarType resources.
@@ -390,45 +390,45 @@ class Client extends \Lychen\FloraApiSdk\Generated\Runtime\Client\Client
     }
     /**
      * Removes the LunarType resource.
-     * @param string $ulid LunarType identifier
+     * @param string $uuid LunarType identifier
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiLunarTypesUlidDeleteNotFoundException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiLunarTypesUuidDeleteNotFoundException
      * @throws \Lychen\FloraApiSdk\Generated\Exception\BadResponseException
      *
      * @return null
      */
-    public function apiLunarTypesUlidDelete(string $ulid, array $accept = [])
+    public function apiLunarTypesUuidDelete(string $uuid, array $accept = [])
     {
-        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiLunarTypesUlidDelete($ulid, $accept));
+        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiLunarTypesUuidDelete($uuid, $accept));
     }
     /**
      * Retrieves a LunarType resource.
-     * @param string $ulid LunarType identifier
+     * @param string $uuid LunarType identifier
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiLunarTypesUlidGetNotFoundException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiLunarTypesUuidGetNotFoundException
      * @throws \Lychen\FloraApiSdk\Generated\Exception\BadResponseException
      *
      * @return \Lychen\FloraApiSdk\Generated\Model\LunarTypeJsonldLunarTypeGet
      */
-    public function apiLunarTypesUlidGet(string $ulid, array $accept = [])
+    public function apiLunarTypesUuidGet(string $uuid, array $accept = [])
     {
-        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiLunarTypesUlidGet($ulid, $accept));
+        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiLunarTypesUuidGet($uuid, $accept));
     }
     /**
      * Updates the LunarType resource.
-     * @param string $ulid LunarType identifier
+     * @param string $uuid LunarType identifier
      * @param \stdClass $requestBody
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiLunarTypesUlidPatchBadRequestException
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiLunarTypesUlidPatchUnprocessableEntityException
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiLunarTypesUlidPatchNotFoundException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiLunarTypesUuidPatchBadRequestException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiLunarTypesUuidPatchUnprocessableEntityException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiLunarTypesUuidPatchNotFoundException
      * @throws \Lychen\FloraApiSdk\Generated\Exception\BadResponseException
      *
      * @return \Lychen\FloraApiSdk\Generated\Model\LunarTypeJsonldLunarTypePatchLunarTypePatchOutput
      */
-    public function apiLunarTypesUlidPatch(string $ulid, \stdClass $requestBody, array $accept = [])
+    public function apiLunarTypesUuidPatch(string $uuid, \stdClass $requestBody, array $accept = [])
     {
-        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiLunarTypesUlidPatch($ulid, $requestBody, $accept));
+        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiLunarTypesUuidPatch($uuid, $requestBody, $accept));
     }
     /**
      * Retrieves the collection of Maturity resources.
@@ -461,45 +461,45 @@ class Client extends \Lychen\FloraApiSdk\Generated\Runtime\Client\Client
     }
     /**
      * Removes the Maturity resource.
-     * @param string $ulid Maturity identifier
+     * @param string $uuid Maturity identifier
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiMaturitiesUlidDeleteNotFoundException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiMaturitiesUuidDeleteNotFoundException
      * @throws \Lychen\FloraApiSdk\Generated\Exception\BadResponseException
      *
      * @return null
      */
-    public function apiMaturitiesUlidDelete(string $ulid, array $accept = [])
+    public function apiMaturitiesUuidDelete(string $uuid, array $accept = [])
     {
-        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiMaturitiesUlidDelete($ulid, $accept));
+        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiMaturitiesUuidDelete($uuid, $accept));
     }
     /**
      * Retrieves a Maturity resource.
-     * @param string $ulid Maturity identifier
+     * @param string $uuid Maturity identifier
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiMaturitiesUlidGetNotFoundException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiMaturitiesUuidGetNotFoundException
      * @throws \Lychen\FloraApiSdk\Generated\Exception\BadResponseException
      *
      * @return \Lychen\FloraApiSdk\Generated\Model\MaturityJsonldMaturityGet
      */
-    public function apiMaturitiesUlidGet(string $ulid, array $accept = [])
+    public function apiMaturitiesUuidGet(string $uuid, array $accept = [])
     {
-        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiMaturitiesUlidGet($ulid, $accept));
+        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiMaturitiesUuidGet($uuid, $accept));
     }
     /**
      * Updates the Maturity resource.
-     * @param string $ulid Maturity identifier
+     * @param string $uuid Maturity identifier
      * @param \stdClass $requestBody
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiMaturitiesUlidPatchBadRequestException
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiMaturitiesUlidPatchUnprocessableEntityException
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiMaturitiesUlidPatchNotFoundException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiMaturitiesUuidPatchBadRequestException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiMaturitiesUuidPatchUnprocessableEntityException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiMaturitiesUuidPatchNotFoundException
      * @throws \Lychen\FloraApiSdk\Generated\Exception\BadResponseException
      *
      * @return \Lychen\FloraApiSdk\Generated\Model\MaturityJsonldMaturityPatchMaturityPatchOutput
      */
-    public function apiMaturitiesUlidPatch(string $ulid, \stdClass $requestBody, array $accept = [])
+    public function apiMaturitiesUuidPatch(string $uuid, \stdClass $requestBody, array $accept = [])
     {
-        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiMaturitiesUlidPatch($ulid, $requestBody, $accept));
+        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiMaturitiesUuidPatch($uuid, $requestBody, $accept));
     }
     /**
      * Retrieves the collection of Part resources.
@@ -532,45 +532,45 @@ class Client extends \Lychen\FloraApiSdk\Generated\Runtime\Client\Client
     }
     /**
      * Removes the Part resource.
-     * @param string $ulid Part identifier
+     * @param string $uuid Part identifier
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiPartsUlidDeleteNotFoundException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiPartsUuidDeleteNotFoundException
      * @throws \Lychen\FloraApiSdk\Generated\Exception\BadResponseException
      *
      * @return null
      */
-    public function apiPartsUlidDelete(string $ulid, array $accept = [])
+    public function apiPartsUuidDelete(string $uuid, array $accept = [])
     {
-        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiPartsUlidDelete($ulid, $accept));
+        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiPartsUuidDelete($uuid, $accept));
     }
     /**
      * Retrieves a Part resource.
-     * @param string $ulid Part identifier
+     * @param string $uuid Part identifier
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiPartsUlidGetNotFoundException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiPartsUuidGetNotFoundException
      * @throws \Lychen\FloraApiSdk\Generated\Exception\BadResponseException
      *
      * @return \Lychen\FloraApiSdk\Generated\Model\PartJsonldPartGet
      */
-    public function apiPartsUlidGet(string $ulid, array $accept = [])
+    public function apiPartsUuidGet(string $uuid, array $accept = [])
     {
-        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiPartsUlidGet($ulid, $accept));
+        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiPartsUuidGet($uuid, $accept));
     }
     /**
      * Updates the Part resource.
-     * @param string $ulid Part identifier
+     * @param string $uuid Part identifier
      * @param \stdClass $requestBody
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiPartsUlidPatchBadRequestException
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiPartsUlidPatchUnprocessableEntityException
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiPartsUlidPatchNotFoundException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiPartsUuidPatchBadRequestException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiPartsUuidPatchUnprocessableEntityException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiPartsUuidPatchNotFoundException
      * @throws \Lychen\FloraApiSdk\Generated\Exception\BadResponseException
      *
      * @return \Lychen\FloraApiSdk\Generated\Model\PartJsonldPartPatchPartPatchOutput
      */
-    public function apiPartsUlidPatch(string $ulid, \stdClass $requestBody, array $accept = [])
+    public function apiPartsUuidPatch(string $uuid, \stdClass $requestBody, array $accept = [])
     {
-        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiPartsUlidPatch($ulid, $requestBody, $accept));
+        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiPartsUuidPatch($uuid, $requestBody, $accept));
     }
     /**
      * Retrieves the collection of Plant resources.
@@ -603,45 +603,45 @@ class Client extends \Lychen\FloraApiSdk\Generated\Runtime\Client\Client
     }
     /**
      * Removes the Plant resource.
-     * @param string $ulid Plant identifier
+     * @param string $uuid Plant identifier
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiPlantsUlidDeleteNotFoundException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiPlantsUuidDeleteNotFoundException
      * @throws \Lychen\FloraApiSdk\Generated\Exception\BadResponseException
      *
      * @return null
      */
-    public function apiPlantsUlidDelete(string $ulid, array $accept = [])
+    public function apiPlantsUuidDelete(string $uuid, array $accept = [])
     {
-        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiPlantsUlidDelete($ulid, $accept));
+        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiPlantsUuidDelete($uuid, $accept));
     }
     /**
      * Retrieves a Plant resource.
-     * @param string $ulid Plant identifier
+     * @param string $uuid Plant identifier
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiPlantsUlidGetNotFoundException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiPlantsUuidGetNotFoundException
      * @throws \Lychen\FloraApiSdk\Generated\Exception\BadResponseException
      *
      * @return \Lychen\FloraApiSdk\Generated\Model\PlantJsonldPlantGet
      */
-    public function apiPlantsUlidGet(string $ulid, array $accept = [])
+    public function apiPlantsUuidGet(string $uuid, array $accept = [])
     {
-        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiPlantsUlidGet($ulid, $accept));
+        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiPlantsUuidGet($uuid, $accept));
     }
     /**
      * Updates the Plant resource.
-     * @param string $ulid Plant identifier
+     * @param string $uuid Plant identifier
      * @param \stdClass $requestBody
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiPlantsUlidPatchBadRequestException
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiPlantsUlidPatchUnprocessableEntityException
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiPlantsUlidPatchNotFoundException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiPlantsUuidPatchBadRequestException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiPlantsUuidPatchUnprocessableEntityException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiPlantsUuidPatchNotFoundException
      * @throws \Lychen\FloraApiSdk\Generated\Exception\BadResponseException
      *
      * @return \Lychen\FloraApiSdk\Generated\Model\PlantJsonldPlantPatchPlantPatchOutput
      */
-    public function apiPlantsUlidPatch(string $ulid, \stdClass $requestBody, array $accept = [])
+    public function apiPlantsUuidPatch(string $uuid, \stdClass $requestBody, array $accept = [])
     {
-        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiPlantsUlidPatch($ulid, $requestBody, $accept));
+        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiPlantsUuidPatch($uuid, $requestBody, $accept));
     }
     /**
      * Retrieves the collection of PlantPart resources.
@@ -674,45 +674,45 @@ class Client extends \Lychen\FloraApiSdk\Generated\Runtime\Client\Client
     }
     /**
      * Removes the PlantPart resource.
-     * @param string $ulid PlantPart identifier
+     * @param string $uuid PlantPart identifier
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiPlantPartsUlidDeleteNotFoundException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiPlantPartsUuidDeleteNotFoundException
      * @throws \Lychen\FloraApiSdk\Generated\Exception\BadResponseException
      *
      * @return null
      */
-    public function apiPlantPartsUlidDelete(string $ulid, array $accept = [])
+    public function apiPlantPartsUuidDelete(string $uuid, array $accept = [])
     {
-        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiPlantPartsUlidDelete($ulid, $accept));
+        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiPlantPartsUuidDelete($uuid, $accept));
     }
     /**
      * Retrieves a PlantPart resource.
-     * @param string $ulid PlantPart identifier
+     * @param string $uuid PlantPart identifier
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiPlantPartsUlidGetNotFoundException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiPlantPartsUuidGetNotFoundException
      * @throws \Lychen\FloraApiSdk\Generated\Exception\BadResponseException
      *
      * @return \Lychen\FloraApiSdk\Generated\Model\PlantPartJsonldPlantPartGet
      */
-    public function apiPlantPartsUlidGet(string $ulid, array $accept = [])
+    public function apiPlantPartsUuidGet(string $uuid, array $accept = [])
     {
-        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiPlantPartsUlidGet($ulid, $accept));
+        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiPlantPartsUuidGet($uuid, $accept));
     }
     /**
      * Updates the PlantPart resource.
-     * @param string $ulid PlantPart identifier
+     * @param string $uuid PlantPart identifier
      * @param \stdClass $requestBody
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiPlantPartsUlidPatchBadRequestException
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiPlantPartsUlidPatchUnprocessableEntityException
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiPlantPartsUlidPatchNotFoundException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiPlantPartsUuidPatchBadRequestException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiPlantPartsUuidPatchUnprocessableEntityException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiPlantPartsUuidPatchNotFoundException
      * @throws \Lychen\FloraApiSdk\Generated\Exception\BadResponseException
      *
      * @return \Lychen\FloraApiSdk\Generated\Model\PlantPartJsonldPlantPartPatchPlantPartPatchOutput
      */
-    public function apiPlantPartsUlidPatch(string $ulid, \stdClass $requestBody, array $accept = [])
+    public function apiPlantPartsUuidPatch(string $uuid, \stdClass $requestBody, array $accept = [])
     {
-        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiPlantPartsUlidPatch($ulid, $requestBody, $accept));
+        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiPlantPartsUuidPatch($uuid, $requestBody, $accept));
     }
     /**
      * Retrieves the collection of SeedLibrary resources.
@@ -813,6 +813,18 @@ class Client extends \Lychen\FloraApiSdk\Generated\Runtime\Client\Client
     public function apiSeedLotsPost(\Lychen\FloraApiSdk\Generated\Model\SeedLotSeedLotPost $requestBody, array $accept = [])
     {
         return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiSeedLotsPost($requestBody, $accept));
+    }
+    /**
+     * Retrieves the places and transitions of the SeedLot workflow.
+     * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiSeedLotsworkflowGetNotFoundException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\BadResponseException
+     *
+     * @return \Lychen\FloraApiSdk\Generated\Model\SeedLotWorkflowDefinitionJsonld
+     */
+    public function apiSeedLotsworkflowGet(array $accept = [])
+    {
+        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiSeedLotsworkflowGet($accept));
     }
     /**
      * Removes the SeedLot resource.
@@ -932,45 +944,45 @@ class Client extends \Lychen\FloraApiSdk\Generated\Runtime\Client\Client
     }
     /**
      * Removes the SoilType resource.
-     * @param string $ulid SoilType identifier
+     * @param string $uuid SoilType identifier
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiSoilTypesUlidDeleteNotFoundException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiSoilTypesUuidDeleteNotFoundException
      * @throws \Lychen\FloraApiSdk\Generated\Exception\BadResponseException
      *
      * @return null
      */
-    public function apiSoilTypesUlidDelete(string $ulid, array $accept = [])
+    public function apiSoilTypesUuidDelete(string $uuid, array $accept = [])
     {
-        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiSoilTypesUlidDelete($ulid, $accept));
+        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiSoilTypesUuidDelete($uuid, $accept));
     }
     /**
      * Retrieves a SoilType resource.
-     * @param string $ulid SoilType identifier
+     * @param string $uuid SoilType identifier
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiSoilTypesUlidGetNotFoundException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiSoilTypesUuidGetNotFoundException
      * @throws \Lychen\FloraApiSdk\Generated\Exception\BadResponseException
      *
      * @return \Lychen\FloraApiSdk\Generated\Model\SoilTypeJsonldSoilTypeGet
      */
-    public function apiSoilTypesUlidGet(string $ulid, array $accept = [])
+    public function apiSoilTypesUuidGet(string $uuid, array $accept = [])
     {
-        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiSoilTypesUlidGet($ulid, $accept));
+        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiSoilTypesUuidGet($uuid, $accept));
     }
     /**
      * Updates the SoilType resource.
-     * @param string $ulid SoilType identifier
+     * @param string $uuid SoilType identifier
      * @param \stdClass $requestBody
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiSoilTypesUlidPatchBadRequestException
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiSoilTypesUlidPatchUnprocessableEntityException
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiSoilTypesUlidPatchNotFoundException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiSoilTypesUuidPatchBadRequestException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiSoilTypesUuidPatchUnprocessableEntityException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiSoilTypesUuidPatchNotFoundException
      * @throws \Lychen\FloraApiSdk\Generated\Exception\BadResponseException
      *
      * @return \Lychen\FloraApiSdk\Generated\Model\SoilTypeJsonldSoilTypePatchSoilTypePatchOutput
      */
-    public function apiSoilTypesUlidPatch(string $ulid, \stdClass $requestBody, array $accept = [])
+    public function apiSoilTypesUuidPatch(string $uuid, \stdClass $requestBody, array $accept = [])
     {
-        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiSoilTypesUlidPatch($ulid, $requestBody, $accept));
+        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiSoilTypesUuidPatch($uuid, $requestBody, $accept));
     }
     /**
      * Retrieves the collection of Species resources.
@@ -1003,45 +1015,45 @@ class Client extends \Lychen\FloraApiSdk\Generated\Runtime\Client\Client
     }
     /**
      * Removes the Species resource.
-     * @param string $ulid Species identifier
+     * @param string $uuid Species identifier
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiSpeciesUlidDeleteNotFoundException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiSpeciesUuidDeleteNotFoundException
      * @throws \Lychen\FloraApiSdk\Generated\Exception\BadResponseException
      *
      * @return null
      */
-    public function apiSpeciesUlidDelete(string $ulid, array $accept = [])
+    public function apiSpeciesUuidDelete(string $uuid, array $accept = [])
     {
-        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiSpeciesUlidDelete($ulid, $accept));
+        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiSpeciesUuidDelete($uuid, $accept));
     }
     /**
      * Retrieves a Species resource.
-     * @param string $ulid Species identifier
+     * @param string $uuid Species identifier
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiSpeciesUlidGetNotFoundException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiSpeciesUuidGetNotFoundException
      * @throws \Lychen\FloraApiSdk\Generated\Exception\BadResponseException
      *
      * @return \Lychen\FloraApiSdk\Generated\Model\SpeciesJsonldSpeciesGet
      */
-    public function apiSpeciesUlidGet(string $ulid, array $accept = [])
+    public function apiSpeciesUuidGet(string $uuid, array $accept = [])
     {
-        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiSpeciesUlidGet($ulid, $accept));
+        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiSpeciesUuidGet($uuid, $accept));
     }
     /**
      * Updates the Species resource.
-     * @param string $ulid Species identifier
+     * @param string $uuid Species identifier
      * @param \stdClass $requestBody
      * @param array $accept Accept content header application/ld+json|application/problem+json|application/json
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiSpeciesUlidPatchBadRequestException
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiSpeciesUlidPatchUnprocessableEntityException
-     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiSpeciesUlidPatchNotFoundException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiSpeciesUuidPatchBadRequestException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiSpeciesUuidPatchUnprocessableEntityException
+     * @throws \Lychen\FloraApiSdk\Generated\Exception\ApiSpeciesUuidPatchNotFoundException
      * @throws \Lychen\FloraApiSdk\Generated\Exception\BadResponseException
      *
      * @return \Lychen\FloraApiSdk\Generated\Model\SpeciesJsonldSpeciesPatchSpeciesPatchOutput
      */
-    public function apiSpeciesUlidPatch(string $ulid, \stdClass $requestBody, array $accept = [])
+    public function apiSpeciesUuidPatch(string $uuid, \stdClass $requestBody, array $accept = [])
     {
-        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiSpeciesUlidPatch($ulid, $requestBody, $accept));
+        return $this->executeEndpoint(new \Lychen\FloraApiSdk\Generated\Endpoint\ApiSpeciesUuidPatch($uuid, $requestBody, $accept));
     }
     /**
      * @param list<callable(\Symfony\Contracts\HttpClient\HttpClientInterface): \Symfony\Contracts\HttpClient\HttpClientInterface> $additionalPlugins HttpClientInterface decorator factories, applied left-to-right after the server URL decorator

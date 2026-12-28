@@ -9,7 +9,6 @@ use Lychen\UtilModel\Trait\CreatedAtTrait;
 use Lychen\UtilModel\Trait\UpdatedAtTrait;
 
 #[ORM\Entity(repositoryClass: AddressRepository::class)]
-#[ORM\HasLifecycleCallbacks]
 class Address extends AbstractIdOrmAndUuidApiIdentified
 {
     use CreatedAtTrait;

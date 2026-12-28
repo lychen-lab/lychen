@@ -1,6 +1,6 @@
 # features/<alias>.ts and i18n/features/<alias>/ hold the feature lists that no frontend shows
 # yet (the planned applications' and myko's), as data only: a page shows one through
-# useGenericApplicationsFeatures, as vue-tera's useFeatures does tera's.
+# useGenericApplicationsFeatures, as vue-business-tera-core's useFeatures does tera's.
 dependsOn:
   - typescript-applications
   - typescript-utils

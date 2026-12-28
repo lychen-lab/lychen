@@ -2,7 +2,14 @@
 
 declare(strict_types=1);
 
+use Doctrine\ORM\Events;
+use Gedmo\Mapping\Driver\AttributeReader;
+use Lychen\UtilModel\Timestampable\TimestampableListener;
+use Psr\Clock\ClockInterface;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
+
+use function Symfony\Component\DependencyInjection\Loader\Configurator\inline_service;
+use function Symfony\Component\DependencyInjection\Loader\Configurator\service;
 
 return static function (ContainerConfigurator $containerConfigurator): void {
     $parameters = $containerConfigurator->parameters();
@@ -21,4 +28,14 @@ return static function (ContainerConfigurator $containerConfigurator): void {
         ->exclude([
             __DIR__.'/../src/{DependencyInjection,Entity,Migrations,Tests,Kernel.php}',
         ]);
+
+    // Sets the createdAt and updatedAt of lychen/model's traits. Gedmo's extensions do nothing
+    // until their listener is registered, and createdAt is NOT NULL: without this one, every
+    // insert fails.
+    $services->set(TimestampableListener::class)
+        ->call('setAnnotationReader', [inline_service(AttributeReader::class)])
+        ->call('setClock', [service(ClockInterface::class)])
+        ->tag('doctrine.event_listener', ['event' => Events::loadClassMetadata])
+        ->tag('doctrine.event_listener', ['event' => Events::prePersist])
+        ->tag('doctrine.event_listener', ['event' => Events::onFlush]);
 };

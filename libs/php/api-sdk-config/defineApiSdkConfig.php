@@ -71,7 +71,7 @@ function defineApiSdkConfig(string $api, string $input): array
         // leaves out stays uninitialized: read it with `??` or isset().
         'strict' => true,
         // Every call answers or throws: a documented error status throws its own exception
-        // (ApiPlantsUlidGetNotFoundException, a NotFoundException), any other non-2xx a
+        // (ApiPlantsUuidGetNotFoundException, a NotFoundException), any other non-2xx a
         // BadResponseException. Each carries the response (getResponse()).
         'throw-unexpected-status-code' => true,
         'generate-error-exceptions' => true,

@@ -1,9 +1,0 @@
-id: typescript-api-mapping
-language: typescript
-layer: library
-project:
-  description: Framework-free mapping helpers between API Platform's JSON and the front model
-# Inherits lint, format, typecheck and test from .moon/tasks/frontend.yml.
-stack: frontend
-tags:
-  - foundation

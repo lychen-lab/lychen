@@ -41,16 +41,18 @@ import { useRoute, useRouter } from 'vue-router';
 
 import { useTitle } from '@vueuse/core';
 
-import type { StrainInput } from '@lychen/typescript-front-model-business/mushroom/Strain';
 import { TITLE_TEMPLATE } from '@lychen/typescript-myko/constants/App';
 import { Button } from '@lychen/vue-components-core/button';
 import { Skeleton } from '@lychen/vue-components-core/skeleton';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import StrainForm from '@lychen/vue-myko/components/strain-form/StrainForm.vue';
-import { useGetFungusSpecies } from '@lychen/vue-myko-api/endpoint/fungus-species/get-fungus-species';
-import { useCreateStrain } from '@lychen/vue-myko-api/endpoint/strain/create-strain';
-import { useGetStrain } from '@lychen/vue-myko-api/endpoint/strain/get-strain';
-import { useUpdateStrain } from '@lychen/vue-myko-api/endpoint/strain/update-strain';
+import StrainForm from '@lychen/vue-business-myko-core/strain/forms/StrainForm.vue';
+import { useGetFungusSpecies } from '@lychen/vue-business-myko-api/endpoints/fungus-species/get-fungus-species';
+import { useCreateStrain } from '@lychen/vue-business-myko-api/endpoints/strain/create-strain';
+import { useGetStrain } from '@lychen/vue-business-myko-api/endpoints/strain/get-strain';
+import {
+  useUpdateStrain,
+  type UpdateStrainVariables,
+} from '@lychen/vue-business-myko-api/endpoints/strain/update-strain';
 
 import { ROUTE_NAME } from '@/router/routeNames';
 
@@ -87,12 +89,12 @@ const errorMessage = computed(() =>
   create.error.value || update.error.value ? t('error') : undefined,
 );
 
-function save(input: StrainInput) {
+function save(input: UpdateStrainVariables['input']) {
   function onSuccess() {
     router.push({ name: ROUTE_NAME.Strains });
   }
   if (uuid.value) {
-    update.mutate({ id: uuid.value, input }, { onSuccess });
+    update.mutate({ uuid: uuid.value, input }, { onSuccess });
   } else {
     create.mutate(input, { onSuccess });
   }

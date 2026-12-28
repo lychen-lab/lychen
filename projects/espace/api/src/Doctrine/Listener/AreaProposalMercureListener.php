@@ -20,12 +20,9 @@ use Symfony\Contracts\Service\ResetInterface;
  * the API's, but also those of fixtures, commands and — once they exist — the Temporal
  * activities that move a proposal through its workflow.
  *
- * Every signed-in user may hear every proposal's topic (MercureSubscriptionProvider), so
- * an update never carries more than a GET would give any of them: a published proposal
- * goes out whole, any other (a draft, one in verification, an archived one) as its IRI
- * alone. That tells its owner's and the moderators' screens to refetch it, through the
- * visibility rules of AreaVisibilityExtension, and tells anyone else nothing but that an
- * id they cannot read changed.
+ * The hub delivers a proposal's updates to every signed-in user, whereas the API only lets
+ * everyone read the published ones (AreaVisibilityExtension). A published proposal goes whole;
+ * of any other, only the `@id` does, and those who may read it ask the API for it.
  */
 #[AsEntityListener(event: Events::postPersist, method: 'onWrite', entity: AreaProposal::class)]
 #[AsEntityListener(event: Events::postUpdate, method: 'onWrite', entity: AreaProposal::class)]
@@ -66,16 +63,15 @@ final class AreaProposalMercureListener implements ResetInterface
         [$written, $removed] = [$this->written, $this->removed];
         $this->reset();
 
-        foreach ($written as $areaProposal) {
+        foreach ($written as $uuid => $areaProposal) {
             if (AreaProposalWorkflow::PLACE_PUBLISHED !== $areaProposal->getPlace()) {
-                $this->publisher->publishIri(AreaProposalResource::class, ['uuid' => (string) $areaProposal->getUuid()]);
+                $this->publisher->publishIri(AreaProposalResource::class, ['uuid' => $uuid]);
 
                 continue;
             }
 
             $resource = $this->objectMapper->map($areaProposal, AreaProposalResource::class);
-            // Only ever set on a draft, but the reason is for the proposer alone whatever
-            // happens: they read it with a GET.
+            // For the proposer alone, whatever the place: they read it with a GET.
             $resource->rejectionReason = null;
 
             $this->publisher->publish($resource);

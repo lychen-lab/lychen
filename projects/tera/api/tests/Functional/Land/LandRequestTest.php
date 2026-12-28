@@ -42,7 +42,7 @@ class LandRequestTest extends AbstractApiTestCase
             ->use(function (Json $json) {
                 $json->assertThat('uuid', fn (Json $json) => $json->isNotNull());
                 $json->assertThat('createdAt', fn (Json $json) => $json->isNotNull());
-                $json->assertThat('updatedAt', fn (Json $json) => $json->isNull());
+                $json->assertThat('updatedAt', fn (Json $json) => $json->isNotNull());
             });
     }
 

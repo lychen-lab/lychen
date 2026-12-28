@@ -3,12 +3,11 @@ dependsOn:
   - css-core
   - docker-frontend
   - typescript-api-client
-  - typescript-front-model-business
   - vite-pwa
+  - vue-business-espace-api
+  - vue-business-espace-core
   - vue-color-scheme
   - vue-components-core
-  - vue-espace
-  - vue-espace-api
   - vue-i18n
   - vue-icons
   - vue-zitadel

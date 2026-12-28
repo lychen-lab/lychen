@@ -1,0 +1,38 @@
+import type {
+  ApiWoodSpeciesGetCollectionData,
+  ApiWoodSpeciesGetCollectionResponse,
+} from '@lychen/typescript-myko-api-sdk/generated/myko-api';
+import type { ApiQueryOptions } from '@lychen/vue-api-query/options';
+import { useQuery, type QueryKey } from '@tanstack/vue-query';
+import { computed, toValue, type MaybeRefOrGetter } from 'vue';
+import { useMykoApi } from '../../../client/useMykoApi';
+import { woodSpeciesKeys } from '../queryKeys';
+
+/**
+ * A page of the wood species, `GET /api/wood_species`, with the API's own filters. The query
+ * fetches again whenever they change. It is common reference data: a selector that needs every one
+ * asks for `{ pagination: false }`.
+ */
+export function useGetWoodSpecies(
+  filters: MaybeRefOrGetter<ApiWoodSpeciesGetCollectionData['query']> = {},
+  options: ApiQueryOptions<ApiWoodSpeciesGetCollectionResponse> = {},
+) {
+  const { api } = useMykoApi();
+
+  return useQuery<
+    ApiWoodSpeciesGetCollectionResponse,
+    Error,
+    ApiWoodSpeciesGetCollectionResponse,
+    QueryKey
+  >({
+    queryKey: computed(() => woodSpeciesKeys.list(toValue(filters))),
+    ...options,
+    async queryFn() {
+      const { data } = await api.apiWoodSpeciesGetCollection({
+        query: toValue(filters),
+        throwOnError: true,
+      });
+      return data;
+    },
+  });
+}

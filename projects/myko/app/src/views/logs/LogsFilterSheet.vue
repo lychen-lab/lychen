@@ -65,7 +65,7 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
 
-import { MUSHROOM_LOG_STATE } from '@lychen/typescript-front-model-business/mushroom/MushroomLog';
+import { MUSHROOM_LOG_STATE } from '@lychen/vue-business-myko-core/mushroom-log/immutable/mushroomLogState';
 import { Button } from '@lychen/vue-components-core/button';
 import { Label } from '@lychen/vue-components-core/label';
 import {
@@ -84,7 +84,7 @@ import {
   SheetTrigger,
 } from '@lychen/vue-components-core/sheet';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import { useMushroomLabels } from '@lychen/vue-myko/composables/use-mushroom-labels/useMushroomLabels';
+import { useMushroomLabels } from '@lychen/vue-business-myko-core/mushroom-log/i18n/useMushroomLabels';
 
 import { SHEET_FILTER_KEYS, type LogFilters } from './filters';
 import { MESSAGES, TRANSLATION_KEY } from './i18n';

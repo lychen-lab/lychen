@@ -15,7 +15,6 @@ use Symfony\Component\Validator\Constraints as Assert;
  * (HarvestPostProcessor).
  */
 #[ORM\Entity]
-#[ORM\HasLifecycleCallbacks]
 class Harvest extends AbstractIdOrmAndUuidApiIdentified
 {
     use CreatedAtTrait;

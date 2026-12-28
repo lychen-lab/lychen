@@ -31,8 +31,8 @@
       >
         <RouterLink
           v-for="request in requests"
-          :key="request.id"
-          :to="{ name: ROUTE_LAND_REQUEST.name, params: { uuid: request.id } }"
+          :key="request.uuid"
+          :to="{ name: ROUTE_LAND_REQUEST.name, params: { uuid: request.uuid } }"
         >
           <LandRequestCard
             :request="request"
@@ -53,10 +53,10 @@
 import { computed } from 'vue';
 import { RouterLink } from 'vue-router';
 import { keepPreviousData } from '@tanstack/vue-query';
-import { AREA_REQUEST_STATE } from '@lychen/typescript-front-model-business/area/AreaRequest';
+import { AREA_REQUEST_STATE } from '@lychen/vue-business-espace-core/area-request/immutable/areaRequestState';
 import { useI18nExtended } from '@lychen/vue-i18n/composables/useI18nExtended';
-import { useGetAreaRequests } from '@lychen/vue-espace-api/endpoint/area-request/get-area-requests';
-import LandRequestCard from '@lychen/vue-espace/components/land-request-card/LandRequestCard.vue';
+import { useGetAreaRequests } from '@lychen/vue-business-espace-api/endpoints/area-request/get-area-requests';
+import LandRequestCard from '@lychen/vue-business-espace-core/area-request/components/card/LandRequestCard.vue';
 import CollectionFilters from '@/components/CollectionFilters.vue';
 import CollectionPagination from '@/components/CollectionPagination.vue';
 import QueryState from '@/components/QueryState.vue';

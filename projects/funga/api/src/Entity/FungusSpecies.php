@@ -14,7 +14,6 @@ use Lychen\UtilModel\Trait\UpdatedAtTrait;
  * `code` is the slug a client translates; `scientificName` is its fallback.
  */
 #[ORM\Entity]
-#[ORM\HasLifecycleCallbacks]
 class FungusSpecies extends AbstractIdOrmAndUuidApiIdentified
 {
     use CreatedAtTrait;

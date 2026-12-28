@@ -19,7 +19,6 @@ use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
  * DTO onto it: API Platform validates the DTO first, then the mapped entity.
  */
 #[ORM\Entity(repositoryClass: CharacteristicRepository::class)]
-#[ORM\HasLifecycleCallbacks]
 #[UniqueEntity('code')]
 class Characteristic extends AbstractIdOrmAndUuidApiIdentified
 {

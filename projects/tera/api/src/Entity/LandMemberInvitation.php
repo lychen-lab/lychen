@@ -8,12 +8,12 @@ use App\Validator\LandRolesBelongToLand;
 use App\Workflow\LandMemberInvitation\LandMemberInvitationWorkflowPlace;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Lychen\UtilModel\Abstract\AbstractIdOrmAndUuidApiIdentified;
 use Lychen\UtilModel\Trait\CreatedAtTrait;
 
 #[ORM\Entity(repositoryClass: LandMemberInvitationRepository::class)]
-#[ORM\HasLifecycleCallbacks]
 #[ORM\UniqueConstraint(name: 'land_member_invitation_unique_email_land', columns: ['email', 'land_id'])]
 #[LandRolesBelongToLand]
 class LandMemberInvitation extends AbstractIdOrmAndUuidApiIdentified implements LandAwareInterface
@@ -39,10 +39,10 @@ class LandMemberInvitation extends AbstractIdOrmAndUuidApiIdentified implements 
     #[ORM\ManyToOne(inversedBy: 'landMemberInvitations')]
     private ?Person $person = null;
 
-    #[ORM\Column(nullable: true)]
+    #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $acceptedAt = null;
 
-    #[ORM\Column(nullable: true)]
+    #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $refusedAt = null;
 
     public function __construct()

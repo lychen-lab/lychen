@@ -63,7 +63,7 @@
               :key="indexItems"
               :to="{
                 name: typeof item.to === 'object' && 'name' in item.to ? item.to.name : undefined,
-                params: { landUuid: selectedLand.id },
+                params: { landUuid: selectedLand.uuid },
               }"
               :icon="item.icon"
               :label="item.label"
@@ -104,10 +104,8 @@
 import Button from '@lychen/vue-components-core/button/Button.vue';
 import IconPlus from '@lychen/vue-icons/IconPlus.vue';
 import IconList from '@lychen/vue-icons/IconList.vue';
-import { useGetLands } from '@lychen/vue-tera-api/endpoint/land/get-lands';
-import type { Land } from '@lychen/typescript-front-model-business/land/Land';
-import type { WithRequired } from '@lychen/typescript-front-model-business/WithRequired';
-import DialogTeraLandCreate from '@lychen/vue-tera/components/land/dialogs/create/DialogTeraLandCreate.vue';
+import { useGetLands } from '@lychen/vue-business-tera-api/endpoints/land/get-lands';
+import DialogTeraLandCreate from '@lychen/vue-business-tera-core/land/components/dialogs/create/DialogTeraLandCreate.vue';
 import { ref, watch } from 'vue';
 import {
   LayoutInAppContent,
@@ -137,7 +135,7 @@ import { useZitadelAuth } from '@lychen/vue-zitadel/useZitadelAuth';
 const zitadelAuth = useZitadelAuth();
 
 const { menus: navigation, landSection } = useMenus();
-const selectedLand = ref<WithRequired<Land, 'id'>>();
+const selectedLand = ref<{ uuid: string; name?: string | null }>();
 
 // Refetched on its own when a land is created, changed or deleted, or when the user joins or
 // leaves one (the endpoints' default onSuccess).
@@ -148,7 +146,8 @@ watch(
   lands,
   (page) => {
     const members = page?.member ?? [];
-    selectedLand.value = members.find((land) => land.id === selectedLand.value?.id) ?? members[0];
+    selectedLand.value =
+      members.find((land) => land.uuid === selectedLand.value?.uuid) ?? members[0];
   },
   { immediate: true },
 );

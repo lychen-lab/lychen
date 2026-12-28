@@ -28,4 +28,4 @@ projects/espace/
 └── CLAUDE.fr.md  # ce fichier (traduction)
 ```
 
-Ses bibliothèques : `libs/vue/espace` (composants du domaine), `libs/vue/espace-api` (composables d'endpoint), `libs/typescript/espace` (constantes), et les SDK générés `libs/typescript/espace-api-sdk` et `libs/php/espace-api-sdk`.
+Ses bibliothèques : `libs/vue/business/espace/core` (composants du domaine), `libs/vue/business/espace/api` (composables d'endpoint), `libs/typescript/espace` (constantes), et les SDK générés `libs/typescript/espace-api-sdk` et `libs/php/espace-api-sdk`.

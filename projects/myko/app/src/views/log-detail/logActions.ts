@@ -1,7 +1,8 @@
+import { oneOf } from '@lychen/typescript-utils/transformers/oneOf';
 import {
   MUSHROOM_LOG_STATE,
   type MushroomLogState,
-} from '@lychen/typescript-front-model-business/mushroom/MushroomLog';
+} from '@lychen/vue-business-myko-core/mushroom-log/immutable/mushroomLogState';
 
 /** What a person can do to a log from its page. */
 export const LOG_ACTION = {
@@ -30,6 +31,7 @@ const ACTIONS_BY_STATE = {
 } satisfies Record<MushroomLogState, LogAction[]>;
 
 /** The actions a log in this state allows, none for a state this front does not know. */
-export function logActionsFor(state?: MushroomLogState): readonly LogAction[] {
-  return state ? ACTIONS_BY_STATE[state] : [];
+export function logActionsFor(state?: string | null): readonly LogAction[] {
+  const known = oneOf(MUSHROOM_LOG_STATE, state);
+  return known ? ACTIONS_BY_STATE[known] : [];
 }
