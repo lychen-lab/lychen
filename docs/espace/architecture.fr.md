@@ -120,7 +120,7 @@ du monorepo, sur le tenant `espace` — voir [deployment.md](../deployment.md#ce
   `match_urlpattern`, et le token dans un en-tête `Authorization`, jamais dans l'URL.
 - **Front :** `useEspaceLiveUpdates()` dans `libs/vue/business/espace/api`, appelé une fois par le
   layout de l'app, tient à jour ce qu'ont lu tous les composables d'endpoint : une proposition
-  change sur place aussitôt, et les listes affichées sont relues une fois, 5 à 30 secondes après.
+  change sur place, et les listes affichées sont relues, aussitôt.
 - **Seule une proposition publiée est poussée entière** : tout utilisateur connecté peut s'abonner
   aux topics des propositions, alors que l'API cache à la plupart une proposition dans un autre
   état. Un tel changement, comme une suppression, est poussé sous la forme du seul `@id`, et un

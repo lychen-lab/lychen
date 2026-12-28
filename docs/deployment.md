@@ -578,8 +578,8 @@ another API.
   composable reconnects with a fresh one and `last_event_id`, so nothing published in between
   is lost.
 - The endpoint composables know nothing of it: a pushed payload, the same as a `GET` response,
-  replaces the item wherever the query cache holds it, and the lists on screen are refetched once,
-  5 to 30 seconds later, however many updates came meanwhile
+  replaces the item wherever the query cache holds it, and the lists on screen are refetched at
+  once: every open front that shows one asks the API for it at each change
   ([the rules](conventions/api-front-libs.md#the-api-part)).
 
 **Configuration**, on the API's compose (the dev defaults live in

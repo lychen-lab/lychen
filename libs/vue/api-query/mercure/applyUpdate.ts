@@ -7,7 +7,7 @@ export interface LiveResource {
   keys: { lists: () => QueryKey; detail: (uuid: string) => QueryKey };
   /**
    * Whether its lists give their items other fields than its Get: an update, which carries what
-   * the Get returns, then never replaces an item in them. They only catch up with the API.
+   * the Get returns, then never replaces an item in them. They are only refetched.
    */
   hasOtherListFields?: boolean;
 }

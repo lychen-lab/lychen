@@ -112,8 +112,8 @@ on the `espace` tenant — see [deployment.md](../deployment.md#central-mercure-
   `urn:lychen:espace-api`, `aud` the hub's public URL), `match` / `match_urlpattern`
   selectors, and the token in an `Authorization` header, never in the URL.
 - **Front:** `useEspaceLiveUpdates()` in `libs/vue/business/espace/api`, called once by the app's
-  layout, keeps what every endpoint composable read in step: a proposal changes in place at once,
-  and the lists on screen are refetched once, 5 to 30 seconds later.
+  layout, keeps what every endpoint composable read in step: a proposal changes in place, and the
+  lists on screen are refetched, at once.
 - **Only a published proposal is pushed whole**: every signed-in user may subscribe to the
   proposals' topics, while the API hides a proposal in any other place from most of them. Such a
   change, like a deletion, is pushed as the `@id` alone, and a screen that shows the proposal reads

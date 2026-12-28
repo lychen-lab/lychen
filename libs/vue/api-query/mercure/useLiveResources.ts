@@ -1,14 +1,6 @@
 import { focusManager, useQueryClient } from '@tanstack/vue-query';
-import { onScopeDispose } from 'vue';
 import { applyUpdate, updatedCollection, type LiveResource } from './applyUpdate';
 import { useMercure, type MercureSubscription } from './useMercure';
-
-/**
- * The lists on screen are refetched this long after an update, once for all those received
- * meanwhile. The delay is drawn between the two, so that the fronts that received the same update
- * do not all ask the API at once.
- */
-export const CATCH_UP_DELAY_MS = { min: 5_000, max: 30_000 };
 
 /**
  * Keeps every read of these resources, Get and GetCollection, in step with the changes anyone
@@ -16,28 +8,41 @@ export const CATCH_UP_DELAY_MS = { min: 5_000, max: 30_000 };
  * composables have nothing to do for it. An API's lib wraps it with its resources, by the path of
  * their collection, and the request for its subscription, as `useEspaceLiveUpdates` does.
  *
- * An item changes on screen at once, without a request (`applyUpdate`). What only the API can tell
- * (an item that joins or leaves a list, the order, the counts) comes from it a little later: one
- * refetch of the lists on screen, however many updates.
+ * An item changes on screen without waiting for a request (`applyUpdate`). What only the API can
+ * tell (an item that joins or leaves a list, the order, the counts) is asked at once: the lists on
+ * screen are refetched. The updates received meanwhile share one more refetch, right after it, so
+ * a burst never piles requests up.
  */
 export function useLiveResources(
   subscribe: () => Promise<MercureSubscription | undefined>,
   resources: Record<string, LiveResource>,
 ): void {
   const queryClient = useQueryClient();
+  const refetching = new Set<LiveResource>();
+  /** Changed again since their refetch was sent: its answer may date from before. */
   const outdated = new Set<LiveResource>();
-  let catchUpTimer: ReturnType<typeof setTimeout> | undefined;
 
-  function catchUp() {
-    catchUpTimer = undefined;
+  async function refetchLists(resource: LiveResource) {
+    outdated.add(resource);
+    if (refetching.has(resource)) {
+      return;
+    }
+    refetching.add(resource);
+    const queryKey = resource.keys.lists();
     // Hidden, the app shows its lists to no one: they are stale, so Tanstack Query refetches them
     // when it is looked at again.
-    if (focusManager.isFocused()) {
-      for (const { keys } of outdated) {
-        void queryClient.refetchQueries({ queryKey: keys.lists(), type: 'active' });
-      }
+    while (outdated.has(resource) && focusManager.isFocused()) {
+      outdated.delete(resource);
+      // A refetch sends again a request on its way, but a list's first one, which it waits for.
+      await queryClient.cancelQueries({
+        queryKey,
+        type: 'active',
+        predicate: ({ state }) => state.data === undefined,
+      });
+      await queryClient.refetchQueries({ queryKey, type: 'active' });
     }
-    outdated.clear();
+    outdated.delete(resource);
+    refetching.delete(resource);
   }
 
   useMercure(
@@ -49,11 +54,7 @@ export function useLiveResources(
         return;
       }
       applyUpdate(queryClient, resource, update);
-      outdated.add(resource);
-      const { min, max } = CATCH_UP_DELAY_MS;
-      catchUpTimer ??= setTimeout(catchUp, min + Math.random() * (max - min));
+      void refetchLists(resource);
     },
   );
-
-  onScopeDispose(() => clearTimeout(catchUpTimer));
 }

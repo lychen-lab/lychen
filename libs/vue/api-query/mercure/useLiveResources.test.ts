@@ -10,7 +10,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, effectScope, type EffectScope } from 'vue';
 import { createResourceQueryKeys } from '../queryKeys';
 import type { MercureMatcher, MercureUpdate } from './useMercure';
-import { CATCH_UP_DELAY_MS, useLiveResources } from './useLiveResources';
+import { useLiveResources } from './useLiveResources';
 
 const hub = vi.hoisted(() => ({
   matchers: [] as unknown[],
@@ -35,6 +35,8 @@ function item(rank: number, changes: Record<string, unknown> = {}, path = 'plots
 /** What the API holds, in its order, and the requests it received since the last look. */
 let stored: ReturnType<typeof item>[];
 let requests: string[];
+/** How long the API takes to answer a list. */
+let latency: number;
 let scope: EffectScope;
 let queryClient: QueryClient;
 
@@ -56,11 +58,14 @@ async function getItem(uuid: string) {
 async function getPage(page: number) {
   requests.push(`page ${page}`);
   const end = page * PAGE_SIZE;
-  return {
+  // As the API reads it when the request comes in.
+  const answer = {
     member: stored.slice(end - PAGE_SIZE, end),
     totalItems: stored.length,
     view: end < stored.length ? { next: `?page=${page + 1}` } : {},
   };
+  await new Promise((resolve) => setTimeout(resolve, latency));
+  return answer;
 }
 
 function run<Result>(composable: () => Result): Result {
@@ -101,6 +106,7 @@ beforeEach(() => {
   queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   stored = [9, 7, 5, 3].map((rank) => item(rank));
   requests = [];
+  latency = 0;
   run(() =>
     useLiveResources(async () => undefined, {
       '/api/plots': { keys: plotKeys },
@@ -124,17 +130,19 @@ describe('useLiveResources', () => {
     ]);
   });
 
-  it('changes an item in its Get and in every list at once, without a request', async () => {
+  it('changes an item in its Get and in every list, without waiting for the API', async () => {
     const detail = setupItem('item-5');
     const list = setupList();
     const infinite = setupInfiniteList();
     await settle();
-    await infinite.fetchNextPage();
+    void infinite.fetchNextPage();
     await settle();
     takeRequests();
 
+    latency = 100;
     hub.push(item(5, { title: 'Verger' }));
     hub.push(item(9, { title: 'Potager' }));
+    // Not enough for the API to answer.
     await settle();
 
     expect(detail.data.value?.title).toBe('Verger');
@@ -145,7 +153,10 @@ describe('useLiveResources', () => {
       ['Potager', 'Item 7'],
       ['Verger', 'Item 3'],
     ]);
-    expect(takeRequests()).toEqual([]);
+
+    // Its Get is not asked again: the update was the answer.
+    await settle(10 * latency);
+    expect(takeRequests()).not.toContain('item-5');
   });
 
   it('leaves alone what is no list, and what was never read', async () => {
@@ -157,47 +168,56 @@ describe('useLiveResources', () => {
     expect(queryClient.getQueryData(plotKeys.detail('item-9'))).toBeUndefined();
   });
 
-  it('lets the API say what the lists hold, in one refetch however many updates', async () => {
+  it('lets the API say what the lists hold, at once', async () => {
     const infinite = setupInfiniteList();
     await settle();
-    await infinite.fetchNextPage();
+    void infinite.fetchNextPage();
     await settle();
     takeRequests();
 
     stored = [item(9), item(8), item(7), item(3)];
-    for (let update = 0; update < 100; update++) {
-      hub.push(item(8));
-    }
-    hub.push({ '@id': '/api/plots/item-5' });
-    await settle(CATCH_UP_DELAY_MS.min - 100);
-    expect(takeRequests()).toEqual([]);
-
-    await settle(CATCH_UP_DELAY_MS.max);
+    hub.push(item(8));
+    await settle();
     expect(takeRequests()).toEqual(['page 1', 'page 2']);
     expect(infinite.data.value?.pages.map(({ member }) => member.map(({ rank }) => rank))).toEqual([
       [9, 8],
       [7, 3],
     ]);
-
-    await settle(10 * CATCH_UP_DELAY_MS.max);
-    expect(takeRequests()).toEqual([]);
   });
 
-  it('catches up again for an update received after a refetch', async () => {
-    setupList();
-    await settle();
-    for (let round = 0; round < 2; round++) {
-      takeRequests();
+  it('refetches once more, however many updates came during a refetch', async () => {
+    latency = 100;
+    const list = setupList();
+    await settle(latency);
+    takeRequests();
+
+    hub.push(item(9));
+    await settle(latency / 2);
+    for (let update = 0; update < 100; update++) {
       hub.push(item(8));
-      await settle(CATCH_UP_DELAY_MS.max + 10);
-      expect(takeRequests()).toEqual(['page 1']);
     }
+    stored = [item(9), item(8)];
+    await settle(10 * latency);
+
+    expect(takeRequests()).toEqual(['page 1', 'page 1']);
+    expect(list.data.value?.member.map(({ rank }) => rank)).toEqual([9, 8]);
+  });
+
+  it('asks again for a list whose first answer may date from before the update', async () => {
+    latency = 100;
+    const list = setupList();
+    await settle(latency / 2);
+    stored = [item(8)];
+    hub.push(item(8));
+    await settle(10 * latency);
+
+    expect(takeRequests()).toEqual(['page 1', 'page 1']);
+    expect(list.data.value?.member.map(({ rank }) => rank)).toEqual([8]);
   });
 
   it('asks again for the item on screen when an update gives its @id alone', async () => {
     const withdrawn = setupItem('item-5');
     const stillMine = setupItem('item-7');
-    const list = setupList();
     await settle();
     takeRequests();
 
@@ -209,8 +229,6 @@ describe('useLiveResources', () => {
     expect(takeRequests()).toEqual(['item-5', 'item-7']);
     expect(withdrawn.isError.value).toBe(true);
     expect(stillMine.data.value?.title).toBe('Mine');
-    // Its owner still reads it in their list: it does not leave, to come back later.
-    expect(list.data.value?.member).toHaveLength(2);
   });
 
   it('refetches what is read of the item under its key', async () => {
@@ -247,11 +265,12 @@ describe('useLiveResources', () => {
     await settle();
     takeRequests();
 
+    latency = 100;
     hub.push(item(9, { title: 'Tomate' }, 'seeds'));
     await settle();
     expect(list.data.value?.member[0]?.title).toBe('Item 9');
 
-    await settle(CATCH_UP_DELAY_MS.max);
+    await settle(latency);
     expect(takeRequests()).toEqual(['page 1']);
   });
 
@@ -264,7 +283,7 @@ describe('useLiveResources', () => {
 
     focusManager.setFocused(false);
     hub.push(item(8));
-    await settle(CATCH_UP_DELAY_MS.max);
+    await settle();
     expect(takeRequests()).toEqual([]);
 
     focusManager.setFocused(true);
@@ -273,18 +292,13 @@ describe('useLiveResources', () => {
     queryClient.unmount();
   });
 
-  it('ignores a resource it does not follow, and stops with its scope', async () => {
+  it('ignores a resource it does not follow', async () => {
     setupList();
     await settle();
     takeRequests();
 
     hub.push({ '@id': '/api/others/item-9' } satisfies MercureUpdate);
-    await settle(CATCH_UP_DELAY_MS.max);
-    expect(takeRequests()).toEqual([]);
-
-    hub.push(item(8));
-    scope.stop();
-    await settle(CATCH_UP_DELAY_MS.max);
+    await settle();
     expect(takeRequests()).toEqual([]);
   });
 });

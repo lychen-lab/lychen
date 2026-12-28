@@ -58,9 +58,11 @@ it('brings a change to every read of a proposal, whichever composable made it', 
   await vi.waitFor(() => expect(titles()).toEqual(Array(4).fill('Terrain')));
   vi.clearAllMocks();
 
+  // The lists ask the API too, which does not answer here: what they show is the update.
+  mocks.api.apiAreaProposalsGetCollection.mockReturnValue(new Promise(() => {}));
   mocks.push(proposal('Verger'));
 
   await vi.waitFor(() => expect(titles()).toEqual(Array(4).fill('Verger')));
   expect(mocks.api.apiAreaProposalsUuidGet).not.toHaveBeenCalled();
-  expect(mocks.api.apiAreaProposalsGetCollection).not.toHaveBeenCalled();
+  await vi.waitFor(() => expect(mocks.api.apiAreaProposalsGetCollection).toHaveBeenCalledTimes(2));
 });

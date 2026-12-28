@@ -112,12 +112,11 @@ endpoints/land-task/get-land-tasks/      endpoints/land-task/create-land-task/
   of `libs/vue/api-query/mercure`), and the app calls it once, where its user is signed in: one
   connection for every Get and GetCollection.
   - An update that carries the item replaces it at once wherever the cache holds it, by its `uuid`,
-    without a request. A list whose items have other fields than the Get sets
+    before any request. A list whose items have other fields than the Get sets
     `hasOtherListFields`, and skips this.
   - Which items a list holds, their order and the counts are the API's to say: never write its
     filters, its order or its visibility again in the front. The lists on screen are refetched
-    once, 5 to 30 seconds after the update (a random delay, as every front received it), however
-    many updates came meanwhile.
+    at once. The updates received during that refetch share a single one more, right after it.
   - An update that is an `@id` alone (deleted, or not for every subscriber to read) refetches the
     item where a screen shows it. An API publishes an item whole only if everyone its topic reaches
     may read it (espace's `ResourceUpdatePublisher`).
