@@ -61,10 +61,11 @@ paths:
   (`libs/vue/business/<domain>/core/<entity>/i18n/`), one composable per family. A new one gives a
   typed function per code, which returns an empty string for a value the front does not know
   (undefined), as myko's `useMushroomLabels` does (`mushroomLogStateLabel(state?)`);
-  tera's (`useLandLabels`…) still return the prefixed `t`. Espace's labels still sit in its app's
-  `src/i18n/`, those of a land proposal's states in `LandProposalStateBadge`'s own `i18n/`: its
-  core (`libs/vue/business/espace/core`) holds no label composable yet. Every `en-US.ts` is typed
-  from the French map next to it (`import type frFr from './fr-FR'`,
+  tera's (`useLandLabels`…) still return the prefixed `t`. Espace's core
+  (`libs/vue/business/espace/core`) holds those of a proposal's codes (`useAreaProposalLabels`: kind
+  of space, sun, soil, what is expected in return); its other labels still sit in its app's
+  `src/i18n/`, those of a land proposal's states in `LandProposalStateBadge`'s own `i18n/`. Every
+  `en-US.ts` is typed from the French map next to it (`import type frFr from './fr-FR'`,
   `export default { … } satisfies typeof frFr`), so a missing or extra key fails the typecheck. A
   new map is `.ts`: the older JSON maps cannot carry the type, so the `locale-parity` workspace
   check, which requires it, compares their keys instead

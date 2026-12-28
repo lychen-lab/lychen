@@ -27,7 +27,60 @@ describe('landProposalFormSchema', () => {
       city: 'Lille',
       altitude: -2,
       activities: ['gardening'],
+      // The details left out are unsaid.
+      postalCode: null,
+      areaType: null,
+      sunExposure: null,
+      soilType: null,
+      compensation: null,
+      waterAccess: null,
+      toolsAvailable: null,
+      storageAvailable: null,
+      accessibleForReducedMobility: null,
+      rules: [],
+      availableFrom: null,
+      availableUntil: null,
     });
+  });
+
+  it('takes the details, and leaves out a code it does not know', () => {
+    expect(
+      schema.parse({
+        ...valid,
+        postalCode: ' 59000 ',
+        areaType: 'greenhouse',
+        soilType: 'moon_dust',
+        waterAccess: 'no',
+        rules: 'Pas de feu.\n',
+        availableFrom: '2027-03-01',
+        availableUntil: '2027-03-01',
+      }),
+    ).toMatchObject({
+      postalCode: '59000',
+      areaType: 'greenhouse',
+      soilType: null,
+      waterAccess: false,
+      rules: ['Pas de feu.'],
+      availableFrom: '2027-03-01',
+      availableUntil: '2027-03-01',
+    });
+  });
+
+  it('refuses more than 20 rules', () => {
+    const rules = Array.from({ length: 21 }, (_, index) => `Règle ${index}`).join('\n');
+    expect(schema.safeParse({ ...valid, rules }).success).toBe(false);
+  });
+
+  it('refuses a rule too long, on the field that holds them all', () => {
+    const rule = 'a'.repeat(LAND_PROPOSAL_TEXT_MAX_LENGTH);
+    expect(schema.safeParse({ ...valid, rules: rule }).success).toBe(true);
+
+    const { error } = schema.safeParse({ ...valid, rules: `Pas de feu.\n${rule}a` });
+
+    // Not `['rules', 1]`: the form has no such field, and would say nothing.
+    expect(error?.issues.map(({ path, message }) => ({ path, message }))).toEqual([
+      { path: ['rules'], message: 'too_long' },
+    ]);
   });
 
   it('takes no activity as none chosen', () => {

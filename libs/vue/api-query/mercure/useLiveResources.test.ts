@@ -26,6 +26,7 @@ vi.mock('./useMercure', () => ({
 const PAGE_SIZE = 2;
 const plotKeys = createResourceQueryKeys<{ city?: string }>('api', 'plot');
 const seedKeys = createResourceQueryKeys<undefined>('api', 'seed');
+const loanKeys = createResourceQueryKeys<undefined>('api', 'loan');
 
 function item(rank: number, changes: Record<string, unknown> = {}, path = 'plots') {
   const uuid = `item-${rank}`;
@@ -109,8 +110,9 @@ beforeEach(() => {
   latency = 0;
   run(() =>
     useLiveResources(async () => undefined, {
-      '/api/plots': { keys: plotKeys },
+      '/api/plots': { keys: plotKeys, readerFields: ['mine'] },
       '/api/seeds': { keys: seedKeys, hasOtherListFields: true },
+      '/api/loan_notes': { keys: loanKeys, refetchedUuid: ({ loan }) => String(loan) },
     }),
   );
 });
@@ -127,6 +129,7 @@ describe('useLiveResources', () => {
     expect(hub.matchers).toEqual([
       { match: '/api/plots/:uuid', matchType: 'urlpattern' },
       { match: '/api/seeds/:uuid', matchType: 'urlpattern' },
+      { match: '/api/loan_notes/:uuid', matchType: 'urlpattern' },
     ]);
   });
 
@@ -272,6 +275,43 @@ describe('useLiveResources', () => {
 
     await settle(latency);
     expect(takeRequests()).toEqual(['page 1']);
+  });
+
+  it('keeps from the cache the fields that depend on who reads the item', async () => {
+    stored = stored.map((other) => ({ ...other, mine: other.rank === 9 }));
+    const detail = setupItem('item-9');
+    const list = setupList();
+    await settle();
+
+    latency = 100;
+    hub.push(item(9, { title: 'Potager' }));
+    hub.push(item(7, { title: 'Verger' }));
+    await settle();
+
+    expect(detail.data.value).toMatchObject({ title: 'Potager', mine: true });
+    expect(list.data.value?.member).toMatchObject([
+      { title: 'Potager', mine: true },
+      { title: 'Verger', mine: false },
+    ]);
+  });
+
+  it('refetches the item an update tells of, when it cannot be applied', async () => {
+    run(() =>
+      useQuery({
+        queryKey: loanKeys.detail('item-5') as QueryKey,
+        queryFn: () => getItem('item-5'),
+      }),
+    );
+    const list = setupList(loanKeys.list(undefined));
+    await settle();
+    takeRequests();
+
+    latency = 100;
+    hub.push({ '@id': '/api/loan_notes/item-9', uuid: 'item-9', loan: 'item-5', title: 'Note' });
+    await settle(latency);
+
+    expect(takeRequests()).toEqual(['item-5', 'page 1']);
+    expect(list.data.value?.member[0]?.title).toBe('Item 9');
   });
 
   it('refetches nothing while hidden, but once looked at again', async () => {

@@ -3,6 +3,9 @@
   "include": ["**/*"],
   "references": [
     {
+      "path": "../../../../typescript/espace"
+    },
+    {
       "path": "../../../../typescript/utils"
     },
     {
@@ -13,6 +16,9 @@
     },
     {
       "path": "../../../icons"
+    },
+    {
+      "path": "../api"
     }
   ],
   "compilerOptions": {

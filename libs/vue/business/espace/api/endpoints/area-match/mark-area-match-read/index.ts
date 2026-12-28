@@ -1,0 +1,1 @@
+export { useMarkAreaMatchRead } from './useMarkAreaMatchRead';

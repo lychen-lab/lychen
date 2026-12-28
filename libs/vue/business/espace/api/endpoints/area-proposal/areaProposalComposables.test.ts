@@ -118,6 +118,29 @@ describe('a transition’s default upkeep', () => {
 });
 
 describe('a live proposal', () => {
+  it('takes a pushed update as it is, and keeps whose it is, without asking the API again', async () => {
+    api.apiAreaProposalsUuidGet.mockResolvedValue({
+      data: proposal({ place: 'verification', mine: true }),
+    });
+    const { result: query } = run(() => {
+      useEspaceLiveUpdates();
+      return useGetAreaProposal(UUID);
+    });
+    await settle();
+    expect(api.apiAreaProposalsUuidGet).toHaveBeenCalledTimes(1);
+
+    // An update never says whose it is: it reaches everyone.
+    mercure.onUpdate?.(proposal({ place: 'published', title: 'Potager publié' }));
+    await settle();
+
+    expect(query.data.value).toMatchObject({
+      place: 'published',
+      title: 'Potager publié',
+      mine: true,
+    });
+    expect(api.apiAreaProposalsUuidGet).toHaveBeenCalledTimes(1);
+  });
+
   it('reads a proposal sent back to draft again, for the rejection reason no update carries', async () => {
     api.apiAreaProposalsUuidGet.mockResolvedValueOnce({
       data: proposal({ place: 'verification' }),

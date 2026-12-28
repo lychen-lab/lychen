@@ -48,6 +48,15 @@
             n(proposal.altitude ?? 0, 'meter')
           }}
         </div>
+        <div
+          v-if="proposal.distance != null"
+          class="flex items-center gap-1"
+          data-distance
+        >
+          <IconMapPin class="size-4! text-lime-700 dark:text-lime-200" />{{
+            n(proposal.distance, KILOMETRES)
+          }}
+        </div>
       </div>
     </div>
   </div>
@@ -70,6 +79,8 @@ interface Props {
     city?: string | null;
     surfaceToShare?: number | null;
     altitude?: number | null;
+    /** In km, from the point a search was made around. */
+    distance?: number | null;
   };
   /** The picture of the place: the API has none yet, the page chooses it. */
   image: string;
@@ -88,4 +99,12 @@ interface Events {
 const emit = defineEmits<Events>();
 
 const { n } = usePrefixedI18n();
+
+// A distance the API gives to about a kilometre, so with one decimal at most.
+const KILOMETRES = {
+  style: 'unit',
+  unit: 'kilometer',
+  unitDisplay: 'short',
+  maximumFractionDigits: 1,
+} as const;
 </script>

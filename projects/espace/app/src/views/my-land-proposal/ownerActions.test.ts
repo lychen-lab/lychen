@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { actionErrorKey, canArchiveIn, canDeleteIn, deletionErrorKey } from './ownerActions';
+import { UnsupportedPhotoTypeError } from '@lychen/vue-business-espace-api/composables/use-upload-area-proposal-photo/useUploadAreaProposalPhoto';
+import {
+  actionErrorKey,
+  canArchiveIn,
+  canDeleteIn,
+  deletionErrorKey,
+  photoErrorKey,
+} from './ownerActions';
 
 describe('owner actions', () => {
   it.each([
@@ -22,6 +29,26 @@ describe('actionErrorKey', () => {
     [undefined, 'error'],
   ] as const)('words a %s as %s', (status, key) => {
     expect(actionErrorKey(status)).toBe(key);
+  });
+});
+
+describe('photoErrorKey', () => {
+  function apiError(status: number) {
+    return new Error(`/api/area_proposal_photos: ${status}`, { cause: { status } });
+  }
+
+  it.each([
+    [apiError(409), 'photo_conflict'],
+    [apiError(422), 'photo_refused'],
+    [new UnsupportedPhotoTypeError('image/gif'), 'photo_refused'],
+    [apiError(500), 'photo_error'],
+    [
+      new Error("The photo's upload failed: 403 Forbidden", { cause: { status: 403 } }),
+      'photo_error',
+    ],
+    [new TypeError('Failed to fetch'), 'photo_error'],
+  ] as const)('words %s as %s', (error, key) => {
+    expect(photoErrorKey(error)).toBe(key);
   });
 });
 

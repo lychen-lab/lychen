@@ -3,6 +3,7 @@ dependsOn:
   - css-core
   - docker-frontend
   - typescript-api-client
+  - typescript-espace
   - typescript-utils
   - vite-pwa
   - vue-business-espace-api

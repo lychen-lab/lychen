@@ -10,11 +10,25 @@ export interface LiveResource {
    * the Get returns, then never replaces an item in them. They are only refetched.
    */
   hasOtherListFields?: boolean;
+  /**
+   * The fields that depend on who reads the item (whether it is theirs…): no update carries them,
+   * as it is the same for everyone. The cache keeps its own.
+   */
+  readerFields?: string[];
+  /**
+   * For an update that cannot be applied, as it leaves out what only the API can tell this reader
+   * (their unread messages…), or is read with another item (a message, with its conversation): the
+   * uuid of the item to refetch, where a screen shows it, with the lists.
+   */
+  refetchedUuid?: (update: MercureUpdate) => string;
 }
 
 interface ListPage {
   member: Record<string, unknown>[];
 }
+
+/** What takes the place of an item of the cache. */
+type Replace = (item: object) => Record<string, unknown>;
 
 /**
  * Brings an update to the cache without asking the API: the item is replaced wherever it is
@@ -27,20 +41,23 @@ interface ListPage {
  */
 export function applyUpdate(
   queryClient: QueryClient,
-  { keys, hasOtherListFields = false }: LiveResource,
+  { keys, hasOtherListFields = false, readerFields = [], refetchedUuid }: LiveResource,
   update: MercureUpdate,
 ): void {
-  const uuid = updatedUuid(update);
+  const uuid = refetchedUuid?.(update) ?? updatedUuid(update);
   const detailKey = keys.detail(uuid);
-  const isWhole = Object.keys(update).length > 1;
+  const isWhole = !refetchedUuid && Object.keys(update).length > 1;
+  function replace(item: object) {
+    return { ...update, ...pick(item, readerFields) };
+  }
 
   if (isWhole) {
-    queryClient.setQueriesData({ queryKey: detailKey, exact: true }, (item: unknown) =>
-      item === undefined ? undefined : update,
+    queryClient.setQueriesData({ queryKey: detailKey, exact: true }, (item?: object) =>
+      item === undefined ? undefined : replace(item),
     );
     if (!hasOtherListFields) {
       queryClient.setQueriesData({ queryKey: keys.lists() }, (list: unknown) =>
-        replaceInList(list, uuid, update),
+        replaceInList(list, uuid, replace),
       );
     }
   }
@@ -64,23 +81,27 @@ function updatedUuid(update: MercureUpdate): string {
   return update['@id'].slice(update['@id'].lastIndexOf('/') + 1);
 }
 
+function pick(item: object, fields: string[]): Record<string, unknown> {
+  return Object.fromEntries(Object.entries(item).filter(([field]) => fields.includes(field)));
+}
+
 /**
  * The page, or the pages loaded one after the other, with the item replaced. Undefined, which
  * leaves the cache as it is, when it is not there, or when the data is no list (counts).
  */
-function replaceInList(list: unknown, uuid: string, item: MercureUpdate): unknown {
+function replaceInList(list: unknown, uuid: string, replace: Replace): unknown {
   if (isListPage(list)) {
-    return replaceInPage(list, uuid, item);
+    return replaceInPage(list, uuid, replace);
   }
   if (isInfinite(list) && list.pages.some((page) => holds(page, uuid))) {
-    return { ...list, pages: list.pages.map((page) => replaceInPage(page, uuid, item) ?? page) };
+    return { ...list, pages: list.pages.map((page) => replaceInPage(page, uuid, replace) ?? page) };
   }
   return undefined;
 }
 
-function replaceInPage(page: ListPage, uuid: string, item: MercureUpdate): ListPage | undefined {
+function replaceInPage(page: ListPage, uuid: string, replace: Replace): ListPage | undefined {
   return holds(page, uuid)
-    ? { ...page, member: page.member.map((other) => (other.uuid === uuid ? item : other)) }
+    ? { ...page, member: page.member.map((item) => (item.uuid === uuid ? replace(item) : item)) }
     : undefined;
 }
 

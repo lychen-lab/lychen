@@ -121,6 +121,11 @@ endpoints/land-task/get-land-tasks/      endpoints/land-task/create-land-task/
   - An update that carries the item replaces it at once wherever the cache holds it, by its `uuid`,
     before any request. A list whose items have other fields than the Get sets
     `hasOtherListFields`, and skips this.
+  - An update is the same for everyone it reaches: it leaves out the fields that depend on who
+    reads the item (espace's `mine`). Name them in `readerFields`, and the cache keeps its own.
+    Where only the API can tell them again (a contact's unread messages), or where the update
+    belongs to another item (a message, to its contact), `refetchedUuid` gives the item to
+    refetch instead.
   - Which items a list holds, their order and the counts are the API's to say: never write its
     filters, its order or its visibility again in the front. The lists on screen are refetched
     at once. The updates received during that refetch share a single one more, right after it.
