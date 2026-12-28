@@ -21,6 +21,8 @@ use Symfony\Bundle\SecurityBundle\Security;
  * restriction is applied in SQL, so anything else answers 404 instead of revealing that
  * it exists.
  *
+ * - The public reads (an operation's PUBLIC_READ option: PublicAreaProposal) see the public
+ *   listings only, whoever reads them, signed in or not.
  * - Reads see the public listings (published proposals, active requests) plus the
  *   user's own; a moderator also sees the ones waiting for moderation.
  * - Writes — content, deletion, and the owner's transitions (submit, archive) — only
@@ -50,6 +52,9 @@ final readonly class AreaVisibilityExtension implements QueryCollectionExtension
         ],
     ];
 
+    /** The option of an operation that anyone reads, signed in or not. */
+    public const string PUBLIC_READ = 'publicRead';
+
     private const array READ_METHODS = [HttpOperation::METHOD_GET, HttpOperation::METHOD_HEAD];
 
     public function __construct(private Security $security)
@@ -70,6 +75,15 @@ final readonly class AreaVisibilityExtension implements QueryCollectionExtension
     {
         $rule = self::RULES[$resourceClass] ?? null;
         if (null === $rule) {
+            return;
+        }
+
+        if ($operation instanceof HttpOperation && true === ($operation->getOptions()[self::PUBLIC_READ] ?? false)) {
+            $placeParameter = $queryNameGenerator->generateParameterName('place');
+            $queryBuilder
+                ->andWhere(\sprintf('%s.place = :%s', $queryBuilder->getRootAliases()[0], $placeParameter))
+                ->setParameter($placeParameter, $rule['publicPlace']);
+
             return;
         }
 
