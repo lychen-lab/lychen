@@ -4,6 +4,7 @@ namespace App\Geocoding;
 
 use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Contracts\HttpClient\Exception\ClientExceptionInterface;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
@@ -24,15 +25,12 @@ final readonly class ApiAdresseGeocoder implements Geocoder
 
     public function geocode(string $postalCode, ?string $city): ?Coordinates
     {
+        $city = trim($city ?? '');
+
         try {
-            $answer = $this->client->request('GET', 'search', [
-                'query' => [
-                    'q' => '' !== trim($city ?? '') ? trim((string) $city) : $postalCode,
-                    'postcode' => $postalCode,
-                    'type' => 'municipality',
-                    'limit' => 1,
-                ],
-            ])->toArray();
+            // The service refuses a name of two letters (Eu), and knows no district nor associated
+            // commune (Lomme): the postal code alone then finds a town close enough for a search.
+            return ('' === $city ? null : $this->search($city, $postalCode)) ?? $this->search($postalCode, $postalCode);
         } catch (ExceptionInterface $exception) {
             $this->logger->warning('Geocoding {postalCode} failed: {message}', [
                 'postalCode' => $postalCode,
@@ -40,6 +38,30 @@ final readonly class ApiAdresseGeocoder implements Geocoder
             ]);
 
             return null;
+        }
+    }
+
+    /**
+     * @throws ExceptionInterface when the service does not answer: asking again would only wait longer
+     */
+    private function search(string $query, string $postalCode): ?Coordinates
+    {
+        try {
+            $answer = $this->client->request('GET', 'search', [
+                'query' => [
+                    'q' => $query,
+                    'postcode' => $postalCode,
+                    'type' => 'municipality',
+                    'limit' => 1,
+                ],
+            ])->toArray();
+        } catch (ClientExceptionInterface $exception) {
+            // 400: the service does not take this text. Anything else (429) is a failure.
+            if (400 === $exception->getResponse()->getStatusCode()) {
+                return null;
+            }
+
+            throw $exception;
         }
 
         return self::firstPoint($answer);
