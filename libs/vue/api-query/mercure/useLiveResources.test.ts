@@ -1,0 +1,290 @@
+import {
+  QueryClient,
+  VueQueryPlugin,
+  focusManager,
+  useInfiniteQuery,
+  useQuery,
+  type QueryKey,
+} from '@tanstack/vue-query';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { createApp, effectScope, type EffectScope } from 'vue';
+import { createResourceQueryKeys } from '../queryKeys';
+import type { MercureMatcher, MercureUpdate } from './useMercure';
+import { CATCH_UP_DELAY_MS, useLiveResources } from './useLiveResources';
+
+const hub = vi.hoisted(() => ({
+  matchers: [] as unknown[],
+  push: (_update: unknown): void => {},
+}));
+vi.mock('./useMercure', () => ({
+  useMercure: (_subscribe: unknown, matchers: MercureMatcher[], onUpdate: typeof hub.push) => {
+    hub.matchers = matchers;
+    hub.push = onUpdate;
+  },
+}));
+
+const PAGE_SIZE = 2;
+const plotKeys = createResourceQueryKeys<{ city?: string }>('api', 'plot');
+const seedKeys = createResourceQueryKeys<undefined>('api', 'seed');
+
+function item(rank: number, changes: Record<string, unknown> = {}, path = 'plots') {
+  const uuid = `item-${rank}`;
+  return { '@id': `/api/${path}/${uuid}`, uuid, rank, title: `Item ${rank}`, ...changes };
+}
+
+/** What the API holds, in its order, and the requests it received since the last look. */
+let stored: ReturnType<typeof item>[];
+let requests: string[];
+let scope: EffectScope;
+let queryClient: QueryClient;
+
+function takeRequests() {
+  const taken = requests;
+  requests = [];
+  return taken;
+}
+
+async function getItem(uuid: string) {
+  requests.push(uuid);
+  const found = stored.find((other) => other.uuid === uuid);
+  if (!found) {
+    throw new Error('404');
+  }
+  return found;
+}
+
+async function getPage(page: number) {
+  requests.push(`page ${page}`);
+  const end = page * PAGE_SIZE;
+  return {
+    member: stored.slice(end - PAGE_SIZE, end),
+    totalItems: stored.length,
+    view: end < stored.length ? { next: `?page=${page + 1}` } : {},
+  };
+}
+
+function run<Result>(composable: () => Result): Result {
+  const app = createApp({}).use(VueQueryPlugin, { queryClient });
+  return app.runWithContext(() => scope.run(composable))!;
+}
+
+function setupItem(uuid: string) {
+  return run(() =>
+    useQuery({ queryKey: plotKeys.detail(uuid) as QueryKey, queryFn: () => getItem(uuid) }),
+  );
+}
+
+function setupList(queryKey: QueryKey = plotKeys.list({})) {
+  return run(() => useQuery({ queryKey, queryFn: () => getPage(1) }));
+}
+
+function setupInfiniteList() {
+  return run(() =>
+    useInfiniteQuery({
+      queryKey: plotKeys.infiniteList({}) as QueryKey,
+      initialPageParam: 1,
+      getNextPageParam: (last: Awaited<ReturnType<typeof getPage>>, _pages, page: number) =>
+        last.view.next ? page + 1 : undefined,
+      queryFn: ({ pageParam }) => getPage(pageParam),
+    }),
+  );
+}
+
+/** Lets the requests on their way answer, and Vue Query tell of it. */
+async function settle(delay = 10) {
+  await vi.advanceTimersByTimeAsync(delay);
+}
+
+beforeEach(() => {
+  vi.useFakeTimers();
+  scope = effectScope();
+  queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  stored = [9, 7, 5, 3].map((rank) => item(rank));
+  requests = [];
+  run(() =>
+    useLiveResources(async () => undefined, {
+      '/api/plots': { keys: plotKeys },
+      '/api/seeds': { keys: seedKeys, hasOtherListFields: true },
+    }),
+  );
+});
+
+afterEach(() => {
+  scope.stop();
+  queryClient.clear();
+  focusManager.setFocused(undefined);
+  vi.useRealTimers();
+});
+
+describe('useLiveResources', () => {
+  it('listens to every resource on one connection', () => {
+    expect(hub.matchers).toEqual([
+      { match: '/api/plots/:uuid', matchType: 'urlpattern' },
+      { match: '/api/seeds/:uuid', matchType: 'urlpattern' },
+    ]);
+  });
+
+  it('changes an item in its Get and in every list at once, without a request', async () => {
+    const detail = setupItem('item-5');
+    const list = setupList();
+    const infinite = setupInfiniteList();
+    await settle();
+    await infinite.fetchNextPage();
+    await settle();
+    takeRequests();
+
+    hub.push(item(5, { title: 'Verger' }));
+    hub.push(item(9, { title: 'Potager' }));
+    await settle();
+
+    expect(detail.data.value?.title).toBe('Verger');
+    expect(list.data.value?.member.map(({ title }) => title)).toEqual(['Potager', 'Item 7']);
+    expect(
+      infinite.data.value?.pages.map(({ member }) => member.map(({ title }) => title)),
+    ).toEqual([
+      ['Potager', 'Item 7'],
+      ['Verger', 'Item 3'],
+    ]);
+    expect(takeRequests()).toEqual([]);
+  });
+
+  it('leaves alone what is no list, and what was never read', async () => {
+    const countsKey = [...plotKeys.lists(), 'counts'];
+    queryClient.setQueryData(countsKey, { open: 3 });
+    hub.push(item(9));
+
+    expect(queryClient.getQueryData(countsKey)).toEqual({ open: 3 });
+    expect(queryClient.getQueryData(plotKeys.detail('item-9'))).toBeUndefined();
+  });
+
+  it('lets the API say what the lists hold, in one refetch however many updates', async () => {
+    const infinite = setupInfiniteList();
+    await settle();
+    await infinite.fetchNextPage();
+    await settle();
+    takeRequests();
+
+    stored = [item(9), item(8), item(7), item(3)];
+    for (let update = 0; update < 100; update++) {
+      hub.push(item(8));
+    }
+    hub.push({ '@id': '/api/plots/item-5' });
+    await settle(CATCH_UP_DELAY_MS.min - 100);
+    expect(takeRequests()).toEqual([]);
+
+    await settle(CATCH_UP_DELAY_MS.max);
+    expect(takeRequests()).toEqual(['page 1', 'page 2']);
+    expect(infinite.data.value?.pages.map(({ member }) => member.map(({ rank }) => rank))).toEqual([
+      [9, 8],
+      [7, 3],
+    ]);
+
+    await settle(10 * CATCH_UP_DELAY_MS.max);
+    expect(takeRequests()).toEqual([]);
+  });
+
+  it('catches up again for an update received after a refetch', async () => {
+    setupList();
+    await settle();
+    for (let round = 0; round < 2; round++) {
+      takeRequests();
+      hub.push(item(8));
+      await settle(CATCH_UP_DELAY_MS.max + 10);
+      expect(takeRequests()).toEqual(['page 1']);
+    }
+  });
+
+  it('asks again for the item on screen when an update gives its @id alone', async () => {
+    const withdrawn = setupItem('item-5');
+    const stillMine = setupItem('item-7');
+    const list = setupList();
+    await settle();
+    takeRequests();
+
+    stored = stored.filter(({ rank }) => rank !== 5).map((other) => ({ ...other, title: 'Mine' }));
+    hub.push({ '@id': '/api/plots/item-5' });
+    hub.push({ '@id': '/api/plots/item-7' });
+    await settle();
+
+    expect(takeRequests()).toEqual(['item-5', 'item-7']);
+    expect(withdrawn.isError.value).toBe(true);
+    expect(stillMine.data.value?.title).toBe('Mine');
+    // Its owner still reads it in their list: it does not leave, to come back later.
+    expect(list.data.value?.member).toHaveLength(2);
+  });
+
+  it('refetches what is read of the item under its key', async () => {
+    const workflow = vi.fn(async () => 'graph');
+    run(() =>
+      useQuery({ queryKey: [...plotKeys.detail('item-5'), 'workflow'], queryFn: workflow }),
+    );
+    await settle();
+    hub.push(item(5));
+    await settle();
+
+    expect(workflow).toHaveBeenCalledTimes(2);
+  });
+
+  it('never keeps an answer that may date from before the update', async () => {
+    const detail = setupItem('item-5');
+    await settle();
+    const before = stored[2];
+    const late = Promise.withResolvers<typeof before>();
+    vi.spyOn(stored, 'find').mockReturnValueOnce(late.promise as never);
+    void detail.refetch();
+    await settle();
+
+    stored = stored.map((other) => (other.rank === 5 ? item(5, { title: 'Verger' }) : other));
+    hub.push(item(5, { title: 'Verger' }));
+    late.resolve(before);
+    await settle();
+
+    expect(detail.data.value?.title).toBe('Verger');
+  });
+
+  it('only refetches the lists whose items have other fields than the Get', async () => {
+    const list = setupList(seedKeys.list(undefined));
+    await settle();
+    takeRequests();
+
+    hub.push(item(9, { title: 'Tomate' }, 'seeds'));
+    await settle();
+    expect(list.data.value?.member[0]?.title).toBe('Item 9');
+
+    await settle(CATCH_UP_DELAY_MS.max);
+    expect(takeRequests()).toEqual(['page 1']);
+  });
+
+  it('refetches nothing while hidden, but once looked at again', async () => {
+    // Without a window, the plugin does not have it follow the focus.
+    queryClient.mount();
+    setupList();
+    await settle();
+    takeRequests();
+
+    focusManager.setFocused(false);
+    hub.push(item(8));
+    await settle(CATCH_UP_DELAY_MS.max);
+    expect(takeRequests()).toEqual([]);
+
+    focusManager.setFocused(true);
+    await settle();
+    expect(takeRequests()).toEqual(['page 1']);
+    queryClient.unmount();
+  });
+
+  it('ignores a resource it does not follow, and stops with its scope', async () => {
+    setupList();
+    await settle();
+    takeRequests();
+
+    hub.push({ '@id': '/api/others/item-9' } satisfies MercureUpdate);
+    await settle(CATCH_UP_DELAY_MS.max);
+    expect(takeRequests()).toEqual([]);
+
+    hub.push(item(8));
+    scope.stop();
+    await settle(CATCH_UP_DELAY_MS.max);
+    expect(takeRequests()).toEqual([]);
+  });
+});

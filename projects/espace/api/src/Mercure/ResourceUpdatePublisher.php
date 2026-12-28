@@ -37,6 +37,8 @@ final readonly class ResourceUpdatePublisher
 
     /**
      * Publishes a created or updated resource, serialized as `GET` on its IRI returns it.
+     * Every subscriber of its topic receives it whole: when some of them may not read it, use
+     * publishIri().
      */
     public function publish(object $resource): void
     {
@@ -56,13 +58,14 @@ final readonly class ResourceUpdatePublisher
     }
 
     /**
-     * Publishes the deletion of a resource which, by API Platform's convention, carries
-     * nothing but its `@id`.
+     * Publishes the `@id` of a resource alone: it changed, and only the API can tell each
+     * subscriber what is left of it to read. That is a deletion, by API Platform's convention,
+     * but also a change to a resource that some subscribers may not read.
      *
      * @param class-string         $resourceClass
      * @param array<string, mixed> $uriVariables
      */
-    public function publishDeletion(string $resourceClass, array $uriVariables): void
+    public function publishIri(string $resourceClass, array $uriVariables): void
     {
         $iri = $this->iriConverter->getIriFromResource(
             $resourceClass,

@@ -61,7 +61,7 @@ Never add a library of shared entity types, nor a mapper that only copies or ren
   `use<Domain>Api()`, which ESLint (`eslint.config.js`) forbids outside the lib.
 - The package.json `exports` is the lib's public API, never the client: `./endpoints/*` (each
   folder's `index.ts`) and, where the lib has them, the composables that span several endpoints
-  (`./composables/*`, myko's) and its Mercure wrapper (`./mercure/*`, espace's `useEspaceMercure`).
+  (`./composables/*`, myko's) and its live updates (`./mercure/*`, espace's `useEspaceLiveUpdates`).
 - Environment: it reads its API's base URL from `VITE_<API>_API_URL` (`VITE_ESPACE_API_URL`,
   `VITE_TERA_API_URL`…) and nothing else, next to the shared `VITE_ZITADEL_*` (the app's auth) and
   `VITE_APP_ID`. A library declares each variable it reads in its own `env.d.ts` (augmenting
@@ -106,15 +106,18 @@ endpoints/land-task/get-land-tasks/      endpoints/land-task/create-land-task/
 - Keys: `createResourceQueryKeys<Filters>(api, resource)` gives `all`, `lists()`, `list(filters)`,
   `infiniteList(filters)` (its cached data has another shape than `list`'s), `details()` and
   `detail(uuid)`. A read of an item's own goes under its key (`[...detail(uuid), 'workflow']`).
-- Live data: `useMercure(subscribe, matchers, onUpdate)` (`libs/vue/api-query/mercure`), which an
-  API's lib wraps with the request for its subscriber token, as `useEspaceMercure` does.
-- A live list never refetches on an update: with every front that shows it asking the API at once,
-  one change would cost as many requests. Its composable passes the updates to `useLiveList`
-  (`useQuery`) or `useLiveInfiniteList` (`useInfiniteQuery`), from
-  `vue-api-query/mercure/useLiveList`, which change the cached pages in place, finding an item by
-  its `uuid`; the infinite one also gives the `fetchNextPage` to return, which realigns the pages
-  first once an item joined or left. The update must carry every field the list gives. The
-  endpoint's `liveList.ts` holds the `ListRules` both need (espace's `get-area-proposals`):
-  `matches` (the filters as the API applies them, undefined when the front cannot tell: the item
-  is then never added) and `compare` (the order; without it nothing is added). Change them with
-  the API's filters.
+- Live data: no composable of an endpoint has anything to do for it. The API's lib lists the
+  resources the API publishes on Mercure, one line each (the collection's path and the resource's
+  keys), in its `use<Domain>LiveUpdates()` (espace's `useEspaceLiveUpdates`, on `useLiveResources`
+  of `libs/vue/api-query/mercure`), and the app calls it once, where its user is signed in: one
+  connection for every Get and GetCollection.
+  - An update that carries the item replaces it at once wherever the cache holds it, by its `uuid`,
+    without a request. A list whose items have other fields than the Get sets
+    `hasOtherListFields`, and skips this.
+  - Which items a list holds, their order and the counts are the API's to say: never write its
+    filters, its order or its visibility again in the front. The lists on screen are refetched
+    once, 5 to 30 seconds after the update (a random delay, as every front received it), however
+    many updates came meanwhile.
+  - An update that is an `@id` alone (deleted, or not for every subscriber to read) refetches the
+    item where a screen shows it. An API publishes an item whole only if everyone its topic reaches
+    may read it (espace's `ResourceUpdatePublisher`).

@@ -88,10 +88,8 @@ const { t } = useI18nExtended({ messages: MESSAGES, rootKey: TRANSLATION_KEY, pr
 const { favorites, removeFavorite } = useFavorites();
 
 // The API cannot filter the collection by UUID: each favorite is fetched on its own, in the
-// cache of the detail screen. Live: a favorite edited, unpublished or deleted while the
-// screen is open.
+// cache of the detail screen.
 const queries = useGetEachAreaProposal(favorites, {
-  live: true,
   retry: (failureCount, failure) => !isNotFoundError(failure) && failureCount < 3,
 });
 

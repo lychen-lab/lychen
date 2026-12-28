@@ -546,6 +546,8 @@ another API.
   publishes every committed change to an area proposal through
   [`ResourceUpdatePublisher`](../projects/espace/api/src/Mercure/ResourceUpdatePublisher.php):
   API writes, but also fixtures, commands and — once they exist — Temporal activities.
+  A published proposal goes whole; any other place, like a deletion, goes as its `@id` alone,
+  since every signed-in user may subscribe and the API hides it from most of them.
   API Platform's own `mercure: true` cannot do this: its Doctrine listener only publishes
   entities that are resources themselves, and espace's resources are DTOs mapped from
   entities.
@@ -563,10 +565,11 @@ another API.
 
 **App** ([`projects/espace/app`](../projects/espace/app/)):
 
-- [`useEspaceMercure(matchers, onUpdate)`](../libs/vue/business/espace/api/mercure/useEspaceMercure.ts)
-  runs the API-agnostic
-  [`useMercure`](../libs/vue/api-query/mercure/useMercure.ts) with
-  `GET /api/mercure_subscription`: it fetches a token and opens an event stream on the hub. A native `EventSource` cannot set
+- [`useEspaceLiveUpdates()`](../libs/vue/business/espace/api/mercure/useEspaceLiveUpdates.ts),
+  called once by the layout of the signed-in screens, gives the API-agnostic
+  [`useLiveResources`](../libs/vue/api-query/mercure/useLiveResources.ts) the resources to follow
+  and `GET /api/mercure_subscription`. Its
+  [`useMercure`](../libs/vue/api-query/mercure/useMercure.ts) fetches a token and opens an event stream on the hub. A native `EventSource` cannot set
   headers and the 1.0 hub accepts no token in the URL, so it uses the
   [`eventsource`](https://www.npmjs.com/package/eventsource) package, which streams over
   `fetch` and sends the token as an `Authorization: Bearer` header. (The other 1.0 option, a
@@ -574,10 +577,10 @@ another API.
   resume on their own with a `Last-Event-ID` header; when the hub turns a token down, the
   composable reconnects with a fresh one and `last_event_id`, so nothing published in between
   is lost.
-- The endpoint composables subscribe when called with `{ live: true }`:
-  `useGetAreaProposals` to the `/api/area_proposals/:uuid` URL pattern, and refetches;
-  `useGetAreaProposal` to the proposal's own IRI, and writes the pushed payload, the same as
-  a `GET` response, straight into its query cache.
+- The endpoint composables know nothing of it: a pushed payload, the same as a `GET` response,
+  replaces the item wherever the query cache holds it, and the lists on screen are refetched once,
+  5 to 30 seconds later, however many updates came meanwhile
+  ([the rules](conventions/api-front-libs.md#the-api-part)).
 
 **Configuration**, on the API's compose (the dev defaults live in
 [`compose.yml`](../projects/espace/api/compose.yml)):
@@ -594,8 +597,8 @@ another API.
 > the API side, at the first publish.
 
 To make another resource live: publish it from a listener like
-`AreaProposalMercureListener`, add its IRI as a URL pattern to
-`MercureSubscriptionProvider::TOPICS`, and subscribe from the app with `useEspaceMercure`.
+`AreaProposalMercureListener` (whole only when every signed-in user may read it), add its IRI as
+a URL pattern to `MercureSubscriptionProvider::TOPICS`, and its line to `useEspaceLiveUpdates`.
 For another API, repeat the bundle setup with that API's tenant keys and its issuer,
 `urn:lychen:<tenant>-api`.
 

@@ -12,23 +12,10 @@ export interface MercureSubscription {
 }
 
 /**
- * An update an API pushed to the hub. A created or updated resource comes whole, exactly
- * as `GET` on its IRI returns it; a deleted one only as its `@id`.
+ * An update an API pushed to the hub: the resource created or updated, whole, exactly as `GET` on
+ * its IRI returns it; or its `@id` alone, once deleted or no longer for everyone to read.
  */
 export type MercureUpdate = { '@id': string } & Record<string, unknown>;
-
-/** Whether the update reports a deletion, which carries nothing but the resource's `@id`. */
-export function isDeletion(update: MercureUpdate): boolean {
-  return Object.keys(update).length === 1;
-}
-
-/**
- * The uuid of the resource an update is about: the end of its `@id`, the one thing a
- * deletion carries too.
- */
-export function updatedUuid(update: MercureUpdate): string {
-  return update['@id'].split('/').pop() ?? '';
-}
 
 /**
  * Selects the topics to listen to, as the Mercure 1.0 protocol does: a resource IRI
@@ -41,8 +28,7 @@ const RECONNECT_DELAY_MS = 5000;
 
 /**
  * Listens to the updates an API publishes on the central Mercure hub, for as long as the
- * calling component — or effect scope — lives. An API's lib wraps it with the request
- * that gets its subscription, as `useEspaceMercure` does.
+ * calling component — or effect scope — lives. `useLiveResources` brings them to the cache.
  *
  * Updates are private, so the hub only delivers those the API's token lets this user
  * receive, whatever the matchers select.

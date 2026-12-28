@@ -99,7 +99,6 @@ const { isFavorite, toggleFavorite } = useFavorites();
 // The collection also returns the user's own drafts: this screen is the public listing.
 // The pages load one after the other, so the filters go without theirs: changing them starts
 // over from the first page.
-// Live: a proposal published, edited or withdrawn, by anyone, changes in the loaded pages.
 const {
   data,
   isPending,
@@ -117,7 +116,6 @@ const {
     return { ...query, place: AREA_PROPOSAL_STATE.Published };
   },
   {
-    live: true,
     // Keep the current list on screen while a new search loads.
     placeholderData: keepPreviousData,
   },
